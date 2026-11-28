@@ -258,7 +258,7 @@ crashrow) # r070: the Send a crash report row under Version (a seeded sample rep
       n=$(grep -c '#crashReportRow' "$(ls "$OUT/$SHA"-crashrow-present-closed-$ap-${size%%-*}-*-ui.txt | head -1)")
       echo "crashrow closed $ap $size: $n row"
       [ "$n" -ge 1 ] || { echo "FAIL crashrow: no row with a report, closed $ap $size"; FAILED="$FAILED crashrow-present-$ap-${size%%-*}"; }
-      fold 90 landscape-left; sleep 3; bottom 700,560 700,120; snap crashrow "present-book-$ap-${size%%-*}"; fold 0 portrait
+      fold 90 landscape-left; sleep 3; bottom 240,560 240,120; snap crashrow "present-book-$ap-${size%%-*}"; fold 0 portrait
     done
   done
   xcrun simctl ui "$UDID" content_size large
