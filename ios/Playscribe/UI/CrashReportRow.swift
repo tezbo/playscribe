@@ -63,12 +63,12 @@ enum CrashReportCopy {
     static let body = """
         We will see the email address you send from.
 
-        This email has Apple's crash report for Playscribe attached. It lists technical details such as your device model, \
+        This email has Apple’s crash report for Playscribe attached. It lists technical details such as your device model, \
         iOS version, region format and what the app was doing when it closed. It does not include your name, email or \
         library. You can read the attachment before you send.
         """
     static let noMailTitle = "No mail account set up"
-    static let noMailMessage = "Playscribe can't open Mail on this device. You can share the report instead, then send it to feedback@codeconnectors.co."
+    static let noMailMessage = "Playscribe can’t open Mail on this device. You can share the report instead, then send it to feedback@codeconnectors.co."
     static let shareButton = "Share report"
 
     static func subject(version: String, build: String) -> String { "Playscribe crash report (\(version), build \(build))" }
