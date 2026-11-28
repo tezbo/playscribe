@@ -851,6 +851,7 @@ struct RailEdges: Equatable {
 private struct RailEdgeFade: ViewModifier {
     var width: CGFloat
     @State private var edges = RailEdges()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content
@@ -858,12 +859,18 @@ private struct RailEdgeFade: ViewModifier {
                 .of(offset: g.contentOffset.x + g.contentInsets.leading, viewport: g.containerSize.width,
                     content: g.contentSize.width, inset: g.contentInsets.leading)
             } action: { _, new in edges = new }
+            // Both edges fade over the same width (bug-edge-fade-leading-at-rest: the leading one was 8 pt). An edge with
+            // nothing beyond it keeps its band fully opaque, so a fade comes and goes in 0.15 s, at once with Reduce Motion.
+            // .leading/.trailing mirror in right-to-left layouts.
             .mask {
                 HStack(spacing: 0) {
-                    if edges.leading { LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: 8) }
+                    LinearGradient(colors: [.black.opacity(edges.leading ? 0 : 1), .black], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width)
                     Rectangle()
-                    if edges.trailing { LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: width) }
+                    LinearGradient(colors: [.black, .black.opacity(edges.trailing ? 0 : 1)], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width)
                 }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: edges)
             }
     }
 }
