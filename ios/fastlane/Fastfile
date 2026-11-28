@@ -157,7 +157,9 @@ platform :ios do
         "PLAYSCRIBE_BUNDLE_ID=#{bundle_id}",
         *settings
       ].join(' '),
-      export_options: { signingStyle: 'automatic', teamID: team }
+      # r070: symbols go up with the build, so the crash reports Apple collects from TestFlight and App Store players who
+      # share analytics with developers arrive symbolicated in App Store Connect and Xcode's Organizer.
+      export_options: { signingStyle: 'automatic', teamID: team, uploadSymbols: true }
     )
   end
 
@@ -193,6 +195,11 @@ platform :ios do
       problems << "#{name} entitlements lack #{group}" unless ents.include?(group)
       problems << "#{name} has no embedded provisioning profile naming #{group}" unless profile.include?(group)
     end
+    # r070: without the app's dSYM, Apple's crash reports for this build could not be symbolicated.
+    dsym = lane_context[SharedValues::DSYM_OUTPUT_PATH]
+    dsym_list = dsym && File.exist?(dsym) ? sh("unzip -Z1 '#{dsym}'", log: false) : ''
+    UI.message("dSYMs: #{dsym || 'none'}")
+    problems << 'the archive exported no dSYM for Playscribe.app' unless dsym_list.include?('Playscribe.app.dSYM/')
     UI.user_error!("Signing check failed: #{problems.join('; ')}") unless problems.empty?
     UI.success("Signing check passed: #{want[:app]} and #{want[:widget]} are signed with #{group}. Nothing was uploaded.")
   ensure
