@@ -30,8 +30,9 @@ final class CrashReportStore: NSObject, MXMetricManagerSubscriber {
         MXMetricManager.shared.add(self)
         #if INTERNAL
         // QA: `-qaCrashReport YES` seeds one sample report so the Settings row can be shot; `NO` clears them.
-        if let seed = UserDefaults.standard.object(forKey: "qaCrashReport") as? Bool {
-            if seed, files.isEmpty { add([Data(Self.qaSample.utf8)]) } else if !seed { clear() }
+        // A launch argument arrives as the string "YES"/"NO", so read it with bool(forKey:), not `as? Bool`.
+        if UserDefaults.standard.object(forKey: "qaCrashReport") != nil {
+            if UserDefaults.standard.bool(forKey: "qaCrashReport") { if files.isEmpty { add([Data(Self.qaSample.utf8)]) } } else { clear() }
         }
         #endif
     }
