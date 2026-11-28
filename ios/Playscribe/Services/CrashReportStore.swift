@@ -28,7 +28,17 @@ final class CrashReportStore: NSObject, MXMetricManagerSubscriber {
     /// Called once at launch: MetricKit delivers any payloads it holds soon after.
     func start() {
         MXMetricManager.shared.add(self)
+        #if INTERNAL
+        // QA: `-qaCrashReport YES` seeds one sample report so the Settings row can be shot; `NO` clears them.
+        if let seed = UserDefaults.standard.object(forKey: "qaCrashReport") as? Bool {
+            if seed, files.isEmpty { add([Data(Self.qaSample.utf8)]) } else if !seed { clear() }
+        }
+        #endif
     }
+
+    #if INTERNAL
+    static let qaSample = #"{"crashDiagnostics":[{"diagnosticMetaData":{"appVersion":"0.7.0","appBuildVersion":"0","osVersion":"iPhone OS 27.1","deviceType":"iPhone Duo","exceptionType":1,"signal":11,"isTestFlightApp":true}}],"timeStampBegin":"2026-11-28 00:00:00","timeStampEnd":"2026-11-28 23:59:00"}"#
+    #endif
 
     nonisolated func didReceive(_ payloads: [MXDiagnosticPayload]) {
         let reports = payloads

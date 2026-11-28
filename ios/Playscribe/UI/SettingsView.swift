@@ -306,6 +306,8 @@ struct SettingsView: View {
                                 .accessibilityElement(children: .combine)
                                 .accessibilityIdentifier("appVersion")
                         }
+                        // r070: only while the device keeps one of Apple's crash reports (Iris: under Version).
+                        CrashReportRow()
                     } footer: {
                         VStack(alignment: .leading, spacing: 12) {
                             // s-06-brand-swap: the Warm refresh mark signs off the page, lit while an update is unread.
