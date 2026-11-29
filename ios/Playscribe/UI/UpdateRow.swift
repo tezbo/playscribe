@@ -79,7 +79,8 @@ struct UpdateRowLabel: View {
                     if let s = t.status { Text(s).fixedSize() }
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(t.date)
+                    // Never split inside the date at accessibility sizes: non-breaking spaces keep "16 Sep 2026" whole (Iris, #678).
+                    Text(t.date.replacingOccurrences(of: " ", with: "\u{00A0}"))
                     if let s = t.status { Text(s).fixedSize(horizontal: false, vertical: true) }
                 }
             }
