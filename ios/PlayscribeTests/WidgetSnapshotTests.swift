@@ -37,12 +37,10 @@ struct WidgetSnapshotTests {
 
     @discardableResult
     private func write(_ name: String, _ view: some View) throws -> CGSize {
-        let r = ImageRenderer(content: view)
-        r.scale = 2
-        let img = try #require(r.uiImage, "\(name) rendered")
+        let img = UIImage(cgImage: try PixelRender.image(view, scale: 2), scale: 2, orientation: .up)
         // The PNG dump is evidence for the gate, not an assertion: the CI simulator's zlib sometimes fails to encode
         // ("No IDATs written"), so retry once and skip the dump rather than fail. The render and size checks stay strict.
-        if let png = img.pngData() ?? r.uiImage?.pngData() {
+        if let png = img.pngData() ?? img.pngData() {
             try png.write(to: dumpDir.appending(path: "widget-\(name).png"), options: .atomic)
         }
         return img.size
@@ -126,18 +124,19 @@ struct WidgetSnapshotTests {
         var report = ""
         for (name, family, size, y) in [("small", WidgetFamily.systemSmall, CGSize(width: 158, height: 158), CGFloat(0.42)),
                                          ("medium", .systemMedium, CGSize(width: 338, height: 158), 0.42)] {
-            let r = ImageRenderer(content: WidgetCanvas(entry: entry(fresh), family: family, scheme: .light, size: size, covers: white))
-            r.scale = 2
-            let ratio = try whiteContrast(try #require(r.uiImage), x: name == "medium" ? 0.45 : 0.9, y: y)
+            // bug-065: a blank render reads as black and would pass 4.5:1 against white text; PixelRender never returns one.
+            let img = UIImage(cgImage: try PixelRender.image(WidgetCanvas(entry: entry(fresh), family: family, scheme: .light,
+                                                                          size: size, covers: white), scale: 2), scale: 2, orientation: .up)
+            let ratio = try whiteContrast(img, x: name == "medium" ? 0.45 : 0.9, y: y)
             report += "\(name) at \(Int(y * 100))% of height: \(String(format: "%.2f", ratio)):1\n"
             #expect(ratio >= 4.5, "\(name) scrim holds 4.5:1 on a white cover (\(ratio))")
         }
         // Large: sample inside the hero band where its text sits (45% down the band).
         let size = Self.sizes[2].size
         let band = WidgetLayout.largeHeroHeight(total: size.height, snap: fresh) / size.height
-        let r = ImageRenderer(content: WidgetCanvas(entry: entry(fresh), family: .systemLarge, scheme: .light, size: size, covers: white))
-        r.scale = 2
-        let ratio = try whiteContrast(try #require(r.uiImage), x: 0.95, y: band * 0.45)
+        let large = UIImage(cgImage: try PixelRender.image(WidgetCanvas(entry: entry(fresh), family: .systemLarge, scheme: .light,
+                                                                        size: size, covers: white), scale: 2), scale: 2, orientation: .up)
+        let ratio = try whiteContrast(large, x: 0.95, y: band * 0.45)
         report += "large hero at 45% of band: \(String(format: "%.2f", ratio)):1\n"
         #expect(ratio >= 4.5, "large scrim holds 4.5:1 on a white cover (\(ratio))")
         try report.write(to: dumpDir.appending(path: "widget-contrast.txt"), atomically: true, encoding: .utf8)

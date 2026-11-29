@@ -210,9 +210,7 @@ struct ReleaseBody: View {
                 // At accessibility sizes: the standing 4 whole-word line cap, "…" only when it still overflows.
                 if typeSize.isAccessibilitySize { WholeWordText(text: h, font: PlayscribeFont.title3, lines: 4) }
                 else { Text(h).font(PlayscribeFont.title3) }
-            } else if !headerInPage, !r.notes.isEmpty {
-                Text("Fixes and tuning").font(PlayscribeFont.title3)
-            }
+            }   // No headline in the feed: no subtitle, never a filler (bug-078)
             if let note = dayOneNote {
                 Text(note).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.accent)
                     .fixedSize(horizontal: false, vertical: true)
@@ -646,7 +644,10 @@ enum LinkHost {
         "capcom": "Capcom", "square-enix": "Square Enix", "square-enix-games": "Square Enix", "sega": "Sega",
         "bethesda": "Bethesda", "cdprojektred": "CD PROJEKT RED", "rockstargames": "Rockstar Games",
         "activision": "Activision", "2k": "2K", "warhorsestudios": "Warhorse Studios", "konami": "Konami",
-        "pushsquare": "Push Square", "playstationlifestyle": "PlayStation LifeStyle"
+        "pushsquare": "Push Square", "playstationlifestyle": "PlayStation LifeStyle",
+        // Companion Trophies and Maps link rows (companion-scaffold): only hand-checked pages from the registry.
+        "playstationtrophies": "PlayStation Trophies", "exophase": "Exophase", "psnprofiles": "PSNProfiles",
+        "truetrophies": "TrueTrophies", "mapgenie": "MapGenie", "fextralife": "Fextralife"
     ]
     static let unknown = "the developer’s site"
 

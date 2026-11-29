@@ -26,9 +26,8 @@ struct CoverReduceMotionPixelTests {
         defaults.set(seconds, forKey: "qaMotionTime")
         defaults.set(reduceMotion, forKey: "qaReduceMotion")
         defaults.set(CoverMotion.keyArt.rawValue, forKey: CoverMotion.key)
-        let r = ImageRenderer(content: FrontCoverPage(card: card).environment(model).frame(width: size.width, height: size.height))
-        r.scale = 1
-        let cg = try #require(r.cgImage)
+        // bug-065: a blank (stalled) render made two frames equal, so "0% changed" failed this control (job 141227913571).
+        let cg = try PixelRender.image(FrontCoverPage(card: card).environment(model).frame(width: size.width, height: size.height))
         var px = [UInt8](repeating: 0, count: cg.width * cg.height * 4)
         let ok = px.withUnsafeMutableBytes { buf -> Bool in
             guard let ctx = CGContext(data: buf.baseAddress, width: cg.width, height: cg.height, bitsPerComponent: 8,

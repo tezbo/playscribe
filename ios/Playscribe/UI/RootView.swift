@@ -174,7 +174,7 @@ struct RootView: View {
                 if duo.pose == .book || (duo.pose == .flat && duo.isLandscape) { RightPagePanel(duo: duo) }
 
                 if splashVisible {
-                    SplashView(duo: duo) { splashVisible = false }
+                    SplashView(duo: duo, lit: BrandMark.isLit(totalUnread: model.totalUnread)) { splashVisible = false }
                         .transition(.opacity)
                         .zIndex(10)
                 }
@@ -274,8 +274,13 @@ struct RootView: View {
         // bug-064: in light mode the status bar is light over art and the player, dark over the cream page (StatusBarTone).
         .background(StatusBarToneAnchor().frame(width: 0, height: 0).accessibilityHidden(true))
         .onChange(of: model.player != nil || model.trailer != nil, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
-        // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player.
-        .environment(\.openURL, OpenURLAction { url in model.playVideoLink(url) ? .handled : .systemAction })
+        // s-07-in-app-browser (off until Iris signs the design): a web page in the system web view, in a sheet.
+        .sheet(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
+            InAppBrowserSheet(url: page.url).ignoresSafeArea()
+        }
+        // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player, and a web
+        // page opens in the in-app browser when that is on.
+        .environment(\.openURL, OpenURLAction { url in model.openLink(url) ? .handled : .systemAction })
     }
 }
 

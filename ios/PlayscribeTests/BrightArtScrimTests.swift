@@ -18,9 +18,8 @@ struct BrightArtScrimTests {
                 Color.clear.frame(width: block.width, height: block.height)
                     .brightArtScrim(0.75, fullBleed: fullBleed)
             }
-        let r = ImageRenderer(content: view)
-        // Drawn straight into a bitmap the test owns, twice; the two must match byte for byte.
-        let a = try Self.draw(r), b = try Self.draw(r)
+        // Drawn twice through PixelRender (its own bitmap, never `ImageRenderer.cgImage`); the two must match byte for byte.
+        let a = try Self.bitmap(try PixelRender.image(view)), b = try Self.bitmap(try PixelRender.image(view))
         #expect(a.width == Int(stage.width) && a.height == Int(stage.height) && b.width == a.width && b.height == a.height)
         let n = min(a.width * a.height, b.width * b.height) * 4
         let pa = UnsafeBufferPointer(start: a.data!.assumingMemoryBound(to: UInt8.self), count: n)
@@ -30,20 +29,15 @@ struct BrightArtScrimTests {
         return try #require(a.makeImage())
     }
 
-    /// Root cause of the intermittent CI failure: reads of `ImageRenderer.cgImage` are not repeatable. Run 44986945527
-    /// (and 44989305239): a patch averaged 59 (then 55) while all 15 of its pixels, read again, were 64. Run 44989259183
-    /// copied that image twice and the copies differed at every byte: the first draw of the renderer's image can come back
-    /// empty. So the view is rendered with `render(rasterizationScale:renderer:)` straight into our own context instead.
-    private static func draw(_ r: ImageRenderer<some View>) throws -> CGContext {
-        var out: CGContext?
-        r.render(rasterizationScale: 1) { size, render in
-            guard let ctx = CGContext(data: nil, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8,
-                                      bytesPerRow: Int(size.width) * 4, space: CGColorSpaceCreateDeviceRGB(),
-                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
-            render(ctx)
-            out = ctx
-        }
-        return try #require(out)
+    /// Root cause of an earlier intermittent failure: reads of `ImageRenderer.cgImage` are not repeatable (runs 44986945527,
+    /// 44989305239, 44989259183), so PixelRender draws into its own context. Copied here into a fresh context to compare bytes.
+    private static func bitmap(_ cg: CGImage) throws -> CGContext {
+        let ctx = try #require(CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: cg.width * 4,
+                                         space: CGColorSpaceCreateDeviceRGB(),
+                                         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        ctx.clear(CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        return ctx
     }
 
     /// Grey level 0...255 at a point in points (scale 1), from the top-left.
