@@ -111,7 +111,7 @@ struct GamePageColumn: View {
                 // A browsed game (Upcoming, PS Plus) gets its add control with the title.
                 if let g = model.game(gameID), model.entry(gameID) == nil {
                     Button("Add to library") { model.addGame(g, status: .watching) }
-                        .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeColor.onAccent).hitTarget()
+                        .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction).hitTarget()
                         .accessibilityIdentifier("addToLibrary")
                         .padding(.top, 5).padding(.bottom, -5)
                 }
