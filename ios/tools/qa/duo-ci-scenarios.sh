@@ -561,6 +561,24 @@ blankax5b) # blank release page in Closed landscape: standard size, other Minecr
   launch -qaRoute release/minecraft/minecraft@26.50 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 8; snap blankax5b mc2650-land-ax5
   launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL; sleep 8; snap blankax5b mc2660-land-ax3
   launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL; sleep 8; snap blankax5b mc2660-land-xxxl ;;
+tourgate-std|tourgate-ax5) # beta 7 gate: the real intro tour, Settings > Replay tour, then Next through all three steps, every pose
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
+  gate() { local name=$1; shift
+    launch -qaRoute settings $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    for i in 1 2 3 4 5 6; do tapId replayTour && break; sim-use swipe --from 233,500 --to 233,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    sleep 4; snap tourgate "$name-1"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3"; }
+  if [ "$s" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  gate "$z-closed-portrait"
+  TOURARGS="$TOURARGS -qaOrientation landscape" gate "$z-closed-landscape"
+  gate "$z-book" 90 landscape-left
+  gate "$z-open-landscape" 180 landscape-left
+  gate "$z-tabletop" 120 portrait
+  gate "$z-open-portrait" 180 portrait ;;
 updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
