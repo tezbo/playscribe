@@ -235,9 +235,9 @@ struct ReleaseBody: View {
                     }
                 }
             }
-            if !headerInPage, let minutes = r.readMinutes {
-                Text("\(minutes) min read").font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
-                    .accessibilityLabel("About \(minutes) minute\(minutes == 1 ? "" : "s") to read")
+            if !headerInPage, let read = r.readTimeLabel(ps5Page: ps5Page) {
+                Text(read.text).font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(read.spoken)
             }
             let keys = ps5Page ? r.ps5KeyChanges : (r.keyChanges ?? [])
             if !keys.isEmpty {
