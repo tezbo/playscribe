@@ -35,6 +35,8 @@ test('headlinesOf: quotes the most significant official item, never a greeting; 
   ])
   assert.equal(out.headline, 'Added Idus Knight and Heavy Knight as new starting classes')
   assert.deepEqual(out.keyChanges, ['Added Idus Knight and Heavy Knight as new starting classes', 'Fixed a crash when opening the map'])
+  const shop = headlinesOf([{ title: 'Changes', items: [item('- Lady Loki - Envious Emerald Bundle', 'new'), item('\u2022 Added a new ranked mode for solo players', 'new')] }])
+  assert.equal(shop.headline, 'Added a new ranked mode for solo players')
   assert.equal(titleSubtitle('Update 7.2: The Decimation'), 'The Decimation')
   assert.equal(titleSubtitle('Update 1.4'), null)
   assert.equal(headlinesOf([{ title: 'Changes', items: [item('Hi all', 'other')] }], 'Patch 2').headline, undefined)
