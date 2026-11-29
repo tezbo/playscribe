@@ -37,4 +37,17 @@ enum BuildChannel {
     }
 
     static func showsTeamAlerts(receiptName: String?) -> Bool { receiptName != "receipt" }
+
+    /// r070 check for beta 7 (Nadia, 29 Nov): the "Crash the app" test, so a tester with "Share with App Developers" off can see
+    /// whether MetricKit still delivers a report. TestFlight and development builds only, never the App Store, like Team alerts.
+    static var showsCrashTest: Bool {
+        if let forced = overrideIsDistribution { return !forced }
+        #if targetEnvironment(simulator)
+        return true
+        #else
+        return showsCrashTest(receiptName: Bundle.main.appStoreReceiptURL?.lastPathComponent)
+        #endif
+    }
+
+    static func showsCrashTest(receiptName: String?) -> Bool { receiptName != "receipt" }
 }
