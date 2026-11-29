@@ -179,8 +179,6 @@ struct RootView: View {
                 if duo.pose == .tabletop, let fold = duo.division { LowerHalfPanel(duo: duo, fold: fold) }
                 if duo.pose == .book, let fold = duo.division { BookPagePanel(duo: duo, fold: fold) }
                 if duo.pose == .book || (duo.pose == .flat && duo.isLandscape) { RightPagePanel(duo: duo) }
-                // s-07-in-app-browser, Book: the browser on the left page, 8 pt clear of the hinge (Iris and Quinn, 29 Nov).
-                if duo.pose == .book, let fold = duo.division { BookBrowserPanel(duo: duo, fold: fold) }
 
                 if splashVisible {
                     SplashView(duo: duo, lit: BrandMark.isLit(totalUnread: model.totalUnread)) { splashVisible = false }
@@ -189,13 +187,21 @@ struct RootView: View {
                 }
             }
             .animation(poseAnimation, value: duo.pose)
-            // s-07-in-app-browser (Iris, 29 Nov): Closed full screen, Open the system form sheet. Book is the panel above;
-            // Tabletop hands links to Safari. A pose change hides the one presenter and shows the next; only Done closes it.
+            // s-07-in-app-browser (Iris, 29 Nov): Closed full screen, Open the system form sheet, Book the same sheet sized to
+            // the left page, 8 pt clear of the hinge (Quinn on #694). Tabletop hands links to Safari. A pose change hides one
+            // presenter and shows the next; Done or a swipe down closes it.
             .fullScreenCover(item: browserBinding(.fullScreen, duo.pose)) { page in
                 InAppBrowserSheet(url: page.url) { model.browserPage = nil }.ignoresSafeArea()
             }
             .sheet(item: browserBinding(.formSheet, duo.pose)) { page in
                 InAppBrowserSheet(url: page.url) { model.browserPage = nil }.ignoresSafeArea()
+            }
+            .sheet(item: browserBinding(.leftPage, duo.pose)) { page in
+                let f = InAppBrowserPlacement.leftPageFrame(container: duo.size, division: duo.division ?? .zero)
+                InAppBrowserSheet(url: page.url) { model.browserPage = nil }
+                    .ignoresSafeArea()
+                    .frame(width: f.width, height: max(0, f.height - 2 * InAppBrowserPlacement.clearance))
+                    .presentationSizing(.fitted)
             }
             // More > Share (0.5.6 hotfix): half height, so in Tabletop the sheet stays in the lower half.
             .sheet(isPresented: Binding(get: { model.shareReleaseID != nil }, set: { if !$0 { model.shareReleaseID = nil } })) {

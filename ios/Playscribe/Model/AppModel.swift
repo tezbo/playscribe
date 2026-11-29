@@ -1228,7 +1228,11 @@ final class AppModel {
         // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page as a link row does: the in-app browser, or in Tabletop
         // the system (Safari), as the openURL action's .systemAction would.
         case "browser":
-            if let url = URL(string: "https://example.com/"), !openLink(url) { UIApplication.shared.open(url) }
+            // After the first layout, so the pose is the real one (at launch it still reads Closed, 43ae0a4).
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(3))
+                if let url = URL(string: "https://example.com/"), !openLink(url) { await UIApplication.shared.open(url) }
+            }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
