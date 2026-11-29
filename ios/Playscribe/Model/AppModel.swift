@@ -747,10 +747,7 @@ final class AppModel {
     @discardableResult
     func openLink(_ url: URL, inAppBrowser on: Bool = InAppBrowser.isOn) -> Bool {
         if playVideoLink(url) { return true }
-        // A system sheet already up (Settings, Add, a tag explainer, Keep current, Share) can't present a second one: those
-        // links keep going to Safari.
-        let sheetUp = addSheetOpen || settingsOpen || tagExplainer != nil || keepCurrentDetailsOpen || shareReleaseID != nil
-        guard !sheetUp, InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
+        guard InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
         browserPage = BrowserPage(url: url)
         return true
     }
@@ -1225,14 +1222,10 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
-        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page as a link row does: the in-app browser, or in Tabletop
-        // the system (Safari), as the openURL action's .systemAction would.
+        // QA (INTERNAL, s-07-in-app-browser): "browser" turns the in-app browser on and opens a page in it.
         case "browser":
-            // After the first layout, so the pose is the real one (at launch it still reads Closed, 43ae0a4).
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(3))
-                if let url = URL(string: "https://example.com/"), !openLink(url) { await UIApplication.shared.open(url) }
-            }
+            UserDefaults.standard.set(true, forKey: InAppBrowser.key)
+            if let url = URL(string: "https://example.com/") { openLink(url, inAppBrowser: true) }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
