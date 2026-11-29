@@ -530,7 +530,8 @@ readtime) # bug-083: Minecraft 26.60's read time says "in full" (625 items in cl
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
     launch -qaRoute gamepage/minecraft; sleep 12   # the live feed carries 26.60, not the bundled fixtures
-    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/minecraft@26.60"; sleep 4; state closed-$tag; snap readtime 1-closed-portrait-$tag
+    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/minecraft@26.60"; sleep 3
+    sim-use tap --label "Open" --device "$UDID" >/dev/null 2>&1; sleep 4   # SpringBoard asks "Open in Playscribe?" first state closed-$tag; snap readtime 1-closed-portrait-$tag
     [ $tag = ax5 ] && { sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 1b-closed-portrait-$tag-scrolled; }
     fold 90 landscape-left; sleep 5; state book-$tag; snap readtime 2-book-$tag
     [ $tag = ax5 ] && { sim-use swipe --from 780,600 --to 780,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 2b-book-$tag-scrolled; }
