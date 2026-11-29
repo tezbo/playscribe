@@ -31,7 +31,9 @@ test('static feed: index, per-game files, latest and review, stable across quiet
   // The shape floor: an index entry's updatedAt is never before SHAPE_STAMP (so a device re-reads the history once after a change of shape),
   // while the feed's own updatedAt stays the real newest data change.
   assert.ok(index.games.find((g: any) => g.id === 'wukong').updatedAt >= SHAPE_STAMP)
-  assert.ok(index.updatedAt < SHAPE_STAMP && read('latest.json').updatedAt < SHAPE_STAMP)
+  const realNewest = read('games/wukong.json').releases[0].updatedAt
+  assert.equal(index.updatedAt, realNewest)
+  assert.equal(read('latest.json').updatedAt, realNewest)
 
   const before = readFileSync(join(out, 'v1', 'index.json'), 'utf8')
   await runIngest(deps, { force: true })
