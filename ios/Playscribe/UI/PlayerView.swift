@@ -965,9 +965,17 @@ struct VideoUnavailable: View {
             }
         } actions: {
             if let url = URL(string: "https://www.youtube.com/watch?v=\(videoID)") {
-                Button("Open in YouTube") { UIApplication.shared.open(url) }
-                    .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction)
-                    .tappableFrame()
+                // bug-blocked-video-tap-targets (Iris, 27 Nov): the screen's only action, so a large prominent button in the action
+                // colour, at least 44 pt tall and growing with Dynamic Type; one line where it fits, whole words at AX sizes.
+                Button { UIApplication.shared.open(url) } label: {
+                    Text("Open in YouTube")
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .tint(PlayscribeRole.action).foregroundStyle(PlayscribeRole.onAction)
+                .tappableFrame()
             }
             if showsClose { Button("Close", action: onClose).hitTarget() }
         }
