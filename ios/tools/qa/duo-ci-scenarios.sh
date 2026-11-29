@@ -466,10 +466,9 @@ browser) # s-07-in-app-browser plumbing (off by default; -inAppBrowser YES): Com
     fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -inAppBrowser YES; sleep 4
     scroll_end 233,560 233,160 browser-$tag; tapRow; snap browser 1-closed-sheet-$tag
-    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -inAppBrowser YES; fold 180 landscape-left; sleep 4
-    scroll_end 700,560 700,160 browser-flat-$tag; tapRow; snap browser 2-flat-sheet-$tag
-    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -inAppBrowser YES; fold 90 landscape-left; sleep 4
-    scroll_end 700,560 700,160 browser-book-$tag; tapRow; snap browser 3-book-sheet-$tag
+    # Inner poses: fold first, then open the sheet with the route (the row tap found nothing on the inner display, 16a3791).
+    launch -qaRoute browser; fold 180 landscape-left; sleep 6; snap browser 2-flat-sheet-$tag
+    launch -qaRoute browser; fold 90 landscape-left; sleep 6; snap browser 3-book-sheet-$tag
   done
   # Off (the default): the same tap leaves the app for the system browser, as today.
   xcrun simctl ui "$UDID" content_size large
