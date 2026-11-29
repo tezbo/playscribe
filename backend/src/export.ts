@@ -16,10 +16,10 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 //   v1/review.json         open review items (public post links only)
 //   v1/plus.json           the hand-curated PS Plus monthly games (src/sources/plus.json)
 // Output is deterministic for the same data, so an unchanged run produces no commit.
-// The app re-reads a game's history only when its index entry's updatedAt moves. A change to how every release is written (27 Nov 2026: a headline and
+// The app re-reads a game's history only when its index entry's updatedAt moves. A change to how every release is written (27 Nov 2026, floor raised 29 Nov to the merge: a headline and
 // key changes added to each) moves nothing in the data, so every entry is floored at the moment of the change: each device re-reads its library games once.
 // A later real update is newer than the floor and wins. Raise it again for the next change of shape.
-export const SHAPE_STAMP = '2026-11-27T21:30:00.000Z'
+export const SHAPE_STAMP = '2026-11-29T04:00:00.000Z'
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
 
 /**
