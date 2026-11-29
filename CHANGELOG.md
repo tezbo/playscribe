@@ -8,12 +8,12 @@ so write it for testers. Release steps are in docs/release.md.
 Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes what you and our playtester found on beta 6, and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
 Your Duo checks for beta 7
-1. Closed, play a video full screen and wait for the controls to fade. Tap the black band above or below the picture: Exit comes back, and Exit takes you back to the video on the page.
-2. When a Playscribe notification arrives, tap it. A new update opens that update. "PS Plus games leaving soon" opens the Library at the PlayStation Plus card, showing the games that are leaving. Then unfold to Book: the card is still in view.
-3. Closed, open an update and scroll partway down. Unfold to Book, then to Open, then close again. The same update stays open at the same place each time.
+1. Closed, play a video full screen and wait for the controls to fade. Tap the picture or the black band: Exit comes back at the start of the bottom row, and Exit takes you back to the video on the page.
+2. When a Playscribe notification arrives, tap it. A new update opens that update. "PS Plus games leaving soon" opens the Library at the PlayStation Plus card, showing the games that are leaving.
+3. Closed, open an update and scroll partway down. Unfold to Book, then to Open, then close again. The same update stays open at the same place each time (the Library list lands on the same card or row).
 4. Closed, open any game. Its art runs all the way to the right edge, behind the side buttons, and the title sits clear of the art.
 5. Open Minecraft's newest update: it lists what changed. Across your games, no update says "Fixes and tuning" any more. An update with no notes shows its name only, with no made-up line under it.
-6. Open a game such as The Blood of Dawnwalker and go to Companion. It shows guide groups, Trophies and Maps links where a game has them, and a short Sources list at the end. The example bookmark entries are gone.
+6. Open a game such as The Blood of Dawnwalker and go to Companion. It shows guide groups and a short Sources list at the end. Trophies and Maps links will appear once a game has them. Example entries (and any you bookmarked) no longer show.
 
 Optional, if you have a minute
 7. In your iPhone's Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.
