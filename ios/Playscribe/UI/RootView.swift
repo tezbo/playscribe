@@ -152,6 +152,13 @@ struct RootView: View {
     @State private var named: [String: CGRect] = [:]
     @State private var tourLane: CGRect?
 
+    /// The in-app browser page for the presenter of `placement`, shown only while the pose calls for it. A pose change makes
+    /// the binding read nil without clearing the page, so the next pose's presenter shows it; a dismissal clears it.
+    private func browserBinding(_ placement: InAppBrowserPlacement, _ pose: Pose) -> Binding<BrowserPage?> {
+        Binding(get: { InAppBrowserPlacement.of(pose) == placement ? model.browserPage : nil },
+                set: { if $0 == nil, InAppBrowserPlacement.of(model.livePose) == placement { model.browserPage = nil } })
+    }
+
     var body: some View {
         DuoReader { duo in
             let _ = { model.livePose = duo.pose; model.liveRightPage = duo.pose == .book || (duo.pose == .flat && duo.isLandscape) }()
@@ -172,6 +179,8 @@ struct RootView: View {
                 if duo.pose == .tabletop, let fold = duo.division { LowerHalfPanel(duo: duo, fold: fold) }
                 if duo.pose == .book, let fold = duo.division { BookPagePanel(duo: duo, fold: fold) }
                 if duo.pose == .book || (duo.pose == .flat && duo.isLandscape) { RightPagePanel(duo: duo) }
+                // s-07-in-app-browser, Book: the browser on the left page, 8 pt clear of the hinge (Iris and Quinn, 29 Nov).
+                if duo.pose == .book, let fold = duo.division { BookBrowserPanel(duo: duo, fold: fold) }
 
                 if splashVisible {
                     SplashView(duo: duo, lit: BrandMark.isLit(totalUnread: model.totalUnread)) { splashVisible = false }
@@ -180,6 +189,14 @@ struct RootView: View {
                 }
             }
             .animation(poseAnimation, value: duo.pose)
+            // s-07-in-app-browser (Iris, 29 Nov): Closed full screen, Open the system form sheet. Book is the panel above;
+            // Tabletop hands links to Safari. A pose change hides the one presenter and shows the next; only Done closes it.
+            .fullScreenCover(item: browserBinding(.fullScreen, duo.pose)) { page in
+                InAppBrowserSheet(url: page.url) { model.browserPage = nil }.ignoresSafeArea()
+            }
+            .sheet(item: browserBinding(.formSheet, duo.pose)) { page in
+                InAppBrowserSheet(url: page.url) { model.browserPage = nil }.ignoresSafeArea()
+            }
             // More > Share (0.5.6 hotfix): half height, so in Tabletop the sheet stays in the lower half.
             .sheet(isPresented: Binding(get: { model.shareReleaseID != nil }, set: { if !$0 { model.shareReleaseID = nil } })) {
                 if let gameID = model.nav.gameID, let id = model.shareReleaseID, let r = model.release(gameID, id) {
@@ -274,10 +291,6 @@ struct RootView: View {
         // bug-064: in light mode the status bar is light over art and the player, dark over the cream page (StatusBarTone).
         .background(StatusBarToneAnchor().frame(width: 0, height: 0).accessibilityHidden(true))
         .onChange(of: model.player != nil || model.trailer != nil, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
-        // s-07-in-app-browser (off until Iris signs the design): a web page in the system web view, in a sheet.
-        .sheet(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
-            InAppBrowserSheet(url: page.url).ignoresSafeArea()
-        }
         // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player, and a web
         // page opens in the in-app browser when that is on.
         .environment(\.openURL, OpenURLAction { url in model.openLink(url) ? .handled : .systemAction })

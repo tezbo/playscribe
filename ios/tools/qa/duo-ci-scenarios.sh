@@ -457,23 +457,22 @@ companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Tr
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap companion 7-tabletop-$tag
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
-browser) # s-07-in-app-browser plumbing (off by default; -inAppBrowser YES): Companion's Map row opens the in-app sheet. Closed, Open, Book, std and AX5
-  tapRow() { local f; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Map on MapGenie' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')
-    local x y w h; read -r x y w h <<<"$f"; [ -n "${x:-}" ] || { echo "browser: Map row not found"; return; }
-    sim-use tap -x $(python3 -c "print(int($x+$w/2))") -y $(python3 -c "print(int($y+$h/2))") --device "$UDID" >/dev/null 2>&1; sleep 6; }
+browser) # s-07-in-app-browser (Iris, 29 Nov): Closed portrait and landscape full screen, Open form sheet, Book left page 8 pt clear of the
+  # hinge (frame dump), Tabletop hands the link to Safari. Standard and AX5. Each pose from a fresh launch.
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
     fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
-    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -inAppBrowser YES; sleep 4
-    scroll_end 233,560 233,160 browser-$tag; tapRow; snap browser 1-closed-sheet-$tag
-    # Inner poses: fold first, then open the sheet with the route (the row tap found nothing on the inner display, 16a3791).
-    launch -qaRoute browser; fold 180 landscape-left; sleep 6; snap browser 2-flat-sheet-$tag
-    launch -qaRoute browser; fold 90 landscape-left; sleep 6; snap browser 3-book-sheet-$tag
+    launch -qaRoute browser; sleep 6; snap browser 1-closed-$tag
+    fold 0 landscape-left; sleep 4; snap browser 2-closed-landscape-$tag
+    launch -qaRoute browser; fold 180 landscape-left; sleep 6; snap browser 3-open-$tag
+    launch -qaRoute browser; fold 90 landscape-left; sleep 6; snap browser 4-book-$tag
+    echo "browser book-$tag frame: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'inAppBrowser' | head -3)"
+    echo "browser book-$tag division: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'division|fold' | head -2)"
+    # Tabletop: fold first, then launch, so the route's link meets Tabletop and goes to Safari (not a page opened in Closed).
+    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 3
+    xcrun simctl launch "$UDID" $B -qaRoute browser >/dev/null; sleep 10; snap browser 5-tabletop-$tag
   done
-  # Off (the default): the same tap leaves the app for the system browser, as today.
-  xcrun simctl ui "$UDID" content_size large
-  launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; scroll_end 233,560 233,160 browser-off; tapRow; snap browser 4-closed-off
-  fold 0 portrait ;;
+  xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
 fsxctest) # bug-071: XCUITest taps (sim-use taps did not reach the bands after the turn): enter, band tap, Exit, in Closed
   # The landscape case runs on its own after a landscape fold: XCUIDevice's orientation alone left the Duo's cover display
   # portrait (run 46107453270).
