@@ -10,7 +10,9 @@ struct GameBasics: Codable, Hashable {
     var genres: [String]?
     var firstRelease: String?
     var videos: [Video]?
-    struct Links: Codable, Hashable { var official: URL?; var patchNotes: URL? }
+    /// `trophies` and `maps`: a trophy list and a map page a person opened and confirmed for this game (registry only, never
+    /// derived), for Companion's link rows. Absent for most games.
+    struct Links: Codable, Hashable { var official: URL?; var patchNotes: URL?; var trophies: URL? = nil; var maps: URL? = nil }
     var links: Links?
     struct Similar: Codable, Hashable { var igdbId: Int; var name: String; var coverId: String? }
     /// Up to 8 related games (feed `similar`); nil on older data.

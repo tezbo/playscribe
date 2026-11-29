@@ -9,6 +9,7 @@ import { join } from 'node:path'
 import { Igdb } from '../src/ingest/igdb.ts'
 import { similarOf, type SimilarGame } from '../src/similar.ts'
 import { isUrl } from '../src/contract.ts'
+import { mergeInfoLinks, type InfoLinks } from '../src/infoLinks.ts'
 import { registry, steamAppIdOf } from '../src/registry.ts'
 
 const { TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET } = process.env
@@ -27,8 +28,9 @@ export interface GameInfo {
   firstRelease?: string
   /** YouTube videos, launch trailer first, then other trailers, then the rest. */
   videos?: { youtubeId: string; name: string }[]
-  /** The game's official website, and the page its patch notes are posted on. Opened in the browser. */
-  links?: { official?: string; patchNotes?: string }
+  /** The game's official website, and the page its patch notes are posted on. Opened in the browser. Optional `trophies` and
+   * `maps` (registry only) feed Companion's link rows. */
+  links?: InfoLinks
   /** IGDB similar_games, at most 8, for the "Similar games" row. */
   similar?: SimilarGame[]
 }
@@ -36,7 +38,7 @@ export interface GameInfo {
 // Patch notes page: the registry's official PS5 news page (a web page, not a feed), else the game's Steam news.
 const steamNews = (id: number) => `https://store.steampowered.com/news/app/${id}`
 const registryNotes = new Map<number, string | null>()
-const registryLinks = new Map<number, { official?: string; patchNotes?: string }>()
+const registryLinks = new Map<number, InfoLinks>()
 for (const g of Object.values(registry.games)) {
   if (!g.igdbId) continue
   if (g.links) registryLinks.set(g.igdbId, g.links)
@@ -52,9 +54,7 @@ const linksOf = (g: any): GameInfo['links'] => {
   const official = sites.find((w) => (w.type ?? w.category) === 1 && isUrl(w.url))?.url
   const steamId = sites.map((w) => w.url?.match(/store\.steampowered\.com\/app\/(\d+)/)?.[1]).find((x) => x)
   const patchNotes = registryNotes.has(g.id) ? registryNotes.get(g.id) ?? undefined : steamId ? steamNews(Number(steamId)) : undefined
-  const pinned = registryLinks.get(g.id)
-  const merged = { official: pinned?.official ?? official, patchNotes: pinned?.patchNotes ?? patchNotes }
-  return merged.official || merged.patchNotes ? merged : undefined
+  return mergeInfoLinks(registryLinks.get(g.id), { official, patchNotes })
 }
 
 const videoRank = (name: string) => (/launch/i.test(name) ? 0 : /trailer/i.test(name) ? 1 : 2)
