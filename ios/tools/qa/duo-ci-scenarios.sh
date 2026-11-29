@@ -527,8 +527,9 @@ listplace) # polish-pose-change-scroll-anchor: the topmost update row survives C
   fold 120 portrait; sleep 3; state tabletop; snap listplace 4-tabletop
   fold 0 portrait; sleep 3; state closed-again; snap listplace 5-closed-again ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
-  launch -qaRoute plus-demo
-  sim-use swipe --from 233,560 --to 233,160 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
+  launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
+  for n in 1 2; do sim-use swipe --from 233,640 --to 233,140 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; sleep 2
   state closed; snap libplace 1-closed
   fold 90 landscape-left; sleep 3; state book; snap libplace 2-book
   fold 180 landscape-left; sleep 3; state open-landscape; snap libplace 3-open-landscape
