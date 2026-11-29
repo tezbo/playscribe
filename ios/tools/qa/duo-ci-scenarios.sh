@@ -545,7 +545,7 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
-tour) # bug-081, bug-082: tour step 2 (where the tabs are) and step 3 (spoiler switch on screen and ringed) in every pose, standard and AX5.
+tourplace) # bug-081, bug-082: tour step 2 (where the tabs are) and step 3 (spoiler switch on screen and ringed) in every pose, standard and AX5.
   # Step 3 is reached the way a player does: Next from step 2 opens the real spoiler update (advanceTour).
   tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
     local name=$1; shift
