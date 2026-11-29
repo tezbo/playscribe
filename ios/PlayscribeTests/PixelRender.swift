@@ -44,7 +44,9 @@ enum PixelRender {
         var out: CGContext?
         var drawn = CGSize.zero
         r.render(rasterizationScale: scale) { pointSize, render in
-            let w = Int((pointSize.width * scale).rounded()), h = Int((pointSize.height * scale).rounded())
+            // Whole pixels rounded up, as ImageRenderer's own image is: a 68.4 pt band is 69 rows. Rounding to 68 squeezed the
+            // band by 0.4 pt and MirrorPixelTests saw 6/255 steps in its gradient (#693, job 141241694237).
+            let w = Int((pointSize.width * scale).rounded(.up)), h = Int((pointSize.height * scale).rounded(.up))
             drawn = CGSize(width: w, height: h)
             guard w > 0, h > 0, let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
                                                     space: CGColorSpace(name: CGColorSpace.sRGB)!,
