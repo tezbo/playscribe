@@ -547,6 +547,15 @@ ps4row5) # #678 gate: the PS4 row on the update list and the release page, Close
   launch -qaRoute ps4-update/dawnwalker; sleep 4; snap ps4row5 1-closed-page; tapId BackButton; snap ps4row5 2-closed-list
   launch -qaRoute ps4-update/dawnwalker; fold 90 landscape-left; sleep 4; snap ps4row5 3-book-page
   launch -qaRoute gamepage/dawnwalker; fold 90 landscape-left; sleep 4; snap ps4row5 4-book-gamepage ;;
+blankax5) # Theo's finding: Minecraft release page blank at AX5 in Closed. Fresh launches (no Book step first), then Theo's Book-then-URL order
+  for pose in "-UIPreferredContentSizeCategoryName $AX5" "-qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5"; do
+    if echo "$pose" | grep -q landscape; then t=land; sw="340,420 340,200"; else t=port; sw="233,560 233,300"; fi
+    launch -qaRoute release/minecraft/minecraft@26.60 $pose; sleep 8; snap blankax5 mc-$t-8s
+    sim-use swipe --from ${sw% *} --to ${sw#* } --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap blankax5 mc-$t-scrolled
+    launch -qaRoute ps4-update/dawnwalker $pose; sleep 8; snap blankax5 dw-$t-8s
+  done
+  launch -qaRoute gamepage/minecraft -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 3; fold 0 portrait; sleep 2
+  xcrun simctl openurl "$UDID" "playscribe://release/minecraft/minecraft@26.60" >/dev/null 2>&1; sleep 8; snap blankax5 url-after-book-8s ;;
 updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
