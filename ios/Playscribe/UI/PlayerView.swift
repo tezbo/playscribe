@@ -955,6 +955,17 @@ struct VideoUnavailable: View {
     var onClose: () -> Void
     static func blocksEmbedding(_ code: Int?) -> Bool { code == 101 || code == 150 }
     var body: some View {
+        // At AX5 the reason and title fill the Closed cover and pushed Open in YouTube off the bottom (#688, 393daeb): the page
+        // scrolls when it doesn't fit, and is centred as before when it does.
+        GeometryReader { geo in
+            ScrollView {
+                content.frame(maxWidth: .infinity, minHeight: geo.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var content: some View {
         // Open in YouTube sits directly under the reason, not at the foot of the screen (Iris on #554).
         ContentUnavailableView {
             Label(Self.blocksEmbedding(code) ? "This video plays only on YouTube" : "This video can’t play here", systemImage: "play.slash")
@@ -971,7 +982,6 @@ struct VideoUnavailable: View {
                     Text("Open in YouTube")
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                        .frame(minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large)
                 .tint(PlayscribeRole.action).foregroundStyle(PlayscribeRole.onAction)
