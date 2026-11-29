@@ -31,9 +31,7 @@ struct MirrorPixelTests {
 
     /// One grey value per pixel row (0 to 255), down the middle column.
     private func column(_ view: some View) throws -> [Int] {
-        let renderer = ImageRenderer(content: view)
-        renderer.scale = 1
-        let image = try #require(renderer.cgImage, "the strip rendered")
+        let image = try PixelRender.image(view)
         let w = image.width, h = image.height
         let ctx = try #require(CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
                                          space: CGColorSpace(name: CGColorSpace.sRGB)!,
