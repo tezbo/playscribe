@@ -916,6 +916,12 @@ struct ContentsBody: View {
                         }
                         .tappableFrame()
                     }
+                    // The same switch as every other pose's page (D-6), in the lower half where it can be tapped; the tour's step 3
+                    // points at it here too (bug-082: Tabletop had none).
+                    if duo.pose == .tabletop, let r = model.readerRelease(gameID),
+                       r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
+                        SpoilerLine(gameID: gameID)
+                    }
                     if duo.pose == .tabletop, !tabletopNoNotes {
                         TabletopOutline(gameID: gameID)
                     }
