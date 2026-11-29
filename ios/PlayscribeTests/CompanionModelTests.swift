@@ -12,10 +12,10 @@ struct CompanionModelTests {
         BookEntry(id: id, gameID: "g", chapter: .world, section: section, title: "T \(id)", body: "B", spoiler: false, verification: verification)
     }
     private func groups(_ slots: [CompanionModel.Slot]) -> [CompanionModel.Group] {
-        slots.compactMap { if case .guide(let g) = $0 { g.group } else { nil } }
+        slots.compactMap { slot -> CompanionModel.Group? in if case .guide(let g) = slot { g.group } else { nil } }
     }
     private func sources(_ slots: [CompanionModel.Slot]) -> [String]? {
-        slots.compactMap { if case .sources(let s) = $0 { s } else { nil } }.first
+        slots.compactMap { slot -> [String]? in if case .sources(let s) = slot { s } else { nil } }.first
     }
 
     // MARK: Three real games
@@ -24,15 +24,17 @@ struct CompanionModelTests {
     func dawnwalkerBuildsGroupsInOrder() {
         let slots = CompanionModel.build(entries: entries("dawnwalker"), links: nil)
         #expect(groups(slots) == [.story, .characters, .places, .howToPlay])
-        #expect(slots.last.map { if case .sources = $0 { true } else { false } } == true)
-        #expect(!slots.contains { if case .trophies = $0 { true } else { false } })
-        #expect(!slots.contains { if case .maps = $0 { true } else { false } })
+        #expect(slots.last.map { slot -> Bool in if case .sources = slot { true } else { false } } == true)
+        #expect(!slots.contains { slot -> Bool in if case .trophies = slot { true } else { false } })
+        #expect(!slots.contains { slot -> Bool in if case .maps = slot { true } else { false } })
     }
 
     @Test("Dawnwalker: the illustrative entry never ships; every other entry does")
     func dawnwalkerDropsIllustrative() {
         let all = entries("dawnwalker")
-        let shown = CompanionModel.build(entries: all, links: nil).flatMap { if case .guide(let g) = $0 { g.entries } else { [] } }
+        let shown: [BookEntry] = CompanionModel.build(entries: all, links: nil).flatMap { slot -> [BookEntry] in
+            if case .guide(let g) = slot { g.entries } else { [] }
+        }
         #expect(all.contains { $0.verification == "illustrative" }, "book.json still carries the illustrative entry this guards")
         #expect(!shown.contains { $0.verification == "illustrative" })
         #expect(shown.count == all.filter { $0.verification != "illustrative" }.count)
