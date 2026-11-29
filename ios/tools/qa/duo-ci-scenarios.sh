@@ -438,6 +438,8 @@ blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTub
 companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Trophies and Maps rows, Sources footer), five poses, std and AX5
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    # A turn left over from Tabletop kept the cover in landscape (39d2937): rotate away and back first, as blocked does.
+    fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; snap companion 1-closed-$tag
     scroll_end 233,560 233,160 companion-$tag; snap companion 2-closed-end-$tag
     fold 0 landscape-left; sleep 3; snap companion 3-closed-landscape-$tag

@@ -27,6 +27,8 @@ struct EntriesChapter: View {
                 }
             }
         }
+        // Opened straight on Companion (a route, a bookmark), What's new never loaded the game's feed links.
+        .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
     }
 }
 
