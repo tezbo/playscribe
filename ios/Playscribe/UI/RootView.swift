@@ -187,21 +187,13 @@ struct RootView: View {
                 }
             }
             .animation(poseAnimation, value: duo.pose)
-            // s-07-in-app-browser (Iris, 29 Nov): Closed full screen, Open the system form sheet, Book the same sheet sized to
-            // the left page, 8 pt clear of the hinge (Quinn on #694). Tabletop hands links to Safari. A pose change hides one
-            // presenter and shows the next; Done or a swipe down closes it.
+            // s-07-in-app-browser (Iris, 29 Nov): Closed full screen, Open the system form sheet; Book and Tabletop hand links
+            // to Safari. A pose change hides one presenter and shows the next; Done or a swipe down closes it.
             .fullScreenCover(item: browserBinding(.fullScreen, duo.pose)) { page in
                 InAppBrowserSheet(url: page.url) { model.browserPage = nil }.ignoresSafeArea()
             }
             .sheet(item: browserBinding(.formSheet, duo.pose)) { page in
                 InAppBrowserSheet(url: page.url) { model.browserPage = nil }.ignoresSafeArea()
-            }
-            .sheet(item: browserBinding(.leftPage, duo.pose)) { page in
-                let f = InAppBrowserPlacement.leftPageFrame(container: duo.size, division: duo.division ?? .zero)
-                InAppBrowserSheet(url: page.url) { model.browserPage = nil }
-                    .ignoresSafeArea()
-                    .frame(width: f.width, height: max(0, f.height - 2 * InAppBrowserPlacement.clearance))
-                    .presentationSizing(.fitted)
             }
             // More > Share (0.5.6 hotfix): half height, so in Tabletop the sheet stays in the lower half.
             .sheet(isPresented: Binding(get: { model.shareReleaseID != nil }, set: { if !$0 { model.shareReleaseID = nil } })) {

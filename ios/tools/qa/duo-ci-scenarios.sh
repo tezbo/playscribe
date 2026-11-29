@@ -457,17 +457,16 @@ companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Tr
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap companion 7-tabletop-$tag
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
-browser) # s-07-in-app-browser (Iris, 29 Nov): Closed portrait and landscape full screen, Open form sheet, Book left page 8 pt clear of the
-  # hinge (frame dump), Tabletop hands the link to Safari. Standard and AX5. Each pose from a fresh launch.
+browser) # s-07-in-app-browser (Iris, 29 Nov): Closed portrait and landscape full screen, Open form sheet; Book and Tabletop hand the
+  # link to Safari. Standard and AX5. Each pose from a fresh launch.
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
     fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
     launch -qaRoute browser; sleep 6; snap browser 1-closed-$tag
     fold 0 landscape-left; sleep 4; snap browser 2-closed-landscape-$tag
     launch -qaRoute browser; fold 180 landscape-left; sleep 6; snap browser 3-open-$tag
-    launch -qaRoute browser; fold 90 landscape-left; sleep 6; snap browser 4-book-$tag
-    echo "browser book-$tag frame: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'inAppBrowser' | head -3)"
-    echo "browser book-$tag division: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'division|fold' | head -2)"
+    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 90 landscape-left; sleep 3
+    xcrun simctl launch "$UDID" $B -qaRoute browser >/dev/null; sleep 10; snap browser 4-book-$tag
     # Tabletop: fold first, then launch, so the route's link meets Tabletop and goes to Safari (not a page opened in Closed).
     xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 3
     xcrun simctl launch "$UDID" $B -qaRoute browser >/dev/null; sleep 10; snap browser 5-tabletop-$tag
