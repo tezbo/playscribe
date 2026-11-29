@@ -556,6 +556,11 @@ blankax5) # Theo's finding: Minecraft release page blank at AX5 in Closed. Fresh
   done
   launch -qaRoute gamepage/minecraft -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 3; fold 0 portrait; sleep 2
   xcrun simctl openurl "$UDID" "playscribe://release/minecraft/minecraft@26.60" >/dev/null 2>&1; sleep 8; snap blankax5 url-after-book-8s ;;
+blankax5b) # blank release page in Closed landscape: standard size, other Minecraft releases, AX3
+  launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape; sleep 8; snap blankax5b mc2660-land-std
+  launch -qaRoute release/minecraft/minecraft@26.50 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 8; snap blankax5b mc2650-land-ax5
+  launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL; sleep 8; snap blankax5b mc2660-land-ax3
+  launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL; sleep 8; snap blankax5b mc2660-land-xxxl ;;
 updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
