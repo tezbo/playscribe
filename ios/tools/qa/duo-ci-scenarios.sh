@@ -525,6 +525,12 @@ ps4row2) # #678: Back from the PS4 update lands on the game's update list at the
     launch -qaRoute ps4-update/dawnwalker $pose; sleep 4; tapId BackButton; snap ps4row2 list-top-$t
   done
   launch -qaRoute ps4-update/dawnwalker -qaAppearance dark; sleep 4; tapId BackButton; snap ps4row2 list-top-dark ;;
+ps4row3) # #678 AX5: the PS4 row and the next rows scrolled into view, Closed portrait and landscape (needs app_ref = claude/copy-year-ps4)
+  for pose in "-UIPreferredContentSizeCategoryName $AX5" "-qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5"; do
+    if echo "$pose" | grep -q landscape; then t=land; sw="340,420 340,150"; else t=port; sw="233,560 233,200"; fi
+    launch -qaRoute gamepage/dawnwalker $pose; sleep 4
+    for n in 1 2 3; do sim-use swipe --from ${sw% *} --to ${sw#* } --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ps4row3 ax5-$t-swipe$n; done
+  done ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait
