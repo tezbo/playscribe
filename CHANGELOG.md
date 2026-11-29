@@ -5,18 +5,18 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.6.0 candidate
 
-Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 6 fixes what you found on beta 5 and what our own Duo testing caught: bigger full-screen video, games opening on their newest update, Back in landscape, the PS Plus card and the largest text sizes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes what you and our playtester found on beta 6, and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for beta 6
-1. Full-screen video: play an update video or a trailer and tap full screen, Closed, Open and in Book. The picture is as big as the screen allows, with our controls (Exit, play, skip 10 seconds and the timeline) in the black bands, never on the picture. From portrait, full screen turns the picture to landscape for you, so turn the phone on its side, and Exit turns it back. The video keeps playing through both.
-2. Open a game with more than one update, like Control Resonant, and go to its Gallery. Close Playscribe fully and open it again. Open the same game: it shows its newest update, not the Gallery.
-3. Open a game, then unfold to Book and to Open landscape. The Back button at the top of the rail on the right shows its arrow, and with VoiceOver on it says “Back”.
-4. Scroll to the PlayStation Plus card at the end of the Library. Every game in it opens its page, including one without a cover, and the covers fill the row with no empty gaps.
+Your Duo checks for beta 7
+1. Closed, play a video full screen and wait for the controls to fade. Tap the black band above or below the picture: Exit comes back, and Exit takes you back to the video on the page.
+2. When a Playscribe notification arrives, tap it. A new update opens that update. "PS Plus games leaving soon" opens the Library at the PlayStation Plus card, showing the games that are leaving. Then unfold to Book: the card is still in view.
+3. Closed, open an update and scroll partway down. Unfold to Book, then to Open, then close again. The same update stays open at the same place each time.
+4. Closed, open any game. Its art runs all the way to the right edge, behind the side buttons, and the title sits clear of the art.
+5. Open Minecraft's newest update: it lists what changed. Across your games, no update says "Fixes and tuning" any more. An update with no notes shows its name only, with no made-up line under it.
+6. Open a game such as The Blood of Dawnwalker and go to Companion. It shows guide groups, Trophies and Maps links where a game has them, and a short Sources list at the end. The example bookmark entries are gone.
 
-Also check, at the largest text size (your phone’s Settings, Accessibility, Display & Text Size, Larger Text: turn on Larger Accessibility Sizes and drag the slider to the far right)
-5. Closed landscape: the Library shows games first, with the filter chips after them, and Playing and Upcoming are two large chips you can read.
-6. The deck card leads with the patch name, and the page dots sit below the card and never cover its text.
-7. On a game, tap the game controller button, then Status. The current choice has a tick before its name.
+Optional, if you have a minute
+7. In your iPhone's Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
