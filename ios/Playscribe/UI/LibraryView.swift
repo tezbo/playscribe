@@ -293,8 +293,7 @@ struct LibraryShelf: View {
     @State private var insetTop: CGFloat = 0
     private final class PlaceBox { var settling = false }
     @State private var placeBox = PlaceBox()
-    /// Kept in the model, not this view: Tabletop and the other poses are different view trees, so local state would not cross.
-    private static let placeKey = "library-place"
+    // The place is kept in `model.libraryPlace`, not here: Tabletop and the other poses are different view trees, so local state would not cross.
     /// Where the page is scrolled to is `model.nav.anchors["library"]`, as on main: the scroll position is bound to the model so Back from a game
     /// lands where it was (a local holder drifted 8 to 118 pt on Back, Mac 45983f0). `setAnchor` is the code's own move.
     private func setAnchor(_ id: String?) { model.libraryAnchor = id }
@@ -680,15 +679,22 @@ struct LibraryShelf: View {
         }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
         .task(id: poseKey) {
-            guard !model.plusCardFocus, let place = ReadingPlace.parseRowPlace(model.nav.anchors[Self.placeKey]) else { return }
+            // Only when the page was read in another pose: the first appearance, Back from a game and the QA routes keep the exact
+            // `scrollPosition` anchor the page already has.
+            guard !model.plusCardFocus, let place = AppModel.placeToRestore(model.libraryPlace, poseKey: poseKey) else {
+                if var saved = model.libraryPlace, saved.poseKey != poseKey { saved.poseKey = poseKey; model.libraryPlace = saved }
+                return
+            }
             placeBox.settling = true
             defer { placeBox.settling = false }
             for wait in [150, 350, 600] {   // the page settles over the first moments of the new pose
                 try? await Task.sleep(for: .milliseconds(wait))
                 if Task.isCancelled { return }
+                // The top of that card or row: `place.within` (how far into it) is kept for a later exact restore, not used here.
                 proxy.scrollTo(place.id, anchor: .top)
             }
             try? await Task.sleep(for: .milliseconds(300))
+            model.libraryPlace = .init(place: place, poseKey: poseKey)
         }
         }
         // Terry, 8 Nov: no way to put the keyboard away. Scrolling dismisses it, and so does a tap outside the field.
@@ -698,8 +704,8 @@ struct LibraryShelf: View {
             guard phase == .idle, !placeBox.settling else { return }
             // Back at the very top clears the place only when the reader scrolled there; a rebuilt page that came up at the top does not.
             let place = ReadingPlace.topmost(marks.tops, slack: insetTop + 1)
-            if let place { model.nav.anchors[Self.placeKey] = "row:\(place.id)@\(place.within)" }
-            else if old == .interacting || old == .decelerating { model.nav.anchors[Self.placeKey] = nil }
+            if let place { model.libraryPlace = .init(place: place, poseKey: poseKey) }
+            else if old == .interacting || old == .decelerating { model.libraryPlace = nil }
         }
         .environment(\.readingMarks, marks)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }

@@ -233,6 +233,19 @@ final class AppModel {
         }
     }
     private var libraryAnchorLive: String?
+
+    /// The Library's reading place through a pose change (bug-075 ac_scroll): the card or tile row at the top, how far into it, and the
+    /// `poseKey` it was read in. Memory only and not observed: a write per scroll settle into `data` rewrote the file and redrew every
+    /// `data` reader (r054, bug-056), and a saved place would otherwise come back on a cold launch. The model is shared by every view
+    /// tree, so it crosses Tabletop's.
+    struct LibraryPlace: Equatable { var place: ReadingPlace.RowPlace; var poseKey: String }
+    @ObservationIgnored var libraryPlace: LibraryPlace?
+
+    /// What a pose change does with the saved place: the row to return to, only when the page was read in another pose.
+    static func placeToRestore(_ saved: LibraryPlace?, poseKey: String) -> ReadingPlace.RowPlace? {
+        guard let saved, saved.poseKey != poseKey else { return nil }
+        return saved.place
+    }
     var toast: Toast?
     /// Height the pill and toasts take at the bottom of the screen (0 when none): the Library reserves it as a bottom inset.
     var messageInset: CGFloat = 0

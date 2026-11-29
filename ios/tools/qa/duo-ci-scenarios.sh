@@ -533,7 +533,17 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
   fold 90 landscape-left; sleep 3; state book; snap libplace 2-book
   fold 180 landscape-left; sleep 3; state open-landscape; snap libplace 3-open-landscape
   fold 120 portrait; sleep 3; state tabletop; snap libplace 4-tabletop
-  fold 0 portrait; sleep 3; state closed-again; snap libplace 5-closed-again ;;
+  fold 0 portrait; sleep 3; state closed-again; snap libplace 5-closed-again
+  # Theo's review of #696: Back from a game in the same pose lands on the same tile, not the card top (no restore without a pose change)
+  launch -qaRoute plus-demo
+  sim-use swipe --from 233,560 --to 233,300 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  state before-open; snap libplace 6-before-open
+  f=$(sim-use ui --device "$UDID" 2>/dev/null | grep 'The Blood of Dawnwalker, last' | head -1 | grep -o '([0-9.,]* [0-9.x]*)' | tr -d '()')
+  if [ -n "$f" ]; then x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; snap libplace 7-game-opened
+    sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
+  else echo "no Dawnwalker tile on screen after the scroll"; fi
+  state after-back; snap libplace 8-after-back ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!
