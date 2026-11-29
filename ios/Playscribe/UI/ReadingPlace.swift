@@ -28,6 +28,13 @@ enum ReadingPlace {
     struct RowPlace: Equatable { var id: String; var within: Int }
     static let rowPrefix = "row-"
 
+    /// The lowest mark whose top is at or above the top of the view, and how far into it the reader is; nil above the first mark.
+    /// Any mark: the Library keeps its place through a pose change by the card or tile row it was reading (bug-075 ac_scroll).
+    static func topmost(_ tops: [String: CGFloat], slack: CGFloat = 1) -> RowPlace? {
+        guard let id = current(tops, slack: slack), let top = tops[id] else { return nil }
+        return RowPlace(id: id, within: max(0, Int((slack - top).rounded())))
+    }
+
     /// "row:<row id>@<points into it>" for the lowest row whose top is at or above the top of the view; nil above the first row.
     static func rowPlace(_ tops: [String: CGFloat], slack: CGFloat = 1) -> String? {
         let rows = tops.filter { $0.key.hasPrefix(rowPrefix) }

@@ -48,4 +48,21 @@ struct ReadingPlaceTests {
         #expect(ReadingPlace.parseRowPlace("row:row-x@-3") == ReadingPlace.RowPlace(id: "row-x", within: 0))
         #expect(ReadingPlace.parseRowPlace("row:row-x@") == nil)
     }
+
+    /// bug-075 ac_scroll: the Library's place is the card or tile row at the top, any mark, and the distance into it.
+    @Test func topmostIsAnyMarkAndTheDistanceIntoIt() {
+        let tops: [String: CGFloat] = ["card-catchup": -420, "plusCard": -12, "lib-a": 300, "library-search": -700]
+        let place = ReadingPlace.topmost(tops, slack: 1)
+        #expect(place == ReadingPlace.RowPlace(id: "plusCard", within: 13))
+        #expect(ReadingPlace.topmost(["lib-a": 40, "plusCard": 900], slack: 1) == nil)
+    }
+
+    /// Theo's review of #696: the first appearance, Back and a relaunch (same pose key) keep their own anchor; only a pose change restores.
+    @MainActor @Test func libraryPlaceRestoresOnlyWhenThePoseChanged() {
+        let place = ReadingPlace.RowPlace(id: "plusCard", within: 12)
+        let saved = AppModel.LibraryPlace(place: place, poseKey: "closed-0-0-402")
+        #expect(AppModel.placeToRestore(saved, poseKey: "closed-0-0-402") == nil)
+        #expect(AppModel.placeToRestore(saved, poseKey: "book-470-0-956") == place)
+        #expect(AppModel.placeToRestore(nil, poseKey: "book-470-0-956") == nil)
+    }
 }

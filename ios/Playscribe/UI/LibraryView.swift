@@ -187,7 +187,7 @@ struct LibraryShelf: View {
     private func pageGrid(_ rows: [AppModel.LibraryRow], fit: (count: Int, size: CGFloat)) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(fit.size), spacing: Self.tileGap, alignment: .top), count: fit.count),
                   alignment: .leading, spacing: 10) {
-            ForEach(rows) { row in GameTile(row: row, size: fit.size).id("lib-\(row.id)") }
+            ForEach(rows) { row in GameTile(row: row, size: fit.size).readingMark("lib-\(row.id)") }
         }
         .padding(.top, 2)
     }
@@ -265,12 +265,19 @@ struct LibraryShelf: View {
             if model.showsNotificationCard, !all.isEmpty {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
+                    .readingMark("card-notify")   // inside the `if`: no gap when absent
             }
             // N-9: one ask per screen. Shows only once the alerts card has been answered, on a later Library appearance (Iris).
             // Book and Tabletop place it higher up (keepCurrentAsk); Closed and Open keep it here.
             if model.showsKeepCurrentCard && duo.pose != .book && duo.pose != .tabletop { KeepCurrentCard() }
             CatchUpCard()
-            PlusCard().id("plusCard")
+            // A mark on a card that renders nothing still takes a stack gap (screen diffs: libraryCards 14 pt taller, no pixel change),
+            // so the mark goes on only while the card shows; the plain id stays for the notification scroll.
+            if PlusLogic.visibleMonth(PlusStore.shared.months, cardOff: model.plusCardForced ? nil : model.data.plusCardOff) != nil {
+                PlusCard().readingMark("plusCard")
+            } else {
+                PlusCard().id("plusCard")
+            }
         }
         // Never wider than the column it sits in (Iris: the card ran past the left page's search field in Book).
         .frame(maxWidth: pageWidth, alignment: .leading)
@@ -284,6 +291,15 @@ struct LibraryShelf: View {
     /// whole body twice a swipe, 40 runs in 20 swipes (Mac profile of #513, bug-056). Only the Task closures below read it.
     private final class ScrollFlags { var interacting = false }
     @State private var scrollFlags = ScrollFlags()
+    /// bug-075 ac_scroll: the Library keeps its place through a pose change. The card or tile row at the top of the page and the
+    /// distance into it are saved each time scrolling settles, and the page returns to that card or row after the pose rebuilds it
+    /// (a rebuilt page lost its anchor and came up at the top: the PS Plus card a notification had just scrolled to went with it).
+    /// Plain reference boxes, not observed state, as in ReadingPlace.
+    @State private var marks = ReadingPlace.Marks()
+    @State private var insetTop: CGFloat = 0
+    private final class PlaceBox { var settling = false }
+    @State private var placeBox = PlaceBox()
+    // The place is kept in `model.libraryPlace`, not here: Tabletop and the other poses are different view trees, so local state would not cross.
     /// Where the page is scrolled to is `model.nav.anchors["library"]`, as on main: the scroll position is bound to the model so Back from a game
     /// lands where it was (a local holder drifted 8 to 118 pt on Back, Mac 45983f0). `setAnchor` is the code's own move.
     private func setAnchor(_ id: String?) { model.libraryAnchor = id }
@@ -356,7 +372,7 @@ struct LibraryShelf: View {
                     .frame(maxWidth: LibraryControl.maxWidth, alignment: .leading)
                     .tappableFrame()
                     .padding(.top, 4)
-                    .id("library-search")
+                    .readingMark("library-search")
                     // The keyboard covers a field that sits low on the page (Open portrait: below the cards, half hidden at the
                     // keyboard's top edge, Mac 018b515). Bring it into view once the keyboard is up: to the top where results follow it,
                     // to the bottom edge where it is the last block (tiles-first portrait).
@@ -580,19 +596,19 @@ struct LibraryShelf: View {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
                 if layout == .list {
-                    ForEach(rows) { row in GameRow(row: row).id("lib-\(row.id)") }
+                    ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
                     EmptyView()   // the two page grids above carry the tiles
                 } else if duo.pose == .flat && duo.isLandscape {
                     FlowLayout(spacing: 10) {
-                        ForEach(rows) { row in GameTile(row: row, size: tileSize).id("lib-\(row.id)") }
+                        ForEach(rows) { row in GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
                     }
                     .namedFrame("libraryGames")
                 } else {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(cells(rows), id: \.id) { cell in
                             if let row = cell.row {
-                                GameTile(row: row, size: duo.pose == .closed ? nil : tileSize).id("lib-\(row.id)")
+                                GameTile(row: row, size: duo.pose == .closed ? nil : tileSize).readingMark("lib-\(row.id)")
                             } else {
                                 Color.clear.frame(height: 1).accessibilityHidden(true)
                             }
@@ -667,10 +683,38 @@ struct LibraryShelf: View {
             }
             model.plusCardFocus = false
         }
+        // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
+        .task(id: poseKey) {
+            // Only when the page was read in another pose: the first appearance, Back from a game and the QA routes keep the exact
+            // `scrollPosition` anchor the page already has.
+            guard !model.plusCardFocus, let place = AppModel.placeToRestore(model.libraryPlace, poseKey: poseKey) else {
+                if var saved = model.libraryPlace, saved.poseKey != poseKey { saved.poseKey = poseKey; model.libraryPlace = saved }
+                return
+            }
+            placeBox.settling = true
+            defer { placeBox.settling = false }
+            for wait in [150, 350, 600] {   // the page settles over the first moments of the new pose
+                try? await Task.sleep(for: .milliseconds(wait))
+                if Task.isCancelled { return }
+                // The top of that card or row: `place.within` (how far into it) is kept for a later exact restore, not used here.
+                proxy.scrollTo(place.id, anchor: .top)
+            }
+            try? await Task.sleep(for: .milliseconds(300))
+            model.libraryPlace = .init(place: place, poseKey: poseKey)
+        }
         }
         // Terry, 8 Nov: no way to put the keyboard away. Scrolling dismisses it, and so does a tap outside the field.
         .dismissesKeyboardOnOutsideTap()
-        .onScrollPhaseChange { _, phase in scrollFlags.interacting = (phase == .interacting) }
+        .onScrollPhaseChange { old, phase in
+            scrollFlags.interacting = (phase == .interacting)
+            guard phase == .idle, !placeBox.settling else { return }
+            // Back at the very top clears the place only when the reader scrolled there; a rebuilt page that came up at the top does not.
+            let place = ReadingPlace.topmost(marks.tops, slack: insetTop + 1)
+            if let place { model.libraryPlace = .init(place: place, poseKey: poseKey) }
+            else if old == .interacting || old == .decelerating { model.libraryPlace = nil }
+        }
+        .environment(\.readingMarks, marks)
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
         .scrollPosition(id: Binding(get: { model.libraryAnchor }, set: { model.libraryAnchor = $0 }),
