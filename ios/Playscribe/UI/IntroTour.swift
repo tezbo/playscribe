@@ -66,7 +66,7 @@ enum TourCopy {
 // MARK: - Where the tabs are
 
 /// The safe-area insets the tab content sees. The system tab bar adds its height to the bottom when it runs along the bottom.
-struct TabBarInsets: Equatable { var bottom: CGFloat; var leading: CGFloat; var trailing: CGFloat }
+nonisolated struct TabBarInsets: Equatable, Sendable { var bottom: CGFloat; var leading: CGFloat; var trailing: CGFloat }
 
 extension View {
     /// Reports the tab content's safe-area insets to the model so the tour can say where the tabs are (bug-081). Put it behind the
