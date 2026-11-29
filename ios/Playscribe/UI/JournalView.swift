@@ -646,7 +646,7 @@ enum LinkHost {
         "activision": "Activision", "2k": "2K", "warhorsestudios": "Warhorse Studios", "konami": "Konami",
         "pushsquare": "Push Square", "playstationlifestyle": "PlayStation LifeStyle",
         // Companion Trophies and Maps link rows (companion-scaffold): only hand-checked pages from the registry.
-        "playstationtrophies": "PlayStationTrophies", "exophase": "Exophase", "psnprofiles": "PSNProfiles",
+        "playstationtrophies": "PlayStation Trophies", "exophase": "Exophase", "psnprofiles": "PSNProfiles",
         "truetrophies": "TrueTrophies", "mapgenie": "MapGenie", "fextralife": "Fextralife"
     ]
     static let unknown = "the developer’s site"

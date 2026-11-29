@@ -56,8 +56,8 @@ struct CompanionModelTests {
         let slots = CompanionModel.build(entries: entries("astro-bot"), links: links)
         #expect(slots.count == 2)
         guard case .trophies(.link(let row)) = slots[0] else { Issue.record("Trophies first: \(slots)"); return }
-        #expect(row.title == "Trophies on PlayStationTrophies")
-        #expect(sources(slots) == ["PlayStationTrophies"])
+        #expect(row.title == "Trophies on PlayStation Trophies")
+        #expect(sources(slots) == ["PlayStation Trophies"])
     }
 
     // MARK: Order and empty slots

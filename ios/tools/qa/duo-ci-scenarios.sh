@@ -443,10 +443,11 @@ companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Tr
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; snap companion 1-closed-$tag
     scroll_end 233,560 233,160 companion-$tag; snap companion 2-closed-end-$tag
     fold 0 landscape-left; sleep 3; snap companion 3-closed-landscape-$tag
-    fold 180 landscape-left; sleep 3; snap companion 4-flat-$tag
-    fold 90 landscape-left; sleep 3; snap companion 5-book-$tag
+    # Each inner pose from a fresh launch: at AX5 a chain of folds left the sim in the wrong display (31da38a).
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 180 landscape-left; sleep 4; snap companion 4-flat-$tag
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 4; snap companion 5-book-$tag
     scroll_end 700,560 700,160 companion-book-$tag; snap companion 6-book-end-$tag
-    fold 90 portrait; sleep 3; snap companion 7-tabletop-$tag
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap companion 7-tabletop-$tag
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
 fsxctest) # bug-071: XCUITest taps (sim-use taps did not reach the bands after the turn): enter, band tap, Exit, in Closed

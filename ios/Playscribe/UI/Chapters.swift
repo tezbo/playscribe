@@ -15,16 +15,21 @@ struct EntriesChapter: View {
         return VStack(alignment: .leading, spacing: 14) {
             if duo.pose != .tabletop { CompanionFilter(gameID: gameID) }
             ForEach(slots, id: \.self) { slot in
-                switch slot {
-                case .guide(let g):
+                if case .guide(let g) = slot {
                     SectionHeader(title: g.group.title).id("sec-\(g.group.rawValue)")
                     ForEach(g.entries) { EntryCard(entry: $0).id("entry-\($0.id)") }
-                case .trophies, .maps:
-                    // Tabletop: the standing half is view only (G-4), so these rows are in the lower half (CompanionLinkRows).
-                    if duo.pose != .tabletop { CompanionLinkRow(slot: slot) }
-                case .sources(let names):
-                    CompanionSourcesFooter(names: names)
                 }
+            }
+            // Trophies and Maps as one pair, 4 pt apart, each row 44 pt (Iris, #690). Tabletop: the standing half is view only
+            // (G-4), so these rows are in the lower half instead (CompanionLinkRows).
+            let rows = slots.filter { if case .guide = $0 { false } else if case .sources = $0 { false } else { true } }
+            if duo.pose != .tabletop, !rows.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(rows, id: \.self) { CompanionLinkRow(slot: $0) }
+                }
+            }
+            ForEach(slots, id: \.self) { slot in
+                if case .sources(let names) = slot { CompanionSourcesFooter(names: names) }
             }
         }
         // Opened straight on Companion (a route, a bookmark), What's new never loaded the game's feed links.
@@ -32,7 +37,7 @@ struct EntriesChapter: View {
     }
 }
 
-/// companion-scaffold: a Trophies or Maps row, named by the destination's brand ("Trophies on PlayStationTrophies"), never an
+/// companion-scaffold: a Trophies or Maps row, named by the destination's brand ("Trophies on PlayStation Trophies"), never an
 /// address (V-3 link-row exception). Our own list or map (tier 1) has no source yet, so it is not drawn.
 struct CompanionLinkRow: View {
     var slot: CompanionModel.Slot
@@ -60,7 +65,11 @@ struct CompanionLinkRow: View {
         }
     }
 
-    private var identifier: String { if case .trophies = slot { "companionTrophies" } else { "companionMaps" } }
+    private var identifier: String { slot.isTrophies ? "companionTrophies" : "companionMaps" }
+}
+
+extension CompanionModel.Slot {
+    var isTrophies: Bool { if case .trophies = self { true } else { false } }
 }
 
 /// Tabletop's lower half, under the section bar: Companion's Trophies and Maps rows, which can't sit on the view-only stage.
@@ -70,7 +79,9 @@ struct CompanionLinkRows: View {
 
     var body: some View {
         if model.section(gameID) == .companion {
-            ForEach(model.companionLinkSlots(gameID), id: \.self) { CompanionLinkRow(slot: $0) }
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(model.companionLinkSlots(gameID), id: \.self) { CompanionLinkRow(slot: $0) }
+            }
         }
     }
 }
@@ -83,9 +94,10 @@ struct CompanionSourcesFooter: View {
         if !names.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Sources").font(PlayscribeFont.footnote.weight(.semibold))
-                Text(names.joined(separator: ", "))
-                    .font(PlayscribeFont.footnote)
-                    .fixedSize(horizontal: false, vertical: true)
+                // One per line (Quinn and Iris, #690): a comma run let a long brand split mid-word at AX5.
+                ForEach(names, id: \.self) { name in
+                    Text(name).font(PlayscribeFont.footnote).fixedSize(horizontal: false, vertical: true)
+                }
             }
             .foregroundStyle(PlayscribeRole.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
