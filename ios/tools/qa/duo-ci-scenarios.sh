@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked fsxctest
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify fsxctest
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -185,6 +185,23 @@ switchax) # bug-playing-upcoming-switch-ax5-small: switch + filter chips, each s
   # A real tap on the chip (Closed portrait AX5): Playing, then Upcoming by label.
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $AX5
   echo "tap Upcoming: $(sim-use tap --label "Upcoming" --device "$UDID" 2>&1 | head -2)"; sleep 2; snap switchax 5-closed-portrait-AX5-tapped-upcoming ;;
+unfoldupdate) # bug-075: an update open in Closed stays the update through Open portrait, Book, Tabletop and back (J-1, pose parity)
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap unfoldupdate 1-closed
+  fold 180 portrait; sleep 3; snap unfoldupdate 2-open-portrait
+  fold 90 landscape-left; sleep 3; snap unfoldupdate 3-book
+  fold 120 portrait; sleep 3; snap unfoldupdate 4-tabletop
+  fold 0 portrait; sleep 3; snap unfoldupdate 5-closed-again ;;
+unfoldupdate2) # bug-075 other doors: scrolled mid-update, and an update opened from the Updates tab
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1; sim-use swipe --from 233,560 --to 233,160 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap unfoldupdate2 1a-closed-scrolled
+  fold 180 portrait; sleep 3; snap unfoldupdate2 1b-open-portrait
+  fold 90 landscape-left; sleep 3; snap unfoldupdate2 1c-book
+  launch -qaRoute two-update/updates; sleep 2; snap unfoldupdate2 2a-updates-tab
+  row=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "Button .*(Out on PS5|New)" | head -1 | python3 -c 'import re,sys;m=re.search(r"\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",sys.stdin.read());print("%d,%d"%(float(m[1])+float(m[3])/2,float(m[2])+float(m[4])/2)) if m else None' 2>/dev/null); echo "row tap: $row"
+  [ -n "$row" ] && [ "$row" != None ] && sim-use tap -x ${row%,*} -y ${row#*,} --device "$UDID" >/dev/null 2>&1; sleep 3; snap unfoldupdate2 2b-updates-opened
+  fold 180 portrait; sleep 3; snap unfoldupdate2 2c-open-portrait
+  fold 90 landscape-left; sleep 3; snap unfoldupdate2 2d-book
+  fold 180 portrait; sleep 3; snap unfoldupdate2 2e-open-portrait-again
+  fold 0 portrait; sleep 3; snap unfoldupdate2 2f-closed-again ;;
 rails) # R-7: the four sideways rails, at rest (trailing fade only) and scrolled (leading fade too)
   launch -qaRoute gamepage/dawnwalker; scroll_end 233,560 233,160 similar; rail 1-youmightalsolike '#similarGame'
   launch -qaRoute fill-library/12 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; rail 2-library-chips 'Button +"All '
@@ -229,6 +246,26 @@ plusend) # bug-psplus-card-missing-cover-empty-grid + r060-psplus-compact-ax3: t
     pose 90 portrait; to_plus 450,800 450,520 tabletop; plus $n-5-tabletop
     pose 180 portrait; to_plus 500,850 500,150 open-portrait; plus $n-6-open-portrait
   done ;;
+crashrow) # r070: the Send a crash report row under Version (a seeded sample report), Closed portrait and Book, std and AX5,
+  # light and dark; then the same screen with no report (row absent). The bottom of Settings is reached by swiping up.
+  # Settings at AX5 is several times longer: 8 swipes stopped at the Video section (run 46195233021), so swipe until the
+  # row or, with none, the last line shows (at most 40).
+  bottom() { local i; for i in $(seq 1 40); do sim-use ui --device "$UDID" 2>/dev/null | grep -qE '#crashReportRow|#settingsLastLine' && [ $i -gt 2 ] && break; sim-use swipe --from "$1" --to "$2" --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 0.6; done; sleep 2; }
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size
+    for ap in light dark; do
+      launch -qaRoute settings -qaCrashReport YES -qaAppearance $ap; bottom 233,560 233,120; snap crashrow "present-closed-$ap-${size%%-*}"
+      n=$(grep -c '#crashReportRow' "$(ls "$OUT/$SHA"-crashrow-present-closed-$ap-${size%%-*}-*-ui.txt | head -1)")
+      echo "crashrow closed $ap $size: $n row"
+      [ "$n" -ge 1 ] || { echo "FAIL crashrow: no row with a report, closed $ap $size"; FAILED="$FAILED crashrow-present-$ap-${size%%-*}"; }
+      fold 90 landscape-left; sleep 3; bottom 240,560 240,120; snap crashrow "present-book-$ap-${size%%-*}"; fold 0 portrait
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large
+  launch -qaRoute settings -qaCrashReport NO -qaAppearance light; bottom 233,560 233,120; snap crashrow absent-closed-light-large
+  n=$(grep -c '#crashReportRow' "$(ls "$OUT/$SHA"-crashrow-absent-*-ui.txt | head -1)")
+  [ "$n" = 0 ] || { echo "FAIL crashrow: row shown with no report"; FAILED="$FAILED crashrow-absent"; }
+  fold 0 portrait ;;
 schemes) # dark and light for the pose set
   for ap in dark light; do
     launch -qaRoute library/playing -qaAppearance $ap -qaOverlay YES
@@ -240,24 +277,156 @@ fullscreen) # bug-071: full-screen video Fit with our controls in the bands; the
   frames() { echo "frames $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'qaFullScreen|qaBands|qaVideoTime|qaVideoState|WebView|Show player controls|mirrorAudit|videoExitFullScreen|videoPlayPause|videoScrubber|videoBack10|videoForward10' | cut -c1-140 | tr '\n' ';')"; }
   tapl() { echo "tap $1: $(sim-use tap --label "$1" --device "$UDID" 2>&1 | head -1)"; sleep "${2:-4}"; }
   enter() { tapl "Full screen" 1; snap fullscreen "$1-entered"; frames "$1"; }
-  launch -qaRoute trailer/dQw4w9WgXcQ/dawnwalker -qaOverlay YES -qaVideoTime YES
+  # -qaHideAfter 20: the controls still auto-hide, but after 20 s, as sim-use took up to 12.5 s between two taps (run 46096007450).
+  launch -qaRoute trailer/dQw4w9WgXcQ/dawnwalker -qaOverlay YES -qaVideoTime YES -qaHideAfter 20
   tapl Play 8; snap fullscreen 1-closed-portrait-inline; frames 1
   enter 2-closed-portrait
   sleep 3; frames 2b-still-playing
-  sleep 5; snap fullscreen 3-controls-hidden; frames 3
+  sleep 20; snap fullscreen 3-controls-hidden; frames 3
+  # bug-073 (Terry, beta 6: in Closed a band tap never brought the controls back; in Open it did): a picture tap after the turn,
+  # in the middle of the screen, which is on the picture in either coordinate reading. wakes counts it.
+  echo "picture tap: $(sim-use tap -x 339 -y 233 --device "$UDID" 2>&1 | head -1)"; t4=$(sim-use ui --device "$UDID" 2>/dev/null); snap fullscreen 4p-picture-tap
+  # bug-073: the picture tap brought the controls back with Exit, in Closed after the turn (read at once: they hide in 3 s); fails the job.
+  echo "frames 4p: $(echo "$t4" | grep -E 'qaBands|videoExitFullScreen' | cut -c1-140 | tr '\n' ';')"
+  if echo "$t4" | grep -q 'shown=1' && echo "$t4" | grep -q '#videoExitFullScreen'; then echo "ok picture tap shows Exit"
+  else echo "FAIL picture tap"; FAILED="$FAILED fullscreen-picture-tap"; fi
+  sleep 22
   # Which coordinate space sim-use taps in after the turn is not known, so the band is tapped in both readings.
   echo "band tap: $(sim-use tap -x 339 -y 12 --device "$UDID" 2>&1 | head -1)"; sleep 0.5; frames 4a
   echo "band tap (portrait reading): $(sim-use tap -x 12 -y 339 --device "$UDID" 2>&1 | head -1)"; sleep 0.5; frames 4b
   snap fullscreen 4-band-tap-shows
-  tapl "Exit full screen" 4; snap fullscreen 5-exited
+  # The device stays portrait while the app has turned its scene (as on a phone with rotation lock), and sim-use taps in the
+  # device's portrait space. Which way the scene is turned there is not settled (the band tap at 12,339 in run 46050038868 fits
+  # both), so Exit is tried at each reading: a landscape point (x, y) is (466 - y, x) or (y, 678 - x). Each try starts hidden:
+  # a picture tap, then Exit at once, before the 3 s auto-hide. Exit's centre comes from the measured geometry, as in the UI test.
+  g=$(echo "$t4" | grep -o 'pic=[0-9,x]* safe=[0-9,]* full=[0-9x]*' | head -1); pic=${g#pic=}; pic=${pic%% *}; sf=${g#*safe=}; sf=${sf%% *}
+  [ -n "$g" ] || { echo "FAIL no geometry in qaFullScreen"; FAILED="$FAILED fullscreen-geometry"; g="pic=0,0,0x0 safe=0,0,0,0 full=0x0"; pic=0,0,0x0; sf=0,0,0,0; }
+  fh=${g##*x}; pmax=$(( $(echo "$pic" | cut -d, -f2) + ${pic##*x} )); band=$(( fh - pmax ))
+  lx=$(( $(echo "$sf" | cut -d, -f2) + 12 + 22 ))
+  if [ "$band" -gt 104 ]; then ly=$(( pmax + 8 + 22 )); else ly=$(( pmax + (band - 44) / 2 + 22 )); fi
+  # Also (y, x): every result so far fits it (6cba5b0 missed with both rotations; 12,339 woke the top band, 339,12 hit the picture).
+  # bug-073 measurement (runs 46083290466, 46086481097): after the turn sim-use taps land at the same point in window space,
+  # but nothing in the top ~70 pt arrives (118,60 lost, 118,80 landed), so Exit now leads the bottom row.
+  for xy in "$lx $ly" "$ly $lx" "$((466 - ly)) $lx" "$ly $((678 - lx))"; do
+    sleep 22; echo "picture tap: $(sim-use tap -x 233 -y 339 --device "$UDID" 2>&1 | head -1)"
+    echo "exit tap at ($xy) from $g: $(sim-use tap -x ${xy% *} -y ${xy#* } --device "$UDID" 2>&1 | head -1)"; sleep 4
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q qaFullScreen || { echo "exit reading: $xy"; break; }
+  done
+  snap fullscreen 5-exited
+  # bug-073: hidden, then a picture tap, then Exit leaves full screen and turns back to portrait; fails the job.
+  t5=$(ls "$OUT/$SHA"-fullscreen-5-exited-*-ui.txt | head -1)
+  if ! grep -q qaFullScreen "$t5" && ! head -1 "$t5" | grep -q landscape; then echo "ok exit returns to portrait"
+  else echo "FAIL exit: $(head -1 "$t5"); $(grep -c qaFullScreen "$t5") qaFullScreen"; FAILED="$FAILED fullscreen-exit"; fi
   # The same poses again with the controls held up (-qaBandsStay, internal), so the stills show them (Iris).
   launch -qaRoute trailer/dQw4w9WgXcQ/dawnwalker -qaOverlay YES -qaVideoTime YES -qaBandsStay YES
-  tapl Play 8; fold 0 landscape-left; enter 6-closed-landscape-shown; tapl "Exit full screen" 3
+  tapl Play 8; enter 5b-closed-portrait-turned-shown; tapl "Exit full screen" 3
+  fold 0 landscape-left; enter 6-closed-landscape-shown; tapl "Exit full screen" 3
   fold 180 landscape-left; enter 7-flat-landscape-shown
   fold 90 landscape-left; sleep 2; snap fullscreen 8-book-shown; frames 8
   fold 90 portrait; sleep 2; snap fullscreen 9-tabletop-ends-it
+  # bug-073: the same at AX5 (Iris); the band glyphs cap at xxxLarge, so the row must look the same.
+  fold 0 portrait; sleep 2
+  launch -qaRoute trailer/dQw4w9WgXcQ/dawnwalker -qaOverlay YES -qaVideoTime YES -qaBandsStay YES -UIPreferredContentSizeCategoryName $AX5
+  tapl Play 8; enter 10-closed-portrait-turned-shown-ax5; tapl "Exit full screen" 3
+  fold 0 landscape-left; enter 11-closed-landscape-shown-ax5; tapl "Exit full screen" 3
+  fold 180 landscape-left; enter 12-flat-landscape-shown-ax5
+  fold 90 landscape-left; sleep 2; snap fullscreen 13-book-shown-ax5; frames 13
+  fold 0 portrait; sleep 2
   # Every full-screen tree (those with our qaFullScreen probe) must keep YouTube's buttons from VoiceOver; fails the job.
   "$(dirname "$0")/check-no-youtube-buttons.sh" $(grep -l qaFullScreen "$OUT/$SHA"-fullscreen-*-ui.txt) || FAILED="$FAILED fullscreen-youtube-buttons" ;;
+tour) # bug-077: the first-run tour's game row (step 1, empty Library) offers only games whose newest PS5 update has notes,
+  # in Popular order: never Roblox (no updates in the feed) or GTA V (newest update has no notes). Closed portrait and Book.
+  launch -qaRoute tour/1/empty -qaOverlay YES; sleep 12; snap tour 1-closed-portrait
+  fold 90 landscape-left; sleep 4; snap tour 2-book
+  # Quinn on #677: with no feed (a first launch offline) fewer than 3 games qualify, so the row is plain Popular, never empty.
+  fold 0 portrait; sleep 2
+  launch -qaRoute tour/1/empty -qaNoFeed YES -qaOverlay YES; sleep 12; snap tour 3-closed-portrait-no-feed
+  t3=$(ls "$OUT/$SHA"-tour-3-*-ui.txt | head -1)
+  n3=$(grep -c '#popularAdd' "$t3")
+  echo "tour row without the feed: $n3 games: $(grep '#popularAdd' "$t3" | cut -d'"' -f2 | tr '\n' ';')"
+  if [ "$n3" -lt 3 ]; then echo "FAIL tour row empty without the feed"; FAILED="$FAILED tour-no-feed"; fi
+  for f in $(ls "$OUT/$SHA"-tour-*-ui.txt | grep -v -- -tour-3-); do
+    echo "tour row $(basename "$f"): $(grep -E '^ +@[0-9]+ +Button ' "$f" | grep -vE 'Add your first game|Skip|Next|qa' | sed -E 's/^ *@[0-9]+ +Button +//' | cut -c1-40 | tr '\n' ';')"
+    if grep -qE '"(Roblox|Grand Theft Auto V)"' "$f"; then echo "FAIL $(basename "$f"): the tour offers a game without notes"; FAILED="$FAILED tour-row"; fi
+  done
+  fold 0 portrait ;;
+notify) # bug-079: every notification type opens its own screen, cold (app not running) and warm (app in the background, left
+  # on another screen), no banner. Each payload (ios/tools/qa/*.apns) is pushed with simctl and its banner tapped at the top.
+  launch -qaRoute ask-notifications; sleep 3; sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'allow|notif' | head -3
+  sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  # The Settings app's first launch is slow; the first three warm banners in run 46117585194 came while it was still starting.
+  xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; sleep 8
+  # The banner shows for a few seconds and the tap sometimes came after it went (run 46120429490: Settings still in front). When
+  # Playscribe is not in front 5 s after the tap, the banner was missed, not mis-routed: the same payload is pushed and tapped once more.
+  # What the tap opened is still checked below either way.
+  # The app writes what the tap delivered to Documents/qa-last-response.txt (INTERNAL). That file, not sim-use's tree, says
+  # whether the tap reached the app: after a relaunch the tree can still show the home screen (run 46149163927), and a retry
+  # then tapped inside the app.
+  qresp() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && cat "$c/Documents/qa-last-response.txt" 2>/dev/null; }
+  qclear() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && rm -f "$c/Documents/qa-last-response.txt"; }
+  banner() {
+    # Three pushes at most: in each of the last two runs one push of 24 never got a tap through (a different case each time).
+    local try n t; qclear; for try in 1 2 3; do
+      # sim-use tracks the app it last drove; once that process is gone its tree warns "has not relaunched since it
+      # disappeared" and the banner never showed in it, so taps fell back to a blind position (run 46160156530). Re-baseline
+      # it so the tree is SpringBoard's (or Settings'), banner included.
+      sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
+      xcrun simctl push "$UDID" $B "$(dirname "$0")/$1.apns" >/dev/null
+      # Tap the banner by its element (#NotificationShortLookView, run 46135595243) once it shows; tap again while it is
+      # still showing, up to 3 taps (a tap mid-slide was ignored, run 46154680084), never once it is gone, as the next tap
+      # would land inside the app. If it never shows, one tap at the top centre.
+      if sim-use tap "#NotificationShortLookView" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; then echo "banner $1 tapped"
+        for t in 1 2 3; do
+          for n in 1 2 3; do sleep 1; [ -n "$(qresp)" ] && break 3; done
+          sim-use ui --device "$UDID" 2>/dev/null | grep -q '#NotificationShortLookView' || break
+          echo "notify $1: banner still showing after tap $t"
+          sim-use tap "#NotificationShortLookView" --device "$UDID" >/dev/null 2>&1
+        done
+      else echo "banner $1 not seen"; sim-use tap -x "${BX:-233}" -y 60 --device "$UDID" >/dev/null 2>&1; fi
+      # Wait up to 12 s for the app to report the response (a cold launch is slow).
+      for n in 1 2 3 4 5 6; do sleep 2; [ -n "$(qresp)" ] && break 2; done
+      echo "notify $1: after try $try: $(sim-use ui --device "$UDID" 2>/dev/null | head -1)"
+      echo "notify $1: banner missed on try $try"
+    done
+    # Give the screen time to settle and sim-use time to see the app before the still.
+    for n in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | head -2 | grep -q 'App: Playscribe' && break; sleep 1; done; sleep 3; }
+  # Warm-up, not checked: the run's first banner tap brought nothing up in 3 runs in a row (46165471106: "tapped" twice,
+  # still SpringBoard), whatever the kind; every later one landed. One throwaway team alert first, then all 12 are checked.
+  launch -qaRoute settings; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 5; banner team; echo "notify warm-up: $(qresp)"
+  for kind in release plus-leaving release-day issue-fixed date-move team; do
+    for mode in cold warm; do
+      launch -qaRoute settings
+      if [ $mode = cold ]; then xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; else xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; fi
+      sleep 5; banner $kind; snap notify "$kind-$mode"
+      t=$(ls "$OUT/$SHA"-notify-$kind-$mode-*-ui.txt | head -1)
+      r="qa-response: $(qresp)"
+      ps=$(grep -E 'Heading +"PS Plus' "$t" | head -1)
+      echo "notify $kind $mode: $r; PS Plus heading: $ps"
+      # PS Plus: the card's heading is on screen (it scrolls to the top, or as far as the page goes).
+      if [ $kind = plus-leaving ] && [ -z "$ps" ]; then echo "FAIL notify $kind $mode: PS Plus card not on screen"; FAILED="$FAILED notify-$kind-$mode-card"; fi
+      case $kind in
+        release) want='dawnwalker/dawnwalker@1.1' ;; plus-leaving) want='plus card' ;; team) want='library' ;; *) want='game dawnwalker' ;;
+      esac
+      echo "$r" | grep -q "$want" || { echo "FAIL notify $kind $mode: wanted $want"; FAILED="$FAILED notify-$kind-$mode"; }
+    done
+  done
+  # Stills Iris asked for: cold start from the PS Plus and update alerts in Closed portrait, Book and Tabletop, at standard and
+  # AX5 (system text size, as a notification launch carries no launch arguments). The banner is tapped at the top centre.
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size
+    for p in "0 portrait 233 closed" "90 portrait 334 tabletop"; do
+      read -r ang ori bx pname <<<"$p"
+      for kind in plus-leaving release; do
+        xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold $ang $ori; sleep 2
+        BX=$bx banner $kind; snap notify "$kind-cold-$pname-${size%%-*}"
+        t=$(ls "$OUT/$SHA"-notify-$kind-cold-$pname-${size%%-*}-*-ui.txt | head -1)
+        echo "notify $kind $pname $size: qa-response: $(qresp)"
+        # Book: no banner shows on the inner display, so the alert is opened in Closed and the Duo unfolded (Iris).
+        if [ $pname = closed ]; then fold 90 landscape-left; sleep 3; snap notify "$kind-cold-closed-unfolded-book-${size%%-*}"; fi
+      done
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
@@ -265,12 +434,26 @@ blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTub
   fold 0 landscape-left; sleep 3; snap blocked 2-closed-landscape
   fold 180 landscape-left; sleep 3; snap blocked 3-flat-landscape
   fold 90 landscape-left; sleep 3; snap blocked 4-book
-  fold 90 portrait; sleep 3; snap blocked 5-tabletop ;;
+  fold 90 portrait; sleep 3; snap blocked 5-tabletop
+  # bug-blocked-video-tap-targets (Iris): Closed portrait and Tabletop again at AX5, Open in YouTube a large button that wraps by words.
+  xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
+  launch -qaRoute video-blocked/dawnwalker/dawnwalker@1.1 -qaOverlay YES; sleep 6
+  fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 3; snap blocked 6-tabletop-ax5
+  fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 3; snap blocked 7-closed-portrait-ax5
+  scroll_end 200,560 200,160 blocked-ax5; snap blocked 8-closed-portrait-ax5-scrolled
+  xcrun simctl ui "$UDID" content_size large ;;
 fsxctest) # bug-071: XCUITest taps (sim-use taps did not reach the bands after the turn): enter, band tap, Exit, in Closed
+  # The landscape case runs on its own after a landscape fold: XCUIDevice's orientation alone left the Duo's cover display
+  # portrait (run 46107453270).
+  fsx() { local name=$1; shift; xcodebuild test -project ios/Playscribe.xcodeproj -scheme PlayscribeUI -destination "id=$UDID" -derivedDataPath build/dd-ui \
+    "$@" -resultBundlePath "$OUT/fsxctest-$name.xcresult" CODE_SIGNING_ALLOWED=NO > "$OUT/fsxctest-$name.log" 2>&1; local rc=$?
+    echo "fsxctest $name exit $rc"; grep -E 'qaFullScreen|qaBands|videoExitFullScreen frame|window after|error:|Test Case|\*\* TEST' "$OUT/fsxctest-$name.log" | cut -c1-400
+    [ $rc -eq 0 ] || FAILED="$FAILED fsxctest-$name"; }
   fold 0 portrait
-  xcodebuild test -project ios/Playscribe.xcodeproj -scheme PlayscribeUI -destination "id=$UDID" -derivedDataPath build/dd-ui \
-    -only-testing:PlayscribeUITests/FullScreenVideoTests -resultBundlePath "$OUT/fsxctest.xcresult" CODE_SIGNING_ALLOWED=NO > "$OUT/fsxctest.log" 2>&1
-  echo "fsxctest exit $?"; grep -E 'qaFullScreen|qaBands|videoExitFullScreen frame|error:|Test Case|\*\* TEST' "$OUT/fsxctest.log" | cut -c1-400 ;;
+  fsx portrait -only-testing:PlayscribeUITests/FullScreenVideoTests -skip-testing:PlayscribeUITests/FullScreenVideoTests/testExitStaysAfterAutoHideFromLandscape
+  fold 0 landscape-left; sleep 3
+  fsx landscape -only-testing:PlayscribeUITests/FullScreenVideoTests/testExitStaysAfterAutoHideFromLandscape
+  fold 0 portrait ;;
 newest) # bug-072: Dawnwalker left on Gallery, relaunch, open it from its Library tile: What's new, Closed portrait and Open portrait
   tapTile() { local f; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep 'The Blood of Dawnwalker, last' | head -1 | grep -o '([0-9.,]* [0-9.x]*)' | tr -d '()'); local x y w h; x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
     sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; }
@@ -279,6 +462,38 @@ newest) # bug-072: Dawnwalker left on Gallery, relaunch, open it from its Librar
   snap newest 2-closed-relaunched-library; tapTile; snap newest 3-closed-game-opened
   xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; xcrun simctl launch "$UDID" $B >/dev/null; sleep 8
   fold 180 portrait; sleep 3; snap newest 4-open-portrait-library; tapTile; snap newest 5-open-portrait-game-opened ;;
+noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnail stays left of the rail strip in Closed
+  launch -qaRoute index-game/381234; sleep 6; snap noart 1-portrait
+  launch -qaRoute index-game/381234 -qaOrientation landscape; sleep 6; snap noart 2-landscape
+  launch -qaRoute index-game/381234 -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 3-portrait-ax5
+  launch -qaRoute index-game/381234 -qaAppearance dark; sleep 6; snap noart 4-portrait-dark
+  launch -qaRoute index-game/381234 -qaAppearance dark -qaOrientation landscape; sleep 6; snap noart 5-landscape-dark
+  launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
+  launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
+  launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
+  for g in dawnwalker minecraft; do
+    launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait
+    launch -qaRoute gamepage/$g -qaOrientation landscape; snap headerart $g-page-landscape
+    launch -qaRoute gamepage/$g -UIPreferredContentSizeCategoryName $AX5; snap headerart $g-page-portrait-ax5
+  done
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap headerart update-portrait
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaOrientation landscape; snap headerart update-landscape
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -UIPreferredContentSizeCategoryName $AX5; snap headerart update-portrait-ax5
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaAppearance dark; snap headerart update-portrait-dark
+  launch -qaRoute gamepage/dawnwalker -qaAppearance dark; snap headerart dawnwalker-page-portrait-dark
+  launch -qaRoute gamepage/dawnwalker -qaAppearance dark -qaOrientation landscape; snap headerart dawnwalker-page-landscape-dark
+  launch -qaRoute index-game/381234; sleep 6; snap headerart noart-portrait
+  launch -qaRoute index-game/381234 -qaOrientation landscape; sleep 6; snap headerart noart-landscape
+  launch -qaRoute gamepage/dawnwalker; fold 120 portrait; snap headerart tabletop-unchanged ;;
+listplace) # polish-pose-change-scroll-anchor: the topmost update row survives Closed, Book, Open landscape, Tabletop, Closed (state line names the first rows)
+  launch -qaRoute gamepage/dawnwalker
+  sim-use swipe --from 233,560 --to 233,160 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  state closed; snap listplace 1-closed
+  fold 90 landscape-left; sleep 3; state book; snap listplace 2-book
+  fold 180 landscape-left; sleep 3; state open-landscape; snap listplace 3-open-landscape
+  fold 120 portrait; sleep 3; state tabletop; snap listplace 4-tabletop
+  fold 0 portrait; sleep 3; state closed-again; snap listplace 5-closed-again ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

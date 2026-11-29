@@ -270,7 +270,7 @@ struct LibraryShelf: View {
             // Book and Tabletop place it higher up (keepCurrentAsk); Closed and Open keep it here.
             if model.showsKeepCurrentCard && duo.pose != .book && duo.pose != .tabletop { KeepCurrentCard() }
             CatchUpCard()
-            PlusCard()
+            PlusCard().id("plusCard")
         }
         // Never wider than the column it sits in (Iris: the card ran past the left page's search field in Book).
         .frame(maxWidth: pageWidth, alignment: .leading)
@@ -413,6 +413,7 @@ struct LibraryShelf: View {
         let rows = duo.pose == .tabletop && letter != nil
             ? model.shownRows().filter { LetterIndex.matches($0.game.name, letter ?? "") } : model.shownRows()
         let all = model.libraryRows
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if duo.pose != .tabletop && !heroOnRightPage {
@@ -654,6 +655,19 @@ struct LibraryShelf: View {
             .coordinateSpace(name: LibraryScroll.contentSpace)
             if duo.pose != .tabletop { EdgeFadeClearance() }
         }
+        // bug-079: a PS Plus notification tap brings the PS Plus card to the top of the page, cold or warm. A plain scroll: no
+        // highlight (Iris). On a cold start the page is rebuilt as the pose settles (Tabletop came up at the top in run
+        // 46125376411), so it scrolls again over the first few seconds; a rebuilt page's own task picks the request up.
+        .task(id: model.plusCardFocus) {
+            guard model.plusCardFocus else { return }
+            for wait in [400, 800, 1300] {   // at 0.4, 1.2 and 2.5 s
+                try? await Task.sleep(for: .milliseconds(wait))
+                if Task.isCancelled { return }
+                proxy.scrollTo("plusCard", anchor: .top)
+            }
+            model.plusCardFocus = false
+        }
+        }
         // Terry, 8 Nov: no way to put the keyboard away. Scrolling dismisses it, and so does a tap outside the field.
         .dismissesKeyboardOnOutsideTap()
         .onScrollPhaseChange { _, phase in scrollFlags.interacting = (phase == .interacting) }
@@ -678,6 +692,8 @@ struct LibraryShelf: View {
         // No soft-edge mask: it made the Open portrait large "Library" title vanish (354d15c, 9914a80), see MessageClearance.
         .clearsMessages()
         .refreshable { await model.refreshFeed() }
+        // bug-079: the switched-off PS Plus card shown for a notification tap goes when the visit ends.
+        .onDisappear { model.plusCardForced = false }
         .overlay(alignment: .topLeading) {
             if FoldAuditSwitch.enabled {
                 ZStack {
@@ -835,6 +851,7 @@ struct RailEdges: Equatable {
 private struct RailEdgeFade: ViewModifier {
     var width: CGFloat
     @State private var edges = RailEdges()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content
@@ -842,12 +859,18 @@ private struct RailEdgeFade: ViewModifier {
                 .of(offset: g.contentOffset.x + g.contentInsets.leading, viewport: g.containerSize.width,
                     content: g.contentSize.width, inset: g.contentInsets.leading)
             } action: { _, new in edges = new }
+            // Both edges fade over the same width (bug-edge-fade-leading-at-rest: the leading one was 8 pt). An edge with
+            // nothing beyond it keeps its band fully opaque, so a fade comes and goes in 0.15 s, at once with Reduce Motion.
+            // .leading/.trailing mirror in right-to-left layouts.
             .mask {
                 HStack(spacing: 0) {
-                    if edges.leading { LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: 8) }
+                    LinearGradient(colors: [.black.opacity(edges.leading ? 0 : 1), .black], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width)
                     Rectangle()
-                    if edges.trailing { LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: width) }
+                    LinearGradient(colors: [.black, .black.opacity(edges.trailing ? 0 : 1)], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width)
                 }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: edges)
             }
     }
 }
@@ -1101,9 +1124,9 @@ struct GameTile: View {
         .buttonStyle(.plain)
         .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
         .accessibilityElement(children: .ignore)
-        // The accessibility frame runs 8 pt wider than the cover; the id carries the cover's real
-        // width so the frame tests measure the cover, not the element (fold audit, J-5).
-        .accessibilityIdentifier("tile-\(Int((size ?? measuredWidth).rounded()))")
+        // One id per game, so a UI test can address one tile. The cover's own width, which the frame tests measure (the
+        // accessibility frame runs 8 pt wider, fold audit J-5), is in the probe value while the fold audit is on.
+        .accessibilityIdentifier("tile-\(row.id)")
         .accessibilityLabel(model.tileAccessibilityLabel(row))
         .accessibilityAddTraits(.isButton)
         .accessibilityValue(FoldAuditSwitch.enabled ? "probe id=\(Int((size ?? measuredWidth).rounded())) cover=\(Int(measuredWidth.rounded())) outer=\(Int(outerWidth.rounded()))" : "")

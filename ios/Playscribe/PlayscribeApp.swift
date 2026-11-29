@@ -100,6 +100,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         // app is delivered (L-3, N-6).
         UNUserNotificationCenter.current().delegate = NotificationService.shared
         NotificationService.shared.registerCategories()
+        CrashReportStore.shared.start()
         return true
     }
 
