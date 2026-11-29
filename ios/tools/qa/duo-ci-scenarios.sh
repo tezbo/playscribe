@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -545,6 +545,25 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
+tour) # bug-081, bug-082: tour step 2 (where the tabs are) and step 3 (spoiler switch on screen and ringed) in every pose, standard and AX5.
+  # Step 3 is reached the way a player does: Next from step 2 opens the real spoiler update (advanceTour).
+  tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
+    local name=$1; shift
+    launch -qaRoute tour/2 $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    snap tour "$name-step2"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4
+    snap tour "$name-step3"
+    echo "tour $name step3 switch on screen: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'Story spoilers')"; }
+  for size in std ax5; do
+    if [ $size = ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; else TOURARGS=""; fi
+    tourpose "$size-closed-portrait"
+    TOURARGS="$TOURARGS -qaOrientation landscape" tourpose "$size-closed-landscape"
+    tourpose "$size-book" 90 landscape-left
+    tourpose "$size-open-landscape" 180 landscape-left
+    tourpose "$size-tabletop" 120 portrait
+    tourpose "$size-open-portrait" 180 portrait
+  done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

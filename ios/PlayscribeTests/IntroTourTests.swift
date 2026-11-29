@@ -50,10 +50,19 @@ struct IntroTourTests {
     }
 
     @Test func stepTwoSaysWhereItsTabIs() {
-        #expect(TourStep.updates.place(onRail: false) == "Updates is in the bottom bar.")
-        #expect(TourStep.updates.place(onRail: true) == "Updates is on the rail.")
-        #expect(TourStep.openGame.place(onRail: false) == nil && TourStep.spoiler.place(onRail: true) == nil)
-        #expect(TourStep.updates.announcement(emptyLibrary: false, onRail: true).hasSuffix("newest first. Updates is on the rail."))
+        #expect(TourStep.updates.place(bottomBar: true) == "Updates is in the bottom bar.")
+        #expect(TourStep.updates.place(bottomBar: false) == "Updates is in the side bar.")
+        #expect(TourStep.openGame.place(bottomBar: true) == nil && TourStep.spoiler.place(bottomBar: false) == nil)
+        #expect(TourStep.updates.announcement(emptyLibrary: false, bottomBar: false).hasSuffix("newest first. Updates is in the side bar."))
+    }
+
+    /// bug-081: the words follow where the tabs are drawn in each pose. Bottom bar only in Open portrait; Closed portrait (a side bar
+    /// on the outer display) used to say "bottom bar".
+    @Test("Step 2 names the bar by pose", arguments: [
+        (Pose.closed, false, false), (Pose.closed, true, false), (Pose.book, true, false),
+        (Pose.flat, true, false), (Pose.flat, false, true), (Pose.tabletop, false, false), (Pose.tabletop, true, false)])
+    func barByPose(pose: Pose, landscape: Bool, bottom: Bool) {
+        #expect(TourLayout.tabsAtBottom(pose: pose, landscape: landscape) == bottom)
     }
 
     @Test func tabletopCardNeverCoversItsTarget() {

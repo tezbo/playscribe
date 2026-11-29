@@ -33,17 +33,18 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// Step 2 also says where its tab lives, since the system tab bar cannot be ringed (Iris, #583): "Updates is in the bottom
-    /// bar." in portrait, "Updates is on the rail." in Tabletop and in every landscape pose, where the tabs run down the side
-    /// (Book at c73186d2). Other steps point at what they ring.
-    func place(onRail: Bool) -> String? {
+    /// bar." only where the tabs are drawn along the bottom (Open portrait), "Updates is in the side bar." everywhere else (Closed
+    /// portrait and landscape, Book, Open landscape, Tabletop), where they run down the side (bug-081: Closed portrait said bottom
+    /// bar over a side bar). Other steps point at what they ring.
+    func place(bottomBar: Bool) -> String? {
         guard self == .updates else { return nil }
-        return onRail ? "Updates is on the rail." : "Updates is in the bottom bar."
+        return bottomBar ? "Updates is in the bottom bar." : "Updates is in the side bar."
     }
 
     /// VoiceOver on each new step: "Tour, step 1 of 3. Open a game. Tap any game to read its latest update."
-    func announcement(emptyLibrary: Bool, onRail: Bool = false) -> String {
+    func announcement(emptyLibrary: Bool, bottomBar: Bool = false) -> String {
         let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary))"
-        return place(onRail: onRail).map { "\(text) \($0)" } ?? text
+        return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
     static let updatesSymbol = "newspaper"
@@ -123,6 +124,11 @@ enum TourLayout {
     static let tabBarReserve: CGFloat = 96
     /// The card goes wide at AX sizes when the free width is at least this (landscape, Tabletop, Book's page).
     static let wideFrom: CGFloat = 520
+
+    /// Where the app's tabs are drawn, from the pose and not from a guess about the screen (bug-081): along the bottom only in
+    /// Open portrait (one column on the inner display, held upright). Closed (both ways), Book, Open landscape and Tabletop draw
+    /// them down the side.
+    static func tabsAtBottom(pose: Pose, landscape: Bool) -> Bool { pose == .flat && !landscape }
 
     /// The first candidate on screen: inside the container, the top-most, then the leading-most. In Tabletop only the lower half
     /// counts, since nothing above the fold is tappable or pointed at (G-4).
@@ -211,7 +217,7 @@ struct TourOverlay: View {
             : duo.size.width - 2 * TourLayout.margin - (duo.pose == .tabletop ? TabletopRail.width : 0)
         return typeSize.isAccessibilitySize && free >= TourLayout.wideFrom
     }
-    private var onRail: Bool { duo.pose == .tabletop || duo.isLandscape }
+    private var bottomBar: Bool { TourLayout.tabsAtBottom(pose: duo.pose, landscape: duo.isLandscape) }
     @State private var origin: CGPoint = .zero
     @State private var textHeight: CGFloat = 0
     @State private var buttonsHeight: CGFloat = 44
@@ -253,7 +259,7 @@ struct TourOverlay: View {
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
-            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, onRail: onRail)).post()
+            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar)).post()
             focused = true
         }
     }
@@ -320,7 +326,7 @@ struct TourOverlay: View {
 
     /// Points by word and picture: the tab's own glyph and label, and where it is in this pose.
     @ViewBuilder private func placeLine(_ step: TourStep) -> some View {
-        if let place = step.place(onRail: onRail) {
+        if let place = step.place(bottomBar: bottomBar) {
             Text("\(Text(Image(systemName: TourStep.updatesSymbol)).foregroundStyle(PlayscribeRole.action)) \(place)")
                 .foregroundStyle(PlayscribeRole.textPrimary)
                 .font(PlayscribeFont.headline)
