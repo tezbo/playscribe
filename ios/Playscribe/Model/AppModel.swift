@@ -233,6 +233,19 @@ final class AppModel {
         }
     }
     private var libraryAnchorLive: String?
+
+    /// The Library's reading place through a pose change (bug-075 ac_scroll): the card or tile row at the top, how far into it, and the
+    /// `poseKey` it was read in. Memory only and not observed: a write per scroll settle into `data` rewrote the file and redrew every
+    /// `data` reader (r054, bug-056), and a saved place would otherwise come back on a cold launch. The model is shared by every view
+    /// tree, so it crosses Tabletop's.
+    struct LibraryPlace: Equatable { var place: ReadingPlace.RowPlace; var poseKey: String }
+    @ObservationIgnored var libraryPlace: LibraryPlace?
+
+    /// What a pose change does with the saved place: the row to return to, only when the page was read in another pose.
+    static func placeToRestore(_ saved: LibraryPlace?, poseKey: String) -> ReadingPlace.RowPlace? {
+        guard let saved, saved.poseKey != poseKey else { return nil }
+        return saved.place
+    }
     var toast: Toast?
     /// Height the pill and toasts take at the bottom of the screen (0 when none): the Library reserves it as a bottom inset.
     var messageInset: CGFloat = 0
@@ -378,6 +391,8 @@ final class AppModel {
     /// The pose being laid out right now, written by RootView as it renders. Lets navigation
     /// bindings tell a user's Back from a container being torn down by a pose change. Not observed.
     @ObservationIgnored var livePose: Pose = .closed
+    /// s-07-in-app-browser: the web page in the in-app browser sheet, nil when none is shown.
+    var browserPage: BrowserPage?
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
@@ -691,13 +706,23 @@ final class AppModel {
 
     /// R-7 (0.5.6): what the game has, for which sections show (GameSections).
     func sectionContent(_ gameID: String) -> GameSections.Content {
-        let entries = fixtures.book.filter { $0.gameID == gameID }
+        // Illustrative entries never ship (companion-scaffold); they don't count toward the section either.
+        let entries = fixtures.book.filter { $0.gameID == gameID && CompanionModel.sourceLabel(verification: $0.verification) != nil }
         let news = NewsStore.shared
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
+            companionLinks: companionLinkSlots(gameID).count,
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
+    }
+
+    /// Companion's Trophies and Maps slots for the game (companion-scaffold): the tiers that resolved, from the feed's links.
+    func companionLinkSlots(_ gameID: String) -> [CompanionModel.Slot] {
+        let links = game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
+        return CompanionModel.build(entries: [], links: links).filter {
+            switch $0 { case .trophies, .maps: true; default: false }
+        }
     }
 
     /// R-7: the game page's sections, in order; empty ones hidden.
@@ -730,6 +755,16 @@ final class AppModel {
     /// (Terry: "the dawn walker ones all open in YouTube").
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
+    /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
+    /// browser sheet when that is on and the pose allows it. True when the app handled it; false hands it to the system.
+    @discardableResult
+    func openLink(_ url: URL, inAppBrowser on: Bool = InAppBrowser.isOn) -> Bool {
+        if playVideoLink(url) { return true }
+        guard InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
+        browserPage = BrowserPage(url: url)
+        return true
+    }
+
     @discardableResult
     func playVideoLink(_ url: URL, title: String = "Video") -> Bool {
         guard let id = YouTubeLink.id(from: url) else { return false }
@@ -988,6 +1023,49 @@ final class AppModel {
         }
     }
 
+    /// bug-079: a notification tap opens the screen it is about, cold or warm, in every pose (NotificationRoute). No banner.
+    func open(_ route: NotificationRoute) {
+        // Whatever sheet was up (Settings, links) goes, so the screen the alert is about is what shows.
+        settingsOpen = false
+        linksSheetOpen = false
+        switch route {
+        case let .release(gameID, releaseID):
+            openRelease(gameID: gameID, releaseID: releaseID)
+        case let .game(gameID):
+            tick()
+            player = nil
+            addSheetOpen = false
+            nav.tab = .library
+            nav.returnTab = nil
+            nav.gameTrail = nil
+            openGame(gameID)
+            nav.returnTab = nil
+        case .plusCard:
+            showLibrary()
+            // Iris: shown even if the card is off in Settings, for this visit only (the tap is the player asking for it).
+            plusCardForced = true
+            plusCardFocus = true
+        case .library:
+            showLibrary()
+            libraryAnchor = nil
+        }
+    }
+
+    private func showLibrary() {
+        tick()
+        player = nil
+        addSheetOpen = false
+        nav.tab = .library
+        nav.returnTab = nil
+        nav.gameTrail = nil
+        nav.gameID = nil
+    }
+
+    /// bug-079: the PS Plus card shows for this Library visit even when switched off, after its notification was tapped.
+    var plusCardForced = false
+    /// bug-079: set by a PS Plus notification tap; the Library scrolls the PS Plus card to its top, then clears it.
+    var plusCardFocus = false
+
     /// N-6 (0.5.6, Card D): a notification or link opens the update page itself. Back goes to the game's What's new, then
     /// the Library, whatever tab was showing.
     private func openPushed(_ gameID: String, _ releaseID: String) {
@@ -1157,6 +1235,10 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
+        // QA (INTERNAL, s-07-in-app-browser): "browser" turns the in-app browser on and opens a page in it.
+        case "browser":
+            UserDefaults.standard.set(true, forKey: InAppBrowser.key)
+            if let url = URL(string: "https://example.com/") { openLink(url, inAppBrowser: true) }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the

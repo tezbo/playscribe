@@ -264,6 +264,10 @@ struct SettingsView: View {
                     #endif
 
                     #if INTERNAL
+                    if BuildChannel.showsCrashTest { CrashTestSection() }
+                    #endif
+
+                    #if INTERNAL
                     if BuildChannel.showsInternalTools {
                     Section {
                         Picker("Game", selection: $simGame) {
@@ -306,6 +310,8 @@ struct SettingsView: View {
                                 .accessibilityElement(children: .combine)
                                 .accessibilityIdentifier("appVersion")
                         }
+                        // r070: only while the device keeps one of Apple's crash reports (Iris: under Version).
+                        CrashReportRow()
                     } footer: {
                         VStack(alignment: .leading, spacing: 12) {
                             // s-06-brand-swap: the Warm refresh mark signs off the page, lit while an update is unread.
@@ -394,3 +400,34 @@ struct SettingsSignature: View {
         .accessibilityIdentifier("settingsSignature")
     }
 }
+
+#if INTERNAL
+/// r070 check for beta 7 (Nadia, 29 Nov): crashes the app on purpose, after a confirmation, so a tester can see whether Apple
+/// delivers the crash report (a day later, on a later launch) with "Share with App Developers" off. TestFlight and development
+/// builds only (BuildChannel.showsCrashTest); the code is not compiled into a build without INTERNAL.
+private struct CrashTestSection: View {
+    @State private var confirming = false
+
+    var body: some View {
+        Section {
+            Button("Crash the app", role: .destructive) { confirming = true }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("crashTest")
+                .confirmationDialog("Crash Playscribe now?", isPresented: $confirming, titleVisibility: .visible) {
+                    Button("Crash now", role: .destructive) { CrashTest.crash() }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("The app closes at once. Open it again tomorrow and look for “Send a crash report” at the bottom of Settings.")
+                }
+        } header: {
+            Text("Crash report test (TestFlight and development builds)")
+        } footer: {
+            Text("Checks whether Apple delivers a crash report when “Share with App Developers” is off. Reports can take up to a day to arrive.")
+        }
+    }
+}
+
+enum CrashTest {
+    static func crash() -> Never { fatalError("r070 crash report test, tapped in Settings") }
+}
+#endif

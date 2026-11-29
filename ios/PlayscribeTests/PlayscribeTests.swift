@@ -843,6 +843,16 @@ struct BuildChannelTests {
         #expect(!BuildChannel.showsTeamAlerts(receiptName: "receipt"))
     }
 
+    @Test("r070: the Crash the app test shows on development and TestFlight builds, never on the App Store (Nadia, 29 Nov)")
+    func crashTestGuard() {
+        #expect(BuildChannel.showsCrashTest(receiptName: nil))
+        #expect(BuildChannel.showsCrashTest(receiptName: "sandboxReceipt"))
+        #expect(!BuildChannel.showsCrashTest(receiptName: "receipt"))
+        BuildChannel.overrideIsDistribution = true
+        defer { BuildChannel.overrideIsDistribution = nil }
+        #expect(!BuildChannel.showsCrashTest)
+    }
+
     #if targetEnvironment(simulator)
     @Test("The simulator is never a distribution build, so QA routes run there")
     func simulatorShowsInternalTools() {

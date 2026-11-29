@@ -41,8 +41,9 @@ export interface RegistryGame {
   steamIsPcPort?: boolean
   /** Console builds known for a release, by its stored version key ("1.2": "01.007.000"). Filled as `reported` only where the PS5 row has no version yet; an official number from a post replaces it. */
   ps5Builds?: Record<string, string>
-  /** Official site and patch-notes page for games with no Steam page or readable official feed; overrides IGDB's. */
-  links?: { official?: string; patchNotes?: string }
+  /** Official site and patch-notes page for games with no Steam page or readable official feed; overrides IGDB's. `trophies` and
+   * `maps`: a trophy-list and a map page a person opened and confirmed for the game (https only), for Companion's link rows. */
+  links?: { official?: string; patchNotes?: string; trophies?: string; maps?: string }
   sources: SourceDef[]
   /** Set only when `sources` is empty: the reason and next step. A registry game with neither fails the registry test. */
   sourceGap?: SourceGap

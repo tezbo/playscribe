@@ -10,7 +10,9 @@ struct GameBasics: Codable, Hashable {
     var genres: [String]?
     var firstRelease: String?
     var videos: [Video]?
-    struct Links: Codable, Hashable { var official: URL?; var patchNotes: URL? }
+    /// `trophies` and `maps`: a trophy list and a map page a person opened and confirmed for this game (registry only, never
+    /// derived), for Companion's link rows. Absent for most games.
+    struct Links: Codable, Hashable { var official: URL?; var patchNotes: URL?; var trophies: URL? = nil; var maps: URL? = nil }
     var links: Links?
     struct Similar: Codable, Hashable { var igdbId: Int; var name: String; var coverId: String? }
     /// Up to 8 related games (feed `similar`); nil on older data.
@@ -48,6 +50,22 @@ final class GameInfoStore {
 
     private func merge(_ raw: Data) {
         guard let shard = try? JSONDecoder().decode(Shard.self, from: raw) else { return }
-        for (key, value) in shard.games { if let id = Int(key) { basics[id] = value } }
+        for (key, value) in shard.games { if let id = Int(key) { basics[id] = Self.qaLinks(value) } }
+    }
+
+    /// QA (INTERNAL): `-qaCompanionLinks YES` gives every game a Trophies and a Maps link (the two sites' home pages, not a
+    /// per-game page), so Companion's link rows can be shot. Real rows come only from the registry.
+    private static func qaLinks(_ b: GameBasics) -> GameBasics {
+        #if INTERNAL
+        guard UserDefaults.standard.bool(forKey: "qaCompanionLinks") else { return b }
+        var b = b
+        var links = b.links ?? GameBasics.Links()
+        links.trophies = URL(string: "https://www.playstationtrophies.org/")
+        links.maps = URL(string: "https://mapgenie.io/")
+        b.links = links
+        return b
+        #else
+        return b
+        #endif
     }
 }
