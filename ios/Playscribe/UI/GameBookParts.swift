@@ -103,6 +103,14 @@ struct PageView: View {
         .onAppear(perform: restore)
         .onChange(of: duo.pose) { restore() }
         .onChange(of: duo.isLandscape) { restore() }
+        // Tour step 3 points at the spoiler switch: bring it into view (it sat below the fold at AX5 and in Tabletop; bug-082).
+        .task(id: model.tourStep) {
+            guard model.tourStep == .spoiler, model.section(gameID) == .updates else { return }
+            for ms in [300, 700] {
+                try? await Task.sleep(for: .milliseconds(ms))
+                position.scrollTo(id: SpoilerLine.scrollID, anchor: .center)
+            }
+        }
         // A new update on the Page starts at its top. A pushed release moved onto the Page by unfolding keeps the section it was
         // read at (RootView copies it here; 0.5.6 hotfix).
         .onChange(of: model.nav.selected?[gameID]) { _, new in
@@ -317,6 +325,8 @@ struct ReleasePage: View {
 
 /// D-6: "Story spoilers hidden" with a Show button, only when the release has spoilers.
 struct SpoilerLine: View {
+    /// The tour's step 3 scrolls the page to this line so its ring is on screen in every pose and size (bug-082).
+    static let scrollID = "tour-spoiler"
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
@@ -348,6 +358,7 @@ struct SpoilerLine: View {
         }
         .buttonStyle(.plain)
         .tappableFrame()
+        .id(SpoilerLine.scrollID)
         .tourAnchor(.spoiler)
     }
 }
