@@ -516,6 +516,15 @@ ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said 
   launch -qaRoute ps4-update/dawnwalker; fold 180 landscape-left; sleep 4; snap ps4row page-open-landscape
   launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 landscape-left; sleep 4; snap ps4row list-open-ax5
   launch -qaRoute ps4-update/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 landscape-left; sleep 4; snap ps4row page-open-ax5 ;;
+ps4row2) # #678: Back from the PS4 update lands on the game's update list at the top, so the PS4 row itself is in the still (needs app_ref = claude/copy-year-ps4)
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
+    t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
+    launch -qaRoute ps4-update/dawnwalker $pose; sleep 4; tapId BackButton; snap ps4row2 list-top-$t
+  done
+  launch -qaRoute ps4-update/dawnwalker -qaAppearance dark; sleep 4; tapId BackButton; snap ps4row2 list-top-dark ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait
