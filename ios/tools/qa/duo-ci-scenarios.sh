@@ -434,7 +434,14 @@ blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTub
   fold 0 landscape-left; sleep 3; snap blocked 2-closed-landscape
   fold 180 landscape-left; sleep 3; snap blocked 3-flat-landscape
   fold 90 landscape-left; sleep 3; snap blocked 4-book
-  fold 90 portrait; sleep 3; snap blocked 5-tabletop ;;
+  fold 90 portrait; sleep 3; snap blocked 5-tabletop
+  # bug-blocked-video-tap-targets (Iris): Closed portrait and Tabletop again at AX5, Open in YouTube a large button that wraps by words.
+  xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
+  launch -qaRoute video-blocked/dawnwalker/dawnwalker@1.1 -qaOverlay YES; sleep 6
+  fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 3; snap blocked 6-tabletop-ax5
+  fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 3; snap blocked 7-closed-portrait-ax5
+  scroll_end 200,560 200,160 blocked-ax5; snap blocked 8-closed-portrait-ax5-scrolled
+  xcrun simctl ui "$UDID" content_size large ;;
 fsxctest) # bug-071: XCUITest taps (sim-use taps did not reach the bands after the turn): enter, band tap, Exit, in Closed
   # The landscape case runs on its own after a landscape fold: XCUIDevice's orientation alone left the Duo's cover display
   # portrait (run 46107453270).
