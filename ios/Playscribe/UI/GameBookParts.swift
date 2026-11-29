@@ -1439,7 +1439,7 @@ struct LinksSheet: View {
         // One log line per opened row, so a QA run can confirm the tap reached the system (#493: the simulator showed black).
         .environment(\.openURL, OpenURLAction { url in
             Logger(subsystem: "co.codeconnectors.playscribe", category: "links").info("links open: \(url.host() ?? "?", privacy: .public)")
-            return model.playVideoLink(url) ? .handled : .systemAction
+            return model.openLink(url) ? .handled : .systemAction
         })
     }
 

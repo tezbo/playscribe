@@ -378,6 +378,8 @@ final class AppModel {
     /// The pose being laid out right now, written by RootView as it renders. Lets navigation
     /// bindings tell a user's Back from a container being torn down by a pose change. Not observed.
     @ObservationIgnored var livePose: Pose = .closed
+    /// s-07-in-app-browser: the web page in the in-app browser sheet, nil when none is shown.
+    var browserPage: BrowserPage?
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
@@ -740,6 +742,16 @@ final class AppModel {
     /// (Terry: "the dawn walker ones all open in YouTube").
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
+    /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
+    /// browser sheet when that is on and the pose allows it. True when the app handled it; false hands it to the system.
+    @discardableResult
+    func openLink(_ url: URL, inAppBrowser on: Bool = InAppBrowser.isOn) -> Bool {
+        if playVideoLink(url) { return true }
+        guard InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
+        browserPage = BrowserPage(url: url)
+        return true
+    }
+
     @discardableResult
     func playVideoLink(_ url: URL, title: String = "Video") -> Bool {
         guard let id = YouTubeLink.id(from: url) else { return false }
@@ -1210,6 +1222,10 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
+        // QA (INTERNAL, s-07-in-app-browser): "browser" turns the in-app browser on and opens a page in it.
+        case "browser":
+            UserDefaults.standard.set(true, forKey: InAppBrowser.key)
+            if let url = URL(string: "https://example.com/") { openLink(url, inAppBrowser: true) }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
