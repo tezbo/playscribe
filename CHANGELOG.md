@@ -15,8 +15,10 @@ Your Duo checks for beta 7
 5. Open Minecraft's newest update: it lists what changed. Across your games, no update says "Fixes and tuning" any more. An update with no notes shows its name only, with no made-up line under it.
 6. Open a game such as The Blood of Dawnwalker and go to Companion. It shows guide groups and a short Sources list at the end. Trophies and Maps links will appear once a game has them. Example entries (and any you bookmarked) no longer show.
 
+7. Leave the Library open on a deck card for a few seconds, Closed, in Book and in Tabletop. The art behind the card drifts slowly while the text stays still. With Reduce Motion or Low Power Mode on, the art stays still.
+
 Optional, if you have a minute
-7. In your iPhone's Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.
+8. In your iPhone's Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
