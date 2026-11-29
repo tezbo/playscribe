@@ -1124,9 +1124,9 @@ struct GameTile: View {
         .buttonStyle(.plain)
         .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
         .accessibilityElement(children: .ignore)
-        // The accessibility frame runs 8 pt wider than the cover; the id carries the cover's real
-        // width so the frame tests measure the cover, not the element (fold audit, J-5).
-        .accessibilityIdentifier("tile-\(Int((size ?? measuredWidth).rounded()))")
+        // One id per game, so a UI test can address one tile. The cover's own width, which the frame tests measure (the
+        // accessibility frame runs 8 pt wider, fold audit J-5), is in the probe value while the fold audit is on.
+        .accessibilityIdentifier("tile-\(row.id)")
         .accessibilityLabel(model.tileAccessibilityLabel(row))
         .accessibilityAddTraits(.isButton)
         .accessibilityValue(FoldAuditSwitch.enabled ? "probe id=\(Int((size ?? measuredWidth).rounded())) cover=\(Int(measuredWidth.rounded())) outer=\(Int(outerWidth.rounded()))" : "")
