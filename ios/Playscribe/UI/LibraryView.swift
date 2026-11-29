@@ -270,7 +270,13 @@ struct LibraryShelf: View {
             // Book and Tabletop place it higher up (keepCurrentAsk); Closed and Open keep it here.
             if model.showsKeepCurrentCard && duo.pose != .book && duo.pose != .tabletop { KeepCurrentCard() }
             CatchUpCard()
-            PlusCard().readingMark("plusCard")
+            // A mark on a card that renders nothing still takes a stack gap (screen diffs: libraryCards 14 pt taller, no pixel change),
+            // so the mark goes on only while the card shows; the plain id stays for the notification scroll.
+            if PlusLogic.visibleMonth(PlusStore.shared.months, cardOff: model.plusCardForced ? nil : model.data.plusCardOff) != nil {
+                PlusCard().readingMark("plusCard")
+            } else {
+                PlusCard().id("plusCard")
+            }
         }
         // Never wider than the column it sits in (Iris: the card ran past the left page's search field in Book).
         .frame(maxWidth: pageWidth, alignment: .leading)
