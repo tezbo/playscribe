@@ -547,14 +547,12 @@ ps4row5) # #678 gate: the PS4 row on the update list and the release page, Close
   launch -qaRoute ps4-update/dawnwalker; sleep 4; snap ps4row5 1-closed-page; tapId BackButton; snap ps4row5 2-closed-list
   launch -qaRoute ps4-update/dawnwalker; fold 90 landscape-left; sleep 4; snap ps4row5 3-book-page
   launch -qaRoute gamepage/dawnwalker; fold 90 landscape-left; sleep 4; snap ps4row5 4-book-gamepage ;;
-updatestab) # beta 7 gate: does the Updates tab list rows after a longer wait, and does a row open the update through the folds (bug-075 other door)
-  for o in "" "-qaOrientation landscape"; do
-    t=$(echo "${o:-portrait}" | tr -cd 'a-z')
-    launch -qaRoute two-update/updates $o; sleep 2; snap updatestab $t-2s; sleep 8; snap updatestab $t-10s
-  done
-  launch -qaRoute two-update/updates; sleep 10
-  row=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "Button .*(Out on PS5|New)" | head -1 | python3 -c 'import re,sys;m=re.search(r"\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",sys.stdin.read());print("%d,%d"%(float(m[1])+float(m[3])/2,float(m[2])+float(m[4])/2)) if m else None' 2>/dev/null); echo "row tap: $row"
-  [ -n "$row" ] && [ "$row" != None ] && sim-use tap -x ${row%,*} -y ${row#*,} --device "$UDID" >/dev/null 2>&1; sleep 3; snap updatestab 3-opened
+updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  launch -qaRoute two-update/updates; sleep 10; snap updatestab 1-list
+  tapId feedRow; snap updatestab 3-opened
   fold 180 portrait; sleep 3; snap updatestab 4-open-portrait
   fold 90 landscape-left; sleep 3; snap updatestab 5-book
   fold 180 portrait; sleep 3; snap updatestab 6-open-portrait-again
