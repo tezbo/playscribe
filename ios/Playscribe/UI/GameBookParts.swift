@@ -1308,6 +1308,14 @@ struct ReleaseDetailView: View {
                 position.scrollTo(id: mark, anchor: .top)
             }
         }
+        // Tour step 3 points at the spoiler switch: bring it into view (bug-082).
+        .task(id: model.tourStep) {
+            guard model.tourStep == .spoiler else { return }
+            for ms in [300, 700] {
+                try? await Task.sleep(for: .milliseconds(ms))
+                position.scrollTo(id: SpoilerLine.scrollID, anchor: .center)
+            }
+        }
         // Closed portrait to landscape rewraps the notes: back to the section, not the old offset.
         .onChange(of: duo.isLandscape) {
             guard let mark = ReadingPlace.mark(model.nav.anchors[Self.anchorKey(releaseID)]) else { return }
