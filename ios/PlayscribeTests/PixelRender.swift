@@ -10,7 +10,7 @@ import Testing
 /// ControlBorderTests got three blanks in a row, and in the same run CoverReduceMotionPixelTests compared two blank frames,
 /// found 0% changed and failed. A blank also reads as black, so a contrast check against white text would pass falsely.
 ///
-/// The view is drawn with `render(rasterizationScale:renderer:)` into a context this helper owns (reads of
+/// The renderer's image is copied once into a context this helper owns, and only that copy is checked and returned (reads of
 /// `ImageRenderer.cgImage` are not repeatable: BrightArtScrimTests, run 44989259183). A render with no visible pixel at all is
 /// a renderer stall, not a colour: the main run loop is let turn, with a growing pause, before the view is drawn again.
 /// Back-to-back retries (#612) landed in the same stall. A view that still draws nothing fails with `Blank`.
@@ -25,13 +25,17 @@ enum PixelRender {
         }
     }
 
-    /// The view drawn at `scale` into an RGBA context this helper owns. Throws `Blank` when every try draws nothing.
+    /// The view drawn at `scale`, copied once into an RGBA context this helper owns. Throws `Blank` when every try draws nothing.
     static func image(_ view: some View, scale: CGFloat = 1, tries: Int = 6) throws -> CGImage {
         let renderer = ImageRenderer(content: view)
+        renderer.scale = scale
         var lastSize = CGSize.zero
         for attempt in 1...tries {
-            if let ctx = draw(renderer, scale: scale, size: &lastSize), !isBlank(ctx) {
-                return try #require(ctx.makeImage())
+            // The renderer's own image keeps its geometry (whole pixels, content from the top); a first-try width or a 68.4 pt
+            // band drawn into a bitmap of our own landed half a pixel off (#693 at 15bf221 and 4cac90b, MirrorPixelTests).
+            if let cg = renderer.cgImage {
+                lastSize = CGSize(width: cg.width, height: cg.height)
+                if let ctx = copy(cg), !isBlank(ctx) { return try #require(ctx.makeImage()) }
             }
             print("PixelRender: blank render \(attempt) of \(tries) at \(Int(lastSize.width))x\(Int(lastSize.height)); "
                   + "letting the run loop turn")
@@ -40,26 +44,16 @@ enum PixelRender {
         throw Blank(tries: tries, size: lastSize)
     }
 
-    private static func draw(_ r: ImageRenderer<some View>, scale: CGFloat, size: inout CGSize) -> CGContext? {
-        var out: CGContext?
-        var drawn = CGSize.zero
-        r.render(rasterizationScale: scale) { pointSize, render in
-            // Whole pixels rounded up, as ImageRenderer's own image is: a 68.4 pt band is 69 rows. Rounding to 68 squeezed the
-            // band by 0.4 pt and MirrorPixelTests saw 6/255 steps in its gradient (#693, job 141241694237).
-            let w = Int((pointSize.width * scale).rounded(.up)), h = Int((pointSize.height * scale).rounded(.up))
-            drawn = CGSize(width: w, height: h)
-            guard w > 0, h > 0, let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
-                                                    space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
-            ctx.clear(CGRect(x: 0, y: 0, width: w, height: h))
-            // The renderer works in points and flips for a bottom-left context itself (as BrightArtScrimTests' draw relied on);
-            // only points to pixels is ours.
-            ctx.scaleBy(x: scale, y: scale)
-            render(ctx)
-            out = ctx
-        }
-        size = drawn
-        return out
+    /// One read of the renderer's image into a context that owns its buffer. Reads of `ImageRenderer.cgImage` are not
+    /// repeatable (BrightArtScrimTests, run 44989259183: two copies differed at every byte), so the copy is what is checked
+    /// and returned, never the renderer's image itself.
+    private static func copy(_ cg: CGImage) -> CGContext? {
+        guard let ctx = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: cg.width * 4,
+                                  space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.clear(CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        return ctx
     }
 
     /// True when no pixel has any alpha: nothing was drawn.
