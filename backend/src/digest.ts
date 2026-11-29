@@ -46,6 +46,7 @@ export const digestOf = (notes: NoteSection[]): Digest => {
 const HEADLINE_MAX = 100
 const KEY_MAX = 3
 const LEAD = /^(this|these|the following|below|please|we |we'|today|the game has been|hi\b|hello|hey\b|greetings|welcome|thank|thanks|dear|note\b|notes?:|patch notes?\b|known issues?\b|read more|see |click|for more|full (patch )?notes|\[?update\b|version\b|v?\d+(\.\d+)+\b)/i
+const SHOP = /\b(bundle|skin|outfit|costume|cosmetic|emote|spray|nameplate|store|shop|price|\$\d)\b/i
 const noteWords = (t: string) => t.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length
 
 /** A line fit to lead a page: a real sentence of a few words, not a greeting, a pointer to other text or a bare version. */
@@ -74,12 +75,14 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
     for (const i of s.items) {
       order++
       if (i.pcOnly) continue
-      const t = i.text.replace(/\s+/g, ' ').trim()
+      // A leftover list marker or emoji from the post's own formatting is not part of the sentence.
+      const t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').trim()
       if (t.length > 220 || !usable(t)) continue
       const c: NoteCategory = i.category ?? 'other'
       // A "new" line under a heading that says new content is the strongest; fixes lead only when nothing else is usable.
       // A line that fits whole beats one that would be cut mid-sentence.
-      const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0)
+      // A shop item (a bundle, a skin) is rarely what changed for a player, so it leads only when nothing else is usable.
+      const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0)
       picks.push({ text: t, r, order })
     }
   }
