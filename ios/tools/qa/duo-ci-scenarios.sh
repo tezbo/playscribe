@@ -434,7 +434,14 @@ blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTub
   fold 0 landscape-left; sleep 3; snap blocked 2-closed-landscape
   fold 180 landscape-left; sleep 3; snap blocked 3-flat-landscape
   fold 90 landscape-left; sleep 3; snap blocked 4-book
-  fold 90 portrait; sleep 3; snap blocked 5-tabletop ;;
+  fold 90 portrait; sleep 3; snap blocked 5-tabletop
+  # bug-blocked-video-tap-targets (Iris): Closed portrait and Tabletop again at AX5, Open in YouTube a large button that wraps by words.
+  xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
+  launch -qaRoute video-blocked/dawnwalker/dawnwalker@1.1 -qaOverlay YES; sleep 6
+  fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 3; snap blocked 6-tabletop-ax5
+  fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 3; snap blocked 7-closed-portrait-ax5
+  scroll_end 200,560 200,160 blocked-ax5; snap blocked 8-closed-portrait-ax5-scrolled
+  xcrun simctl ui "$UDID" content_size large ;;
 companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Trophies and Maps rows, Sources footer), five poses, std and AX5
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5

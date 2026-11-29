@@ -955,6 +955,17 @@ struct VideoUnavailable: View {
     var onClose: () -> Void
     static func blocksEmbedding(_ code: Int?) -> Bool { code == 101 || code == 150 }
     var body: some View {
+        // At AX5 the reason and title fill the Closed cover and pushed Open in YouTube off the bottom (#688, 393daeb): the page
+        // scrolls when it doesn't fit, and is centred as before when it does.
+        GeometryReader { geo in
+            ScrollView {
+                content.frame(maxWidth: .infinity, minHeight: geo.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var content: some View {
         // Open in YouTube sits directly under the reason, not at the foot of the screen (Iris on #554).
         ContentUnavailableView {
             Label(Self.blocksEmbedding(code) ? "This video plays only on YouTube" : "This video can’t play here", systemImage: "play.slash")
@@ -965,9 +976,16 @@ struct VideoUnavailable: View {
             }
         } actions: {
             if let url = URL(string: "https://www.youtube.com/watch?v=\(videoID)") {
-                Button("Open in YouTube") { UIApplication.shared.open(url) }
-                    .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction)
-                    .tappableFrame()
+                // bug-blocked-video-tap-targets (Iris, 27 Nov): the screen's only action, so a large prominent button in the action
+                // colour, at least 44 pt tall and growing with Dynamic Type; one line where it fits, whole words at AX sizes.
+                Button { UIApplication.shared.open(url) } label: {
+                    Text("Open in YouTube")
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .tint(PlayscribeRole.action).foregroundStyle(PlayscribeRole.onAction)
+                .tappableFrame()
             }
             if showsClose { Button("Close", action: onClose).hitTarget() }
         }
