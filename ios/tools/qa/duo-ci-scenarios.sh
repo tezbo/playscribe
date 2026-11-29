@@ -540,6 +540,13 @@ ps4row4) # #678 AX5: Back from the PS4 update, then scroll so the Patch 9.8 row 
     launch -qaRoute ps4-update/dawnwalker $pose; sleep 4; tapId BackButton
     for n in 1 2; do sim-use swipe --from ${sw% *} --to ${sw#* } --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ps4row4 ax5-$t-swipe$n; done
   done ;;
+ps4row5) # #678 gate: the PS4 row on the update list and the release page, Closed portrait and Book, standard size
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  launch -qaRoute ps4-update/dawnwalker; sleep 4; snap ps4row5 1-closed-page; tapId BackButton; snap ps4row5 2-closed-list
+  launch -qaRoute ps4-update/dawnwalker; fold 90 landscape-left; sleep 4; snap ps4row5 3-book-page
+  launch -qaRoute gamepage/dawnwalker; fold 90 landscape-left; sleep 4; snap ps4row5 4-book-gamepage ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait
