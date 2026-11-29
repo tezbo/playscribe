@@ -292,7 +292,7 @@ struct TabRoot: View {
         @Bindable var model = model
         TabView(selection: $model.data.nav.tab) {
             Tab("Library", systemImage: "books.vertical", value: AppTab.library) {
-                LibraryRoot(duo: duo).auditActive(model.nav.tab == .library).underLowerPanel(duo)
+                LibraryRoot(duo: duo).reportsTabBarInsets().auditActive(model.nav.tab == .library).underLowerPanel(duo)
                     .tourLane(model.nav.tab == .library && model.nav.gameID == nil && (model.tourWelcome || model.tourStep != nil))
             }
             .badge(model.totalUnread)

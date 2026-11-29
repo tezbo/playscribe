@@ -285,6 +285,8 @@ final class AppModel {
     /// 6b intro tour: the welcome card is up, or the step showing (nil: no tour).
     var tourWelcome = false
     var tourStep: TourStep?
+    /// The tab content's safe-area insets, from the Library (bug-081): says whether the tab bar runs along the bottom or the side.
+    var tabBarInsets: TabBarInsets?
     var player: (gameID: String, releaseID: String)?
     /// A game's trailer from its basics, or a Gallery video (no release). The game gives the Tabletop stage its key art.
     var trailer: (videoID: String, name: String, gameID: String?)?

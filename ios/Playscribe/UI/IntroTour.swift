@@ -20,7 +20,7 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// The spec's copy; an empty Library gets the longer step 1 and 2 bodies.
-    func body(emptyLibrary: Bool) -> String {
+    func body(emptyLibrary: Bool, game: String? = nil) -> String {
         switch self {
         case .openGame:
             emptyLibrary ? "Tap any game to read its latest update. Opening one does not add it to your Library."
@@ -28,7 +28,10 @@ enum TourStep: Int, CaseIterable, Codable {
         case .updates:
             emptyLibrary ? "Updates gathers every patch for your games, newest first. Add games and they appear here."
                 : "Updates gathers every patch for your games, newest first."
-        case .spoiler: "Story details stay hidden until you choose to show them."
+        // bug-082: step 3 opens a game the player did not choose, so it says which (Jun, 29 Nov).
+        case .spoiler:
+            game.map { "Opened for you: \($0). Story details stay hidden until you choose to show them." }
+                ?? "Story details stay hidden until you choose to show them."
         }
     }
 
@@ -42,8 +45,8 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// VoiceOver on each new step: "Tour, step 1 of 3. Open a game. Tap any game to read its latest update."
-    func announcement(emptyLibrary: Bool, bottomBar: Bool = false) -> String {
-        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary))"
+    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, game: String? = nil) -> String {
+        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary, game: game))"
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
@@ -58,6 +61,28 @@ enum TourCopy {
     static let skipTour = "Skip tour"
     static let replay = "Replay tour"
     static let replayFooter = "Walk through the main screens again."
+}
+
+// MARK: - Where the tabs are
+
+/// The safe-area insets the tab content sees. The system tab bar adds its height to the bottom when it runs along the bottom.
+struct TabBarInsets: Equatable { var bottom: CGFloat; var leading: CGFloat; var trailing: CGFloat }
+
+extension View {
+    /// Reports the tab content's safe-area insets to the model so the tour can say where the tabs are (bug-081). Put it behind the
+    /// tab's content, inside the TabView.
+    func reportsTabBarInsets() -> some View { modifier(TabBarInsetsReader()) }
+}
+
+private struct TabBarInsetsReader: ViewModifier {
+    @Environment(AppModel.self) private var model
+    func body(content: Content) -> some View {
+        content.background {
+            Color.clear.onGeometryChange(for: TabBarInsets.self) { g in
+                TabBarInsets(bottom: g.safeAreaInsets.bottom, leading: g.safeAreaInsets.leading, trailing: g.safeAreaInsets.trailing)
+            } action: { model.tabBarInsets = $0 }
+        }
+    }
 }
 
 // MARK: - Anchors
@@ -129,6 +154,18 @@ enum TourLayout {
     /// Open portrait (one column on the inner display, held upright). Closed (both ways), Book, Open landscape and Tabletop draw
     /// them down the side.
     static func tabsAtBottom(pose: Pose, landscape: Bool) -> Bool { pose == .flat && !landscape }
+
+    /// How much taller than the screen's own bottom inset the tab content's bottom inset must be before a bottom bar is
+    /// there (a floating bar is about 83 pt; the home indicator alone is 0 to 34).
+    static let bottomBarMinimum: CGFloat = 40
+
+    /// Where the tabs are drawn, read from the tab content's own safe area (what the system bar takes from it) against the screen's
+    /// (bug-081, Jun 29 Nov: pose names were the wrong thing to read). Bottom when the bar adds a bottom inset; a side bar takes the
+    /// side, which is where the Closed pose already keeps its own strip. Before the Library has measured, the pose decides.
+    static func tabsAtBottom(measured: TabBarInsets?, screenBottom: CGFloat, pose: Pose, landscape: Bool) -> Bool {
+        guard let m = measured else { return tabsAtBottom(pose: pose, landscape: landscape) }
+        return m.bottom - screenBottom >= bottomBarMinimum
+    }
 
     /// The first candidate on screen: inside the container, the top-most, then the leading-most. In Tabletop only the lower half
     /// counts, since nothing above the fold is tappable or pointed at (G-4).
@@ -217,7 +254,11 @@ struct TourOverlay: View {
             : duo.size.width - 2 * TourLayout.margin - (duo.pose == .tabletop ? TabletopRail.width : 0)
         return typeSize.isAccessibilitySize && free >= TourLayout.wideFrom
     }
-    private var bottomBar: Bool { TourLayout.tabsAtBottom(pose: duo.pose, landscape: duo.isLandscape) }
+    private var bottomBar: Bool {
+        TourLayout.tabsAtBottom(measured: model.tabBarInsets, screenBottom: duo.safeArea.bottom, pose: duo.pose, landscape: duo.isLandscape)
+    }
+    /// Step 3's game, named in its copy.
+    private var spoilerGame: String? { model.nav.gameID.flatMap { model.games[$0]?.name } }
     @State private var origin: CGPoint = .zero
     @State private var textHeight: CGFloat = 0
     @State private var buttonsHeight: CGFloat = 44
@@ -254,12 +295,23 @@ struct TourOverlay: View {
             }
         }
         .frame(width: duo.size.width, height: duo.size.height, alignment: .topLeading)
+        #if INTERNAL
+        // QA: what step 2's wording was decided from, for the tour scenario's per-pose check (bug-081).
+        .overlay(alignment: .topLeading) {
+            if model.tourStep != nil {
+                let m = model.tabBarInsets
+                Text("tour-tabbar: \(bottomBar ? "bottom" : "side"); tab content insets bottom \(Int(m?.bottom ?? -1)) leading \(Int(m?.leading ?? -1)) trailing \(Int(m?.trailing ?? -1)); screen bottom \(Int(duo.safeArea.bottom)); pose \(duo.pose.rawValue)")
+                    .font(.system(size: 1)).frame(width: 3, height: 1).clipped()
+                    .accessibilityIdentifier("tourTabBar")
+            }
+        }
+        #endif
         .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin = $0 }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .easeOut(duration: 0.25), value: model.tourStep)
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
-            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar)).post()
+            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, game: spoilerGame)).post()
             focused = true
         }
     }
@@ -286,7 +338,7 @@ struct TourOverlay: View {
                         // AX sizes: where the tab lives comes first, under the title, so it reads at rest; the explanation may scroll
                         // (Iris, 714a782d).
                         if typeSize.isAccessibilitySize { placeLine(step) }
-                        Text(step.body(emptyLibrary: empty)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        Text(step.body(emptyLibrary: empty, game: spoilerGame)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         if !typeSize.isAccessibilitySize { placeLine(step) }
                     } else {
                         Text(TourCopy.welcomeTitle).font(PlayscribeFont.title3).foregroundStyle(PlayscribeRole.textPrimary)

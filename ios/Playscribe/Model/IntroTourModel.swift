@@ -40,9 +40,13 @@ extension AppModel {
     /// Done: back to the Library, where the alerts soft-ask (N-1) shows by its own rule. No extra popover.
     func finishTour() {
         endTour()
+        // bug-082: the Library, with no game open. closeGame() went back one game along the trail, onto the one step 1 had opened.
         nav.detailReleaseID = nil
         nav.updatesRelease = nil
-        closeGame()
+        nav.gameID = nil
+        nav.gameTrail = nil
+        nav.trailChapters = nil
+        nav.returnTab = nil
         nav.tab = .library
     }
 

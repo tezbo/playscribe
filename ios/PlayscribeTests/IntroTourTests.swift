@@ -65,6 +65,25 @@ struct IntroTourTests {
         #expect(TourLayout.tabsAtBottom(pose: pose, landscape: landscape) == bottom)
     }
 
+    /// bug-081: measured, not named. A bar that adds 83 pt to the bottom inset is a bottom bar; one that adds none is at the side, in
+    /// any pose. Until the Library has measured, the pose decides.
+    @Test func theBarIsReadFromTheInsetsWhenThereAreSome() {
+        let along = TabBarInsets(bottom: 83, leading: 0, trailing: 0), side = TabBarInsets(bottom: 0, leading: 0, trailing: 84)
+        #expect(TourLayout.tabsAtBottom(measured: along, screenBottom: 0, pose: .closed, landscape: false))
+        #expect(TourLayout.tabsAtBottom(measured: along, screenBottom: 34, pose: .flat, landscape: false))
+        #expect(!TourLayout.tabsAtBottom(measured: side, screenBottom: 0, pose: .flat, landscape: false))
+        #expect(!TourLayout.tabsAtBottom(measured: TabBarInsets(bottom: 34, leading: 0, trailing: 0), screenBottom: 34, pose: .closed, landscape: false))
+        #expect(TourLayout.tabsAtBottom(measured: nil, screenBottom: 0, pose: .flat, landscape: false))
+        #expect(!TourLayout.tabsAtBottom(measured: nil, screenBottom: 0, pose: .closed, landscape: false))
+    }
+
+    /// bug-082: step 3 names the game it opened; with no game it keeps the plain line.
+    @Test func stepThreeNamesItsGame() {
+        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "The Blood of Dawnwalker") == "Opened for you: The Blood of Dawnwalker. Story details stay hidden until you choose to show them.")
+        #expect(TourStep.spoiler.body(emptyLibrary: false) == "Story details stay hidden until you choose to show them.")
+        #expect(TourStep.openGame.body(emptyLibrary: false, game: "X") == TourStep.openGame.body(emptyLibrary: false))
+    }
+
     @Test func tabletopCardNeverCoversItsTarget() {
         let size = CGSize(width: 951, height: 678), fold = CGRect(x: 0, y: 374, width: 951, height: 40)
         for tile in [CGRect(x: 16, y: 430, width: 100, height: 60), CGRect(x: 16, y: 560, width: 100, height: 100),
