@@ -503,6 +503,19 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
+  for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
+    t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
+    launch -qaRoute gamepage/dawnwalker $pose; sleep 4
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ps4row list-$t
+    launch -qaRoute ps4-update/dawnwalker $pose; sleep 5; snap ps4row page-$t
+    launch -qaRoute ps4-update/dawnwalker $pose; sleep 4
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ps4row page-scrolled-$t
+  done
+  launch -qaRoute gamepage/dawnwalker; fold 180 landscape-left; sleep 4; snap ps4row list-open-landscape
+  launch -qaRoute ps4-update/dawnwalker; fold 180 landscape-left; sleep 4; snap ps4row page-open-landscape
+  launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 landscape-left; sleep 4; snap ps4row list-open-ax5
+  launch -qaRoute ps4-update/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 landscape-left; sleep 4; snap ps4row page-open-ax5 ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait
