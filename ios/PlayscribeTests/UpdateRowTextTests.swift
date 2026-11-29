@@ -89,4 +89,17 @@ struct UpdateRowTextTests {
         #expect(UpdateRowText(release(name: "P", headline: nil, verification: .reported)).status == "Reported on PS5")
         #expect(UpdateRowText(release(name: "P", headline: nil, ps4: true)).status == "Out on PS5")
     }
+
+    /// bug-078: where a headline shows, it is the feed's own words or nothing. The app never invents a filler such as
+    /// "Fixes and tuning" for a release that has none.
+    @Test("No invented headline filler in the app's views")
+    func noInventedHeadline() throws {
+        let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Playscribe/UI")
+        let files = try FileManager.default.contentsOfDirectory(at: ui, includingPropertiesForKeys: nil).filter { $0.pathExtension == "swift" }
+        #expect(!files.isEmpty)
+        for f in files {
+            let src = try String(contentsOf: f, encoding: .utf8)
+            #expect(!src.contains("Text(\"Fixes and tuning\")"), "\(f.lastPathComponent) draws an invented headline")
+        }
+    }
 }

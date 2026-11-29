@@ -1,0 +1,127 @@
+import Foundation
+
+/// Companion scaffold (companion-scaffold, 0.7; structure approved by Terry 13 Nov, scoped by Nadia 29 Nov against the 0.6 page).
+/// The Companion section's blocks, in a fixed order: the guide groups, Trophies, Maps, then a Sources footer. About, Story,
+/// links, trailers and similar games are not here: What's new and Gallery already show them, so Companion never repeats them.
+/// Every slot is evaluated for every game and an empty one renders nothing, so adding a source later changes data only.
+/// Pure, so the rules are unit tested apart from the view (CompanionModelTests).
+enum CompanionModel {
+    /// The guide groups, in order. Hand-written entries map to them by their `section`; Tips is Priya's per-game tips
+    /// (s-07-companion-tips-every-game), empty until that feed lands.
+    enum Group: String, CaseIterable, Hashable {
+        case story, characters, places, howToPlay, tips
+
+        var title: String {
+            switch self {
+            case .story: "Story and world"
+            case .characters: "Characters"
+            case .places: "Places"
+            case .howToPlay: "How to play"
+            case .tips: "Tips"
+            }
+        }
+
+        /// The group a hand-written entry belongs to, by its `section` (book.json): Lore and Factions are Story and world,
+        /// Locations are Places, Mechanics, Tutorials and Help are How to play. Nil for a section we don't know.
+        static func of(section: String) -> Group? {
+            switch section.lowercased() {
+            case "lore", "factions", "story": .story
+            case "characters": .characters
+            case "locations", "places": .places
+            case "mechanics", "tutorials", "help": .howToPlay
+            case "tips": .tips
+            default: nil
+            }
+        }
+    }
+
+    struct GuideGroup: Hashable, Identifiable {
+        var group: Group
+        var entries: [BookEntry]
+        var id: Group { group }
+    }
+
+    /// A link row named by the destination's brand (the V-3 link-row exception), never an address.
+    struct LinkRow: Hashable {
+        var title: String
+        var brand: String
+        var url: URL
+    }
+
+    /// How a Trophies or Maps slot resolved: the first tier with data wins.
+    enum Tier: Hashable {
+        /// Tier 1: our own list or map, bundled or in the feed. No game has one yet.
+        case own(URL)
+        /// Tier 2: a page a person opened and confirmed, from the registry's optional `links.trophies` / `links.maps`.
+        case link(LinkRow)
+        /// Tier 3: nothing; the slot renders nothing.
+        case skipped
+    }
+
+    enum Slot: Hashable {
+        case guide(GuideGroup)
+        case trophies(Tier)
+        case maps(Tier)
+        /// The source of every block shown above, and nothing else (Terry, 13 Nov: the page names its sources).
+        case sources([String])
+    }
+
+    /// Inputs that have no source yet: our own trophy list and map, per game. Nil for every game today.
+    struct Owned: Hashable {
+        var trophies: URL?
+        var map: URL?
+    }
+
+    /// Source labels for the footer, by verification tag. Illustrative entries never ship, so they have none.
+    static func sourceLabel(verification: String) -> String? {
+        switch verification {
+        case "official": "Official game material"
+        case "secondary": "Press coverage"
+        default: nil
+        }
+    }
+
+    /// The slots to show, in order. Empty when the game has nothing for any slot (the section then hides).
+    /// - entries: the game's hand-written entries (book.json); `illustrative` ones are dropped.
+    /// - tips: Priya's tips for the game; empty today.
+    /// - links: the game's feed links (`info/<n>.json`); only `trophies` and `maps` are read here.
+    static func build(entries: [BookEntry], tips: [BookEntry] = [], links: GameBasics.Links?, owned: Owned = Owned()) -> [Slot] {
+        let shippable = (entries + tips).filter { sourceLabel(verification: $0.verification) != nil }
+        var slots: [Slot] = Group.allCases.compactMap { g in
+            let inGroup = shippable.filter { Group.of(section: $0.section) == g }
+            return inGroup.isEmpty ? nil : .guide(GuideGroup(group: g, entries: inGroup))
+        }
+        let trophies = tier(own: owned.trophies, link: links?.trophies, title: "Trophies")
+        let maps = tier(own: owned.map, link: links?.maps, title: "Map")
+        if trophies != .skipped { slots.append(.trophies(trophies)) }
+        if maps != .skipped { slots.append(.maps(maps)) }
+        guard !slots.isEmpty else { return [] }
+
+        var sources: [String] = []
+        func add(_ s: String?) { if let s, !sources.contains(s) { sources.append(s) } }
+        for slot in slots {
+            switch slot {
+            case .guide(let g): g.entries.forEach { add(sourceLabel(verification: $0.verification)) }
+            case .trophies(let t), .maps(let t):
+                switch t {
+                case .own: add("Official game material")
+                case .link(let row): add(row.brand)
+                case .skipped: break
+                }
+            case .sources: break
+            }
+        }
+        slots.append(.sources(sources))
+        return slots
+    }
+
+    /// Tier 1 (our own), else tier 2 (a confirmed link to a site we can name), else skipped. A link to a host we can't
+    /// name by brand is skipped, never shown as an address or as "the developer's site".
+    static func tier(own: URL?, link: URL?, title: String) -> Tier {
+        if let own { return .own(own) }
+        if let link, link.scheme == "https", let brand = LinkHost.name(link) {
+            return .link(LinkRow(title: "\(title) on \(brand)", brand: brand, url: link))
+        }
+        return .skipped
+    }
+}
