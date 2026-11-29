@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify fsxctest
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -442,6 +442,21 @@ blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTub
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 3; snap blocked 7-closed-portrait-ax5
   scroll_end 200,560 200,160 blocked-ax5; snap blocked 8-closed-portrait-ax5-scrolled
   xcrun simctl ui "$UDID" content_size large ;;
+companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Trophies and Maps rows, Sources footer), five poses, std and AX5
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    # A turn left over from Tabletop kept the cover in landscape (39d2937): rotate away and back first, as blocked does.
+    fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; snap companion 1-closed-$tag
+    scroll_end 233,560 233,160 companion-$tag; snap companion 2-closed-end-$tag
+    fold 0 landscape-left; sleep 3; snap companion 3-closed-landscape-$tag
+    # Each inner pose from a fresh launch: at AX5 a chain of folds left the sim in the wrong display (31da38a).
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 180 landscape-left; sleep 4; snap companion 4-flat-$tag
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 4; snap companion 5-book-$tag
+    scroll_end 700,560 700,160 companion-book-$tag; snap companion 6-book-end-$tag
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap companion 7-tabletop-$tag
+  done
+  xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
 fsxctest) # bug-071: XCUITest taps (sim-use taps did not reach the bands after the turn): enter, band tap, Exit, in Closed
   # The landscape case runs on its own after a landscape fold: XCUIDevice's orientation alone left the Duo's cover display
   # portrait (run 46107453270).

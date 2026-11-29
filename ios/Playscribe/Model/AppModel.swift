@@ -691,13 +691,23 @@ final class AppModel {
 
     /// R-7 (0.5.6): what the game has, for which sections show (GameSections).
     func sectionContent(_ gameID: String) -> GameSections.Content {
-        let entries = fixtures.book.filter { $0.gameID == gameID }
+        // Illustrative entries never ship (companion-scaffold); they don't count toward the section either.
+        let entries = fixtures.book.filter { $0.gameID == gameID && CompanionModel.sourceLabel(verification: $0.verification) != nil }
         let news = NewsStore.shared
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
+            companionLinks: companionLinkSlots(gameID).count,
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
+    }
+
+    /// Companion's Trophies and Maps slots for the game (companion-scaffold): the tiers that resolved, from the feed's links.
+    func companionLinkSlots(_ gameID: String) -> [CompanionModel.Slot] {
+        let links = game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
+        return CompanionModel.build(entries: [], links: links).filter {
+            switch $0 { case .trophies, .maps: true; default: false }
+        }
     }
 
     /// R-7: the game page's sections, in order; empty ones hidden.

@@ -14,6 +14,8 @@ enum GameSections {
         /// Companion entries of each kind (BookEntry.Chapter: world, companion).
         var worldEntries = 0
         var tipEntries = 0
+        /// Companion's Trophies and Maps rows the game has (companion-scaffold): a game with only those still shows Companion.
+        var companionLinks = 0
         /// News: nil while it has not loaded (or failed), else the number of headlines.
         var newsCount: Int?
         var galleryItems = 0
@@ -31,7 +33,7 @@ enum GameSections {
             switch s {
             case .updates, .mybook: return true
             case .news: return current == .news || (c.newsCount.map { $0 > 0 } ?? true)
-            case .companion, .world: return c.worldEntries + c.tipEntries > 0
+            case .companion, .world: return c.worldEntries + c.tipEntries + c.companionLinks > 0
             case .gallery: return c.galleryItems > 0
             }
         }
