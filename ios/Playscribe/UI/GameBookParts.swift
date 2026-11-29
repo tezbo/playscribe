@@ -756,6 +756,7 @@ struct ContentsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     SectionBar(gameID: gameID)
                     CompanionFilter(gameID: gameID)
+                    CompanionLinkRows(gameID: gameID)
                 }
                 .padding(.leading, leading)
                 .padding(.trailing, trailing)

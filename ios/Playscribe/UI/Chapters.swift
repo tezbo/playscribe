@@ -9,15 +9,87 @@ struct EntriesChapter: View {
     var gameID: String
 
     var body: some View {
-        let entries = model.companionEntries(gameID)
-        var sections: [String] = []
-        for e in entries where !sections.contains(e.section) { sections.append(e.section) }
+        // companion-scaffold (Nadia, 29 Nov): the guide groups in a fixed order, then Trophies and Maps, then the Sources footer.
+        let links = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
+        let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links)
         return VStack(alignment: .leading, spacing: 14) {
             if duo.pose != .tabletop { CompanionFilter(gameID: gameID) }
-            ForEach(sections, id: \.self) { sec in
-                SectionHeader(title: sec).id("sec-\(sec)")
-                ForEach(entries.filter { $0.section == sec }) { EntryCard(entry: $0).id("entry-\($0.id)") }
+            ForEach(slots, id: \.self) { slot in
+                switch slot {
+                case .guide(let g):
+                    SectionHeader(title: g.group.title).id("sec-\(g.group.rawValue)")
+                    ForEach(g.entries) { EntryCard(entry: $0).id("entry-\($0.id)") }
+                case .trophies, .maps:
+                    // Tabletop: the standing half is view only (G-4), so these rows are in the lower half (CompanionLinkRows).
+                    if duo.pose != .tabletop { CompanionLinkRow(slot: slot) }
+                case .sources(let names):
+                    CompanionSourcesFooter(names: names)
+                }
             }
+        }
+    }
+}
+
+/// companion-scaffold: a Trophies or Maps row, named by the destination's brand ("Trophies on PlayStationTrophies"), never an
+/// address (V-3 link-row exception). Our own list or map (tier 1) has no source yet, so it is not drawn.
+struct CompanionLinkRow: View {
+    var slot: CompanionModel.Slot
+
+    var body: some View {
+        if let row {
+            Link(destination: row.url) {
+                Label(row.title, systemImage: "arrow.up.right.square")
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .font(PlayscribeFont.subheadline)
+            .foregroundStyle(PlayscribeRole.action)
+            .tappableFrame()
+            .accessibilityHint("Opens in browser")
+            .accessibilityIdentifier(identifier)
+        }
+    }
+
+    private var row: CompanionModel.LinkRow? {
+        switch slot {
+        case .trophies(.link(let r)), .maps(.link(let r)): r
+        default: nil
+        }
+    }
+
+    private var identifier: String { if case .trophies = slot { "companionTrophies" } else { "companionMaps" } }
+}
+
+/// Tabletop's lower half, under the section bar: Companion's Trophies and Maps rows, which can't sit on the view-only stage.
+struct CompanionLinkRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .companion {
+            ForEach(model.companionLinkSlots(gameID), id: \.self) { CompanionLinkRow(slot: $0) }
+        }
+    }
+}
+
+/// companion-scaffold, V-3 Companion exception (Terry, 13 Nov): the source of each block shown on this page, and nothing else.
+struct CompanionSourcesFooter: View {
+    var names: [String]
+
+    var body: some View {
+        if !names.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Sources").font(PlayscribeFont.footnote.weight(.semibold))
+                Text(names.joined(separator: ", "))
+                    .font(PlayscribeFont.footnote)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(PlayscribeRole.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 8)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("companionSources")
         }
     }
 }
