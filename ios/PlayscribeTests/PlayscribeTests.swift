@@ -542,14 +542,14 @@ struct ReadTimeTests {
         #expect(r.readMinutes == 38)
         #expect(r.readTimeIsForFullNotes(ps5Page: false))
         let label = try #require(r.readTimeLabel(ps5Page: false))
-        #expect(label.text == "38 min read in full")
+        #expect(label.text == "38\u{00A0}min read in full", "a no-break space keeps \"38 min\" whole at AX5")
         #expect(label.spoken == "About 38 minutes to read the full notes")
 
         // Short notes, all of it near what shows: the plain read time.
         var short = release([NoteItem(text: "Fixed a crash when loading a save")])
         short.headline = "Fixed a crash"
         #expect(!short.readTimeIsForFullNotes(ps5Page: false))
-        #expect(short.readTimeLabel(ps5Page: false)?.text == "1 min read")
+        #expect(short.readTimeLabel(ps5Page: false)?.text == "1\u{00A0}min read")
         #expect(short.readTimeLabel(ps5Page: false)?.spoken == "About 1 minute to read")
 
         // Exactly twice what shows is still the plain read time; more than twice says "in full".

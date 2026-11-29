@@ -36,12 +36,13 @@ extension Release {
         return minutes > 2 * shown
     }
 
-    /// The read time as shown and as spoken, or nil with no notes.
+    /// The read time as shown and as spoken, or nil with no notes. Every place a read time shows uses this, so one update
+    /// never carries two labels (Iris). A no-break space keeps "38 min" whole when the line wraps at AX5.
     func readTimeLabel(ps5Page: Bool) -> (text: String, spoken: String)? {
         guard let m = readMinutes else { return nil }
         let unit = "minute\(m == 1 ? "" : "s")"
         return readTimeIsForFullNotes(ps5Page: ps5Page)
-            ? ("\(m) min read in full", "About \(m) \(unit) to read the full notes")
-            : ("\(m) min read", "About \(m) \(unit) to read")
+            ? ("\(m)\u{00A0}min read in full", "About \(m) \(unit) to read the full notes")
+            : ("\(m)\u{00A0}min read", "About \(m) \(unit) to read")
     }
 }
