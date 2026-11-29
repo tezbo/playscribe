@@ -76,7 +76,7 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
       order++
       if (i.pcOnly) continue
       // A leftover list marker or emoji from the post's own formatting is not part of the sentence.
-      const t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').trim()
+      const t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').replace(/\s*[(\[][A-Z][A-Z0-9]{1,9}-\d{2,8}(?:[,\s]+[A-Z][A-Z0-9]{1,9}-\d{2,8})*[)\]]\.?\s*$/, '').trim()
       if (t.length > 220 || !usable(t)) continue
       const c: NoteCategory = i.category ?? 'other'
       // A "new" line under a heading that says new content is the strongest; fixes lead only when nothing else is usable.

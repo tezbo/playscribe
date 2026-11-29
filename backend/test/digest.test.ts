@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { digestOf } from '../src/digest.ts'
+import { digestOf, headlinesOf } from '../src/digest.ts'
 import { extractNotes, tagNotes } from '../src/ingest/notes.ts'
 
 const digest = (body: string) => digestOf(tagNotes(extractNotes(body)))
@@ -41,4 +41,11 @@ test('headlinesOf: quotes the most significant official item, never a greeting; 
   assert.equal(titleSubtitle('Update 1.4'), null)
   assert.equal(headlinesOf([{ title: 'Changes', items: [item('Hi all', 'other')] }], 'Patch 2').headline, undefined)
   assert.equal(headlinesOf([{ title: 'Changes', items: [item('Fixed a crash when opening the map during the second chapter and the long chase that follows it in the old town', 'fixed')] }]).headline?.endsWith('…'), true)
+})
+
+test('headlinesOf drops a trailing tracker id from the headline and key changes', () => {
+  const notes = [{ title: 'Fixes', items: [{ text: 'Fixed an issue that caused a black background in the menu (MCPE-240020)', category: 'fixed' as const }] }]
+  const r = headlinesOf(notes as never, '')
+  assert.equal(r.headline, 'Fixed an issue that caused a black background in the menu')
+  assert.deepEqual(r.keyChanges, ['Fixed an issue that caused a black background in the menu'])
 })
