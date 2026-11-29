@@ -526,6 +526,14 @@ listplace) # polish-pose-change-scroll-anchor: the topmost update row survives C
   fold 180 landscape-left; sleep 3; state open-landscape; snap listplace 3-open-landscape
   fold 120 portrait; sleep 3; state tabletop; snap listplace 4-tabletop
   fold 0 portrait; sleep 3; state closed-again; snap listplace 5-closed-again ;;
+blank085d) # bug-085 diagnosis: Minecraft 26.60 in Closed landscape AX5; ReleasePage frame (qa-rp) by notes-section cap and title kind
+  rp() { echo "rp $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'qa-rp: [^"]*' | head -1) | heading: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '#releaseTitle')"; }
+  L="-qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5"
+  launch -qaRoute release/minecraft/minecraft@26.60 $L; sleep 10; rp land-all; snap blank085d land-all
+  launch -qaRoute release/minecraft/minecraft@26.60 -UIPreferredContentSizeCategoryName $AX5; sleep 10; rp port-all
+  launch -qaRoute release/minecraft/minecraft@26.60 $L -qaPlainTitles YES; sleep 10; rp land-plain; snap blank085d land-plain
+  for n in 1 10 20 30 40 50 60 70; do launch -qaRoute release/minecraft/minecraft@26.60 $L -qaSections $n; sleep 8; rp land-cap$n; done
+  launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape; sleep 8; rp land-std ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5

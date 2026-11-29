@@ -273,7 +273,8 @@ struct ReleaseBody: View {
                 Text("No official notes").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).
-            let groups = ChangeKind.grouped(r.notes, ps5Only: ps5Page)
+            let qaCap = UserDefaults.standard.integer(forKey: "qaSections")
+            let groups = ChangeKind.grouped(qaCap > 0 ? Array(r.notes.prefix(qaCap)) : r.notes, ps5Only: ps5Page)
             ForEach(groups, id: \.kind) { g in
                 // Reading marks (0.5.6): a pose change returns to the heading or section being read.
                 Text(g.kind.rawValue).font(PlayscribeFont.title3).padding(.top, 6)
@@ -454,7 +455,8 @@ struct NoteSectionView: View {
                     // Stacked (Iris, r054 Closed AX5): the name on its own full-width lines in whole words, the count and the
                     // chevron under it. Side by side the name got a few letters of width and broke as "Gene/ral", "Quest/s".
                     VStack(alignment: .leading, spacing: 4) {
-                        WholeWordText(text: title, font: PlayscribeFont.subheadline.weight(.semibold), lines: 3, color: nil)
+                        if UserDefaults.standard.bool(forKey: "qaPlainTitles") { Text(title).font(PlayscribeFont.subheadline.weight(.semibold)) }
+                        else { WholeWordText(text: title, font: PlayscribeFont.subheadline.weight(.semibold), lines: 3, color: nil) }
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(count).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                             Spacer(minLength: 0)
