@@ -1358,11 +1358,11 @@ final class AppModel {
         // "no-notes-update/<game>[/page]" adds a live PS5 update with no notes (state 1), likewise.
         case "pc-only" where parts.count == 1 || parts.count == 2, "no-notes-update" where parts.count == 1 || parts.count == 2:
             let gameID = parts[0]
-            let pc = route == "pc-only"
+            let pc = url.host() == "pc-only"
             let now = Date.now
             let platform = pc ? Platform.pc : Platform.ps5
             let release = Release(
-                id: "qa-\(route)-\(gameID)", gameID: gameID, displayName: pc ? "Patch 9.7" : "Update 9.6",
+                id: "qa-\(url.host() ?? "x")-\(gameID)", gameID: gameID, displayName: pc ? "Patch 9.7" : "Update 9.6",
                 kind: .patch, kindBasis: .studio, announcedAt: now, notes: [], sourceIDs: [],
                 platforms: [PlatformRelease(platform: platform, status: .live,
                                             version: nil,
