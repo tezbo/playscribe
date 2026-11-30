@@ -197,6 +197,8 @@ extension AppModel {
         switch feedStatus {
         case .offline(let d): "Offline" + (d.map { ". Updated \($0.formatted(.relative(presentation: .named)))." } ?? "")
         case .failed: "Couldn’t refresh"
+        // Honest-miss state 4: the Library always says when it last checked; only offline replaces it ("Offline. Updated …").
+        case .updated(let d): "Checked for PS5 updates \(AppModel.checkedAgo(d))."
         default: nil
         }
     }

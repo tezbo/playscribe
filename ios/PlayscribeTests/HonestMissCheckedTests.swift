@@ -23,3 +23,13 @@ struct HonestMissCheckedTests {
         for w in ["soon", "will", "we’ll"] { #expect(!t.lowercased().contains(w)) }
     }
 }
+
+extension HonestMissCheckedTests {
+    @MainActor @Test func theLibraryLineSaysWhenItChecked() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "libline-\(UUID().uuidString).json"))
+        m.feedStatus = .updated(.now.addingTimeInterval(-12 * 60))
+        #expect(m.feedStatusLine == "Checked for PS5 updates 12 min ago.")
+        m.feedStatus = .offline(nil)
+        #expect(m.feedStatusLine == "Offline")   // offline replaces it (E-1)
+    }
+}
