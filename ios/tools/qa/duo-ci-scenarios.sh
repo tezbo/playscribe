@@ -512,6 +512,18 @@ honestmiss-std|honestmiss-ax5|honestmiss-dark) # #718 (Max): honest-miss states,
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss $t-3-book
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap honestmiss $t-4-tabletop
   done ;;
+honestmiss2-std|honestmiss2-ax5|honestmiss2-dark) # #718 re-shoot 2: forced no-notes on dawnwalker (Minecraft is not bundled) + PC-only game page scrolled one step, each pose before and after one swipe
+  case "$s" in honestmiss2-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss2-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  for r in no-notes-update/dawnwalker no-notes-update/dawnwalker/page pc-only/dawnwalker/page; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r $ex; sleep 4; snap honestmiss2 $t-1-closed-portrait
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss2 $t-1b-closed-portrait-swiped
+    launch -qaRoute $r $ex -qaOrientation landscape; sleep 4; snap honestmiss2 $t-2-closed-landscape
+    sim-use swipe --from 340,420 --to 340,150 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss2 $t-2b-closed-landscape-swiped
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss2 $t-3-book
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap honestmiss2 $t-4-tabletop
+    sim-use swipe --from 330,620 --to 330,440 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss2 $t-4b-tabletop-swiped
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
