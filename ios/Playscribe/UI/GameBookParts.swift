@@ -892,7 +892,7 @@ struct ContentsHead: View {
             if duo.pose == .tabletop, let game { GameGenresLine(game: game) }
             if model.entry(gameID) == nil, let game {
                 Button("Add to library") { model.addGame(game, status: .watching) }
-                    .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeColor.onAccent).hitTarget()
+                    .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction).hitTarget()
             }
         }
     }
