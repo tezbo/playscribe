@@ -277,7 +277,7 @@ struct ReleaseBody: View {
                 // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
                 VStack(alignment: .leading, spacing: 2) {
                     Text(HonestMiss.pageNoNotes)
-                    if let d = model.lastChecked { Text(AppModel.checkedSentence(d)) }
+                    Text(AppModel.checkedSentence(model.lastChecked))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .combine)
