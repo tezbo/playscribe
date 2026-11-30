@@ -102,4 +102,14 @@ struct StatusBarToneWindowTests {
         tone.setPageLight(false)
         #expect(!tone.windowShown)
     }
+
+    /// bug-087: under the tour a sliver of hero past the bar leaves the glyphs dark on cream; a real hero still lights them.
+    @Test func tourIgnoresASliverOfArtButNotAHero() {
+        let bar: CGFloat = 54
+        let sliver = CGRect(x: 0, y: -200, width: 400, height: 200 + bar + 10)
+        #expect(StatusBarTone.isLight(current: true, barBottom: bar, art: [sliver], coverUp: false))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [sliver], coverUp: false, tour: true))
+        let hero = CGRect(x: 0, y: 0, width: 400, height: 300)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
+    }
 }
