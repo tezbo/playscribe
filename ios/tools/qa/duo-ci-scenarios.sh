@@ -556,6 +556,13 @@ honestmiss4-std|honestmiss4-ax5|honestmiss4-dark) # #718 58f371e1: no-notes page
     sleep 1; snap honestmiss4 missing-$pose-1s
     sleep 11; snap honestmiss4 missing-$pose-11s
   done ;;
+honestmiss5-std|honestmiss5-ax5|honestmiss5-dark) # #718 6675c1ae: missing-update in Book, Open landscape and Tabletop shows E-3 (not the newest update); shots right after the fold and 11 s later
+  case "$s" in honestmiss5-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss5-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  r=missing-update/dawnwalker
+  launch -qaRoute $r $ex; fold 90 landscape-left; snap honestmiss5 book-0s; sleep 11; snap honestmiss5 book-11s
+  launch -qaRoute $r $ex; fold 180 landscape-left; snap honestmiss5 open-landscape-0s; sleep 11; snap honestmiss5 open-landscape-11s
+  launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; snap honestmiss5 tabletop-0s; sleep 11; snap honestmiss5 tabletop-11s
+  launch -qaRoute $r $ex; fold 180 portrait; snap honestmiss5 open-portrait-0s; sleep 11; snap honestmiss5 open-portrait-11s ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
