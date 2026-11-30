@@ -659,6 +659,37 @@ tourgate6-std|tourgate6-ax5) # tourgate redo, all six poses: the Settings panel 
   gate2 "$z-open-landscape" 180 landscape-left
   gate2 "$z-tabletop" 120 portrait
   gate2 "$z-open-portrait" 180 portrait ;;
+tourgate7-std|tourgate7-ax5) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
+  drag7() { local f x y w h cx; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep 'Tour, step' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 0
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}; cx=$(( ${x%.*} + ${w%.*} / 2 ))
+    sim-use swipe --from "$cx,$((${y%.*} + ${h%.*} + 150))" --to "$cx,$((${y%.*} + ${h%.*} + 10))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate7 "$1"; }
+  gate2() { local name=$1; shift
+    launch -qaRoute settings $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    for i in $(seq 1 24); do
+      tapId replayTour && break
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
+      hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
+      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
+      hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
+      sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done
+    sleep 4; snap tourgate7 "$name-1"
+    drag7 "$name-1drag"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate7 "$name-2"
+    drag7 "$name-2drag"; }
+  if [ "$s" = tourgate7-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  gate2 "$z-closed-portrait"
+  TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  gate2 "$z-book" 90 landscape-left
+  gate2 "$z-open-landscape" 180 landscape-left
+  gate2 "$z-tabletop" 120 portrait
+  gate2 "$z-open-portrait" 180 portrait ;;
 tourgate3-std) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
