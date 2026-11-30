@@ -29,4 +29,23 @@ enum HonestMiss {
 
     /// State 2, update page for a PC-only patch: the band under the header.
     static let pcOnlyBand = "PC only. This update isn’t on PS5."
+
+    /// What a game's page leads with. Exactly one case per game: a game never shows a blank page (spec acceptance).
+    enum Lead: Hashable {
+        /// The newest PS5 patch, with notes to read.
+        case notes
+        /// State 1: the newest PS5 patch is known, no notes text found.
+        case noNotes
+        /// State 2: the newest patch overall is PC only; a PS5 patch (with or without notes) is named above the list, or none exists.
+        case pcOnlyLatest
+        /// GR-1: no PS5 release known at all ("Out on PS5 since …", "Watching for PS5 notes").
+        case noRelease
+    }
+
+    /// `releases` are one game's, newest first by any platform's date (AppModel.releases).
+    static func lead(_ releases: [Release]) -> Lead {
+        if pcOnlyLine(releases) != nil { return .pcOnlyLatest }
+        guard let newest = releases.filter(\.isPS5Listed).sorted(by: { AppModel.newer($0, $1, by: \.ps5Date) }).first else { return .noRelease }
+        return hasNoNotes(newest) ? .noNotes : .notes
+    }
 }
