@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { bandaiUpdateLinks, parseBandaiArticle, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews } from '../src/ingest/adapters.ts'
+import { bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
@@ -360,4 +360,107 @@ test('a one-game export rewrites only that game, its index entry, latest and the
 test('a sentence in a heading tag is the post\'s text, not a heading: a post of only such lines still has notes (data-notes-coverage-all-games)', () => {
   const sections = extractNotes('[h2]Thank you for playing. The new patch version 1.0.5 has been released to fix some issues.[/h2]\n[h3]Collect all of your favorite pirates and craft badges![/h3]\n[h2]Bug Fixes[/h2][list][*]Fixed a crash[/list]')
   assert.deepEqual(sections.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['Thank you for playing. The new patch version 1.0.5 has been released to fix some issues.', 'Collect all of your favorite pirates and craft badges!']], ['Bug Fixes', ['Fixed a crash']]])
+})
+
+// Call of Duty: Activision's patch-notes pages (callofduty.com/patchnotes), one living page per season. Fixtures are trimmed
+// from the live pages (30 Nov 2026): every dated block is kept, each cut to its first items.
+const codFx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+const COD = 'https://www.callofduty.com/patchnotes/'
+const codPosts = (fixture: string, path: string) => parseCodPatchNotes('cod', COD + path, codFx(fixture))
+
+test('Call of Duty sitemap: each game takes its own pages, newest first, without other-language copies or .html twins', () => {
+  const sm = codFx('cod-sitemap.xml')
+  const pick = (slug: string) => codPatchLinks(sm, 'https://www.callofduty.com/sitemap.xml', slug).map((u) => u.slice(COD.length))
+  assert.deepEqual(pick('-modern-warfare-4-'), [
+    '2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes',
+    '2026/10/call-of-duty-modern-warfare-4-launch-patch-notes',
+    '2026/08/call-of-duty-modern-warfare-4-beta-patch-notes',
+  ])
+  assert.deepEqual(pick('-black-ops-6-|/bo6-preseason-'), [
+    '2025/10/call-of-duty-black-ops-6-season-06-patch-notes',
+    '2025/08/call-of-duty-black-ops-6-season-05-patch-notes',
+    '2024/10/bo6-preseason-patch-notes',
+  ])
+  assert.deepEqual(pick('-modern-warfare-iii-'), ['2023/12/call-of-duty-modern-warfare-iii-season-1-patch-notes'])
+  assert.deepEqual(pick('-warzone-'), ['2026/11/call-of-duty-mw4-warzone-season-1-patch-notes', '2026/09/call-of-duty-bo7-warzone-season-06-patch-notes'])
+  // Each registered game's pattern matches what the test above expects of it.
+  const slugs = Object.fromEntries(Object.values(registry.games).flatMap((g) => g.sources).filter((s) => s.kind === 'codPatchNotes').map((s) => [s.id, s.slugMatch]))
+  assert.equal(slugs['cod-bo6-patch-notes'], '-black-ops-6-|/bo6-preseason-')
+  assert.equal(slugs['cod-warzone-patch-notes'], '-warzone-')
+})
+
+test('Call of Duty page: one post per dated block, dated by its heading, with its notes and nothing after the page ends', () => {
+  const posts = codPosts('cod-mw4-season-1.html', '2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes')
+  assert.deepEqual(posts.map((p) => p.publishedAt.slice(0, 10)), ['2026-11-23', '2026-11-19', '2026-11-16', '2026-11-13', '2026-11-12', '2026-11-11', '2026-11-10', '2026-11-07', '2026-11-06', '2026-11-05'])
+  const [nov23] = posts
+  assert.equal(nov23!.title, 'Season 1 patch notes, November 23')
+  assert.equal(nov23!.url, `${COD}2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes#nov23`)
+  assert.equal(nov23!.postId, `${COD}2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes#2026-11-23`, 'keyed by its date, not the page\'s anchor names')
+  for (const p of posts) {
+    const notes = extractNotes(p.body)
+    assert.ok(notes.reduce((n, s) => n + s.items.length, 0) > 0, `${p.title} has notes`)
+    assert.ok(!notes.some((s) => /^(?:\w+ )?\w+ \d{1,2}(st|nd|rd|th)?, \d{4}$/.test(s.title)), `${p.title}: the date heading is not a section`)
+  }
+  // Mode headings (GLOBAL, MULTIPLAYER, DMZ) stay inside their day; the season's "Additional November 5 Updates" and intro are one day.
+  assert.ok(posts.filter((p) => p.publishedAt.startsWith('2026-11-05')).length === 1)
+  assert.ok(!posts.at(-1)!.body.includes('Related Articles'), 'the page ends at Related Articles')
+})
+
+test('Call of Duty page: a date only in an anchor id or the contents line, weekday headings, and the season opening on its first day', () => {
+  // Black Ops 7: "oct14" sits on a MULTIPLAYER heading; "sep16" on "Welcome to Season 06", which the contents line calls "Overview".
+  const bo7 = codPosts('cod-bo7-season-06.html', '2026/09/call-of-duty-black-ops-7-season-06-patch-notes')
+  assert.deepEqual(bo7.map((p) => p.publishedAt.slice(0, 10)), ['2026-10-14', '2026-10-07', '2026-09-30', '2026-09-24', '2026-09-16'])
+  assert.equal(extractNotes(bo7.at(-1)!.body)[0]!.title, 'Welcome to Season 06')
+  // Warzone: "WEDNESDAY SEPTEMBER 16" with no year takes the page's; the heading's words beat its stale "aug19" anchor.
+  const wz = codPosts('cod-bo7-warzone-season-06.html', '2026/09/call-of-duty-bo7-warzone-season-06-patch-notes')
+  assert.deepEqual(wz.map((p) => p.publishedAt.slice(0, 10)), ['2026-10-14', '2026-10-07', '2026-09-30', '2026-09-24', '2026-09-16'])
+  // Modern Warfare III: days marked by ids on blocks ("sep24global", "sep24mp", "sep24zm") make one post each; the undated
+  // "Welcome to Season 6" joins the season's first day.
+  const mw3 = codPosts('cod-mw3-season-6.html', '2024/09/call-of-duty-modern-warfare-iii-season-6-patch-notes')
+  assert.deepEqual(mw3.map((p) => p.publishedAt.slice(0, 10)), ['2024-10-25', '2024-10-21', '2024-10-01', '2024-09-24', '2024-09-19', '2024-09-18'])
+  assert.ok(extractNotes(mw3.at(-1)!.body).some((s) => s.title === 'Welcome to Season 6'))
+})
+
+test('Call of Duty page: a season that runs past December dates January in the next year; a page with no dated block gives nothing', () => {
+  const page = (body: string) => `<h1>Call of Duty: Black Ops 7 Season 01 Patch Notes</h1>${body}<h2>Related Articles</h2><p>Other news</p>`
+  const posts = parseCodPatchNotes('cod', `${COD}2025/12/call-of-duty-black-ops-7-season-01-patch-notes`, page('<h2>January 8</h2><ul><li>Fixed a crash.</li></ul><h2>December 4</h2><ul><li>Welcome.</li></ul>'))
+  assert.deepEqual(posts.map((p) => [p.publishedAt, p.title]), [['2026-01-08T12:00:00.000Z', 'Season 01 patch notes, January 8'], ['2025-12-04T12:00:00.000Z', 'Season 01 patch notes, December 4']])
+  assert.deepEqual(parseCodPatchNotes('cod', `${COD}2025/12/x`, page('<h2>MULTIPLAYER</h2><ul><li>A change.</li></ul>')), [])
+})
+
+test('Call of Duty: every update on the page is a live PS5 release from an official source, pending like any post that does not say "live on PS5"; reading old pages sends no alert', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.callofduty.com/sitemap.xml': codFx('cod-sitemap.xml'),
+    [`${COD}2026/09/call-of-duty-bo7-warzone-season-06-patch-notes`]: codFx('cod-bo7-warzone-season-06.html'),
+  })
+  await seedGames({ db, fetchFn, igdb: null })
+  // The source is manual in production (see the next test); this one turns it on to check what a read would make.
+  const src = registry.games['cod-warzone']!.sources.find((s) => s.kind === 'codPatchNotes')!
+  src.fetch = 'auto'
+  const summary = await runIngest({ db, fetchFn, igdb: null }, { force: true, games: ['cod-warzone'] }).finally(() => (src.fetch = 'manual'))
+  assert.deepEqual(summary.errors, [], 'the newer page the fake site lacks is skipped, not an error')
+  const ids = releasesOf(db, 'cod-warzone')
+  assert.equal(ids.length, 5)
+  for (const id of ids) {
+    const ps5 = ps5Of(db, id)!
+    assert.deepEqual([ps5.status, ps5.verification], ['live', 'pending'], id)
+    assert.equal(ps5.version, null, 'no version is read from these pages')
+  }
+  assert.equal(queueNewPs5(db, { maxAgeHours: 72 }).jobs.length, 0, 'updates from September and October are too old to alert')
+})
+
+test('Call of Duty: callofduty.com refuses our reader\'s own identity, so its sources stay manual and nothing polls them', async () => {
+  const cod = Object.values(registry.games).flatMap((g) => g.sources).filter((s) => s.kind === 'codPatchNotes')
+  assert.equal(cod.length, 5)
+  assert.ok(cod.every((s) => s.fetch === 'manual'))
+  const db = openDb(':memory:')
+  let asked = 0
+  const fetchFn = (async (input: string | URL | Request) => {
+    if (String(input instanceof Request ? input.url : input).includes('callofduty.com')) asked++
+    return new Response('<html></html>')
+  }) as typeof fetch
+  await seedGames({ db, fetchFn, igdb: null })
+  await runIngest({ db, fetchFn, igdb: null }, { force: true, games: ['cod-warzone', 'cod-bo7', 'cod-bo6', 'cod-mw3', 'cod-mw4'] })
+  assert.equal(asked, 0)
 })

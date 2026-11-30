@@ -1,5 +1,5 @@
 {
-  "$comment": "Per-game official source registry. See docs/ps5-patch-data.md. trust=official can set PS5 status; secondary can only mark 'reported'; a Steam patch is taken as out on PS5 too (verification assumed) unless steamIsPcPort is set. fetch=manual means the site blocks automated fetches; do not work around it. playstation-blog is manual on purpose (2026-11-03, Theo): playstation.com's terms bar automated access; re-enable only with written permission (docs/ps5-patch-data.md). A game with no source has a sourceGap (reason, next step, date); the registry test fails for neither (Terry, 22 Nov 2026).",
+  "$comment": "Per-game official source registry. See docs/ps5-patch-data.md. trust=official can set PS5 status; secondary can only mark 'reported'; a Steam patch is taken as out on PS5 too (verification assumed) unless steamIsPcPort is set. fetch=manual means the site blocks automated fetches; do not work around it. playstation-blog is manual on purpose (2026-11-03, Theo): playstation.com's terms bar automated access; re-enable only with written permission (docs/ps5-patch-data.md). A game with no source has a sourceGap (reason, next step, date); the registry test fails for neither (Terry, 22 Nov 2026). The Call of Duty patch-notes sources (codPatchNotes) are manual on purpose (2026-11-30, Theo): callofduty.com answers browsers only and refuses our reader's own User-Agent; re-enable only when Activision allows it, never by sending a browser's identity.",
   "version": 1,
   "shared": [
     {
@@ -339,8 +339,26 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "cod-mw4-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-modern-warfare-4-"
         }
-      ]
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/modernwarfare4",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
     },
     "gta5": {
       "name": "Grand Theft Auto V",
@@ -2345,6 +2363,212 @@
         "reason": "Roblox updates its client and experiences on the server every week with no player-facing patch notes. The only official notes are the Developer Forum release notes (devforum.roblox.com/c/updates/release-notes/62, RSS), written for creators about Studio and the Engine and linking out to the Creator Hub, so they are not a player patch source.",
         "next": "Priya: watch for a player-facing Roblox update page or feed. Until then the app says plainly that Roblox lists no notes.",
         "since": "2026-11-27"
+      }
+    },
+    "cod-bo7": {
+      "name": "Call of Duty: Black Ops 7",
+      "aliases": [
+        "Black Ops 7",
+        "BO7"
+      ],
+      "igdbId": 348220,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-bo7-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-black-ops-7-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-bo6": {
+      "name": "Call of Duty: Black Ops 6",
+      "aliases": [
+        "Black Ops 6",
+        "BO6"
+      ],
+      "igdbId": 302156,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-bo6-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-black-ops-6-|/bo6-preseason-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-mw3": {
+      "name": "Call of Duty: Modern Warfare III",
+      "aliases": [
+        "Modern Warfare III",
+        "MWIII",
+        "MW3"
+      ],
+      "igdbId": 260780,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-mw3-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-modern-warfare-iii-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-warzone": {
+      "name": "Call of Duty: Warzone",
+      "aliases": [
+        "Warzone"
+      ],
+      "exclude": [
+        "Warzone Mobile"
+      ],
+      "igdbId": 217815,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-warzone-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-warzone-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/warzone",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-mw2": {
+      "name": "Call of Duty: Modern Warfare II",
+      "aliases": [
+        "Modern Warfare II",
+        "MWII"
+      ],
+      "igdbId": 200165,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Modern Warfare II, so there is no official text to read.",
+        "next": "Theo: recheck the sitemap when Activision adds pages; the press covers any new patch as Reported meanwhile.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "cod-mw2019": {
+      "name": "Call of Duty: Modern Warfare",
+      "aliases": [
+        "Modern Warfare 2019",
+        "CoD MW 2019"
+      ],
+      "exclude": [
+        "Modern Warfare II",
+        "Modern Warfare III",
+        "Modern Warfare 2",
+        "Modern Warfare 3",
+        "Modern Warfare 4",
+        "Modern Warfare Remastered"
+      ],
+      "igdbId": 119177,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Modern Warfare (2019), so there is no official text to read.",
+        "next": "Theo: recheck the sitemap when Activision adds pages; the press covers any new patch as Reported meanwhile.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "cod-bo2": {
+      "name": "Call of Duty: Black Ops II",
+      "aliases": [
+        "Black Ops II",
+        "Black Ops 2"
+      ],
+      "igdbId": 1122,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Black Ops II, a PlayStation 3 game, so there is no official text to read.",
+        "next": "None while the game gets no patches; recheck if Activision posts one.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "cod-bo": {
+      "name": "Call of Duty: Black Ops",
+      "exclude": [
+        "Black Ops II",
+        "Black Ops 2",
+        "Black Ops III",
+        "Black Ops 3",
+        "Black Ops 4",
+        "Black Ops 6",
+        "Black Ops 7",
+        "Cold War",
+        "Declassified"
+      ],
+      "igdbId": 545,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Black Ops (2010), a PlayStation 3 game, so there is no official text to read.",
+        "next": "None while the game gets no patches; recheck if Activision posts one.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
       }
     }
   }
