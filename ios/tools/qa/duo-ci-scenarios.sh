@@ -543,7 +543,7 @@ honestmiss4-std|honestmiss4-ax5|honestmiss4-dark) # #718 58f371e1: no-notes page
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss4 $t-3-book
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap honestmiss4 $t-4-tabletop
   done
-  r=release/dawnwalker/no-such-release
+  r=missing-update/dawnwalker
   for pose in closed-portrait closed-landscape book open-landscape tabletop open-portrait; do
     case $pose in
       closed-portrait) launch -qaRoute $r $ex ;;
