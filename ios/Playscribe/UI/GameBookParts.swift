@@ -108,7 +108,7 @@ struct PageView: View {
             guard model.tourStep == .spoiler, model.section(gameID) == .updates else { return }
             for ms in [300, 700] {
                 try? await Task.sleep(for: .milliseconds(ms))
-                position.scrollTo(id: SpoilerLine.scrollID, anchor: .center)
+                position.scrollTo(id: SpoilerLine.scrollID, anchor: duo.isLandscape ? UnitPoint(x: 0.5, y: 0.85) : .center)
             }
         }
         // A new update on the Page starts at its top. A pushed release moved onto the Page by unfolding keeps the section it was
@@ -1319,7 +1319,7 @@ struct ReleaseDetailView: View {
             guard model.tourStep == .spoiler else { return }
             for ms in [300, 700] {
                 try? await Task.sleep(for: .milliseconds(ms))
-                position.scrollTo(id: SpoilerLine.scrollID, anchor: .center)
+                position.scrollTo(id: SpoilerLine.scrollID, anchor: duo.isLandscape ? UnitPoint(x: 0.5, y: 0.85) : .center)
             }
         }
         // Closed portrait to landscape rewraps the notes: back to the section, not the old offset.

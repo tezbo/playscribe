@@ -323,7 +323,7 @@ struct TourOverlay: View {
                 // AX5: the card may take the screen between the safe area and the tab bar, so the body is never cut to a
                 // title (Closed landscape AX5 at c73186d2 showed only "2 of 3" and half a title).
                 ? duo.size.height - duo.safeArea.top - (duo.isLandscape ? duo.safeArea.bottom + TourLayout.margin : TourLayout.tabBarReserve + duo.safeArea.bottom) - 8
-                : duo.size.height * 0.5
+                : duo.size.height * (duo.isLandscape ? 0.7 : 0.5)   // landscape is short: 0.5 cut the last line of step 3 (Quinn, 2eed0fa)
         VStack(alignment: .leading, spacing: 12) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 6) {
