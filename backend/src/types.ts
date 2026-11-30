@@ -71,6 +71,8 @@ export interface Release {
   headline?: string
   /** Up to 3 lines quoted from the official notes (src/digest.ts headlinesOf). */
   keyChanges?: string[]
+  /** Creator or modder group titles folded into the last group; the log of what moved. */
+  foldedGroups?: string[]
   revision: number
   updatedAt: string
 }

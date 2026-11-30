@@ -49,3 +49,22 @@ test('headlinesOf drops a trailing tracker id from the headline and key changes'
   assert.equal(r.headline, 'Fixed an issue that caused a black background in the menu')
   assert.deepEqual(r.keyChanges, ['Fixed an issue that caused a black background in the menu'])
 })
+
+test('creator and modder groups fold into one last group, with a log, and never lead a headline', async () => {
+  const { foldCreatorGroups, isCreatorGroup, CREATOR_GROUP } = await import('../src/ingest/creator-groups.ts')
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const notes = [
+    { title: 'API', items: [it('Added the isSneaking property to Player')] },
+    { title: 'Blocks', items: [it('Added the straw bed and the cushion block')] },
+    { title: '◆ MODDING ◆', items: [it('Mod folders now load from the shared path')] },
+    { title: 'AI Goals', items: [it('minecraft:behavior.sneak now has a priority field')] },
+  ]
+  const { notes: out, folded } = foldCreatorGroups(notes)
+  assert.deepEqual(out.map((s) => s.title), ['Blocks', CREATOR_GROUP])
+  assert.deepEqual(folded, ['API', 'MODDING', 'AI Goals'])
+  assert.equal(out[1]!.items[0]!.text, 'API: Added the isSneaking property to Player')
+  assert.equal(out[1]!.items.length, 3)
+  assert.equal(headlinesOf(out, '').headline, 'Added the straw bed and the cushion block')
+  for (const t of ['General', 'Technical', 'Developer note', 'Stability and Performance', 'Mobs', 'Items']) assert.equal(isCreatorGroup(t), false, t)
+  assert.equal(foldCreatorGroups([{ title: 'Blocks', items: [it('Added the straw bed block')] }]).folded.length, 0)
+})
