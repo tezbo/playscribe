@@ -374,4 +374,6 @@ test('zendeskHelp: a studio help center section becomes posts, newest first, dra
   ])
   assert.deepEqual(posts.map((p) => [p.postId, p.title, p.publishedAt]), [['42678578786829', 'Patch Notes [v. 06.06]', '2026-01-14T10:00:00.000Z']])
   assert.match(posts[0]!.body, /Power Saver/)
+  // A title that names its own release day wins over the day the article was written.
+  assert.equal(parseZendeskArticles('b', [{ id: 9, title: 'Patch 1.036.178 (July 21, 2025)', html_url: 'z', created_at: '2025-07-18T09:00:00Z', body: '<p>x</p>' }])[0]!.publishedAt, '2025-07-21T12:00:00.000Z')
 })

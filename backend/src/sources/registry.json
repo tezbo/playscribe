@@ -2481,6 +2481,33 @@
         "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii-remastered/",
         "patchNotes": "https://feedback.naughtydog.com/hc/en-us/sections/22880505994644-Patch-Notes"
       }
+    },
+    "days-gone-19561": {
+      "name": "Days Gone",
+      "aliases": [
+        "Days Gone Remastered"
+      ],
+      "igdbId": 19561,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "days-gone-bend-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.bendstudio.com/hc/en-us/sections/40704167501843-PlayStation-5",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true,
+          "patchOnly": true,
+          "titleMatch": "^patch\\b"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/days-gone-remastered/"
+      }
     }
   }
 }

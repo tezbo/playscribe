@@ -368,10 +368,16 @@ export const zendeskTarget = (url: string) => {
   if (!m) throw new Error(`not a help center section or category url: ${url}`)
   return { api: `${u.origin}/api/v2/help_center/${m[1]}/${m[2]}/${m[3]}/articles.json?per_page=100&sort_by=created_at&sort_order=desc` }
 }
+/** A title that names its own release day ("Patch 1.036.178 (July 21, 2025)") says when the patch came out; the article may have been written days before. */
+const titleDay = (title: string): string | null => {
+  const m = title.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/i)
+  const t = m ? Date.parse(`${m[1]} ${m[2]}, ${m[3]} 12:00:00 UTC`) : NaN
+  return Number.isNaN(t) ? null : new Date(t).toISOString()
+}
 export const parseZendeskArticles = (sourceId: string, articles: ZendeskArticle[]): Post[] =>
   articles
     .filter((a) => !a.draft && a.body)
-    .map((a) => ({ sourceId, postId: String(a.id), url: a.html_url, title: a.title, publishedAt: new Date(a.created_at).toISOString(), body: a.body! }))
+    .map((a) => ({ sourceId, postId: String(a.id), url: a.html_url, title: a.title, publishedAt: titleDay(a.title) ?? new Date(a.created_at).toISOString(), body: a.body! }))
 
 const zendeskHelp = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts): Promise<Post[]> => {
   const out: ZendeskArticle[] = []
