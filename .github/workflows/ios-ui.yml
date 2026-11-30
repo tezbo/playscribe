@@ -205,7 +205,12 @@ jobs:
                 cur=$(app_pid); [ -n "$cur" ] && [ "$cur" != "$old_pid" ] && break
                 sleep 1
               done
-              sleep 10
+              # Unfold only once the game page's Back is on screen (the test reads its launch display after Back shows). A fixed
+              # 10 s was shorter than the page took on a slow runner, so the unfold came first and the test failed its own
+              # "launched on the inner display" precondition with nothing measured (#701, ui (inner) 141576843405).
+              for i in $(seq 1 60); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'gameBack' && break; sleep 1; done
+              echo "unfold: Back seen after ${i} s" >> inner-uitests.log
+              sleep 3
               echo "unfold: hinge $1, landscape-left" >> inner-uitests.log
               fold "$1"; sim-use ios rotate landscape-left --device "$UDID" ) &
             xcodebuild test-without-building -project ios/Playscribe.xcodeproj -scheme PlayscribeUI \
