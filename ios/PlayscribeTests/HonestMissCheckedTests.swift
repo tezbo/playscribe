@@ -14,7 +14,7 @@ struct HonestMissCheckedTests {
 
     @Test func aDateAtOrPast24Hours() {
         let d = now.addingTimeInterval(-86_400)
-        #expect(AppModel.checkedAgo(d, now: now) == d.localDayMonth)
+        #expect(AppModel.checkedAgo(d, now: now) == d.localShortDay)
     }
 
     @Test func sentenceHasNoPromiseAndCurlyFreeCopy() {
