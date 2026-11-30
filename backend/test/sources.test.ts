@@ -376,4 +376,10 @@ test('zendeskHelp: a studio help center section becomes posts, newest first, dra
   assert.match(posts[0]!.body, /Power Saver/)
   // A title that names its own release day wins over the day the article was written.
   assert.equal(parseZendeskArticles('b', [{ id: 9, title: 'Patch 1.036.178 (July 21, 2025)', html_url: 'z', created_at: '2025-07-18T09:00:00Z', body: '<p>x</p>' }])[0]!.publishedAt, '2025-07-21T12:00:00.000Z')
+  // A title that names a day still ahead is not a patch that is out: skipped until that day arrives.
+  const week = (d: number) => new Date(Date.now() + d * 86400_000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  const future = { id: 10, title: `Patch 1.040 (${week(7)})`, html_url: 'f', created_at: new Date().toISOString(), body: '<p>x</p>' }
+  const past = { id: 11, title: `Patch 1.039 (${week(-7)})`, html_url: 'p', created_at: new Date(Date.now() - 12 * 86400_000).toISOString(), body: '<p>x</p>' }
+  assert.deepEqual(parseZendeskArticles('b', [future, past]).map((p) => p.postId), ['11'])
+  assert.equal(Date.parse(parseZendeskArticles('b', [past])[0]!.publishedAt) > Date.now() - 8 * 86400_000, true, 'the title day wins over created_at')
 })

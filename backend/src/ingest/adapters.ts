@@ -374,9 +374,11 @@ const titleDay = (title: string): string | null => {
   const t = m ? Date.parse(`${m[1]} ${m[2]}, ${m[3]} 12:00:00 UTC`) : NaN
   return Number.isNaN(t) ? null : new Date(t).toISOString()
 }
-export const parseZendeskArticles = (sourceId: string, articles: ZendeskArticle[]): Post[] =>
+/** An article whose title names a day still ahead is the announcement of a patch that is not out yet: it is skipped until that day arrives. */
+export const parseZendeskArticles = (sourceId: string, articles: ZendeskArticle[], now = Date.now()): Post[] =>
   articles
     .filter((a) => !a.draft && a.body)
+    .filter((a) => { const d = titleDay(a.title); return !d || Date.parse(d) <= now })
     .map((a) => ({ sourceId, postId: String(a.id), url: a.html_url, title: a.title, publishedAt: titleDay(a.title) ?? new Date(a.created_at).toISOString(), body: a.body! }))
 
 const zendeskHelp = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts): Promise<Post[]> => {
