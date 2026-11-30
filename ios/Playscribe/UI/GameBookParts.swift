@@ -44,6 +44,9 @@ struct PageView: View {
                                 }
                             }
                             .pageTurn(key: r.id)
+                        } else if model.isMissingSelection(gameID) {
+                            // The stage above the fold is view only: Tabletop shows this in the lower half instead.
+                            if !viewOnly { MissingUpdateView(gameID: gameID) }
                         } else if let g = model.game(gameID) {
                             NoNotesPage(game: g)
                         }
@@ -910,6 +913,9 @@ struct ContentsBody: View {
                                 .frame(minHeight: 44)
                         }
                         .tappableFrame()
+                    }
+                    if duo.pose == .tabletop, model.isMissingSelection(gameID) {
+                        MissingUpdateView(gameID: gameID)
                     }
                     if duo.pose == .tabletop, !tabletopNoNotes {
                         TabletopOutline(gameID: gameID)

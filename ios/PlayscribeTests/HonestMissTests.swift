@@ -105,6 +105,24 @@ struct HonestMissMissingUpdateTests {
         #expect(HonestMiss.loadingLabel == "Loading update")
     }
 
+    /// Iris on #718: Book and Tabletop (and Open) read the selected release; a stored or picked id that isn't there is E-3, never the newest.
+    @Test func aMissingIdNeverFallsBackToAnotherRelease() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "hm-fallback-\(UUID().uuidString).json"))
+        #expect(m.selectedRelease("dawnwalker") != nil)          // nothing asked for: the newest, as before
+        #expect(!m.isMissingSelection("dawnwalker"))
+        m.nav.gameID = "dawnwalker"
+        m.nav.detailReleaseID = "qa-missing-update"             // the stored id after a relaunch
+        #expect(m.isMissingSelection("dawnwalker"))
+        #expect(m.selectedRelease("dawnwalker") == nil)         // Book, Open: the Page shows E-3
+        #expect(m.readerRelease("dawnwalker") == nil)           // Tabletop: the stage shows nothing, the lower half shows E-3
+        m.nav.detailReleaseID = nil
+        m.nav.selected = ["dawnwalker": "qa-missing-update"]    // a list pick whose release the feed dropped
+        #expect(m.selectedRelease("dawnwalker") == nil)
+        #expect(m.readerRelease("dawnwalker") == nil)
+        m.nav.selected = nil
+        #expect(m.selectedRelease("dawnwalker") != nil)
+    }
+
     @Test func theBandSaysJustPCOnlyWhenTheStatusAlreadySaysNotPlanned() {
         func pc(_ ps5: PlatformStatus) -> Release {
             let at = Date.now

@@ -867,7 +867,16 @@ final class AppModel {
     }
 
     /// D-2/D-3: the release the Page shows: the one picked, else the newest On PS5 release.
+    /// Honest-miss E-3: the update the reader asked for (a stored or pushed id) isn't in the history. The Page then says so; it never
+    /// shows a different release in its place (Iris, #718).
+    func isMissingSelection(_ gameID: String) -> Bool {
+        if nav.gameID == gameID, let id = nav.detailReleaseID, release(gameID, id) == nil { return true }
+        if let id = nav.selected?[gameID], release(gameID, id) == nil { return true }
+        return false
+    }
+
     func selectedRelease(_ gameID: String) -> Release? {
+        if isMissingSelection(gameID) { return nil }
         if let id = nav.selected?[gameID], let r = release(gameID, id) { return r }
         // With no PS5 release the Page leads with the game's release and basics, not a PC patch.
         return ps5Releases(gameID).first
