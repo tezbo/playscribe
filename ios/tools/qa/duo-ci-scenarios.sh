@@ -538,26 +538,29 @@ relaunch085) # bug-085: Minecraft 26.60 on a relaunch (every launch after the jo
   done
   launch -qaRoute release/minecraft/minecraft@26.50 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 10; snap relaunch085 mc2650-landscape-ax5
   launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap relaunch085 dw-landscape-ax5 ;;
-sweep085a|sweep085b) # bug-085 sweep at AX5, every launch a relaunch: a = the newest update of the 40 most recently updated games, Closed
-  # portrait and landscape; b = the 10 longest bodies in latest.json in all six poses. One line per page: page (title shown), loading
-  # (the bug-085 spinner) or notitle (the blank page before the fix, or the game page after "no longer available"; the still says which).
+sweep085n1|sweep085n2|sweep085n3|sweep085l1|sweep085l2) # bug-085 sweep at AX5, every launch a relaunch (the job's first launch primes the
+  # saved state). n1-n3: the newest PS5 update of each of the 73 games in latest.json, Closed portrait and landscape. l1-l2: the 10
+  # longest bodies in latest.json in all six poses. One line per page: page (the update's title shows), gamepage (the game's page,
+  # the "no longer available" fallback) or blank (neither: the bug-085 page).
   verdict() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
-    if echo "$ui" | grep -q '#releaseTitle'; then echo page; elif echo "$ui" | grep -q 'Loading this update'; then echo loading; else echo notitle; fi; }
+    if echo "$ui" | grep -q '#releaseTitle'; then echo page; elif echo "$ui" | grep -qE '#addToLibrary|qa-page: |#rail\.more'; then echo gamepage; else echo blank; fi; }
+  case $s in
+    sweep085n1) L="lollipop-chainsaw-repop-208771|lollipop-chainsaw-repop-208771@1.22 car-dealer-simulator-248933|car-dealer-simulator-248933@major-2026-11-29 tamashika-329975|tamashika-329975@1.4.9 the-dark-pictures-anthology-little-hope-122120|the-dark-pictures-anthology-little-hope-122120@major-2022-09-30 sand-land-252480|sand-land-252480@1.0.5 one-piece-odyssey-194837|one-piece-odyssey-194837@post-2023-01-27 naruto-x-boruto-ultimate-ninja-storm-connections-239385|naruto-x-boruto-ultimate-ninja-storm-connections-239385@major-2026-08-20 my-singing-monsters-playground-150135|my-singing-monsters-playground-150135@major-2026-06-10 pickleball-328176|pickleball-328176@10.3.5 solvimus-370138|solvimus-370138@major-2026-11-28 phantom-blade-zero-250618|phantom-blade-zero-250618@1.0304629 daisenryaku-ssb2-368908|daisenryaku-ssb2-368908@2.0.5 hell-let-loose-vietnam-362063|hell-let-loose-vietnam-362063@2.0 crystal-project-181444|crystal-project-181444@1.7.1 minecraft|minecraft@26.60 where-winds-meet-214414|where-winds-meet-214414@2.4 void-breaker-339626|void-breaker-339626@1.0.11 unbeatable-144859|unbeatable-144859@2.6 taxi-chaos-2-364153|taxi-chaos-2-364153@1.1.1 reshine-399078|reshine-399078@hotfix-2026-11-27 planted-398336|planted-398336@1.0.9 motorcycle-mechanic-simulator-2021-142478|motorcycle-mechanic-simulator-2021-142478@major-2026-11-27 moonlighter-2-the-endless-vault-324570|moonlighter-2-the-endless-vault-324570@patch-2026-11-27 k-pop-rising-dream-to-shine-408838|k-pop-rising-dream-to-shine-408838@post-2026-11-27";;
+    sweep085n2) L="jurassic-world-evolution-3-347650|jurassic-world-evolution-3-347650@1.6 far-away-train-150527|far-away-train-150527@major-2026-11-27 active-matter-322158|active-matter-322158@0.5.0.70 ace-combat-8-wings-of-theve-381247|ace-combat-8-wings-of-theve-381247@1.02.000 the-seven-deadly-sins-origin-194143|the-seven-deadly-sins-origin-194143@major-2026-11-27 solo-leveling-arise-overdrive-349302|solo-leveling-arise-overdrive-349302@patch-2026-11-27 ratatan-259339|ratatan-259339@1.2.4 infinity-nikki-228349|infinity-nikki-228349@post-2026-11-27 curse-of-resthaven-391801|curse-of-resthaven-391801@1.0.2423 ea-sports-fc-27-408819|ea-sports-fc-27-408819@1.3.0 hexologic-86323|hexologic-86323@major-2026-11-26 grime-ii-262671|grime-ii-262671@major-2026-11-26 grime-121295|grime-121295@major-2026-11-26 for-the-king-ii-217311|for-the-king-ii-217311@1.15.19 apex-legends|apex-legends@major-2026-11-26 crimson-desert-enhanced-125633|crimson-desert-enhanced-125633@2.06.00 company-of-heroes-3-156150|company-of-heroes-3-156150@3.0.4 arma-reforger-201789|arma-reforger-201789@1.9.0.42 anno-117-pax-romana-305246|anno-117-pax-romana-305246@patch-2026-11-26 taiko-no-tatsujin-rhythm-festival-191409|taiko-no-tatsujin-rhythm-festival-191409@major-2026-11-26 space-engineers-3239|space-engineers-3239@1.211.019 shadows-of-doubt-119273|shadows-of-doubt-119273@42.05 sacred-2-remaster-358752|sacred-2-remaster-358752@7.1 witcher-3|witcher-3@5.02";;
+    sweep085n3) L="space-marine-2|space-marine-2@major-2026-11-26 lords-of-the-fallen-21593|lords-of-the-fallen-21593@2.5.338 valheim|valheim@1.0.31 fragpunk-305155|fragpunk-305155@major-2026-11-26 crystal-of-atlan-174674|crystal-of-atlan-174674@major-2026-11-26 chained-beasts-344588|chained-beasts-344588@major-2026-11-26 the-finals|the-finals@12.5.0 payday-3|payday-3@3.11.1 marvel-rivals|marvel-rivals@20261126 tokyo-xtreme-racer-314475|tokyo-xtreme-racer-314475@1.6.2 the-first-descendant-208476|the-first-descendant-208476@1.4.10 starward-301139|starward-301139@major-2026-11-26 ground-zero-hero-281603|ground-zero-hero-281603@patch-2026-11-26 speedrunners-2-king-of-speed-339614|speedrunners-2-king-of-speed-339614@1.9 planet-crafter-143574|planet-crafter-143574@2.203 mycopunk-342011|mycopunk-342011@2.0.6 kiln-386721|kiln-386721@3.0.2 derelikt-206842|derelikt-206842@3 dark-hours-251843|dark-hours-251843@1.0.29022 clive-barker-s-hellraiser-revival-356552|clive-barker-s-hellraiser-revival-356552@1.3 cairn-305017|cairn-305017@post-2026-11-25 anomalith-402530|anomalith-402530@post-2026-11-25 warhammer-survivors-376145|warhammer-survivors-376145@2.1.8 the-witch-s-bakery-278824|the-witch-s-bakery-278824@1.4.1 battlefield-6|battlefield-6@2.1.2.5";;
+    sweep085l1) L="minecraft|minecraft@26.40 minecraft|minecraft@26.50 minecraft|minecraft@26.30 minecraft|minecraft@26.60 minecraft|minecraft@26.20";;
+    sweep085l2) L="infinity-nikki-228349|infinity-nikki-228349@3.0 ratatan-259339|ratatan-259339@1.2.4 space-marine-2|space-marine-2@16.0 clive-barker-s-hellraiser-revival-356552|clive-barker-s-hellraiser-revival-356552@1.3 where-winds-meet-214414|where-winds-meet-214414@2.4";;
+  esac
   launch -qaRoute release/dawnwalker/dawnwalker@1.1; sleep 4
-  if [ "$s" = sweep085a ]; then
-    for gr in $(tr ' ' '|' < "$(dirname "$0")/bug085/newest40.txt"); do g=${gr%%|*}; r=${gr#*|}; for o in portrait landscape; do
-      [ $o = landscape ] && O="-qaOrientation landscape" || O=""
-      launch -qaRoute release/$g/$r -UIPreferredContentSizeCategoryName $AX5 $O; sleep 8
-      v=$(verdict); echo "sweep085 newest $o $r: $v"; [ $v = page ] || snap sweep085a "$o-${r//[@.]/_}"
-    done; done
-  else
-    for gr in $(tr ' ' '|' < "$(dirname "$0")/bug085/longest10.txt"); do g=${gr%%|*}; r=${gr#*|}; for p in closed closed-landscape book open open-portrait tabletop; do
+  for gr in $L; do g=${gr%%|*}; r=${gr#*|}
+    case $s in sweep085n*) P="closed closed-landscape";; *) P="closed closed-landscape book open open-portrait tabletop";; esac
+    for p in $P; do
       case $p in closed-landscape) O="-qaOrientation landscape";; *) O="";; esac
-      launch -qaRoute release/$g/$r -UIPreferredContentSizeCategoryName $AX5 $O; sleep 6
+      launch -qaRoute release/$g/$r -UIPreferredContentSizeCategoryName $AX5 $O; sleep 5
       case $p in book) fold 90 landscape-left;; open) fold 180 landscape-left;; open-portrait) fold 180 portrait;; tabletop) fold 120 portrait;; esac
-      sleep 4; v=$(verdict); echo "sweep085 longest $p $r: $v"; [ $v = page ] || snap sweep085b "$p-${r//[@.]/_}"
-    done; done
-  fi ;;
+      sleep 3; v=$(verdict); echo "sweep085 $s $p $r: $v"; [ $v = page ] || snap $s "$p-${r//[@.]/_}"
+    done
+  done ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
