@@ -265,6 +265,10 @@ Next step: parse the monthly "PS Plus Essential games for <month>" article from 
 
 Minecraft's `minecraft-bedrock-notes` (Mojang's launcher file, Bedrock is the PlayStation edition) is `ps5Signal: always`: its retail notes are about every Bedrock platform, so a post that says "PlayStation" and not "PS5" still makes the update. The body keeps its HTML, so headings and list items become note sections and items (a flattened body was one 60,000-character item, bug-074). The newest 5 entries are read in full and only those become updates.
 
+Publishers checked on 30 Nov 2026 for the coverage push, where no official page can be read:
+- **Capcom:** residentevil.com, monsterhunter.com, streetfighter.com, capcom-games.com, game.capcom.com and capcom.co.jp send a CloudFront 403 to every client, browsers included. That happens from our cloud and from the GitHub runner alike, so none of them is a source. Capcom games keep their Steam sources. Steam has had no Resident Evil patch post since 2023, so those games stay stale on the coverage measure: we have no page of Capcom's own to show there has been no patch since.
+- **EA:** ea.com answers our reader, but EA's user agreement reserves its content from text and data mining and bars access unless EA authorises it. So ea.com is not a source without EA's permission, which is Terry's call; this is the same as the PlayStation Blog. EA games read EA's own Steam posts. EA Sports FC 24 now has its Steam source. EA Sports UFC 6 has no PC version and no update page in EA's sitemap, so it carries a `sourceGap`.
+
 `pushsquare-patches` reads Push Square's `/tags/Patches` list beside `/tags/updates`. The older list is where its PS4-era patch articles live (Assassin's Creed Odyssey 1.0.3 to 1.50, 2018 to 2019), tagged PS4. Same rules as the updates list: facts only, reported, one request per page at the site's Crawl-delay. PS4 posts in it count only for a game that plays on PS5 (no native PS5 release, or the post predates it) and are labelled `ps4`.
 
 ### Search aliases in the PS5 index (field `k`, #298)
