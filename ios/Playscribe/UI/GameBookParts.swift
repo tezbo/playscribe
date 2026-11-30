@@ -330,6 +330,7 @@ struct SpoilerLine: View {
     /// Where the switch rests in the page's viewport for the tour: low enough that the step card fits above it (landscape is short; at AX5
     /// the card is over 400 pt tall and a centred switch left it room on neither side, so it was drawn over the switch; Quinn, 1df07bc).
     static func scrollAnchor(landscape: Bool) -> UnitPoint { UnitPoint(x: 0.5, y: landscape ? 0.85 : 0.62) }
+    @Environment(\.duo) private var duo
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
