@@ -5,7 +5,7 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.6.0 candidate
 
-Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes what you and our playtester found on beta 6, and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes issues found in beta 6 testing and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
 Your Duo checks for beta 7
 1. Closed, play a video full screen and wait for the controls to fade. Tap the picture or the black band: Exit comes back at the start of the bottom row, and Exit takes you back to the video on the page.
