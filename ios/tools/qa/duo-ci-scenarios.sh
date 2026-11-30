@@ -185,6 +185,11 @@ switchax) # bug-playing-upcoming-switch-ax5-small: switch + filter chips, each s
   # A real tap on the chip (Closed portrait AX5): Playing, then Upcoming by label.
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $AX5
   echo "tap Upcoming: $(sim-use tap --label "Upcoming" --device "$UDID" 2>&1 | head -2)"; sleep 2; snap switchax 5-closed-portrait-AX5-tapped-upcoming ;;
+backbook) # #718 hand run of UnfoldBackTests.testBackSurvivesUnfoldToBook: a game page open in Closed, unfold to Book (110 deg) and Open landscape, Back once on the rail
+  launch -qaRoute gamepage/dawnwalker; snap backbook 1-closed
+  fold 110 landscape-left; sleep 5; snap backbook 2-book
+  fold 180 landscape-left; sleep 5; snap backbook 3-open-landscape
+  fold 0 portrait; sleep 3; snap backbook 4-closed-again ;;
 unfoldupdate) # bug-075: an update open in Closed stays the update through Open portrait, Book, Tabletop and back (J-1, pose parity)
   launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap unfoldupdate 1-closed
   fold 180 portrait; sleep 3; snap unfoldupdate 2-open-portrait
