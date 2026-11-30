@@ -1296,6 +1296,9 @@ struct ReleaseDetailView: View {
                 PageArtBand(gameID: gameID)
                 if let r = model.release(gameID, releaseID) {
                     ReleasePage(release: r).padding(.horizontal, 20)
+                } else {
+                    // An update the app can't find (a stale link, a share, a feed that dropped it) is never a blank page.
+                    MissingUpdateView(gameID: gameID).padding(.horizontal, 20)
                 }
             }
             .padding(.bottom, 24)

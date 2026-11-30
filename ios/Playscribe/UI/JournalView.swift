@@ -240,7 +240,7 @@ struct ReleaseBody: View {
                     .accessibilityLabel("About \(minutes) minute\(minutes == 1 ? "" : "s") to read")
             }
             if !ps5Page {
-                Text(HonestMiss.pcOnlyBand).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                Text(HonestMiss.pcOnlyBand(for: r)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("pcOnlyBand")
             }
             let keys = ps5Page ? r.ps5KeyChanges : (r.keyChanges ?? [])

@@ -86,3 +86,34 @@ struct HonestMissRouteTests {
         #expect(m.pcOnlyReleases("dawnwalker").contains { $0.id == mine.id })
     }
 }
+
+/// Spec: "An update page is never left blank" (bug-085): a missing release shows a spinner after 0.5 s and E-3 after 10 s.
+@MainActor
+struct HonestMissMissingUpdateTests {
+    @Test func phasesFollowTheSpec() {
+        #expect(HonestMiss.missingPhase(elapsed: 0) == .quiet)
+        #expect(HonestMiss.missingPhase(elapsed: 0.49) == .quiet)
+        #expect(HonestMiss.missingPhase(elapsed: 0.5) == .loading)
+        #expect(HonestMiss.missingPhase(elapsed: 9.9) == .loading)
+        #expect(HonestMiss.missingPhase(elapsed: 10) == .failed)
+    }
+
+    @Test func aReleaseThatIsNotThereIsNilSoThePageNeedsTheE3State() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "hm-missing-\(UUID().uuidString).json"))
+        #expect(m.release("dawnwalker", "no-such-release") == nil)
+        #expect(HonestMiss.cantLoad == "Can’t load updates")
+        #expect(HonestMiss.loadingLabel == "Loading update")
+    }
+
+    @Test func theBandSaysJustPCOnlyWhenTheStatusAlreadySaysNotPlanned() {
+        func pc(_ ps5: PlatformStatus) -> Release {
+            let at = Date.now
+            let f = Field(value: at, verification: Verification.official, sourceID: "t", checkedAt: at)
+            return Release(id: "p", gameID: "g", displayName: "Patch 1", kind: .patch, kindBasis: .studio, announcedAt: at, notes: [], sourceIDs: [],
+                           platforms: [PlatformRelease(platform: .pc, status: .live, liveAt: f, verification: .official),
+                                       PlatformRelease(platform: .ps5, status: ps5, verification: .official)])
+        }
+        #expect(HonestMiss.pcOnlyBand(for: pc(.notPlanned)) == "PC only.")
+        #expect(HonestMiss.pcOnlyBand(for: pc(.unknown)) == "PC only. This update isn’t on PS5.")
+    }
+}

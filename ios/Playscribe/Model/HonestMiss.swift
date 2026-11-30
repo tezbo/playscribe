@@ -31,6 +31,24 @@ enum HonestMiss {
     /// State 2, update page for a PC-only patch: the band under the header.
     static let pcOnlyBand = "PC only. This update isn’t on PS5."
 
+    /// When the status line above already says "Not planned for PS5", the band says only "PC only." (Ezra and Iris, #718).
+    static func pcOnlyBand(for r: Release) -> String {
+        PS5StatusLines(r).primary == "Not planned for PS5" ? "PC only." : pcOnlyBand
+    }
+
+    // MARK: A missing update page is never blank (spec: "An update page is never left blank", bug-085)
+
+    /// What an update page shows while its release is not there: nothing for the first 0.5 s, a spinner labelled "Loading update"
+    /// until 10 s, then E-3.
+    enum MissingPhase: Equatable { case quiet, loading, failed }
+    static let spinnerAfter: TimeInterval = 0.5
+    static let failsAfter: TimeInterval = 10
+    static func missingPhase(elapsed: TimeInterval) -> MissingPhase {
+        elapsed >= failsAfter ? .failed : elapsed >= spinnerAfter ? .loading : .quiet
+    }
+    static let loadingLabel = "Loading update"
+    static let cantLoad = "Can’t load updates"
+
     /// What a game's page leads with. Exactly one case per game: a game never shows a blank page (spec acceptance).
     enum Lead: Hashable {
         /// The newest PS5 patch, with notes to read.
