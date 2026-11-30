@@ -57,11 +57,16 @@ jobs:
         if: steps.ready.outputs.ok
         working-directory: ios
         run: bundle exec ruby fastlane/check_api.rb
-      - name: Note when this job's signing starts
+      - name: List the Development certificates before signing
         if: steps.ready.outputs.ok
-        # Automatic signing makes one new "Created via API" Development certificate below. Its expiry is its creation
-        # time plus one year, so this timestamp lets the cleanup step find exactly that certificate and no other.
-        run: echo "CERT_SINCE=$(date -u +%s)" >> "$GITHUB_ENV"
+        continue-on-error: true   # no list means the cleanup revokes nothing; it never stops a release
+        # Automatic signing makes one new Development certificate below. The cleanup step revokes the one that is new since
+        # this list, and no other (bug-086: the old expiry-date window matched nothing on every release).
+        run: |
+          python3 -m venv /tmp/certvenv
+          /tmp/certvenv/bin/pip install -q pyjwt cryptography requests
+          /tmp/certvenv/bin/python ios/tools/test_prune_certs.py
+          /tmp/certvenv/bin/python ios/tools/prune_certs.py snapshot /tmp/certs-before.txt
       - name: Build and upload
         if: steps.ready.outputs.ok
         working-directory: ios
@@ -78,6 +83,5 @@ jobs:
         if: always() && steps.ready.outputs.ok
         continue-on-error: true
         run: |
-          python3 -m venv /tmp/certvenv
-          /tmp/certvenv/bin/pip install -q pyjwt cryptography requests
-          /tmp/certvenv/bin/python ios/tools/prune_certs.py
+          [ -x /tmp/certvenv/bin/python ] || { python3 -m venv /tmp/certvenv; /tmp/certvenv/bin/pip install -q pyjwt cryptography requests; }
+          /tmp/certvenv/bin/python ios/tools/prune_certs.py prune /tmp/certs-before.txt
