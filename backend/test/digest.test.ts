@@ -73,3 +73,18 @@ test('mods and packs stay visible groups: they are for players', async () => {
   const { isCreatorGroup } = await import('../src/ingest/creator-groups.ts')
   for (const t of ['Mods', 'Resource packs', 'Behaviour packs', 'Behavior Packs']) assert.equal(isCreatorGroup(t), false, t)
 })
+
+test('same-titled groups that sit back to back merge; repeats with another group between stay', async () => {
+  const { mergeAdjacentGroups } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const { notes, merged } = mergeAdjacentGroups([
+    { title: 'Changes', items: [it('One')] },
+    { title: 'changes:', items: [it('Two')] },
+    { title: 'Fixes', items: [it('Three')] },
+    { title: 'Changes', items: [it('Four')] },
+    { title: '', items: [it('Five')] },
+    { title: '', items: [it('Six')] },
+  ])
+  assert.deepEqual(notes.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['One', 'Two']], ['Fixes', ['Three']], ['Changes', ['Four']], ['', ['Five']], ['', ['Six']]])
+  assert.deepEqual(merged, ['Changes'])
+})
