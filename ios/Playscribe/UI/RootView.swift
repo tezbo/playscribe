@@ -274,6 +274,7 @@ struct RootView: View {
         // bug-064: in light mode the status bar is light over art and the player, dark over the cream page (StatusBarTone).
         .background(StatusBarToneAnchor().frame(width: 0, height: 0).accessibilityHidden(true))
         .onChange(of: model.player != nil || model.trailer != nil, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
+        .onChange(of: model.tourActive, initial: true) { _, up in StatusBarTone.shared.setTour(up) }
         // s-07-in-app-browser (off until Iris signs the design): a web page in the system web view, in a sheet.
         .sheet(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
             InAppBrowserSheet(url: page.url).ignoresSafeArea()
