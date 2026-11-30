@@ -302,6 +302,7 @@ struct ReleasePage: View {
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
                 Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(AppModel.checkedSentenceSpoken(model.lastChecked))
                     .accessibilityIdentifier("checkedLine")
             }
             }
@@ -1074,6 +1075,7 @@ struct ReleaseTimeline: View {
                 Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 8)
+                    .accessibilityLabel(HonestMiss.pcOnlyLine(model.releases(gameID), spoken: true) ?? line)
                     .accessibilityIdentifier("pcOnlyLine")
             }
             // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
@@ -1091,6 +1093,7 @@ struct ReleaseTimeline: View {
     private var checkedLine: some View {
         Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
             .padding(.horizontal, 10).padding(.bottom, 6)
+            .accessibilityLabel(AppModel.checkedSentenceSpoken(model.lastChecked))
             .accessibilityIdentifier("checkedLine")
     }
 

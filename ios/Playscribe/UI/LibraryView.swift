@@ -1666,6 +1666,7 @@ private struct FeedStatusLine: View {
         if let line = model.feedStatusLine {
             HStack {
                 Text(line).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(model.feedStatusLineSpoken ?? line)
                 if case .failed = model.feedStatus {
                     Button { Task { await model.retryCheck() } } label: { Text("Retry").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }.font(PlayscribeFont.footnote)
                 }

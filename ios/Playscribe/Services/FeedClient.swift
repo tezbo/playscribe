@@ -193,6 +193,12 @@ extension AppModel {
     }
 
     /// The Library's quiet status line (E-1, E-2).
+    /// What VoiceOver reads for the line: the time in words ("12 minutes ago").
+    var feedStatusLineSpoken: String? {
+        if case .updated(let d) = feedStatus { return "Checked for PS5 updates \(AppModel.checkedAgoSpoken(d))." }
+        return feedStatusLine
+    }
+
     var feedStatusLine: String? {
         switch feedStatus {
         case .offline(let d): "Offline" + (d.map { ". Updated \($0.formatted(.relative(presentation: .named)))." } ?? "")

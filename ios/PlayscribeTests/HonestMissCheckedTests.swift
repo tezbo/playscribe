@@ -33,3 +33,13 @@ extension HonestMissCheckedTests {
         #expect(m.feedStatusLine == "Offline")   // offline replaces it (E-1)
     }
 }
+
+extension HonestMissCheckedTests {
+    @Test func spokenFormsAndTheListsDateForm() {
+        #expect(AppModel.checkedAgoSpoken(now.addingTimeInterval(-12 * 60), now: now) == "12 minutes ago")
+        #expect(AppModel.checkedAgoSpoken(now.addingTimeInterval(-3600), now: now) == "1 hour ago")
+        let old = now.addingTimeInterval(-3 * 86_400)
+        #expect(AppModel.checkedAgo(old, now: now) == old.localShortDay)   // with the year, like the list
+        #expect(AppModel.checkedSentenceSpoken(now.addingTimeInterval(-12 * 60), now: now) == "Checked 12 minutes ago.")
+    }
+}

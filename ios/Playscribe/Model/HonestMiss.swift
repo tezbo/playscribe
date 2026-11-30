@@ -18,13 +18,14 @@ enum HonestMiss {
 
     /// State 2, game page, above the update list. `releases` are one game's, newest first by any platform's date.
     /// Nil when the newest patch is on PS5 (or there are no patches at all).
-    static func pcOnlyLine(_ releases: [Release]) -> String? {
+    static func pcOnlyLine(_ releases: [Release], spoken: Bool = false) -> String? {
+        func day(_ d: Date) -> String { spoken ? d.spokenDay : d.shortDay }
         guard let newest = releases.first, !newest.isPS5Listed else { return nil }
         let ps5 = releases.filter(\.isPS5Listed).sorted { AppModel.newer($0, $1, by: \.ps5Date) }
         guard let latest = ps5.first else { return "Updates so far are PC only. None found on PS5 yet." }
         let name = latest.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let on = name.isEmpty ? "Latest on PS5: \(latest.ps5Date.shortDay)." : "Latest on PS5: \(name), \(latest.ps5Date.shortDay)."
-        return "The latest update (\(newest.latestDate.shortDay)) is PC only. \(on)"
+        let on = name.isEmpty ? "Latest on PS5: \(day(latest.ps5Date))." : "Latest on PS5: \(name), \(day(latest.ps5Date))."
+        return "The latest update (\(day(newest.latestDate))) is PC only. \(on)"
     }
 
     /// State 2, update page for a PC-only patch: the band under the header.
