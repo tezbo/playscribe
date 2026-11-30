@@ -1353,6 +1353,27 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, honest-miss): "pc-only/<game>[/page]" adds a PC-only patch newer than everything the game has, so the game
+        // page says its newest patch is PC only; without `/page` it opens that patch's update page (the PC-only band).
+        // "no-notes-update/<game>[/page]" adds a live PS5 update with no notes (state 1), likewise.
+        case "pc-only" where parts.count == 1 || parts.count == 2, "no-notes-update" where parts.count == 1 || parts.count == 2:
+            let gameID = parts[0]
+            let pc = route == "pc-only"
+            let now = Date.now
+            let platform = pc ? Platform.pc : Platform.ps5
+            let release = Release(
+                id: "qa-\(route)-\(gameID)", gameID: gameID, displayName: pc ? "Patch 9.7" : "Update 9.6",
+                kind: .patch, kindBasis: .studio, announcedAt: now, notes: [], sourceIDs: [],
+                platforms: [PlatformRelease(platform: platform, status: .live,
+                                            version: nil,
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            tick()   // releases() hides anything arriving after the model's clock
+            if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
+            else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, bug-078): "no-headline/<game>" opens a live PS5 update that has notes and no headline, so the page
         // shows no second line under the title (never a filler such as "Fixes and tuning").
         case "no-headline" where parts.count == 1:
