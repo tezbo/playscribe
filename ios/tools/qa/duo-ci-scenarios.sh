@@ -563,6 +563,13 @@ honestmiss5-std|honestmiss5-ax5|honestmiss5-dark) # #718 6675c1ae: missing-updat
   launch -qaRoute $r $ex; fold 180 landscape-left; snap honestmiss5 open-landscape-0s; sleep 11; snap honestmiss5 open-landscape-11s
   launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; snap honestmiss5 tabletop-0s; sleep 11; snap honestmiss5 tabletop-11s
   launch -qaRoute $r $ex; fold 180 portrait; snap honestmiss5 open-portrait-0s; sleep 11; snap honestmiss5 open-portrait-11s ;;
+honestmiss6-std|honestmiss6-ax5|honestmiss6-dark) # #718 8a91e79e: Tabletop (and Book) lower half starts with the update state; missing-update and no-notes, right after the fold and 11 s later
+  case "$s" in honestmiss6-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss6-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  for r in missing-update/dawnwalker no-notes-update/dawnwalker; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; snap honestmiss6 $t-tabletop-0s; sleep 11; snap honestmiss6 $t-tabletop-11s
+    launch -qaRoute $r $ex; fold 90 landscape-left; snap honestmiss6 $t-book-0s; sleep 11; snap honestmiss6 $t-book-11s
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
