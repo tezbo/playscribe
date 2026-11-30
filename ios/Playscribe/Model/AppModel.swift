@@ -869,7 +869,16 @@ final class AppModel {
     }
 
     /// D-2/D-3: the release the Page shows: the one picked, else the newest On PS5 release.
+    /// Honest-miss E-3: the update the reader asked for (a stored or pushed id) isn't in the history. The Page then says so; it never
+    /// shows a different release in its place (Iris, #718).
+    func isMissingSelection(_ gameID: String) -> Bool {
+        if nav.gameID == gameID, let id = nav.detailReleaseID, release(gameID, id) == nil { return true }
+        if let id = nav.selected?[gameID], release(gameID, id) == nil { return true }
+        return false
+    }
+
     func selectedRelease(_ gameID: String) -> Release? {
+        if isMissingSelection(gameID) { return nil }
         if let id = nav.selected?[gameID], let r = release(gameID, id) { return r }
         // With no PS5 release the Page leads with the game's release and basics, not a PC patch.
         return ps5Releases(gameID).first
@@ -1351,6 +1360,35 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, honest-miss): "pc-only/<game>[/page]" adds a PC-only patch newer than everything the game has, so the game
+        // page says its newest patch is PC only; without `/page` it opens that patch's update page (the PC-only band).
+        // "no-notes-update/<game>[/page]" adds a live PS5 update with no notes (state 1), likewise.
+        case "pc-only" where parts.count == 1 || parts.count == 2, "no-notes-update" where parts.count == 1 || parts.count == 2:
+            let gameID = parts[0]
+            let pc = url.host() == "pc-only"
+            let now = Date.now
+            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            // A PC-only patch: live on PC, and the PS5 row says not planned (a release with no PS5 row at all is hidden from the
+            // game's history; ps5State). A PS5 patch: live and official on PS5.
+            let platforms = pc
+                ? [PlatformRelease(platform: .pc, status: .live, version: nil, liveAt: live, bundles: [], verification: .official),
+                   PlatformRelease(platform: .ps5, status: .notPlanned, version: nil, liveAt: nil, bundles: [], verification: .official)]
+                : [PlatformRelease(platform: .ps5, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)]
+            let release = Release(
+                id: "qa-\(url.host() ?? "x")-\(gameID)", gameID: gameID, displayName: pc ? "Patch 9.7" : "Update 9.6",
+                kind: .patch, kindBasis: .studio, announcedAt: now, notes: [], sourceIDs: [],
+                platforms: platforms,
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            tick()   // releases() hides anything arriving after the model's clock
+            if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
+            else { openRelease(gameID: gameID, releaseID: release.id) }
+        // QA (INTERNAL, bug-089): "missing-update/<game>" leaves the game's update page open on a release that isn't there, as a
+        // relaunch does when the feed has dropped the release: Loading update after 0.5 s, then "Can’t load updates" with Retry.
+        case "missing-update" where parts.count == 1:
+            openGame(parts[0], chapter: .updates)
+            nav.detailReleaseID = "qa-missing-update"
         // QA (INTERNAL, bug-078): "no-headline/<game>" opens a live PS5 update that has notes and no headline, so the page
         // shows no second line under the title (never a filler such as "Fixes and tuning").
         case "no-headline" where parts.count == 1:
