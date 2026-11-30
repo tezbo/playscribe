@@ -79,11 +79,11 @@ struct IntroTourTests {
 
     /// bug-082: step 3 names the game it opened; with no game it keeps the plain line.
     @Test func stepThreeNamesItsGame() {
-        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "The Blood of Dawnwalker") == "Opened for you: The Blood of Dawnwalker. Story details stay hidden until you choose to show them.")
+        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "The Blood of Dawnwalker") == "We opened The Blood of Dawnwalker for you. Story details stay hidden until you choose to show them.")
         #expect(TourStep.spoiler.body(emptyLibrary: false) == "Story details stay hidden until you choose to show them.")
         // Tabletop rings nothing on step 3, so its card says what to look for.
-        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "G", ringless: true).hasSuffix("look for Story spoilers hidden."))
-        #expect(!TourStep.spoiler.body(emptyLibrary: false, game: "G").contains("look for"))
+        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "G", ringless: true).hasSuffix("show \u{201C}Story spoilers hidden\u{201D}."))
+        #expect(!TourStep.spoiler.body(emptyLibrary: false, game: "G").contains("Story spoilers hidden"))
         #expect(TourStep.openGame.body(emptyLibrary: false, game: "X") == TourStep.openGame.body(emptyLibrary: false))
     }
 

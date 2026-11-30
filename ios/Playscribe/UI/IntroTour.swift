@@ -30,11 +30,11 @@ enum TourStep: Int, CaseIterable, Codable {
                 : "Updates gathers every patch for your games, newest first."
         // bug-082: step 3 opens a game the player did not choose, so it says which (Jun, 29 Nov).
         case .spoiler:
-            (game.map { "Opened for you: \($0). Story details stay hidden until you choose to show them." }
+            (game.map { "We opened \($0) for you. Story details stay hidden until you choose to show them." }
                 ?? "Story details stay hidden until you choose to show them.")
             // Tabletop has no ring on step 3 (the lower half cannot hold the card and the switch together at large text), so the
             // card says what to look for (Nadia, #703).
-            + (ringless ? " On an update with story details, look for Story spoilers hidden." : "")
+            + (ringless ? " Updates with story details show \u{201C}Story spoilers hidden\u{201D}." : "")
         }
     }
 
