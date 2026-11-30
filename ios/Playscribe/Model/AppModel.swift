@@ -1023,6 +1023,17 @@ final class AppModel {
         }
     }
 
+    /// bug-085: a pushed update page whose release this launch does not hold (a game outside the Library has no cached history,
+    /// so a relaunch onto its update found nothing and drew only the header art). Fetch the game's history; if the update is
+    /// still not there, go back to the game's page with a note, never a blank page.
+    func resolvePushedRelease(gameID: String, releaseID: String) async {
+        guard release(gameID, releaseID) == nil else { return }
+        await refreshHistories([gameID])
+        guard release(gameID, releaseID) == nil, nav.detailReleaseID == releaseID else { return }
+        nav.detailReleaseID = nil
+        show(Toast(text: "That update is no longer available"))
+    }
+
     /// bug-079: a notification tap opens the screen it is about, cold or warm, in every pose (NotificationRoute). No banner.
     func open(_ route: NotificationRoute) {
         // Whatever sheet was up (Settings, links) goes, so the screen the alert is about is what shows.

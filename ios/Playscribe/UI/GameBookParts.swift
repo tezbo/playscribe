@@ -1271,6 +1271,10 @@ struct ReleaseDetailView: View {
                 PageArtBand(gameID: gameID)
                 if let r = model.release(gameID, releaseID) {
                     ReleasePage(release: r).padding(.horizontal, 20)
+                } else {
+                    // bug-085: while the game's history loads, say so; never only the art band.
+                    ProgressView().frame(maxWidth: .infinity).padding(.top, 24)
+                        .accessibilityLabel("Loading this update")
                 }
             }
             .padding(.bottom, 24)
@@ -1302,6 +1306,9 @@ struct ReleaseDetailView: View {
             guard let mark = ReadingPlace.mark(model.nav.anchors[Self.anchorKey(releaseID)]) else { return }
             Task { @MainActor in try? await Task.sleep(for: .milliseconds(300)); position.scrollTo(id: mark, anchor: .top) }
         }
+        // bug-085: a relaunch can land here before this game's history is loaded (or after it was replaced): fetch it, else back
+        // to the game's page. Keyed on whether the release resolves, so a release that drops out later is fetched again.
+        .task(id: model.release(gameID, releaseID) == nil) { await model.resolvePushedRelease(gameID: gameID, releaseID: releaseID) }
         .clearsMessages()
         .background(PlayscribeRole.bg)
         // The patch name is the page's own heading right below the art, so the bar carries no title: at AX5 the system cut it

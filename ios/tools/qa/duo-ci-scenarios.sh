@@ -526,6 +526,38 @@ listplace) # polish-pose-change-scroll-anchor: the topmost update row survives C
   fold 180 landscape-left; sleep 3; state open-landscape; snap listplace 3-open-landscape
   fold 120 portrait; sleep 3; state tabletop; snap listplace 4-tabletop
   fold 0 portrait; sleep 3; state closed-again; snap listplace 5-closed-again ;;
+relaunch085) # bug-085: Minecraft 26.60 on a relaunch (every launch after the job's first carries saved state), Closed portrait and
+  # landscape, std and AX5; 26.50; Dawnwalker as the control. The first launch only primes the state.
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1; sleep 6
+  for size in std ax5; do
+    [ $size = ax5 ] && S="-UIPreferredContentSizeCategoryName $AX5" || S=""
+    for o in portrait landscape; do
+      [ $o = landscape ] && O="-qaOrientation landscape" || O=""
+      launch -qaRoute release/minecraft/minecraft@26.60 $S $O; sleep 10; state mc2660-$o-$size; snap relaunch085 mc2660-$o-$size
+    done
+  done
+  launch -qaRoute release/minecraft/minecraft@26.50 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 10; snap relaunch085 mc2650-landscape-ax5
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap relaunch085 dw-landscape-ax5 ;;
+sweep085a|sweep085b) # bug-085 sweep at AX5, every launch a relaunch: a = the newest update of the 40 most recently updated games, Closed
+  # portrait and landscape; b = the 10 longest bodies in latest.json in all six poses. One line per page: page (title shown), loading
+  # (the bug-085 spinner) or notitle (the blank page before the fix, or the game page after "no longer available"; the still says which).
+  verdict() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+    if echo "$ui" | grep -q '#releaseTitle'; then echo page; elif echo "$ui" | grep -q 'Loading this update'; then echo loading; else echo notitle; fi; }
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1; sleep 4
+  if [ "$s" = sweep085a ]; then
+    for gr in $(tr ' ' '|' < "$(dirname "$0")/bug085/newest40.txt"); do g=${gr%%|*}; r=${gr#*|}; for o in portrait landscape; do
+      [ $o = landscape ] && O="-qaOrientation landscape" || O=""
+      launch -qaRoute release/$g/$r -UIPreferredContentSizeCategoryName $AX5 $O; sleep 8
+      v=$(verdict); echo "sweep085 newest $o $r: $v"; [ $v = page ] || snap sweep085a "$o-${r//[@.]/_}"
+    done; done
+  else
+    for gr in $(tr ' ' '|' < "$(dirname "$0")/bug085/longest10.txt"); do g=${gr%%|*}; r=${gr#*|}; for p in closed closed-landscape book open open-portrait tabletop; do
+      case $p in closed-landscape) O="-qaOrientation landscape";; *) O="";; esac
+      launch -qaRoute release/$g/$r -UIPreferredContentSizeCategoryName $AX5 $O; sleep 6
+      case $p in book) fold 90 landscape-left;; open) fold 180 landscape-left;; open-portrait) fold 180 portrait;; tabletop) fold 120 portrait;; esac
+      sleep 4; v=$(verdict); echo "sweep085 longest $p $r: $v"; [ $v = page ] || snap sweep085b "$p-${r//[@.]/_}"
+    done; done
+  fi ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
