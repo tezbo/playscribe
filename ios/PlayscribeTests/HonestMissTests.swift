@@ -117,3 +117,46 @@ struct HonestMissMissingUpdateTests {
         #expect(HonestMiss.pcOnlyBand(for: pc(.unknown)) == "PC only. This update isn’t on PS5.")
     }
 }
+
+/// bug-089: every way into a release by id. The first four never push a page for a release that isn't there (they open the game
+/// and say so); the last, a restored or QA-set `detailReleaseID`, is the one the E-3 page covers.
+@MainActor
+struct ReleaseByIdRoutesTests {
+    private func model() -> AppModel {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "byid-\(UUID().uuidString).json"))
+        if m.data.collection.isEmpty { m.data = PersistedState(collection: Fixtures.shared.seedCollection) }
+        return m
+    }
+
+    @Test func aNotificationForAMissingReleaseDoesNotPushABlankPage() {
+        let m = model()
+        m.open(.release(gameID: "dawnwalker", releaseID: "no-such-release"))
+        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.nav.gameID == "dawnwalker")
+    }
+
+    @Test func aDeepLinkForAMissingReleaseDoesNotPushABlankPage() {
+        let m = model()
+        m.handle(url: URL(string: "playscribe://release/dawnwalker/no-such-release")!)
+        #expect(m.nav.detailReleaseID == nil)
+    }
+
+    @Test func aShareLinkForAMissingReleaseDoesNotPushABlankPage() {
+        let m = model()
+        m.handle(url: URL(string: "https://\(ShareText.host)/r/dawnwalker/no-such-release")!)
+        #expect(m.nav.detailReleaseID == nil)
+    }
+
+    @Test func openingAMissingReleaseDirectlyDoesNotPushABlankPage() {
+        let m = model()
+        m.openRelease(gameID: "dawnwalker", releaseID: "no-such-release")
+        #expect(m.nav.detailReleaseID == nil)
+    }
+
+    @Test func theQARouteLeavesTheE3PageOpen() {
+        let m = model()
+        m.handle(url: URL(string: "playscribe://missing-update/dawnwalker")!)
+        #expect(m.nav.detailReleaseID == "qa-missing-update")
+        #expect(m.release("dawnwalker", "qa-missing-update") == nil)
+    }
+}

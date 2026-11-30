@@ -1377,6 +1377,11 @@ final class AppModel {
             tick()   // releases() hides anything arriving after the model's clock
             if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
+        // QA (INTERNAL, bug-089): "missing-update/<game>" leaves the game's update page open on a release that isn't there, as a
+        // relaunch does when the feed has dropped the release: Loading update after 0.5 s, then "Can’t load updates" with Retry.
+        case "missing-update" where parts.count == 1:
+            openGame(parts[0], chapter: .updates)
+            nav.detailReleaseID = "qa-missing-update"
         // QA (INTERNAL, bug-078): "no-headline/<game>" opens a live PS5 update that has notes and no headline, so the page
         // shows no second line under the title (never a filler such as "Fixes and tuning").
         case "no-headline" where parts.count == 1:
