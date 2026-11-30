@@ -815,6 +815,14 @@ struct ContentsView: View {
             .modifier(ScrolledTopEdge(active: duo.pose == .tabletop, ink: PlayscribeRole.surface))
             .clearsMessages()
             .scrollPosition($position)
+            // Tour step 3 points at the spoiler switch: at large text the search and A to Z strip fill the panel above it (bug-082).
+            .task(id: model.tourStep) {
+                guard model.tourStep == .spoiler, duo.pose == .tabletop else { return }
+                for ms in [300, 700] {
+                    try? await Task.sleep(for: .milliseconds(ms))
+                    position.scrollTo(id: SpoilerLine.scrollID, anchor: .top)
+                }
+            }
             .environment(\.readingMarks, marks)
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
             // Saved here, restored in the one-column poses; Book and Tabletop do not yet scroll to it (card follow-up).

@@ -367,6 +367,9 @@ struct TourOverlay: View {
             buttons(step: step)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { buttonsHeight = $0 }
         }
+        // Tabletop's lower half is under 500 pt: at AX5 the words alone filled it and the last lines scrolled out of sight
+        // (Quinn, a7abda6), so the card's type stops at AX2 there, as the stage plate's does.
+        .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
         .padding(16)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
