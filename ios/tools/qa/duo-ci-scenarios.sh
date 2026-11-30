@@ -575,6 +575,15 @@ honestmiss6-std|honestmiss6-ax5|honestmiss6-dark) # #718 8a91e79e: Tabletop (and
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; snap honestmiss6 $t-tabletop-0s; sleep 11; snap honestmiss6 $t-tabletop-11s
     launch -qaRoute $r $ex; fold 90 landscape-left; snap honestmiss6 $t-book-0s; sleep 11; snap honestmiss6 $t-book-11s
   done ;;
+p706-std|p706-ax5) # #706 0b60ee1a (Iris): a relaunch on Minecraft 26.60 opens with its notes, and a missing update shows E-3 only, in Closed portrait, Book and Tabletop
+  case "$s" in p706-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1; sleep 6
+  for r in release/minecraft/minecraft@26.60 missing-update/dawnwalker; do
+    t=$(echo "$r" | tr '/@' '--')
+    launch -qaRoute $r $ex; sleep 10; state $t-closed; snap p706 $t-closed
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 10; snap p706 $t-book
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p706 $t-tabletop
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
