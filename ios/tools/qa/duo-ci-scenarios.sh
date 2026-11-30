@@ -584,6 +584,28 @@ addlib) # #702 (bug-084): the Add to library button on a browsed game, light and
   launch -qaRoute index-game/381234 -qaAppearance dark; sleep 6; snap addlib 2-portrait-dark
   launch -qaRoute index-game/381234 -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap addlib 3-portrait-ax5
   launch -qaRoute index-game/381234; fold 90 landscape-left; sleep 5; snap addlib 4-book-light ;;
+tourgate4-std|tourgate4-ax5) # beta 7 gate: the real intro tour, Settings > Replay tour, then Next through all three steps, every pose
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
+  gate() { local name=$1; shift
+    launch -qaRoute settings $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    for i in 1 2 3 4 5 6; do tapId replayTour && break; sim-use swipe --from 233,500 --to 233,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    sleep 4; snap tourgate4 "$name-1"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate4 "$name-2"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate4 "$name-3"; }
+  if [ "$s" = tourgate4-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  TOURARGS="$TOURARGS -qaOrientation landscape" gate "$z-closed-landscape"
+  TOURARGS="${TOURARGS% -qaOrientation landscape}"
+  gate "$z-closed-portrait"
+  gate "$z-book" 90 landscape-left
+  gate "$z-open-portrait" 180 portrait ;;
+addlib) # #702 (bug-084): the Add to library button on a browsed game, light and dark, portrait, and Book
+  launch -qaRoute index-game/381234; sleep 6; snap addlib 1-portrait-light
+  launch -qaRoute index-game/381234 -qaAppearance dark; sleep 6; snap addlib 2-portrait-dark
+  launch -qaRoute index-game/381234 -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap addlib 3-portrait-ax5
+  launch -qaRoute index-game/381234; fold 90 landscape-left; sleep 5; snap addlib 4-book-light ;;
 tourgate2-std|tourgate2-ax5) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
