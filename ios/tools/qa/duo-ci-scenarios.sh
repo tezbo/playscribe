@@ -171,14 +171,21 @@ heroswipe) # r054-closed-ax5-hero-headline-4-lines: every hero card in Closed po
     snap heroswipe 0-closed-portrait-$n
     for k in 1 2 3 4 5; do sim-use swipe --from 340,280 --to 40,280 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap heroswipe $k-closed-portrait-$n; done
   done ;;
-darkbar) # bug-library-dark-top-bar (Terry, beta 7): scrolling the Library in dark shows a cream bar at the top. Each tab, each appearance setting, scrolled in steps.
-  for ap in dark system light; do for t in playing upcoming; do
-    launch -qaRoute library/$t -qaAppearance $ap; snap darkbar 1-closed-portrait-$ap-$t-top
-    for k in 1 2 3; do sim-use swipe --from 233,560 --to 233,160 --device "$UDID" >/dev/null 2>&1; sleep 1; done; sleep 1; snap darkbar 2-closed-portrait-$ap-$t-scrolled
-  done; done
-  launch -qaRoute library/playing -qaAppearance dark -qaOrientation landscape; for k in 1 2; do sim-use swipe --from 339,380 --to 339,150 --device "$UDID" >/dev/null 2>&1; sleep 1; done; snap darkbar 3-closed-landscape-dark-scrolled
-  launch -qaRoute library/playing -qaAppearance dark; fold 90 portrait; sim-use swipe --from 335,880 --to 335,620 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 4-tabletop-dark-scrolled
-  launch -qaRoute library/playing -qaAppearance dark; fold 110 landscape-left; sim-use swipe --from 700,500 --to 700,200 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 5-book-dark-scrolled ;;
+darkbar) # bug-library-dark-top-bar (Terry, beta 7): scrolling the Library in dark shows a cream bar at the top. The phone itself in dark with the app on System
+  # (his case) against the app forced dark on a light phone; each tab; one short scroll and a longer one, in every pose.
+  for cfg in sysdark:dark:system forcedark:light:dark; do n=${cfg%%:*}; r=${cfg#*:}; ph=${r%%:*}; ap=${r#*:}
+    xcrun simctl ui "$UDID" appearance $ph >/dev/null 2>&1
+    for t in playing upcoming; do
+      launch -qaRoute library/$t -qaAppearance $ap; snap darkbar 1-closed-portrait-$n-$t-top
+      sim-use swipe --from 233,560 --to 233,400 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap darkbar 2-closed-portrait-$n-$t-short
+      for k in 1 2; do sim-use swipe --from 233,560 --to 233,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done; snap darkbar 3-closed-portrait-$n-$t-mid
+    done
+    launch -qaRoute library/playing -qaAppearance $ap -qaOrientation landscape; for k in 1 2; do sim-use swipe --from 339,380 --to 339,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done; snap darkbar 4-closed-landscape-$n-scrolled
+    launch -qaRoute library/playing -qaAppearance $ap; fold 90 portrait; sim-use swipe --from 335,880 --to 335,700 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 5-tabletop-$n-scrolled
+    launch -qaRoute library/playing -qaAppearance $ap; fold 110 landscape-left; sim-use swipe --from 700,500 --to 700,300 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 6-book-$n-scrolled
+    launch -qaRoute library/playing -qaAppearance $ap; fold 180 portrait; sim-use swipe --from 233,700 --to 233,400 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 7-openportrait-$n-scrolled
+  done
+  xcrun simctl ui "$UDID" appearance light >/dev/null 2>&1 ;;
 switchax) # bug-playing-upcoming-switch-ax5-small: switch + filter chips, each state, light and dark; Closed landscape AX5; Tabletop AX5
   for ap in light dark; do for t in playing upcoming; do
     launch -qaRoute library/$t -qaAppearance $ap -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; snap switchax 1-closed-portrait-std-$ap-$t
