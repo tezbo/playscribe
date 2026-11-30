@@ -68,3 +68,18 @@ test('creator and modder groups fold into one last group, with a log, and never 
   for (const t of ['General', 'Technical', 'Developer note', 'Stability and Performance', 'Mobs', 'Items']) assert.equal(isCreatorGroup(t), false, t)
   assert.equal(foldCreatorGroups([{ title: 'Blocks', items: [it('Added the straw bed block')] }]).folded.length, 0)
 })
+
+test('same-titled groups that sit back to back merge; repeats with another group between stay', async () => {
+  const { mergeAdjacentGroups } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const { notes, merged } = mergeAdjacentGroups([
+    { title: 'Changes', items: [it('One')] },
+    { title: 'changes:', items: [it('Two')] },
+    { title: 'Fixes', items: [it('Three')] },
+    { title: 'Changes', items: [it('Four')] },
+    { title: '', items: [it('Five')] },
+    { title: '', items: [it('Six')] },
+  ])
+  assert.deepEqual(notes.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['One', 'Two']], ['Fixes', ['Three']], ['Changes', ['Four']], ['', ['Five']], ['', ['Six']]])
+  assert.deepEqual(merged, ['Changes'])
+})
