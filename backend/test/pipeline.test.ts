@@ -700,3 +700,22 @@ test('a game last filled under older IGDB rules is asked again once, then left a
   await seedGames({ db, fetchFn: fakeFetch({}), igdb })
   assert.equal(calls, first * 2, 'a row from before the rule change is refreshed')
 })
+
+test('a studio help-center patch article makes the PS5 row official and live, with no person (publishedIsLive)', async () => {
+  const db = openDb(':memory:')
+  const body = '<p><em>[Game Version 1.006.000]</em></p><h2>Fixes</h2><ul><li>Fixed an issue that could block progress in a mission. This will be improved further in a later update.</li></ul>'
+  const fetchFn = fakeFetch({
+    'https://support.insomniac.games/api/v2/help_center/en-us/sections/46619340671891/articles.json': JSON.stringify({
+      articles: [{ id: 57497749622547, title: 'Release notes v1.006.000 - QSSR Update', html_url: 'https://support.insomniac.games/hc/en-us/articles/57497749622547', created_at: recent(5), body }],
+      next_page: null,
+    }),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps, { games: ['spider-man-2'], force: true })
+  const rel = db.prepare("SELECT id FROM releases WHERE game_id = 'spider-man-2' AND announced_at > ?").all(recent(24)) as { id: string }[]
+  assert.equal(rel.length, 1)
+  const ps5 = getRelease(db, rel[0]!.id)!.platforms.find((p) => p.platform === 'ps5')!
+  assert.deepEqual([ps5.status, ps5.verification], ['live', 'official'])
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM review_items WHERE release_id = ? AND resolved_at IS NULL').get(rel[0]!.id)!.n, 0)
+})

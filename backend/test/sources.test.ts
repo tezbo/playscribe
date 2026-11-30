@@ -361,3 +361,17 @@ test('a sentence in a heading tag is the post\'s text, not a heading: a post of 
   const sections = extractNotes('[h2]Thank you for playing. The new patch version 1.0.5 has been released to fix some issues.[/h2]\n[h3]Collect all of your favorite pirates and craft badges![/h3]\n[h2]Bug Fixes[/h2][list][*]Fixed a crash[/list]')
   assert.deepEqual(sections.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['Thank you for playing. The new patch version 1.0.5 has been released to fix some issues.', 'Collect all of your favorite pirates and craft badges!']], ['Bug Fixes', ['Fixed a crash']]])
 })
+
+test('zendeskHelp: a studio help center section becomes posts, newest first, drafts skipped', async () => {
+  const { parseZendeskArticles, zendeskTarget } = await import('../src/ingest/adapters.ts')
+  assert.equal(zendeskTarget('https://support.sms.playstation.com/hc/en-us/sections/10344846669325-Patch-Notes').api, 'https://support.sms.playstation.com/api/v2/help_center/en-us/sections/10344846669325/articles.json?per_page=100&sort_by=created_at&sort_order=desc')
+  assert.equal(zendeskTarget('https://support.insomniac.games/hc/en-us/categories/46479267149715-Marvel-s-Spider-Man-2').api.includes('/categories/46479267149715/articles.json'), true)
+  assert.throws(() => zendeskTarget('https://support.sms.playstation.com/hc/en-us/articles/1-x'))
+  const posts = parseZendeskArticles('sms-help', [
+    { id: 42678578786829, title: 'Patch Notes [v. 06.06]', html_url: 'https://support.sms.playstation.com/hc/en-us/articles/42678578786829', created_at: '2026-01-14T10:00:00Z', body: '<p><em>[Game Version 06.06]</em></p><h2>Updates</h2><ul><li>Adds compatibility for Power Saver mode on PS5</li></ul>' },
+    { id: 2, title: 'Draft', html_url: 'x', created_at: '2026-01-15T10:00:00Z', body: '<p>x</p>', draft: true },
+    { id: 3, title: 'Empty', html_url: 'y', created_at: '2026-01-16T10:00:00Z', body: '' },
+  ])
+  assert.deepEqual(posts.map((p) => [p.postId, p.title, p.publishedAt]), [['42678578786829', 'Patch Notes [v. 06.06]', '2026-01-14T10:00:00.000Z']])
+  assert.match(posts[0]!.body, /Power Saver/)
+})

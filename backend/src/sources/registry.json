@@ -774,6 +774,18 @@
       "steamIsPcPort": true,
       "sources": [
         {
+          "id": "spider-man-2-insomniac-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.insomniac.games/hc/en-us/sections/46619340671891-Release-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
           "id": "spider-man-2-steam",
           "kind": "steamNews",
           "url": "https://store.steampowered.com/feeds/news/app/2651280/",
@@ -1265,6 +1277,18 @@
       "igdbId": 168667,
       "ps5TitleIds": [],
       "sources": [
+        {
+          "id": "wolverine-insomniac-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.insomniac.games/hc/en-us/sections/55420144191763-Game-Updates",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
         {
           "id": "wolverine-insomniac-bluesky",
           "kind": "bluesky",
@@ -2345,6 +2369,117 @@
         "reason": "Roblox updates its client and experiences on the server every week with no player-facing patch notes. The only official notes are the Developer Forum release notes (devforum.roblox.com/c/updates/release-notes/62, RSS), written for creators about Studio and the Engine and linking out to the Creator Hub, so they are not a player patch source.",
         "next": "Priya: watch for a player-facing Roblox update page or feed. Until then the app says plainly that Roblox lists no notes.",
         "since": "2026-11-27"
+      }
+    },
+    "god-of-war-ragnar-k-112875": {
+      "name": "God of War Ragnarök",
+      "aliases": [
+        "God of War Ragnarok"
+      ],
+      "igdbId": 112875,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "god-of-war-ragnarok-sms-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.sms.playstation.com/hc/en-us/sections/10344846669325-Patch-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
+          "id": "steam-2322010",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2322010/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/",
+        "patchNotes": "https://support.sms.playstation.com/hc/en-us/sections/10344846669325-Patch-Notes"
+      }
+    },
+    "the-last-of-us-part-i-204350": {
+      "name": "The Last of Us Part I",
+      "igdbId": 204350,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "the-last-of-us-part-i-naughty-dog-help",
+          "kind": "zendeskHelp",
+          "url": "https://feedback.naughtydog.com/hc/en-us/sections/9450556006932-PS5-Patch-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
+          "id": "steam-1888930",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/1888930/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
+        "patchNotes": "https://feedback.naughtydog.com/hc/en-us/sections/9450556006932-PS5-Patch-Notes"
+      }
+    },
+    "the-last-of-us-part-ii-remastered-277143": {
+      "name": "The Last of Us Part II Remastered",
+      "aliases": [
+        "The Last of Us Part II"
+      ],
+      "igdbId": 277143,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "the-last-of-us-part-ii-naughty-dog-help",
+          "kind": "zendeskHelp",
+          "url": "https://feedback.naughtydog.com/hc/en-us/sections/22880505994644-Patch-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
+          "id": "steam-2531310",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2531310/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii-remastered/",
+        "patchNotes": "https://feedback.naughtydog.com/hc/en-us/sections/22880505994644-Patch-Notes"
       }
     }
   }
