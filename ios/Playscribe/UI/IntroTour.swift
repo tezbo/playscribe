@@ -148,7 +148,7 @@ enum TourLayout {
     /// At AX3 and above the tour is a plain card in every pose (Nadia and Iris, #703): no ring, full content width, docked low, its
     /// type capped at AX2, growing to its text and scrolling inside past 60% of the screen with its buttons pinned.
     static func isLarge(_ size: DynamicTypeSize) -> Bool { size >= .accessibility3 }
-    static let largeCardShare: CGFloat = 0.6
+    static let largeCardShare: CGFloat = 0.8
 
     /// Where the app's tabs are drawn, from the pose and not from a guess about the screen (bug-081): along the bottom only in
     /// Open portrait (one column on the inner display, held upright). Closed (both ways), Book, Open landscape and Tabletop draw
@@ -336,11 +336,9 @@ struct TourOverlay: View {
                         Text(step.title).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
                             .accessibilityLabel("Tour, step \(step.number) of \(TourStep.allCases.count). \(step.title)")
                             .accessibilityFocused($focused)
-                        // AX sizes: where the tab lives comes first, under the title, so it reads at rest; the explanation may scroll
-                        // (Iris, 714a782d).
-                        if typeSize.isAccessibilitySize { placeLine(step) }
+                        // The same order at every size: the body, then where the tab lives (Iris, #703).
                         Text(step.body(emptyLibrary: empty)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
-                        if !typeSize.isAccessibilitySize { placeLine(step) }
+                        placeLine(step)
                     } else {
                         Text(TourCopy.welcomeTitle).font(PlayscribeFont.title3).foregroundStyle(PlayscribeRole.textPrimary)
                             .accessibilityFocused($focused)
@@ -353,6 +351,7 @@ struct TourOverlay: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(large ? .visible : .automatic)
+            .scrollIndicatorsFlash(onAppear: large)
             .accessibilityIdentifier("tourText")
             // AX5: the text scrolls inside the card and fades at a cut edge so it reads as "more"; the buttons stay put below.
             .onScrollGeometryChange(for: [Bool].self) { g in
@@ -402,8 +401,8 @@ struct TourOverlay: View {
                     .fixedSize().accessibilityHidden(true)
             }
             if let step {
-                // AX sizes: "Skip", as on the welcome, so the row keeps one line (Iris, 714a782d); the hint still says it ends the tour.
-                secondary(typeSize.isAccessibilitySize ? TourCopy.skip : TourCopy.skipTour) { model.endTour() }
+                // "Skip tour" at every size (Iris, #703); the AX card is full width, so the label has the room.
+                secondary(TourCopy.skipTour) { model.endTour() }
                     .accessibilityHint("Ends the tour. You can replay it in Settings")
                 primary(step.primary) { model.advanceTour() }
                     .accessibilityHint(step.isLast ? "Finishes the tour" : "Shows the next tip")

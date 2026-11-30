@@ -141,4 +141,9 @@ struct IntroTourTests {
         #expect(none.maxY <= size.height - 96)
         #expect(none.minX >= 16 && none.maxX <= size.width - 16)
     }
+
+    /// Iris on #703: at large text the card may take 80% of the screen, so the words are not cut on first view.
+    @Test func largeCardMayTakeEightyPercent() {
+        #expect(TourLayout.largeCardShare == 0.8)
+    }
 }
