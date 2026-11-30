@@ -57,3 +57,32 @@ struct HonestMissTests {
         #expect(HonestMiss.pcOnlyBand == "PC only. This update isn’t on PS5.")
     }
 }
+
+/// The QA routes the honest-miss stills use must really put their patch on the game (Quinn, #718: nothing showed in CI).
+@MainActor
+struct HonestMissRouteTests {
+    private func model() -> AppModel {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "hm-route-\(UUID().uuidString).json"))
+        if m.data.collection.isEmpty { m.data = PersistedState(collection: Fixtures.shared.seedCollection) }
+        return m
+    }
+
+    @Test func noNotesUpdateLeadsTheGameWithNoNotes() throws {
+        let m = model()
+        m.handle(url: URL(string: "playscribe://no-notes-update/dawnwalker/page")!)
+        let all = m.releases("dawnwalker")
+        let mine = try #require(all.first { $0.id == "qa-no-notes-update-dawnwalker" }, "the route's release is on the game")
+        #expect(HonestMiss.hasNoNotes(mine))
+        #expect(HonestMiss.lead(all) == .noNotes)
+    }
+
+    @Test func pcOnlyLeadsTheGameAsPCOnly() throws {
+        let m = model()
+        m.handle(url: URL(string: "playscribe://pc-only/dawnwalker/page")!)
+        let all = m.releases("dawnwalker")
+        let mine = try #require(all.first { $0.id == "qa-pc-only-dawnwalker" }, "the route's release is on the game")
+        #expect(!mine.isPS5Listed)
+        #expect(HonestMiss.lead(all) == .pcOnlyLatest)
+        #expect(m.pcOnlyReleases("dawnwalker").contains { $0.id == mine.id })
+    }
+}

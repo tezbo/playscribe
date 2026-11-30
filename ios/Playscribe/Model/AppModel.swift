@@ -1360,14 +1360,17 @@ final class AppModel {
             let gameID = parts[0]
             let pc = url.host() == "pc-only"
             let now = Date.now
-            let platform = pc ? Platform.pc : Platform.ps5
+            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            // A PC-only patch: live on PC, and the PS5 row says not planned (a release with no PS5 row at all is hidden from the
+            // game's history; ps5State). A PS5 patch: live and official on PS5.
+            let platforms = pc
+                ? [PlatformRelease(platform: .pc, status: .live, version: nil, liveAt: live, bundles: [], verification: .official),
+                   PlatformRelease(platform: .ps5, status: .notPlanned, version: nil, liveAt: nil, bundles: [], verification: .official)]
+                : [PlatformRelease(platform: .ps5, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)]
             let release = Release(
                 id: "qa-\(url.host() ?? "x")-\(gameID)", gameID: gameID, displayName: pc ? "Patch 9.7" : "Update 9.6",
                 kind: .patch, kindBasis: .studio, announcedAt: now, notes: [], sourceIDs: [],
-                platforms: [PlatformRelease(platform: platform, status: .live,
-                                            version: nil,
-                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
-                                            bundles: [], verification: .official)],
+                platforms: platforms,
                 headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)

@@ -432,10 +432,14 @@ struct LibraryShelf: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's
+                // title is the navigation bar's, so there the line leads the lower half.
+                if duo.pose == .tabletop && model.libraryTab == .playing { FeedStatusLine() }
                 if duo.pose != .tabletop && !heroOnRightPage {
                     Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-title")
+                    if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                 }
                 // Book: the control stays on the left page; it never crosses the fold (Iris, hero-wide-layouts).
                 if closedWide {
@@ -469,7 +473,6 @@ struct LibraryShelf: View {
                 if model.libraryTab == .upcoming {
                     UpcomingView()
                 } else {
-                FeedStatusLine()
                 // Tabletop: the search button and A to Z strip come after the tiles (see below), so a first view shows games.
                 if duo.pose != .tabletop, !portraitTilesFirst, !heroOnRightPage, !closedWide, !all.isEmpty { searchField(binding: $model.libraryQuery) }
                 // D-7: a narrowed list always says so and offers the way back.
@@ -516,6 +519,7 @@ struct LibraryShelf: View {
                             // Book with a hero: the title heads the left page, one page wide, never across the fold.
                             Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
                                 .frame(maxWidth: .infinity, alignment: .leading)
+                            if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                             LibraryTabPicker()
                             // N-9 above the search field (Iris, #455); the other cards stay below it.
                             keepCurrentAsk
