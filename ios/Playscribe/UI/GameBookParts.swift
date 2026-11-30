@@ -750,7 +750,22 @@ struct ContentsView: View {
     /// polish-pose-change-scroll-anchor: the update list's place (a row and the distance into it), shared with the one-column page.
     @State private var marks = ReadingPlace.Marks()
     @State private var insetTop: CGFloat = 0
+    @State private var liveOffset: CGFloat = 0
     var gameID: String
+
+    /// polish-pose-change-scroll-anchor (Jun, beta 7: unfolding to Tabletop landed the list at the top of the page): the update list
+    /// comes back at the row and the distance into it that the one-column page saved, the way GamePageColumn restores it.
+    private func restoreList() {
+        guard model.section(gameID) == .updates, duo.pose == .tabletop,
+              let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(150))
+            position.scrollTo(id: place.id, anchor: .top)
+            try? await Task.sleep(for: .milliseconds(250))
+            let now = marks.tops[place.id] ?? 0
+            position.scrollTo(y: liveOffset + now - (insetTop + 1) + CGFloat(place.within))
+        }
+    }
 
     private var leading: CGFloat { duo.hingeInset(16, facingHinge: pageOnLeft) }
     private var trailing: CGFloat { duo.hingeInset(16, facingHinge: !pageOnLeft) + railWidth }
@@ -811,7 +826,10 @@ struct ContentsView: View {
             .scrollPosition($position)
             .environment(\.readingMarks, marks)
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
-            // Saved here, restored in the one-column poses; Book and Tabletop do not yet scroll to it (card follow-up).
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
+            .onAppear(perform: restoreList)
+            .onChange(of: duo.pose) { restoreList() }
+            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
