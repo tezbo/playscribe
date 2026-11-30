@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -535,6 +535,18 @@ listplace) # polish-pose-change-scroll-anchor: the topmost update row survives C
   fold 180 landscape-left; sleep 3; state open-landscape; snap listplace 3-open-landscape
   fold 120 portrait; sleep 3; state tabletop; snap listplace 4-tabletop
   fold 0 portrait; sleep 3; state closed-again; snap listplace 5-closed-again ;;
+readtime) # bug-083: Minecraft 26.60's read time says "in full" (625 items in closed sections). Closed portrait and Book, std and AX5
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute gamepage/minecraft; sleep 12   # the live feed carries 26.60, not the bundled fixtures
+    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/minecraft@26.60"; sleep 3
+    sim-use tap --label "Open" --device "$UDID" >/dev/null 2>&1; sleep 4   # SpringBoard asks "Open in Playscribe?" first
+    state closed-$tag; snap readtime 1-closed-portrait-$tag
+    [ $tag = ax5 ] && { sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 1b-closed-portrait-$tag-scrolled; }
+    fold 90 landscape-left; sleep 5; state book-$tag; snap readtime 2-book-$tag
+    [ $tag = ax5 ] && { sim-use swipe --from 780,600 --to 780,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 2b-book-$tag-scrolled; }
+  done
+  xcrun simctl ui "$UDID" content_size large ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5

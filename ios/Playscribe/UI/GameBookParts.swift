@@ -287,8 +287,8 @@ struct ReleasePage: View {
             let dateRow = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
             dateRow {
                 Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
-                if let minutes = r.readMinutes {
-                    Text("\(minutes) min read").accessibilityLabel("About \(minutes) minute\(minutes == 1 ? "" : "s") to read")
+                if let read = r.readTimeLabel(ps5Page: ps5Page) {
+                    Text(read.text).accessibilityLabel(read.spoken)
                 }
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
