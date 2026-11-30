@@ -73,6 +73,8 @@ export interface Release {
   keyChanges?: string[]
   /** Creator or modder group titles folded into the last group; the log of what moved. */
   foldedGroups?: string[]
+  /** Titles of same-titled groups that sat back to back and were merged into one. */
+  mergedGroups?: string[]
   revision: number
   updatedAt: string
 }

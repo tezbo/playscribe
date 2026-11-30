@@ -228,6 +228,21 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false): NoteSectio
     }
   }).filter((s) => s.items.length)
 
+/** Same-titled groups with nothing between them are one group: the first keeps its title, the items follow in order. Returns the titles that were merged, for the feed's log. */
+export const mergeAdjacentGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
+  const norm = (t: string) => t.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()
+  const notes: NoteSection[] = []
+  const merged: string[] = []
+  for (const s of sections) {
+    const last = notes.at(-1)
+    if (last && norm(s.title) && norm(last.title) === norm(s.title)) {
+      notes[notes.length - 1] = { ...last, items: [...last.items, ...s.items] }
+      merged.push(last.title)
+    } else notes.push(s)
+  }
+  return { notes, merged }
+}
+
 export const mentionsPs5 = (text: string) => PS5.test(text)
 export const mentionsPs4 = (text: string) => /\bPS4\b/i.test(text)
 export const mentionsXbox = (text: string) => XBOX.test(text)
