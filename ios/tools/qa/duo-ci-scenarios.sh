@@ -656,6 +656,29 @@ tourgate3-std) # tourgate redo, all six poses: the Settings panel is not at the 
   gate2 "$z-closed-portrait"
   gate2 "$z-book" 90 landscape-left
   gate2 "$z-open-portrait" 180 portrait ;;
+tourgate5) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
+  gate2() { local name=$1; shift
+    launch -qaRoute settings $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    for i in 1 2 3 4 5 6 7 8; do
+      tapId replayTour && break
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
+      hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
+      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); cx=$(( $(echo "${pf%%,*}") + $(echo "${pf#* }" | cut -dx -f1) / 2 ))
+      hy=${hf#*,}; hy=${hy%% *}
+      sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done
+    sleep 4; snap tourgate5 "$name-1"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate5 "$name-2"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate5 "$name-3"; }
+  for z in ax5 std; do
+    if [ $z = ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; else TOURARGS=""; fi
+    gate2 "$z-tabletop" 120 portrait
+  done ;;
 updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
