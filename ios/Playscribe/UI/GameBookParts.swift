@@ -859,6 +859,22 @@ struct ContentsHead: View {
     var body: some View {
         let game = model.game(gameID)
         VStack(alignment: .leading, spacing: 14) {
+            // Tabletop: the stage above is view only, so the state of the update it shows (E-3, or no notes with Checked) is the
+            // lower half's first line, above the game title (Iris, #718).
+            if duo.pose == .tabletop {
+                if model.isMissingSelection(gameID) {
+                    MissingUpdateView(gameID: gameID)
+                } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(HonestMiss.pageNoNotes)
+                        Text(AppModel.checkedSentence(model.lastChecked))
+                    }
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(HonestMiss.pageNoNotes) \(AppModel.checkedSentenceSpoken(model.lastChecked))")
+                    .accessibilityIdentifier("noPatchNotes")
+                }
+            }
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     // r060 day-one (Iris): in Tabletop the install line is the lower half's first line, above the game title,
@@ -913,9 +929,6 @@ struct ContentsBody: View {
                                 .frame(minHeight: 44)
                         }
                         .tappableFrame()
-                    }
-                    if duo.pose == .tabletop, model.isMissingSelection(gameID) {
-                        MissingUpdateView(gameID: gameID)
                     }
                     if duo.pose == .tabletop, !tabletopNoNotes {
                         TabletopOutline(gameID: gameID)
