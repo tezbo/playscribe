@@ -824,7 +824,7 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
             .onChange(of: duo.pose) { restoreList() }
-            // Saved here, restored in the one-column poses; Book and Tabletop do not yet scroll to it (card follow-up).
+            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
