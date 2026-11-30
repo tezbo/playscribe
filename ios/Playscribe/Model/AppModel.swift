@@ -1006,12 +1006,15 @@ final class AppModel {
         tick()
         player = nil
         addSheetOpen = false
+        QA085.log += " or:\(release(gameID, releaseID) == nil ? "nil" : "hit")"
         if release(gameID, releaseID) == nil {
             openGame(gameID, chapter: .updates)
+            QA085.log += " det:\(nav.detailReleaseID ?? "none")"
             // A cold launch from a notification can beat the game's history: fetch it, then re-resolve
             // before deciding the update is gone.
             Task {
                 await refreshHistories([gameID])
+                QA085.log += " after:\(release(gameID, releaseID) == nil ? "nil" : "hit")"
                 if release(gameID, releaseID) != nil {
                     openPushed(gameID, releaseID)
                 } else {

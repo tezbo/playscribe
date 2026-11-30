@@ -1284,7 +1284,9 @@ struct ReleaseDetailView: View {
         .onScrollGeometryChange(for: CGSize.self) { $0.contentSize } action: { _, c in qaContent = c }
         .overlay(alignment: .center) {
             Text("qa-rp: n\(model.releases(gameID).count) g\(model.gameReleases[gameID]?.count ?? -1) has\(model.gameReleases[gameID]?.contains { $0.id == releaseID } == true ? 1 : 0) col\(model.data.collection.contains { $0.gameID == gameID } ? 1 : 0) r\(model.release(gameID, releaseID) == nil ? 0 : 1) \(Int(qaPage.minX)),\(Int(qaPage.minY)) \(Int(qaPage.width))x\(Int(qaPage.height)) c \(Int(qaContent.width))x\(Int(qaContent.height))")
-                .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaReleaseFrame").allowsHitTesting(false)
+                .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaReleaseFrame")
+            let chunks = stride(from: 0, to: QA085.log.count, by: 45).map { i in String(Array(QA085.log)[i..<min(i + 45, QA085.log.count)]) }
+            VStack { ForEach(Array(chunks.enumerated()), id: \.offset) { i, c in Text("qa-085-\(i):\(c)").font(.system(size: 1)).opacity(0.01) } }.allowsHitTesting(false)
         }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
         .onScrollPhaseChange { old, phase in

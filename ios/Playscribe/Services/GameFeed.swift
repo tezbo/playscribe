@@ -62,16 +62,22 @@ extension AppModel {
     /// Fetches the full history of these library games (all of them when nil), skipping any whose
     /// index entry hasn't changed since the last fetch.
     func refreshHistories(_ gameIDs: [String]? = nil) async {
-        guard let (index, rawIndex) = try? await FeedClient.fetch("index.json", as: FeedClient.Index.self) else { return }
+        QA085.log += " rh\(gameIDs?.joined(separator: ",") ?? "all")"
+        let idxResult: (FeedClient.Index, Data)?
+        do { idxResult = try await FeedClient.fetch("index.json", as: FeedClient.Index.self) } catch { QA085.log += "!idx:\(error)".prefix(60); idxResult = nil }
+        guard let (index, rawIndex) = idxResult else { return }
         try? rawIndex.write(to: FeedClient.indexCacheURL, options: .atomic)
         if feedIndexGames != index.games { feedIndexGames = index.games }
         let ids = gameIDs ?? data.collection.map(\.gameID)
         for gameID in ids {
             let igdb = game(gameID)?.igdbID
-            guard let entry = index.games.first(where: { $0.id == gameID }) ?? index.games.first(where: { igdb != nil && $0.igdbId == igdb }) else { continue }
+            guard let entry = index.games.first(where: { $0.id == gameID }) ?? index.games.first(where: { igdb != nil && $0.igdbId == igdb }) else { QA085.log += " noentry\(gameID)"; continue }
             let stamp = entry.updatedAt.map { String($0.timeIntervalSince1970) } ?? ""
-            if gameReleases[gameID] != nil, historyStamps[gameID] == stamp { continue }
-            guard let (history, raw) = try? await FeedClient.fetch("games/\(entry.id).json", as: FeedClient.GameHistory.self) else { continue }
+            if gameReleases[gameID] != nil, historyStamps[gameID] == stamp { QA085.log += " skip\(gameID)"; continue }
+            let hr: (FeedClient.GameHistory, Data)?
+            do { hr = try await FeedClient.fetch("games/\(entry.id).json", as: FeedClient.GameHistory.self) } catch { QA085.log += " !h\(gameID):" + String("\(error)".prefix(50)); hr = nil }
+            guard let (history, raw) = hr else { continue }
+            QA085.log += " ok\(gameID)=\(history.releases.count)"
             try? raw.write(to: FeedClient.historyCacheURL(gameID), options: .atomic)
             let fresh = history.releases.map { $0.reassigned(to: gameID) }
             // A history seen for the first time is the past, not news: anything that went live
@@ -152,3 +158,5 @@ extension Release {
     /// Feed releases carry the feed's game id; a game added from the catalogue has its own.
     func reassigned(to gameID: String) -> Release { var r = self; r.gameID = gameID; return r }
 }
+
+enum QA085 { nonisolated(unsafe) static var log = "" }

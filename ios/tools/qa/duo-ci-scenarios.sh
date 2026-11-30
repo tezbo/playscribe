@@ -527,8 +527,8 @@ listplace) # polish-pose-change-scroll-anchor: the topmost update row survives C
   fold 120 portrait; sleep 3; state tabletop; snap listplace 4-tabletop
   fold 0 portrait; sleep 3; state closed-again; snap listplace 5-closed-again ;;
 blank085d) # bug-085 diagnosis: the release page resolves on the first launch, then not on later ones? qa-rp carries the data
-  rp() { echo "rp $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'qa-rp: [^"]*' | head -1) | heading: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '#releaseTitle')"; }
-  for k in 1 2 3; do
+  rp() { echo "rp $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'qa-rp: [^"]*' | head -1) | heading: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c '#releaseTitle')"; echo "log $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'qa-085-[0-9]*:[^"]*' | tr '\n' '|')"; }
+  for k in 1 2; do
     launch -qaRoute release/minecraft/minecraft@26.60; sleep 6; rp port-launch$k-6s; sleep 14; rp port-launch$k-20s
   done
   launch -qaRoute release/minecraft/minecraft@26.60 -qaOrientation landscape; sleep 20; rp land-20s; snap blank085d land-20s
