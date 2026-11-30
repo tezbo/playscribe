@@ -659,6 +659,13 @@ tourgate6-std|tourgate6-ax5) # tourgate redo, all six poses: the Settings panel 
   gate2 "$z-open-landscape" 180 landscape-left
   gate2 "$z-tabletop" 120 portrait
   gate2 "$z-open-portrait" 180 portrait ;;
+statusscroll-std|statusscroll-ax5) # bug-087: Closed portrait Library, no tour: scroll past the hero, shoot the status cluster at top, mid and bottom
+  if [ "$s" = statusscroll-ax5 ]; then SA="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else SA=""; z=std; fi
+  launch -qaRoute many-updates -qaOrientation portrait $SA
+  snap statusscroll "$z-0top"
+  sim-use swipe --from "233,560" --to "233,160" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap statusscroll "$z-1mid"
+  sim-use swipe --from "233,560" --to "233,160" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap statusscroll "$z-2lower"
+  sim-use swipe --from "233,560" --to "233,160" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap statusscroll "$z-3bottom" ;;
 tourgate7-std|tourgate7-ax5) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
@@ -670,7 +677,7 @@ tourgate7-std|tourgate7-ax5) # tourgate redo, all six poses: the Settings panel 
     launch -qaRoute settings $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }
     for i in $(seq 1 24); do
-      tapId replayTour && break
+      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -q "Tour, step" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
