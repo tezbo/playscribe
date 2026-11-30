@@ -1283,7 +1283,7 @@ struct ReleaseDetailView: View {
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         .onScrollGeometryChange(for: CGSize.self) { $0.contentSize } action: { _, c in qaContent = c }
         .overlay(alignment: .center) {
-            Text("qa-rp: \(Int(qaPage.minX)),\(Int(qaPage.minY)) \(Int(qaPage.width))x\(Int(qaPage.height)) c \(Int(qaContent.width))x\(Int(qaContent.height))")
+            Text("qa-rp: n\(model.releases(gameID).count) g\(model.gameReleases[gameID]?.count ?? -1) has\(model.gameReleases[gameID]?.contains { $0.id == releaseID } == true ? 1 : 0) col\(model.data.collection.contains { $0.gameID == gameID } ? 1 : 0) r\(model.release(gameID, releaseID) == nil ? 0 : 1) \(Int(qaPage.minX)),\(Int(qaPage.minY)) \(Int(qaPage.width))x\(Int(qaPage.height)) c \(Int(qaContent.width))x\(Int(qaContent.height))")
                 .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaReleaseFrame").allowsHitTesting(false)
         }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
