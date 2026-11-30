@@ -11,6 +11,8 @@ struct UpdateRowText: Equatable {
     /// What VoiceOver reads for the date: the year always, the month in full ("22 October 2026").
     var spokenDate: String
     var status: String?
+    /// Honest-miss state 1: a PS5 patch with no notes found says "No notes", where the summary would be, and is never hidden.
+    var noNotes = false
 
     init(_ r: Release) {
         let name = r.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -29,6 +31,7 @@ struct UpdateRowText: Equatable {
         date = day.shortDay
         spokenDate = day.spokenDay
         status = Self.status(r)
+        noNotes = HonestMiss.hasNoNotes(r)
     }
 
     /// The PS5 line, from the PS5 row's state only (spec acceptance 3). Pending is never shown to the player.
@@ -72,6 +75,9 @@ struct UpdateRowLabel: View {
             if let h = t.headline {
                 WholeWordText(text: h, font: PlayscribeFont.subheadline, lines: ax ? 3 : 2, color: PlayscribeRole.textPrimary)
             }
+            if t.noNotes {
+                Text(HonestMiss.rowNoNotes).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(t.date).fixedSize()
@@ -113,6 +119,7 @@ struct UpdateRowLabel: View {
         var parts = [t.title]
         if unread { parts.append("New") }
         if let h = t.headline { parts.append(h) }
+        if t.noNotes { parts.append(HonestMiss.rowNoNotes) }
         parts.append(t.spokenDate)
         if let s = t.status { parts.append(s) }
         if let l = release.ps4Label, !release.isPS4PlayingOnPS5 { parts.append(l) }

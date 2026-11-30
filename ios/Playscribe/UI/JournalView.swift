@@ -239,6 +239,10 @@ struct ReleaseBody: View {
                 Text("\(minutes) min read").font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityLabel("About \(minutes) minute\(minutes == 1 ? "" : "s") to read")
             }
+            if !ps5Page {
+                Text(HonestMiss.pcOnlyBand).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityIdentifier("pcOnlyBand")
+            }
             let keys = ps5Page ? r.ps5KeyChanges : (r.keyChanges ?? [])
             if !keys.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
@@ -269,8 +273,15 @@ struct ReleaseBody: View {
                 .tappableFrame()
                 if factsOpen { FactsCard(release: r) }
             }
-            if r.isSilent && r.notes.isEmpty {
-                Text("No official notes").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            if HonestMiss.hasNoNotes(r) {
+                // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(HonestMiss.pageNoNotes)
+                    if let d = model.lastChecked { Text(AppModel.checkedSentence(d)) }
+                }
+                .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("noPatchNotes")
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).
             let groups = ChangeKind.grouped(r.notes, ps5Only: ps5Page)

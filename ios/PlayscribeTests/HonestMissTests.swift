@@ -1,0 +1,59 @@
+import Testing
+import Foundation
+@testable import Playscribe
+
+/// Honest-miss states 1 and 2 (design/honest-miss/spec.md): plain facts, never a PC patch dressed as PS5, never a blank page.
+struct HonestMissTests {
+    private let day: TimeInterval = 86_400
+    private func release(_ id: String, _ name: String, _ p: Platform, daysAgo: Double, notes: Bool) -> Release {
+        let at = Date.now.addingTimeInterval(-daysAgo * day)
+        let row = PlatformRelease(platform: p, status: .live,
+                                  liveAt: Field(value: at, verification: .official, sourceID: "test", checkedAt: at), verification: .official)
+        return Release(id: id, gameID: "g", displayName: name, kind: .patch, kindBasis: .studio, announcedAt: at,
+                       notes: notes ? [NoteSection(title: "What’s changed", items: [NoteItem(text: "Fixed a crash.")])] : [],
+                       sourceIDs: [], platforms: [row])
+    }
+
+    @Test func aPS5PatchWithNoNotesSaysSo() {
+        #expect(HonestMiss.hasNoNotes(release("a", "Update 1.2", .ps5, daysAgo: 1, notes: false)))
+        #expect(!HonestMiss.hasNoNotes(release("a", "Update 1.2", .ps5, daysAgo: 1, notes: true)))
+    }
+
+    @Test func aPCPatchIsNeverReportedAsAPS5NoNotes() {
+        #expect(!HonestMiss.hasNoNotes(release("p", "Patch 9", .pc, daysAgo: 1, notes: false)))
+    }
+
+    @Test func theRowSaysNoNotesAndVoiceOverReadsIt() {
+        let r = release("a", "Update 1.2", .ps5, daysAgo: 1, notes: false)
+        let t = UpdateRowText(r)
+        #expect(t.noNotes)
+        #expect(UpdateRowLabel.spoken(t, unread: false, release: r).contains("No notes"))
+    }
+
+    @Test func pcOnlyLatestNamesBothPatches() throws {
+        let pc = release("p", "Patch 9", .pc, daysAgo: 1, notes: true)
+        let ps5 = release("a", "Update 1.2", .ps5, daysAgo: 5, notes: true)
+        let line = try #require(HonestMiss.pcOnlyLine([pc, ps5]))
+        #expect(line.hasPrefix("The latest update (\(pc.latestDate.shortDay)) is PC only. Latest on PS5: Update 1.2, "))
+        #expect(!line.contains("Patch 9"))   // a PC patch's name never reads as a PS5 one
+    }
+
+    @Test func onlyPCPatchesSaysNoneOnPS5() {
+        #expect(HonestMiss.pcOnlyLine([release("p", "Patch 9", .pc, daysAgo: 1, notes: true)])
+                == "Updates so far are PC only. None found on PS5 yet.")
+    }
+
+    @Test func nothingWhenTheNewestPatchIsOnPS5() {
+        let ps5 = release("a", "Update 1.2", .ps5, daysAgo: 1, notes: true)
+        let pc = release("p", "Patch 9", .pc, daysAgo: 3, notes: true)
+        #expect(HonestMiss.pcOnlyLine([ps5, pc]) == nil)
+        #expect(HonestMiss.pcOnlyLine([]) == nil)
+    }
+
+    @Test func copyHasNoPromisesAndCurlyApostrophes() {
+        for t in [HonestMiss.pageNoNotes, HonestMiss.pcOnlyBand, HonestMiss.rowNoNotes] {
+            for w in ["soon", "will", "we’ll", "'"] { #expect(!t.lowercased().contains(w)) }
+        }
+        #expect(HonestMiss.pcOnlyBand == "PC only. This update isn’t on PS5.")
+    }
+}
