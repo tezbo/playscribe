@@ -345,6 +345,125 @@ export const parseRiotNews = (sourceId: string, siteOrigin: string, html: string
   return out
 }
 
+/**
+ * Call of Duty's official patch notes (callofduty.com/patchnotes): an index of season pages, each a living page that
+ * gains one dated update after another. The pages mark an update's start in several ways: a heading that is a date
+ * ("November 23, 2026", "WEDNESDAY OCTOBER 14", "November 5th, 2026"), or an element whose id is a month and day
+ * ("oct14", "addnov5", "sep24global") on a mode heading, an accordion item or a paragraph. The season's opening notes
+ * ("Welcome to Season 06", "Season 1 Intro") are an update of their own. Markers of one date in a row make one post,
+ * running to the next date's marker or the page's end ("Related Articles"); markup is kept so the notes parser makes
+ * sections and items of it. The source's url is the site's sitemap, which lists every page (the patch-notes index
+ * shows only some, and none for Black Ops 6 or Modern Warfare III); `slugMatch` picks a game's pages from it. The registry
+ * keeps these sources manual: the site refuses our reader's User-Agent (docs/ps5-patch-data.md).
+ */
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+const monthOf = (word: string): number => MONTHS.findIndex((m) => m.startsWith(word.toLowerCase().slice(0, 3)))
+const COD_DATE = /^(?:(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday),?\s+)?(?:additional\s+)?([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?(?:\s+updates?)?$/i
+const COD_ID = /^(?:add)?(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)(\d{1,2})(?![0-9])/i
+const COD_OPENING = /^(?:welcome to season|season \d+ intro)/i
+export const codPatchLinks = (html: string, pageUrl: string, slugMatch: string): string[] => {
+  const re = new RegExp(slugMatch, 'i')
+  const out = new Set<string>()
+  // Links on the index page, or <loc> entries of the sitemap; other-language copies (/th/patchnotes/…) and .html twins are left out.
+  for (const m of html.matchAll(/(?:href="|<loc>)(?:https:\/\/www\.callofduty\.com)?(\/patchnotes\/\d{4}\/\d{2}\/[a-z0-9-]+)(?=["<])/gi)) if (re.test(m[1]!)) out.add(new URL(m[1]!, pageUrl).toString())
+  // The path carries the year and month: newest first.
+  return [...out].sort((a, b) => b.localeCompare(a))
+}
+export const parseCodPatchNotes = (sourceId: string, url: string, html: string, now = new Date()): Post[] => {
+  const path = new URL(url).pathname.match(/\/patchnotes\/(\d{4})\/(\d{2})\//)
+  if (!path) return []
+  const pathYear = Number(path[1])
+  const pathMonth = Number(path[2]) - 1
+  const page = plain(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').trim()
+  // "Call of Duty: Modern Warfare 4 Season 1 Patch Notes" -> "Season 1"; a page with no season keeps its own name.
+  const label = page.match(/\b(season \d+(?: reloaded)?|preseason|beta|launch)\b/i)?.[1] ?? page.replace(/\s*patch notes$/i, '')
+  if (!label) return []
+  const toc = new Map<string, string>()
+  for (const m of html.matchAll(/<a href="#([\w-]+)"[^>]*>([\s\S]*?)<\/a>/gi)) toc.set(m[1]!.toLowerCase(), plain(m[2]!).trim())
+  // A date with no year belongs to the page's season, which runs a few months either side of the page's month: a month
+  // well before it is the next year's (a December page's "January 8"), one well after it the year before (a January page's "December 18").
+  const dayOf = (month: number, day: number, year?: string): string | undefined => {
+    if (month < 0 || day < 1 || day > 31) return undefined
+    const y = year ? Number(year) : month < pathMonth - 6 ? pathYear + 1 : month > pathMonth + 6 ? pathYear - 1 : pathYear
+    return `${y}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+  }
+  const fromText = (text: string): string | undefined => {
+    const m = text.trim().replace(/\s+/g, ' ').match(COD_DATE)
+    return m ? dayOf(monthOf(m[1]!), Number(m[2]), m[3]) : undefined
+  }
+  const fromId = (id: string): string | undefined => {
+    const m = id.match(COD_ID)
+    return m ? dayOf(monthOf(m[1]!), Number(m[2])) : undefined
+  }
+  // Opening notes with no date of their own belong to the season's first day: the page's earliest date, set below.
+  const OPENING = 'opening'
+  type Marker = { at: number; day: string; anchor?: string }
+  const markers: Marker[] = []
+  // Headings: their text is the surest date, then the id on or in them, then the contents line naming that id.
+  const headSpans: [number, number][] = []
+  for (const h of html.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi)) {
+    headSpans.push([h.index!, h.index! + h[0].length])
+    const text = plain(h[1]!).trim()
+    const anchor = (h[0].match(/\bid="([\w-]+)"/) ?? [])[1]
+    const day = fromText(text) ?? (anchor ? fromText(toc.get(anchor.toLowerCase()) ?? '') ?? fromId(anchor) : undefined) ?? (COD_OPENING.test(text) ? OPENING : undefined)
+    if (day) markers.push({ at: h.index!, day, anchor })
+  }
+  // Ids outside headings (an accordion item, a paragraph or a div opening a block of one date).
+  for (const m of html.matchAll(/<(?:a|div|p|section)\b[^>]*\bid="([\w-]+)"/gi)) {
+    if (headSpans.some(([a, b]) => m.index! >= a && m.index! < b)) continue
+    const id = m[1]!
+    const day = fromText(toc.get(id.toLowerCase()) ?? '') ?? fromId(id) ?? (COD_OPENING.test(toc.get(id.toLowerCase()) ?? '') ? OPENING : undefined)
+    if (day) markers.push({ at: m.index!, day, anchor: id })
+  }
+  const firstDay = markers.map((m) => m.day).filter((d) => d !== OPENING).sort()[0]
+  for (const m of markers) if (m.day === OPENING) m.day = firstDay ?? ''
+  markers.sort((a, b) => a.at - b.at)
+  if (!firstDay) return []
+  const last = markers[markers.length - 1]!.at
+  const tail = html.slice(last).search(/<h2\b[^>]*>\s*(?:<[^>]+>\s*)*(?:Related Articles|Choose your region)|<footer\b/i)
+  const end = tail < 0 ? html.length : last + tail
+  const posts: Post[] = []
+  for (let i = 0; i < markers.length; ) {
+    let j = i + 1
+    while (j < markers.length && markers[j]!.day === markers[i]!.day) j++
+    const { day, at } = markers[i]!
+    const anchor = markers.slice(i, j).find((m) => m.anchor)?.anchor
+    const body = html
+      .slice(at, j < markers.length ? markers[j]!.at : end)
+      // Inline styles and scripts sit between the notes; a heading that is only the date repeats the post's date.
+      .replace(/<(style|script|noscript)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, '')
+      .replace(/^\s*<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/i, (h, inner: string) => (fromText(plain(inner)) ? '' : h))
+    i = j
+    // A date still ahead (a typo, or a year read wrong) is never an update that is out; it is skipped, not moved.
+    if (day > now.toISOString().slice(0, 10)) continue
+    if (!plain(body).trim() || posts.some((p) => p.publishedAt.startsWith(day))) continue
+    const [, mo, d] = day.split('-').map(Number) as [number, number, number]
+    const name = MONTHS[mo - 1]!
+    posts.push({
+      sourceId,
+      postId: `${url}#${day}`,
+      url: anchor ? `${url}#${anchor}` : url,
+      title: `${label} patch notes, ${name[0]!.toUpperCase()}${name.slice(1)} ${d}`,
+      publishedAt: `${day}T12:00:00.000Z`,
+      body,
+    })
+  }
+  return posts
+}
+const codPatchNotes = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
+  if (!s.slugMatch) throw new Error(`${s.id}: codPatchNotes needs slugMatch`)
+  const out: Post[] = []
+  // The two newest pages: the season under way and the end of the one before.
+  for (const url of codPatchLinks(await getText(fetchFn, s.url, { accept: 'application/xml, text/html' }), s.url, s.slugMatch).slice(0, 2)) {
+    try {
+      out.push(...parseCodPatchNotes(s.id, url, await getText(fetchFn, url, { accept: 'text/html' })))
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
 /** Posts of a source that names its game(s): drop what names none, mark what is not a patch post as news. */
 const forGame = (s: SourceDef, posts: Post[]): Post[] =>
   s.mentions || s.patchOnly
@@ -363,6 +482,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'bluesky') return forGame(s, await bluesky(fetchFn, s, opts.until))
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
+  if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
   if (s.kind === 'riotNews') return forGame(s, parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))
   const body = await getText(fetchFn, s.url, { accept: s.kind === 'rss' ? 'application/rss+xml, application/atom+xml, application/xml' : 'text/html' })
