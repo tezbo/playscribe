@@ -584,7 +584,7 @@ addlib) # #702 (bug-084): the Add to library button on a browsed game, light and
   launch -qaRoute index-game/381234 -qaAppearance dark; sleep 6; snap addlib 2-portrait-dark
   launch -qaRoute index-game/381234 -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap addlib 3-portrait-ax5
   launch -qaRoute index-game/381234; fold 90 landscape-left; sleep 5; snap addlib 4-book-light ;;
-tourgate2-std|tourgate2-ax5) # tourgate redo for Open landscape and Tabletop: the Settings panel is not at the cover display's x, so scroll inside it
+tourgate2-std|tourgate2-ax5) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
     sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
@@ -604,8 +604,12 @@ tourgate2-std|tourgate2-ax5) # tourgate redo for Open landscape and Tabletop: th
     sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate2 "$name-2"
     sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate2 "$name-3"; }
   if [ "$s" = tourgate2-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  gate2 "$z-closed-portrait"
+  TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  gate2 "$z-book" 90 landscape-left
   gate2 "$z-open-landscape" 180 landscape-left
-  gate2 "$z-tabletop" 120 portrait ;;
+  gate2 "$z-tabletop" 120 portrait
+  gate2 "$z-open-portrait" 180 portrait ;;
 updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
