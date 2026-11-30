@@ -1,6 +1,6 @@
 // PS5 patch coverage (Terry, 30 Nov 2026: PS5 patch coverage is the team's one top priority). The measure: of the N most popular games in
 // the bundled PS5 index (released ones only), the share whose newest PS5 update is current and lists notes.
-//   current     = the newest update that has a PS5 row was announced within the last 365 days
+//   current     = the newest update with a live PS5 row was announced within the last 365 days
 //   with notes  = that update lists at least one note line
 // A game with evidence that no patch is expected (the publisher's own page shows its last patch) goes in scripts/ps5-coverage-allow.json
 // with that reason and counts as covered. Never guess.
@@ -28,8 +28,9 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
     let state: CoverageState
     if (!f) state = 'no feed file'
     else {
-      const rs = (read(`${dir}/v1/games/${f.id}.json`).releases ?? []) as { announcedAt: string; platforms: { platform: string }[]; notes?: { items: unknown[] }[] }[]
-      const ps5 = rs.filter((r) => r.platforms.some((p) => p.platform === 'ps5'))
+      const rs = (read(`${dir}/v1/games/${f.id}.json`).releases ?? []) as { announcedAt: string; platforms: { platform: string; status?: string }[]; notes?: { items: unknown[] }[] }[]
+      // Only a PS5 row that is live counts: an announced or not-planned one is not an update players can have. Newest first, sorted here rather than trusted.
+      const ps5 = rs.filter((r) => r.platforms.some((p) => p.platform === 'ps5' && p.status === 'live')).sort((a, b) => b.announcedAt.localeCompare(a.announcedAt))
       if (!rs.length) state = 'no updates'
       else if (!ps5.length) state = 'PC-only'
       else if (ps5[0]!.announcedAt.slice(0, 10) < cutoff) state = 'stale PS5'
