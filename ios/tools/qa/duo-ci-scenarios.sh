@@ -504,7 +504,7 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
 honestmiss-std|honestmiss-ax5|honestmiss-dark) # #718 (Max): honest-miss states, 4 poses x routes; std (light), ax5 (light), dark (std) (app_ref = claude/ branch of #718)
-  case "$name" in honestmiss-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  case "$s" in honestmiss-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss-dark) ex="-qaAppearance dark";; *) ex="";; esac
   for r in no-notes-update/minecraft/page no-notes-update/minecraft pc-only/dawnwalker/page pc-only/dawnwalker gamepage/dawnwalker demo; do
     t=$(echo "$r" | tr '/' '-')
     launch -qaRoute $r $ex; sleep 4; snap honestmiss $t-1-closed-portrait
