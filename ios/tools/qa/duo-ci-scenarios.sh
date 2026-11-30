@@ -503,6 +503,15 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+honestmiss-std|honestmiss-ax5|honestmiss-dark) # #718 (Max): honest-miss states, 4 poses x routes; std (light), ax5 (light), dark (std) (app_ref = claude/ branch of #718)
+  case "$name" in honestmiss-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  for r in no-notes-update/minecraft/page no-notes-update/minecraft pc-only/dawnwalker/page pc-only/dawnwalker gamepage/dawnwalker demo; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r $ex; sleep 4; snap honestmiss $t-1-closed-portrait
+    launch -qaRoute $r $ex -qaOrientation landscape; sleep 4; snap honestmiss $t-2-closed-landscape
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss $t-3-book
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap honestmiss $t-4-tabletop
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
