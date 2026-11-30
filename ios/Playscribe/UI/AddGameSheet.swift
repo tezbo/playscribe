@@ -302,6 +302,8 @@ struct AddGameSheet: View {
                         // the row stays one "Search" field. Row insets are moved inside so no dead strip is left.
                         TextField("Search \(PS5Index.shared.count.formatted()) PS5 games", text: $query)
                             .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .accessibilityIdentifier("addSearchField")
                             .submitLabel(.search)
                             .focused($searchFocused)
                             .frame(minHeight: 44)
@@ -490,7 +492,7 @@ struct OnboardingView: View {
     var body: some View {
         if duo.pose == .tabletop {
             ArrangementView {
-                OnboardingStage().allowsHitTesting(false)
+                OnboardingStage().allowsHitTesting(false).accessibilitySortPriority(2)   // view only, still read first
             } secondary: {
                 // The trailing rail sits over the lower half: keep the actions clear of it (0.2.0 gate).
                 ScrollView { OnboardingActions().padding(16) }
@@ -504,8 +506,11 @@ struct OnboardingView: View {
             HStack(alignment: .top, spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        // VoiceOver reads the headline first, then the cover strip and actions (r054-first-run-voiceover-order).
                         OnboardingStage().frame(height: (duo.pose == .closed ? 220 : 280) + (typeSize.isAccessibilitySize ? 120 : 0))   // four AX headline lines fit
+                            .accessibilitySortPriority(2)
                         OnboardingActions(pageWidth: pageWidth, bookLeft: pageWidth != nil).padding(.horizontal, 16)
+                            .accessibilitySortPriority(1)
                     }
                     .padding(.bottom, 24)
                 }
@@ -660,7 +665,8 @@ struct OnboardingActions: View {
             if !bookLeft {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
-                    ForEach(PS5Index.shared.popular(limit: fit)) { g in
+                    // bug-077: during the tour, only games whose newest PS5 update has notes.
+                    ForEach(model.tourActive ? model.tourPopular(limit: fit) : PS5Index.shared.popular(limit: fit)) { g in
                         PopularCover(game: g, width: size, height: (size * 4 / 3).rounded())
                     }
                 }
@@ -685,7 +691,7 @@ struct OnboardingRightPage: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Popular on PS5").font(PlayscribeFont.title3)
                 LazyVGrid(columns: Array(repeating: GridItem(.fixed(tile), spacing: 10, alignment: .top), count: 3), alignment: .leading, spacing: 10) {
-                    ForEach(PS5Index.shared.popular(limit: 18)) { g in
+                    ForEach(model.tourActive ? model.tourPopular(limit: 18) : PS5Index.shared.popular(limit: 18)) { g in
                         PopularCover(game: g, width: tile, height: (tile * 4 / 3).rounded())
                     }
                 }

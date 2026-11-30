@@ -32,6 +32,8 @@ struct GameSectionsTests {
     @Test func eitherKindOfEntryShowsCompanion() {
         #expect(GameSections.visible(C(worldEntries: 1)).contains(.companion))
         #expect(GameSections.visible(C(tipEntries: 1)).contains(.companion))
+        // companion-scaffold: a game with only a Trophies or Maps row still shows Companion.
+        #expect(GameSections.visible(C(companionLinks: 1)).contains(.companion))
     }
 
     @Test func storedSectionResolves() {

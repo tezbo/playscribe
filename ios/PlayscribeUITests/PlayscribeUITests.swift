@@ -788,14 +788,13 @@ final class LibraryLayoutTests: XCTestCase {
             // The accessibility frame of a tile runs past its cover (the cover image's own
             // bounds), so each tile is taken as its laid-out cover: origin and width, 3:4.
             let tileQuery = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-' OR label CONTAINS ', last updated' OR label CONTAINS ', updated this week' OR label CONTAINS ', released ' OR label CONTAINS ', expected ' OR label CONTAINS 'to be announced' OR label CONTAINS ', new update' OR label CONTAINS 'unconfirmed update' OR label CONTAINS ', not on PS5' OR label CONTAINS 'plays on PS5 as the PS4'"))
-            // Quinn: count each tile once by its label (the same visible tiles are scanned again after a drag); the identifier
-            // holds the cover width, so it is not unique.
+            // Quinn: count each tile once by its label (the same visible tiles are scanned again after a drag).
             seenTiles.formUnion(tileQuery.allElementsBoundByIndex.filter { !$0.frame.isEmpty && $0.frame.width > 20 }.map(\.label))
             let tiles = tileQuery
                 .allElementsBoundByIndex.filter { !$0.frame.isEmpty && $0.frame.width > 20 }
                 .map { e -> CGRect in
-                    // The cover's real width is in the identifier ("tile-100"); Closed measures its column width at layout.
-                    var w = Double(e.identifier.dropFirst(5)).flatMap { $0 > 0 ? $0 : nil } ?? e.frame.width
+                    // The cover's real width is in the probe value while the fold audit is on; Closed measures its column width at layout.
+                    var w = tileCoverWidth(e) ?? e.frame.width
                     // Closed landscape (0.2.0 gate, 3813f3d): the published width can be wider than the
                     // laid-out cover, so a 3:4 box from it overstates the height (241 vs a 236 row pitch).
                     // The element's own frame is cover + 8 pt of outset; never take more than that.
@@ -1106,9 +1105,9 @@ extension PlayscribeUITests {
             XCTAssertTrue(label.hasPrefix("fold-crossings: 0;"), "\(route): \(label)")
             let elements = app.buttons.allElementsBoundByIndex + app.cells.allElementsBoundByIndex + app.scrollViews.allElementsBoundByIndex
             for e in elements where e.exists && !e.frame.isEmpty && e.frame.width < app.frame.width - 1 {
-                // Tiles: the cover's real width is in the identifier ("tile-100"); the element frame is 8 pt wider.
+                // Tiles: the element frame is 8 pt wider than the cover; measure the cover.
                 var frame = e.frame
-                if e.identifier.hasPrefix("tile-"), let w = Double(e.identifier.dropFirst(5)), w > 0 { frame.size.width = w }
+                if e.identifier.hasPrefix("tile-"), let w = tileCoverWidth(e) ?? (e.frame.width - 8 > 20 ? e.frame.width - 8 : nil) { frame.size.width = w }
                 XCTAssertFalse(frame.maxX > lo && frame.minX < hi, "\(route): '\(e.label)' \(frame) enters the fold \(lo)-\(hi)")
             }
             app.terminate()
@@ -1853,4 +1852,11 @@ final class IntroTourUITests: XCTestCase {
         sleep(1)
         XCTAssertFalse(card.exists, "Skip tour ends it")
     }
+}
+
+/// A Library tile's cover width, from its fold-audit probe value ("probe id=100 …"); nil when the audit is off.
+/// The tile's id names its game ("tile-<gameID>"), so the width can't come from there.
+func tileCoverWidth(_ e: XCUIElement) -> Double? {
+    guard let v = e.value as? String, let r = v.range(of: #"probe id=(\d+)"#, options: .regularExpression) else { return nil }
+    return Double(v[r].dropFirst(9)).flatMap { $0 > 0 ? $0 : nil }
 }

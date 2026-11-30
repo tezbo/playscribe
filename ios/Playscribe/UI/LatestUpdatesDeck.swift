@@ -87,6 +87,7 @@ struct LatestUpdatesDeck: View {
     /// Compact only: updates beyond the deck's cards; a trailing "+N more updates" chip in the dots row opens the list.
     var moreCount: Int = 0
     @State private var current: String?
+    @State private var swiping = false
     /// Accessibility sizes: each card's measured height. The deck's frame grows to the tallest, so a long headline
     /// grows the card instead of overflowing it upwards.
     @State private var captionH: CGFloat = 0
@@ -98,6 +99,8 @@ struct LatestUpdatesDeck: View {
 
     /// The page edge (44 pt leaves) and the 8 pt gap above it; the card takes the rest of maxHeight.
     private static let pageEdgeHeight: CGFloat = 52
+    /// The dots sit in the top of that row: what the fade may cover below them (Iris, #664: the headline keeps 3 lines at AX5).
+    private static let dotsRowSlack: CGFloat = 24
     /// Accessibility sizes: room for the "+N more updates" chip on its own row (two wrapped lines and a gap).
     private static let chipRowAX: CGFloat = 96
 
@@ -114,7 +117,14 @@ struct LatestUpdatesDeck: View {
         }
     }
 
-    var body: some View { content.namedFrame("latestDeck") }
+    /// Where the deck starts below the top of the Library's scroll content. A scroll, a rotation or a fold does not change it, so it is
+    /// read live (no one-time capture) and is the deck's distance from the top of the screen at rest.
+    @State private var contentTop: CGFloat = 0
+
+    var body: some View {
+        content.namedFrame("latestDeck")
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(LibraryScroll.contentSpace)).minY } action: { contentTop = max(0, $0) }
+    }
 
     /// `base`, or at accessibility sizes the tallest caption plus the page edge when that is more.
     private func grown(_ base: CGFloat) -> CGFloat {
@@ -137,7 +147,20 @@ struct LatestUpdatesDeck: View {
     private var compactArt: CGFloat { grownArt(max(96, maxHeight - Self.pageEdgeHeight)) }
 
     /// J-5: the deck is at most half the container's height (the harness allows 12 pt more; 4 pt here for rounding).
-    private var axCap: CGFloat { (duo.size.height * 0.5).rounded(.down) + 4 }
+    /// r054-closed-ax5-hero-headline-4-lines (Iris): at accessibility sizes in Closed portrait the deck may grow to the tallest caption in it
+    /// (chips, a headline of up to 4 whole-word lines, byline) and no further than the visible container, dots row included, so one card never
+    /// runs past a screen; a headline that still needs more ends on a whole-word ellipsis. J-5's half stays at standard sizes and in every
+    /// other pose (ux-acceptance J-5, Closed portrait AX exception).
+    private var axCap: CGFloat {
+        if typeSize.isAccessibilitySize && duo.pose == .closed && !duo.isLandscape {
+            // Beta 6 (Iris, #613 regression): the Library's bottom edge fade covers the last 56 pt of the screen, and the dots row is the
+            // deck's last 52 pt. So the deck, from where it starts at rest, ends one fade short of the screen bottom: the card
+            // plus its dots clear the fade at rest (the fade is 28 pt here, `EdgeFade.axLibraryClosedCap`; the room still counts 56, so the dots stay put and clear the thinner fade). Never below the base height (`axArtHeight`).
+            let room = duo.size.height - contentTop - EdgeFade.maxHeight - 4 + Self.dotsRowSlack
+            return max(axArtHeight + (cards.count > 1 ? Self.pageEdgeHeight : 0), room.rounded(.down))
+        }
+        return (duo.size.height * 0.5).rounded(.down) + 4
+    }
 
     /// Accessibility sizes: every card's caption laid out invisibly at the card's width, so the tallest sets the card's
     /// height from a real measurement, not from what a scroll view offers (the headline was clipped off the top).
@@ -262,6 +285,8 @@ struct LatestUpdatesDeck: View {
             .fixedSize(horizontal: false, vertical: wideAX)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if scrollHeight != nil, abs($0 - pagerWidth) > 0.5 { pagerWidth = $0 } }
             .scrollPosition(id: $current)
+            .onScrollPhaseChange { _, phase in swiping = phase != .idle }
+            .environment(\.deckSwiping, swiping)
             .onScrollGeometryChange(for: Bool.self, of: { g in
                 g.contentSize.width > g.containerSize.width + 1
                     && g.contentOffset.x + g.containerSize.width >= g.contentSize.width + g.contentInsets.trailing - 1
@@ -373,7 +398,7 @@ struct DeckCardView: View {
         let dateText = card.date.map(AppModel.tileDay) ?? ""
         if let r = card.release {
             let summary = (r.summary?.isEmpty == false) ? ", \(r.summary!)" : ""
-            return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0 + ", " } ?? "")\(dateText)\(summary)"
+            return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0.spokenVersion + ", " } ?? "")\(dateText)\(summary)"
         }
         return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked).lowercased())"
     }
@@ -401,7 +426,7 @@ struct CompactDeckCard: View {
             .frame(height: height, alignment: .bottomLeading)
             .background {
                 ZStack(alignment: .bottomLeading) {
-                    ArtView(asset: card.game.keyArtAsset, game: card.game)
+                    DeckArt(game: card.game, cardID: card.id)
                     // Increase Contrast / Reduce Transparency: a solid ink scrim behind the caption, not a fade.
                     if contrast == .increased || reduceTransparency || qaSolid {
                         PlayscribeColor.ink950.opacity(0.92).frame(height: height * 0.45)
@@ -498,10 +523,14 @@ struct CompactCaption: View {
             if typeSize.isAccessibilitySize {
                 DeckChipRow(card: card).padding(.bottom, 6)
             }
-            Text(headline)
-                .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary)
-                // The whole headline, or whole words and an ellipsis (AX rule: at most 4 lines), never scaled down.
-                .lineLimit(typeSize.isAccessibilitySize ? nil : 3).fixedSize(horizontal: false, vertical: true)
+            // The whole headline, or whole words and an ellipsis (AX rule: at most 4 lines), never scaled down.
+            if typeSize.isAccessibilitySize {
+                WholeWordText(text: headline, font: PlayscribeFont.title3, lines: 4, color: PlayscribeColor.textPrimary)
+            } else {
+                Text(headline)
+                    .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary)
+                    .lineLimit(3).fixedSize(horizontal: false, vertical: true)
+            }
             // One-line summary under the headline: whole words, at most 2 lines, dropped at accessibility sizes (its
             // text stays in the VoiceOver label).
             if summary, !typeSize.isAccessibilitySize, let text = card.release?.summary, !text.isEmpty {
@@ -601,6 +630,7 @@ struct DeckChips: View {
 
     private func chip(_ text: String, filled: Bool) -> some View {
         Text(text.keepingVersionsTogether).font(PlayscribeFont.caption).monospacedDigit().lineLimit(1)
+            .accessibilityLabel(text == card.release?.deckVersionChip ? text.spokenVersion : text)
             .foregroundStyle(filled ? PlayscribeColor.ink950 : PlayscribeColor.accent)
             .padding(.horizontal, 8).frame(minHeight: 22)
             .modifier(DeckChipGround(filled: filled))
@@ -719,7 +749,7 @@ struct WideDeckCard: View {
         .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
         .background {
             ZStack {
-                ArtView(asset: card.game.keyArtAsset, game: card.game)
+                DeckArt(game: card.game, cardID: card.id)
                 LinearGradient(colors: [PlayscribeColor.ink950.opacity(0.92), PlayscribeColor.ink950.opacity(0.7), .clear],
                                startPoint: .leading, endPoint: .trailing)
             }
@@ -733,7 +763,7 @@ struct WideDeckCard: View {
     private var standardCard: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
-                ArtView(asset: card.game.keyArtAsset, game: card.game)
+                DeckArt(game: card.game, cardID: card.id)
                 LinearGradient(colors: [PlayscribeColor.ink950.opacity(0.92), PlayscribeColor.ink950.opacity(0.7), .clear],
                                startPoint: .leading, endPoint: .trailing)
                 VStack(alignment: .leading, spacing: 6) {
@@ -774,6 +804,7 @@ struct WideDeckCard: View {
 
     private func chip(_ text: String, filled: Bool) -> some View {
         Text(text.keepingVersionsTogether).font(PlayscribeFont.caption).monospacedDigit().lineLimit(1)
+            .accessibilityLabel(text == card.release?.deckVersionChip ? text.spokenVersion : text)
             .foregroundStyle(filled ? PlayscribeColor.ink950 : PlayscribeColor.accent)
             .padding(.horizontal, 8).padding(.vertical, 2).frame(minHeight: 22)
             .modifier(DeckChipGround(filled: filled))
@@ -800,7 +831,7 @@ struct DeckCardArt: View {
         // The 16:9 box comes from a clear base, so the art's own size never sets the card's height (a Book
         // hero came out as tall as the screen when the proposal had no height).
         Color.clear.aspectRatio(16 / 9, contentMode: .fit)
-            .overlay { ArtView(asset: card.game.keyArtAsset, game: card.game) }
+            .overlay { DeckArt(game: card.game, cardID: card.id) }
             .clipped()
             .modifier(FixedArtHeight(height: height))
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -843,6 +874,10 @@ struct PageEdge: View {
         guard let a = slots.min(), let b = slots.max() else { return nil }
         return CGRect(x: CGFloat(a) * (dot + gap), y: 0, width: CGFloat(b - a) * (dot + gap) + dot, height: dot)
     }
+
+    /// An adjustable element needs a real string value: with only a label its value read as "nan" (beta 6 gate, #deckIndicator).
+    /// The label names the control, the value says where the deck is (HIG adjustable pattern; Iris).
+    static let label = "Latest updates"
 
     /// "Update 2 of 5", "Updates 2 and 3 of 5".
     static func spoken(lit: Set<Int>, count: Int) -> String {
@@ -914,7 +949,8 @@ struct PageEdge: View {
         .contentShape(.accessibility, Rectangle())
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Self.spoken(lit: lit, count: cards.count))
+        .accessibilityLabel(Self.label)
+        .accessibilityValue(Self.spoken(lit: lit, count: cards.count))
         .accessibilityIdentifier("deckIndicator")
         // VoiceOver swipe up or down moves the deck one card (Quinn and Iris on #512).
         .accessibilityAdjustableAction { direction in
@@ -978,7 +1014,7 @@ struct DeckStage: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background {
                 ZStack {
-                    ArtView(asset: card.game.keyArtAsset, game: card.game, drift: true)
+                    DeckArt(game: card.game, cardID: nil)
                     // A fixed scrim, independent of the art and of the caption's height: clear at the top of the stage, ink 950 at
                     // 0.8 from the caption block down (Iris, Quinn: stage legibility).
                     // At accessibility sizes the caption is tall and sits higher in the stage, so the scrim reaches full strength sooner
@@ -997,7 +1033,7 @@ struct DeckStage: View {
                 FlowLayout(spacing: 8) {
                     if upcomingLine != nil { Text("Coming soon").foregroundStyle(PlayscribeColor.accent) }
                     if card.unread { Text(card.chipText).foregroundStyle(PlayscribeColor.accent) }
-                    if let v = card.release?.deckVersionChip { Text(v.keepingVersionsTogether).monospacedDigit().foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)) }
+                    if let v = card.release?.deckVersionChip { Text(v.keepingVersionsTogether).monospacedDigit().accessibilityLabel(v.spokenVersion).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)) }
                 }
                 .font(PlayscribeFont.caption)
                 .shadow(color: .black.opacity(0.6), radius: 3)

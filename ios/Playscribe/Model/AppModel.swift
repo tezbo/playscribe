@@ -84,6 +84,9 @@ struct NavState: Codable, Hashable {
     /// bug-070 (Terry, 25 Nov): the games opened before this one from inside a game page ("View game" under the recommendations),
     /// oldest first. Back and the edge swipe return to the last of them before leaving for returnTab / the Library. nil: none.
     var gameTrail: [String]?
+    /// bug-072: the section each trail game was left on, by trail position, so Back returns to it though a game opened afresh
+    /// lands on its newest update. Entries past the trail's length are stale and ignored.
+    var trailChapters: [Chapter]?
     var chapter: Chapter = .updates {
         didSet { if let g = gameID { chapters = (chapters ?? [:]).merging([g: chapter]) { $1 } } }
     }
@@ -230,6 +233,19 @@ final class AppModel {
         }
     }
     private var libraryAnchorLive: String?
+
+    /// The Library's reading place through a pose change (bug-075 ac_scroll): the card or tile row at the top, how far into it, and the
+    /// `poseKey` it was read in. Memory only and not observed: a write per scroll settle into `data` rewrote the file and redrew every
+    /// `data` reader (r054, bug-056), and a saved place would otherwise come back on a cold launch. The model is shared by every view
+    /// tree, so it crosses Tabletop's.
+    struct LibraryPlace: Equatable { var place: ReadingPlace.RowPlace; var poseKey: String }
+    @ObservationIgnored var libraryPlace: LibraryPlace?
+
+    /// What a pose change does with the saved place: the row to return to, only when the page was read in another pose.
+    static func placeToRestore(_ saved: LibraryPlace?, poseKey: String) -> ReadingPlace.RowPlace? {
+        guard let saved, saved.poseKey != poseKey else { return nil }
+        return saved.place
+    }
     var toast: Toast?
     /// Height the pill and toasts take at the bottom of the screen (0 when none): the Library reserves it as a bottom inset.
     var messageInset: CGFloat = 0
@@ -375,6 +391,8 @@ final class AppModel {
     /// The pose being laid out right now, written by RootView as it renders. Lets navigation
     /// bindings tell a user's Back from a container being torn down by a pose change. Not observed.
     @ObservationIgnored var livePose: Pose = .closed
+    /// s-07-in-app-browser: the web page in the in-app browser sheet, nil when none is shown.
+    var browserPage: BrowserPage?
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
@@ -400,6 +418,9 @@ final class AppModel {
             // Quinn (#430): a Library scroll anchor that is not a game tile ("lib-<id>") would scroll an unfiltered relaunch to the
             // search field (the app killed while it was focused). Keep tile anchors only.
             if let a = data.nav.anchors["library"], !a.hasPrefix("lib-") { data.nav.anchors["library"] = nil }
+            // bug-072: a cold launch never resumes on a section from an earlier session; an open game shows its newest update.
+            data.nav.chapter = .updates
+            data.nav.chapters = nil
         } else {
             // A real first launch starts empty, on onboarding: demo games never appear in a
             // player's library. QA launches (-qaRoute, other than first-run) still seed the demo set;
@@ -685,13 +706,23 @@ final class AppModel {
 
     /// R-7 (0.5.6): what the game has, for which sections show (GameSections).
     func sectionContent(_ gameID: String) -> GameSections.Content {
-        let entries = fixtures.book.filter { $0.gameID == gameID }
+        // Illustrative entries never ship (companion-scaffold); they don't count toward the section either.
+        let entries = fixtures.book.filter { $0.gameID == gameID && CompanionModel.sourceLabel(verification: $0.verification) != nil }
         let news = NewsStore.shared
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
+            companionLinks: companionLinkSlots(gameID).count,
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
+    }
+
+    /// Companion's Trophies and Maps slots for the game (companion-scaffold): the tiers that resolved, from the feed's links.
+    func companionLinkSlots(_ gameID: String) -> [CompanionModel.Slot] {
+        let links = game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
+        return CompanionModel.build(entries: [], links: links).filter {
+            switch $0 { case .trophies, .maps: true; default: false }
+        }
     }
 
     /// R-7: the game page's sections, in order; empty ones hidden.
@@ -724,6 +755,16 @@ final class AppModel {
     /// (Terry: "the dawn walker ones all open in YouTube").
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
+    /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
+    /// browser sheet when that is on and the pose allows it. True when the app handled it; false hands it to the system.
+    @discardableResult
+    func openLink(_ url: URL, inAppBrowser on: Bool = InAppBrowser.isOn) -> Bool {
+        if playVideoLink(url) { return true }
+        guard InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
+        browserPage = BrowserPage(url: url)
+        return true
+    }
+
     @discardableResult
     func playVideoLink(_ url: URL, title: String = "Video") -> Bool {
         guard let id = YouTubeLink.id(from: url) else { return false }
@@ -773,7 +814,9 @@ final class AppModel {
         // bug-070: a game opened from inside another game's page stacks on it, so Back returns to that game. From another tab the
         // Library's open game is not where the reader came from, so the trail starts afresh.
         if n.tab == .library, let current = n.gameID, !sameGame {
-            n.gameTrail = (n.gameTrail ?? []) + [current]
+            let trail = n.gameTrail ?? []
+            n.trailChapters = Array((n.trailChapters ?? []).prefix(trail.count)) + [n.chapter]
+            n.gameTrail = trail + [current]
         } else if n.tab != .library {
             n.gameTrail = nil
         }
@@ -781,9 +824,10 @@ final class AppModel {
         if !sameGame { n.detailReleaseID = nil }
         n.gameID = gameID
         n.lastGameID = gameID
-        // D-13: each game reopens on the chapter last opened in it.
-        // R-7 (0.5.6): World is part of Companion; a saved or routed World opens Companion.
-        n.chapter = GameSections.canonical(chapter ?? (sameGame ? n.chapter : (n.chapters?[gameID] ?? .updates)))
+        // bug-072 (Terry, 25 Nov): opening a game afresh lands on its newest update (R-1), never on the section it was left on in an
+        // earlier visit. `chapters` only serves Back within a visit (closeGame); it is no longer a way in.
+        // R-7 (0.5.6): World is part of Companion; a routed World opens Companion.
+        n.chapter = GameSections.canonical(chapter ?? (sameGame ? n.chapter : .updates))
         if let releaseID {
             n.selected = (n.selected ?? [:]).merging([gameID: releaseID]) { $1 }
             n.expanded["rel:\(releaseID)"] = true
@@ -859,7 +903,7 @@ final class AppModel {
             nav.gameID = previous
             nav.gameTrail = trail.isEmpty ? nil : trail
             nav.lastGameID = previous
-            nav.chapter = GameSections.canonical(nav.chapters?[previous] ?? .updates)
+            nav.chapter = GameSections.canonical(nav.trailChapters.flatMap { $0.indices.contains(trail.count) ? $0[trail.count] : nil } ?? nav.chapters?[previous] ?? .updates)
             return
         }
         let back = nav.returnTab
@@ -919,7 +963,10 @@ final class AppModel {
         } else {
             // The reading place goes back with it (the Page's anchor to the pushed page's).
             let pageKey = "page-\(g)-\(Chapter.updates.rawValue)"
-            if let a = nav.anchors[pageKey] { nav.anchors[ReleaseDetailView.anchorKey(p.ref.releaseID)] = a }
+            if let a = nav.anchors[pageKey] {
+                nav.anchors[ReleaseDetailView.anchorKey(p.ref.releaseID)] = a
+                nav.anchors[ReleaseDetailView.restoreKey(p.ref.releaseID)] = a   // the pushed page comes up there once (bug-075)
+            }
             nav.detailReleaseID = p.ref.releaseID
         }
     }
@@ -975,6 +1022,49 @@ final class AppModel {
             openPushed(gameID, releaseID)
         }
     }
+
+    /// bug-079: a notification tap opens the screen it is about, cold or warm, in every pose (NotificationRoute). No banner.
+    func open(_ route: NotificationRoute) {
+        // Whatever sheet was up (Settings, links) goes, so the screen the alert is about is what shows.
+        settingsOpen = false
+        linksSheetOpen = false
+        switch route {
+        case let .release(gameID, releaseID):
+            openRelease(gameID: gameID, releaseID: releaseID)
+        case let .game(gameID):
+            tick()
+            player = nil
+            addSheetOpen = false
+            nav.tab = .library
+            nav.returnTab = nil
+            nav.gameTrail = nil
+            openGame(gameID)
+            nav.returnTab = nil
+        case .plusCard:
+            showLibrary()
+            // Iris: shown even if the card is off in Settings, for this visit only (the tap is the player asking for it).
+            plusCardForced = true
+            plusCardFocus = true
+        case .library:
+            showLibrary()
+            libraryAnchor = nil
+        }
+    }
+
+    private func showLibrary() {
+        tick()
+        player = nil
+        addSheetOpen = false
+        nav.tab = .library
+        nav.returnTab = nil
+        nav.gameTrail = nil
+        nav.gameID = nil
+    }
+
+    /// bug-079: the PS Plus card shows for this Library visit even when switched off, after its notification was tapped.
+    var plusCardForced = false
+    /// bug-079: set by a PS Plus notification tap; the Library scrolls the PS Plus card to its top, then clears it.
+    var plusCardFocus = false
 
     /// N-6 (0.5.6, Card D): a notification or link opens the update page itself. Back goes to the game's What's new, then
     /// the Library, whatever tab was showing.
@@ -1042,7 +1132,8 @@ final class AppModel {
         // bright one for the Tabletop reflection's bright-frame check (Iris, #556).
         case "trailer" where !parts.isEmpty:
             if parts.count > 1 { openGame(parts[1]) }
-            trailer = (parts[0], parts.count > 1 ? (game(parts[1])?.name ?? "Video") : "Video", parts.count > 1 ? parts[1] : nil)
+            // Named as a game's fallback Gallery row is ("Trailer"), so the full-screen title reads video, then game (bug-071).
+            trailer = (parts[0], parts.count > 1 ? "Trailer" : "Video", parts.count > 1 ? parts[1] : nil)
         case "video-blocked" where parts.count >= 2:
             // R-12: 150 (owner blocks other apps) by default; any other code shows the generic reason.
             qaVideoError = parts.count > 2 ? Int(parts[2]) ?? 150 : 150
@@ -1144,6 +1235,10 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
+        // QA (INTERNAL, s-07-in-app-browser): "browser" turns the in-app browser on and opens a page in it.
+        case "browser":
+            UserDefaults.standard.set(true, forKey: InAppBrowser.key)
+            if let url = URL(string: "https://example.com/") { openLink(url, inAppBrowser: true) }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
@@ -1199,6 +1294,29 @@ final class AppModel {
             tick()
             qaFreshCache = nil
             if parts.count == 2 { openGame(gameID, chapter: .updates, releaseID: release.id) }
+        // QA (INTERNAL, r054-closed-ax5-hero-headline-4-lines, J-5d): "long-hero/<game>" stays on the Library with an unread, live and
+        // official PS5 update whose headline is the longest real one (Dawnwalker's "Respec with Draught of Mind Rebirth, a new Story
+        // mode and larger subtitles"), so it leads the Latest updates hero and the 4-line cap can be shot at rest, no swipes.
+        case "long-hero" where parts.count == 1:
+            let gameID = parts[0]
+            resetToTwoUpdateDemo()
+            if !data.collection.contains(where: { $0.gameID == gameID }), let game = fixtures.games.first(where: { $0.id == gameID }) {
+                addGames([game], status: .owned)
+            }
+            let now = Date.now
+            let release = Release(
+                id: "qa-long-hero-\(gameID)", gameID: gameID, displayName: "Update 1.4", kind: .patch, kindBasis: .studio,
+                announcedAt: now, notes: [], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: Field(value: "1.004", verification: .official, sourceID: "simulated", checkedAt: now),
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: "Respec with Draught of Mind Rebirth, a new Story mode and larger subtitles",
+                summary: "QA fixture. Not a real release.", keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            tick()
+            qaFreshCache = nil
         // QA (INTERNAL): a PS5 update with a very long invented title, to exercise the share-button guard on the release page
         // (r054: a title past 4 lines at AX drops the button to its own row).
         case "long-title" where parts.count == 1:
@@ -1214,6 +1332,41 @@ final class AppModel {
                                             bundles: [], verification: .official)],
                 headline: "A long invented title for layout checks", summary: "QA fixture. Not a real release.", keyChanges: [],
                 simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
+        // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
+        case "ps4-update" where parts.count == 1:
+            let gameID = parts[0]
+            let now = Date.now
+            var release = Release(
+                id: "qa-ps4-update-\(gameID)", gameID: gameID, displayName: "Patch 9.8",
+                kind: .patch, kindBasis: .studio, announcedAt: now,
+                notes: [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: nil,
+                                            liveAt: Field(value: now, verification: .reported, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .reported)],
+                headline: "A PS4 patch that plays on PS5", summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            release.ps4 = true
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, bug-078): "no-headline/<game>" opens a live PS5 update that has notes and no headline, so the page
+        // shows no second line under the title (never a filler such as "Fixes and tuning").
+        case "no-headline" where parts.count == 1:
+            let gameID = parts[0]
+            let now = Date.now
+            let release = Release(
+                id: "qa-no-headline-\(gameID)", gameID: gameID, displayName: "Patch 9.9",
+                kind: .major, kindBasis: .studio, announcedAt: now,
+                notes: [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: Field(value: "9.9", verification: .official, sourceID: "simulated", checkedAt: now),
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
@@ -1776,6 +1929,10 @@ final class AppModel {
     func applyQALaunch(route: String?, overlay: Bool) {
         guard BuildChannel.showsInternalTools else { return }
         if overlay { showDebugOverlay = true; FoldAuditSwitch.enabled = true }
+        // `-qaDemo YES`: start from the demo Library whatever an earlier launch saved, so a test that needs a game tracked (or
+        // not) never depends on the test before it. A retried first-run test (empty Library) left Book and Tabletop RailSetTests
+        // with no Status on the rail (ui run 45623755710, bug-ui-runner-terminate-flake).
+        if UserDefaults.standard.bool(forKey: "qaDemo") { resetDemo() }
         if let route, let url = URL(string: "playscribe://\(route)") { handle(url: url) }
     }
 

@@ -3,9 +3,10 @@ import { now, type DB } from './db.ts'
 import newsSources from './sources/news-sources.json' with { type: 'json' }
 import { alertOf } from './alerts.ts'
 import { artworkUrl, squareCoverUrl } from './artwork.ts'
-import { digestOf } from './digest.ts'
+import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { tagNotes } from './ingest/notes.ts'
+import { mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
+import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
 // Reads and writes for the release model. Rows hold the spec's nested types as JSON.
@@ -82,7 +83,8 @@ export const upsertAutoGame = (db: DB, g: GameInput & { steamIsPcPort?: boolean 
 /** Auto rows no longer in the derived set (the game joined the hand registry, or lost its Steam link) are retired (auto = 2):
  * not polled, not exported, history kept. A later derivation that lists the id again reactivates it. Returns the count retired. */
 export const retireAutoGames = (db: DB, keep: Set<string>) => {
-  const rows = db.prepare('SELECT id FROM games WHERE auto = 1').all() as { id: string }[]
+  // A game added through a one-game check (source_checks) stays, whether or not the derived set lists it.
+  const rows = db.prepare('SELECT id FROM games WHERE auto = 1 AND id NOT IN (SELECT game_id FROM source_checks WHERE game_id IS NOT NULL)').all() as { id: string }[]
   let n = 0
   for (const { id } of rows) if (!keep.has(id)) { db.prepare('UPDATE games SET auto = 2 WHERE id = ?').run(id); n++ }
   return n
@@ -115,7 +117,8 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const sourceIds = json<string[]>(r.source_ids, [])
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
-  const notes = tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5'))
+  const { notes: adjacent, merged } = mergeAdjacentGroups(tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes, folded } = foldCreatorGroups(adjacent)
   return {
     id: r.id,
     gameId: r.game_id,
@@ -125,7 +128,10 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
     ...(r.ps4 ? { ps4: true as const } : {}),
     announcedAt: r.announced_at,
     notes,
+    ...(folded.length ? { foldedGroups: folded } : {}),
+    ...(merged.length ? { mergedGroups: merged } : {}),
     digest: digestOf(notes),
+    ...(handWrittenHeadlines().has(r.id) ? {} : headlinesOf(notes, r.display_name)),
     sourceIds,
     links: json(r.links, {}),
     platforms: platformRows.map((p) => platformFromRow(p, json(r.links, {}))),
@@ -615,3 +621,16 @@ export const preferOfficialDate = (db: DB, releaseId: string): void => {
   if (!first || first <= r.announced_at || Date.parse(first) - Date.parse(r.announced_at) > 14 * 86400e3) return
   db.prepare('UPDATE releases SET announced_at = ?, updated_at = ? WHERE id = ?').run(first, now(), releaseId)
 }
+
+export type SourceCheckStatus = 'polled' | 'no-source' | 'unknown'
+export const recordSourceCheck = (db: DB, c: { igdbId: number; gameId: string | null; name: string | null; status: SourceCheckStatus; releases: number }, at = now()) =>
+  db.prepare(
+    `INSERT INTO source_checks (igdb_id, game_id, name, status, releases, checked_at) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT (igdb_id) DO UPDATE SET game_id = excluded.game_id, name = COALESCE(excluded.name, name), status = excluded.status, releases = excluded.releases, checked_at = excluded.checked_at`,
+  ).run(c.igdbId, c.gameId, c.name, c.status, c.releases, at)
+
+/** What the app reads for a game it added that has no feed page yet: newest checks first, capped so the file stays small. */
+export const sourceChecks = (db: DB, limit = 500) =>
+  (db.prepare('SELECT igdb_id, game_id, name, status, releases, checked_at FROM source_checks ORDER BY checked_at DESC, igdb_id LIMIT ?').all(limit) as Record<string, any>[]).map((r) => ({
+    igdbId: r.igdb_id as number, gameId: (r.game_id as string | null) ?? null, status: r.status as SourceCheckStatus, releaseCount: r.releases as number, checkedAt: r.checked_at as string,
+  }))

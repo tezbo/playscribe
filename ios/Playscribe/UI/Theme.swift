@@ -24,9 +24,6 @@ extension Color {
     /// Wishlist (Iris, 0.5.1): a clear yellow, lighter than the amber ember so the two never read as one.
     static let wishlist = Color(hex: "#F5C84B")
     static let simulated = Color(hex: "#c9a3ff")
-    static let brand1 = PlayscribeColor.vellum300
-    static let brand2 = PlayscribeColor.vellum100
-    static let brand3 = PlayscribeColor.vellum500
     static let spark = PlayscribeColor.ember500
     static let watching = Color(hex: "#a99be0")
 }
@@ -99,6 +96,8 @@ extension Date {
     var dayMonth: String { DayLabelMemo.shared.label(self, short: false) }
     fileprivate var shortDayUncached: String { formatted(Date.FormatStyle(locale: Self.dayFirst, timeZone: .gmt).day().month(.abbreviated).year()) }
     fileprivate var dayMonthUncached: String { formatted(Date.FormatStyle(locale: Self.dayFirst, timeZone: .gmt).day().month(.abbreviated)) }
+    /// "22 October 2026": the day VoiceOver reads for a patch date (UTC day, day first, the month in full).
+    var spokenDay: String { formatted(Date.FormatStyle(locale: Self.dayFirst, timeZone: .gmt).day().month(.wide).year()) }
     /// "16 Oct" this year, "16 Oct 2025" before (years counted in UTC too).
     var dayMonthOrYear: String { Self.utc.isDate(self, equalTo: .now, toGranularity: .year) ? dayMonth : shortDay }
     /// A moment on this device ("Checked 7 Nov, 11:20"): the device's own zone, not the patch rule above.
@@ -163,6 +162,13 @@ extension String {
             prev = c
         }
         return out
+    }
+
+    /// A version chip as VoiceOver should say it ("v1.012" → "version 1 point 012"), so it is never read as a number or a date.
+    var spokenVersion: String {
+        var t = self.replacingOccurrences(of: "\u{2060}", with: "")
+        if let f = t.first, f == "v" || f == "V", t.dropFirst().first?.isNumber == true { t.removeFirst() }
+        return "version " + t.replacingOccurrences(of: ".", with: " point ")
     }
 
     /// ISO day ("2026-09-03") to a Date at noon UTC.

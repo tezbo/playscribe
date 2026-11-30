@@ -94,7 +94,7 @@ struct LibraryStage: View {
     @ViewBuilder private var legacyStage: some View {
         let game = model.featuredGame
         ZStack(alignment: .bottomLeading) {
-            ArtView(asset: game?.keyArtAsset, game: game, drift: true)
+            if let game { DeckArt(game: game, cardID: nil) } else { ArtView(asset: nil, game: nil) }
             LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 8) {
                 if let game {
@@ -187,7 +187,7 @@ struct LibraryShelf: View {
     private func pageGrid(_ rows: [AppModel.LibraryRow], fit: (count: Int, size: CGFloat)) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(fit.size), spacing: Self.tileGap, alignment: .top), count: fit.count),
                   alignment: .leading, spacing: 10) {
-            ForEach(rows) { row in GameTile(row: row, size: fit.size).id("lib-\(row.id)") }
+            ForEach(rows) { row in GameTile(row: row, size: fit.size).readingMark("lib-\(row.id)") }
         }
         .padding(.top, 2)
     }
@@ -265,12 +265,19 @@ struct LibraryShelf: View {
             if model.showsNotificationCard, !all.isEmpty {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
+                    .readingMark("card-notify")   // inside the `if`: no gap when absent
             }
             // N-9: one ask per screen. Shows only once the alerts card has been answered, on a later Library appearance (Iris).
             // Book and Tabletop place it higher up (keepCurrentAsk); Closed and Open keep it here.
             if model.showsKeepCurrentCard && duo.pose != .book && duo.pose != .tabletop { KeepCurrentCard() }
             CatchUpCard()
-            PlusCard()
+            // A mark on a card that renders nothing still takes a stack gap (screen diffs: libraryCards 14 pt taller, no pixel change),
+            // so the mark goes on only while the card shows; the plain id stays for the notification scroll.
+            if PlusLogic.visibleMonth(PlusStore.shared.months, cardOff: model.plusCardForced ? nil : model.data.plusCardOff) != nil {
+                PlusCard().readingMark("plusCard")
+            } else {
+                PlusCard().id("plusCard")
+            }
         }
         // Never wider than the column it sits in (Iris: the card ran past the left page's search field in Book).
         .frame(maxWidth: pageWidth, alignment: .leading)
@@ -284,6 +291,15 @@ struct LibraryShelf: View {
     /// whole body twice a swipe, 40 runs in 20 swipes (Mac profile of #513, bug-056). Only the Task closures below read it.
     private final class ScrollFlags { var interacting = false }
     @State private var scrollFlags = ScrollFlags()
+    /// bug-075 ac_scroll: the Library keeps its place through a pose change. The card or tile row at the top of the page and the
+    /// distance into it are saved each time scrolling settles, and the page returns to that card or row after the pose rebuilds it
+    /// (a rebuilt page lost its anchor and came up at the top: the PS Plus card a notification had just scrolled to went with it).
+    /// Plain reference boxes, not observed state, as in ReadingPlace.
+    @State private var marks = ReadingPlace.Marks()
+    @State private var insetTop: CGFloat = 0
+    private final class PlaceBox { var settling = false }
+    @State private var placeBox = PlaceBox()
+    // The place is kept in `model.libraryPlace`, not here: Tabletop and the other poses are different view trees, so local state would not cross.
     /// Where the page is scrolled to is `model.nav.anchors["library"]`, as on main: the scroll position is bound to the model so Back from a game
     /// lands where it was (a local holder drifted 8 to 118 pt on Back, Mac 45983f0). `setAnchor` is the code's own move.
     private func setAnchor(_ id: String?) { model.libraryAnchor = id }
@@ -318,6 +334,7 @@ struct LibraryShelf: View {
                             .submitLabel(.search)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
+                            .accessibilityIdentifier("librarySearchField")
                             .focused($searchFocused)
                         // The standard clear control, shown only with text: the way back to News and the cards, which stay
                         // hidden while the field has text. A button of its own, so the row's tap target is untouched.
@@ -355,7 +372,7 @@ struct LibraryShelf: View {
                     .frame(maxWidth: LibraryControl.maxWidth, alignment: .leading)
                     .tappableFrame()
                     .padding(.top, 4)
-                    .id("library-search")
+                    .readingMark("library-search")
                     // The keyboard covers a field that sits low on the page (Open portrait: below the cards, half hidden at the
                     // keyboard's top edge, Mac 018b515). Bring it into view once the keyboard is up: to the top where results follow it,
                     // to the bottom edge where it is the last block (tiles-first portrait).
@@ -412,6 +429,7 @@ struct LibraryShelf: View {
         let rows = duo.pose == .tabletop && letter != nil
             ? model.shownRows().filter { LetterIndex.matches($0.game.name, letter ?? "") } : model.shownRows()
         let all = model.libraryRows
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if duo.pose != .tabletop && !heroOnRightPage {
@@ -422,9 +440,15 @@ struct LibraryShelf: View {
                 // Book: the control stays on the left page; it never crosses the fold (Iris, hero-wide-layouts).
                 if closedWide {
                     // Closed landscape: the control and the search field share one row, 44 pt each (Iris, cf6c889).
-                    HStack(spacing: 12) {
-                        LibraryTabPicker().frame(width: 220, height: 44)
+                    // At accessibility sizes the switch is two chips (LibraryTabPicker) and takes its own row, search under it.
+                    if LibraryTabPicker.usesChips(typeSize) {
+                        LibraryTabPicker().frame(maxWidth: .infinity, alignment: .leading)
                         if model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
+                    } else {
+                        HStack(spacing: 12) {
+                            LibraryTabPicker().frame(width: 220, height: 44)
+                            if model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
+                        }
                     }
                 } else if !heroOnRightPage {
                     // Tabletop at AX5 (Iris, #455 at 0877dfc and a8859d3): the compact card keeps the lower half to itself, first; the
@@ -572,19 +596,19 @@ struct LibraryShelf: View {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
                 if layout == .list {
-                    ForEach(rows) { row in GameRow(row: row).id("lib-\(row.id)") }
+                    ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
                     EmptyView()   // the two page grids above carry the tiles
                 } else if duo.pose == .flat && duo.isLandscape {
                     FlowLayout(spacing: 10) {
-                        ForEach(rows) { row in GameTile(row: row, size: tileSize).id("lib-\(row.id)") }
+                        ForEach(rows) { row in GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
                     }
                     .namedFrame("libraryGames")
                 } else {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(cells(rows), id: \.id) { cell in
                             if let row = cell.row {
-                                GameTile(row: row, size: duo.pose == .closed ? nil : tileSize).id("lib-\(row.id)")
+                                GameTile(row: row, size: duo.pose == .closed ? nil : tileSize).readingMark("lib-\(row.id)")
                             } else {
                                 Color.clear.frame(height: 1).accessibilityHidden(true)
                             }
@@ -644,10 +668,53 @@ struct LibraryShelf: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .padding(.trailing, railWidth)
+            .coordinateSpace(name: LibraryScroll.contentSpace)
+            if duo.pose != .tabletop { EdgeFadeClearance() }
+        }
+        // bug-079: a PS Plus notification tap brings the PS Plus card to the top of the page, cold or warm. A plain scroll: no
+        // highlight (Iris). On a cold start the page is rebuilt as the pose settles (Tabletop came up at the top in run
+        // 46125376411), so it scrolls again over the first few seconds; a rebuilt page's own task picks the request up.
+        .task(id: model.plusCardFocus) {
+            guard model.plusCardFocus else { return }
+            for wait in [400, 800, 1300] {   // at 0.4, 1.2 and 2.5 s
+                try? await Task.sleep(for: .milliseconds(wait))
+                if Task.isCancelled { return }
+                proxy.scrollTo("plusCard", anchor: .top)
+            }
+            model.plusCardFocus = false
+        }
+        // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
+        .task(id: poseKey) {
+            // Only when the page was read in another pose: the first appearance, Back from a game and the QA routes keep the exact
+            // `scrollPosition` anchor the page already has.
+            guard !model.plusCardFocus, let place = AppModel.placeToRestore(model.libraryPlace, poseKey: poseKey) else {
+                if var saved = model.libraryPlace, saved.poseKey != poseKey { saved.poseKey = poseKey; model.libraryPlace = saved }
+                return
+            }
+            placeBox.settling = true
+            defer { placeBox.settling = false }
+            for wait in [150, 350, 600] {   // the page settles over the first moments of the new pose
+                try? await Task.sleep(for: .milliseconds(wait))
+                if Task.isCancelled { return }
+                // The top of that card or row: `place.within` (how far into it) is kept for a later exact restore, not used here.
+                proxy.scrollTo(place.id, anchor: .top)
+            }
+            try? await Task.sleep(for: .milliseconds(300))
+            model.libraryPlace = .init(place: place, poseKey: poseKey)
+        }
         }
         // Terry, 8 Nov: no way to put the keyboard away. Scrolling dismisses it, and so does a tap outside the field.
         .dismissesKeyboardOnOutsideTap()
-        .onScrollPhaseChange { _, phase in scrollFlags.interacting = (phase == .interacting) }
+        .onScrollPhaseChange { old, phase in
+            scrollFlags.interacting = (phase == .interacting)
+            guard phase == .idle, !placeBox.settling else { return }
+            // Back at the very top clears the place only when the reader scrolled there; a rebuilt page that came up at the top does not.
+            let place = ReadingPlace.topmost(marks.tops, slack: insetTop + 1)
+            if let place { model.libraryPlace = .init(place: place, poseKey: poseKey) }
+            else if old == .interacting || old == .decelerating { model.libraryPlace = nil }
+        }
+        .environment(\.readingMarks, marks)
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
         .scrollPosition(id: Binding(get: { model.libraryAnchor }, set: { model.libraryAnchor = $0 }),
@@ -661,10 +728,16 @@ struct LibraryShelf: View {
         // Tabletop only (Quinn, a8859d3): scrolled, the lower half's top edge cut a headline through its glyphs. The same edge as
         // the "What is sent" sheet. Not in other poses: a soft-edge mask there hid the Open portrait title (see below).
         .modifier(ScrolledTopEdge(active: duo.pose == .tabletop, ink: PlayscribeRole.bg))
+        // bug-library-tabbar-edge-fade (R-7): tiles fade out where the page ends above the floating tab bar, as on the game page.
+        // Not in Tabletop: its lower half keeps its own edges.
+        .fadesAtBottomEdge(active: duo.pose != .tabletop,
+                         cap: typeSize.isAccessibilitySize && duo.pose == .closed && !duo.isLandscape ? EdgeFade.axLibraryClosedCap : EdgeFade.maxHeight)
         // The pill and toasts sit at the bottom edge; the page ends above them (0.5.1 spec 2, Iris). Shared by every page.
         // No soft-edge mask: it made the Open portrait large "Library" title vanish (354d15c, 9914a80), see MessageClearance.
         .clearsMessages()
         .refreshable { await model.refreshFeed() }
+        // bug-079: the switched-off PS Plus card shown for a notification tap goes when the visit ends.
+        .onDisappear { model.plusCardForced = false }
         .overlay(alignment: .topLeading) {
             if FoldAuditSwitch.enabled {
                 ZStack {
@@ -757,7 +830,7 @@ struct FilterBar: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, typeSize.isAccessibilitySize ? 6 : 0)
                 .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil, minHeight: 44)
-                .background(on ? PlayscribeRole.selectedChipFill : PlayscribeRole.chipFill, in: Capsule())
+                .modifier(SelectableChipGround(on: on))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -803,15 +876,46 @@ struct FilterBar: View {
 }
 
 extension View {
-    /// R-7: a scrolling chip row fades at its edges instead of clipping hard.
-    func edgeFade(_ width: CGFloat = 24) -> some View {
-        mask {
-            HStack(spacing: 0) {
-                LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: 8)
-                Rectangle()
-                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: width)
+    /// R-7: a scrolling row fades only an edge that has more content beyond it (Terry, 26 Nov: the left edge of "You might
+    /// also like" was dimmed at rest, which reads as a cut-off tile). At rest only the trailing edge fades; the leading edge
+    /// fades once the row is scrolled; a row that fits fades nowhere. Apply to the horizontal ScrollView itself.
+    func edgeFade(_ width: CGFloat = 24) -> some View { modifier(RailEdgeFade(width: width)) }
+}
+
+/// Which edges of a horizontal scroll view have more content beyond them.
+struct RailEdges: Equatable {
+    var leading = false
+    var trailing = false
+
+    static func of(offset: CGFloat, viewport: CGFloat, content: CGFloat, inset: CGFloat = 0) -> RailEdges {
+        RailEdges(leading: offset > 1, trailing: offset + viewport < content - 1 + inset)
+    }
+}
+
+private struct RailEdgeFade: ViewModifier {
+    var width: CGFloat
+    @State private var edges = RailEdges()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: RailEdges.self) { g in
+                .of(offset: g.contentOffset.x + g.contentInsets.leading, viewport: g.containerSize.width,
+                    content: g.contentSize.width, inset: g.contentInsets.leading)
+            } action: { _, new in edges = new }
+            // Both edges fade over the same width (bug-edge-fade-leading-at-rest: the leading one was 8 pt). An edge with
+            // nothing beyond it keeps its band fully opaque, so a fade comes and goes in 0.15 s, at once with Reduce Motion.
+            // .leading/.trailing mirror in right-to-left layouts.
+            .mask {
+                HStack(spacing: 0) {
+                    LinearGradient(colors: [.black.opacity(edges.leading ? 0 : 1), .black], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width)
+                    Rectangle()
+                    LinearGradient(colors: [.black, .black.opacity(edges.trailing ? 0 : 1)], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width)
+                }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: edges)
             }
-        }
     }
 }
 
@@ -1064,9 +1168,9 @@ struct GameTile: View {
         .buttonStyle(.plain)
         .squeezePop(id: row.id, isNew: model.highlightSet.contains(row.id))
         .accessibilityElement(children: .ignore)
-        // The accessibility frame runs 8 pt wider than the cover; the id carries the cover's real
-        // width so the frame tests measure the cover, not the element (fold audit, J-5).
-        .accessibilityIdentifier("tile-\(Int((size ?? measuredWidth).rounded()))")
+        // One id per game, so a UI test can address one tile. The cover's own width, which the frame tests measure (the
+        // accessibility frame runs 8 pt wider, fold audit J-5), is in the probe value while the fold audit is on.
+        .accessibilityIdentifier("tile-\(row.id)")
         .accessibilityLabel(model.tileAccessibilityLabel(row))
         .accessibilityAddTraits(.isButton)
         .accessibilityValue(FoldAuditSwitch.enabled ? "probe id=\(Int((size ?? measuredWidth).rounded())) cover=\(Int(measuredWidth.rounded())) outer=\(Int(outerWidth.rounded()))" : "")
@@ -1303,8 +1407,12 @@ struct NotificationInviteCard: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action)
             VStack(alignment: .leading, spacing: 8) {
-                Text(denied ? "Alerts are off" : "Be first to know when a patch drops").font(PlayscribeFont.headline)
-                    .fixedSize(horizontal: false, vertical: true)
+                // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
+                Group {
+                    let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
+                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: 4, color: nil) }
+                    else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
+                }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
                     // text below is hidden from VoiceOver so it is not read twice. On its own, under the card's swipe and "Not now"
                     // action, the system audit took the 18 pt line for a control too small to hit (#588, Mac 75e96041 Tabletop).
@@ -1598,3 +1706,19 @@ private struct FeedStatusLine: View {
     static var whyLine: String { why.sorted { $0.value > $1.value }.map { "\($0.key)=\($0.value)" }.joined(separator: " ") }
 }
 #endif
+
+/// The ground of a single-select chip, shared by the Library's filter chips and its Playing/Upcoming chips: the fill, plus a
+/// 1.5 pt action-colour outline on the selected one, so selection never rests on a 1.14:1 fill difference (Iris, #645).
+struct SelectableChipGround: ViewModifier {
+    var on: Bool
+    func body(content: Content) -> some View {
+        content
+            .background(on ? PlayscribeRole.selectedChipFill : PlayscribeRole.chipFill, in: Capsule())
+            .overlay { if on { Capsule().strokeBorder(PlayscribeRole.action, lineWidth: 1.5) } }
+    }
+}
+
+/// Names the Library's scroll content so a view in it can read where it sits from the content's top, which a scroll does not change.
+enum LibraryScroll {
+    static let contentSpace = "libraryContent"
+}
