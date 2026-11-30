@@ -1,0 +1,33 @@
+{
+  "title": "For creators and modders",
+  "note": "Group titles that speak to people who make add-ons, mods or maps, not to players. Matched on the lower-cased title with edge punctuation removed. To fold another group, add one line to patterns (a regular expression, matched against the whole title).",
+  "patterns": [
+    "apis?( \\d.*)?",
+    ".*\\bapi\\b.*",
+    "script(ing)?( api)?",
+    "scripting.*",
+    "add-?ons?",
+    "molang",
+    "json schema",
+    ".*schema.*",
+    ".*game ?test.*",
+    ".*\\b(entity|actor|block|item|ai|npc|biome) (components?|filters?|goals|properties|events|definitions?)",
+    "loot tables?",
+    "jigsaw.*",
+    "ddui",
+    "server-?ui",
+    "network protocol",
+    "world storage",
+    "sound ?duration.*",
+    "custom (dimensions?|components?)",
+    "voxel shapes",
+    "data[- ]driven.*",
+    "(new )?modding.*",
+    "mods?",
+    "mod (tools?|editor|manager)",
+    "pack (settings|format).*",
+    "resource packs?",
+    "behaviou?r packs?",
+    "(world|level|map|scenario) editor"
+  ]
+}
