@@ -579,6 +579,11 @@ tourgate-std|tourgate-ax5) # beta 7 gate: the real intro tour, Settings > Replay
   gate "$z-open-landscape" 180 landscape-left
   gate "$z-tabletop" 120 portrait
   gate "$z-open-portrait" 180 portrait ;;
+addlib) # #702 (bug-084): the Add to library button on a browsed game, light and dark, portrait, and Book
+  launch -qaRoute index-game/381234; sleep 6; snap addlib 1-portrait-light
+  launch -qaRoute index-game/381234 -qaAppearance dark; sleep 6; snap addlib 2-portrait-dark
+  launch -qaRoute index-game/381234 -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap addlib 3-portrait-ax5
+  launch -qaRoute index-game/381234; fold 90 landscape-left; sleep 5; snap addlib 4-book-light ;;
 updatestab) # beta 7 gate (bug-075 other door): open an update from the Updates tab, then Open portrait, Book, Open portrait, Closed
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #$1"; return 1; }
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
