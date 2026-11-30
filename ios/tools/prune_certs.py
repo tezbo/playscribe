@@ -55,6 +55,18 @@ def new_since(before_ids, after):
     return [c for c in after if c["id"] not in before_ids]
 
 
+def choose(before_ids, after):
+    """The one certificate this job made, or None, with the reason. Revokes only a single new certificate that is also
+    "Created via API": if CI signing failed before making its own and a person made one in Xcode meanwhile, that one is
+    new too, and revoking it was the 18/22 Nov mistake (Quinn, #707)."""
+    mine = new_since(before_ids, after)
+    if len(mine) != 1:
+        return None, f"{len(mine)} new: not exactly one, revoking nothing"
+    if mine[0]["attributes"].get("displayName") != "Created via API":
+        return None, "the one new certificate was not created via the API, revoking nothing"
+    return mine[0], "one new certificate, created via the API"
+
+
 def describe(c):
     a = c["attributes"]
     return f'{c["id"]} {a.get("certificateType")} expires {a.get("expirationDate")} api={a.get("displayName") == "Created via API"}'
@@ -82,10 +94,10 @@ def main(argv):
     print(f"{len(mine)} Development certificate(s) made during this job")
     for c in mine:
         print("  new:", describe(c))
-    if len(mine) != 1:
-        print("not exactly one: revoking nothing")
+    c, why = choose(before, certs)
+    print(why)
+    if c is None:
         return 0
-    c = mine[0]
     d = requests.delete(f"{API}/{c['id']}", headers=h)
     print("revoke", describe(c), d.status_code)
     d.raise_for_status()

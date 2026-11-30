@@ -65,6 +65,7 @@ jobs:
         run: |
           python3 -m venv /tmp/certvenv
           /tmp/certvenv/bin/pip install -q pyjwt cryptography requests
+          /tmp/certvenv/bin/python ios/tools/test_prune_certs.py
           /tmp/certvenv/bin/python ios/tools/prune_certs.py snapshot /tmp/certs-before.txt
       - name: Build and upload
         if: steps.ready.outputs.ok
