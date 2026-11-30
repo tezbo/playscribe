@@ -68,3 +68,8 @@ test('creator and modder groups fold into one last group, with a log, and never 
   for (const t of ['General', 'Technical', 'Developer note', 'Stability and Performance', 'Mobs', 'Items']) assert.equal(isCreatorGroup(t), false, t)
   assert.equal(foldCreatorGroups([{ title: 'Blocks', items: [it('Added the straw bed block')] }]).folded.length, 0)
 })
+
+test('mods and packs stay visible groups: they are for players', async () => {
+  const { isCreatorGroup } = await import('../src/ingest/creator-groups.ts')
+  for (const t of ['Mods', 'Resource packs', 'Behaviour packs', 'Behavior Packs']) assert.equal(isCreatorGroup(t), false, t)
+})
