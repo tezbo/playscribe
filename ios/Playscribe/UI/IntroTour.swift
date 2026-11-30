@@ -20,7 +20,7 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// The spec's copy; an empty Library gets the longer step 1 and 2 bodies.
-    func body(emptyLibrary: Bool, game: String? = nil) -> String {
+    func body(emptyLibrary: Bool, game: String? = nil, ringless: Bool = false) -> String {
         switch self {
         case .openGame:
             emptyLibrary ? "Tap any game to read its latest update. Opening one does not add it to your Library."
@@ -30,8 +30,11 @@ enum TourStep: Int, CaseIterable, Codable {
                 : "Updates gathers every patch for your games, newest first."
         // bug-082: step 3 opens a game the player did not choose, so it says which (Jun, 29 Nov).
         case .spoiler:
-            game.map { "Opened for you: \($0). Story details stay hidden until you choose to show them." }
-                ?? "Story details stay hidden until you choose to show them."
+            (game.map { "Opened for you: \($0). Story details stay hidden until you choose to show them." }
+                ?? "Story details stay hidden until you choose to show them.")
+            // Tabletop has no ring on step 3 (the lower half cannot hold the card and the switch together at large text), so the
+            // card says what to look for (Nadia, #703).
+            + (ringless ? " On an update with story details, look for Story spoilers hidden." : "")
         }
     }
 
@@ -45,8 +48,8 @@ enum TourStep: Int, CaseIterable, Codable {
     }
 
     /// VoiceOver on each new step: "Tour, step 1 of 3. Open a game. Tap any game to read its latest update."
-    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, game: String? = nil) -> String {
-        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary, game: game))"
+    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, game: String? = nil, ringless: Bool = false) -> String {
+        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary, game: game, ringless: ringless))"
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
@@ -311,7 +314,7 @@ struct TourOverlay: View {
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
-            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, game: spoilerGame)).post()
+            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, game: spoilerGame, ringless: duo.pose == .tabletop)).post()
             focused = true
         }
     }
@@ -338,7 +341,7 @@ struct TourOverlay: View {
                         // AX sizes: where the tab lives comes first, under the title, so it reads at rest; the explanation may scroll
                         // (Iris, 714a782d).
                         if typeSize.isAccessibilitySize { placeLine(step) }
-                        Text(step.body(emptyLibrary: empty, game: spoilerGame)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        Text(step.body(emptyLibrary: empty, game: spoilerGame, ringless: duo.pose == .tabletop)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         if !typeSize.isAccessibilitySize { placeLine(step) }
                     } else {
                         Text(TourCopy.welcomeTitle).font(PlayscribeFont.title3).foregroundStyle(PlayscribeRole.textPrimary)

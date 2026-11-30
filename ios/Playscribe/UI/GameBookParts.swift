@@ -362,7 +362,7 @@ struct SpoilerLine: View {
         .buttonStyle(.plain)
         .tappableFrame()
         .id(SpoilerLine.scrollID)
-        .tourAnchor(.spoiler)
+        .tourAnchor(duo.pose == .tabletop ? nil : .spoiler)   // Tabletop: no ring, the card says what to look for
     }
 }
 
@@ -818,14 +818,6 @@ struct ContentsView: View {
             .modifier(ScrolledTopEdge(active: duo.pose == .tabletop, ink: PlayscribeRole.surface))
             .clearsMessages()
             .scrollPosition($position)
-            // Tour step 3 points at the spoiler switch: at large text the search and A to Z strip fill the panel above it (bug-082).
-            .task(id: model.tourStep) {
-                guard model.tourStep == .spoiler, duo.pose == .tabletop else { return }
-                for ms in [300, 700] {
-                    try? await Task.sleep(for: .milliseconds(ms))
-                    position.scrollTo(id: SpoilerLine.scrollID, anchor: UnitPoint(x: 0.5, y: 0.18))   // under the top-edge fade at .top: the ring was empty (Quinn, 1df07bc)
-                }
-            }
             .environment(\.readingMarks, marks)
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
             // Saved here, restored in the one-column poses; Book and Tabletop do not yet scroll to it (card follow-up).
