@@ -113,7 +113,7 @@ test('auto games: polled in a slice, published only once they have a release, ne
 test('a game that joins the hand registry takes its IGDB id over from the auto row that held it', async () => {
   const db = openDb(':memory:')
   // The auto row came first, under the IGDB id the hand game now carries (Feed run 46516057479).
-  const dawnIgdb = (await import('../src/registry.ts')).registry.games['dawnwalker'].igdbId!
+  const dawnIgdb = (await import('../src/registry.ts')).registry.games['dawnwalker']!.igdbId!
   store.upsertAutoGame(db, { id: `blood-of-dawnwalker-${dawnIgdb}`, name: 'The Blood of Dawnwalker', igdbId: dawnIgdb, steamAppId: 999 })
   const logs: string[] = []
   await seedGames({ db, fetchFn: fakeFetch({}), igdb: null, log: (m: string) => logs.push(m) })
