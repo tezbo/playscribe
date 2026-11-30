@@ -17,6 +17,8 @@ Your Duo checks for beta 7
 7. Leave the Library open on a deck card for a few seconds, in Closed, in Book and in Tabletop. The art behind the card drifts slowly while the text stays still. With Reduce Motion or Low Power Mode on, the art stays still.
 8. Open a game and stay on What’s new. Every update row shows its year, such as 16 Sep 2026. If a game has a PS4 patch that plays on your PS5, its row says “PS4 update, plays on PS5” once, with no second PS4 label.
 
+Known issue, no need to test: the intro tour can name the wrong place for Updates, and its spoiler tip may not show the switch. The fix is in the next beta.
+
 Optional, if you have a minute
 9. In your iPhone’s Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.
 
