@@ -80,6 +80,13 @@ export const upsertAutoGame = (db: DB, g: GameInput & { steamIsPcPort?: boolean 
   return true
 }
 
+/** A hand game takes its IGDB id over from an auto row (live or retired) that holds it under another id: that row is
+ * retired and lets the id go, so the hand row can be written (games.igdb_id is unique). A hand row holding it is left alone. */
+export const releaseIgdbIdFromAuto = (db: DB, igdbId: number, handId: string) => {
+  const r = db.prepare('UPDATE games SET auto = 2, igdb_id = NULL WHERE igdb_id = ? AND id != ? AND auto != 0').run(igdbId, handId)
+  return Number(r.changes)
+}
+
 /** Auto rows no longer in the derived set (the game joined the hand registry, or lost its Steam link) are retired (auto = 2):
  * not polled, not exported, history kept. A later derivation that lists the id again reactivates it. Returns the count retired. */
 export const retireAutoGames = (db: DB, keep: Set<string>) => {

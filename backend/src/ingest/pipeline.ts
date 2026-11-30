@@ -140,10 +140,13 @@ export const seedGames = async (deps: IngestDeps) => {
         deps.log?.(`igdb ${id}: ${(e as Error).message}`)
       }
     }
+    const igdbId = g.igdbId ?? info?.igdbId
+    // A game that joins the hand registry after auto-onboarding found it: the auto row hands its IGDB id over.
+    if (igdbId && store.releaseIgdbIdFromAuto(deps.db, igdbId, id)) deps.log?.(`${id}: took IGDB ${igdbId} over from an auto row`)
     store.upsertGame(deps.db, {
       id,
       name: g.name,
-      igdbId: g.igdbId ?? info?.igdbId,
+      igdbId,
       coverImageId: info?.coverImageId,
       artworkImageId: info?.artworkImageId,
       squareCoverImageId: info?.squareCoverImageId,
