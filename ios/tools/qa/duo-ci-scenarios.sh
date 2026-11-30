@@ -534,6 +534,28 @@ honestmiss3-std|honestmiss3-ax5) # #718: PC-only game page with half-screen swip
   launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss3 book
   launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4
   for n in 1 2; do sim-use swipe --from 330,640 --to 330,540 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss3 tabletop-swipe$n; done ;;
+honestmiss4-std|honestmiss4-ax5|honestmiss4-dark) # #718 58f371e1: no-notes page (no Details), missing-release page at 1 s and 11 s in six poses, PC-only band wording
+  case "$s" in honestmiss4-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss4-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  for r in no-notes-update/dawnwalker pc-only/dawnwalker; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r $ex; sleep 4; snap honestmiss4 $t-1-closed-portrait
+    launch -qaRoute $r $ex -qaOrientation landscape; sleep 4; snap honestmiss4 $t-2-closed-landscape
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss4 $t-3-book
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap honestmiss4 $t-4-tabletop
+  done
+  r=release/dawnwalker/no-such-release
+  for pose in closed-portrait closed-landscape book open-landscape tabletop open-portrait; do
+    case $pose in
+      closed-portrait) launch -qaRoute $r $ex ;;
+      closed-landscape) launch -qaRoute $r $ex -qaOrientation landscape ;;
+      book) launch -qaRoute $r $ex; fold 90 landscape-left ;;
+      open-landscape) launch -qaRoute $r $ex; fold 180 landscape-left ;;
+      tabletop) launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait ;;
+      open-portrait) launch -qaRoute $r $ex; fold 180 portrait ;;
+    esac
+    sleep 1; snap honestmiss4 missing-$pose-1s
+    sleep 11; snap honestmiss4 missing-$pose-11s
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
