@@ -5,7 +5,7 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.6.0 candidate
 
-Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes what you and our playtester found on beta 6, and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes issues found in beta 6 testing and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
 Your Duo checks for beta 7
 1. Closed, play a video full screen and wait for the controls to fade. Tap the picture or the black band: Exit comes back at the start of the bottom row, and Exit takes you back to the video on the page.
@@ -16,6 +16,8 @@ Your Duo checks for beta 7
 6. Open a game such as The Blood of Dawnwalker and go to Companion. It shows guide groups and a short Sources list at the end. Trophies and Maps links will appear once a game has them. Example entries (and any you bookmarked) no longer show.
 7. Leave the Library open on a deck card for a few seconds, in Closed, in Book and in Tabletop. The art behind the card drifts slowly while the text stays still. With Reduce Motion or Low Power Mode on, the art stays still.
 8. Open a game and stay on What’s new. Every update row shows its year, such as 16 Sep 2026. If a game has a PS4 patch that plays on your PS5, its row says “PS4 update, plays on PS5” once, with no second PS4 label.
+
+Known issue, no need to test: the intro tour can name the wrong place for Updates, and its spoiler tip may not show the switch. The fix is in the next beta.
 
 Optional, if you have a minute
 9. In your iPhone’s Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.

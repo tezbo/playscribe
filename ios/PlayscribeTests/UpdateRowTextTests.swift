@@ -60,7 +60,8 @@ struct UpdateRowTextTests {
         let r = release(name: "Patch 1.7.3", headline: "Fixes and tuning", ps4: true)
         let t = UpdateRowText(r)
         let spoken = UpdateRowLabel.spoken(t, unread: true, release: r)
-        #expect(spoken == "Patch 1.7.3, New, Fixes and tuning, \(t.spokenDate), Out on PS5, PS4 update")
+        // This release has no notes, so the row says "No notes" after the headline (honest-miss state 1).
+        #expect(spoken == "Patch 1.7.3, New, Fixes and tuning, No notes, \(t.spokenDate), Out on PS5, PS4 update")
         for s in [t.title, t.headline ?? "", t.date, t.status ?? "", spoken] { #expect(!s.contains("·")) } // dot-ok
     }
 

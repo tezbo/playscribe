@@ -235,9 +235,13 @@ struct ReleaseBody: View {
                     }
                 }
             }
-            if !headerInPage, let minutes = r.readMinutes {
-                Text("\(minutes) min read").font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
-                    .accessibilityLabel("About \(minutes) minute\(minutes == 1 ? "" : "s") to read")
+            if !headerInPage, let read = r.readTimeLabel(ps5Page: ps5Page) {
+                Text(read.text).font(PlayscribeFont.footnote.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(read.spoken)
+            }
+            if !ps5Page {
+                Text(HonestMiss.pcOnlyBand(for: r)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityIdentifier("pcOnlyBand")
             }
             let keys = ps5Page ? r.ps5KeyChanges : (r.keyChanges ?? [])
             if !keys.isEmpty {
@@ -251,7 +255,8 @@ struct ReleaseBody: View {
                     }
                 }
             }
-            if marginReleaseID != r.id {
+            // Honest-miss state 1: no Details group on a no-notes page (spec; Iris, #718).
+            if marginReleaseID != r.id && !HonestMiss.hasNoNotes(r) {
                 Button { withAnimation(.snappy) { factsOpen.toggle() } } label: {
                     let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(factsOpen ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                     // Card A (Iris, #529): the collapsed row says only "Details" and the chevron. The date and status are in the
@@ -269,8 +274,16 @@ struct ReleaseBody: View {
                 .tappableFrame()
                 if factsOpen { FactsCard(release: r) }
             }
-            if r.isSilent && r.notes.isEmpty {
-                Text("No official notes").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            if HonestMiss.hasNoNotes(r) {
+                // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(HonestMiss.pageNoNotes)
+                    Text(AppModel.checkedSentence(model.lastChecked))
+                }
+                .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(HonestMiss.pageNoNotes) \(AppModel.checkedSentenceSpoken(model.lastChecked))")
+                .accessibilityIdentifier("noPatchNotes")
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).
             let groups = ChangeKind.grouped(r.notes, ps5Only: ps5Page)

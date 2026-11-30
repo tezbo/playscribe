@@ -531,6 +531,32 @@ struct ReadTimeTests {
         var pc = NoteItem(text: long); pc.pcOnly = true
         #expect(release([NoteItem(text: "Fixed a crash"), pc]).readMinutes == 1)
     }
+
+    /// bug-083: Minecraft 26.60 read "38 min read" over three short What’s new lines, its 625 items closed in sections.
+    @Test("A read time much longer than what shows before opening a section says it is for the full notes")
+    func readTimeForFullNotes() throws {
+        let long = Array(repeating: "word", count: 220 * 38).joined(separator: " ")
+        var r = release([NoteItem(text: long)])
+        r.headline = "Added custom sounds for Ice block"
+        r.keyChanges = ["Added custom sounds for Ice block", "Fixed multiple narration enumeration problems within modals"]
+        #expect(r.readMinutes == 38)
+        #expect(r.readTimeIsForFullNotes(ps5Page: false))
+        let label = try #require(r.readTimeLabel(ps5Page: false))
+        #expect(label.text == "38\u{00A0}min read in full", "a no-break space keeps \"38 min\" whole at AX5")
+        #expect(label.spoken == "About 38 minutes to read the full notes")
+
+        // Short notes, all of it near what shows: the plain read time.
+        var short = release([NoteItem(text: "Fixed a crash when loading a save")])
+        short.headline = "Fixed a crash"
+        #expect(!short.readTimeIsForFullNotes(ps5Page: false))
+        #expect(short.readTimeLabel(ps5Page: false)?.text == "1\u{00A0}min read")
+        #expect(short.readTimeLabel(ps5Page: false)?.spoken == "About 1 minute to read")
+
+        // Exactly twice what shows is still the plain read time; more than twice says "in full".
+        #expect(!release([NoteItem(text: Array(repeating: "word", count: 440).joined(separator: " "))]).readTimeIsForFullNotes(ps5Page: false))
+        #expect(release([NoteItem(text: Array(repeating: "word", count: 441).joined(separator: " "))]).readTimeIsForFullNotes(ps5Page: false))
+        #expect(release([]).readTimeLabel(ps5Page: false) == nil)
+    }
 }
 
 @MainActor

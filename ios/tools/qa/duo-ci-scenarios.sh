@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -14,7 +14,8 @@ fold() {
     # inner display must also report the requested orientation (portrait above 0 deg is Tabletop below 140, landscape is Book)
     { [ "$1" = 0 ] && [ "$d" = 1 ]; } || { [ "$1" != 0 ] && [ "$d" = 3 ] && [ "$o" = "${2:-portrait}" ]; } && return 0
     echo "fold $1 ${2:-portrait}: display $d orientation $o is wrong, retry $try"
-  done; }
+  done
+  echo "FOLD FAILED: $1 ${2:-portrait} could not be produced after 3 tries; no shot of this pose is valid" >&2; exit 1; }
 did() { sim-use ios fold --json --device "$UDID" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["data"]["posture"]["activeDisplay"]["id"])' 2>/dev/null || echo 1; }
 # Swipe until two consecutive outlines are identical (page cannot scroll further), up to 20 swipes; logs the final qa offset.
 scroll_end() { # fromX,fromY toX,toY label
@@ -108,7 +109,7 @@ else: print("down")' "${H:-466}")
   snap alertscard 2-alerts-card; echo "$ui" | grep -E "Turn on alerts|Not now" ;;
 tt) # Tabletop/Open shots with an assertion: TT_ROUTE, TT_STEPS ("angle:orientation ..."), TT_AX5 (yes|no); pose line and tree per step
   extra=(); [ "${TT_AX5:-no}" = yes ] && extra=(-UIPreferredContentSizeCategoryName $AX5)
-  launch -qaRoute "${TT_ROUTE:-library/playing}" -qaOverlay YES "${extra[@]}"
+  launch -qaRoute "${TT_ROUTE:-library/playing}" -qaOverlay YES ${extra[@]+"${extra[@]}"}
   for st in ${TT_STEPS:-90:portrait}; do
     a=${st%%:*}; o=${st#*:}; fold "$a" "$o"
     snap tt "a$a-$o-$([ "${TT_AX5:-no}" = yes ] && echo ax5 || echo std)-first"
@@ -474,6 +475,14 @@ browser) # s-07-in-app-browser plumbing (off by default; -inAppBrowser YES): Com
   xcrun simctl ui "$UDID" content_size large
   launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; scroll_end 233,560 233,160 browser-off; tapRow; snap browser 4-closed-off
   fold 0 portrait ;;
+foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
+  # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
+  # The check passes only if it did; if fold ever returns 0 here the scenario fails.
+  fold_out=$( ( fold 90 not-a-real-orientation ) 2>&1 ); fold_rc=$?
+  echo "$fold_out" | tail -5
+  if [ "$fold_rc" -ne 0 ] && echo "$fold_out" | grep -q "FOLD FAILED"; then echo "PASS foldfails: an unreachable pose failed (exit $fold_rc)"
+  else echo "FAIL foldfails: fold returned $fold_rc for an unreachable pose"; FAILED="$FAILED foldfails"; fi
+  fold 0 portrait ;;
 fsxctest) # bug-071: XCUITest taps (sim-use taps did not reach the bands after the turn): enter, band tap, Exit, in Closed
   # The landscape case runs on its own after a landscape fold: XCUIDevice's orientation alone left the Duo's cover display
   # portrait (run 46107453270).
@@ -540,10 +549,10 @@ relaunch085) # bug-085: Minecraft 26.60 on a relaunch (every launch after the jo
   launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap relaunch085 dw-landscape-ax5 ;;
 sweep085n1|sweep085n2|sweep085n3|sweep085l1|sweep085l2) # bug-085 sweep at AX5, every launch a relaunch (the job's first launch primes the
   # saved state). n1-n3: the newest PS5 update of each of the 73 games in latest.json, Closed portrait and landscape. l1-l2: the 10
-  # longest bodies in latest.json in all six poses. One line per page: page (the update's title shows), gamepage (the game's page,
+  # longest bodies in latest.json in all six poses. One line per page: page (the update's title shows), e3 (Loading update or Can’t load updates, #718), gamepage (the game's page,
   # the "no longer available" fallback) or blank (neither: the bug-085 page).
   verdict() { local ui; ui=$(sim-use ui --device "$UDID" 2>/dev/null)
-    if echo "$ui" | grep -q '#releaseTitle'; then echo page; elif echo "$ui" | grep -qE '#addToLibrary|qa-page: |#rail\.more'; then echo gamepage; else echo blank; fi; }
+    if echo "$ui" | grep -q '#releaseTitle'; then echo page; elif echo "$ui" | grep -qE '#cantLoadUpdates|#missingUpdateLoading'; then echo e3; elif echo "$ui" | grep -qE '#addToLibrary|qa-page: |#rail\.more'; then echo gamepage; else echo blank; fi; }
   case $s in
     sweep085n1) L="lollipop-chainsaw-repop-208771|lollipop-chainsaw-repop-208771@1.22 car-dealer-simulator-248933|car-dealer-simulator-248933@major-2026-11-29 tamashika-329975|tamashika-329975@1.4.9 the-dark-pictures-anthology-little-hope-122120|the-dark-pictures-anthology-little-hope-122120@major-2022-09-30 sand-land-252480|sand-land-252480@1.0.5 one-piece-odyssey-194837|one-piece-odyssey-194837@post-2023-01-27 naruto-x-boruto-ultimate-ninja-storm-connections-239385|naruto-x-boruto-ultimate-ninja-storm-connections-239385@major-2026-08-20 my-singing-monsters-playground-150135|my-singing-monsters-playground-150135@major-2026-06-10 pickleball-328176|pickleball-328176@10.3.5 solvimus-370138|solvimus-370138@major-2026-11-28 phantom-blade-zero-250618|phantom-blade-zero-250618@1.0304629 daisenryaku-ssb2-368908|daisenryaku-ssb2-368908@2.0.5 hell-let-loose-vietnam-362063|hell-let-loose-vietnam-362063@2.0 crystal-project-181444|crystal-project-181444@1.7.1 minecraft|minecraft@26.60 where-winds-meet-214414|where-winds-meet-214414@2.4 void-breaker-339626|void-breaker-339626@1.0.11 unbeatable-144859|unbeatable-144859@2.6 taxi-chaos-2-364153|taxi-chaos-2-364153@1.1.1 reshine-399078|reshine-399078@hotfix-2026-11-27 planted-398336|planted-398336@1.0.9 motorcycle-mechanic-simulator-2021-142478|motorcycle-mechanic-simulator-2021-142478@major-2026-11-27 moonlighter-2-the-endless-vault-324570|moonlighter-2-the-endless-vault-324570@patch-2026-11-27 k-pop-rising-dream-to-shine-408838|k-pop-rising-dream-to-shine-408838@post-2026-11-27";;
     sweep085n2) L="jurassic-world-evolution-3-347650|jurassic-world-evolution-3-347650@1.6 far-away-train-150527|far-away-train-150527@major-2026-11-27 active-matter-322158|active-matter-322158@0.5.0.70 ace-combat-8-wings-of-theve-381247|ace-combat-8-wings-of-theve-381247@1.02.000 the-seven-deadly-sins-origin-194143|the-seven-deadly-sins-origin-194143@major-2026-11-27 solo-leveling-arise-overdrive-349302|solo-leveling-arise-overdrive-349302@patch-2026-11-27 ratatan-259339|ratatan-259339@1.2.4 infinity-nikki-228349|infinity-nikki-228349@post-2026-11-27 curse-of-resthaven-391801|curse-of-resthaven-391801@1.0.2423 ea-sports-fc-27-408819|ea-sports-fc-27-408819@1.3.0 hexologic-86323|hexologic-86323@major-2026-11-26 grime-ii-262671|grime-ii-262671@major-2026-11-26 grime-121295|grime-121295@major-2026-11-26 for-the-king-ii-217311|for-the-king-ii-217311@1.15.19 apex-legends|apex-legends@major-2026-11-26 crimson-desert-enhanced-125633|crimson-desert-enhanced-125633@2.06.00 company-of-heroes-3-156150|company-of-heroes-3-156150@3.0.4 arma-reforger-201789|arma-reforger-201789@1.9.0.42 anno-117-pax-romana-305246|anno-117-pax-romana-305246@patch-2026-11-26 taiko-no-tatsujin-rhythm-festival-191409|taiko-no-tatsujin-rhythm-festival-191409@major-2026-11-26 space-engineers-3239|space-engineers-3239@1.211.019 shadows-of-doubt-119273|shadows-of-doubt-119273@42.05 sacred-2-remaster-358752|sacred-2-remaster-358752@7.1 witcher-3|witcher-3@5.02";;
@@ -561,6 +570,18 @@ sweep085n1|sweep085n2|sweep085n3|sweep085l1|sweep085l2) # bug-085 sweep at AX5, 
       sleep 3; v=$(verdict); echo "sweep085 $s $p $r: $v"; [ $v = page ] || snap $s "$p-${r//[@.]/_}"
     done
   done ;;
+readtime) # bug-083: Minecraft 26.60's read time says "in full" (625 items in closed sections). Closed portrait and Book, std and AX5
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    launch -qaRoute gamepage/minecraft; sleep 12   # the live feed carries 26.60, not the bundled fixtures
+    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/minecraft@26.60"; sleep 3
+    sim-use tap --label "Open" --device "$UDID" >/dev/null 2>&1; sleep 4   # SpringBoard asks "Open in Playscribe?" first
+    state closed-$tag; snap readtime 1-closed-portrait-$tag
+    [ $tag = ax5 ] && { sim-use swipe --from 233,600 --to 233,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 1b-closed-portrait-$tag-scrolled; }
+    fold 90 landscape-left; sleep 5; state book-$tag; snap readtime 2-book-$tag
+    [ $tag = ax5 ] && { sim-use swipe --from 780,600 --to 780,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 2b-book-$tag-scrolled; }
+  done
+  xcrun simctl ui "$UDID" content_size large ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5
@@ -580,6 +601,24 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
+tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at AX3 and above) in every pose, standard and AX5 (#703: no spoiler step).
+  tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
+    local name=$1; shift
+    launch -qaRoute tour/1 $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    snap tour "$name-step1"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 3
+    snap tour "$name-step2"
+    echo "tour $name card buttons on screen: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'Button +"(Next|Done|Skip|Skip tour)"')"; }
+  for size in std ax5; do
+    if [ $size = ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; else TOURARGS=""; fi
+    tourpose "$size-closed-portrait"
+    TOURARGS="$TOURARGS -qaOrientation landscape" tourpose "$size-closed-landscape"
+    tourpose "$size-book" 90 landscape-left
+    tourpose "$size-open-landscape" 180 landscape-left
+    tourpose "$size-tabletop" 120 portrait
+    tourpose "$size-open-portrait" 180 portrait
+  done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

@@ -6,16 +6,17 @@ import Testing
 /// 6b intro tour (handoff/0.6.0-intro-tour.md): copy, step order and where the card goes in each pose.
 @MainActor
 struct IntroTourTests {
-    @Test func threeStepsInOrderWithTheSpecCopy() {
-        #expect(TourStep.allCases.map(\.title) == ["Open a game", "Everything new", "Spoiler-safe"])
-        #expect(TourStep.openGame.counter == "1 of 3")
-        #expect(TourStep.updates.primary == "Next")
-        #expect(TourStep.spoiler.primary == "Done")
-        #expect(TourStep.spoiler.next == nil)
+    @Test func twoStepsInOrderWithTheSpecCopy() {
+        // Nadia, #703: the spoiler tip is not part of the tour.
+        #expect(TourStep.allCases.map(\.title) == ["Open a game", "Everything new"])
+        #expect(TourStep.openGame.counter == "1 of 2")
+        #expect(TourStep.openGame.primary == "Next")
+        #expect(TourStep.updates.primary == "Done")
+        #expect(TourStep.updates.next == nil)
         #expect(TourStep.openGame.body(emptyLibrary: true).hasSuffix("Opening one does not add it to your Library."))
         #expect(TourStep.updates.body(emptyLibrary: true).hasSuffix("Add games and they appear here."))
         #expect(TourStep.openGame.announcement(emptyLibrary: false)
-                == "Tour, step 1 of 3. Open a game. Tap any game to read its latest update.")
+                == "Tour, step 1 of 2. Open a game. Tap any game to read its latest update.")
         // V-3 and copy rules: no source names, no ellipsis, no dot separators.
         for s in TourStep.allCases {
             for text in [s.title, s.body(emptyLibrary: true), s.body(emptyLibrary: false)] {
@@ -50,10 +51,45 @@ struct IntroTourTests {
     }
 
     @Test func stepTwoSaysWhereItsTabIs() {
-        #expect(TourStep.updates.place(onRail: false) == "Updates is in the bottom bar.")
-        #expect(TourStep.updates.place(onRail: true) == "Updates is on the rail.")
-        #expect(TourStep.openGame.place(onRail: false) == nil && TourStep.spoiler.place(onRail: true) == nil)
-        #expect(TourStep.updates.announcement(emptyLibrary: false, onRail: true).hasSuffix("newest first. Updates is on the rail."))
+        #expect(TourStep.updates.place(bottomBar: true) == "Updates is in the bottom bar.")
+        #expect(TourStep.updates.place(bottomBar: false) == "Updates is in the sidebar.")
+        #expect(TourStep.openGame.place(bottomBar: true) == nil)
+        #expect(TourStep.updates.announcement(emptyLibrary: false, bottomBar: false).hasSuffix("newest first. Updates is in the sidebar."))
+    }
+
+    /// bug-081: the words follow where the tabs are drawn in each pose. Bottom bar only in Open portrait; Closed portrait (a side bar
+    /// on the outer display) used to say "bottom bar".
+    @Test("Step 2 names the bar by pose", arguments: [
+        (Pose.closed, false, false), (Pose.closed, true, false), (Pose.book, true, false),
+        (Pose.flat, true, false), (Pose.flat, false, true), (Pose.tabletop, false, false), (Pose.tabletop, true, false)])
+    func barByPose(pose: Pose, landscape: Bool, bottom: Bool) {
+        #expect(TourLayout.tabsAtBottom(pose: pose, landscape: landscape) == bottom)
+    }
+
+    /// bug-081: measured, not named. A bar that adds 83 pt to the bottom inset is a bottom bar; one that adds none is at the side, in
+    /// any pose. Until the Library has measured, the pose decides.
+    @Test func theBarIsReadFromTheInsetsWhenThereAreSome() {
+        let along = TabBarInsets(bottom: 83, leading: 0, trailing: 0), side = TabBarInsets(bottom: 0, leading: 0, trailing: 84)
+        #expect(TourLayout.tabsAtBottom(measured: along, screenBottom: 0, pose: .closed, landscape: false))
+        #expect(TourLayout.tabsAtBottom(measured: along, screenBottom: 34, pose: .flat, landscape: false))
+        #expect(!TourLayout.tabsAtBottom(measured: side, screenBottom: 0, pose: .flat, landscape: false))
+        #expect(!TourLayout.tabsAtBottom(measured: TabBarInsets(bottom: 34, leading: 0, trailing: 0), screenBottom: 34, pose: .closed, landscape: false))
+        #expect(TourLayout.tabsAtBottom(measured: nil, screenBottom: 0, pose: .flat, landscape: false))
+        #expect(!TourLayout.tabsAtBottom(measured: nil, screenBottom: 0, pose: .closed, landscape: false))
+    }
+
+    /// Nadia and Iris, #703: AX3 and above is a plain card, no ring; below that the tour is unchanged.
+    @Test func largeTextStartsAtAX3() {
+        #expect(!TourLayout.isLarge(.large) && !TourLayout.isLarge(.accessibility1) && !TourLayout.isLarge(.accessibility2))
+        #expect(TourLayout.isLarge(.accessibility3) && TourLayout.isLarge(.accessibility5))
+    }
+
+    @Test func largeCardIsFullWidthAndDockedLow() {
+        let size = CGSize(width: 466, height: 678)
+        let r = TourLayout.card(size: CGSize(width: 0, height: 360), target: nil, container: size, pose: .closed, division: nil,
+                                safeArea: EdgeInsets(top: 59, leading: 0, bottom: 34, trailing: 0), landscape: false, railWidth: 0, wide: true)
+        #expect(r.minX == 16 && r.maxX == size.width - 16, "\(r)")
+        #expect(r.maxY <= size.height - 96, "\(r)")
     }
 
     @Test func tabletopCardNeverCoversItsTarget() {
@@ -104,5 +140,10 @@ struct IntroTourTests {
                                    safeArea: EdgeInsets(top: 59, leading: 0, bottom: 34, trailing: 0), landscape: false, railWidth: 0)
         #expect(none.maxY <= size.height - 96)
         #expect(none.minX >= 16 && none.maxX <= size.width - 16)
+    }
+
+    /// Iris on #703: at large text the card may take 80% of the screen, so the words are not cut on first view.
+    @Test func largeCardMayTakeEightyPercent() {
+        #expect(TourLayout.largeCardShare == 0.8)
     }
 }

@@ -4,6 +4,7 @@ import type { DB } from './db.ts'
 import { issuesOf } from './issues.ts'
 import { loadPlus } from './plus.ts'
 import { storedPlusMonths, withPlusCovers } from './plusAuto.ts'
+import { sourcesFor } from './ingest/pipeline.ts'
 import { registry } from './registry.ts'
 import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceChecks } from './store.ts'
 
@@ -19,7 +20,7 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // The app re-reads a game's history only when its index entry's updatedAt moves. A change to how every release is written (27 Nov 2026, floor raised 29 Nov to the merge: a headline and
 // key changes added to each) moves nothing in the data, so every entry is floored at the moment of the change: each device re-reads its library games once.
 // A later real update is newer than the floor and wins. Raise it again for the next change of shape, to a time already past when the change publishes: a floor in the future would hide a real update that lands before it.
-export const SHAPE_STAMP = '2026-11-29T03:45:00.000Z'
+export const SHAPE_STAMP = '2026-11-30T03:39:30.000Z'
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
 
 /**
@@ -27,6 +28,22 @@ const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringif
  * Auto-onboarded games (0.5.4) are published once they have a release; until then the feed branch and the app's
  * index stay as small as the hand registry. Their news headlines are not kept (pipeline).
  */
+/**
+ * Honest-miss state 3 ("Couldn't check for new PS5 updates since …"): while the latest read of any of the game's own polled
+ * sources failed, the time all of them were last read (the oldest of their last good reads; null if one was never read).
+ * Absent while every source's latest read worked, so a quiet run still writes the same files. Shared press feeds don't count,
+ * and a game with no polled source never carries it.
+ */
+export const sourceCheckOf = (db: DB, gameId: string): { lastSuccessfulCheck: string | null } | null => {
+  const row = db.prepare('SELECT * FROM games WHERE id = ?').get(gameId) as Record<string, any> | undefined
+  const ids = row ? sourcesFor(row).filter((s) => s.fetch === 'auto').map((s) => s.id) : []
+  if (!ids.length) return null
+  const states = db.prepare(`SELECT last_status, last_ok_at FROM source_state WHERE source_id IN (${ids.map(() => '?').join(',')})`).all(...ids) as { last_status: number | null; last_ok_at: string | null }[]
+  if (!states.some((s) => s.last_status !== 200)) return null
+  const ok = states.map((s) => s.last_ok_at)
+  return { lastSuccessfulCheck: states.length === ids.length && ok.every((t): t is string => !!t) ? (ok as string[]).reduce((m, t) => (t < m ? t : m)) : null }
+}
+
 const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0)) return null
@@ -35,9 +52,10 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   // app must say it doesn't track its updates, not "No updates yet" (copy-untracked-no-updates-yet). Only that case carries the key.
   const noSource = registry.games[g.id]?.sources.length === 0
   if (!autoIds.has(g.id)) write(join(root, 'news', `${g.id}.json`), { items: newsOf(db, g.id) })
-  write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases) })
+  const check = sourceCheckOf(db, g.id)
+  write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
-  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}) }, changed: updatedAt }
+  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(check ?? {}) }, changed: updatedAt }
 }
 
 /**

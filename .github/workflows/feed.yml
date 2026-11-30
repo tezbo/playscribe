@@ -209,6 +209,14 @@ jobs:
         continue-on-error: true
         working-directory: backend
         run: npx tsx scripts/popular-notes.ts "$GITHUB_WORKSPACE/out"
+      # PS5 coverage (Terry, 30 Nov 2026): of the 300 most popular released games in the app's index, the share whose newest PS5 update is
+      # current (365 days) and lists notes; the first 18 (the Popular strip) must all be covered. An error annotation per breach, and the
+      # share in the log. Never fails the run (a failing Feed run emails Terry); raise --floor as each publisher lands.
+      - name: PS5 coverage
+        if: (github.event_name == 'schedule' && github.event.schedule != '47 * * * *') || (inputs.action == 'poll' && !inputs.hot)
+        continue-on-error: true
+        working-directory: backend
+        run: npx tsx scripts/ps5-coverage.ts "$GITHUB_WORKSPACE/out" --top 300 --floor 55 --strip 18 --list
       - name: Scrub devices
         if: always()
         working-directory: backend

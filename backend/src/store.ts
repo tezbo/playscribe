@@ -5,7 +5,8 @@ import { alertOf } from './alerts.ts'
 import { artworkUrl, squareCoverUrl } from './artwork.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { tagNotes } from './ingest/notes.ts'
+import { mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
+import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
 // Reads and writes for the release model. Rows hold the spec's nested types as JSON.
@@ -116,7 +117,8 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const sourceIds = json<string[]>(r.source_ids, [])
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
-  const notes = tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5'))
+  const { notes: adjacent, merged } = mergeAdjacentGroups(tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes, folded } = foldCreatorGroups(adjacent)
   return {
     id: r.id,
     gameId: r.game_id,
@@ -126,6 +128,8 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
     ...(r.ps4 ? { ps4: true as const } : {}),
     announcedAt: r.announced_at,
     notes,
+    ...(folded.length ? { foldedGroups: folded } : {}),
+    ...(merged.length ? { mergedGroups: merged } : {}),
     digest: digestOf(notes),
     ...(handWrittenHeadlines().has(r.id) ? {} : headlinesOf(notes, r.display_name)),
     sourceIds,
