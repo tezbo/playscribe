@@ -524,6 +524,16 @@ honestmiss2-std|honestmiss2-ax5|honestmiss2-dark) # #718 re-shoot 2: forced no-n
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap honestmiss2 $t-4-tabletop
     sim-use swipe --from 330,620 --to 330,440 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss2 $t-4b-tabletop-swiped
   done ;;
+honestmiss3-std|honestmiss3-ax5) # #718: PC-only game page with half-screen swipes (one swipe overshoots the All updates list)
+  case "$s" in honestmiss3-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
+  r=pc-only/dawnwalker/page
+  launch -qaRoute $r $ex; sleep 4
+  for n in 1 2 3; do sim-use swipe --from 233,520 --to 233,330 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss3 closed-portrait-swipe$n; done
+  launch -qaRoute $r $ex -qaOrientation landscape; sleep 4
+  for n in 1 2 3; do sim-use swipe --from 340,380 --to 340,250 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss3 closed-landscape-swipe$n; done
+  launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap honestmiss3 book
+  launch -qaRoute $r $ex; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4
+  for n in 1 2; do sim-use swipe --from 330,640 --to 330,540 --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestmiss3 tabletop-swipe$n; done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
