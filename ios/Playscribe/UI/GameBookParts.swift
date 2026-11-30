@@ -108,7 +108,7 @@ struct PageView: View {
             guard model.tourStep == .spoiler, model.section(gameID) == .updates else { return }
             for ms in [300, 700] {
                 try? await Task.sleep(for: .milliseconds(ms))
-                position.scrollTo(id: SpoilerLine.scrollID, anchor: duo.isLandscape ? UnitPoint(x: 0.5, y: 0.85) : .center)
+                position.scrollTo(id: SpoilerLine.scrollID, anchor: SpoilerLine.scrollAnchor(landscape: duo.isLandscape))
             }
         }
         // A new update on the Page starts at its top. A pushed release moved onto the Page by unfolding keeps the section it was
@@ -327,6 +327,9 @@ struct ReleasePage: View {
 struct SpoilerLine: View {
     /// The tour's step 3 scrolls the page to this line so its ring is on screen in every pose and size (bug-082).
     static let scrollID = "tour-spoiler"
+    /// Where the switch rests in the page's viewport for the tour: low enough that the step card fits above it (landscape is short; at AX5
+    /// the card is over 400 pt tall and a centred switch left it room on neither side, so it was drawn over the switch; Quinn, 1df07bc).
+    static func scrollAnchor(landscape: Bool) -> UnitPoint { UnitPoint(x: 0.5, y: landscape ? 0.85 : 0.62) }
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
@@ -820,7 +823,7 @@ struct ContentsView: View {
                 guard model.tourStep == .spoiler, duo.pose == .tabletop else { return }
                 for ms in [300, 700] {
                     try? await Task.sleep(for: .milliseconds(ms))
-                    position.scrollTo(id: SpoilerLine.scrollID, anchor: .top)
+                    position.scrollTo(id: SpoilerLine.scrollID, anchor: UnitPoint(x: 0.5, y: 0.18))   // under the top-edge fade at .top: the ring was empty (Quinn, 1df07bc)
                 }
             }
             .environment(\.readingMarks, marks)
@@ -1327,7 +1330,7 @@ struct ReleaseDetailView: View {
             guard model.tourStep == .spoiler else { return }
             for ms in [300, 700] {
                 try? await Task.sleep(for: .milliseconds(ms))
-                position.scrollTo(id: SpoilerLine.scrollID, anchor: duo.isLandscape ? UnitPoint(x: 0.5, y: 0.85) : .center)
+                position.scrollTo(id: SpoilerLine.scrollID, anchor: SpoilerLine.scrollAnchor(landscape: duo.isLandscape))
             }
         }
         // Closed portrait to landscape rewraps the notes: back to the section, not the old offset.
