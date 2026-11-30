@@ -91,11 +91,6 @@ struct PageView: View {
             liveOffset = y
         }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
-        .onScrollGeometryChange(for: CGSize.self) { $0.contentSize } action: { _, c in qaContent = c }
-        .overlay(alignment: .center) {
-            Text("qa-rp: \(Int(qaPage.minX)),\(Int(qaPage.minY)) \(Int(qaPage.width))x\(Int(qaPage.height)) c \(Int(qaContent.width))x\(Int(qaContent.height))")
-                .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaReleaseFrame").allowsHitTesting(false)
-        }
         // Saved only when the reader scrolled: a restore's own scroll in a new layout settled at the top and saved that,
         // so the next pose change opened at the top (0.5.6, Mac walk 1c5ebfc steps 5 and 6).
         .onScrollPhaseChange { old, phase in
@@ -1286,6 +1281,11 @@ struct ReleaseDetailView: View {
         }
         .scrollPosition($position)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
+        .onScrollGeometryChange(for: CGSize.self) { $0.contentSize } action: { _, c in qaContent = c }
+        .overlay(alignment: .center) {
+            Text("qa-rp: \(Int(qaPage.minX)),\(Int(qaPage.minY)) \(Int(qaPage.width))x\(Int(qaPage.height)) c \(Int(qaContent.width))x\(Int(qaContent.height))")
+                .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaReleaseFrame").allowsHitTesting(false)
+        }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
         .onScrollPhaseChange { old, phase in
             guard phase == .idle, old == .interacting || old == .decelerating else { return }
