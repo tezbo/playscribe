@@ -26,7 +26,6 @@ extension AppModel {
     func advanceTour() {
         guard let step = tourStep else { return }
         guard let next = step.next else { finishTour(); return }
-        if next == .spoiler, let r = tourSpoilerRelease() { openRelease(gameID: r.gameID, releaseID: r.id) }
         tourStep = next
     }
 
@@ -48,17 +47,6 @@ extension AppModel {
         nav.trailChapters = nil
         nav.returnTab = nil
         nav.tab = .library
-    }
-
-    /// Step 3 needs a reader with the spoiler switch, which shows only on an update with spoiler-tagged notes: the newest such
-    /// update of a Library game, else of any game. None (offline, no feed): the step is the text-only card.
-    func tourSpoilerRelease() -> Release? {
-        let hasSpoilers: (Release) -> Bool = { $0.notes.contains { $0.items.contains { $0.spoiler == true } } }
-        for entry in data.collection {
-            if let r = releases(entry.gameID).first(where: hasSpoilers) { return r }
-        }
-        let games = Set(allReleasesMerged.filter(hasSpoilers).map(\.gameID))
-        return games.compactMap { releases($0).first(where: hasSpoilers) }.min { Self.newer($0, $1, by: \.latestDate) }
     }
 
     /// bug-077: while the tour runs (its welcome card or any step), the empty Library's game row offers only games whose newest
@@ -99,12 +87,11 @@ extension AppModel {
         return newest.notes.contains { !$0.items.isEmpty }
     }
 
-    /// A step also advances when the person does the thing it points at (opens a game, opens Updates, flips the switch).
-    func tourNoticed(openedGame: Bool = false, tab: AppTab? = nil, spoilersToggled: Bool = false) {
+    /// A step also advances when the person does the thing it points at (opens a game, opens Updates).
+    func tourNoticed(openedGame: Bool = false, tab: AppTab? = nil) {
         switch tourStep {
         case .openGame where openedGame: advanceTour()
         case .updates where tab == .updates: advanceTour()
-        case .spoiler where spoilersToggled: advanceTour()
         default: break
         }
     }

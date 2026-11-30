@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// 6b, r060-intro-tour (handoff/0.6.0-intro-tour.md, copy in handoff/0.6.0/intro-tour-copy.md): a welcome, then three short
+/// 6b, r060-intro-tour (handoff/0.6.0-intro-tour.md, copy in handoff/0.6.0/intro-tour-copy.md): a welcome, then two short
 /// steps, skippable at every point. It never replays by itself; Settings has "Replay tour".
 enum TourStep: Int, CaseIterable, Codable {
-    case openGame, updates, spoiler
+    case openGame, updates
 
     var number: Int { rawValue + 1 }
     var counter: String { "\(number) of \(Self.allCases.count)" }
@@ -15,12 +15,11 @@ enum TourStep: Int, CaseIterable, Codable {
         switch self {
         case .openGame: "Open a game"
         case .updates: "Everything new"
-        case .spoiler: "Spoiler-safe"
         }
     }
 
     /// The spec's copy; an empty Library gets the longer step 1 and 2 bodies.
-    func body(emptyLibrary: Bool, game: String? = nil, ringless: Bool = false) -> String {
+    func body(emptyLibrary: Bool) -> String {
         switch self {
         case .openGame:
             emptyLibrary ? "Tap any game to read its latest update. Opening one does not add it to your Library."
@@ -28,13 +27,6 @@ enum TourStep: Int, CaseIterable, Codable {
         case .updates:
             emptyLibrary ? "Updates gathers every patch for your games, newest first. Add games and they appear here."
                 : "Updates gathers every patch for your games, newest first."
-        // bug-082: step 3 opens a game the player did not choose, so it says which (Jun, 29 Nov).
-        case .spoiler:
-            (game.map { "We opened \($0) for you. Story details stay hidden until you choose to show them." }
-                ?? "Story details stay hidden until you choose to show them.")
-            // Tabletop has no ring on step 3 (the lower half cannot hold the card and the switch together at large text), so the
-            // card says what to look for (Nadia, #703).
-            + (ringless ? " Updates with story details say \u{201C}Story spoilers hidden\u{201D} until you show them." : "")
         }
     }
 
@@ -47,9 +39,9 @@ enum TourStep: Int, CaseIterable, Codable {
         return bottomBar ? "Updates is in the bottom bar." : "Updates is in the sidebar."
     }
 
-    /// VoiceOver on each new step: "Tour, step 1 of 3. Open a game. Tap any game to read its latest update."
-    func announcement(emptyLibrary: Bool, bottomBar: Bool = false, game: String? = nil, ringless: Bool = false) -> String {
-        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary, game: game, ringless: ringless))"
+    /// VoiceOver on each new step: "Tour, step 1 of 2. Open a game. Tap any game to read its latest update."
+    func announcement(emptyLibrary: Bool, bottomBar: Bool = false) -> String {
+        let text = "Tour, step \(number) of \(Self.allCases.count). \(title). \(body(emptyLibrary: emptyLibrary))"
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
@@ -152,6 +144,11 @@ enum TourLayout {
     static let tabBarReserve: CGFloat = 96
     /// The card goes wide at AX sizes when the free width is at least this (landscape, Tabletop, Book's page).
     static let wideFrom: CGFloat = 520
+
+    /// At AX3 and above the tour is a plain card in every pose (Nadia and Iris, #703): no ring, full content width, docked low, its
+    /// type capped at AX2, growing to its text and scrolling inside past 60% of the screen with its buttons pinned.
+    static func isLarge(_ size: DynamicTypeSize) -> Bool { size >= .accessibility3 }
+    static let largeCardShare: CGFloat = 0.6
 
     /// Where the app's tabs are drawn, from the pose and not from a guess about the screen (bug-081): along the bottom only in
     /// Open portrait (one column on the inner display, held upright). Closed (both ways), Book, Open landscape and Tabletop draw
@@ -260,8 +257,7 @@ struct TourOverlay: View {
     private var bottomBar: Bool {
         TourLayout.tabsAtBottom(measured: model.tabBarInsets, screenBottom: duo.safeArea.bottom, pose: duo.pose, landscape: duo.isLandscape)
     }
-    /// Step 3's game, named in its copy.
-    private var spoilerGame: String? { model.nav.gameID.flatMap { model.games[$0]?.name } }
+    private var large: Bool { TourLayout.isLarge(typeSize) }
     @State private var origin: CGPoint = .zero
     @State private var textHeight: CGFloat = 0
     @State private var buttonsHeight: CGFloat = 44
@@ -272,7 +268,7 @@ struct TourOverlay: View {
         ZStack(alignment: .topLeading) {
             if !covered, model.tourWelcome || model.tourStep != nil {
                 let step = model.tourStep
-                let target = step.flatMap { anchors[$0] }.flatMap {
+                let target = large ? nil : step.flatMap { anchors[$0] }.flatMap {
                     TourLayout.target($0.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, container: duo.size, pose: duo.pose,
                                       division: duo.division)
                 }
@@ -287,7 +283,7 @@ struct TourOverlay: View {
                 }
                 let frame = TourLayout.card(size: cardSize, target: target, container: duo.size, pose: duo.pose,
                                             division: duo.division, safeArea: duo.safeArea, landscape: duo.isLandscape,
-                                            railWidth: TabletopRail.width, wide: wide,
+                                            railWidth: TabletopRail.width, wide: wide || large,
                                             lane: lane?.offsetBy(dx: -origin.x, dy: -origin.y))
                 card(step: step)
                     .frame(width: frame.width)
@@ -314,13 +310,15 @@ struct TourOverlay: View {
         .animation(.easeInOut(duration: 0.2), value: covered)
         .onChange(of: model.tourStep, initial: true) { _, step in
             guard let step else { return }
-            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar, game: spoilerGame, ringless: duo.pose == .tabletop)).post()
+            AccessibilityNotification.Announcement(step.announcement(emptyLibrary: empty, bottomBar: bottomBar)).post()
             focused = true
         }
     }
 
     @ViewBuilder private func card(step: TourStep?) -> some View {
-        let maxHeight = duo.pose == .tabletop
+        let maxHeight = large
+            ? duo.size.height * TourLayout.largeCardShare
+            : duo.pose == .tabletop
             ? max(120, duo.size.height - (duo.division?.maxY ?? 0) - duo.safeArea.bottom - 2 * TourLayout.gap)
             : typeSize.isAccessibilitySize
                 // AX5: the card may take the screen between the safe area and the tab bar, so the body is never cut to a
@@ -341,7 +339,7 @@ struct TourOverlay: View {
                         // AX sizes: where the tab lives comes first, under the title, so it reads at rest; the explanation may scroll
                         // (Iris, 714a782d).
                         if typeSize.isAccessibilitySize { placeLine(step) }
-                        Text(step.body(emptyLibrary: empty, game: spoilerGame, ringless: duo.pose == .tabletop)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        Text(step.body(emptyLibrary: empty)).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
                         if !typeSize.isAccessibilitySize { placeLine(step) }
                     } else {
                         Text(TourCopy.welcomeTitle).font(PlayscribeFont.title3).foregroundStyle(PlayscribeRole.textPrimary)
@@ -354,15 +352,17 @@ struct TourOverlay: View {
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { textHeight = $0 }
             }
             .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(large ? .visible : .automatic)
             .accessibilityIdentifier("tourText")
             // AX5: the text scrolls inside the card and fades at a cut edge so it reads as "more"; the buttons stay put below.
             .onScrollGeometryChange(for: [Bool].self) { g in
                 [g.contentOffset.y > 1, g.contentSize.height - g.contentOffset.y > g.containerSize.height + 1]
             } action: { _, v in moreAbove = v[0]; moreBelow = v[1] }
-            .mask(LinearGradient(stops: [.init(color: moreAbove ? .clear : .black, location: 0),
-                                         .init(color: .black, location: moreAbove ? 0.15 : 0),
-                                         .init(color: .black, location: moreBelow ? 0.85 : 1),
-                                         .init(color: moreBelow ? .clear : .black, location: 1)],
+            // Large text: no fade, the scroll indicator says "more" (Iris, #703).
+            .mask(LinearGradient(stops: [.init(color: moreAbove && !large ? .clear : .black, location: 0),
+                                         .init(color: .black, location: moreAbove && !large ? 0.15 : 0),
+                                         .init(color: .black, location: moreBelow && !large ? 0.85 : 1),
+                                         .init(color: moreBelow && !large ? .clear : .black, location: 1)],
                                  startPoint: .top, endPoint: .bottom))
             // Exactly the text's height, up to what the card has left after its padding and the measured buttons; only past
             // that does it scroll (a max-height frame let the scroll view settle shorter than its room: e399276e AX5).
@@ -372,7 +372,7 @@ struct TourOverlay: View {
         }
         // Tabletop's lower half is under 500 pt: at AX5 the words alone filled it and the last lines scrolled out of sight
         // (Quinn, a7abda6), so the card's type stops at AX2 there, as the stage plate's does.
-        .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
+        .dynamicTypeSize(...(large || duo.pose == .tabletop ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
         .padding(16)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PlayscribeColor.vellum300.opacity(0.25), lineWidth: 1))
@@ -411,7 +411,7 @@ struct TourOverlay: View {
                 secondary(TourCopy.skip) { model.endTour() }
                     .accessibilityHint("Goes to your Library. You can replay the tour in Settings")
                 primary(TourCopy.take) { model.startTour() }
-                    .accessibilityHint("Shows three short tips")
+                    .accessibilityHint("Shows two short tips")
             }
         }
     }

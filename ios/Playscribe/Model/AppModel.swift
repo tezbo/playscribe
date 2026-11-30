@@ -1145,17 +1145,13 @@ final class AppModel {
             // R-7: `chapter/<game>/world` opens Companion on its World filter.
             if parts[1] == Chapter.world.rawValue { setCompanionKind(parts[0], .world) }
         case "first-run": resetToFirstRun()
-        // 6b: `tour/<welcome|1|2|3>[/empty]`, the welcome or a step, with the demo Library or an empty one; `tour/3/none` is the
-        // text-only card (no spoiler switch to point at). Step 3 opens the spoiler demo update so the switch is on screen.
+        // 6b: `tour/<welcome|1|2>[/empty]`, the welcome or a step, with the demo Library or an empty one.
         case "tour":
-            if parts.contains("empty") { resetToFirstRun(); data.welcomeDone = true } else if parts.first != "3" { resetDemo() }
+            if parts.contains("empty") { resetToFirstRun(); data.welcomeDone = true } else { resetDemo() }
             tourWelcome = false
             switch parts.first {
             case "welcome": tourStep = nil; tourWelcome = true
             case "2": startTour(); tourStep = .updates
-            case "3":
-                if parts.count > 1 && parts[1] == "none" { resetDemo(); startTour(); tourStep = .spoiler }
-                else { openSpoilerDemo(); tourStep = .spoiler }
             default: startTour()
             }
         case "demo": resetDemo()

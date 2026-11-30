@@ -103,14 +103,6 @@ struct PageView: View {
         .onAppear(perform: restore)
         .onChange(of: duo.pose) { restore() }
         .onChange(of: duo.isLandscape) { restore() }
-        // Tour step 3 points at the spoiler switch: bring it into view (it sat below the fold at AX5 and in Tabletop; bug-082).
-        .task(id: model.tourStep) {
-            guard model.tourStep == .spoiler, model.section(gameID) == .updates else { return }
-            for ms in [300, 700] {
-                try? await Task.sleep(for: .milliseconds(ms))
-                position.scrollTo(id: SpoilerLine.scrollID, anchor: SpoilerLine.scrollAnchor(landscape: duo.isLandscape))
-            }
-        }
         // A new update on the Page starts at its top. A pushed release moved onto the Page by unfolding keeps the section it was
         // read at (RootView copies it here; 0.5.6 hotfix).
         .onChange(of: model.nav.selected?[gameID]) { _, new in
@@ -325,12 +317,6 @@ struct ReleasePage: View {
 
 /// D-6: "Story spoilers hidden" with a Show button, only when the release has spoilers.
 struct SpoilerLine: View {
-    /// The tour's step 3 scrolls the page to this line so its ring is on screen in every pose and size (bug-082).
-    static let scrollID = "tour-spoiler"
-    /// Where the switch rests in the page's viewport for the tour: low enough that the step card fits above it (landscape is short; at AX5
-    /// the card is over 400 pt tall and a centred switch left it room on neither side, so it was drawn over the switch; Quinn, 1df07bc).
-    static func scrollAnchor(landscape: Bool) -> UnitPoint { UnitPoint(x: 0.5, y: landscape ? 0.85 : 0.62) }
-    @Environment(\.duo) private var duo
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
@@ -339,9 +325,6 @@ struct SpoilerLine: View {
         Button {
             model.setSpoilersShown(gameID, !shown)
             model.show(Toast(text: shown ? "Spoilers hidden" : "Spoilers shown"))
-            // Only the person's own flip moves the tour on: watching the stored value also caught the demo route setting it,
-            // which ended step 3 before its card showed (c73186d2, tour/3).
-            model.tourNoticed(spoilersToggled: true)
         } label: {
             // At accessibility sizes the label takes the full width in whole words and the Show button sits under it,
             // on its own 44 pt line, so the label never breaks by letter and the button is never cut by the next row.
@@ -362,8 +345,6 @@ struct SpoilerLine: View {
         }
         .buttonStyle(.plain)
         .tappableFrame()
-        .id(SpoilerLine.scrollID)
-        .tourAnchor(duo.pose == .tabletop ? nil : .spoiler)   // Tabletop: no ring, the card says what to look for
     }
 }
 
@@ -920,12 +901,6 @@ struct ContentsBody: View {
                         }
                         .tappableFrame()
                     }
-                    // The same switch as every other pose's page (D-6), in the lower half where it can be tapped; the tour's step 3
-                    // points at it here too (bug-082: Tabletop had none).
-                    if duo.pose == .tabletop, let r = model.readerRelease(gameID),
-                       r.notes.contains(where: { $0.items.contains { $0.spoiler == true } }) {
-                        SpoilerLine(gameID: gameID)
-                    }
                     if duo.pose == .tabletop, !tabletopNoNotes {
                         TabletopOutline(gameID: gameID)
                     }
@@ -1316,14 +1291,6 @@ struct ReleaseDetailView: View {
                 guard let mark else { return }
                 try? await Task.sleep(for: .milliseconds(300))
                 position.scrollTo(id: mark, anchor: .top)
-            }
-        }
-        // Tour step 3 points at the spoiler switch: bring it into view (bug-082).
-        .task(id: model.tourStep) {
-            guard model.tourStep == .spoiler else { return }
-            for ms in [300, 700] {
-                try? await Task.sleep(for: .milliseconds(ms))
-                position.scrollTo(id: SpoilerLine.scrollID, anchor: SpoilerLine.scrollAnchor(landscape: duo.isLandscape))
             }
         }
         // Closed portrait to landscape rewraps the notes: back to the section, not the old offset.

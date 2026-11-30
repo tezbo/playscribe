@@ -6,16 +6,17 @@ import Testing
 /// 6b intro tour (handoff/0.6.0-intro-tour.md): copy, step order and where the card goes in each pose.
 @MainActor
 struct IntroTourTests {
-    @Test func threeStepsInOrderWithTheSpecCopy() {
-        #expect(TourStep.allCases.map(\.title) == ["Open a game", "Everything new", "Spoiler-safe"])
-        #expect(TourStep.openGame.counter == "1 of 3")
-        #expect(TourStep.updates.primary == "Next")
-        #expect(TourStep.spoiler.primary == "Done")
-        #expect(TourStep.spoiler.next == nil)
+    @Test func twoStepsInOrderWithTheSpecCopy() {
+        // Nadia, #703: the spoiler tip is not part of the tour.
+        #expect(TourStep.allCases.map(\.title) == ["Open a game", "Everything new"])
+        #expect(TourStep.openGame.counter == "1 of 2")
+        #expect(TourStep.openGame.primary == "Next")
+        #expect(TourStep.updates.primary == "Done")
+        #expect(TourStep.updates.next == nil)
         #expect(TourStep.openGame.body(emptyLibrary: true).hasSuffix("Opening one does not add it to your Library."))
         #expect(TourStep.updates.body(emptyLibrary: true).hasSuffix("Add games and they appear here."))
         #expect(TourStep.openGame.announcement(emptyLibrary: false)
-                == "Tour, step 1 of 3. Open a game. Tap any game to read its latest update.")
+                == "Tour, step 1 of 2. Open a game. Tap any game to read its latest update.")
         // V-3 and copy rules: no source names, no ellipsis, no dot separators.
         for s in TourStep.allCases {
             for text in [s.title, s.body(emptyLibrary: true), s.body(emptyLibrary: false)] {
@@ -52,7 +53,7 @@ struct IntroTourTests {
     @Test func stepTwoSaysWhereItsTabIs() {
         #expect(TourStep.updates.place(bottomBar: true) == "Updates is in the bottom bar.")
         #expect(TourStep.updates.place(bottomBar: false) == "Updates is in the sidebar.")
-        #expect(TourStep.openGame.place(bottomBar: true) == nil && TourStep.spoiler.place(bottomBar: false) == nil)
+        #expect(TourStep.openGame.place(bottomBar: true) == nil)
         #expect(TourStep.updates.announcement(emptyLibrary: false, bottomBar: false).hasSuffix("newest first. Updates is in the sidebar."))
     }
 
@@ -77,14 +78,18 @@ struct IntroTourTests {
         #expect(!TourLayout.tabsAtBottom(measured: nil, screenBottom: 0, pose: .closed, landscape: false))
     }
 
-    /// bug-082: step 3 names the game it opened; with no game it keeps the plain line.
-    @Test func stepThreeNamesItsGame() {
-        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "The Blood of Dawnwalker") == "We opened The Blood of Dawnwalker for you. Story details stay hidden until you choose to show them.")
-        #expect(TourStep.spoiler.body(emptyLibrary: false) == "Story details stay hidden until you choose to show them.")
-        // Tabletop rings nothing on step 3, so its card says what to look for.
-        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "G", ringless: true).hasSuffix("say \u{201C}Story spoilers hidden\u{201D} until you show them."))
-        #expect(!TourStep.spoiler.body(emptyLibrary: false, game: "G").contains("Story spoilers hidden"))
-        #expect(TourStep.openGame.body(emptyLibrary: false, game: "X") == TourStep.openGame.body(emptyLibrary: false))
+    /// Nadia and Iris, #703: AX3 and above is a plain card, no ring; below that the tour is unchanged.
+    @Test func largeTextStartsAtAX3() {
+        #expect(!TourLayout.isLarge(.large) && !TourLayout.isLarge(.accessibility1) && !TourLayout.isLarge(.accessibility2))
+        #expect(TourLayout.isLarge(.accessibility3) && TourLayout.isLarge(.accessibility5))
+    }
+
+    @Test func largeCardIsFullWidthAndDockedLow() {
+        let size = CGSize(width: 466, height: 678)
+        let r = TourLayout.card(size: CGSize(width: 0, height: 360), target: nil, container: size, pose: .closed, division: nil,
+                                safeArea: EdgeInsets(top: 59, leading: 0, bottom: 34, trailing: 0), landscape: false, railWidth: 0, wide: true)
+        #expect(r.minX == 16 && r.maxX == size.width - 16, "\(r)")
+        #expect(r.maxY <= size.height - 96, "\(r)")
     }
 
     @Test func tabletopCardNeverCoversItsTarget() {

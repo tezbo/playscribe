@@ -545,16 +545,15 @@ libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Clo
     sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3
   else echo "no Dawnwalker tile on screen after the scroll"; fi
   state after-back; snap libplace 8-after-back ;;
-tourplace) # bug-081, bug-082: tour step 2 (where the tabs are) and step 3 (spoiler switch on screen and ringed) in every pose, standard and AX5.
-  # Step 3 is reached the way a player does: Next from step 2 opens the real spoiler update (advanceTour).
+tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at AX3 and above) in every pose, standard and AX5 (#703: no spoiler step).
   tourpose() { # name fold-args... ; extra launch args come from $TOURARGS
     local name=$1; shift
-    launch -qaRoute tour/2 $TOURARGS
+    launch -qaRoute tour/1 $TOURARGS
     [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    snap tour "$name-step1"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 3
     snap tour "$name-step2"
-    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4
-    snap tour "$name-step3"
-    echo "tour $name step3 switch on screen: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'Story spoilers')"; }
+    echo "tour $name card buttons on screen: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'Button +"(Next|Done|Skip|Skip tour)"')"; }
   for size in std ax5; do
     if [ $size = ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; else TOURARGS=""; fi
     tourpose "$size-closed-portrait"
