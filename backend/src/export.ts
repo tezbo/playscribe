@@ -19,7 +19,7 @@ import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceCh
 // The app re-reads a game's history only when its index entry's updatedAt moves. A change to how every release is written (27 Nov 2026, floor raised 29 Nov to the merge: a headline and
 // key changes added to each) moves nothing in the data, so every entry is floored at the moment of the change: each device re-reads its library games once.
 // A later real update is newer than the floor and wins. Raise it again for the next change of shape, to a time already past when the change publishes: a floor in the future would hide a real update that lands before it.
-export const SHAPE_STAMP = '2026-11-29T03:45:00.000Z'
+export const SHAPE_STAMP = '2026-11-30T03:39:30.000Z'
 const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 1) + '\n')
 
 /**
