@@ -34,17 +34,17 @@ enum TourStep: Int, CaseIterable, Codable {
                 ?? "Story details stay hidden until you choose to show them.")
             // Tabletop has no ring on step 3 (the lower half cannot hold the card and the switch together at large text), so the
             // card says what to look for (Nadia, #703).
-            + (ringless ? " Updates with story details show \u{201C}Story spoilers hidden\u{201D}." : "")
+            + (ringless ? " Updates with story details say \u{201C}Story spoilers hidden\u{201D} until you show them." : "")
         }
     }
 
     /// Step 2 also says where its tab lives, since the system tab bar cannot be ringed (Iris, #583): "Updates is in the bottom
-    /// bar." only where the tabs are drawn along the bottom (Open portrait), "Updates is in the side bar." everywhere else (Closed
+    /// bar." only where the tabs are drawn along the bottom (Open portrait), "Updates is in the sidebar." everywhere else (Closed
     /// portrait and landscape, Book, Open landscape, Tabletop), where they run down the side (bug-081: Closed portrait said bottom
     /// bar over a side bar). Other steps point at what they ring.
     func place(bottomBar: Bool) -> String? {
         guard self == .updates else { return nil }
-        return bottomBar ? "Updates is in the bottom bar." : "Updates is in the side bar."
+        return bottomBar ? "Updates is in the bottom bar." : "Updates is in the sidebar."
     }
 
     /// VoiceOver on each new step: "Tour, step 1 of 3. Open a game. Tap any game to read its latest update."

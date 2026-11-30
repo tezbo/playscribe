@@ -51,9 +51,9 @@ struct IntroTourTests {
 
     @Test func stepTwoSaysWhereItsTabIs() {
         #expect(TourStep.updates.place(bottomBar: true) == "Updates is in the bottom bar.")
-        #expect(TourStep.updates.place(bottomBar: false) == "Updates is in the side bar.")
+        #expect(TourStep.updates.place(bottomBar: false) == "Updates is in the sidebar.")
         #expect(TourStep.openGame.place(bottomBar: true) == nil && TourStep.spoiler.place(bottomBar: false) == nil)
-        #expect(TourStep.updates.announcement(emptyLibrary: false, bottomBar: false).hasSuffix("newest first. Updates is in the side bar."))
+        #expect(TourStep.updates.announcement(emptyLibrary: false, bottomBar: false).hasSuffix("newest first. Updates is in the sidebar."))
     }
 
     /// bug-081: the words follow where the tabs are drawn in each pose. Bottom bar only in Open portrait; Closed portrait (a side bar
@@ -82,7 +82,7 @@ struct IntroTourTests {
         #expect(TourStep.spoiler.body(emptyLibrary: false, game: "The Blood of Dawnwalker") == "We opened The Blood of Dawnwalker for you. Story details stay hidden until you choose to show them.")
         #expect(TourStep.spoiler.body(emptyLibrary: false) == "Story details stay hidden until you choose to show them.")
         // Tabletop rings nothing on step 3, so its card says what to look for.
-        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "G", ringless: true).hasSuffix("show \u{201C}Story spoilers hidden\u{201D}."))
+        #expect(TourStep.spoiler.body(emptyLibrary: false, game: "G", ringless: true).hasSuffix("say \u{201C}Story spoilers hidden\u{201D} until you show them."))
         #expect(!TourStep.spoiler.body(emptyLibrary: false, game: "G").contains("Story spoilers hidden"))
         #expect(TourStep.openGame.body(emptyLibrary: false, game: "X") == TourStep.openGame.body(emptyLibrary: false))
     }
