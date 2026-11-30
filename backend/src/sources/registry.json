@@ -2346,6 +2346,113 @@
         "next": "Priya: watch for a player-facing Roblox update page or feed. Until then the app says plainly that Roblox lists no notes.",
         "since": "2026-11-27"
       }
+    },
+    "horizon-forbidden-west-112874": {
+      "name": "Horizon Forbidden West",
+      "aliases": [
+        "Horizon Forbidden West Complete Edition"
+      ],
+      "igdbId": 112874,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "horizon-forbidden-west-guerrilla-bluesky",
+          "kind": "bluesky",
+          "url": "https://bsky.app/profile/guerrilla.bsky.social",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "Horizon Forbidden West"
+          ],
+          "patchOnly": true
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/horizon-forbidden-west/"
+      }
+    },
+    "horizon-zero-dawn-remastered-317103": {
+      "name": "Horizon Zero Dawn Remastered",
+      "aliases": [
+        "Horizon Zero Dawn"
+      ],
+      "igdbId": 317103,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "horizon-zero-dawn-remastered-guerrilla-bluesky",
+          "kind": "bluesky",
+          "url": "https://bsky.app/profile/guerrilla.bsky.social",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "Horizon Zero Dawn"
+          ],
+          "patchOnly": true
+        },
+        {
+          "id": "steam-2561580",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2561580/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/horizon-zero-dawn-remastered/"
+      }
+    },
+    "ea-fc-24": {
+      "name": "EA Sports FC 24",
+      "aliases": [
+        "EA FC 24",
+        "FC 24"
+      ],
+      "igdbId": 256092,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "ea-fc-24-steam",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2195250/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ]
+    },
+    "ea-ufc-6": {
+      "name": "EA Sports UFC 6",
+      "aliases": [
+        "UFC 6"
+      ],
+      "igdbId": 400095,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": {
+        "official": "https://www.ea.com/games/ufc"
+      },
+      "sourceGap": {
+        "reason": "UFC 6 has no PC version, so there is no Steam page to read. EA's site lists no UFC 6 news or update page in its sitemap (checked 2026-11-30), and EA's user agreement reserves its content from text and data mining, so ea.com is not read automatically without EA's permission.",
+        "next": "Terry: decide whether to ask EA for permission to read ea.com update pages (no email sent). Press reports cover updates as Reported meanwhile.",
+        "since": "2026-11-30"
+      }
     }
   }
 }

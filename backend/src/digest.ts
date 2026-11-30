@@ -5,6 +5,7 @@
 // No download size: too few releases carry one.
 import { readFileSync } from 'node:fs'
 import { categoryOf } from './ingest/notes.ts'
+import { CREATOR_GROUP } from './ingest/creator-groups.ts'
 import type { NoteCategory, NoteSection } from './types.ts'
 
 export interface Digest {
@@ -71,6 +72,7 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
   const picks: { text: string; r: number; order: number }[] = []
   let order = 0
   for (const s of notes) {
+    if (s.title === CREATOR_GROUP) continue
     const heading = categoryOf(s.title)
     for (const i of s.items) {
       order++

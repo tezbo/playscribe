@@ -174,12 +174,14 @@ const due = (db: DB, s: SourceDef, force: boolean, minMs = MIN_POLL_MS) => {
 const recordState = (db: DB, sourceId: string, status: number, error: string | null, blocked = false) =>
   db
     .prepare(
-      `INSERT INTO source_state (source_id, last_fetched_at, last_status, last_error, blocked, fail_streak) VALUES (?, ?, ?, ?, ?, CASE WHEN ? = 200 THEN 0 ELSE 1 END)
+      `INSERT INTO source_state (source_id, last_fetched_at, last_status, last_error, blocked, fail_streak, last_ok_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, CASE WHEN ?3 = 200 THEN 0 ELSE 1 END, CASE WHEN ?3 = 200 THEN ?2 END)
        ON CONFLICT (source_id) DO UPDATE SET last_fetched_at = excluded.last_fetched_at, last_status = excluded.last_status,
          last_error = excluded.last_error, blocked = excluded.blocked,
-         fail_streak = CASE WHEN excluded.last_status = 200 THEN 0 ELSE fail_streak + 1 END`,
+         fail_streak = CASE WHEN excluded.last_status = 200 THEN 0 ELSE fail_streak + 1 END,
+         last_ok_at = COALESCE(excluded.last_ok_at, last_ok_at)`,
     )
-    .run(sourceId, now(), status, error, blocked ? 1 : 0, status)
+    .run(sourceId, now(), status, error, blocked ? 1 : 0)
 
 /** The name's last word is the number the post itself lists for PC ("update 1.2.11" with "PC (1.2.11)"): only then is it a PC number to drop. */
 export const pcNumberIsTitled = (name: string, body: string) => {

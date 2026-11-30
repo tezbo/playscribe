@@ -91,4 +91,32 @@ struct RoleTokenTests {
         let d = c.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
         #expect(Contrast.ratio(l, d) > 10)
     }
+
+    /// bug-084 (Iris): "Add to library" used the raw dark `PlayscribeColor.onAccent` on the light ember action fill, 2.96:1. A
+    /// filled button follows the action role, so its label must be `PlayscribeRole.onAction` (cream on ember in light, 5.34:1;
+    /// dark on accent in dark, 9.54:1), and the raw dark-on-accent colour is used only through a role.
+    @Test func filledButtonsUseTheActionLabelRole() throws {
+        let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Playscribe")
+        let files = try #require(FileManager.default.enumerator(at: app, includingPropertiesForKeys: nil)).compactMap { $0 as? URL }
+            .filter { $0.pathExtension == "swift" }
+        #expect(files.count > 50, "read the app sources")
+        var unlabelled: [String] = [], rawOnAccent: [String] = []
+        for file in files {
+            let lines = try String(contentsOf: file, encoding: .utf8).components(separatedBy: "\n")
+            for (i, line) in lines.enumerated() {
+                let code = line.components(separatedBy: "//").first ?? ""
+                if code.contains(".borderedProminent"),
+                   !lines[i..<min(lines.count, i + 4)].contains(where: { $0.contains("PlayscribeRole.onAction") }) {
+                    unlabelled.append("\(file.lastPathComponent):\(i + 1)")
+                }
+                if code.contains("PlayscribeColor.onAccent"), !["Roles.swift", "PlayscribeBrand.swift"].contains(file.lastPathComponent) {
+                    rawOnAccent.append("\(file.lastPathComponent):\(i + 1)")
+                }
+            }
+        }
+        #expect(unlabelled.isEmpty, "a filled button's label is PlayscribeRole.onAction: \(unlabelled)")
+        #expect(rawOnAccent.isEmpty, "use PlayscribeRole.onAction, not the raw dark colour: \(rawOnAccent)")
+        #expect(Contrast.ratio(light(PlayscribeRole.onActionSpec), light(PlayscribeRole.actionSpec)) >= 4.5)
+        #expect(Contrast.ratio(dark(PlayscribeRole.onActionSpec), dark(PlayscribeRole.actionSpec)) >= 4.5)
+    }
 }

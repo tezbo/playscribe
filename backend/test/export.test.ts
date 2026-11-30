@@ -63,3 +63,36 @@ test('static feed: a game with no patch source is marked patchSource false in th
     else assert.equal('patchSource' in g, false, `${g.id} has a source and carries no key`)
   }
 })
+
+test('honest miss: while a game\'s source fails, its index entry and game file say when its sources were last all read; once reads work again the key goes', async () => {
+  const db = openDb(':memory:')
+  const bandai = 'https://www.bandainamcoent.com/games/dawnwalker'
+  let failing = false
+  const ok = fakeFetch({})
+  const fetchFn = (async (input: string | URL | Request, init?: RequestInit) =>
+    failing && String(input instanceof Request ? input.url : input).startsWith(bandai) ? new Response('', { status: 500 }) : ok(input, init)) as typeof fetch
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  const out = mkdtempSync(join(tmpdir(), 'feed-'))
+  const read = (p: string) => JSON.parse(readFileSync(join(out, 'v1', p), 'utf8'))
+  const entry = () => read('index.json').games.find((g: any) => g.id === 'dawnwalker')
+
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  exportStatic(db, out)
+  assert.equal('lastSuccessfulCheck' in entry(), false, 'every source read: nothing to say')
+  const readAt = (db.prepare("SELECT last_ok_at FROM source_state WHERE source_id = 'dawnwalker-bandai-news'").get() as { last_ok_at: string }).last_ok_at
+  assert.ok(readAt)
+
+  failing = true
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  exportStatic(db, out)
+  assert.equal(entry().lastSuccessfulCheck, readAt, 'the failing source\'s last good read, not the newer Steam read or the failed attempt')
+  assert.equal(read('games/dawnwalker.json').lastSuccessfulCheck, readAt)
+  assert.ok((db.prepare("SELECT last_fetched_at FROM source_state WHERE source_id = 'dawnwalker-bandai-news'").get() as { last_fetched_at: string }).last_fetched_at > readAt, 'the attempt is kept apart')
+  assert.equal('lastSuccessfulCheck' in read('index.json').games.find((g: any) => g.id === 'wukong'), false, 'other games are untouched')
+
+  failing = false
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  exportStatic(db, out)
+  assert.equal('lastSuccessfulCheck' in entry(), false)
+})

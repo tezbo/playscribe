@@ -6,6 +6,9 @@ Nothing ships to TestFlight by itself. Merging to main never uploads a build; on
    recommendations, and asks Terry whether anything else should go in. Every `## x.y.z` section ends with this
    standing line (Terry, 2026-11-06, while TestFlight feedback becomes public issues): "Feedback you send through
    TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details."
+   What to Test is written for any tester, in a neutral voice: it says what to do and what to see, and never names
+   or speaks to a particular person or team member (no "what you found", no playtester or teammate names). Terry,
+   2026-11-30, before adding more testers.
 2. **Three sign-offs** on that exact commit, each naming its SHA:
    - **Backend and data** (QA thread): the feed, alerts and links for the release's games are right.
    - **Front end** (QA thread): docs/ux-acceptance.md passes in every pose, driven by taps, not stills alone: every
