@@ -1387,7 +1387,7 @@ final class AppModel {
             if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
-        // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": "…updates yet."). `/page` opens the game's page.
+        // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:
             qaUnreachable[parts[0]] = .init(since: parts.contains("never") ? nil : Date.now.addingTimeInterval(-2 * 86_400))
             openGame(parts[0], chapter: .updates)
