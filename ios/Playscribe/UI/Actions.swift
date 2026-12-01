@@ -26,6 +26,11 @@ struct ScreenAction: Identifiable {
     var title: String
     var systemImage: String
     var kind: Kind
+    /// The action's id plus its menu's item ids, so a bar item is rebuilt when its menu changes.
+    var menuIdentity: String {
+        guard case .menu(let sections) = kind else { return id }
+        return ([id] + sections.flatMap { $0.items.map(\.id) }).joined(separator: "/")
+    }
     /// Shown as the current choice: accent colour and a tinted backing, the same in every pose.
     var selected = false
     /// Higher stays visible longer (visibilityPriority).
@@ -341,7 +346,9 @@ extension AppModel {
 struct ActionToolbar: ToolbarContent {
     var actions: [ScreenAction]
     var body: some ToolbarContent {
-        ForEach(actions) { a in
+        // Identity carries the menu's item ids: the system bar keeps a bar item's old menu when only its contents change, so a More
+        // built before the pose settled kept lacking Swap sides in Book (Quinn, bookswap-std).
+        ForEach(actions, id: \.menuIdentity) { a in
             ToolbarItem(placement: .primaryAction) {
                 switch a.kind {
                 case .button(let run):
