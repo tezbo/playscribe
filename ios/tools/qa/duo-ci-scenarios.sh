@@ -672,6 +672,16 @@ p731b-std|p731b-ax5) # #731 re-shoot: fold 0 first (the earlier run inherited a 
   fold 0 portrait; launch -qaRoute $R $ex; fold 180 landscape-left; sleep 6; more; snap p731b open-landscape-more
   fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; more; snap p731b tabletop-more
   copy; sleep 0.4; snap p731b tabletop-toast-a ;;
+p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 version line, id copyPS5Version; other poses use More)
+  case "$s" in p731c-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
+  R=release/dawnwalker/dawnwalker@1.2
+  fold 0 portrait; launch -qaRoute $R $ex; sleep 6; snap p731c closed-portrait
+  echo "tap glyph: $(sim-use tap --id copyPS5Version --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c closed-portrait-toast-a; sleep 1; snap p731c closed-portrait-toast-b
+  fold 0 portrait; launch -qaRoute $R $ex -qaOrientation landscape; sleep 6; snap p731c closed-landscape
+  echo "tap glyph: $(sim-use tap --id copyPS5Version --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c closed-landscape-toast-a
+  fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6
+  echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731c book-more
+  echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
