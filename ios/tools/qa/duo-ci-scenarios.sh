@@ -584,6 +584,19 @@ p706-std|p706-ax5) # #706 0b60ee1a (Iris): a relaunch on Minecraft 26.60 opens w
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 10; snap p706 $t-book
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p706 $t-tabletop
   done ;;
+bookhero-std|bookhero-ax5) # #724 (Terry 1 Dec): Book shows the game's art once. Dawnwalker, a no-art game (381234) and 381248: Updates and News in Book; Swap sides; Open landscape, Tabletop, Closed unchanged
+  case "$s" in bookhero-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
+  for r in gamepage/dawnwalker index-game/381234 index-game/381248; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap bookhero $t-book-updates
+    echo "tap News: $(sim-use tap --label "News" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookhero $t-book-news
+  done
+  launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 4
+  echo "tap More: $(sim-use tap --label "More" --device "$UDID" 2>&1 | head -1)"; sleep 2; snap bookhero swap-1-menu
+  echo "tap Swap sides: $(sim-use tap --label "Swap sides" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookhero swap-2-swapped
+  launch -qaRoute gamepage/dawnwalker $ex; fold 180 landscape-left; sleep 4; snap bookhero dawnwalker-open-landscape
+  launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 4; snap bookhero dawnwalker-tabletop
+  launch -qaRoute gamepage/dawnwalker $ex; sleep 4; snap bookhero dawnwalker-closed ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
