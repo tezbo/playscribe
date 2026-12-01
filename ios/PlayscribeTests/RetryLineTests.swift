@@ -14,8 +14,8 @@ struct RetryLineTests {
     @Test func noFailureLineSharesARowWithItsRetry() throws {
         for file in ["NewsChapter.swift", "UpcomingView.swift"] {
             let s = try source(file)
-            #expect(!s.contains("Spacer(minLength: 0)\n                    Button { Task { await UpcomingStore"), file)
-            #expect(s.contains("RetryLine(") || file == "NewsChapter.swift", file)
+            #expect(!s.contains("Spacer(minLength: 0)\n                    Button { Task { await UpcomingStore"), "\(file)")
+            #expect(s.contains("RetryLine(") || file == "NewsChapter.swift", "\(file)")
         }
         #expect(try source("NewsChapter.swift").contains("ax ? AnyLayout(VStackLayout"))
     }
