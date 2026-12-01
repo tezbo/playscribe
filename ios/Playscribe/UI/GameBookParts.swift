@@ -305,6 +305,8 @@ struct ReleasePage: View {
             .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
             .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
             .accessibilityIdentifier("ps5Status")
+            // Copy the console's own number to paste or check against a PS5: long-press (or the VoiceOver action) on the status block.
+            .copyablePS5Version(r)
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
                 Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
