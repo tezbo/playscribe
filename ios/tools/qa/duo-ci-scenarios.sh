@@ -598,6 +598,15 @@ bookhero-std|bookhero-ax5|bookhero-dark) # #724 (Terry 1 Dec): Book shows the ga
   launch -qaRoute gamepage/dawnwalker $ex; fold 180 landscape-left; sleep 4; snap bookhero dawnwalker-open-landscape
   launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 4; snap bookhero dawnwalker-tabletop
   launch -qaRoute gamepage/dawnwalker $ex; sleep 4; snap bookhero dawnwalker-closed ;;
+p725-std|p725-ax5) # #725: state 3 "Couldn’t check for new PS5 updates since …" (unreachable/dawnwalker, and /never with no good read) in Closed portrait, Closed landscape, Book and Tabletop; the state sits above Play trailer in Tabletop
+  case "$s" in p725-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
+  for r in unreachable/dawnwalker unreachable/dawnwalker/never; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r $ex; sleep 8; snap p725 $t-closed-portrait
+    launch -qaRoute $r $ex -qaOrientation landscape; sleep 8; snap p725 $t-closed-landscape
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 8; snap p725 $t-book
+    launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 8; snap p725 $t-tabletop
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
