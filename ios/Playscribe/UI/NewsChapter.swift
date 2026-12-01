@@ -65,6 +65,30 @@ extension View {
     }
 }
 
+/// A one-line failure with its Retry. At accessibility sizes the text takes the whole width and Retry goes under it: side by side,
+/// the Retry button's own width squeezed the text until it broke inside a word ("connectio / n", Book AX5, Quinn on #724).
+struct RetryLine: View {
+    var text: String
+    var touchable = true
+    var retry: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let ax = typeSize.isAccessibilitySize
+        let layout = ax ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout())
+        layout {
+            Text(text).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if !ax { Spacer(minLength: 0) }
+            Button(action: retry) { Text("Retry").frame(minWidth: 44, minHeight: 44, alignment: .leading).contentShape(Rectangle()) }
+                .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
+                .tappableFrame(when: touchable)
+                .accessibilityHidden(!touchable)  // Tabletop's standing half is view only
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct NewsChapter: View {
     var gameID: String
     @Environment(AppModel.self) private var model
@@ -77,13 +101,8 @@ struct NewsChapter: View {
         VStack(alignment: .leading, spacing: 12) {
             if list.isEmpty {
                 if store.failed.contains(gameID) {
-                    HStack {
-                        Text("Couldn’t load news. Check your connection and try again.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                        Spacer(minLength: 0)
-                        Button { Task { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) } } label: { Text("Retry").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
-                            .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
-                            .tappableFrame(when: duo.pose != .tabletop)
-                            .accessibilityHidden(duo.pose == .tabletop)  // view only on the standing half
+                    RetryLine(text: "Couldn’t load news. Check your connection and try again.", touchable: duo.pose != .tabletop) {
+                        Task { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
                     }
                 } else if !store.loaded.contains(gameID) {
                     HStack(spacing: 10) {
@@ -180,7 +199,7 @@ struct NewsView: View {
                         ProgressView()
                         Text("Loading news").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     } else if ids.contains(where: { store.failed.contains($0) }) {
-                        Text("Couldn’t load news. Check your connection and try again.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
+                        Text("Couldn’t load news. Check your connection and try again.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         Button { Task { await load() } } label: { Text("Retry").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
                             .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
                             .tappableFrame(when: duo.pose != .tabletop)

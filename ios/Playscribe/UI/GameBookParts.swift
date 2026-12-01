@@ -309,8 +309,8 @@ struct ReleasePage: View {
             .copyablePS5Version(r)
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
-                Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .accessibilityLabel(AppModel.checkedSentenceSpoken(model.lastChecked))
+                Text(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(model.timeLineSpoken(r.gameID))
                     .accessibilityIdentifier("checkedLine")
             }
             }
@@ -794,6 +794,9 @@ struct ContentsView: View {
                 LazyVStack(alignment: .leading, spacing: 14, pinnedViews: duo.pose == .book ? .sectionHeaders : []) {
                     // Book: the left page opens with the game's art, as the one-column page does.
                     if duo.pose == .book { PageArtBand(gameID: gameID) }
+                    if duo.pose == .tabletop, model.section(gameID) == .updates {
+                        TabletopUpdateState(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
+                    }
                     // Tabletop: the video rows come first in the lower panel, above the title and search (Iris order, #511). Inside
                     // the lazy list's body they were never built at AX5, where the head fills the panel (Mac at c072400: no
                     // "Play trailer" to reach).
@@ -869,6 +872,35 @@ struct CompanionFilter: View {
     }
 }
 
+/// Tabletop: the stage above the fold is view only, so the state of the update it shows (E-3, or no notes with the time line)
+/// is the lower half's first line, directly under the section tabs and above Play trailer (Iris, #718 nit).
+struct TabletopUpdateState: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.isMissingSelection(gameID) {
+            MissingUpdateView(gameID: gameID)
+        } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(HonestMiss.pageNoNotes)
+                Text(model.timeLine(gameID))
+            }
+            .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(HonestMiss.pageNoNotes) \(model.timeLineSpoken(gameID))")
+            .accessibilityIdentifier("noPatchNotes")
+        } else if !model.ps5Releases(gameID).isEmpty {
+            // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
+            // own line under its newest row is not drawn there (one time line per screen).
+            Text(model.timeLine(gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(model.timeLineSpoken(gameID))
+                .accessibilityIdentifier("checkedLine")
+        }
+    }
+}
+
 /// The Contents' head in Book and Tabletop: title and status, the game's links (Book), Add to library for a browsed game.
 struct ContentsHead: View {
     @Environment(AppModel.self) private var model
@@ -878,22 +910,6 @@ struct ContentsHead: View {
     var body: some View {
         let game = model.game(gameID)
         VStack(alignment: .leading, spacing: 14) {
-            // Tabletop: the stage above is view only, so the state of the update it shows (E-3, or no notes with Checked) is the
-            // lower half's first line, above the game title (Iris, #718).
-            if duo.pose == .tabletop {
-                if model.isMissingSelection(gameID) {
-                    MissingUpdateView(gameID: gameID)
-                } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(HonestMiss.pageNoNotes)
-                        Text(AppModel.checkedSentence(model.lastChecked))
-                    }
-                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(HonestMiss.pageNoNotes) \(AppModel.checkedSentenceSpoken(model.lastChecked))")
-                    .accessibilityIdentifier("noPatchNotes")
-                }
-            }
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     // r060 day-one (Iris): in Tabletop the install line is the lower half's first line, above the game title,
@@ -1122,16 +1138,16 @@ struct ReleaseTimeline: View {
             ForEach(ps5) { r in
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
-                if r.id == ps5.first?.id { checkedLine }
+                if r.id == ps5.first?.id, duo.pose != .tabletop { checkedLine }
             }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
         }
     }
 
     private var checkedLine: some View {
-        Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+        Text(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
             .padding(.horizontal, 10).padding(.bottom, 6)
-            .accessibilityLabel(AppModel.checkedSentenceSpoken(model.lastChecked))
+            .accessibilityLabel(model.timeLineSpoken(gameID))
             .accessibilityIdentifier("checkedLine")
     }
 

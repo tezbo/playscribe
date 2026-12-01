@@ -309,13 +309,7 @@ struct UpcomingView: View {
         let more = model.upcomingMore
         VStack(alignment: .leading, spacing: 14) {
             if UpcomingStore.shared.failed && more.isEmpty {
-                HStack {
-                    Text("Couldn’t load upcoming games. Check your connection and try again.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    Spacer(minLength: 0)
-                    Button { Task { await UpcomingStore.shared.load() } } label: { Text("Retry").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
-                        .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
-                        .tappableFrame()
-                }
+                RetryLine(text: "Couldn’t load upcoming games. Check your connection and try again.") { Task { await UpcomingStore.shared.load() } }
             }
             if watched.isEmpty {
                 VStack(spacing: 8) {
