@@ -589,10 +589,10 @@ bookhero-std|bookhero-ax5|bookhero-dark) # #724 (Terry 1 Dec): Book shows the ga
   for r in gamepage/dawnwalker index-game/381234 index-game/381248; do
     t=$(echo "$r" | tr '/' '-')
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap bookhero $t-book-updates
-    echo "tap News: $(sim-use tap --label "News" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookhero $t-book-news
+    echo "tap News: $(sim-use tap --label "News" --element-type Button --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookhero $t-book-news
   done
   launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 4
-  echo "tap More: $(sim-use tap --label "More" --device "$UDID" 2>&1 | head -1)"; sleep 2; snap bookhero swap-1-menu
+  echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap bookhero swap-1-menu
   echo "tap Swap sides: $(sim-use tap --label "Swap sides" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookhero swap-2-swapped
   for r in missing-update/dawnwalker no-notes-update/dawnwalker; do t=$(echo "$r" | tr '/' '-'); launch -qaRoute $r $ex; fold 90 landscape-left; sleep 12; snap bookhero $t-book; done
   launch -qaRoute gamepage/dawnwalker $ex; fold 180 landscape-left; sleep 4; snap bookhero dawnwalker-open-landscape
