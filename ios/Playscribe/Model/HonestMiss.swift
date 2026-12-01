@@ -69,9 +69,9 @@ enum HonestMiss {
     }
 
     /// State 3: "Couldn’t check for new PS5 updates since 28 Nov 2026." It replaces the Checked line; no Retry (a player can't fix a
-    /// source). With no known good read: "Couldn’t check for new PS5 updates yet." Plain facts, secondary text.
+    /// source). With no known good read: "Couldn’t check for new PS5 updates." (no "yet": after a failure it reads like a promise; Iris, Ezra) Plain facts, secondary text.
     static func unreachableLine(since: Date?, spoken: Bool = false) -> String {
-        guard let since else { return "Couldn’t check for new PS5 updates yet." }
+        guard let since else { return "Couldn’t check for new PS5 updates." }
         let d = spoken ? since.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB")).day().month(.wide).year()) : since.localShortDay
         return "Couldn’t check for new PS5 updates since \(d)."
     }

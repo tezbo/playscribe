@@ -20,7 +20,7 @@ struct HonestMissUnreachableTests {
         let idx = try decode(#"{"updatedAt":"2026-11-30T10:00:00Z","games":[{"id":"a","lastSuccessfulCheck":null}]}"#)
         let u = try #require(idx.games[0].unreachable)
         #expect(u.since == nil)
-        #expect(HonestMiss.unreachableLine(since: nil) == "Couldn’t check for new PS5 updates yet.")
+        #expect(HonestMiss.unreachableLine(since: nil) == "Couldn’t check for new PS5 updates.")
     }
 
     @Test func theKeyAbsentMeansTheNormalCheckedLine() throws {
