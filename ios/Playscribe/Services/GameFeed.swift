@@ -4,6 +4,9 @@ import Foundation
 /// newest 100 releases across every game, so a quieter game's updates (Blue Prince, 17 of them)
 /// never appeared. `index.json` maps catalogue ids to feed ids and says when a game last changed.
 extension FeedClient {
+    /// Honest-miss state 3: when every source of a game was last read well; nil when one never was.
+    struct Unreachable: Equatable, Sendable { var since: Date? }
+
     struct Index: Decodable {
         struct Game: Decodable, Equatable {
             var id: String; var igdbId: Int?; var name: String?; var updatedAt: Date?
@@ -30,7 +33,6 @@ extension FeedClient {
                 self.patchSource = patchSource; self.unreachable = unreachable
             }
         }
-        struct Unreachable: Equatable, Sendable { var since: Date? }
         var updatedAt: Date
         var games: [Game]
     }
