@@ -613,10 +613,11 @@ p725-nonotes) # #725: Tabletop with no-notes-update/dawnwalker, std and AX5: sta
     launch -qaRoute no-notes-update/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p725 nonotes-tabletop-$t
     launch -qaRoute unreachable/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p725 unreach-tabletop-$t
   done ;;
-bookswap-std|bookswap-ax5|bookswap-dark) # #724: Swap sides with the pose set before launch, so the More menu is built in Book; Contents must move to the right
+bookswap-std|bookswap-ax5|bookswap-dark) # #724: Swap sides; fold first, then nudge the page so the More menu is rebuilt in Book, then swap: Contents must move to the right
   case "$s" in bookswap-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; bookswap-dark) ex="-qaAppearance dark";; *) ex="";; esac
-  fold 90 landscape-left; sleep 3
-  launch -qaRoute gamepage/dawnwalker $ex; sleep 8; snap bookswap 0-before
+  launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 6; snap bookswap 0-before
+  echo "tap News: $(sim-use tap --label "News" --element-type Button --device "$UDID" 2>&1 | head -1)"; sleep 3
+  echo "tap What's new: $(sim-use tap --label "What’s new" --element-type Button --device "$UDID" 2>&1 | head -1)"; sleep 3
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap bookswap 1-menu
   echo "tap Swap sides: $(sim-use tap --label "Swap sides" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookswap 2-swapped ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
