@@ -584,8 +584,8 @@ p706-std|p706-ax5) # #706 0b60ee1a (Iris): a relaunch on Minecraft 26.60 opens w
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 10; snap p706 $t-book
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p706 $t-tabletop
   done ;;
-bookhero-std|bookhero-ax5) # #724 (Terry 1 Dec): Book shows the game's art once. Dawnwalker, a no-art game (381234) and 381248: Updates and News in Book; Swap sides; Open landscape, Tabletop, Closed unchanged
-  case "$s" in bookhero-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
+bookhero-std|bookhero-ax5|bookhero-dark) # #724 (Terry 1 Dec): Book shows the game's art once. Dawnwalker, a no-art game (381234) and 381248: Updates and News in Book; Swap sides; Open landscape, Tabletop, Closed unchanged
+  case "$s" in bookhero-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; bookhero-dark) ex="-qaAppearance dark";; *) ex="";; esac
   for r in gamepage/dawnwalker index-game/381234 index-game/381248; do
     t=$(echo "$r" | tr '/' '-')
     launch -qaRoute $r $ex; fold 90 landscape-left; sleep 4; snap bookhero $t-book-updates
@@ -594,6 +594,7 @@ bookhero-std|bookhero-ax5) # #724 (Terry 1 Dec): Book shows the game's art once.
   launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 4
   echo "tap More: $(sim-use tap --label "More" --device "$UDID" 2>&1 | head -1)"; sleep 2; snap bookhero swap-1-menu
   echo "tap Swap sides: $(sim-use tap --label "Swap sides" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookhero swap-2-swapped
+  for r in missing-update/dawnwalker no-notes-update/dawnwalker; do t=$(echo "$r" | tr '/' '-'); launch -qaRoute $r $ex; fold 90 landscape-left; sleep 12; snap bookhero $t-book; done
   launch -qaRoute gamepage/dawnwalker $ex; fold 180 landscape-left; sleep 4; snap bookhero dawnwalker-open-landscape
   launch -qaRoute gamepage/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 4; snap bookhero dawnwalker-tabletop
   launch -qaRoute gamepage/dawnwalker $ex; sleep 4; snap bookhero dawnwalker-closed ;;
