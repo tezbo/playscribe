@@ -30,7 +30,10 @@ struct PageView: View {
             VStack(alignment: .leading, spacing: 16) {
                 // Tabletop Gallery: the stage's art card is the one image (Iris on #556 at 6bc9f703: the art band above it showed
                 // the same key art a second time, its logo cut off).
-                if !(viewOnly && chapter == .gallery && !model.gallery(gameID).isEmpty) { PageArtBand(gameID: gameID) }
+                // Book: the Contents page already opens with this art (ContentsView), so the reading page does not repeat it (Terry, 1 Dec).
+                if duo.pose != .book, !(viewOnly && chapter == .gallery && !model.gallery(gameID).isEmpty) { PageArtBand(gameID: gameID) }
+                // With no band above it, the reading page's first line keeps clear of the top edge (Iris, #724).
+                if duo.pose == .book { Color.clear.frame(height: 12).accessibilityHidden(true) }
                 StaleHint()
                 Group {
                     switch chapter {
