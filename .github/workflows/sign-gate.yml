@@ -1,0 +1,65 @@
+name: Sign gate
+
+# Makes GitHub check the QA and design signs. Sets the commit status "signs" on a PR's exact head SHA:
+#   success  = Quinn's QA sign is posted for this SHA, and (when the PR changes app UI) Iris's design sign too.
+#   pending  = a sign is missing, or the head moved after it was given (stale signs never count).
+# Signers post one line as a PR comment, naming the full head SHA (or its first 7+ characters):
+#   QA-SIGN <sha>        Quinn (front end, backend/data)
+#   DESIGN-SIGN <sha>    Iris (needed only when the PR touches the paths listed in DESIGN_PATHS)
+# Backend-only PRs (backend/, relay/, tools/, docs/, workflows) need only QA-SIGN.
+# Only comments from the repo owner, members and collaborators count. All agents act as Terry's GitHub account,
+# so this proves "a sign was posted for this exact SHA by someone with write access", not which agent typed it;
+# the signer's name and what they opened belong in the same comment (docs: review-merge-handoff skill).
+# Runs from main (pull_request_target / issue_comment), never from the PR's own code, and checks nothing out.
+# A ruleset on main requires the status "signs" (see docs/ci.md "Sign gate").
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  statuses: write
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: sign-gate-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  signs:
+    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const DESIGN_PATHS = [/^ios\/Playscribe\//, /^ios\/Shared\//, /^ios\/PlayscribeWidget\//, /^site\//, /^brand\//];
+            const OK_ASSOC = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+            const number = context.payload.pull_request?.number ?? context.payload.issue.number;
+            const {owner, repo} = context.repo;
+            const pr = (await github.rest.pulls.get({owner, repo, pull_number: number})).data;
+            if (pr.base.ref !== 'main') { core.info('Not a PR into main; nothing to gate.'); return; }
+            const sha = pr.head.sha;
+            const files = await github.paginate(github.rest.pulls.listFiles, {owner, repo, pull_number: number, per_page: 100});
+            const needDesign = files.some(f => [f.filename, f.previous_filename].filter(Boolean)
+              .some(n => DESIGN_PATHS.some(re => re.test(n))));
+            const comments = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: number, per_page: 100});
+            const signed = kind => comments.some(c => OK_ASSOC.has(c.author_association) &&
+              (c.body || '').split(/\r?\n/).some(line => {
+                const m = line.trim().match(new RegExp('^' + kind + '\\s+([0-9a-f]{7,40})\\b', 'i'));
+                return m && sha.toLowerCase().startsWith(m[1].toLowerCase());
+              }));
+            const qa = signed('QA-SIGN');
+            const design = !needDesign || signed('DESIGN-SIGN');
+            const missing = [];
+            if (!qa) missing.push('QA-SIGN');
+            if (!design) missing.push('DESIGN-SIGN');
+            const state = missing.length ? 'pending' : 'success';
+            const description = missing.length
+              ? `Waiting for ${missing.join(' and ')} on ${sha.slice(0, 7)}`
+              : `QA${needDesign ? ' and design' : ''} signed on ${sha.slice(0, 7)}`;
+            await github.rest.repos.createCommitStatus({owner, repo, sha, state, context: 'signs', description});
+            core.info(`${state}: ${description} (design needed: ${needDesign})`);
