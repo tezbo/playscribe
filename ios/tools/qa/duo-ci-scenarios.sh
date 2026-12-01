@@ -620,6 +620,16 @@ bookswap-std|bookswap-ax5|bookswap-dark) # #724: Swap sides; fold first, then nu
   echo "tap What's new: $(sim-use tap --label "What’s new" --element-type Button --device "$UDID" 2>&1 | head -1)"; sleep 3
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap bookswap 1-menu
   echo "tap Swap sides: $(sim-use tap --label "Swap sides" --device "$UDID" 2>&1 | head -1)"; sleep 4; snap bookswap 2-swapped ;;
+p725-ax5b) # #725 AX5: scrolled so the state line is in the still (Closed portrait, Book, Tabletop no-notes), both variants
+  for r in unreachable/dawnwalker unreachable/dawnwalker/never; do
+    t=$(echo "$r" | tr '/' '-')
+    launch -qaRoute $r -UIPreferredContentSizeCategoryName $AX5; sleep 6
+    sim-use swipe --from 233,560 --to 233,150 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap p725b $t-closed-scrolled
+    launch -qaRoute $r -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 6
+    sim-use swipe --from 700,560 --to 700,150 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap p725b $t-book-scrolled
+  done
+  launch -qaRoute no-notes-update/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 10; snap p725b nonotes-tabletop-ax5
+  launch -qaRoute unreachable/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 10; snap p725b unreach-tabletop-ax5 ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
