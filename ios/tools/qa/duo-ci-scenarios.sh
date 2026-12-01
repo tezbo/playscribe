@@ -641,20 +641,20 @@ p727-std|p727-ax5) # #727: News and Upcoming error lines wrap on whole words (AX
   done
   launch -qaRoute library/upcoming $ex; sleep 8; snap p727 upcoming-closed
   launch -qaRoute library/upcoming $ex; fold 90 landscape-left; sleep 8; snap p727 upcoming-book ;;
-p731-std|p731-ax5) # #731: Copy PS5 version. Update page with a live PS5 update in Closed, Closed landscape, Book, Open, Tabletop; long-press on the status block in Closed and Book (menu), Tabletop button
+p731-std|p731-ax5) # #731 (placement per Iris): Copy PS5 version is an item in More after Share, in every pose, plus long-press on the status block; toast "Copied <number>"
   case "$s" in p731-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
   R=release/dawnwalker/dawnwalker@1.2
-  lp() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#ps5Status" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "no #ps5Status"; return 1; }
-    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
-    local cx=$((${x%.*} + ${w%.*} / 2)) cy=$((${y%.*} + ${h%.*} / 2))
-    echo "long-press at $cx,$cy: $(sim-use swipe --from $cx,$cy --to $cx,$cy --duration 1.4 --device "$UDID" 2>&1 | head -1)"; sleep 2; }
-  launch -qaRoute $R $ex; sleep 6; snap p731 closed-portrait; lp; snap p731 closed-portrait-menu
-  launch -qaRoute $R $ex -qaOrientation landscape; sleep 6; snap p731 closed-landscape
-  launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6; snap p731 book; lp; snap p731 book-menu
-  launch -qaRoute $R $ex; fold 180 landscape-left; sleep 6; snap p731 open-landscape
-  launch -qaRoute $R $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p731 tabletop
-  echo "tap copy: $(sim-use tap --id copyPS5Version --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731 tabletop-copied
-  launch -qaRoute no-notes-update/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p731 tabletop-nonotes ;;
+  more() { echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; }
+  launch -qaRoute $R $ex; sleep 6; more; snap p731 closed-portrait-more
+  echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 1; snap p731 closed-portrait-toast
+  launch -qaRoute $R $ex -qaOrientation landscape; sleep 6; more; snap p731 closed-landscape-more
+  launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6; more; snap p731 book-more
+  echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 1; snap p731 book-toast
+  launch -qaRoute $R $ex; fold 180 landscape-left; sleep 6; more; snap p731 open-landscape-more
+  launch -qaRoute $R $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; more; snap p731 tabletop-more
+  echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 1; snap p731 tabletop-toast
+  launch -qaRoute $R $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; snap p731 tabletop-rest
+  launch -qaRoute no-notes-update/dawnwalker $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 10; more; snap p731 tabletop-nonotes-more ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
