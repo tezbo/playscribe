@@ -278,11 +278,11 @@ struct ReleaseBody: View {
                 // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
                 VStack(alignment: .leading, spacing: 2) {
                     Text(HonestMiss.pageNoNotes)
-                    Text(AppModel.checkedSentence(model.lastChecked))
+                    Text(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(HonestMiss.pageNoNotes) \(AppModel.checkedSentenceSpoken(model.lastChecked))")
+                .accessibilityLabel("\(HonestMiss.pageNoNotes) \(model.timeLineSpoken(r.gameID))")
                 .accessibilityIdentifier("noPatchNotes")
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).

@@ -9,7 +9,28 @@ extension FeedClient {
             var id: String; var igdbId: Int?; var name: String?; var updatedAt: Date?
             /// false: listed for its basics, but the feed has no patch source for it (docs/api.md), so the app does not track it.
             var patchSource: Bool?
+            /// Honest-miss state 3 (docs/api.md "Couldn't check"): present only while the latest read of one of the game's own
+            /// sources failed. `since` is when all of them were last read well, nil when one never was.
+            var unreachable: Unreachable?
+
+            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck }
+            init(from decoder: Decoder) throws {
+                let c = try decoder.container(keyedBy: CodingKeys.self)
+                id = try c.decode(String.self, forKey: .id)
+                igdbId = try c.decodeIfPresent(Int.self, forKey: .igdbId)
+                name = try c.decodeIfPresent(String.self, forKey: .name)
+                updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt)
+                patchSource = try c.decodeIfPresent(Bool.self, forKey: .patchSource)
+                // The key's presence is the signal: a null value means a source was never read.
+                unreachable = c.contains(.lastSuccessfulCheck)
+                    ? Unreachable(since: try? c.decodeIfPresent(Date.self, forKey: .lastSuccessfulCheck)) : nil
+            }
+            init(id: String, igdbId: Int? = nil, name: String? = nil, updatedAt: Date? = nil, patchSource: Bool? = nil, unreachable: Unreachable? = nil) {
+                self.id = id; self.igdbId = igdbId; self.name = name; self.updatedAt = updatedAt
+                self.patchSource = patchSource; self.unreachable = unreachable
+            }
         }
+        struct Unreachable: Equatable, Sendable { var since: Date? }
         var updatedAt: Date
         var games: [Game]
     }
@@ -102,6 +123,22 @@ extension AppModel {
         if gameReleases[gameID] != nil { return true }
         guard feedIndexGames != nil else { return true }
         return entry != nil
+    }
+
+    /// Honest-miss state 3: the feed says one of this game's sources could not be read last time, so what shows may be behind.
+    func feedUnreachable(_ gameID: String) -> FeedClient.Unreachable? {
+        let igdb = game(gameID)?.igdbID
+        return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.unreachable
+    }
+
+    /// The one time line a screen shows for this game (spec precedence: unreachable first, then Checked).
+    func timeLine(_ gameID: String, now: Date = .now) -> String {
+        if let u = feedUnreachable(gameID) { return HonestMiss.unreachableLine(since: u.since) }
+        return Self.checkedSentence(lastChecked, now: now)
+    }
+    func timeLineSpoken(_ gameID: String, now: Date = .now) -> String {
+        if let u = feedUnreachable(gameID) { return HonestMiss.unreachableLine(since: u.since, spoken: true) }
+        return Self.checkedSentenceSpoken(lastChecked, now: now)
     }
 
     /// The name to show for a game: the catalogue's, else the feed index's (a game the app does not know, such as one the
