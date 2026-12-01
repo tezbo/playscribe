@@ -21,3 +21,25 @@ extension View {
         }
     }
 }
+
+/// Tabletop's lower-half control: the number as the console shows it, and a Copy button of at least 44 pt.
+struct CopyVersionButton: View {
+    var version: String
+    @State private var copied = false
+    var body: some View {
+        Button {
+            UIPasteboard.general.string = version
+            copied = true
+        } label: {
+            Label(copied ? "Copied" : "Copy PS5 version", systemImage: copied ? "checkmark" : "doc.on.doc")
+                .font(PlayscribeFont.subheadline)
+                .foregroundStyle(PlayscribeRole.action)
+                .frame(minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .tappableFrame()
+        .accessibilityLabel("Copy PS5 version \(version)")
+        .accessibilityIdentifier("copyPS5Version")
+    }
+}

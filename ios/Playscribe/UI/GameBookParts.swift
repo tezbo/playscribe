@@ -879,6 +879,16 @@ struct TabletopUpdateState: View {
     var gameID: String
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            state
+            // The stage above is view only, so copying the PS5 number is here in the lower half (Terry: every pose).
+            if !model.isMissingSelection(gameID), let r = model.readerRelease(gameID), let v = r.copyablePS5Version {
+                CopyVersionButton(version: v)
+            }
+        }
+    }
+
+    @ViewBuilder private var state: some View {
         if model.isMissingSelection(gameID) {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
