@@ -11,35 +11,23 @@ extension Release {
 
 extension View {
     /// Long-press Copy and a VoiceOver action on an update's PS5 version, so it can be pasted or checked against the console.
-    @ViewBuilder func copyablePS5Version(_ r: Release) -> some View {
-        if let v = r.copyablePS5Version {
+    @ViewBuilder func copyablePS5Version(_ r: Release, model: AppModel) -> some View {
+        if r.copyablePS5Version != nil {
             self
-                .contextMenu { Button { UIPasteboard.general.string = v } label: { Label("Copy PS5 version", systemImage: "doc.on.doc") } }
-                .accessibilityAction(named: "Copy PS5 version") { UIPasteboard.general.string = v }
+                .contextMenu { Button { model.copyPS5Version(r) } label: { Label("Copy PS5 version", systemImage: "doc.on.doc") } }
+                .accessibilityAction(named: "Copy PS5 version") { model.copyPS5Version(r) }
         } else {
             self
         }
     }
 }
 
-/// Tabletop's lower-half control: the number as the console shows it, and a Copy button of at least 44 pt.
-struct CopyVersionButton: View {
-    var version: String
-    @State private var copied = false
-    var body: some View {
-        Button {
-            UIPasteboard.general.string = version
-            copied = true
-        } label: {
-            Label(copied ? "Copied" : "Copy PS5 version", systemImage: copied ? "checkmark" : "doc.on.doc")
-                .font(PlayscribeFont.subheadline)
-                .foregroundStyle(PlayscribeRole.action)
-                .frame(minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .tappableFrame()
-        .accessibilityLabel("Copy PS5 version \(version)")
-        .accessibilityIdentifier("copyPS5Version")
+extension AppModel {
+    /// Copies the update's PS5 number, then says so (toast; VoiceOver reads the toast text). One path for the More item, the
+    /// long-press and the VoiceOver action. Never a PC number: `copyablePS5Version` reads the PS5 row only.
+    func copyPS5Version(_ r: Release) {
+        guard let v = r.copyablePS5Version else { return }
+        UIPasteboard.general.string = v
+        show(Toast(text: "Copied \(v)"))
     }
 }

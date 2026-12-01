@@ -306,7 +306,7 @@ struct ReleasePage: View {
             .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
             .accessibilityIdentifier("ps5Status")
             // Copy the console's own number to paste or check against a PS5: long-press (or the VoiceOver action) on the status block.
-            .copyablePS5Version(r)
+            .copyablePS5Version(r, model: model)
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
                 Text(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -879,16 +879,6 @@ struct TabletopUpdateState: View {
     var gameID: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            state
-            // The stage above is view only, so copying the PS5 number is here in the lower half (Terry: every pose).
-            if !model.isMissingSelection(gameID), let r = model.readerRelease(gameID), let v = r.copyablePS5Version {
-                CopyVersionButton(version: v)
-            }
-        }
-    }
-
-    @ViewBuilder private var state: some View {
         if model.isMissingSelection(gameID) {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {

@@ -10,9 +10,10 @@ struct CopyPS5VersionTests {
     }
 
     @Test func theUpdatePageStatusBlockOffersCopy() throws {
-        #expect(try source("GameBookParts.swift").contains(".copyablePS5Version(r)"))
+        #expect(try source("GameBookParts.swift").contains(".copyablePS5Version(r, model: model)"))
+        #expect(try source("Actions.swift").contains("id: \"copyversion\", title: \"Copy PS5 version\""))
         let helper = try source("CopyPS5Version.swift")
         #expect(helper.contains("Copy PS5 version"))
-        #expect(helper.contains("UIPasteboard.general.string = v"))
+        #expect(helper.contains("Copied \\(v)"))
     }
 }
