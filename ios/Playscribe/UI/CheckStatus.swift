@@ -22,6 +22,30 @@ extension AppModel {
     /// "3 Nov, 14:20"
     static func checkedStamp(_ d: Date) -> String { "\(d.localDayMonth), \(d.formatted(date: .omitted, time: .shortened))" }
 
+    /// Honest-miss state 4: "12 min ago", "3 h ago" under 24 h, else a day and month ("28 Nov"). Local time. Plain facts, no promises.
+    static func checkedAgo(_ d: Date, now: Date = .now) -> String {
+        let s = max(0, now.timeIntervalSince(d))
+        if s < 60 { return "just now" }
+        if s < 3600 { return "\(Int(s / 60)) min ago" }
+        if s < 86_400 { return "\(Int(s / 3600)) h ago" }
+        return d.localShortDay   // "22 Oct 2026": the list's own form, so no screen mixes two (Iris)
+    }
+
+    /// What VoiceOver reads: "12 minutes ago", "3 hours ago", "22 October 2026".
+    static func checkedAgoSpoken(_ d: Date, now: Date = .now) -> String {
+        let s = max(0, now.timeIntervalSince(d))
+        func n(_ v: Int, _ unit: String) -> String { "\(v) \(unit)\(v == 1 ? "" : "s") ago" }
+        if s < 60 { return "just now" }
+        if s < 3600 { return n(Int(s / 60), "minute") }
+        if s < 86_400 { return n(Int(s / 3600), "hour") }
+        return d.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB")).day().month(.wide).year())
+    }
+
+    static func checkedSentenceSpoken(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgoSpoken(d, now: now))." }
+
+    /// "Checked 12 min ago." or "Checked 28 Nov." (spec: every game page and update page shows it, always).
+    static func checkedSentence(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgo(d, now: now))." }
+
     /// Retry: check again and say the result aloud, since the line changes silently (a11y pass).
     func retryCheck() async {
         await refreshFeed()

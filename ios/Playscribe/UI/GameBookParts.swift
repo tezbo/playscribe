@@ -44,6 +44,9 @@ struct PageView: View {
                                 }
                             }
                             .pageTurn(key: r.id)
+                        } else if model.isMissingSelection(gameID) {
+                            // The stage above the fold is view only: Tabletop shows this in the lower half instead.
+                            if !viewOnly { MissingUpdateView(gameID: gameID) }
                         } else if let g = model.game(gameID) {
                             NoNotesPage(game: g)
                         }
@@ -299,6 +302,12 @@ struct ReleasePage: View {
             .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
             .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
             .accessibilityIdentifier("ps5Status")
+            // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
+            if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
+                Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(AppModel.checkedSentenceSpoken(model.lastChecked))
+                    .accessibilityIdentifier("checkedLine")
+            }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             ForYouCard(release: r)
@@ -741,7 +750,22 @@ struct ContentsView: View {
     /// polish-pose-change-scroll-anchor: the update list's place (a row and the distance into it), shared with the one-column page.
     @State private var marks = ReadingPlace.Marks()
     @State private var insetTop: CGFloat = 0
+    @State private var liveOffset: CGFloat = 0
     var gameID: String
+
+    /// polish-pose-change-scroll-anchor (Jun, beta 7: unfolding to Tabletop landed the list at the top of the page): the update list
+    /// comes back at the row and the distance into it that the one-column page saved, the way GamePageColumn restores it.
+    private func restoreList() {
+        guard model.section(gameID) == .updates, duo.pose == .tabletop,
+              let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(150))
+            position.scrollTo(id: place.id, anchor: .top)
+            try? await Task.sleep(for: .milliseconds(250))
+            let now = marks.tops[place.id] ?? 0
+            position.scrollTo(y: liveOffset + now - (insetTop + 1) + CGFloat(place.within))
+        }
+    }
 
     private var leading: CGFloat { duo.hingeInset(16, facingHinge: pageOnLeft) }
     private var trailing: CGFloat { duo.hingeInset(16, facingHinge: !pageOnLeft) + railWidth }
@@ -802,7 +826,10 @@ struct ContentsView: View {
             .scrollPosition($position)
             .environment(\.readingMarks, marks)
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
-            // Saved here, restored in the one-column poses; Book and Tabletop do not yet scroll to it (card follow-up).
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
+            .onAppear(perform: restoreList)
+            .onChange(of: duo.pose) { restoreList() }
+            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
@@ -846,6 +873,22 @@ struct ContentsHead: View {
     var body: some View {
         let game = model.game(gameID)
         VStack(alignment: .leading, spacing: 14) {
+            // Tabletop: the stage above is view only, so the state of the update it shows (E-3, or no notes with Checked) is the
+            // lower half's first line, above the game title (Iris, #718).
+            if duo.pose == .tabletop {
+                if model.isMissingSelection(gameID) {
+                    MissingUpdateView(gameID: gameID)
+                } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(HonestMiss.pageNoNotes)
+                        Text(AppModel.checkedSentence(model.lastChecked))
+                    }
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(HonestMiss.pageNoNotes) \(AppModel.checkedSentenceSpoken(model.lastChecked))")
+                    .accessibilityIdentifier("noPatchNotes")
+                }
+            }
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     // r060 day-one (Iris): in Tabletop the install line is the lower half's first line, above the game title,
@@ -1060,12 +1103,31 @@ struct ReleaseTimeline: View {
                 // is nothing (untracked: "We don't track this game's updates yet."; tracked: "No updates yet." and Checked).
                 if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID).padding(.top, 2) }
             }
+            // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).
+            if let line = HonestMiss.pcOnlyLine(model.releases(gameID)) {
+                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 8)
+                    .accessibilityLabel(HonestMiss.pcOnlyLine(model.releases(gameID), spoken: true) ?? line)
+                    .accessibilityIdentifier("pcOnlyLine")
+            }
             // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
             // keep the selected row filled, beside the page that shows it.
             let first = (ps5.first ?? pc.first)?.id
-            ForEach(ps5) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
+            ForEach(ps5) { r in
+                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
+                // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
+                if r.id == ps5.first?.id { checkedLine }
+            }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
         }
+    }
+
+    private var checkedLine: some View {
+        Text(AppModel.checkedSentence(model.lastChecked)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+            .padding(.horizontal, 10).padding(.bottom, 6)
+            .accessibilityLabel(AppModel.checkedSentenceSpoken(model.lastChecked))
+            .accessibilityIdentifier("checkedLine")
     }
 
     private func row(_ r: Release, selected: Bool, divided: Bool) -> some View {
@@ -1267,6 +1329,9 @@ struct ReleaseDetailView: View {
                 PageArtBand(gameID: gameID)
                 if let r = model.release(gameID, releaseID) {
                     ReleasePage(release: r).padding(.horizontal, 20)
+                } else {
+                    // An update the app can't find (a stale link, a share, a feed that dropped it) is never a blank page.
+                    MissingUpdateView(gameID: gameID).padding(.horizontal, 20)
                 }
             }
             .padding(.bottom, 24)
