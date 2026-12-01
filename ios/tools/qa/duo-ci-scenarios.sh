@@ -682,6 +682,14 @@ p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 ver
   fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731c book-more
   echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
+p731d-ax5) # #731 AX5: scroll the Closed update page to the PS5 version line so the copy glyph is in the still; then tap it and snap the toast four times
+  ex="-UIPreferredContentSizeCategoryName $AX5"; R=release/dawnwalker/dawnwalker@1.2
+  for o in "" "-qaOrientation landscape"; do
+    t=$(echo "${o:-portrait}" | tr -cd 'a-z'); fold 0 portrait; launch -qaRoute $R $ex $o; sleep 6
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap p731d $t-scrolled
+    echo "tap glyph: $(sim-use tap --id copyPS5Version --device "$UDID" 2>&1 | head -1)"
+    for k in 1 2 3 4; do snap p731d $t-toast-$k; done
+  done ;;
 ps4row) # #678 (Max): year on every update row; "PS4 update, plays on PS5" said once on the row and the page (needs app_ref = claude/copy-year-ps4)
   for pose in "" "-qaOrientation landscape" "-UIPreferredContentSizeCategoryName $AX5"; do
     t=$(echo "${pose:-std}" | tr -cd 'a-zA-Z0-9' | cut -c1-12)
