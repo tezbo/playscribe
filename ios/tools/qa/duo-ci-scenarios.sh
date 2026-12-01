@@ -682,6 +682,12 @@ p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 ver
   fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731c book-more
   echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
+p731e) # #731 control (Max): the existing "Spoilers shown" toast, same capture method as the Copied toast
+  fold 0 portrait; launch -qaRoute spoiler-demo; sleep 6; snap p731e before
+  echo "tap spoiler: $(sim-use tap --label "Story spoilers hidden" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731e toast-a; sleep 1; snap p731e toast-b
+  R=release/dawnwalker/dawnwalker@1.2
+  fold 0 portrait; launch -qaRoute $R; sleep 6
+  echo "tap glyph: $(sim-use tap --id copyPS5Version --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731e copied-a; sleep 1; snap p731e copied-b ;;
 p731d-ax5) # #731 AX5: scroll the Closed update page to the PS5 version line so the copy glyph is in the still; then tap it and snap the toast four times
   ex="-UIPreferredContentSizeCategoryName $AX5"; R=release/dawnwalker/dawnwalker@1.2
   for o in "" "-qaOrientation landscape"; do
