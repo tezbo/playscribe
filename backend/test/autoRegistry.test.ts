@@ -109,3 +109,22 @@ test('auto games: polled in a slice, published only once they have a release, ne
   assert.equal((await runIngest(deps, { autoSlice: 5, hot: true })).auto, undefined)
   assert.equal((await runIngest(deps, { autoSlice: 5, force: true, autoBudgetMs: -1 })).autoStopped, true)
 })
+
+test('a game that joins the hand registry takes its IGDB id over from the auto row that held it', async () => {
+  const db = openDb(':memory:')
+  // The auto row came first, under the IGDB id the hand game now carries (Feed run 46516057479).
+  const dawnIgdb = (await import('../src/registry.ts')).registry.games['dawnwalker']!.igdbId!
+  store.upsertAutoGame(db, { id: `blood-of-dawnwalker-${dawnIgdb}`, name: 'The Blood of Dawnwalker', igdbId: dawnIgdb, steamAppId: 999 })
+  const logs: string[] = []
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null, log: (m: string) => logs.push(m) })
+  assert.equal(store.getGameRow(db, 'dawnwalker')!.igdb_id, dawnIgdb)
+  const old = store.getGameRow(db, `blood-of-dawnwalker-${dawnIgdb}`)!
+  assert.equal(old.auto, 2)
+  assert.equal(old.igdb_id, null)
+  assert.ok(logs.some((l) => l.includes(`took IGDB ${dawnIgdb} over`)))
+  // A second run is quiet, and a hand row never gives its id away.
+  logs.length = 0
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null, log: (m: string) => logs.push(m) })
+  assert.equal(logs.length, 0)
+  assert.equal(store.releaseIgdbIdFromAuto(db, dawnIgdb, 'someone-else'), 0)
+})
