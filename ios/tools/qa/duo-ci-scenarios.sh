@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tour darkbar libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tour darkbar darkbarlive libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -184,6 +184,20 @@ darkbar) # bug-library-dark-top-bar (Terry, beta 7): scrolling the Library in da
     launch -qaRoute library/playing -qaAppearance $ap; fold 90 portrait; sim-use swipe --from 335,880 --to 335,700 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 5-tabletop-$n-scrolled
     launch -qaRoute library/playing -qaAppearance $ap; fold 110 landscape-left; sim-use swipe --from 700,500 --to 700,300 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 6-book-$n-scrolled
     launch -qaRoute library/playing -qaAppearance $ap; fold 180 portrait; sim-use swipe --from 233,700 --to 233,400 --device "$UDID" >/dev/null 2>&1; sleep 2; snap darkbar 7-openportrait-$n-scrolled
+  done
+  xcrun simctl ui "$UDID" appearance light >/dev/null 2>&1 ;;
+darkbarlive) # bug-library-dark-top-bar: the phone's appearance changes while the app is running (the nav bar's solid fill may keep the colour it had).
+  # Launch with the phone light and the app on System, scroll, flip the phone to dark, scroll again; then the reverse; then Settings > Appearance is not reachable here.
+  for cfg in light:dark dark:light; do a=${cfg%%:*}; b=${cfg#*:}
+    xcrun simctl ui "$UDID" appearance $a >/dev/null 2>&1
+    launch -qaRoute library/playing -qaAppearance system
+    for k in 1 2; do sim-use swipe --from 233,560 --to 233,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done; snap darkbarlive 1-$a-scrolled
+    xcrun simctl ui "$UDID" appearance $b >/dev/null 2>&1; sleep 3; snap darkbarlive 2-flipped-to-$b-same-scroll
+    sim-use swipe --from 233,300 --to 233,500 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap darkbarlive 3-flipped-to-$b-scrolled-back
+    sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap darkbarlive 4-flipped-to-$b-scrolled-again
+    # a game and back
+    sim-use tap --x 100 --y 300 --device "$UDID" >/dev/null 2>&1; sleep 3; snap darkbarlive 5-flipped-to-$b-game
+    sim-use tap --label "Back to Library" --device "$UDID" >/dev/null 2>&1; sleep 3; snap darkbarlive 6-flipped-to-$b-after-back
   done
   xcrun simctl ui "$UDID" appearance light >/dev/null 2>&1 ;;
 switchax) # bug-playing-upcoming-switch-ax5-small: switch + filter chips, each state, light and dark; Closed landscape AX5; Tabletop AX5
