@@ -32,6 +32,8 @@ struct PageView: View {
                 // the same key art a second time, its logo cut off).
                 // Book: the Contents page already opens with this art (ContentsView), so the reading page does not repeat it (Terry, 1 Dec).
                 if duo.pose != .book, !(viewOnly && chapter == .gallery && !model.gallery(gameID).isEmpty) { PageArtBand(gameID: gameID) }
+                // With no band above it, the reading page's first line keeps clear of the top edge (Iris, #724).
+                if duo.pose == .book { Color.clear.frame(height: 12).accessibilityHidden(true) }
                 StaleHint()
                 Group {
                     switch chapter {

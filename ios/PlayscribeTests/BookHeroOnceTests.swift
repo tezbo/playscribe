@@ -15,5 +15,6 @@ struct BookHeroOnceTests {
         let s = try source("GameBookParts.swift")
         #expect(s.contains("if duo.pose != .book, !(viewOnly && chapter == .gallery"), "PageView's band is skipped in Book")
         #expect(s.contains("if duo.pose == .book { PageArtBand(gameID: gameID) }"), "the Contents page keeps its band in Book")
+        #expect(s.contains("if duo.pose == .book { Color.clear.frame(height: 12)"), "the reading page keeps a top margin without the band")
     }
 }
