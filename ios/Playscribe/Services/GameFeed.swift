@@ -127,6 +127,7 @@ extension AppModel {
 
     /// Honest-miss state 3: the feed says one of this game's sources could not be read last time, so what shows may be behind.
     func feedUnreachable(_ gameID: String) -> FeedClient.Unreachable? {
+        if let q = qaUnreachable[gameID] { return q }
         let igdb = game(gameID)?.igdbID
         return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.unreachable
     }

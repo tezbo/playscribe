@@ -372,6 +372,8 @@ final class AppModel {
     var qaLaunchOnly = false
     /// QA (route `no-notes/<game>/untracked`): the feed is treated as not tracking any game, for the untracked line.
     var qaUntracked = false
+    /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
+    var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
     var qaLongText = false
     /// QA: the newest On PS5 update of the first `qaUpdateCount` different games are the only unread ones. Chosen
@@ -1384,6 +1386,12 @@ final class AppModel {
             tick()   // releases() hides anything arriving after the model's clock
             if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
+        // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
+        // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": "…updates yet."). `/page` opens the game's page.
+        case "unreachable" where parts.count >= 1:
+            qaUnreachable[parts[0]] = .init(since: parts.contains("never") ? nil : Date.now.addingTimeInterval(-2 * 86_400))
+            openGame(parts[0], chapter: .updates)
+            tick()
         // QA (INTERNAL, bug-089): "missing-update/<game>" leaves the game's update page open on a release that isn't there, as a
         // relaunch does when the feed has dropped the release: Loading update after 0.5 s, then "Can’t load updates" with Retry.
         case "missing-update" where parts.count == 1:
