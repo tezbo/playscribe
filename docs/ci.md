@@ -46,3 +46,6 @@ Per PR run, the `unit` job time was a median 9.4 min before #355 and 8.7 min aft
 `.github/workflows/relay-check.yml` runs `relay/test/worker.test.mjs` on `claude/*` pushes that touch `relay/**`, because the
 iOS checks and Precheck only watch `ios/**`. Like Precheck it always finishes green (no failure email): read RELAY PASS or
 RELAY FAIL in the `verdict` job name, or the `relay-tests` commit status. Open or merge a relay PR only on RELAY PASS.
+
+## Sign gate (QA and design signs, enforced by GitHub)
+`.github/workflows/sign-gate.yml` sets the commit status `signs` on every PR into main. It is `success` only when a comment on the PR names the PR's **current head SHA** (full or first 7+ characters) on its own line as `QA-SIGN <sha>` (Quinn), and, if the PR changes app UI (`ios/Playscribe/`, `ios/Shared/`, `ios/PlayscribeWidget/`, `site/`, `brand/`), also `DESIGN-SIGN <sha>` (Iris). Backend-only PRs need only the QA sign. When the head moves, the old signs stop counting and the status goes back to pending. Signers keep writing their usual sign comment (what they opened, conditions); the one `QA-SIGN`/`DESIGN-SIGN` line is what GitHub reads. A ruleset on main requires `signs` and blocks direct pushes and force pushes to main. Limit: every agent acts as Terry's GitHub account, so GitHub proves a sign was posted for that exact SHA, not which agent typed it.
