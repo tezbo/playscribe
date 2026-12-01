@@ -684,7 +684,7 @@ p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 ver
   echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
 p731e) # #731 control (Max): the existing "Spoilers shown" toast, same capture method as the Copied toast
   fold 0 portrait; launch -qaRoute spoiler-demo; sleep 6; snap p731e before
-  echo "tap spoiler: $(sim-use tap --label "Story spoilers hidden" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731e toast-a; sleep 1; snap p731e toast-b
+  echo "tap spoiler: $(sim-use tap --label "Story spoilers hidden, Show" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731e toast-a; sleep 1; snap p731e toast-b
   R=release/dawnwalker/dawnwalker@1.2
   fold 0 portrait; launch -qaRoute $R; sleep 6
   echo "tap glyph: $(sim-use tap --id copyPS5Version --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731e copied-a; sleep 1; snap p731e copied-b ;;
