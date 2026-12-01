@@ -298,15 +298,39 @@ struct ReleasePage: View {
                 }
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
-                if let v = status.version { Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary) }
+            // Closed's update page is a pushed page with no More: the copy glyph sits inline at the end of the version line, beside the
+            // number it copies (Iris, #731). Other poses carry Copy PS5 version in More.
+            if duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                        .accessibilityIdentifier("ps5Status")
+                    if let v = status.version {
+                        Button { model.copyPS5Version(r) } label: {
+                            (Text(v.keepingVersionsTogether).foregroundStyle(PlayscribeRole.textSecondary)
+                                + Text("\u{00A0}") + Text(Image(systemName: "doc.on.doc")).foregroundStyle(PlayscribeRole.action))
+                                .font(PlayscribeFont.subheadline).monospacedDigit()
+                                .multilineTextAlignment(.leading)
+                                .frame(minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .tappableFrame()
+                        .accessibilityLabel("Copy PS5 version \(r.copyablePS5Version ?? "")")
+                        .accessibilityIdentifier("copyPS5Version")
+                    }
+                }
+                .copyablePS5Version(r, model: model)
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                    if let v = status.version { Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary) }
+                }
+                .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
+                .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
+                .accessibilityIdentifier("ps5Status")
+                // Copy the console's own number to paste or check against a PS5: long-press (or the VoiceOver action) on the status block.
+                .copyablePS5Version(r, model: model)
             }
-            .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
-            .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
-            .accessibilityIdentifier("ps5Status")
-            // Copy the console's own number to paste or check against a PS5: long-press (or the VoiceOver action) on the status block.
-            .copyablePS5Version(r, model: model)
             // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
             if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
                 Text(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)

@@ -16,4 +16,12 @@ struct CopyPS5VersionTests {
         #expect(helper.contains("Copy PS5 version"))
         #expect(helper.contains("Copied \\(v)"))
     }
+
+    /// Closed's update page has no More, so the copy glyph sits inline at the end of the version line (Iris, #731).
+    @Test func closedUpdatePageHasAnInlineCopyGlyphOnTheVersionLine() throws {
+        let page = try source("GameBookParts.swift")
+        #expect(page.contains("duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil"))
+        #expect(page.contains(".accessibilityIdentifier(\"copyPS5Version\")"))
+        #expect(page.contains("Image(systemName: \"doc.on.doc\")"))
+    }
 }
