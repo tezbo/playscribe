@@ -885,6 +885,13 @@ struct TabletopUpdateState: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(HonestMiss.pageNoNotes) \(model.timeLineSpoken(gameID))")
             .accessibilityIdentifier("noPatchNotes")
+        } else if !model.ps5Releases(gameID).isEmpty {
+            // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
+            // own line under its newest row is not drawn there (one time line per screen).
+            Text(model.timeLine(gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(model.timeLineSpoken(gameID))
+                .accessibilityIdentifier("checkedLine")
         }
     }
 }
@@ -1126,7 +1133,7 @@ struct ReleaseTimeline: View {
             ForEach(ps5) { r in
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
-                if r.id == ps5.first?.id { checkedLine }
+                if r.id == ps5.first?.id, duo.pose != .tabletop { checkedLine }
             }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
         }
