@@ -699,6 +699,10 @@ soa-real1) # #732 real add, probe: the Add sheet, type PuckOFF, dump the tree so
   launch -qaRoute add/keyboard; sleep 3; snap soareal 1-add-sheet
   echo "sim-use help: $(sim-use --help 2>&1 | tr '\n' ' ' | cut -c1-600)"
   echo "type: $(sim-use type "PuckOFF" --device "$UDID" 2>&1 | head -2)"; sleep 4; snap soareal 2-typed ;;
+soa3b) # #732 deck card at AX5 after the add toast has gone (needs app_ref = claude/source-on-add-app)
+  ex="-UIPreferredContentSizeCategoryName $AX5"
+  for st in nothing failed; do launch -qaRoute source-on-add/dawnwalker/$st/library $ex; sleep 6; snap soa3b $st-library-top-clean; done
+  launch -qaRoute source-on-add/dawnwalker/failed/library -qaOrientation landscape $ex; sleep 6; snap soa3b failed-library-landscape-clean ;;
 soa3-std|soa3-ax5) # #732 Library: the tile caption while searching (scrolled), the deck card on the no-release hero, and the no-notes/dawnwalker control (needs app_ref = claude/source-on-add-app at 4858ed93 or later)
   case "$s" in soa3-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
   for st in searching searching15 nothing failed; do
