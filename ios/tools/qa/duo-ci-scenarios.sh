@@ -699,6 +699,19 @@ soa-real1) # #732 real add, probe: the Add sheet, type PuckOFF, dump the tree so
   launch -qaRoute add/keyboard; sleep 3; snap soareal 1-add-sheet
   echo "sim-use help: $(sim-use --help 2>&1 | tr '\n' ' ' | cut -c1-600)"
   echo "type: $(sim-use type "PuckOFF" --device "$UDID" 2>&1 | head -2)"; sleep 4; snap soareal 2-typed ;;
+alerts736) # #736 Settings "Turn on alerts" row, alerts not yet asked: Closed portrait std + AX3, Open landscape std, light and dark (app_ref = claude/settings-alerts-affordance)
+  for ap in light dark; do
+    for size in large accessibility-large; do
+      xcrun simctl ui "$UDID" content_size $size
+      launch -qaRoute settings -qaAppearance $ap; snap a736 closed-$ap-${size%%-*}
+      for i in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -qi 'turn on alerts' && break; sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done; snap a736 closed-$ap-${size%%-*}-row
+    done
+    xcrun simctl ui "$UDID" content_size large
+    launch -qaRoute settings -qaAppearance $ap; fold 180 landscape-left; sleep 4; snap a736 open-landscape-$ap
+    for i in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -qi 'turn on alerts' && break; sim-use swipe --from 700,560 --to 700,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done; snap a736 open-landscape-$ap-row
+    fold 0 portrait
+  done
+  xcrun simctl ui "$UDID" content_size large ;;
 soa3b) # #732 deck card at AX5 after the add toast has gone (needs app_ref = claude/source-on-add-app)
   ex="-UIPreferredContentSizeCategoryName $AX5"
   for st in nothing failed; do launch -qaRoute source-on-add/dawnwalker/$st/library $ex; sleep 6; snap soa3b $st-library-top-clean; done
