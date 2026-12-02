@@ -91,29 +91,20 @@ struct UpdateRowTextTests {
         #expect(UpdateRowText(release(name: "P", headline: nil, ps4: true)).status == "Out on PS5")
     }
 
-    /// copy-update-list-year-and-reported (Ezra, 2 Dec): "Reported on PS5" is explained in place by one line, "Out on PS5" gets none,
-    /// and a PS4 patch that plays on PS5 already says what it is. The row, the update page and VoiceOver use the same words.
-    @Test("'Reported on PS5' carries 'Not confirmed by the publisher yet.'; 'Out on PS5' carries nothing")
-    func reportedNote() {
-        let reported = release(name: "Patch 2", headline: nil, verification: .reported)
-        let t = UpdateRowText(reported)
-        #expect(t.statusNote == "Not confirmed by the publisher yet.")
-        #expect(UpdateRowLabel.spoken(t, unread: false, release: reported).hasSuffix("Reported on PS5, Not confirmed by the publisher yet."))
-        #expect(PS5StatusLines(reported).spoken == "Reported on PS5. Not confirmed by the publisher yet.")
-        #expect(UpdateRowText(release(name: "P", headline: nil)).statusNote == nil)
-        #expect(PS5StatusLines(release(name: "P", headline: nil)).note == nil)
-        #expect(UpdateRowText(release(name: "P", headline: nil, verification: .reported, ps4: true)).statusNote == nil)
-        #expect(UpdateRowText(release(name: "P", headline: nil, ps5: .announced)).statusNote == nil)
-        // An update out on PS5 whose number came from the PS5 build list says "Reported as 01.006.000 on PS5" on its page, so the
-        // page explains it with the same line; its list row stays "Out on PS5" with no extra line.
+    /// copy-update-list-year-and-reported (Ezra, 2 Dec): a PS5 number from the PS5 build list reads "Reported as 01.006.000 on PS5"
+    /// on the update page, explained by "Version number not confirmed by the publisher."; the update's list row stays "Out on PS5".
+    @Test("A build-list number carries 'Version number not confirmed by the publisher.'; nothing else does")
+    func reportedVersionNote() {
         var build = release(name: "P", headline: nil)
         if let i = build.platforms.firstIndex(where: { $0.platform == .ps5 }) {
             build.platforms[i].version = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: .now)
         }
-        #expect(PS5StatusLines(build).note == "Not confirmed by the publisher yet.")
-        #expect(PS5StatusLines(build).spoken == "Out on PS5. Reported as 01.006.000 on PS5. Not confirmed by the publisher yet.")
-        #expect(UpdateRowText(build).statusNote == nil)
+        #expect(PS5StatusLines(build).note == "Version number not confirmed by the publisher.")
+        #expect(PS5StatusLines(build).spoken == "Out on PS5. Reported as 01.006.000 on PS5. Version number not confirmed by the publisher.")
+        #expect(UpdateRowText(build).status == "Out on PS5")
         #expect(PS5StatusLines(release(name: "P", headline: nil, version: "01.004.000")).note == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil)).note == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil, verification: .reported)).note == nil)
     }
 
     /// bug-078: where a headline shows, it is the feed's own words or nothing. The app never invents a filler such as

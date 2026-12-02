@@ -6,20 +6,15 @@ struct PS5StatusLines: Equatable {
     var primary: String
     /// Only for a live update, only when the PS5 row carries the console's own number. Never a PC number.
     var version: String?
-    /// "Reported on PS5" explained in place (Ezra, copy-update-list-year-and-reported): one plain line, no source names, no promise.
+    /// A build-list number explained in place (Ezra, copy-update-list-year-and-reported): the update is out on PS5, only its
+    /// number is unconfirmed. One plain line, no source names, no promise.
     var note: String?
 
-    static let reportedNote = "Not confirmed by the publisher yet."
+    static let reportedVersionNote = "Version number not confirmed by the publisher."
 
-    /// The note under a "Reported on PS5" status alone (the update list row, the Details status): "Out on PS5" gets none there.
-    static func statusNote(_ r: Release) -> String? { r.ps5State == .reported && !r.isPS4PlayingOnPS5 ? reportedNote : nil }
-
-    /// The note wherever "Reported" shows: a reported update (the list hides those today, except PS4 patches, which already say
-    /// what they are), and an update out on PS5 whose number came from the PS5 build list ("Reported as 01.006.000 on PS5").
+    /// The note under "Reported as 01.006.000 on PS5"; nil for every other status, an official number, or no number.
     static func note(_ r: Release) -> String? {
-        if let n = statusNote(r) { return n }
-        if r.ps5State == .onPS5, isReportedBuild(r), r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false { return reportedNote }
-        return nil
+        r.ps5State == .onPS5 && isReportedBuild(r) && r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false ? reportedVersionNote : nil
     }
 
     /// Both lines in one VoiceOver element.
