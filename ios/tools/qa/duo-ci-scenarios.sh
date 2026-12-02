@@ -512,14 +512,14 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
-reported744) # copy-update-list-year-and-reported: "Reported on PS5" with "Not confirmed by the publisher yet." on the update page (Closed
+reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS5" with "Not confirmed by the publisher yet." on the update page (Closed
   # portrait and landscape, std and AX5, dark), the game page row, and the Tabletop stage
-  launch -qaRoute ps5-state/dawnwalker/reported; sleep 6; snap reported744 1-update-portrait
-  launch -qaRoute ps5-state/dawnwalker/reported -qaOrientation landscape; sleep 6; snap reported744 2-update-landscape
-  launch -qaRoute ps5-state/dawnwalker/reported -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap reported744 3-update-portrait-ax5
-  launch -qaRoute ps5-state/dawnwalker/reported -qaAppearance dark; sleep 6; snap reported744 4-update-portrait-dark
+  launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; snap reported744 1-update-portrait
+  launch -qaRoute ps5-state/dawnwalker/live-reported -qaOrientation landscape; sleep 6; snap reported744 2-update-landscape
+  launch -qaRoute ps5-state/dawnwalker/live-reported -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap reported744 3-update-portrait-ax5
+  launch -qaRoute ps5-state/dawnwalker/live-reported -qaAppearance dark; sleep 6; snap reported744 4-update-portrait-dark
   launch -qaRoute gamepage/dawnwalker; sleep 6; snap reported744 5-gamepage-row
-  launch -qaRoute ps5-state/dawnwalker/reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
+  launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait

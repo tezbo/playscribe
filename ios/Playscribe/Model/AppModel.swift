@@ -1437,7 +1437,7 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
-        // QA (INTERNAL, 0.5.6 Card B): "ps5-state/<game>/<live|live-version|live-reported|reported|announced|not-planned|none>" opens a simulated update in
+        // QA (INTERNAL, 0.5.6 Card B): "ps5-state/<game>/<live|live-version|live-reported|announced|not-planned|none>" opens a simulated update in
         // that PS5 state, so every status wording can be shot without the network. live-version carries a PS5 number (01.004.000)
         // and a PC number is on the page's PC row (never shown as PS5's). The name is neutral so no PC number reads as PS5's.
         // "none" (no PS5 row) is `.pending`, which `releases()` hides, so no page opens: that wording is unit-tested only.
@@ -1454,12 +1454,6 @@ final class AppModel {
             case "live-reported":
                 let build = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: now)
                 platforms.append(PlatformRelease(platform: .ps5, status: .live, version: build, liveAt: liveAt, verification: .official))
-            // A PS5 update reported, not confirmed: "Reported on PS5" with "Not confirmed by the publisher yet." under it.
-            // No PC row: a release live elsewhere counts as Out on PS5 (Release.ps5State), so a reported one stands alone.
-            case "reported":
-                platforms.removeAll()
-                let reportedAt = Field(value: now, verification: .reported, sourceID: "simulated", checkedAt: now)
-                platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: reportedAt, verification: .reported))
             case "announced": platforms.append(PlatformRelease(platform: .ps5, status: .announced, verification: .official))
             case "not-planned": platforms.append(PlatformRelease(platform: .ps5, status: .notPlanned, verification: .official))
             default: break

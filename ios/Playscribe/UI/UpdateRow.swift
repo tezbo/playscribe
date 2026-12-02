@@ -33,7 +33,7 @@ struct UpdateRowText: Equatable {
         date = day.shortDay
         spokenDate = day.spokenDay
         status = Self.status(r)
-        statusNote = PS5StatusLines.note(r)
+        statusNote = PS5StatusLines.statusNote(r)
         noNotes = HonestMiss.hasNoNotes(r)
     }
 

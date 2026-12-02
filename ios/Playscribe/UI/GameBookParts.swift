@@ -318,6 +318,7 @@ struct ReleasePage: View {
                         .accessibilityLabel("Copy PS5 version \(r.copyablePS5Version ?? "")")
                         .accessibilityIdentifier("copyPS5Version")
                     }
+                    if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 .copyablePS5Version(r, model: model)
             } else {

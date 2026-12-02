@@ -11,8 +11,16 @@ struct PS5StatusLines: Equatable {
 
     static let reportedNote = "Not confirmed by the publisher yet."
 
-    /// The note for a reported update; a PS4 patch that plays on PS5 already says what it is.
-    static func note(_ r: Release) -> String? { r.ps5State == .reported && !r.isPS4PlayingOnPS5 ? reportedNote : nil }
+    /// The note under a "Reported on PS5" status alone (the update list row, the Details status): "Out on PS5" gets none there.
+    static func statusNote(_ r: Release) -> String? { r.ps5State == .reported && !r.isPS4PlayingOnPS5 ? reportedNote : nil }
+
+    /// The note wherever "Reported" shows: a reported update (the list hides those today, except PS4 patches, which already say
+    /// what they are), and an update out on PS5 whose number came from the PS5 build list ("Reported as 01.006.000 on PS5").
+    static func note(_ r: Release) -> String? {
+        if let n = statusNote(r) { return n }
+        if r.ps5State == .onPS5, isReportedBuild(r), r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false { return reportedNote }
+        return nil
+    }
 
     /// Both lines in one VoiceOver element.
     /// The backend's source id for a build number read from the PS5 build list (backend/src/store.ts).
