@@ -1411,7 +1411,9 @@ final class AppModel {
             case "found": .found
             default: .searching
             }
-            sourceSearches[parts[0]] = SourceSearch(startedAt: .now.addingTimeInterval(parts[1] == "searching15" ? -15 : 0), phase: phase)
+            // "searching" holds at 0 s (the clock starts in the future, so the second line never shows however long the shot takes);
+            // "searching15" is 15 s in, past the 10 s the second line waits for.
+            sourceSearches[parts[0]] = SourceSearch(startedAt: .now.addingTimeInterval(parts[1] == "searching15" ? -15 : 3600), phase: phase)
             if !parts.contains("library") { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         // QA (INTERNAL, bug-089): "missing-update/<game>" leaves the game's update page open on a release that isn't there, as a
         // relaunch does when the feed has dropped the release: Loading update after 0.5 s, then "Can’t load updates" with Retry.
