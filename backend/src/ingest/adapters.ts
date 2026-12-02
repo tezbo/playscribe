@@ -1,5 +1,5 @@
 import { XMLParser } from 'fast-xml-parser'
-import { getJson, getText, type FetchFn } from '../http.ts'
+import { Blocked, getJson, getText, type FetchFn } from '../http.ts'
 import type { SourceDef } from '../registry.ts'
 import { steamAppIdOf } from '../registry.ts'
 import type { Post } from '../types.ts'
@@ -24,10 +24,19 @@ const steam = async (fetchFn: FetchFn, s: SourceDef, count: number, until?: stri
   const items: SteamNews['appnews']['newsitems'] = []
   let end: number | undefined
   for (let page = 0; page < (until ? 60 : 1); page++) {
-    const d = await getJson<SteamNews>(
-      fetchFn,
-      `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${appid}&count=${count}&maxlength=0&feeds=steam_community_announcements${end ? `&enddate=${end}` : ''}`,
-    )
+    let d: SteamNews
+    try {
+      d = await getJson<SteamNews>(
+        fetchFn,
+        `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${appid}&count=${count}&maxlength=0&feeds=steam_community_announcements${end ? `&enddate=${end}` : ''}`,
+      )
+    } catch (e) {
+      // Steam answers this API with 403 for an app that has no public news (a playtest or other non-game app), while the
+      // rest of Steam answers us. The store's own RSS says whether the app has any posts; an empty one is not a failing source.
+      if (!(e instanceof Blocked) || e.status !== 403) throw e
+      const rss = parseFeed(s.id, await getText(fetchFn, `https://store.steampowered.com/feeds/news/app/${appid}/`, { accept: 'application/rss+xml, application/xml' }))
+      return rss.map((p) => (looksLikePatch(p.title) && !isNewsOnlyTitle(p.title) ? p : { ...p, news: true }))
+    }
     const got = d.appnews.newsitems
     items.push(...got)
     const oldest = got.reduce((m, n) => Math.min(m, n.date), Infinity)

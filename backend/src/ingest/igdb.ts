@@ -4,6 +4,15 @@ import overrides from '../../scripts/ps5-date-overrides.json' with { type: 'json
 import { PS5_LAUNCH, earlyAccessOf, releaseDateOf, type Precision } from '../ps5-dates.ts'
 
 /** Bump when the rules that turn IGDB rows into a game's dates change: the pipeline then asks IGDB again once for every game. */
+/** The Steam app id in a store-page URL among a game's IGDB websites, if there is one. */
+export const steamAppIdFromWebsites = (websites: { url?: string }[] | undefined): number | null => {
+  for (const w of websites ?? []) {
+    const m = w.url?.match(/^https?:\/\/store\.steampowered\.com\/app\/(\d+)/i)
+    if (m) return Number(m[1])
+  }
+  return null
+}
+
 export const IGDB_REV = 2
 
 // IGDB, through a Twitch app token. Called only from the server: IGDB refuses browser calls and
@@ -96,7 +105,7 @@ export class Igdb {
     return this.ids
   }
 
-  private static FIELDS = 'fields name,slug,first_release_date,cover.image_id,platforms,release_dates.date,release_dates.platform,release_dates.status,release_dates.date_format,external_games.uid,external_games.external_game_source'
+  private static FIELDS = 'fields name,slug,first_release_date,cover.image_id,platforms,release_dates.date,release_dates.platform,release_dates.status,release_dates.date_format,external_games.uid,external_games.external_game_source,websites.url'
 
   private async toGame(g: any): Promise<IgdbGame> {
     const { steam, ps5, status, format, artwork } = await this.lookups()
@@ -106,7 +115,8 @@ export class Igdb {
     // labelled. A hand-set date in the overrides wins, as in the index.
     const access = (overrides as Record<string, { d?: string }>)[String(g.id)]?.d ? undefined : earlyAccessOf(g.release_dates, ps5, (i) => status.get(i!), PS5_LAUNCH, (i) => format.get(i!))
     const ahead = access && access.full > new Date().toISOString().slice(0, 10)
-    const steamUid = (g.external_games ?? []).find((e: any) => e.external_game_source === steam)?.uid
+    // IGDB's external-games link to Steam is missing for some games that still list the store page among their websites (PuckOFF: Reloaded).
+    const steamUid = (g.external_games ?? []).find((e: any) => e.external_game_source === steam)?.uid ?? steamAppIdFromWebsites(g.websites)
     return {
       igdbId: g.id,
       slug: g.slug,
