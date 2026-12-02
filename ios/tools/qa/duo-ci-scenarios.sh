@@ -692,9 +692,9 @@ soa-real2) # #732 real add of IGDB 416447 (PuckOFF: Reloaded) through the Add sh
   sim-use ui --device "$UDID" 2>/dev/null | grep -i "button" | head -30
   for pat in 'Add [0-9]|Add to|"Add' 'Done' 'Save'; do if sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Button.*($pat)"; then echo "tap $pat: $(tapBy "Button.*($pat)" && echo ok)"; break; fi; done
   echo "ADD TAPPED AT $(date -u +%H:%M:%S)Z"; sleep 5; snap soareal2 2-after-add
-  t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[a-z0-9-]*' | head -1); echo "tile: $t"
+  t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-igdb-[0-9]*' | head -1); echo "tile: $t"
   [ -n "$t" ] && { tapBy "$t"; sleep 3; }
-  for k in 0 1 2 3 4 5 6 7; do snap soareal2 3-page-$((k*20))s; echo "frame $k at $(date -u +%H:%M:%S)Z"; sleep 12; done ;;
+  for k in 0 1 2 3 4 5 6 7 8; do snap soareal2 3-page-$k; echo "frame $k at $(date -u +%H:%M:%S)Z"; sleep 12; done ;;
 soa-real1) # #732 real add, probe: the Add sheet, type PuckOFF, dump the tree so the result row and its add control can be found (needs app_ref = claude/source-on-add-app)
   launch -qaRoute add/keyboard; sleep 3; snap soareal 1-add-sheet
   echo "sim-use help: $(sim-use --help 2>&1 | tr '\n' ' ' | cut -c1-600)"
