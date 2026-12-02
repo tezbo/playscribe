@@ -372,6 +372,9 @@ final class AppModel {
     var qaLaunchOnly = false
     /// QA (route `no-notes/<game>/untracked`): the feed is treated as not tracking any game, for the untracked line.
     var qaUntracked = false
+    /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
+    var sourceSearches: [String: SourceSearch] = [:]
+    @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -1392,6 +1395,26 @@ final class AppModel {
             qaUnreachable[parts[0]] = .init(since: parts.contains("never") ? nil : Date.now.addingTimeInterval(-2 * 86_400))
             openGame(parts[0], chapter: .updates)
             tick()
+        // QA (INTERNAL, source on add): "source-on-add/<game>/<searching|searching15|nothing|failed|found>[/library]" sets the game's state
+        // with no request or polling: searching at 0 s, or already 15 s in (the second line), the 2-minute fallback, the failed request
+        // with Retry, or found (the game's own updates). The game page opens, or with /library the Library (tile and deck card). The
+        // game's history is hidden and the feed treated as not following it, as an added game outside the registry is.
+        case "source-on-add" where parts.count >= 2:
+            resetDemo()
+            data = PersistedState(collection: [])
+            if let g = fixtures.games.first(where: { $0.id == parts[0] }) { addGames([g], status: .owned) }
+            qaNoReleases = parts[1] != "found"
+            qaUntracked = parts[1] != "found"
+            let phase: SourceSearch.Phase = switch parts[1] {
+            case "nothing": .nothingFound(checkedAt: .now.addingTimeInterval(-60))
+            case "failed": .requestFailed
+            case "found": .found
+            default: .searching
+            }
+            // "searching" holds at 0 s (the clock starts in the future, so the second line never shows however long the shot takes);
+            // "searching15" is 15 s in, past the 10 s the second line waits for.
+            sourceSearches[parts[0]] = SourceSearch(startedAt: .now.addingTimeInterval(parts[1] == "searching15" ? -15 : 3600), phase: phase)
+            if !parts.contains("library") { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         // QA (INTERNAL, bug-089): "missing-update/<game>" leaves the game's update page open on a release that isn't there, as a
         // relaunch does when the feed has dropped the release: Loading update after 0.5 s, then "Can’t load updates" with Retry.
         case "missing-update" where parts.count == 1:
@@ -1663,6 +1686,7 @@ final class AppModel {
         highlightSet = Set(ids)
         addedOrder = ids
         nav.anchors["library"] = "lib-\(ids[0])"
+        for g in new { startSourceSearch(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
         #if INTERNAL

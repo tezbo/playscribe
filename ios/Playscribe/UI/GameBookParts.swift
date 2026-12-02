@@ -903,7 +903,10 @@ struct TabletopUpdateState: View {
     var gameID: String
 
     var body: some View {
-        if model.isMissingSelection(gameID) {
+        if model.sourceSearchShown(gameID) {
+            // Source on add: first in the lower half, with Retry here and not on the stage (nothing tappable above the fold).
+            SourceSearchLine(gameID: gameID)
+        } else if model.isMissingSelection(gameID) {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
             VStack(alignment: .leading, spacing: 2) {
@@ -1146,7 +1149,7 @@ struct ReleaseTimeline: View {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
                 // is nothing (untracked: "We don't track this game's updates yet."; tracked: "No updates yet." and Checked).
-                if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID).padding(.top, 2) }
+                if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID, showsSource: false).padding(.top, 2) }
             }
             // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).
             if let line = HonestMiss.pcOnlyLine(model.releases(gameID)) {
