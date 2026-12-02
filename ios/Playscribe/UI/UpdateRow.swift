@@ -11,6 +11,8 @@ struct UpdateRowText: Equatable {
     /// What VoiceOver reads for the date: the year always, the month in full ("22 October 2026").
     var spokenDate: String
     var status: String?
+    /// Under "Reported on PS5" only: "Not confirmed by the publisher yet." (Ezra). "Out on PS5" gets no extra line.
+    var statusNote: String?
     /// Honest-miss state 1: a PS5 patch with no notes found says "No notes", where the summary would be, and is never hidden.
     var noNotes = false
 
@@ -31,6 +33,7 @@ struct UpdateRowText: Equatable {
         date = day.shortDay
         spokenDate = day.spokenDay
         status = Self.status(r)
+        statusNote = PS5StatusLines.note(r)
         noNotes = HonestMiss.hasNoNotes(r)
     }
 
@@ -91,6 +94,10 @@ struct UpdateRowLabel: View {
                 }
             }
             .font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+            if let n = t.statusNote {
+                Text(n).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             // The chips that are not the PS5 line stay with the row (never drop chips): PS4 update, Simulated.
             // A PS4 patch that plays on PS5 says so in its PS5 line; the chip would only repeat it.
             if (release.ps4Label != nil && !release.isPS4PlayingOnPS5) || (release.simulated == true && release.ps5State == .onPS5) {
@@ -122,6 +129,7 @@ struct UpdateRowLabel: View {
         if t.noNotes { parts.append(HonestMiss.rowNoNotes) }
         parts.append(t.spokenDate)
         if let s = t.status { parts.append(s) }
+        if let n = t.statusNote { parts.append(n) }
         if let l = release.ps4Label, !release.isPS4PlayingOnPS5 { parts.append(l) }
         return parts.joined(separator: ", ")
     }

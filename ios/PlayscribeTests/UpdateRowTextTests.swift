@@ -91,6 +91,29 @@ struct UpdateRowTextTests {
         #expect(UpdateRowText(release(name: "P", headline: nil, ps4: true)).status == "Out on PS5")
     }
 
+    /// copy-update-list-year-and-reported (Ezra, 2 Dec): "Reported on PS5" is explained in place by one line, "Out on PS5" gets none,
+    /// and a PS4 patch that plays on PS5 already says what it is. The row, the update page and VoiceOver use the same words.
+    @Test("'Reported on PS5' carries 'Not confirmed by the publisher yet.'; 'Out on PS5' carries nothing")
+    func reportedNote() {
+        let reported = release(name: "Patch 2", headline: nil, verification: .reported)
+        let t = UpdateRowText(reported)
+        #expect(t.statusNote == "Not confirmed by the publisher yet.")
+        #expect(UpdateRowLabel.spoken(t, unread: false, release: reported).hasSuffix("Reported on PS5, Not confirmed by the publisher yet."))
+        #expect(PS5StatusLines(reported).spoken == "Reported on PS5. Not confirmed by the publisher yet.")
+        #expect(UpdateRowText(release(name: "P", headline: nil)).statusNote == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil)).note == nil)
+        #expect(UpdateRowText(release(name: "P", headline: nil, verification: .reported, ps4: true)).statusNote == nil)
+        #expect(UpdateRowText(release(name: "P", headline: nil, ps5: .announced)).statusNote == nil)
+    }
+
+    /// Ezra's year rule: every row's date carries the year, shown and spoken.
+    @Test("Every row's date shows the year")
+    func yearOnEveryRow() {
+        let t = UpdateRowText(release(name: "P", headline: nil))
+        #expect(t.date == "16 Sep 2026")
+        #expect(t.spokenDate == "16 September 2026")
+    }
+
     /// bug-078: where a headline shows, it is the feed's own words or nothing. The app never invents a filler such as
     /// "Fixes and tuning" for a release that has none.
     @Test("No invented headline filler in the app's views")

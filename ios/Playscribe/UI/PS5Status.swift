@@ -6,12 +6,19 @@ struct PS5StatusLines: Equatable {
     var primary: String
     /// Only for a live update, only when the PS5 row carries the console's own number. Never a PC number.
     var version: String?
+    /// "Reported on PS5" explained in place (Ezra, copy-update-list-year-and-reported): one plain line, no source names, no promise.
+    var note: String?
+
+    static let reportedNote = "Not confirmed by the publisher yet."
+
+    /// The note for a reported update; a PS4 patch that plays on PS5 already says what it is.
+    static func note(_ r: Release) -> String? { r.ps5State == .reported && !r.isPS4PlayingOnPS5 ? reportedNote : nil }
 
     /// Both lines in one VoiceOver element.
     /// The backend's source id for a build number read from the PS5 build list (backend/src/store.ts).
     static let buildListSource = "ps5-builds"
 
-    var spoken: String { [primary, version].compactMap { $0 }.joined(separator: ". ").replacingOccurrences(of: "\u{2060}", with: "") }
+    var spoken: String { [primary, version, note].compactMap { $0 }.joined(separator: ". ").replacingOccurrences(of: "\u{2060}", with: "") }
 
     init(_ r: Release) {
         switch r.ps5State {
@@ -32,6 +39,7 @@ struct PS5StatusLines: Equatable {
         // Not live and not announced: the page still says so in plain words (the list rows show nothing for it).
         case .pending: primary = "Not on PS5 yet"
         }
+        note = Self.note(r)
     }
 
     /// True when the PS5 number came from the PS5 build list (reported, not official).

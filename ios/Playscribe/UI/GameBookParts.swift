@@ -324,6 +324,7 @@ struct ReleasePage: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
                     if let v = status.version { Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary) }
+                    if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
                 .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)

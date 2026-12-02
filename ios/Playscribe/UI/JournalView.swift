@@ -354,7 +354,7 @@ struct Facts: View {
         let r = release
         let p = r.ps5
         Group {
-            row("Status", Text(status))
+            row("Status", Text([status, PS5StatusLines.note(release)].compactMap { $0 }.joined(separator: "\n")))
             if r.isPS5Listed, let v = p?.version?.value {
                 row("PS5 version", Text(v))
             }
