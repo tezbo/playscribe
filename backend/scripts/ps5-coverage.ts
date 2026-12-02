@@ -1,7 +1,7 @@
 // PS5 patch coverage (Terry, 30 Nov 2026: PS5 patch coverage is the team's one top priority). The measure: of the N most popular games in
 // the bundled PS5 index (released ones only), the share whose newest PS5 update is current and lists notes.
 //   current     = the newest update with a live PS5 row was announced within the last 365 days
-//   with notes  = that update lists at least one note line
+//   with notes  = that update lists at least one note line (a summary with a link is counted apart, as 'summary only', and never as covered)
 // A game with evidence that no patch is expected (the publisher's own page shows its last patch) goes in scripts/ps5-coverage-allow.json
 // with that reason and counts as covered. Never guess.
 // Usage: npx tsx scripts/ps5-coverage.ts <feed dir holding v1/> [--top 300] [--list] [--floor 60] [--strip 18]
@@ -12,7 +12,7 @@ const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
 const here = (rel: string) => new URL(rel, import.meta.url).pathname
 const key = (n: string) => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(the|a|an)\b/g, '').replace(/[^a-z0-9]+/g, '')
 
-export type CoverageState = 'covered' | 'allowed' | 'no feed file' | 'no updates' | 'PC-only' | 'stale PS5' | 'current, no notes'
+export type CoverageState = 'covered' | 'allowed' | 'no feed file' | 'no updates' | 'PC-only' | 'stale PS5' | 'current, no notes' | 'summary only'
 
 export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOString().slice(0, 10)) => {
   const cutoff = new Date(Date.parse(today) - 365 * 86400_000).toISOString().slice(0, 10)
@@ -28,13 +28,13 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
     let state: CoverageState
     if (!f) state = 'no feed file'
     else {
-      const rs = (read(`${dir}/v1/games/${f.id}.json`).releases ?? []) as { announcedAt: string; platforms: { platform: string; status?: string }[]; notes?: { items: unknown[] }[] }[]
+      const rs = (read(`${dir}/v1/games/${f.id}.json`).releases ?? []) as { announcedAt: string; platforms: { platform: string; status?: string }[]; notes?: { items: unknown[] }[]; notesKind?: string }[]
       // Only a PS5 row that is live counts: an announced or not-planned one is not an update players can have. Newest first, sorted here rather than trusted.
       const ps5 = rs.filter((r) => r.platforms.some((p) => p.platform === 'ps5' && p.status === 'live')).sort((a, b) => b.announcedAt.localeCompare(a.announcedAt))
       if (!rs.length) state = 'no updates'
       else if (!ps5.length) state = 'PC-only'
       else if (ps5[0]!.announcedAt.slice(0, 10) < cutoff) state = 'stale PS5'
-      else state = (ps5[0]!.notes ?? []).some((s) => s.items.length) ? 'covered' : 'current, no notes'
+      else state = (ps5[0]!.notes ?? []).some((s) => s.items.length) ? 'covered' : ps5[0]!.notesKind === 'summary' ? 'summary only' : 'current, no notes'
     }
     if (state !== 'covered' && allow.has(g.i)) state = 'allowed'
     rows.push({ rank: n + 1, name: g.n, igdbId: g.i, state })

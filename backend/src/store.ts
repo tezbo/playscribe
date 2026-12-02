@@ -3,6 +3,7 @@ import { now, type DB } from './db.ts'
 import newsSources from './sources/news-sources.json' with { type: 'json' }
 import { alertOf } from './alerts.ts'
 import { artworkUrl, squareCoverUrl } from './artwork.ts'
+import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
@@ -138,6 +139,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
     ...(folded.length ? { foldedGroups: folded } : {}),
     ...(merged.length ? { mergedGroups: merged } : {}),
     digest: digestOf(notes),
+    ...(summaryFor(r.id, notes.some((sec) => sec.items.length)) ?? {}),
     ...(handWrittenHeadlines().has(r.id) ? {} : headlinesOf(notes, r.display_name)),
     sourceIds,
     links: json(r.links, {}),
