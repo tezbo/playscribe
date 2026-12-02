@@ -1,0 +1,3 @@
+{
+  "$comment": "Summary-plus-link updates (Iris spec design/summary-link, Terry 1 Dec 2026). For a release whose publisher's terms bar automated reading, a short summary in our own words, written from sources we may read, and a link to the full notes. Keyed by release id. Fields: text (2 or 3 sentences, 280 characters at most, never opening with Notes or Patch notes, never implying it is complete), writtenAt, basis (ids of the allowed registry sources it was written from; internal, never in the feed), fullNotesUrl (https, host in the app's brand map). Shown only for a release with no notes of its own. Held for the legal check: this file stays empty until Terry clears it. Checked by test/summaries.test.ts."
+}
