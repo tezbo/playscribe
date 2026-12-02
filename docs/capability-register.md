@@ -104,6 +104,7 @@ second. MONITOR: no current gap or blocked; recheck at the weekly review. REJECT
 | SwiftUI Pro | ALREADY AVAILABLE, BENCHMARK further | Theo, Max | Vendored, pinned 2.0.0, read through. Costs tokens only when invoked; first benchmark shows no gain on common defects. Keep on demand, don't mandate | Gabrielle with Theo |
 | swift-testing-pro, swiftui-accessibility-auditor | ALREADY AVAILABLE, BENCHMARK | Quinn, Theo, Max | Vendored; no benchmark yet | Gabrielle |
 | Apple Xcode 27 agent skills and MCP | MONITOR | Theo, Max, Ollie | Ships with Xcode on the Mac; MCP needs a person's approval (`docs/xcode-mcp.md`). Check whether the skill text can be vendored for cloud agents without the Mac | Ollie, then Gabrielle |
+| apple-design (dickwu) | ALREADY AVAILABLE, BENCHMARK | Iris, Theo, Max | Vendored 2 Dec 2026, MIT, read through. HIG pages incl. Duo plus craft lens; on demand. Benchmark vs design:design-critique on two past design signs | Gabrielle with Iris |
 | iPhone Duo Skills (hechen) | BENCHMARK, after source inspection | Theo, Max, Iris | Third party, not yet inspected. Overlaps `swiftui-pro` resizability and our own `five-pose-stills`, `duo-pose-shoot` | Gabrielle |
 | Swift Agent Skills directory | MONITOR | Gabrielle | A directory for discovery, not a capability | Gabrielle |
 | Sosumi | BENCHMARK | Theo, Max, Iris | Apple's docs pages need JavaScript, so plain fetches often fail. Hosted, read-only, no credentials; queries leave the org. Trial: repeat three past Apple-doc look-ups with and without | Gabrielle |
