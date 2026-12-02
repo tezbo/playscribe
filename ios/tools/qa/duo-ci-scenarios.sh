@@ -682,6 +682,22 @@ p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 ver
   fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731c book-more
   echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
+soa-std|soa-ax5|soa-dark|soa-rm) # #732 source on add (Max): five states on the game page in Closed portrait, Closed landscape, Book, Tabletop; Library tile and deck card (needs app_ref = claude/source-on-add-app)
+  case "$s" in soa-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; soa-dark) ex="-qaAppearance dark";; *) ex="";; esac
+  states="searching searching15 nothing failed found"
+  if [ "$s" = soa-rm ]; then
+    states="searching"; xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true >/dev/null 2>&1
+    echo "reduce motion: $(xcrun simctl spawn "$UDID" defaults read com.apple.Accessibility ReduceMotionEnabled 2>&1)"
+  fi
+  for st in $states; do
+    R=source-on-add/dawnwalker/$st
+    launch -qaRoute $R $ex; sleep 3; snap soa $st-closed-portrait
+    [ "$s" = soa-rm ] && continue
+    launch -qaRoute $R $ex -qaOrientation landscape; sleep 3; snap soa $st-closed-landscape
+    launch -qaRoute $R $ex; fold 90 landscape-left; sleep 5; snap soa $st-book
+    launch -qaRoute $R $ex; fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 5; snap soa $st-tabletop
+    case "$st" in searching|nothing|failed|found) launch -qaRoute $R/library $ex; sleep 3; snap soa $st-library;; esac
+  done ;;
 p731e) # #731 control (Max): the existing "Spoilers shown" toast, same capture method as the Copied toast
   fold 0 portrait; launch -qaRoute spoiler-demo; sleep 6; snap p731e before
   echo "tap spoiler: $(sim-use tap --label "Story spoilers hidden, Show" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731e toast-a; sleep 1; snap p731e toast-b
