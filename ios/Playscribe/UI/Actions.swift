@@ -331,6 +331,9 @@ extension AppModel {
         if let r = readerRelease(gameID), r.isPS5Listed {
             items.append(.init(id: "share", title: "Share", spoken: "Share update") { [weak self] in self?.shareReleaseID = r.id })
         }
+        if let r = readerRelease(gameID), r.isPS5Listed, r.copyablePS5Version != nil {
+            items.append(.init(id: "copyversion", title: "Copy PS5 version") { [weak self] in self?.copyPS5Version(r) })
+        }
         if sideBySide {
             items.append(.init(id: "swap", title: "Swap sides") { [weak self] in self?.swapSidesRequest += 1 })
         }
