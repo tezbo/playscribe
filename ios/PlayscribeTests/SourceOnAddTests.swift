@@ -80,6 +80,15 @@ struct SourceOnAddLayoutTests {
         #expect(tile.contains("typeSize >= .accessibility3"))
         #expect(tile.contains("Image(systemName: \"magnifyingglass\")"))
     }
+
+    @Test("The deck card holds no Retry button; its hint points to the game page (#732)")
+    func deckHasNoRetry() throws {
+        let line = try source("SourceSearchLine.swift")
+        #expect(line.contains("var showsRetry = true"))
+        let deck = try source("LatestUpdatesDeck.swift")
+        #expect(deck.contains("showsRetry: false"))
+        #expect(deck.contains("Opens the game, where you can try again."))
+    }
 }
 
 @Suite struct SourceOnAddDeckCopyTests {

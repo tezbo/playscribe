@@ -11,6 +11,8 @@ struct SourceSearchLine: View {
     var onArt = false
     /// The deck card keeps to one state line: nothing found reads without the Checked time (the game page keeps it; Iris, #732).
     var showsChecked = true
+    /// The deck card keeps no button inside a tappable card: Retry lives on the game page (Iris, #732).
+    var showsRetry = true
     /// False where nothing may be tappable (the Tabletop stage, above the fold).
     var touchable = true
     /// "This can take up to 2 minutes." belongs on the game page only: the deck card's title must win its room (Iris, #732).
@@ -40,7 +42,7 @@ struct SourceSearchLine: View {
                 Text(words).fixedSize(horizontal: false, vertical: true)
             }
             if showWait { Text(SourceCopy.wait).fixedSize(horizontal: false, vertical: true) }
-            if s.phase == .requestFailed {
+            if s.phase == .requestFailed, showsRetry {
                 Button { model.retrySourceSearch(gameID) } label: {
                     Text("Retry").frame(minWidth: 44, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                 }
@@ -55,7 +57,7 @@ struct SourceSearchLine: View {
         .shadow(color: onArt ? .black.opacity(0.5) : .clear, radius: onArt ? 2 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
         // One element per state, with its whole sentence (the failed state keeps Retry as its own button).
-        .accessibilityElement(children: s.phase == .requestFailed ? .contain : .ignore)
+        .accessibilityElement(children: s.phase == .requestFailed && showsRetry ? .contain : .ignore)
         .accessibilityLabel(Self.spoken(s.phase, showWait: showWait, showsChecked: showsChecked))
         .accessibilityIdentifier("sourceSearchLine")
     }
