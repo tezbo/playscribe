@@ -146,31 +146,31 @@ struct ReleaseByIdRoutesTests {
         return m
     }
 
-    @Test func aNotificationForAMissingReleaseDoesNotPushABlankPage() {
+    @Test func aNotificationForAMissingReleasePushesTheE3PageNotABlankOne() {
         let m = model()
         m.open(.release(gameID: "dawnwalker", releaseID: "no-such-release"))
-        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.nav.detailReleaseID == "no-such-release")      // Closed (the default pose): the pushed page says E-3
         #expect(m.nav.gameID == "dawnwalker")
         #expect(m.isMissingSelection("dawnwalker"))            // bug-089: E-3, not the newest update in its place
         #expect(m.selectedRelease("dawnwalker") == nil)
     }
 
-    @Test func aDeepLinkForAMissingReleaseDoesNotPushABlankPage() {
+    @Test func aDeepLinkForAMissingReleasePushesTheE3PageNotABlankOne() {
         let m = model()
         m.handle(url: URL(string: "playscribe://release/dawnwalker/no-such-release")!)
-        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.nav.detailReleaseID == "no-such-release")      // pushed poses: E-3 page, never the game list
     }
 
-    @Test func aShareLinkForAMissingReleaseDoesNotPushABlankPage() {
+    @Test func aShareLinkForAMissingReleasePushesTheE3PageNotABlankOne() {
         let m = model()
         m.handle(url: URL(string: "https://\(ShareText.host)/r/dawnwalker/no-such-release")!)
-        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.nav.detailReleaseID == "no-such-release")      // pushed poses: E-3 page, never the game list
     }
 
-    @Test func openingAMissingReleaseDirectlyDoesNotPushABlankPage() {
+    @Test func openingAMissingReleaseDirectlyPushesTheE3PageNotABlankOne() {
         let m = model()
         m.openRelease(gameID: "dawnwalker", releaseID: "no-such-release")
-        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.nav.detailReleaseID == "no-such-release")      // pushed poses: E-3 page, never the game list
     }
 
     @Test func theQARouteLeavesTheE3PageOpen() {
@@ -204,5 +204,15 @@ struct ReleaseByIdRoutesTests {
         m.openRelease(gameID: "dawnwalker", releaseID: r.id)
         #expect(!m.isMissingSelection("dawnwalker"))
         #expect(m.selectedRelease("dawnwalker")?.id == r.id)
+    }
+
+    /// Book, Tabletop and Open landscape show the update in place: no push, the selection is the missing id (bug-089, Quinn #739).
+    @Test func sideBySideKeepsTheMissingIdAsTheSelectionAndPushesNothing() {
+        let m = model()
+        m.livePose = .book
+        m.openRelease(gameID: "dawnwalker", releaseID: "no-such-release")
+        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.isMissingSelection("dawnwalker"))
+        #expect(m.selectedRelease("dawnwalker") == nil)
     }
 }
