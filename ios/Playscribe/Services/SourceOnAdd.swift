@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 /// Source on add (0.7 story s-07-source-on-add, app part): a game the player adds that the feed has no page for is read now
 /// instead of waiting for the slow rotation. docs/api.md "Source on add".
