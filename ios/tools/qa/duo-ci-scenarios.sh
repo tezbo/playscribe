@@ -708,7 +708,7 @@ bug089-std|bug089-ax5) # #739 bug-089: a release the game does not have shows E-
     ori=""; [ $pose = closed-landscape ] && ori="-qaOrientation landscape"
     launch -qaRoute missing-update/minecraft $ex $ori; posefn $pose; sleep 1; snap bug089 $t-route-$pose-1s; sleep 11; snap bug089 $t-route-$pose-11s
     launch -qaRoute two-update $ex $ori; posefn $pose; sleep 3
-    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/no-such-release" >/dev/null 2>&1; sleep 2; snap bug089 $t-url-$pose-2s; sleep 10; snap bug089 $t-url-$pose-12s
+    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/no-such-release" >/dev/null 2>&1; sleep 2; sim-use tap --label Open --device "$UDID" >/dev/null 2>&1 || echo "no Open button for $pose"; sleep 1; snap bug089 $t-url-$pose-2s; sleep 10; snap bug089 $t-url-$pose-12s
   done ;;
 alerts736) # #736 Settings "Turn on alerts" row, alerts not yet asked: Closed portrait std + AX3, Open landscape std, light and dark (app_ref = claude/settings-alerts-affordance)
   for ap in light dark; do
