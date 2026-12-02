@@ -682,6 +682,10 @@ p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 ver
   fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731c book-more
   echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
+soa-real1) # #732 real add, probe: the Add sheet, type PuckOFF, dump the tree so the result row and its add control can be found (needs app_ref = claude/source-on-add-app)
+  launch -qaRoute add/keyboard; sleep 3; snap soareal 1-add-sheet
+  echo "sim-use help: $(sim-use --help 2>&1 | tr '\n' ' ' | cut -c1-600)"
+  echo "type: $(sim-use type "PuckOFF" --device "$UDID" 2>&1 | head -2)"; sleep 4; snap soareal 2-typed ;;
 soa3-std|soa3-ax5) # #732 Library: the tile caption while searching (scrolled), the deck card on the no-release hero, and the no-notes/dawnwalker control (needs app_ref = claude/source-on-add-app at 4858ed93 or later)
   case "$s" in soa3-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; *) ex="";; esac
   for st in searching searching15 nothing failed; do
