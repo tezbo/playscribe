@@ -372,6 +372,9 @@ final class AppModel {
     var qaLaunchOnly = false
     /// QA (route `no-notes/<game>/untracked`): the feed is treated as not tracking any game, for the untracked line.
     var qaUntracked = false
+    /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
+    var sourceSearches: [String: SourceSearch] = [:]
+    @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -1663,6 +1666,7 @@ final class AppModel {
         highlightSet = Set(ids)
         addedOrder = ids
         nav.anchors["library"] = "lib-\(ids[0])"
+        for g in new { startSourceSearch(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
         #if INTERNAL
