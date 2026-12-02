@@ -1023,16 +1023,17 @@ final class AppModel {
         player = nil
         addSheetOpen = false
         if release(gameID, releaseID) == nil {
-            openGame(gameID, chapter: .updates)
+            // bug-089 (E-3, Iris): the update asked for is the selection even while it is missing, so the Page in every pose says
+            // so (Loading update, then Can’t load updates with Retry) and never shows the newest update in its place.
+            openGame(gameID, chapter: .updates, releaseID: releaseID)
+            // Closed and Open portrait show an update as its own pushed page, so the missing one is pushed too: that page says E-3
+            // (the game page under it is a list, which would otherwise show every update but the one asked for; Quinn, #739).
+            if pushesReleases { nav.detailReleaseID = releaseID }
             // A cold launch from a notification can beat the game's history: fetch it, then re-resolve
             // before deciding the update is gone.
             Task {
                 await refreshHistories([gameID])
-                if release(gameID, releaseID) != nil {
-                    openPushed(gameID, releaseID)
-                } else {
-                    show(Toast(text: "That update is no longer available"))
-                }
+                if release(gameID, releaseID) != nil { openPushed(gameID, releaseID) }
             }
         } else {
             openPushed(gameID, releaseID)
