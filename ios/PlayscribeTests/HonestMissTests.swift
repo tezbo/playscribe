@@ -177,4 +177,15 @@ struct ReleaseByIdRoutesTests {
         #expect(m.nav.detailReleaseID == "qa-missing-update")
         #expect(m.release("dawnwalker", "qa-missing-update") == nil)
     }
+
+    /// polish-spinner-no-loading-text: the loading state is the spinner alone; "Loading update" is only the VoiceOver label.
+    @Test func theLoadingStateIsASpinnerWithAVoiceOverLabelAndNoVisibleWords() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Playscribe/UI/MissingUpdateView.swift")
+        let src = try String(contentsOf: url, encoding: .utf8)
+        #expect(src.contains(".accessibilityLabel(HonestMiss.loadingLabel)"))
+        #expect(src.contains("ProgressView()"))
+        #expect(!src.contains("Text(HonestMiss.loadingLabel)"))
+        #expect(HonestMiss.loadingLabel == "Loading update")
+    }
 }
