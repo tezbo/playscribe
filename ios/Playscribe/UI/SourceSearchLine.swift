@@ -11,6 +11,8 @@ struct SourceSearchLine: View {
     var onArt = false
     /// False where nothing may be tappable (the Tabletop stage, above the fold).
     var touchable = true
+    /// "This can take up to 2 minutes." belongs on the game page only: the deck card's title must win its room (Iris, #732).
+    var showsWait = true
 
     var body: some View {
         if let s = model.sourceSearches[gameID], s.isShown {
@@ -28,7 +30,7 @@ struct SourceSearchLine: View {
     }
 
     private func content(_ s: SourceSearch, now: Date) -> some View {
-        let showWait = s.phase == .searching && now.timeIntervalSince(s.startedAt) >= SourceCopy.waitAfter
+        let showWait = showsWait && s.phase == .searching && now.timeIntervalSince(s.startedAt) >= SourceCopy.waitAfter
         let words = Self.words(s.phase)
         return VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {

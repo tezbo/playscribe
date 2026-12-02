@@ -526,10 +526,12 @@ struct CompactCaption: View {
             // The whole headline, or whole words and an ellipsis (AX rule: at most 4 lines), never scaled down.
             if typeSize.isAccessibilitySize {
                 WholeWordText(text: headline, font: PlayscribeFont.title3, lines: 4, color: PlayscribeColor.textPrimary)
+                    .layoutPriority(1)   // the game's title wins its room over the state line below it (Iris, #732)
             } else {
                 Text(headline)
                     .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary)
                     .lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
             }
             // One-line summary under the headline: whole words, at most 2 lines, dropped at accessibility sizes (its
             // text stays in the VoiceOver label).
@@ -651,7 +653,7 @@ struct DeckByline: View {
     var body: some View {
         if card.release == nil, model?.sourceSearchShown(card.game.id) == true {
             // Source on add: in place of the headline's line, light text over the art (Iris's spec); one line at std, whole words at AX5.
-            SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false)
+            SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false, showsWait: false)
         } else if card.release == nil {
             // The headline is the game name already; say why there is no update instead of repeating it.
             let line = DeckCard.noReleaseLine(tracked: model?.feedTracksGame(card.game.id) ?? true)
@@ -1043,13 +1045,14 @@ struct DeckStage: View {
                 Text(headline)
                     .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary).lineLimit(4)
                     .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
                 // One wrapping text (name, then date), so a long name wraps on whole words instead of cutting.
                 // The date is vellum 100, not grey, so it reads over bright art (Iris, Quinn: stage legibility).
                 Group {
                     if let line = upcomingLine {
                         Text(line).foregroundStyle(PlayscribeColor.vellum100)
                     } else if card.release == nil, model.sourceSearchShown(card.game.id) {
-                        SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false)
+                        SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false, showsWait: false)
                     } else if card.release == nil {
                         // The stage headline is the game name already: the line says why there is no update (the date stays).
                         let line = DeckCard.noReleaseLine(tracked: model.feedTracksGame(card.game.id))

@@ -1215,6 +1215,11 @@ struct TileCaption: View {
             // slot, the tile's 4 pt) and below (slot to date, 5 pt) is the same for every glyph. Standard sizes are unchanged
             // (a slot of the glyph plus 5 pt, the mark centred).
             .frame(height: typeSize.isAccessibilitySize ? glyph * 1.4 : slot, alignment: .leading)
+            // Source on add, AX3 and up: the tile is too narrow for the words, so a still magnifying glass stands in the date's
+            // slot (VoiceOver still reads "looking for PS5 updates"). Words at standard sizes through AX2 (Iris, #732).
+            if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
+                Image(systemName: "magnifyingglass").padding(.top, 4)
+            } else {
             Text(state.text)
                 .padding(.top, typeSize.isAccessibilitySize ? 4 : 0)
                 // Never scaled and never truncated: a date that does not fit one line wraps (the column is 84 pt or more, the
@@ -1222,6 +1227,7 @@ struct TileCaption: View {
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .font((typeSize.isAccessibilitySize ? PlayscribeFont.caption : PlayscribeFont.caption2).weight(.semibold))
         .foregroundStyle(ink)

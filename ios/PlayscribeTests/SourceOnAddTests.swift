@@ -60,3 +60,24 @@ struct SourceOnAddTests {
         #expect(SourceSearchLine.spoken(.requestFailed, showWait: false) == "Couldn’t look for PS5 updates.")
     }
 }
+
+/// Iris on #732: the deck card keeps its title and drops the wait line; the tile swaps its words for a glass from AX3.
+struct SourceOnAddLayoutTests {
+    private func source(_ name: String) throws -> String {
+        let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Playscribe/UI").appendingPathComponent(name)
+        return try String(contentsOf: ui, encoding: .utf8)
+    }
+
+    @Test func theDeckCardDropsTheWaitLineAndKeepsItsTitle() throws {
+        let deck = try source("LatestUpdatesDeck.swift")
+        #expect(deck.components(separatedBy: "touchable: false, showsWait: false").count == 3)   // both uses
+        #expect(deck.contains(".layoutPriority(1)"))
+    }
+
+    @Test func theTileUsesAGlassFromAX3() throws {
+        let tile = try source("LibraryView.swift")
+        #expect(tile.contains("typeSize >= .accessibility3"))
+        #expect(tile.contains("Image(systemName: \"magnifyingglass\")"))
+    }
+}
