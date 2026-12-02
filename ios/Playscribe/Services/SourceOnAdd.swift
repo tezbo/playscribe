@@ -30,13 +30,13 @@ enum SourceCheckClient {
 
     @discardableResult
     static func request(igdbID: Int) async -> Outcome {
-        guard NotificationService.appCallsEnabled,
-              let url = NotificationService.relayURL?.appending(path: "v1/sources/check") else { return .failed }
+        guard PushRegistrar.appCallsEnabled,
+              let url = PushRegistrar.relayURL?.appending(path: "v1/sources/check") else { return .failed }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = body(igdbID: igdbID)
-        guard let (_, response) = try? await NotificationService.session.data(for: request),
+        guard let (_, response) = try? await PushRegistrar.session.data(for: request),
               let http = response as? HTTPURLResponse else { return .failed }
         return outcome(status: http.statusCode, retryAfter: http.value(forHTTPHeaderField: "Retry-After"))
     }
@@ -76,7 +76,7 @@ extension AppModel {
     }
 
     func startSourceSearch(_ game: CatalogGame) {
-        guard NotificationService.appCallsEnabled, needsSourceSearch(game), let igdb = game.igdbID else { return }
+        guard PushRegistrar.appCallsEnabled, needsSourceSearch(game), let igdb = game.igdbID else { return }
         sourceSearchTasks[game.id]?.cancel()
         let id = game.id
         sourceSearches[id] = SourceSearch(startedAt: .now, phase: .searching)
