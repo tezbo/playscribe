@@ -3,11 +3,14 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews } from '../src/ingest/adapters.ts'
+import { fetchPosts, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
 import { queueNewPs5 } from '../src/push/notify.ts'
+import { steamAppIdFromWebsites } from '../src/ingest/igdb.ts'
+import type { FetchFn } from '../src/http.ts'
+import type { SourceDef } from '../src/registry.ts'
 import { fakeFetch, rss, steamNews } from './helpers.ts'
 
 // feed-sony-first-party-patch-source: official PS5 sources for games that had none. Each fixture is trimmed from the live source.
@@ -483,4 +486,25 @@ test('Call of Duty: callofduty.com refuses our reader\'s own identity, so its so
   await seedGames({ db, fetchFn, igdb: null })
   await runIngest({ db, fetchFn, igdb: null }, { force: true, games: ['cod-warzone', 'cod-bo7', 'cod-bo6', 'cod-mw3', 'cod-mw4'] })
   assert.equal(asked, 0)
+})
+
+test('Steam news API 403 for an app with no public news reads the store RSS instead of failing the source', async () => {
+  const empty = '<?xml version="1.0"?><rss version="2.0"><channel><title>1 RSS Feed</title></channel></rss>'
+  const withPost = '<?xml version="1.0"?><rss version="2.0"><channel><item><title>Patch 1.2 notes</title><link>https://store.steampowered.com/news/app/2/view/9</link><guid>9</guid><pubDate>Mon, 02 Nov 2026 12:00:00 GMT</pubDate><description>Fixes.</description></item></channel></rss>'
+  const f = (xml: string) => (async (input: string | URL | Request) => {
+    const url = String(input instanceof Request ? input.url : input)
+    return url.includes('api.steampowered.com') ? new Response('{}', { status: 403 }) : new Response(xml, { headers: { 'content-type': 'application/xml' } })
+  }) as FetchFn
+  const src = { id: 'steam-2', kind: 'steamNews', url: 'https://store.steampowered.com/feeds/news/app/2/', platforms: ['pc'], trust: 'official', fetch: 'auto', ps5Signal: 'explicit' } as SourceDef
+  assert.deepEqual(await fetchPosts(f(empty), src), [])
+  const posts = await fetchPosts(f(withPost), src)
+  assert.equal(posts.length, 1)
+  assert.equal(posts[0]!.title, 'Patch 1.2 notes')
+  assert.equal(posts[0]!.news, undefined)
+})
+
+test('a Steam store page among IGDB websites gives the app id when external games has none', () => {
+  assert.equal(steamAppIdFromWebsites([{ url: 'https://puckoff.com' }, { url: 'https://store.steampowered.com/app/1765990/PUCKOFF_Reloaded/' }]), 1765990)
+  assert.equal(steamAppIdFromWebsites([{ url: 'https://example.com' }]), null)
+  assert.equal(steamAppIdFromWebsites(undefined), null)
 })
