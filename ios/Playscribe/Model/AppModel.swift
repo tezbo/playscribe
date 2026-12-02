@@ -1455,7 +1455,9 @@ final class AppModel {
                 let build = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: now)
                 platforms.append(PlatformRelease(platform: .ps5, status: .live, version: build, liveAt: liveAt, verification: .official))
             // A PS5 update reported, not confirmed: "Reported on PS5" with "Not confirmed by the publisher yet." under it.
+            // No PC row: a release live elsewhere counts as Out on PS5 (Release.ps5State), so a reported one stands alone.
             case "reported":
+                platforms.removeAll()
                 let reportedAt = Field(value: now, verification: .reported, sourceID: "simulated", checkedAt: now)
                 platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: reportedAt, verification: .reported))
             case "announced": platforms.append(PlatformRelease(platform: .ps5, status: .announced, verification: .official))
