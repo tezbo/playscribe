@@ -34,7 +34,8 @@ export const buildAutoRegistry = (index: IndexGame[], info: Map<number, InfoEntr
   for (const g of index) {
     // A hand game with no IGDB id and no Steam source (a link-only console exclusive) can only be matched by name.
     if (handIgdbIds.has(g.i) || handNames.has(nameKey(g.n))) { skipped.handRegistered++; continue }
-    if (!g.d || g.d > today) { skipped.notReleased++; continue }
+    // An index game with no PS5 date (816 of 9,419: a PS4 game that plays on PS5, such as God of War or Ghost of Tsushima) is a released game IGDB gives no PS5 day. Only a date still ahead keeps a game out.
+    if (g.d && g.d > today) { skipped.notReleased++; continue }
     // The Steam page a person confirmed for a game IGDB does not link (src/sources/steam-links.json) stands in for a missing one.
     const app = steamAppIdFromUrl(info.get(g.i)?.links?.patchNotes) ?? (steamLinks as Record<string, { steamAppId?: number }>)[String(g.i)]?.steamAppId
     if (!app) { skipped.noSteam++; continue }

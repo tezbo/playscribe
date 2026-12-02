@@ -135,3 +135,10 @@ test('a game IGDB does not link to Steam gets the Steam page a person confirmed 
   assert.deepEqual(r.games.map((g) => [g.igdbId, g.steamAppId]), [[416447, 1765990]])
   assert.equal(r.skipped.noSteam, 1)
 })
+
+test('an index game with no PS5 date is derived like a released one; only a date still ahead keeps it out', () => {
+  const info = new Map([[1, { links: { patchNotes: 'https://store.steampowered.com/news/app/101' } }], [2, { links: { patchNotes: 'https://store.steampowered.com/news/app/102' } }], [3, { links: { patchNotes: 'https://store.steampowered.com/news/app/103' } }]])
+  const r = buildAutoRegistry([{ i: 1, n: 'No Date', d: null }, { i: 2, n: 'Dated', d: '2026-01-01' }, { i: 3, n: 'Ahead', d: '2027-01-01' }], info, new Set(), new Set(), '2026-12-02')
+  assert.deepEqual(r.games.map((g) => g.igdbId), [1, 2])
+  assert.equal(r.skipped.notReleased, 1)
+})
