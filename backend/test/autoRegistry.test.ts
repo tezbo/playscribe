@@ -128,3 +128,10 @@ test('a game that joins the hand registry takes its IGDB id over from the auto r
   assert.equal(logs.length, 0)
   assert.equal(store.releaseIgdbIdFromAuto(db, dawnIgdb, 'someone-else'), 0)
 })
+
+test('a game IGDB does not link to Steam gets the Steam page a person confirmed in steam-links.json', () => {
+  // 416447 (PuckOFF: Reloaded) is in steam-links.json; 77 is not.
+  const r = buildAutoRegistry([{ i: 416447, n: 'PuckOFF: Reloaded', d: '2026-10-01' }, { i: 77, n: 'Nothing Linked', d: '2026-10-01' }], new Map(), new Set(), new Set(), '2026-12-02')
+  assert.deepEqual(r.games.map((g) => [g.igdbId, g.steamAppId]), [[416447, 1765990]])
+  assert.equal(r.skipped.noSteam, 1)
+})

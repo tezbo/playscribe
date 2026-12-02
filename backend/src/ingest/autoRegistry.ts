@@ -2,6 +2,7 @@
 // index game whose IGDB entry links a Steam store page. The hand registry always wins; nothing here is "official".
 import { readdirSync, readFileSync } from 'node:fs'
 import type { DB } from '../db.ts'
+import steamLinks from '../sources/steam-links.json' with { type: 'json' }
 import { registry, steamAppIdOf, type RegistryGame, type SourceDef } from '../registry.ts'
 import * as store from '../store.ts'
 
@@ -34,7 +35,8 @@ export const buildAutoRegistry = (index: IndexGame[], info: Map<number, InfoEntr
     // A hand game with no IGDB id and no Steam source (a link-only console exclusive) can only be matched by name.
     if (handIgdbIds.has(g.i) || handNames.has(nameKey(g.n))) { skipped.handRegistered++; continue }
     if (!g.d || g.d > today) { skipped.notReleased++; continue }
-    const app = steamAppIdFromUrl(info.get(g.i)?.links?.patchNotes)
+    // The Steam page a person confirmed for a game IGDB does not link (src/sources/steam-links.json) stands in for a missing one.
+    const app = steamAppIdFromUrl(info.get(g.i)?.links?.patchNotes) ?? (steamLinks as Record<string, { steamAppId?: number }>)[String(g.i)]?.steamAppId
     if (!app) { skipped.noSteam++; continue }
     const appId = Number(app)
     if (handAppIds.has(appId) || seen.has(appId)) { skipped.duplicateApp++; continue }
