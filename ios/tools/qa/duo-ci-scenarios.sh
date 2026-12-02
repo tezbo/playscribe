@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: sweep076 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -512,6 +512,12 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+sweep076) # bug-076 ac_sweep: header art edge on 10 index games (8 with key art, 2 cover-only) in Closed portrait, Closed landscape and Book
+  for id in 17269 1020 135400 125642 403310 250618 340570 52189 136879 159096; do
+    launch -qaRoute index-game/$id; sleep 7; snap sweep076 $id-1-closed-portrait
+    launch -qaRoute index-game/$id -qaOrientation landscape; sleep 7; snap sweep076 $id-2-closed-landscape
+    fold 90 landscape-left; sleep 4; snap sweep076 $id-3-book
+  done ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait
