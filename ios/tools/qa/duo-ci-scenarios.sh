@@ -699,6 +699,17 @@ soa-real1) # #732 real add, probe: the Add sheet, type PuckOFF, dump the tree so
   launch -qaRoute add/keyboard; sleep 3; snap soareal 1-add-sheet
   echo "sim-use help: $(sim-use --help 2>&1 | tr '\n' ' ' | cut -c1-600)"
   echo "type: $(sim-use type "PuckOFF" --device "$UDID" 2>&1 | head -2)"; sleep 4; snap soareal 2-typed ;;
+bug089-std|bug089-ax5) # #739 bug-089: a release the game does not have shows E-3 in every pose: route missing-update/minecraft, then the real playscribe://release/minecraft/no-such-release (app_ref = claude/bug-089-missing-release)
+  case "$s" in bug089-ax5) ex="-UIPreferredContentSizeCategoryName $AX5"; t=ax5;; *) ex=""; t=std;; esac
+  posefn() { case $1 in
+      closed-portrait) ;; book) fold 90 landscape-left ;; open-landscape) fold 180 landscape-left ;;
+      tabletop) fold 90 landscape-left; sleep 2; fold 90 portrait ;; open-portrait) fold 180 portrait ;; esac; }
+  for pose in closed-portrait closed-landscape book open-landscape tabletop open-portrait; do
+    ori=""; [ $pose = closed-landscape ] && ori="-qaOrientation landscape"
+    launch -qaRoute missing-update/minecraft $ex $ori; posefn $pose; sleep 1; snap bug089 $t-route-$pose-1s; sleep 11; snap bug089 $t-route-$pose-11s
+    launch -qaRoute two-update $ex $ori; posefn $pose; sleep 3
+    xcrun simctl openurl "$UDID" "playscribe://release/minecraft/no-such-release" >/dev/null 2>&1; sleep 2; snap bug089 $t-url-$pose-2s; sleep 10; snap bug089 $t-url-$pose-12s
+  done ;;
 alerts736) # #736 Settings "Turn on alerts" row, alerts not yet asked: Closed portrait std + AX3, Open landscape std, light and dark (app_ref = claude/settings-alerts-affordance)
   for ap in light dark; do
     for size in large accessibility-large; do
