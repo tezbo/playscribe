@@ -83,6 +83,8 @@ struct SettingsView: View {
                         switch NotificationService.shared.authorization {
                         case .notDetermined:
                             Button("Turn on alerts") { Task { await NotificationService.shared.requestAuthorization() } }
+                                // Action colour, no chevron: the row reads as something to tap (Iris, settings-turn-on-alerts-affordance).
+                                .foregroundStyle(PlayscribeRole.action)
                                 .frame(minHeight: 52)
                                 .accessibilityIdentifier("turnOnAlerts")
                         case .denied:
