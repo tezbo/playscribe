@@ -130,13 +130,19 @@ struct NoUpdatesLine: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     var gameID: String
+    /// Source on add: the state shows here (game page, Book and Open's reading pane). Off where another place owns it (Tabletop's
+    /// lower half leads with it, and its stage above the fold shows art and title only).
+    var showsSource = true
+    @Environment(\.viewOnlyStage) private var viewOnly
     /// The "checked, nothing yet" line. Only a game in the library promises to tell the reader (Tabletop's lower half, Iris): a game
     /// that is only being browsed has no alert to promise, so it says the plain fact.
     static func checkedCopy(tabletop: Bool, inLibrary: Bool) -> String {
         tabletop && inLibrary ? "No updates yet. We’ll tell you when the first one lands." : "No updates yet."
     }
     var body: some View {
-        if model.feedTracksGame(gameID) {
+        if model.sourceSearchShown(gameID) {
+            if showsSource && !viewOnly { SourceSearchLine(gameID: gameID) }
+        } else if model.feedTracksGame(gameID) {
             VStack(alignment: .leading, spacing: 2) {
                 switch model.checkState {
                 // Tabletop's lower half is the only place a reader looks for why there is nothing (Iris, bug-tabletop-game-details-missing).

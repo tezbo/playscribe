@@ -20,9 +20,43 @@ struct SourceOnAddTests {
 
     @Test func theSearchEndsAtTwoMinutesAndFindsOnAnyRelease() {
         #expect(SourceSearch.timeout == 120)
-        #expect(!AppModel.sourceSearchFound(releases: 0))
-        #expect(AppModel.sourceSearchFound(releases: 1))
+        #expect(!AppModel.sourceSearchFound(ps5Updates: 0))
+        #expect(AppModel.sourceSearchFound(ps5Updates: 1))
         #expect(SourceSearch(startedAt: .now, phase: .searching).isSearching)
         #expect(!SourceSearch(startedAt: .now, phase: .found).isSearching)
+    }
+
+    /// Nadia: "This can take up to N minutes." must match the real timeout; the number changes, never the sentence.
+    @Test func theWaitSentenceMatchesTheRealTimeout() {
+        #expect(SourceCopy.wait == "This can take up to \(Int(SourceSearch.timeout / 60)) minutes.")
+        #expect(SourceCopy.wait == "This can take up to 2 minutes.")
+        #expect(SourceCopy.waitAfter == 10)
+    }
+
+    @Test func theWordsAreTheAgreedOnesWithNoPromise() {
+        #expect(SourceCopy.searching == "Looking for PS5 updates…")
+        #expect(SourceCopy.failed == "Couldn’t look for PS5 updates.")
+        let now = Date()
+        let line = SourceCopy.nothing(checkedAt: now.addingTimeInterval(-60), now: now)
+        #expect(line == "No PS5 updates found yet. Checked 1 min ago.")
+        for words in [SourceCopy.searching, SourceCopy.wait, SourceCopy.failed, line] {
+            #expect(!words.localizedCaseInsensitiveContains("soon"))
+            #expect(!words.contains("will"))
+            #expect(!words.contains("We’ll"))
+        }
+    }
+
+    /// The 2-minute timeout always lands on a fallback, never a spinner: at the limit the phase is not .searching.
+    @Test func foundIsNotShownAndFallbacksAre() {
+        #expect(!SourceSearch(startedAt: .now, phase: .found).isShown)
+        #expect(SourceSearch(startedAt: .now, phase: .nothingFound(checkedAt: .now)).isShown)
+        #expect(SourceSearch(startedAt: .now, phase: .requestFailed).isShown)
+        #expect(!SourceSearch(startedAt: .now, phase: .nothingFound(checkedAt: .now)).isSearching)
+    }
+
+    @Test func spokenStatesAreOneSentenceEach() {
+        #expect(SourceSearchLine.spoken(.searching, showWait: false) == "Looking for PS5 updates…")
+        #expect(SourceSearchLine.spoken(.searching, showWait: true) == "Looking for PS5 updates… This can take up to 2 minutes.")
+        #expect(SourceSearchLine.spoken(.requestFailed, showWait: false) == "Couldn’t look for PS5 updates.")
     }
 }

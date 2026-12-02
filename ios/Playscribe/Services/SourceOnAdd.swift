@@ -51,11 +51,15 @@ struct SourceSearch: Equatable {
         case found
         /// The 2 minutes passed with nothing: the plain fallback with the time of the last look. No promise.
         case nothingFound(checkedAt: Date)
+        /// The app's own request failed (the player's connection): "Couldn’t look for PS5 updates." with Retry.
+        case requestFailed
     }
     var startedAt: Date
     var phase: Phase
 
     var isSearching: Bool { phase == .searching }
+    /// Whether the page, card or tile shows this state (found hands over to the game's own updates).
+    var isShown: Bool { phase != .found }
 
     /// How long the app keeps asking the feed before it says plainly that nothing was found.
     static let timeout: TimeInterval = 120
@@ -77,9 +81,9 @@ extension AppModel {
         let id = game.id
         sourceSearches[id] = SourceSearch(startedAt: .now, phase: .searching)
         sourceSearchTasks[id] = Task { [weak self] in
-            // Failed: nothing was asked, so go back to the page's ordinary line rather than claim a search.
+            // Failed: nothing was asked, so the state says so, with Retry, and claims no search.
             if case .failed = await SourceCheckClient.request(igdbID: igdb) {
-                self?.sourceSearches[id] = nil
+                self?.finishSourceSearch(id, .requestFailed)
                 return
             }
             await self?.pollSourceSearch(id)
@@ -92,7 +96,7 @@ extension AppModel {
         while !Task.isCancelled {
             await refreshFeed()
             await refreshHistories([id])
-            if Self.sourceSearchFound(releases: releases(id).count) {
+            if Self.sourceSearchFound(ps5Updates: ps5Releases(id).count) {
                 finishSourceSearch(id, .found)
                 return
             }
@@ -102,11 +106,34 @@ extension AppModel {
         if !Task.isCancelled { finishSourceSearch(id, .nothingFound(checkedAt: .now)) }
     }
 
-    static func sourceSearchFound(releases: Int) -> Bool { releases > 0 }
+    /// Found means PS5 updates: a game whose only releases are PC ones is still, plainly, "No PS5 updates found yet".
+    static func sourceSearchFound(ps5Updates: Int) -> Bool { ps5Updates > 0 }
 
-    private func finishSourceSearch(_ id: String, _ phase: SourceSearch.Phase) {
-        sourceSearches[id]?.phase = phase
+    func retrySourceSearch(_ id: String) {
+        guard let g = game(id) else { return }
+        sourceSearches[id] = nil
+        startSourceSearch(g)
+    }
+
+    /// Whether this game's page, card or tile shows a source-on-add state right now.
+    func sourceSearchShown(_ gameID: String) -> Bool { sourceSearches[gameID]?.isShown == true }
+
+    /// What VoiceOver announces on each change: one sentence, the singular for one update, the game's own title.
+    func sourceSearchAnnouncement(_ id: String, _ phase: SourceSearch.Phase) -> String {
+        switch phase {
+        case .found:
+            let n = ps5Releases(id).count
+            return "Found \(n) PS5 update\(n == 1 ? "" : "s") for \(gameDisplayName(id))."
+        case .nothingFound: return "No PS5 updates found yet."
+        case .requestFailed: return SourceCopy.failed
+        case .searching: return SourceCopy.searching
+        }
+    }
+
+    func finishSourceSearch(_ id: String, _ phase: SourceSearch.Phase) {
+        sourceSearches[id] = SourceSearch(startedAt: sourceSearches[id]?.startedAt ?? .now, phase: phase)
         sourceSearchTasks[id] = nil
+        AccessibilityNotification.Announcement(sourceSearchAnnouncement(id, phase)).post()
         guard phase == .found else { return }
         // The found state is shown for a beat, then the page is simply the game's updates.
         Task { [weak self] in
@@ -116,4 +143,16 @@ extension AppModel {
     }
 
     func isSearchingSource(_ gameID: String) -> Bool { sourceSearches[gameID]?.isSearching == true }
+}
+
+/// The agreed words (Iris and Ezra, Nadia's no-promise sign, 2 Dec): what is happening now, never what will happen.
+enum SourceCopy {
+    static let searching = "Looking for PS5 updates…"
+    /// Describes the check, so the number is the real timeout (SourceSearch.timeout, 120 s). Change the number, never the sentence.
+    static let wait = "This can take up to \(Int(SourceSearch.timeout / 60)) minutes."
+    /// After this many seconds of searching the second line shows.
+    static let waitAfter: TimeInterval = 10
+    static let failed = "Couldn’t look for PS5 updates."
+    static func nothing(checkedAt: Date, now: Date = .now) -> String { "No PS5 updates found yet. \(AppModel.checkedSentence(checkedAt, now: now))" }
+    static func nothingSpoken(checkedAt: Date, now: Date = .now) -> String { "No PS5 updates found yet. \(AppModel.checkedSentenceSpoken(checkedAt, now: now))" }
 }

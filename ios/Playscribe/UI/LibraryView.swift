@@ -1289,6 +1289,8 @@ extension AppModel {
     enum TileDateKind { case unread, recent, older, none, playsOnPS5, notOnPS5 }
 
     func tileDate(_ row: LibraryRow) -> (kind: TileDateKind, text: String) {
+        // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
+        if sourceSearches[row.id]?.isSearching == true { return (.none, SourceCopy.searching) }
         if let r = row.latest {
             let d = r.ps5Date
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
@@ -1322,6 +1324,7 @@ extension AppModel {
     /// "Elden Ring, last updated Jul 2025, owned".
     func tileAccessibilityLabel(_ row: LibraryRow) -> String {
         let state = tileDate(row)
+        if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
         let when: String
         switch state.kind {
         case .unread, .recent, .older: when = Self.tileUpdateWords(state.kind, state.text)
