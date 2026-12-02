@@ -653,7 +653,7 @@ struct DeckByline: View {
     var body: some View {
         if card.release == nil, model?.sourceSearchShown(card.game.id) == true {
             // Source on add: in place of the headline's line, light text over the art (Iris's spec); one line at std, whole words at AX5.
-            SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false, showsWait: false)
+            SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false, showsWait: false, showsChecked: false)
         } else if card.release == nil {
             // The headline is the game name already; say why there is no update instead of repeating it.
             let line = DeckCard.noReleaseLine(tracked: model?.feedTracksGame(card.game.id) ?? true)
@@ -1052,7 +1052,7 @@ struct DeckStage: View {
                     if let line = upcomingLine {
                         Text(line).foregroundStyle(PlayscribeColor.vellum100)
                     } else if card.release == nil, model.sourceSearchShown(card.game.id) {
-                        SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false, showsWait: false)
+                        SourceSearchLine(gameID: card.game.id, onArt: true, touchable: false, showsWait: false, showsChecked: false)
                     } else if card.release == nil {
                         // The stage headline is the game name already: the line says why there is no update (the date stays).
                         let line = DeckCard.noReleaseLine(tracked: model.feedTracksGame(card.game.id))

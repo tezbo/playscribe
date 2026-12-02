@@ -9,6 +9,8 @@ struct SourceSearchLine: View {
     var gameID: String
     /// Over art (the deck card): light text with the card's shadow.
     var onArt = false
+    /// The deck card keeps to one state line: nothing found reads without the Checked time (the game page keeps it; Iris, #732).
+    var showsChecked = true
     /// False where nothing may be tappable (the Tabletop stage, above the fold).
     var touchable = true
     /// "This can take up to 2 minutes." belongs on the game page only: the deck card's title must win its room (Iris, #732).
@@ -31,7 +33,7 @@ struct SourceSearchLine: View {
 
     private func content(_ s: SourceSearch, now: Date) -> some View {
         let showWait = showsWait && s.phase == .searching && now.timeIntervalSince(s.startedAt) >= SourceCopy.waitAfter
-        let words = Self.words(s.phase)
+        let words = Self.words(s.phase, showsChecked: showsChecked)
         return VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 if s.phase == .searching { lead }
@@ -54,7 +56,7 @@ struct SourceSearchLine: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         // One element per state, with its whole sentence (the failed state keeps Retry as its own button).
         .accessibilityElement(children: s.phase == .requestFailed ? .contain : .ignore)
-        .accessibilityLabel(Self.spoken(s.phase, showWait: showWait))
+        .accessibilityLabel(Self.spoken(s.phase, showWait: showWait, showsChecked: showsChecked))
         .accessibilityIdentifier("sourceSearchLine")
     }
 
@@ -67,19 +69,19 @@ struct SourceSearchLine: View {
         }
     }
 
-    static func words(_ phase: SourceSearch.Phase, now: Date = .now) -> String {
+    static func words(_ phase: SourceSearch.Phase, showsChecked: Bool = true, now: Date = .now) -> String {
         switch phase {
         case .searching: SourceCopy.searching
-        case .nothingFound(let at): SourceCopy.nothing(checkedAt: at, now: now)
+        case .nothingFound(let at): showsChecked ? SourceCopy.nothing(checkedAt: at, now: now) : "No PS5 updates found yet."
         case .requestFailed: SourceCopy.failed
         case .found: ""
         }
     }
 
-    static func spoken(_ phase: SourceSearch.Phase, showWait: Bool, now: Date = .now) -> String {
+    static func spoken(_ phase: SourceSearch.Phase, showWait: Bool, showsChecked: Bool = true, now: Date = .now) -> String {
         switch phase {
         case .searching: showWait ? "\(SourceCopy.searching) \(SourceCopy.wait)" : SourceCopy.searching
-        case .nothingFound(let at): SourceCopy.nothingSpoken(checkedAt: at, now: now)
+        case .nothingFound(let at): showsChecked ? SourceCopy.nothingSpoken(checkedAt: at, now: now) : "No PS5 updates found yet."
         case .requestFailed: SourceCopy.failed
         case .found: ""
         }

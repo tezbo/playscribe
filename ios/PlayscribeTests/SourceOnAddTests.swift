@@ -81,3 +81,13 @@ struct SourceOnAddLayoutTests {
         #expect(tile.contains("Image(systemName: \"magnifyingglass\")"))
     }
 }
+
+@Suite struct SourceOnAddDeckCopyTests {
+    @Test("The deck card's nothing-found line drops the Checked time; the page keeps it (#732)")
+    func deckLineIsOneSentence() {
+        let p = SourceSearch.Phase.nothingFound(checkedAt: .now)
+        #expect(SourceSearchLine.words(p, showsChecked: false) == "No PS5 updates found yet.")
+        #expect(SourceSearchLine.spoken(p, showWait: false, showsChecked: false) == "No PS5 updates found yet.")
+        #expect(SourceSearchLine.words(p).hasPrefix("No PS5 updates found yet. "))
+    }
+}
