@@ -682,6 +682,16 @@ p731c-std|p731c-ax5) # #731 (Closed: inline copy glyph at the end of the PS5 ver
   fold 0 portrait; launch -qaRoute $R $ex; fold 90 landscape-left; sleep 6
   echo "tap More: $(sim-use tap --id rail.more --device "$UDID" 2>&1 | head -1)"; sleep 2; snap p731c book-more
   echo "tap Copy: $(sim-use tap --label "Copy PS5 version" --device "$UDID" 2>&1 | head -1)"; sleep 0.4; snap p731c book-toast-a ;;
+soa2) # #732 reshoot: failed in Book (std, the first run fell onto the outer display), the 0 s searching state, AX5 Closed portrait and landscape scrolled to the state line
+  R=source-on-add/dawnwalker
+  launch -qaRoute $R/failed; fold 90 landscape-left; sleep 5; snap soa2 failed-book-std
+  xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 0 portrait; xcrun simctl launch "$UDID" $B -qaRoute $R/searching >/dev/null; snap soa2 searching-early-a; sleep 1; snap soa2 searching-early-b
+  for st in searching searching15 nothing failed; do
+    launch -qaRoute $R/$st -UIPreferredContentSizeCategoryName $AX5; sleep 2
+    sim-use swipe --from 233,560 --to 233,300 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap soa2 ax5-$st-closed-portrait
+    launch -qaRoute $R/$st -UIPreferredContentSizeCategoryName $AX5 -qaOrientation landscape; sleep 2
+    sim-use swipe --from 340,420 --to 340,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap soa2 ax5-$st-closed-landscape
+  done ;;
 soa-std|soa-ax5|soa-dark|soa-rm) # #732 source on add (Max): five states on the game page in Closed portrait, Closed landscape, Book, Tabletop; Library tile and deck card (needs app_ref = claude/source-on-add-app)
   case "$s" in soa-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; soa-dark) ex="-qaAppearance dark";; *) ex="";; esac
   states="searching searching15 nothing failed found"
