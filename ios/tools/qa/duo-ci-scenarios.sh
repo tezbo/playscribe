@@ -512,7 +512,7 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
-reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS5" with "Not confirmed by the publisher yet." on the update page (Closed
+reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS5" with "Version number not confirmed by the publisher." on the update page (Closed
   # portrait and landscape, std and AX5, dark), the game page row, and the Tabletop stage
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; snap reported744 1-update-portrait
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOrientation landscape; sleep 6; snap reported744 2-update-landscape
