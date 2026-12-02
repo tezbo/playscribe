@@ -17,17 +17,19 @@ Tauri, and Electron. Translate vocabulary for the user's framework; never water 
 
 ## The references
 
+**Where the HIG pages live.** Apple's text is not MIT-licensed, so the pages are not in this public repo. Read them from `/mnt/project-files/design/apple-hig/hig/<page>.md` (hig-lookup.md beside it). If that folder is missing, read the live page at `https://developer.apple.com/design/human-interface-guidelines/<page>` (same name without `.md`). `liquid-glass.md` and the other curated guides are in this skill's `references/`. Where a path below says `references/hig/<page>.md`, use the project-files folder, except `liquid-glass.md`.
+
 Everything lives under `references/` relative to this skill's directory. Every guideline page is
 named in the tables below, so open a page straight from the table that routes you to it.
 
 | Path | What it is |
 | --- | --- |
-| `references/hig/<page>.md` | One file per HIG page in Apple's own wording and headings. Platform headings are relabeled by device class for skimming: `Phone (iOS)`, `Tablet (iPadOS)`, `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations such as `Tablet and desktop (iPadOS, macOS)`. Sections that apply only to tvOS, visionOS, or watchOS are omitted; sentences that mention them stay |
+| `/mnt/project-files/design/apple-hig/hig/<page>.md` (not in the repo: Apple's text, see below) | One file per HIG page in Apple's own wording and headings. Platform headings are relabeled by device class for skimming: `Phone (iOS)`, `Tablet (iPadOS)`, `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations such as `Tablet and desktop (iPadOS, macOS)`. Sections that apply only to tvOS, visionOS, or watchOS are omitted; sentences that mention them stay |
 | `references/hig/liquid-glass.md` | Curated guide to the Liquid Glass material with a review checklist and Flutter, Tauri, Electron, and React Native translation |
 | `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
 | `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, and code that blocks iPhone Duo adaptation, each with its citation and replacement |
 | `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
-| `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
+| `/mnt/project-files/design/apple-hig/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
 
 Rules for using them:
 
@@ -75,7 +77,7 @@ UIKit, or AppKit, also load `references/cross-platform.md` to translate Apple's 
 Every page is here, including the ones placed above. Open the file directly; names follow
 Apple's page titles.
 
-| Section | Files in `references/hig/` |
+| Section | Files in `/mnt/project-files/design/apple-hig/hig/` |
 | --- | --- |
 | Getting started | `design-principles.md`, `designing-for-ios.md`, `designing-for-ipados.md`, `designing-for-macos.md`, `designing-for-games.md`, `designing-for-iphone-duo.md` |
 | Foundations | `accessibility.md`, `app-icons.md`, `branding.md`, `color.md`, `dark-mode.md`, `icons.md`, `images.md`, `inclusion.md`, `layout.md`, `materials.md`, `motion.md`, `privacy.md`, `right-to-left.md`, `sf-symbols.md`, `typography.md`, `writing.md` |
@@ -92,7 +94,7 @@ Apple's page titles.
 | Technologies | `airplay.md`, `app-clips.md`, `apple-in-app-purchase.md`, `apple-pay.md`, `augmented-reality.md`, `generative-ai.md`, `icloud.md`, `machine-learning.md`, `maps.md`, `nfc.md`, `sign-in-with-apple.md`, `siri.md`, `voiceover.md` |
 | Curated | `liquid-glass.md` |
 
-To find which pages mention a term, search the folder: `grep -ril "size class" references/hig`.
+To find which pages mention a term, search the folder: `grep -ril "size class" /mnt/project-files/design/apple-hig/hig`.
 
 ## Apple's design principles
 
