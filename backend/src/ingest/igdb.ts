@@ -1,3 +1,4 @@
+import steamLinks from '../sources/steam-links.json' with { type: 'json' }
 import { USER_AGENT, type FetchFn } from '../http.ts'
 import { artworkFields, artworkOf, artworkTypes, squareCoverOf } from '../artwork.ts'
 import overrides from '../../scripts/ps5-date-overrides.json' with { type: 'json' }
@@ -116,7 +117,7 @@ export class Igdb {
     const access = (overrides as Record<string, { d?: string }>)[String(g.id)]?.d ? undefined : earlyAccessOf(g.release_dates, ps5, (i) => status.get(i!), PS5_LAUNCH, (i) => format.get(i!))
     const ahead = access && access.full > new Date().toISOString().slice(0, 10)
     // IGDB's external-games link to Steam is missing for some games that still list the store page among their websites (PuckOFF: Reloaded).
-    const steamUid = (g.external_games ?? []).find((e: any) => e.external_game_source === steam)?.uid ?? steamAppIdFromWebsites(g.websites)
+    const steamUid = (g.external_games ?? []).find((e: any) => e.external_game_source === steam)?.uid ?? steamAppIdFromWebsites(g.websites) ?? (steamLinks as Record<string, { steamAppId?: number }>)[String(g.id)]?.steamAppId
     return {
       igdbId: g.id,
       slug: g.slug,

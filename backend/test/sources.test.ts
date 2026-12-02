@@ -508,3 +508,9 @@ test('a Steam store page among IGDB websites gives the app id when external game
   assert.equal(steamAppIdFromWebsites([{ url: 'https://example.com' }]), null)
   assert.equal(steamAppIdFromWebsites(undefined), null)
 })
+
+test('steam-links.json: every entry names a numeric Steam app id', async () => {
+  const links = (await import('../src/sources/steam-links.json', { with: { type: 'json' } })).default as Record<string, { steamAppId?: number }>
+  for (const [igdbId, v] of Object.entries(links)) if (!igdbId.startsWith('$')) assert.ok(Number.isInteger(v.steamAppId) && v.steamAppId! > 0, `${igdbId} needs a steamAppId`)
+  assert.equal(links['416447']!.steamAppId, 1765990)
+})
