@@ -12,7 +12,7 @@ C1 = re.compile(r"[A-Za-z]'[A-Za-z]")                       # don't, isn't, game
 C2 = re.compile(r'[·•∙⋅]')                # middle dot, bullet
 C3 = re.compile(r'\b\d{1,2}\s+' + MONTH + r'\b(?!,?\s+(?:19|20)\d\d)(?!\s*\\\()')  # 22 Oct with no year
 C3F = re.compile(r'\bd{1,2}\s+MMM+\b(?!.*y)')                # date format without y
-C4 = re.compile(r"\b(?:coming soon|soon|we'll|we’ll|will)\b", re.I)
+C4 = re.compile(r"\b(?:coming soon|(?<!as )soon(?! as)|we'll|we’ll|will)\b", re.I)  # "as soon as" is not a promise
 SKIP_PATH = re.compile(r'(Tests?|UITests?|Fixtures?|Preview|\.build)(/|$)')
 
 def is_ui_string(s):
