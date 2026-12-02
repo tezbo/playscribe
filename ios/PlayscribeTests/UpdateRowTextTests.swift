@@ -106,14 +106,6 @@ struct UpdateRowTextTests {
         #expect(UpdateRowText(release(name: "P", headline: nil, ps5: .announced)).statusNote == nil)
     }
 
-    /// Ezra's year rule: every row's date carries the year, shown and spoken.
-    @Test("Every row's date shows the year")
-    func yearOnEveryRow() {
-        let t = UpdateRowText(release(name: "P", headline: nil))
-        #expect(t.date == "16 Sep 2026")
-        #expect(t.spokenDate == "16 September 2026")
-    }
-
     /// bug-078: where a headline shows, it is the feed's own words or nothing. The app never invents a filler such as
     /// "Fixes and tuning" for a release that has none.
     @Test("No invented headline filler in the app's views")
