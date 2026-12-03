@@ -348,7 +348,9 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
 
   const k = kind()
   // A studio or Steam post spelling a version another way ("1.4.0" for "1.4") joins the release already stored.
-  const versionKey = store.equivalentRelease(db, game.id, naming.versionKey, post.publishedAt)?.version_key ?? naming.versionKey
+  // A number reused a year or more later is a new patch (Hades II's Early Access "Patch 2", 2024, and "Post-Launch Patch 2", 2026).
+  const freshKey = store.recycledVersionKey(db, game.id, naming.versionKey, post.publishedAt, PS5_RECYCLED_DAYS)
+  const versionKey = store.equivalentRelease(db, game.id, freshKey, post.publishedAt)?.version_key ?? freshKey
   const releaseId = track(store.upsertRelease(db, { gameId: game.id, versionKey, displayName: naming.displayName, kind: k.kind, kindBasis: k.kindBasis, announcedAt: post.publishedAt, notes, sourceId: s.id }))
   if (deps.repairClaims && pcBuildNamed && store.renameRelease(db, releaseId, naming.displayName)) deps.log?.(`backfill: renamed ${releaseId} to "${naming.displayName}", a PC build number`)
 
