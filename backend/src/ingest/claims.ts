@@ -55,6 +55,8 @@ export const pcTitledPost = (title: string) => {
   return (
     /\bpc\s+(?:only\s+|version\s+)?(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b/i.test(title) ||
     /\b(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b[^|]{0,40}\b(?:for|on)\s+(?:the\s+)?pc\b(?!\s*(?:,|and|&|\/)\s*\w)/i.test(title) ||
+    // core-stale-43: "Latest Update Released for Windows" (Psychonauts 2), "Patch for MacOS": a computer OS named as the target.
+    /\b(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b[^|]{0,40}\bfor\s+(?:windows|mac\s*os|macos|mac)\b(?!\s*(?:,|and|&|\/)\s*\w)/i.test(title) ||
     /\(\s*pc\s+only\s*\)|\bpc[-\s]only\b/i.test(title)
   )
 }
@@ -187,6 +189,9 @@ export const isNewsOnlyTitle = (title: string, opts: { patchnotesTag?: boolean }
   const hasNotes = /\b(?:change\s*-?logs?|(?:patch|release|hot\s*-?fix)\s+notes?|what['\u2019]?s\s+new)\b/i.test(title)
   if (isAnnouncementTitle(title)) return true
   if (hasNotes) return false
+  // core-stale-43: a sale headline that names no update, patch, fix or version is news even when Steam tagged it patch notes
+  // ("Double Fine PsychOdyssey DLC and the best sale yet!"). "Autumn sales & Compatibility issues resolved" is a release.
+  if (/\bsales?\b/i.test(title) && !/\b(?:update[ds]?|patch(?:es)?|hot\s*-?fix(?:es)?|fix(?:es|ed)?|resolved|languages?|v?\d+\.\d+)\b/i.test(title)) return true
   // A developer diary with no version number is news, `#N` or not ("Development Update #7 - TFH is Coming to Consoles"), unless Steam tagged it patch notes.
   if (!/\d+\.\d+/.test(title) && /\bdev(?:elopment|eloper)?s?['\u2019]?\s+(?:update|diary|diaries|log)\b/i.test(title)) return !opts.patchnotesTag
   // A patch for another title in the same Steam feed ("Patch 1.9.7 for the first Kingdom Come: Deliverance") is not this game's release.
