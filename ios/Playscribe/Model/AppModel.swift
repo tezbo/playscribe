@@ -1500,6 +1500,17 @@ final class AppModel {
             nav.anchors["library"] = nil
         // QA (INTERNAL, 0.5.6): "index-game/<igdbID>" opens a PS5-index game that the catalogue lacks, browsed, as a search hit or
         // an Upcoming tile would: no catalogue details, so its page shows "More about this game soon." (igdb 335660 is My Little Puppy).
+        // QA (INTERNAL, bug-093): "add-via-search/<igdbID>[/library]" empties the Library, then adds that PS5-index game through the
+        // real addGames path (the live feed, no forced state), as a search tap does. The hero reads "Looking for PS5 updates…" while
+        // the history loads, then the newest PS5 update. 135400 is Minecraft. Without /library the game's page opens.
+        case "add-via-search" where parts.count >= 1:
+            resetDemo()
+            data = PersistedState(collection: [])
+            if let id = Int(parts[0]), let e = PS5Index.shared.entry(igdb: id) {
+                let g = PS5Index.shared.game(e)
+                addGames([g], status: .owned)
+                if !parts.contains("library") { openGame(g.id, chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
+            }
         case "index-game" where parts.count == 1:
             if let id = Int(parts[0]), let e = PS5Index.shared.entry(igdb: id) { browseGame(PS5Index.shared.game(e)) }
         // QA (INTERNAL): a PS5 update whose headline holds one word wider than the AX5 column, shown in the Updates tab
@@ -1688,6 +1699,7 @@ final class AppModel {
         addedOrder = ids
         nav.anchors["library"] = "lib-\(ids[0])"
         for g in new { startSourceSearch(g) }
+        for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
         #if INTERNAL

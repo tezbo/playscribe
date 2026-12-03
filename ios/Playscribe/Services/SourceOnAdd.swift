@@ -91,6 +91,41 @@ extension AppModel {
         }
     }
 
+    /// Whether an added game needs its history fetched now: the feed follows it, but none is held yet (bug-093: a tracked game
+    /// added from search showed "No patch notes yet" on the hero until the next refresh, while its page already had notes).
+    func needsHistoryLoad(_ game: CatalogGame) -> Bool {
+        feedTracksGame(game.id) && gameReleases[game.id] == nil && ps5Releases(game.id).isEmpty
+    }
+
+    /// What the in-between state becomes once the history fetch returns: a held history ends it (the updates show, or the
+    /// honest "No patch notes yet" for a game that truly has none); no history means the fetch failed, so say that.
+    static func historyLoadResult(historyHeld: Bool) -> SourceSearch.Phase? { historyHeld ? nil : .requestFailed }
+
+    /// bug-093: show the searching state on the hero, tile and page while the added game's history loads, then settle it.
+    func startHistoryLoad(_ game: CatalogGame) {
+        guard PushRegistrar.appCallsEnabled, needsHistoryLoad(game) else { return }
+        let id = game.id
+        sourceSearchTasks[id]?.cancel()
+        sourceSearches[id] = SourceSearch(startedAt: .now, phase: .searching)
+        sourceSearchTasks[id] = Task { [weak self] in
+            guard let self else { return }
+            await self.refreshHistories([id])
+            guard !Task.isCancelled else { return }
+            self.sourceSearchTasks[id] = nil
+            if let phase = Self.historyLoadResult(historyHeld: self.gameReleases[id] != nil) {
+                // The index (read just now) does not follow this game after all: it is a source-on-add game, so search as one.
+                if !self.feedTracksGame(id), self.feedIndexGames != nil {
+                    self.sourceSearches[id] = nil
+                    self.startSourceSearch(game)
+                } else {
+                    self.finishSourceSearch(id, phase)
+                }
+            } else {
+                self.sourceSearches[id] = nil
+            }
+        }
+    }
+
     /// Refreshes the feed until the game's updates arrive or the timeout passes.
     private func pollSourceSearch(_ id: String) async {
         let started = sourceSearches[id]?.startedAt ?? .now

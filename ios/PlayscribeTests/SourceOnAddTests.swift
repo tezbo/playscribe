@@ -100,3 +100,21 @@ struct SourceOnAddLayoutTests {
         #expect(SourceSearchLine.words(p).hasPrefix("No PS5 updates found yet. "))
     }
 }
+
+/// bug-093: a tracked game added from search must never read "No patch notes yet" on the hero while its notes are loading.
+@MainActor
+struct HistoryLoadOnAddTests {
+    @Test("A held history ends the in-between state; a missing one reads as a failed look, never as no notes (bug-093)")
+    func theResultNeverClaimsNoNotes() {
+        #expect(AppModel.historyLoadResult(historyHeld: true) == nil)
+        #expect(AppModel.historyLoadResult(historyHeld: false) == .requestFailed)
+    }
+
+    @Test("The in-between state is the hero's searching line, not the no-release line (bug-093)")
+    func theHeroShowsTheSearchingStateInBetween() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "hist-\(UUID().uuidString).json"))
+        m.sourceSearches["minecraft"] = SourceSearch(startedAt: .now, phase: .searching)
+        #expect(m.sourceSearchShown("minecraft"))
+        #expect(m.isSearchingSource("minecraft"))
+    }
+}
