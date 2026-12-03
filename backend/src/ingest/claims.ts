@@ -1,9 +1,9 @@
 // What a post does and does not say about PS5 (r050-feed-ps5-claim-fixes, from Quinn's spot-check of 25 rows).
 // Each rule is conservative: when it fires, the feed claims less ("announced", or no PS5 row), never more.
 
-/** A test build is not a release: PTB, public test, test build, beta, preview, playtest. Read from the title only. */
+/** A test build is not a release: PTB, PTS (The Division 2's "Spearfall PTS Patch Notes"), public test, test build, beta, preview, playtest. Read from the title only. */
 export const isTestBuildPost = (title: string) =>
-  /\b(ptb|public\s+test(?:ing)?(?:\s+(?:realm|build|server|branch))?|test\s+(?:build|server|realm|branch)|(?:open\s+|closed\s+)?beta|preview(?:\s+build)?|playtest|experimental\s+branch)\b/i.test(title)
+  /\b(ptb|pts|public\s+test(?:ing)?(?:\s+(?:realm|build|server|branch))?|test\s+(?:build|server|realm|branch)|(?:open\s+|closed\s+)?beta|preview(?:\s+build)?|playtest|experimental\s+branch)\b/i.test(title)
 
 /**
  * A headline announcing an update that has not shipped ("Palworld's next major update, Feybreak, releases on Dec. 23",

@@ -5,14 +5,15 @@ import type { Platform, Trust } from './types.ts'
 export interface SourceDef {
   id: string
   /** pressIndex: a press site's paged list of update articles; matching articles are opened for their facts. */
-  kind: 'rss' | 'html' | 'steamNews' | 'pressIndex' | 'bluesky' | 'statuspage' | 'mojangNotes' | 'riotNews' | 'bandaiNews' | 'codPatchNotes' | 'poeForum'
+  kind: 'rss' | 'html' | 'steamNews' | 'pressIndex' | 'bluesky' | 'statuspage' | 'mojangNotes' | 'riotNews' | 'bandaiNews' | 'codPatchNotes' | 'poeForum' | 'ubisoftNews'
   url: string
   platforms: Platform[]
   trust: Trust
   fetch: 'auto' | 'manual'
   /** always: every item is about PS5 (shared feeds still match the game by name). explicit: the post must name PS5. */
   ps5Signal: 'always' | 'explicit'
-  /** A feed shared by several games or products: a post counts only if its text names one of these (case and accents ignored). */
+  /** A feed shared by several games or products: a post counts only if its text names one of these (case and accents ignored).
+   * For ubisoftNews, Ubisoft's own tag names for the game on a shared news page ("ASSASSIN'S CREED VALHALLA"), matched whole. */
   mentions?: string[]
   /** Only posts that read like a patch post become releases; the rest are dropped (an official account's other posts). */
   patchOnly?: boolean
