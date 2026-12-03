@@ -14,7 +14,13 @@ export const isAnnouncementTitle = (title: string) =>
   /\b(?:next|upcoming)\s+(?:major\s+|big\s+|free\s+)?(?:update|patch|hotfix|season|expansion)\b(?!\s*v?\d+(?:\.\d+)+)/i.test(title) ||
   /\b(?:update|patch|hotfix|season|expansion)\b[^|]{0,40}\b(?:is\s+)?(?:coming|arrives?|arriving|releases?|launch(?:es|ing)?|drops?)\s+(?:soon|tomorrow|next\b|this\s+(?:week|month)|(?:on|in)\s+(?:\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d))/i.test(title) ||
   // "... A free update is also coming!": an update that is only promised, with no date (Capcom posts this to every Resident Evil game's feed).
-  /\b(?:update|patch|hotfix)\s+(?:is\s+)?(?:also\s+)?(?:coming|on\s+the\s+way)\s*[!.]*\s*$/i.test(title)
+  /\b(?:update|patch|hotfix)\s+(?:is\s+)?(?:also\s+)?(?:coming|on\s+the\s+way)\s*[!.]*\s*$/i.test(title) ||
+  // A dated teaser with no "on": "Resonance Update Releases November 24th, 2026", "Free Update Releasing 3 December".
+  /\b(?:update|patch|hotfix|expansion)\b[^|]{0,40}\b(?:releases?|releasing|launch(?:es|ing)?|arriv(?:es|ing))\s+(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d|\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))/i.test(title) ||
+  // core-stale-43: a headline that only names the update's date or teases it ("Announcing - Phasmophobia's December Update",
+  // "Incursions Update Release Date Announcement", "Announcing: Future Winter Update") is news, unless it also says something is out.
+  ((/^\W*announcing\s*[-\u2013\u2014:]/i.test(title) || /\b(?:update|patch)\b[^|]{0,30}\brelease\s+date\s+announc/i.test(title)) &&
+    !/\d+\.\d+|\b(?:out\s+now|is\s+out|is\s+here|is\s+live|now\s+live|live\s+now|available|released)\b/i.test(title))
 
 const PLAYSTATION = /\b(ps5|ps4|playstation)\b/i
 

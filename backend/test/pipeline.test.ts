@@ -715,6 +715,25 @@ test('a game last filled under older IGDB rules is asked again once, then left a
   assert.equal(calls, first * 2, 'a row from before the rule change is refreshed')
 })
 
+// core-stale-43: Phasmophobia's "Announcing - Phasmophobia's December Update" (1 Dec 2026) teased an update launching 8 Dec and was
+// stored as a live PS5 release. A teaser headline is news; a same-day post that says the update is available is still the release.
+test('a teaser headline ("Announcing - ... December Update", launching later) is not a release; a same-day "now available" post is', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([
+      { gid: '71', title: "Announcing - Dawnwalker's December Update", date: recent(6), contents: 'Our final update of the year will launch December 8th on PC and PS5 and bring a new region and a winter event.' },
+      { gid: '72', title: 'December Update is now available', date: recent(4), contents: 'The December Update is now available on PC and PS5.[h2]Changes[/h2][list][*]Added the winter event[*]Fixed a crash[/list]', tags: ['patchnotes'] },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const releaseOf = (gid: string) => (db.prepare("SELECT release_id FROM seen_posts WHERE post_id = ?").get(gid) as { release_id: string | null } | undefined)?.release_id ?? null
+  assert.equal(releaseOf('71'), null, 'the teaser makes no release')
+  const live = getRelease(db, releaseOf('72')!)!
+  assert.equal(live.platforms.find((p) => p.platform === 'ps5')!.status, 'live')
+})
+
 // core-stale-43: Psychonauts 2 showed a sale post and a Windows-only update as its newest PS5 updates.
 test('a sale post tagged patch notes makes no release; an update "Released for Windows" gets no PS5 row', async () => {
   const db = openDb(':memory:')

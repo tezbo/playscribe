@@ -37,6 +37,28 @@ test('a headline that only promises an update ("A free update is also coming!") 
     assert.ok(!isAnnouncementTitle(t), t)
 })
 
+// core-stale-43: teasers that date or announce an update and say nothing is out yet. Measured over all 49,972 stored releases: 64 flip, all teasers.
+test('a teaser headline ("Announcing - ... December Update", "Update Releases November 24th", "Update Release Date Announcement") is an announcement', () => {
+  for (const t of [
+    "Announcing - Phasmophobia's December Update",
+    "Announcing - Phasmophobia's Resonance Update Releases November 24th, 2026",
+    'Announcing: Future Winter Update',
+    'Incursions Update Release Date Announcement',
+    'The Old Peace Update Launches December 10',
+    'Announcing Grim Protocols - Free Update Releasing 3 December',
+  ])
+    assert.ok(isAnnouncementTitle(t), t)
+  for (const t of [
+    'December Update is now available',
+    'FragPunk November 5th Update Announcement',
+    'Strinova November 19, 2026, Update Announcement',
+    "Leena's final major update is here! Release date announced!",
+    'Announcing - Update 1.4 is out now',
+    'Announcing the Manta Update Open Beta',
+  ])
+    assert.ok(!isAnnouncementTitle(t), t)
+})
+
 // core-stale-43: Psychonauts 2's newest "PS5 updates" were a sale post tagged patch notes and "Latest Update Released for Windows".
 // Measured over all 49,972 stored releases: 9 sale headlines and 4 Windows or Mac titles flip, all correctly.
 test('a sale headline naming no update is news; an update "for Windows" or "for MacOS" is PC-only', () => {
