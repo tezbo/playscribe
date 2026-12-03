@@ -5,7 +5,7 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.6.0 candidate
 
-Playscribe 0.6 is about one question: what changed in my game? Of the 280 most popular PS5 games that are out, 165 now show their newest PS5 update with its notes. Every other game says plainly that no PS5 notes were found yet, and when it last checked, instead of a blank page or a PC patch. Beta 8 also fixes issues found in beta 7. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.6 is about one question: what changed in my game? Of the 280 most popular PS5 games that are out, 165 now show their newest PS5 update with its notes. The rest show the latest PS5 update we have, or say plainly that no PS5 notes were found yet, instead of a blank page or a PC patch. Beta 8 also fixes issues found in beta 7. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
 Your Duo checks for beta 8
 1. Open five games you play. Each lands on its newest update. It either lists what changed, or says plainly that no notes were found yet, with a Checked time. No game opens blank or shows a PC patch as a PS5 one.
