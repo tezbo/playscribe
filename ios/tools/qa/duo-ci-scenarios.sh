@@ -515,6 +515,15 @@ opened23) # beta 8 gate: opened games across coverage states, Closed portrait st
   launch -qaRoute gamepage/path-of-exile -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap opened23 path-of-exile-ax5
   launch -qaRoute gamepage/re4 -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap opened23 re4-ax5
   launch -qaRoute index-game/142391; sleep 6; snap opened23 index-142391-std ;;
+welcome10-std|welcome10-ax5) # beta 8 gate: the first-run welcome card in six poses, then Skip (tour ends) in two of them
+  if [ "$s" = welcome10-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
+  launch -qaRoute first-run $ex; sleep 4; snap welcome10 $z-closed-portrait
+  launch -qaRoute first-run $ex -qaOrientation landscape; sleep 4; snap welcome10 $z-closed-landscape
+  launch -qaRoute first-run $ex; fold 90 landscape-left; sleep 4; snap welcome10 $z-book
+  launch -qaRoute first-run $ex; fold 180 landscape-left; sleep 4; snap welcome10 $z-open-landscape
+  launch -qaRoute first-run $ex; fold 120 portrait; sleep 4; snap welcome10 $z-tabletop
+  launch -qaRoute first-run $ex; fold 180 portrait; sleep 4; snap welcome10 $z-open-portrait
+  sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcome10 $z-open-portrait-after-skip ;;
 honestmiss-std|honestmiss-ax5|honestmiss-dark) # #718 (Max): honest-miss states, 4 poses x routes; std (light), ax5 (light), dark (std) (app_ref = claude/ branch of #718)
   case "$s" in honestmiss-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss-dark) ex="-qaAppearance dark";; *) ex="";; esac
   for r in no-notes-update/minecraft/page no-notes-update/minecraft pc-only/dawnwalker/page pc-only/dawnwalker gamepage/dawnwalker demo; do
