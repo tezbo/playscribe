@@ -339,39 +339,44 @@ const isBareLabel = (t: string) => LINK_LABEL.test(t) && !CHANGE_WORD.test(t) &&
  * socials to get the codes", "We look forward to seeing you in our Discord community!". Unlike a promo line it is dropped even
  * beside a change word ("Follow us on Reddit and @Battlefield … for the rollout of updates"), unless it opens with one.
  */
-const SOCIAL_CHANNEL = /\b(?:discord|twitter|x \(formerly twitter\)|reddit|facebook|instagram|tiktok|youtube|twitch|bluesky|threads|whatsapp|socials|social (?:media|channels?|networks?)|newsletter|forums?|community (?:hub|server|channels?)|official channels)\b/i
-const SOCIAL_CALL = /\b(?:follow(?:ing)?|join(?:ing)?|find us|see you|seeing you|chat(?:ting)? with|talk(?:s|ing)? to|hang out|keep an eye on|stay (?:tuned|up to date|informed|connected)|let us know|reach (?:out|us)|share (?:your|it|them)|tell us|feedback|sign up|subscribe|come say)\b/i
+const SOCIAL_CHANNEL = /\b(?:bug reporter|bug report(?:ing)? (?:form|forums?|site|tool|hub|page)|discord|twitter|x \(formerly twitter\)|reddit|facebook|instagram|tiktok|youtube|twitch|bluesky|threads|whatsapp|socials|social (?:media|channels?|networks?)|newsletter|forums?|community (?:hub|server|channels?)|official channels)\b/i
+const SOCIAL_CALL = /\b(?:report (?:your|it|them|any|bugs?|issues?)|follow(?:ing)?|join(?:ing)?|find us|see you|seeing you|chat(?:ting)? with|talk(?:s|ing)? to|hang out|keep an eye on|stay (?:tuned|up to date|informed|connected)|let us know|reach (?:out|us)|share (?:your|it|them)|tell us|feedback|sign up|subscribe|come say)\b/i
 const OPENS_WITH_CHANGE = /^[^\p{L}\p{N}]*(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)?|improv(?:ed|es)|remov(?:ed|es)|chang(?:ed|es)|updat(?:ed|es)|resolv(?:ed|es)|adjust(?:ed|s)?|new)\b/iu
 // A change named anywhere in a sentence keeps it (Quinn on #788: "For users who have Discord linked, you can also now invite
 // Discord friends to play", "We added a link to our Discord channel … from the main menu", "we've also unlocked Developer Mode").
 const CHANGE_VERB = /\b(?:(?:re-?)?add(?:ed|s)|fix(?:ed|es)|unlock(?:ed|s)|enabl(?:ed|es)|disabl(?:ed|es)|introduc(?:ed|es)|replac(?:ed|es)|remov(?:ed|es)|rework(?:ed|s)|re-?design(?:ed|s)|improv(?:ed|es)|adjust(?:ed|s)|(?:can|will) (?:also )?now|now (?:be )?(?:able|available|supports?|lets?|allows?|shows?|has|have|includes?))\b/i
-const socialSentence = (t: string) => !OPENS_WITH_CHANGE.test(t) && !CHANGE_VERB.test(t) && SOCIAL_CHANNEL.test(t) && SOCIAL_CALL.test(t) && /\b(?:us|our|we|you)\b/i.test(t)
+// "Report your experience at R6Fix." names the studio's own tool, not a channel word, but is the same call.
+const REPORT_CALL = /^(?:please\s+)?report your experience (?:at|with|on|via)\b/i
+const socialSentence = (t: string) =>
+  REPORT_CALL.test(t) || (!OPENS_WITH_CHANGE.test(t) && !CHANGE_VERB.test(t) && SOCIAL_CHANNEL.test(t) && SOCIAL_CALL.test(t) && /\b(?:us|our|we|you|your)\b/i.test(t))
 /**
  * A line without its calls to the studio's channels, judged a sentence at a time, so the news a line carries stays ("We're aware
  * of an issue … Our team is already working on a fix" keeps that, losing "please stay tuned to our social channels for updates").
  * Empty when the line was only such calls.
  */
 export const withoutSocialCalls = (text: string): string => {
-  if (!SOCIAL_CHANNEL.test(text)) return text
+  if (!SOCIAL_CHANNEL.test(text) && !/\breport your experience\b/i.test(text)) return text
   // Sentences, and lines glued with ": " ("…not visible anymore: We have fixed a lot of issues reported … on our Discord").
   const pieces = text.split(/((?<=[.!?]):?\s+(?=\S)|:\s+(?=\p{Lu}))/u)
-  let out = ''
   let changed = false
   for (let i = 0; i < pieces.length; i += 2) {
-    let p = pieces[i]!
+    const p = pieces[i]!
     // A call glued to a sentence by a comma ("…working on a fix, please stay tuned to our social channels for updates.").
     const m = p.match(/^(.*?\S),\s+((?:please|and|so) .*)$/i)
     if (m && socialSentence(m[2]!) && !socialSentence(m[1]!)) {
-      p = `${m[1]}.`
+      pieces[i] = `${m[1]}.`
+      changed = true
+    } else if (socialSentence(p)) {
+      pieces[i] = ''
       changed = true
     }
-    if (socialSentence(p)) {
-      changed = true
-      continue
-    }
-    out += (out ? (pieces[i - 1] ?? ' ') : '') + p
   }
-  return changed ? out.trim() : text
+  if (!changed) return text
+  // A short question that led into a dropped call goes with it ("Encountering a bug? Report your experience with Bug Reporter.").
+  for (let i = 0; i < pieces.length; i += 2) if (/\?$/.test(pieces[i]!) && pieces[i]!.split(/\s+/).length <= 6) pieces[i] = ''
+  let out = ''
+  for (let i = 0; i < pieces.length; i += 2) if (pieces[i]) out += (out ? (pieces[i - 1] ?? ' ') : '') + pieces[i]
+  return out.trim()
 }
 export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
 

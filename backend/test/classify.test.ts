@@ -440,6 +440,10 @@ test('no web address, handle credit or social call is shown in the notes; the ch
   assert.equal(cleanText('Replaced broken Twitch streaming authentication with a dedicated authentication service on www.riftbreaker.com'), 'Replaced broken Twitch streaming authentication with a dedicated authentication service.')
   assert.equal(cleanText('🔗 http://discord.gg/nba2k'), '')
   for (const line of ['X/Twitter: @KILLKNIGHTGame', '@Praeyforthegods on Twitter', '@donna_macaroni, @wandrew17286, @oooooo_li and more.']) assert.equal(cleanText(line), '', line)
+  // Siege's sign-off as stored before the link went (Quinn, feed 78ea36f): the question goes with its call.
+  assert.equal(withoutSocialCalls('Encountering a bug? Report your experience with Bug Reporter.'), '')
+  assert.equal(withoutSocialCalls('Encountering a bug? Report your experience at R6Fix.'), '')
+  assert.equal(withoutSocialCalls('Fixed a crash when opening the Bug Reporter from the pause menu.'), 'Fixed a crash when opening the Bug Reporter from the pause menu.')
   const notes = tagNotes([{ title: 'Changes', items: ['Fixed the lobby timer.', 'My Twitter: https://twitter.com/SuperSixStudios', 'Keep an eye on our socials to get the codes!'].map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })) }])
   assert.deepEqual(notes.flatMap((n) => n.items.map((i) => i.text)), ['Fixed the lobby timer.'])
 })
