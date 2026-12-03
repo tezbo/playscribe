@@ -217,8 +217,8 @@ const STEAM_EMBED = /\[\/?(?:expand|dynamiclink|carousel|video|previewyoutube)(?
  * Stray BBCode left in stored text by an older parser ("[/*]" items, "[expand type=details]"): strip it and keep the words it wraps,
  * and drop an item it leaves empty. A bare "[]" (an empty checkbox) with nothing after it is dropped too.
  */
-const stripStray = (items: NoteItem[]): NoteItem[] =>
-  items.map((i) => ({ ...i, text: cleanText(i.text) })).filter((i) => i.text.length > 0 && i.text !== '[]')
+const stripStray = (items: NoteItem[], keepGapLines = false): NoteItem[] =>
+  items.map((i) => ({ ...i, text: cleanText(i.text) })).filter((i) => i.text.length > 0 && i.text !== '[]' && (keepGapLines || !hasWordGap(i.text)))
 
 // Text that the web turned into mojibake (UTF-8 read as Windows-1252): "Heartâ€™s" is "Heart’s".
 const MOJIBAKE: [RegExp, string][] = [
@@ -259,14 +259,52 @@ export const cleanText = (text: string): string => {
   t = t.replace(/\[([^\]\n]+)\]\((?:https?:\/\/)[^)\s]+\)/g, '$1')
   // Only the escapes Steam's Markdown writes for brackets, emphasis and the backslash itself: "\(" or "\-" in a path stays,
   // and so does the shrug's arm ("¯\_(ツ)_/¯").
-  t = t.replace(/(?<!¯)\\([\[\]*_#\\])/g, '$1')
+  t = t.replace(/(?<!¯)\\([\[\]*_#\\])/g, (m, c: string, i: number, all: string) => ((c === '[' || c === ']') && inPath(all, i) ? m : c))
   t = t.replace(/\*{2,}/g, '')
   t = decodeAll(t)
   for (const [from, to] of MOJIBAKE) t = t.replace(from, to)
   // Zero-width joiners stay only inside emoji ("🚶‍♂️"): one at either end of the text or beside plain text is dropped.
   t = t.replace(/[\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d](?=[\x00-\x7f]|$)|(?<=[\x00-\x7f]|^)[\u200c\u200d]/g, '')
-  return t.replace(/\s+/g, ' ').trim()
+  // A tag cut off at the very end ("“Battle Pass” pack[/h2").
+  t = t.replace(/\[\/?(?:h\d|b|i|u|p|url|list|olist|quote|spoiler)\s*$/i, '')
+  return tidyGaps(t.replace(/\s+/g, ' ').trim())
 }
+
+// Where an older parser deleted a studio's bracketed word, a backslash was left in its place (bug-092). Those the backfill
+// couldn't restore are tidied on read:
+// - a gap that isn't inside a sentence (one at the start, "\ FG42 bipod…", or one stuck to the end of a word, "…from the map\")
+//   just loses the backslash;
+// - a gap inside a sentence ("in the \ event", "in \, \, and \ difficulties") has lost the word that carries its meaning, so
+//   the line is dropped (hasWordGap) and the "Read full notes" row has the full text.
+// A drive or path backslash ("C:\ ", "C:\Users\Name") is never a gap.
+/**
+ * Whether the backslash at i sits inside a file path: its run of non-space characters starts with a drive ("C:") or a variable
+ * ("%LocalAppData%"), or has another backslash ("Saved\SaveGames\"). Such a backslash is the path's, never a gap or an escape
+ * (Quinn on #776: "%LocalAppData%\..\LocalLow", "C:\Users\ -your user name here-\AppData", "C:\Users\[username]\AppData").
+ */
+const inPath = (s: string, i: number) => {
+  let a = i
+  while (a > 0 && !/\s/.test(s[a - 1]!)) a--
+  let b = i + 1
+  while (b < s.length && !/\s/.test(s[b]!)) b++
+  const token = s.slice(a, b)
+  // Escaped brackets next to it ("\\[Kharkov]\\[H2]") are labels, not path separators.
+  const slash = (t: string) => t.replace(/\\[[\]]/g, '').includes('\\')
+  if (/^(?:[A-Za-z]:|%[^%\s]+%)/.test(token) || slash(s.slice(a, i) + s.slice(i + 1, b))) return true
+  // A path with spaces in it ("C:\Users\Saved Games\id Software\ DOOMEternal\base"): the word before or after has a backslash.
+  const before = s.slice(0, a).trimEnd().split(/\s+/).pop() ?? ''
+  const after = s.slice(b).trimStart().split(/\s+/)[0] ?? ''
+  return slash(before) || slash(after)
+}
+const LEADING_GAPS = /^(?:\\\s*)+/
+const STUCK_GAP = /(?<![A-Za-z]:)(?<=[^\s\\])\\(?=[\s.,:;!?)]|$)/g
+const WORD_GAP = /(?:^|\s)\\(?=[\s.,:;!?)]|$)/
+// A gap right after a label and before a sentence ("PC: \ Fixed…", "[How to Play] \ Fixed…") sits between them, not inside one.
+const LABEL_GAP = /(?<=[:\]])\s*\\\s+(?=\p{Lu})/gu
+const tidyGaps = (t: string) =>
+  t.replace(LEADING_GAPS, '').replace(LABEL_GAP, ' ').replace(STUCK_GAP, (m, i: number, all: string) => (inPath(all, i) ? m : '')).trim()
+/** A line, title or headline that still has a gap where a word was: it reads as nonsense, so it is not shown. */
+export const hasWordGap = (t: string) => WORD_GAP.test(t)
 /** A group title after the same cleanup. One that was only markup (an image as a heading) reads "Changes". */
 const cleanTitle = (title: string) => cleanText(title) || 'Changes'
 
@@ -276,9 +314,9 @@ const cleanTitle = (title: string) => cleanText(title) || 'Changes'
  * a heading that names one becomes "Changes", and a section left empty goes.
  */
 
-export const tagNotes = (sections: NoteSection[], steamOnly = false): NoteSection[] =>
+export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
   sections.map((s0) => {
-    const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items) }
+    const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
       ...s,

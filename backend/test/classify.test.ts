@@ -278,7 +278,6 @@ test('stored notes: real text that looks like markup is kept', () => {
     'Saves now go to C:\\Users\\Public\\Game\\Saves',
     'Screenshots are in C:\\Users\\(UserName)\\Pictures',
     'The bun shrugs ¯\\_(ツ)_/¯ when idle',
-    'Increases damage by 10%\\.',
     'Invert Y option added, providing immersive exploration 🚶\u200d♂️',
     'Damage x2 *only* in Hard mode',
     'NARAKA：BLADEPOINT Update – December 3rd, 2026',
@@ -302,6 +301,49 @@ test('regression: "\\[The Ultimate Fishing Tournament]" in a real Steam body kee
     '- Fixed an issue where players who own the ‘Rozena Wave’ pet are unable to progress with the [Catch a Real Big Fish!] quest in the [The Ultimate Fishing Tournament] event',
   ].map((t) => t.replace(/^- /, '')))
   for (const t of items) assert.doesNotMatch(t, /\\(?=\s|$)/)
+})
+
+// bug-092: words an older parser deleted left a backslash behind. A gap outside a sentence loses the backslash; a line with a gap
+// inside a sentence has lost its meaning and is dropped (Nadia, 3 Dec). Real shapes from feed 13062bc.
+test('stored notes: a leftover word gap is tidied, or the line is dropped when the gap is inside a sentence', () => {
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const raw = [
+    '\\ FG42 bipod will clip through the player character hand when deploying',
+    '\\ \\ Player can spawn inside an inaccessible building using an outpost',
+    'Revealed Soil from Zelen’s sidequest reward will auto-clear from the map\\',
+    'Go to C:\\Users\\Public\\Nippon Ichi Software, Inc\\Disgaea 6 Complete\\, open the ID folder',
+    'Fixed an issue where the fish may not appear in the \\ event',
+    'Engraving Boss will be available in \\, \\, \\, \\, and \\ difficulties.',
+    'Boundary Incursion (Oddity) - Increases \\.',
+    '\\',
+    'Saves are on drive C:\\ by default',
+    '“Battle Pass” pack[/h2',
+    'Go to %LocalAppData%\\..\\LocalLow\\nexon\\DAVE THE DIVER and delete the folder',
+    'Delete C:\\Users\\ -your user name here-\\AppData\\Local\\Cavity_Busters to reset',
+    'Saves are in C:\\Users\\[username]\\AppData\\LocalLow\\Game',
+    'Photomode images now save here: C:\\Users\\Saved Games\\id Software\\ DOOMEternal\\base\\screenshots',
+    '\\PC: \\ Fixed issue where Interrogate ability could be used while the settings menu is open.',
+    '[How to Play] \\ Fixed issue where the selected role would not stay highlighted.',
+    'Event Entry: \\ - [Top Pick] - \\',
+    '\\[Kharkov\\]\\[H2\\] Piles of snow has no collision with the player',
+  ]
+  assert.deepEqual(tagNotes([{ title: 'Changes', items: raw.map(item) }])[0]!.items.map((i) => i.text), [
+    'FG42 bipod will clip through the player character hand when deploying',
+    'Player can spawn inside an inaccessible building using an outpost',
+    'Revealed Soil from Zelen’s sidequest reward will auto-clear from the map',
+    'Go to C:\\Users\\Public\\Nippon Ichi Software, Inc\\Disgaea 6 Complete, open the ID folder',
+    'Saves are on drive C:\\ by default',
+    '“Battle Pass” pack',
+    'Go to %LocalAppData%\\..\\LocalLow\\nexon\\DAVE THE DIVER and delete the folder',
+    'Delete C:\\Users\\ -your user name here-\\AppData\\Local\\Cavity_Busters to reset',
+    'Saves are in C:\\Users\\[username]\\AppData\\LocalLow\\Game',
+    'Photomode images now save here: C:\\Users\\Saved Games\\id Software\\ DOOMEternal\\base\\screenshots',
+    'PC: Fixed issue where Interrogate ability could be used while the settings menu is open.',
+    '[How to Play] Fixed issue where the selected role would not stay highlighted.',
+    '[Kharkov][H2] Piles of snow has no collision with the player',
+  ])
+  // A release whose every line had a gap ends with no notes, which the app shows as "No patch notes found for this update yet".
+  assert.deepEqual(tagNotes([{ title: 'Changes', items: [item('Available in the \\ mode.'), item('\\')] }]), [])
 })
 
 test('stored notes: a group title that was only an image reads "Changes", and escaped titles are cleaned', () => {
