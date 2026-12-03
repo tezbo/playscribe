@@ -12,7 +12,9 @@ export const isTestBuildPost = (title: string) =>
  */
 export const isAnnouncementTitle = (title: string) =>
   /\b(?:next|upcoming)\s+(?:major\s+|big\s+|free\s+)?(?:update|patch|hotfix|season|expansion)\b(?!\s*v?\d+(?:\.\d+)+)/i.test(title) ||
-  /\b(?:update|patch|hotfix|season|expansion)\b[^|]{0,40}\b(?:is\s+)?(?:coming|arrives?|arriving|releases?|launch(?:es|ing)?|drops?)\s+(?:soon|tomorrow|next\b|this\s+(?:week|month)|(?:on|in)\s+(?:\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d))/i.test(title)
+  /\b(?:update|patch|hotfix|season|expansion)\b[^|]{0,40}\b(?:is\s+)?(?:coming|arrives?|arriving|releases?|launch(?:es|ing)?|drops?)\s+(?:soon|tomorrow|next\b|this\s+(?:week|month)|(?:on|in)\s+(?:\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d))/i.test(title) ||
+  // "... A free update is also coming!": an update that is only promised, with no date (Capcom posts this to every Resident Evil game's feed).
+  /\b(?:update|patch|hotfix)\s+(?:is\s+)?(?:also\s+)?(?:coming|on\s+the\s+way)\s*[!.]*\s*$/i.test(title)
 
 const PLAYSTATION = /\b(ps5|ps4|playstation)\b/i
 

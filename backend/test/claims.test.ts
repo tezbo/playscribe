@@ -28,6 +28,15 @@ test('a headline announcing a not-yet-shipped update is not a release (Palworld 
   assert.ok(!isAnnouncementTitle('10.2.2a Backend Bugfix Patch'))
 })
 
+// core-stale-43: Capcom posts one Resident Evil 4 DLC headline to every Resident Evil game's Steam feed. It promises an update and dates
+// none, so it was the newest "PS5 update" of Resident Evil 2 and Village.
+test('a headline that only promises an update ("A free update is also coming!") is an announcement', () => {
+  for (const t of ['The RE4 DLC "Separate Ways" launches 9/21! A free update is also coming!', 'A new update is on the way!', 'First patch + content update on the way!'])
+    assert.ok(isAnnouncementTitle(t), t)
+  for (const t of ['Coming Home Update 1.2', 'The update that was coming is now live: Patch 1.3'])
+    assert.ok(!isAnnouncementTitle(t), t)
+})
+
 // bug-059: No Man's Sky names its 2018 updates "NEXT Update 1.52". A version number after "next update" makes it a release, not "the next update".
 test('"NEXT Update 1.52" is a release, not an announcement of the next update (No Man\'s Sky 2018)', () => {
   for (const t of ['NEXT Update 1.52', 'NEXT Update 1.53 Patch Notes', 'No Man\'s Sky NEXT Update 1.57', 'NEXT patch v1.54'])
