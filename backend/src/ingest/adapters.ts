@@ -25,7 +25,13 @@ export const bodyAnnouncesPatch = (body: string) => {
     /\b(?:a|our|the|this|today['\u2019]s)\s+(?:new|latest)\s+(?:update|patch|hot\s*-?fix)\b[^.!?]{0,60}?\b(?:is\s+)?(?:out(?:\s+now)?|now\s+live|live\s+now|is\s+live|(?:has\s+been\s+)?released|now\s+available)\b/i.test(text.slice(0, 300)) ||
     // "This update is now available on PC, Consoles & Mobile" (Balatro, Friends of Jimbo 4).
     /\b(?:this|the)\s+(?:free\s+)?(?:update|patch)\s+is\s+(?:now\s+)?(?:available|live|out)\b/i.test(text.slice(0, 400)) ||
-    /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text)
+    /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text) ||
+    // An expansion's launch post that ships a numbered update with its patch notes ("DayZ Badlands is bringing exciting things to
+    // the base game with Update 1.30 … you can find the patch notes here (Steam, Xbox, PlayStation)", 15 Oct 2026).
+    // Only once it is out ("has arrived"), never a preview of what an update will bring.
+    (/\b(?:with|in|brings?|bringing|includ(?:es|ing)|ships?)\s+(?:the\s+)?update\s+v?\d+(?:\.\d+)+\b/i.test(text.slice(0, 1500)) &&
+      /\bpatch\s+notes\b/i.test(text.slice(0, 2000)) &&
+      /\b(?:has\s+(?:now\s+)?(?:arrived|launched|landed)|is\s+(?:now\s+)?(?:out|live|available)|out\s+now|now\s+(?:live|available))\b/i.test(text.slice(0, 600)))
   )
 }
 // "Season 5: A Grim Doctrine Now Live!": a season that is live is that season's patch on every platform it ships on.

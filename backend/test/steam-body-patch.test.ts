@@ -55,3 +55,11 @@ test('a title opening with a version number and a separator is a patch', () => {
   for (const t of ['2.0 Trailer is here', '1.0 release date announced', 'Top 10 tips for new players', '50% off this weekend', '1.0 Sale | 40% off'])
     assert.ok(!steamPostIsPatch(t, '', []), t)
 })
+
+// core-s2-coverage-gaps: DayZ shipped Update 1.30 on every platform inside its expansion's launch post (15 Oct 2026, trimmed).
+test('an expansion launch post that ships a numbered update with its patch notes is that update; a preview of one is not', () => {
+  const launch = '[p]Dear Survivors,[/p][p]We are beyond thrilled to announce that [b]the DayZ Badlands expansion has arrived![/b][/p][p]DayZ Badlands is bringing exciting things to the base game with [b]Update 1.30[/b], including motorbikes, select firearms and assets with reworked skins, quality-of-life improvements, and more.[/p][p][b]Update 1.30 will mark a fresh start for everyone, with a full wipe across all platforms.[/b][/p][p]If you prefer the comfort of a list, you can find the [b]patch notes here ([url="https://bohemka.link/x"]Steam[/url], [url="https://bohemka.link/y"]PlayStation[/url])[/b].[/p]'
+  assert.equal(steamPostIsPatch('DayZ Badlands Expansion is Out Now!', launch), true)
+  const preview = '[p]Next month DayZ Badlands arrives, and it comes with Update 1.30, including motorbikes. Full patch notes will follow on release day.[/p]'
+  assert.equal(bodyAnnouncesPatch(preview), false)
+})
