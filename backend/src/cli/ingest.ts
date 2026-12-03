@@ -23,6 +23,7 @@ import { fetchPlus, plusMissingCovers, resolvePlusCovers } from '../plusAuto.ts'
 import { loadPlus } from '../plus.ts'
 import { Apns } from '../push/apns.ts'
 import { pushNewPs5, queueNewPs5 } from '../push/notify.ts'
+import { alertLags, lagSummary } from '../alertLag.ts'
 
 const args = process.argv.slice(2)
 const exportDir = args.includes('--export') ? args[args.indexOf('--export') + 1] : undefined
@@ -56,7 +57,7 @@ const apns = process.env.PUSH_ENABLED === '1' && keyId && teamId && key ? new Ap
 // PUSH_DEFER=1: the Feed job could not load the relay's devices. Claiming a release now would lose its alert for everyone, so leave it for the next run.
 // PUSH_QUEUE=<file>: the Feed job. Claim the releases now (the claim travels with the state into Publish) but send nothing: the jobs go to the file
 // and scripts/push-send.ts sends them after Publish succeeds, so a run that fails to publish never alerts for a release the feed does not hold.
-let alerts: unknown[] = []
+let alerts: { releaseId: string; skipped?: string }[] = []
 if (process.env.PUSH_DEFER === '1') console.log('push deferred: relay devices not loaded')
 else if (process.env.PUSH_QUEUE) {
   const q = queueNewPs5(db, { maxAgeHours: config.pushMaxAgeHours, hasApns: !!apns })
@@ -65,6 +66,10 @@ else if (process.env.PUSH_QUEUE) {
   console.log(`push queued for after Publish: ${q.jobs.length} releases`)
 } else alerts = await pushNewPs5(db, apns, { maxAgeHours: config.pushMaxAgeHours })
 if (alerts.length) console.log('alerts:', JSON.stringify(alerts))
+// core-ps5-alert-lag: the hours from each newly claimed PS5 update going live to its notes reaching the feed (this run).
+const lags = alertLags(db, alerts.filter((a) => a.skipped !== 'notLive').map((a) => a.releaseId))
+for (const l of lags) console.log(`alert lag: ${l.releaseId} ${l.hours.toFixed(1)} h${l.library ? ' (library)' : ''}`)
+const lagMd = lagSummary(lags, config.pushMaxAgeHours)
 apns?.close()
 // A one-game check (--igdb) rewrites only that game's files on top of the feed already in the output folder; without one it exports all.
 if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, checked.gameId) ? { oneGame: checked.gameId } : exportStatic(db, exportDir))
@@ -75,7 +80,7 @@ const problems = exportDir ? feedProblems(exportDir) : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {
-  const md = [healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')
+  const md = [lagMd ?? '', healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')
   if (md) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n')
 }
 if (problems.length) process.exitCode = 1
