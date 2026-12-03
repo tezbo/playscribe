@@ -45,3 +45,13 @@ test('the opening must say it: an update mentioned late in a long post is not en
   const body = 'x '.repeat(200) + 'A new update is out now.'
   assert.equal(bodyAnnouncesPatch(body), false)
 })
+
+// core-stale-14: a title that opens with a version number is that version's notes. Measured over 10,274 top-300 Steam posts:
+// 22 posts flip to patch (Sker Ritual 0.5.4 to 1.3.1, Palworld v0.7.1 to v0.7.3, Dead by Daylight 10.0.1 to 10.2.0, Vampire Survivors,
+// Raft, Tenebris Somnia), all real patch notes.
+test('a title opening with a version number and a separator is a patch', () => {
+  for (const t of ['1.3.1 | Bug Fixes & New Modifiers', 'v0.7.3: Balance adjustments and bug fixes', '10.2.0 | Mid-Chapter', '10.0.1', 'v1.0.2', 'Version 1.6: New engine & Local co-op'])
+    assert.ok(steamPostIsPatch(t, '', []), t)
+  for (const t of ['2.0 Trailer is here', '1.0 release date announced', 'Top 10 tips for new players', '50% off this weekend', '1.0 Sale | 40% off'])
+    assert.ok(!steamPostIsPatch(t, '', []), t)
+})
