@@ -213,6 +213,37 @@ test('stored notes with stray "[/*]" items (older parser) are cleaned when read'
   assert.deepEqual(tagNotes([{ title: 'Changes', items: [item('[/*]')] }]), [])
 })
 
+// bug-091-raw-steam-markup-in-notes: real stored shapes from the feed (Naheulbeuk's Dungeon Master 1.4, Crossout, Nitro Gen Omega,
+// The Riftbreaker, Puzzle Quest 3, PAYDAY 3, Age of Mythology: Retold).
+test('stored notes: a Steam embed tag on its own is dropped, and words it wraps are kept', () => {
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = tagNotes([
+    {
+      title: 'Changes',
+      items: [
+        item('[expand type=details]'),
+        item('[dynamiclink href="https://store.steampowered.com/app/3199380/Shadowhand_Solitaire/"]'),
+        item('[carousel autoadvance="true"]'),
+        item('[video webm="https://shared.fastly.steamstatic.com/a.webm" mp4="https://shared.fastly.steamstatic.com/a.mp4" autoplay="true"][/video]'),
+        item('{STEAM_CLAN_IMAGE}/41890248/c1357d5a4f9c827ec37f54ecf55b65bac77baaff.png'),
+        item('[]'),
+        item('[dynamiclink href="https://store.steampowered.com/app/2680280/PAPERHEAD/"]We’re continuing to work on the save bug.'),
+        item('Conqueror[expand type=details]No unclaimed Settlement is safe.'),
+        item('[carousel autoadvance="true"]Skill point costs may change.[/carousel]'),
+        item('Fixed a crash.'),
+      ],
+    },
+  ])
+  assert.deepEqual(out[0]!.items.map((i) => i.text), ['We’re continuing to work on the save bug.', 'Conqueror No unclaimed Settlement is safe.', 'Skill point costs may change.', 'Fixed a crash.'])
+  assert.deepEqual(tagNotes([{ title: 'Changes', items: [item('[expand type=details]'), item('[dynamiclink href="https://x"]')] }]), [])
+})
+
+test('stored notes: a studio’s own bracketed label is not markup and stays as written', () => {
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const kept = ['[Axl Low]', '[ General ]', '[New]', '■ Photography Upgrade: Added \\[Video Mode]', 'Fixed the Boss \\[Strike the Gladiator] damage.', '[Video] Added an FSR option.', '[] Fixed the issue with the chess piece reward.']
+  assert.deepEqual(tagNotes([{ title: 'Changes', items: kept.map(item) }])[0]!.items.map((i) => i.text), kept)
+})
+
 // r054-news-promo-merch-filter: headline judgement, titles only.
 test('isPromoTitle hides sale and merch headlines and keeps announcements and change headlines', () => {
   for (const t of ['Get 20% Off CONTROL Resonant', 'Merch you might have Missed', 'Alexander, Warrior Jar Artisan Keycap has arrived!',
