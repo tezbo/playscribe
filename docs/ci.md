@@ -49,3 +49,16 @@ RELAY FAIL in the `verdict` job name, or the `relay-tests` commit status. Open o
 
 ## Sign gate (QA and design signs, enforced by GitHub)
 `.github/workflows/sign-gate.yml` sets the commit status `signs` on every PR into main. It is `success` only when a comment on the PR names the PR's **current head SHA** (full or first 7+ characters) on its own line as `QA-SIGN <sha>` (Quinn), and, if the PR changes app UI (`ios/Playscribe/`, `ios/Shared/`, `ios/PlayscribeWidget/`, `site/`, `brand/`), also `DESIGN-SIGN <sha>` (Iris). Backend-only PRs need only the QA sign. When the head moves, the old signs stop counting and the status goes back to pending. Signers keep writing their usual sign comment (what they opened, conditions); the one `QA-SIGN`/`DESIGN-SIGN` line is what GitHub reads. A ruleset on main requires `signs` and blocks direct pushes and force pushes to main. Limit: every agent acts as Terry's GitHub account, so GitHub proves a sign was posted for that exact SHA, not which agent typed it.
+
+## Risk lanes and auto-merge
+The sign gate sorts each PR into a lane by what it touches (Terry, 3 Dec 2026: lighter sign-offs for low-risk changes).
+
+| Lane | What qualifies | Signs needed |
+|---|---|---|
+| L0 | Only `docs/`, `CHANGELOG.md`, top-level `*.md`, or `backend/src/sources/*.json` | None; `signs` goes green by itself |
+| lane:copy | Label `lane:copy`, at most 5 files and 40 changed lines, all `ios/Playscribe/**/*.swift`, `.strings` or `.stringsdict` | `QA-SIGN` only; design sign waived |
+| Default | Everything else | `QA-SIGN`, plus `DESIGN-SIGN` if app UI changes |
+
+Lanes only waive signs. Precheck and every other rule still apply, and a PR that mixes lanes follows the strictest file.
+
+GitHub's merge queue is not available on a personal repository, so it is not set up. Auto-merge is the stand-in: once the repo setting "Allow auto-merge" is on, enable it after opening a PR with `gh api -X PUT repos/tezbo/playscribe/pulls/<n>/ccr/auto_merge -f merge_method=squash`, and park the thread. Until that setting is on (Terry or an organisation move), merge with `tools/merge-pr.sh` as before.
