@@ -569,13 +569,14 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
   sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
   launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
   launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
-bug094-std|bug094-ax5) # bug-094: after an unfold, the "Press and hold a game" tip must not appear over the Library. Fresh install, tip not yet shown twice.
-  # Each variant launches closed (the tip may show once at launch and is gone after 8 s), unfolds, then shoots at 3 s and 9 s after.
+bug094-std|bug094-ax5) # bug-094: after an unfold, the "Press and hold a game" tip must not appear over the Library. Fresh install, -qaTips YES (the tip is off under -qaRoute otherwise).
+  # The tip shows 1.5 s after the Library is rebuilt and goes after a few seconds, so the unfold is done by hand (no 5 s settle as fold() has) and shot at once, three times in a row.
   if [ "$s" = bug094-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
-  launch -qaRoute library/playing -qaTips YES $ex; snap bug094 $z-closed-before
-  fold 120 landscape-left; sleep 3; snap bug094 $z-stage-above-3s; sleep 6; snap bug094 $z-stage-above-9s
-  launch -qaRoute library/playing -qaTips YES $ex; snap bug094 $z-closed2-before
-  fold 180 landscape-left; sleep 3; snap bug094 $z-two-page-3s; sleep 6; snap bug094 $z-two-page-9s ;;
+  for v in "120 stage-above" "180 two-page"; do set -- $v
+    launch -qaRoute library/playing -qaTips YES $ex; snap bug094 $z-$2-closed
+    sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sim-use ios fold "$1" --device "$UDID" >/dev/null 2>&1; sleep 2
+    snap bug094 $z-$2-a; snap bug094 $z-$2-b; snap bug094 $z-$2-c
+  done ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
