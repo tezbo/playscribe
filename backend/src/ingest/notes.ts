@@ -267,8 +267,113 @@ export const cleanText = (text: string): string => {
   t = t.replace(/[\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d](?=[\x00-\x7f]|$)|(?<=[\x00-\x7f]|^)[\u200c\u200d]/g, '')
   // A tag cut off at the very end ("“Battle Pass” pack[/h2").
   t = t.replace(/\[\/?(?:h\d|b|i|u|p|url|list|olist|quote|spoiler)\s*$/i, '')
-  return tidyGaps(t.replace(/\s+/g, ' ').trim())
+  return tidyGaps(stripAddresses(t.replace(/\s+/g, ' ').trim()))
 }
+
+// V-3: no web address and no social handle is ever shown. Feed 38079626 had 8,158 such lines in 1,285 games ("My Twitter:
+// https://twitter.com/…", "➡️ Changelog: https://kswh.link/…", "Summer by @falco_luna", Siege's "(https://discord.gg/rainbow6)").
+const ADDRESS = /\\?\(\s*(?:https?:\/\/|www\.)[^\s)]*\s*\)|<?(?:https?:\/\/|\bwww\.(?=[a-z0-9-]+\.[a-z]))[^\s<>"]*>?|\b(?:[a-z0-9-]+\.)+(?:com|net|org|gg|io|co|tv|link|ly|me|app|dev)\/[^\s)]*/gi
+// A handle as a credit or a whole line ("by @falco_luna", "@nagurama_"); a package or path ("@minecraft/server") is not one.
+// A handle as a credit or a whole line ("by @falco_luna", "(thanks @deee on discord)", "@nagurama_"); a package or path
+// ("@minecraft/server") is not one.
+const HANDLE_CREDIT = /\s*[(\-–—]?\s*\b(?:art |made |created |design(?:ed)? |submitted )?(?:by|from|credit:?|thanks(?: to)?|courtesy of)\s+@[A-Za-z0-9_]{2,}(?![\w/.])(?:\s+(?:on|via) [A-Za-z]+)?\s*\)?/gi
+const LONE_HANDLE = /^(?:@[A-Za-z0-9_]{2,}(?![\w/])[\s,&]*)+(?:and (?:more|others|many more)[.!]?)?$/i
+const HANDLE = /(?<![\w.@/])@[A-Za-z_][A-Za-z0-9_]{1,}(?![\w/@]|\.[a-z])/
+const HAS_ADDRESS = /https?:\/\/|www\.|\.gg\/|\/invite\/|\.link\/|bit\.ly|\bt\.co\/|@|\.com\//i
+/**
+ * The line without its addresses, a sentence at a time (Quinn on #788): a sentence that only pointed somewhere ("For a more in
+ * depth look, take a look at our Devlog posts at …!", "X/Twitter: @KILLKNIGHTGame") goes, and every other sentence stays.
+ */
+const stripAddresses = (t: string): string => {
+  if (!HAS_ADDRESS.test(t)) return t
+  const pieces = t.split(/((?<=[.!?])\s+(?=\S))/)
+  const kept = pieces.map((p, i) => (i % 2 ? p : stripSentence(p)))
+  // A short question that led into a dropped pointer goes with it ("Encountering a bug? Report your experience with …").
+  if (kept.some((p, i) => i % 2 === 0 && !p))
+    for (let i = 0; i < kept.length; i += 2) if (/\?$/.test(kept[i]!) && kept[i]!.split(/\s+/).length <= 6) kept[i] = ''
+  let out = ''
+  for (let i = 0; i < kept.length; i += 2) if (kept[i]) out += (out ? kept[i - 1] ?? ' ' : '') + kept[i]
+  return out.trim()
+}
+const stripSentence = (t: string): string => {
+  if (!HAS_ADDRESS.test(t)) return t
+  const out = t
+    .replace(ADDRESS, ' ')
+    .replace(HANDLE_CREDIT, '')
+    .replace(LONE_HANDLE, '')
+    // What an address leaves behind: "( )", ": :", a dangling "here:" or a list of empty slots (", , and .").
+    .replace(/\(\s*\)|\[\s*\]/g, '')
+    .replace(/(?:\s*[,:;|&\-–—]\s*(?=[,:;|&\-–—.!?]|$))+/g, '')
+    .replace(/\s+(?:and|or)\s*(?=[.!?]|$)/gi, '')
+    .replace(/[\s,]*\bhere\s*:?\s*$/i, '')
+    .replace(/\s+([.,!?;])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  // A handle beside a channel's name is an address ("X/Twitter: @KILLKNIGHTGame", "@Praeyforthegods on Twitter").
+  if (HANDLE.test(out) && SOCIAL_CHANNEL.test(out) && !CHANGE_WORD.test(out)) return ''
+  if (out === t) return out
+  // Only an icon or punctuation left ("🔗 http://discord.gg/nba2k").
+  if (!/[\p{L}\p{N}]/u.test(out)) return ''
+  // A label the address was all of ("My Twitter:", "Links: Official Website:", "➡️ Changelog:") goes; "New vehicle: Bruckell
+  // LeGran" (a video link after it) stays.
+  if (isBareLabel(out)) return ''
+  // What a handle credit leaves of a credits line ("Summer by @falco_luna", ARK's fan-art credits) is a title, not a note.
+  if (t.search(HANDLE_CREDIT) >= 0 && !CHANGE_WORD.test(out) && out.split(/\s+/).length <= 3) return ''
+  // An address that was the sentence's object ("Join the discussion on …", "Report your experience with …") leaves it hollow.
+  // A change that only named a site keeps its words ("…a dedicated authentication service on www.riftbreaker.com", The Riftbreaker).
+  const hollow = /\s*\b(?:on|with|at|via|to|in|from|here)[\s,.:;!?]*$/i
+  if (hollow.test(out) && HOLLOW_CALL.test(out)) {
+    // A change with a pointer after it keeps the change ("Enabled dynamic weather in multiplayer server configuration, see
+    // updates in …", Assetto Corsa Competizione); a sentence that was only the pointer goes.
+    const head = out.match(/^(.*?\S)\s*[,;–—-]\s+[^,;–—-]*$/)?.[1]
+    if (head && (OPENS_WITH_CHANGE.test(head) || CHANGE_VERB.test(head)) && !HOLLOW_CALL.test(head)) return `${head}.`
+    if (!OPENS_WITH_CHANGE.test(out) && !CHANGE_VERB.test(out)) return ''
+  }
+  return hollow.test(out) ? `${out.replace(hollow, '')}.` : out
+}
+const HOLLOW_CALL = /\b(?:report|visit|check|see|read|look|join|share|contact|discussion|find|learn|info(?:rmation)?|details|download|sign up|vote|watch|tune in|follow|let us know|tell us|feedback|link|go to|head (?:to|over)|available)\b/i
+const LINK_LABEL = /\b(?:twitter|x|discord|facebook|instagram|tiktok|youtube|twitch|reddit|bluesky|threads|website|site|links?|changelog|change ?list|roadmap|trello|wiki|forums?|blog|devlog|support|bug ?report(?:s|ing)?|more info|details|patch notes|full notes|read more|newsletter|community|store|page|here|survey|form)\b/i
+const isBareLabel = (t: string) => LINK_LABEL.test(t) && !CHANGE_WORD.test(t) && !/[.!?]$/.test(t) && t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 5
+/**
+ * A call to come and talk on the studio's channels: "Remember to follow us on our official social channels…", "Keep an eye on our
+ * socials to get the codes", "We look forward to seeing you in our Discord community!". Unlike a promo line it is dropped even
+ * beside a change word ("Follow us on Reddit and @Battlefield … for the rollout of updates"), unless it opens with one.
+ */
+const SOCIAL_CHANNEL = /\b(?:discord|twitter|x \(formerly twitter\)|reddit|facebook|instagram|tiktok|youtube|twitch|bluesky|threads|whatsapp|socials|social (?:media|channels?|networks?)|newsletter|forums?|community (?:hub|server|channels?)|official channels)\b/i
+const SOCIAL_CALL = /\b(?:follow(?:ing)?|join(?:ing)?|find us|see you|seeing you|chat(?:ting)? with|talk(?:s|ing)? to|hang out|keep an eye on|stay (?:tuned|up to date|informed|connected)|let us know|reach (?:out|us)|share (?:your|it|them)|tell us|feedback|sign up|subscribe|come say)\b/i
+const OPENS_WITH_CHANGE = /^[^\p{L}\p{N}]*(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)?|improv(?:ed|es)|remov(?:ed|es)|chang(?:ed|es)|updat(?:ed|es)|resolv(?:ed|es)|adjust(?:ed|s)?|new)\b/iu
+// A change named anywhere in a sentence keeps it (Quinn on #788: "For users who have Discord linked, you can also now invite
+// Discord friends to play", "We added a link to our Discord channel … from the main menu", "we've also unlocked Developer Mode").
+const CHANGE_VERB = /\b(?:(?:re-?)?add(?:ed|s)|fix(?:ed|es)|unlock(?:ed|s)|enabl(?:ed|es)|disabl(?:ed|es)|introduc(?:ed|es)|replac(?:ed|es)|remov(?:ed|es)|rework(?:ed|s)|re-?design(?:ed|s)|improv(?:ed|es)|adjust(?:ed|s)|(?:can|will) (?:also )?now|now (?:be )?(?:able|available|supports?|lets?|allows?|shows?|has|have|includes?))\b/i
+const socialSentence = (t: string) => !OPENS_WITH_CHANGE.test(t) && !CHANGE_VERB.test(t) && SOCIAL_CHANNEL.test(t) && SOCIAL_CALL.test(t) && /\b(?:us|our|we|you)\b/i.test(t)
+/**
+ * A line without its calls to the studio's channels, judged a sentence at a time, so the news a line carries stays ("We're aware
+ * of an issue … Our team is already working on a fix" keeps that, losing "please stay tuned to our social channels for updates").
+ * Empty when the line was only such calls.
+ */
+export const withoutSocialCalls = (text: string): string => {
+  if (!SOCIAL_CHANNEL.test(text)) return text
+  // Sentences, and lines glued with ": " ("…not visible anymore: We have fixed a lot of issues reported … on our Discord").
+  const pieces = text.split(/((?<=[.!?]):?\s+(?=\S)|:\s+(?=\p{Lu}))/u)
+  let out = ''
+  let changed = false
+  for (let i = 0; i < pieces.length; i += 2) {
+    let p = pieces[i]!
+    // A call glued to a sentence by a comma ("…working on a fix, please stay tuned to our social channels for updates.").
+    const m = p.match(/^(.*?\S),\s+((?:please|and|so) .*)$/i)
+    if (m && socialSentence(m[2]!) && !socialSentence(m[1]!)) {
+      p = `${m[1]}.`
+      changed = true
+    }
+    if (socialSentence(p)) {
+      changed = true
+      continue
+    }
+    out += (out ? (pieces[i - 1] ?? ' ') : '') + p
+  }
+  return changed ? out.trim() : text
+}
+export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
 
 // Where an older parser deleted a studio's bracketed word, a backslash was left in its place (bug-092). Those the backfill
 // couldn't restore are tidied on read:
@@ -321,7 +426,7 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: s.items.filter((i) => !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
+      items: s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const category = itemCategoryOf(i.text, categoryOf(s.title))
         return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
