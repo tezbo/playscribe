@@ -345,9 +345,13 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         let info = notification.request.content.userInfo
         let gameID = info["gameId"] as? String
         let releaseID = info["releaseId"] as? String
+        let notesArrived = (info["kind"] as? String) == "notes-arrived"
         nonisolated(unsafe) let done = completionHandler
         Task { @MainActor in
-            if let gameID, let releaseID { self.model?.releaseArrivedInForeground(gameID: gameID, releaseID: releaseID) }
+            if let gameID, let releaseID {
+                if notesArrived { self.model?.notesArrivedInForeground(gameID: gameID, releaseID: releaseID) }
+                else { self.model?.releaseArrivedInForeground(gameID: gameID, releaseID: releaseID) }
+            }
             done([.badge, .list])
         }
     }

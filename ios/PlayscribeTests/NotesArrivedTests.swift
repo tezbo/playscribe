@@ -1,0 +1,65 @@
+import Testing
+import Foundation
+@testable import Playscribe
+
+/// s-notes-arrived-app: the "notes are in" alert routes like any release alert (N-6), shows its own pill in the foreground (N-7)
+/// and never touches read state or the badge (N-8). Payload: docs/api.md, "Notes arrived push".
+struct NotesArrivedTests {
+    private func model() -> AppModel {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "na-\(UUID().uuidString).json"))
+        if m.data.collection.isEmpty { m.data = PersistedState(collection: Fixtures.shared.seedCollection) }
+        return m
+    }
+
+    private let payload: [AnyHashable: Any] = ["gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "notes-arrived", "verification": "official"]
+
+    @Test("The payload routes to the release, as a release alert does (N-6)")
+    func theRouteIsTheRelease() {
+        #expect(NotificationRoute(identifier: "x", userInfo: payload) == .release(gameID: "dawnwalker", releaseID: "dawnwalker@1.1"))
+    }
+
+    @Test("Tapping it opens that update's page in every pose model: pushed in Closed and Open, selected in Book and Tabletop (N-6)")
+    func opensTheUpdateInEveryPose() throws {
+        for pose: Pose in [.closed, .flat, .book, .tabletop] {
+            let m = model()
+            let r = try #require(m.ps5Releases("dawnwalker").first)
+            m.livePose = pose
+            m.open(NotificationRoute(identifier: "x", userInfo: ["gameId": "dawnwalker", "releaseId": r.id, "kind": "notes-arrived"]))
+            #expect(m.nav.gameID == "dawnwalker", "\(pose)")
+            if pose == .closed || pose == .flat {
+                #expect(m.nav.detailReleaseID == r.id, "\(pose)")
+            } else {
+                #expect(m.selectedRelease("dawnwalker")?.id == r.id, "\(pose)")
+            }
+        }
+    }
+
+    @Test("The foreground pill says Notes are in, and keeps the New on PS5 words for a new release (N-7)")
+    func pillWords() {
+        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: true) == "Notes are in: Dawnwalker Update 1.1")
+        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: false) == "New on PS5: Dawnwalker Update 1.1")
+    }
+
+    @Test("Showing the notes pill leaves a read release read and the badge unchanged; a later release pill clears the notes wording (N-8)")
+    func readStaysRead() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.markRead(r.id)
+        let badge = m.badgeCount
+        m.showPill(gameID: "dawnwalker", releaseID: r.id, notesArrived: true)
+        #expect(m.pillIsNotesArrived)
+        #expect(!m.isUnread(r))
+        #expect(m.badgeCount == badge)
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.pillIsNotesArrived)
+    }
+
+    @Test("The sample push and the doc carry the same kind (api.md)")
+    func sampleMatchesTheDoc() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let apns = try String(contentsOf: root.appendingPathComponent("ios/tools/qa/notes-arrived.apns"), encoding: .utf8)
+        let doc = try String(contentsOf: root.appendingPathComponent("docs/api.md"), encoding: .utf8)
+        #expect(apns.contains("\"kind\": \"notes-arrived\""))
+        #expect(doc.contains("\"kind\": \"notes-arrived\""))
+    }
+}
