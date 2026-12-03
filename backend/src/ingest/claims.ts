@@ -32,7 +32,7 @@ const PLAYSTATION = /\b(ps5|ps4|playstation)\b/i
 export const pcScopedPost = (text: string) => {
   if (PLAYSTATION.test(text)) return false
   const builds = new Set<string>()
-  for (const m of text.matchAll(/\b(windows|mac(?:os)?|linux|steam\s*deck|xbox|switch)\b\s*[:\-–]\s*v?\d+\.\d+/gi)) builds.add(m[1]!.toLowerCase().replace(/\s+/g, ''))
+  for (const m of text.matchAll(/\b(windows?|mac(?:os)?|linux|steam\s*deck|xbox|switch)\b\s*[:\-–]\s*v?\d+\.\d+/gi)) builds.add(m[1]!.toLowerCase().replace(/\s+/g, '').replace(/^window$/, 'windows'))
   if (builds.size >= 2) return true
   // "(PC first, other platforms coming soon)" about one item in a full cross-platform patch is not the whole post's scope.
   const outsideParens = (re: RegExp) => {
