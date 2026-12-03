@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -31,9 +31,17 @@ state() { echo "state $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'q
 snap() { # scenario step
   local d; d=$(did); local n; [ "$d" = 3 ] && n=inner || n=outer
   local f="$OUT/$SHA-$1-$2-$n"
-  xcrun simctl io "$UDID" screenshot --display=$d "$f-shot.png" >/dev/null 2>&1
+  # bug-090: a still taken while the window turned (-qaOrientation) showed the portrait layout stretched to landscape, with the
+  # portrait clock pill over Back; the outline beside it was the settled layout. After such a launch, shoot until two frames 1 s
+  # apart match (at most 4). Only then: other steps catch timed states (auto-hiding controls, mid-swipe) that must not wait.
+  local i prev="" tries=1; [ "${TURNED:-0}" = 1 ] && tries=4; TURNED=0
+  for i in $(seq 1 $tries); do
+    xcrun simctl io "$UDID" screenshot --display=$d "$f-shot.png" >/dev/null 2>&1
+    local cur; cur=$(md5sum < "$f-shot.png" 2>/dev/null); [ -n "$prev" ] && [ "$cur" = "$prev" ] && break; prev=$cur; [ "$i" -lt "$tries" ] && sleep 1
+  done
   sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1; echo "$f: $(head -1 "$f-ui.txt" | cut -c1-80) | $(grep -o 'pose: [a-z]*[^"]*' "$f-ui.txt" | head -1)"; }
-launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 0 portrait; xcrun simctl launch "$UDID" $B "$@" >/dev/null; sleep 8; }
+launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
+  xcrun simctl launch "$UDID" $B "$@" >/dev/null; sleep 8; }
 # R-7 rails (Terry 26 Nov): shoot a sideways rail at rest, then swiped sideways. $1 = step name, $2 = egrep on the outline line that names the rail's first
 # element (its #id or label); the rail's frame comes from that line, "(x,y WxH)". Left-swipe starts near the right edge of the element's row.
 rail() {
@@ -512,6 +520,14 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
+  for g in minecraft dawnwalker; do
+    launch -qaRoute gamepage/$g -qaOrientation landscape; snap bug090 $g-landscape
+    launch -qaRoute gamepage/$g -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; snap bug090 $g-landscape-ax5
+  done
+  launch -qaRoute gamepage/dawnwalker -qaOrientation landscape -qaAppearance dark; snap bug090 dawnwalker-landscape-dark
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaOrientation landscape; snap bug090 update-landscape
+  launch -qaRoute release/dawnwalker/dawnwalker@1.1 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; snap bug090 update-landscape-ax5 ;;
 headerart) # bug-076: Closed header art edge to edge, title 20 pt under it; game page and update page, portrait and landscape, std and AX5
   for g in dawnwalker minecraft; do
     launch -qaRoute gamepage/$g; sleep 6; snap headerart $g-page-portrait

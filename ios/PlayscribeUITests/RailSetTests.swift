@@ -33,6 +33,17 @@ final class RailSetTests: XCTestCase {
         return CGFloat(d[1] + d[3])
     }
 
+    /// The top safe-area inset and the active occlusions (camera housing) from the pose probe, in the container's coordinates,
+    /// which start at the screen origin (the probe's rail frames equal XCUITest's: Back at 544,32 in Closed landscape, ec82d8c).
+    private func topKeepOut(_ app: XCUIApplication) -> (top: CGFloat, occlusions: [CGRect])? {
+        let probe = app.descendants(matching: .any)["poseProbe"]
+        guard probe.exists, let data = probe.label.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let safe = obj["safeArea"] as? [Double], safe.count == 4 else { return nil }
+        let occ = (obj["occlusions"] as? [[Double]] ?? []).filter { $0.count == 4 }.map { CGRect(x: $0[0], y: $0[1], width: $0[2], height: $0[3]) }
+        return (CGFloat(safe[0]), occ)
+    }
+
     private func check(pose: String?, ax5: Bool, tracked: Bool = true, landscape: Bool = false) {
         // Untracked = not in the library, so no Status (Iris). The game page opens with Add to library (Quinn, #442).
         let route = tracked ? "gamepage/dawnwalker" : "gamepage/alan-wake-2"
@@ -85,6 +96,18 @@ final class RailSetTests: XCTestCase {
 
         let valid = frames.filter { !$0.isNull }
         guard valid.count == ids.count else { return }
+        // bug-090 (Iris, Nadia): no rail control sits in the top safe area (the status area) or under the camera housing, in any
+        // pose, at any text size. 0.5 pt for the probe's half-point rounding.
+        if let keep = topKeepOut(app) {
+            for (id, f) in zip(ids, valid) {
+                XCTAssertGreaterThanOrEqual(f.minY, keep.top - 0.5, "\(tag): \(id) \(f) intersects the top safe area (\(keep.top) pt)")
+                for o in keep.occlusions {
+                    XCTAssertFalse(f.insetBy(dx: 0.5, dy: 0.5).intersects(o), "\(tag): \(id) \(f) intersects the occlusion \(o)")
+                }
+            }
+        } else {
+            XCTFail("\(tag): no pose probe, so the top safe area was not measured")
+        }
         if let fold = foldBottom(app) {
             // Tabletop: one column, top to bottom, all below the fold and above the tab capsule.
             XCTAssertEqual(valid, valid.sorted { $0.minY < $1.minY }, "\(tag): the rail order changed")
