@@ -527,6 +527,7 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute ps5-state/dawnwalker/live-reported -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap reported744 3-update-portrait-ax5
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaAppearance dark; sleep 6; snap reported744 4-update-portrait-dark
   launch -qaRoute gamepage/dawnwalker; sleep 6; snap reported744 5-gamepage-row
+  launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
 bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
   for g in minecraft dawnwalker; do
