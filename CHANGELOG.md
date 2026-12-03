@@ -3,7 +3,7 @@
 Playscribe follows semantic versioning. Each `## x.y.z` section becomes that build's "What to Test" in TestFlight,
 so write it for testers. Release steps are in docs/release.md.
 
-## 0.6.0 candidate
+## 0.6.0
 
 Playscribe 0.6 is about one question: what changed in my game? Of the 280 most popular PS5 games that are out, 171 now show their newest PS5 update with its notes. The rest show the latest PS5 update we have, or say plainly that no PS5 notes were found yet, instead of a blank page or a PC patch. Notes no longer show stray formatting codes, and words that were missing from some notes are back. Beta 8 also fixes issues found in beta 7. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
