@@ -13,7 +13,7 @@ npm run feed-state-check                                   # read-time changes (
 npm run feed-state-check -- --backfill game-a,game-b --since 2025-01-01   # parser or ingest changes: re-read those games first
 ```
 
-The work folder (default `$TMPDIR/feed-state-check`, or `--work <dir>`) is wiped at the start, so the command refuses a folder that is not empty, not under the OS temp folder and not an earlier check's own folder.
+The work folder (default `$TMPDIR/feed-state-check`, or `--work <dir>`) is wiped at the start, so the command refuses a folder that holds the repo or the current folder, and one that is not empty, not under the OS temp folder and not an earlier check's own folder.
 
 What the command does:
 

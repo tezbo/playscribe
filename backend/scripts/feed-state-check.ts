@@ -39,13 +39,16 @@ if (backfill.length && !since) throw new Error('--backfill needs --since <YYYY-M
 const repo = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
 const git = (...a: string[]) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 })
 
-// The work dir is wiped, so only a dir that is missing, empty, under the OS temp dir, or an earlier run's (it holds state.db).
+// The work dir is wiped, so never one holding the repo or cwd, and otherwise only one that is missing, empty, under the OS temp
+// dir, or an earlier run's (it holds state.db).
 const safeToWipe = (dir: string) => {
   if (!existsSync(dir)) return true
   const real = realpathSync(dir), tmp = existsSync(tmpdir()) ? realpathSync(tmpdir()) : resolve(tmpdir())
+  const inside = (p: string) => p === real || p.startsWith(real + sep)
+  if (inside(realpathSync(repo)) || inside(realpathSync(process.cwd()))) return false
   return readdirSync(real).length === 0 || real.startsWith(tmp + sep) || existsSync(join(real, 'state.db'))
 }
-if (!safeToWipe(resolve(work))) throw new Error(`--work ${work} is not empty, not under ${tmpdir()} and not an earlier check's folder; refusing to wipe it`)
+if (!safeToWipe(resolve(work))) throw new Error(`--work ${work} holds this repo or the current folder, or is not empty, not under ${tmpdir()} and not an earlier check's folder; refusing to wipe it`)
 
 // 1. The live Feed snapshot.
 rmSync(work, { recursive: true, force: true })
