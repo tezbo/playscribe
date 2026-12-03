@@ -262,6 +262,13 @@ test('Bandai Namco game page: the update article is dated by its own publish tim
   assert.match(post.body, /out now on PC, PlayStation 5/)
 })
 
+test('Bandai Namco news page: absolute article links count too (Dragon Ball: Sparking! ZERO)', () => {
+  // The game's own news page links by absolute URL, newest first; articles that are not updates are left out.
+  const page = ['dragon-ball-sparking-zero-update-notice-december-1-2026', 'dragon-ball-sparking-zero-climb-the-tower-of-power', 'dragon-ball-sparking-zero-patch-note-september-22-2025']
+    .map((slug) => `<a class="card" href="https://www.bandainamcoent.com/news/${slug}"><!----></a>`).join('') + '<a href="https://example.com/news/other-game-update-1">x</a>'
+  assert.deepEqual(bandaiUpdateLinks(page, 'https://www.bandainamcoent.com/games/dragon-ball-sparking-zero/news').map((u) => u.split('/').pop()), ['dragon-ball-sparking-zero-update-notice-december-1-2026', 'dragon-ball-sparking-zero-patch-note-september-22-2025'])
+})
+
 test('Bandai post for 1.2 replaces the reported 13 Nov date with the official 17 Nov one; newest stays 1.2 and nothing is pushed again', async () => {
   const db = openDb(':memory:')
   const deps = { db, fetchFn: fakeFetch(bandaiRoutes(bandaiFx('bandai-dawnwalker-update-1-2.html'), art11())), igdb: null }

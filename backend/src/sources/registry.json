@@ -2712,6 +2712,37 @@
         "official": "https://www.pathofexile.com/",
         "patchNotes": "https://www.pathofexile.com/forum/view-forum/ps4-patch-notes"
       }
+    },
+    "dragon-ball-sparking-zero-279634": {
+      "name": "Dragon Ball: Sparking! Zero",
+      "igdbId": 279634,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "dragon-ball-sparking-zero-bandai-news",
+          "kind": "bandaiNews",
+          "url": "https://www.bandainamcoent.com/games/dragon-ball-sparking-zero/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always"
+        },
+        {
+          "id": "steam-1790600",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/1790600/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ]
     }
   }
 }

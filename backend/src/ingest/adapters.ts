@@ -314,7 +314,8 @@ export const parseMojangNotes = (sourceId: string, entries: MojangEntry[], bodie
  */
 export const bandaiUpdateLinks = (html: string, pageUrl: string): string[] => {
   const out = new Set<string>()
-  for (const m of html.matchAll(/href="(\/news\/[a-z0-9-]*-(?:update|patch|hotfix)[a-z0-9-]*)"/gi)) out.add(new URL(m[1]!, pageUrl).toString())
+  // A game's own news page (Dragon Ball: Sparking! ZERO) links articles by absolute URL; the game page (Dawnwalker) by path.
+  for (const m of html.matchAll(/href="(?:https:\/\/www\.bandainamcoent\.com)?(\/news\/[a-z0-9-]*-(?:update|patch|hotfix)[a-z0-9-]*)"/gi)) out.add(new URL(m[1]!, pageUrl).toString())
   return [...out]
 }
 export const parseBandaiArticle = (sourceId: string, url: string, html: string): Post | null => {
