@@ -352,7 +352,10 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // A studio or Steam post spelling a version another way ("1.4.0" for "1.4") joins the release already stored.
   // A number reused a year or more later is a new patch (Hades II's Early Access "Patch 2", 2024, and "Post-Launch Patch 2", 2026).
   const freshKey = store.recycledVersionKey(db, game.id, naming.versionKey, post.publishedAt, PS5_RECYCLED_DAYS)
-  const versionKey = store.equivalentRelease(db, game.id, freshKey, post.publishedAt)?.version_key ?? freshKey
+  // An empty post with no version (Where Winds Meet's "BABE WAKE UP it's the wwm anniversay update", an image the day after Update
+  // 2.4's notes) is about the release this source posted notes for in the 3 days before: it joins that one, not a new empty release.
+  const joins = !plainPostBody(post.body) && /^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(freshKey) ? store.notedReleaseBefore(db, game.id, s.id, post.publishedAt, 3) : null
+  const versionKey = joins?.version_key ?? store.equivalentRelease(db, game.id, freshKey, post.publishedAt)?.version_key ?? freshKey
   const releaseId = track(store.upsertRelease(db, { gameId: game.id, versionKey, displayName: naming.displayName, kind: k.kind, kindBasis: k.kindBasis, announcedAt: post.publishedAt, notes, sourceId: s.id }))
   if (deps.repairClaims && pcBuildNamed && store.renameRelease(db, releaseId, naming.displayName)) deps.log?.(`backfill: renamed ${releaseId} to "${naming.displayName}", a PC build number`)
 
@@ -434,6 +437,9 @@ export interface IngestOpts {
   autoBudgetMs?: number
 }
 
+/** A post's text with Steam's BBCode, HTML and image tokens taken out: empty when the post is only pictures. */
+const plainPostBody = (body: string) => body.replace(/\[\/?[^\]]*\]|<[^>]+>|\{STEAM_CLAN_IMAGE\}\S*/g, ' ').trim()
+
 export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promise<IngestSummary> => {
   if (opts.until) deps = { ...deps, repairClaims: true }
   const summary: IngestSummary = { polled: [], skipped: [], errors: [], created: [], revised: [], review: 0 }
@@ -493,7 +499,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
           const before = deps.repairClaims ? (deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id : null
           const releaseId = handlePost(deps, game, s, post, summary)
           store.markSeen(deps.db, s.id, post.postId, releaseId)
-          if (before && releaseId && before !== releaseId && store.dropSupersededRelease(deps.db, before, releaseId, s.id)) {
+          if (before && releaseId && before !== releaseId && (store.dropSupersededRelease(deps.db, before, releaseId, s.id) || store.dropJoinedEmptyRelease(deps.db, before, releaseId, s.id))) {
             deps.log?.(`backfill: dropped ${before}, superseded by ${releaseId}`)
             ;(summary.backfill ??= { dropped: 0, kept: 0 }).dropped++
           }

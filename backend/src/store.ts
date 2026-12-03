@@ -591,6 +591,35 @@ export const dropSupersededRelease = (db: DB, oldId: string, newId: string, sour
   return true
 }
 
+/** The newest release of this game that this source gave notes for, announced in the `days` before `at` (an empty post joins it). */
+export const notedReleaseBefore = (db: DB, gameId: string, sourceId: string, at: string, days: number) =>
+  (db
+    .prepare(`SELECT id, version_key, notes, source_ids FROM releases WHERE game_id = ? AND announced_at < ? AND julianday(?) - julianday(announced_at) <= ? ORDER BY announced_at DESC`)
+    .all(gameId, at, at, days) as { id: string; version_key: string; notes: string; source_ids: string }[])
+    .find((r) => json<string[]>(r.source_ids, []).includes(sourceId) && countTextItems(json<NoteSection[]>(r.notes, [])) > 0) ?? null
+
+/** Note items with words in them: an item that is only markup ("[img src=…]", "[dynamiclink …]") does not count. */
+const countTextItems = (notes: NoteSection[]) => notes.reduce((n, s) => n + s.items.filter((i) => i.text.replace(/\[\/?[^\]]*\]|\{STEAM_CLAN_IMAGE\}\S*/g, '').trim()).length, 0)
+
+/**
+ * Backfill repair: an empty post that made its own empty release under the old rules now joins the release it is about
+ * (notedReleaseBefore). The old release goes when that post was its only source and it has no notes.
+ */
+export const dropJoinedEmptyRelease = (db: DB, oldId: string, newId: string, sourceId: string) => {
+  const o = db.prepare('SELECT * FROM releases WHERE id = ?').get(oldId) as Row | undefined
+  const n = db.prepare('SELECT * FROM releases WHERE id = ?').get(newId) as Row | undefined
+  if (!o || !n || o.game_id !== n.game_id || countTextItems(json<NoteSection[]>(o.notes, [])) > 0) return false
+  const sources = json<string[]>(o.source_ids, [])
+  if (sources.length !== 1 || sources[0] !== sourceId) return false
+  const posts = (db.prepare('SELECT COUNT(*) AS n FROM seen_posts WHERE release_id = ?').get(oldId) as { n: number }).n
+  if (posts > 1) return false
+  db.prepare('UPDATE review_items SET release_id = ? WHERE release_id = ?').run(newId, oldId)
+  db.prepare('UPDATE seen_posts SET release_id = ? WHERE release_id = ?').run(newId, oldId)
+  db.prepare('DELETE FROM platform_releases WHERE release_id = ?').run(oldId)
+  db.prepare('DELETE FROM releases WHERE id = ?').run(oldId)
+  return true
+}
+
 /**
  * Backfill repair: a release that an announcement headline ("Title Update coming this week!") made is removed when this post
  * is its only source and its day; a release other posts also feed only loses the PS5 row this post made.
