@@ -250,6 +250,11 @@ struct CoverHeader: View {
 /// One release on the Page: header, then GR-3's story-first body, with spoilers inline (D-6).
 struct ReleasePage: View {
     @Environment(AppModel.self) private var model
+    /// Height of the copyable version line's text, to sit the reported note under the text rather than under its 44 pt hit frame.
+    @State private var versionTextHeight: CGFloat = 0
+    /// polish-reported-note-spacing (Iris, #744 sign): the note sits about half as far under the Reported line as the gap above
+    /// Checked (13 pt at std, Closed portrait 29f7471): 2 pt stack spacing plus this.
+    @ScaledMetric(relativeTo: .subheadline) private var noteGap: CGFloat = 4
     @Environment(\.duo) private var duo
     var release: Release
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -310,6 +315,7 @@ struct ReleasePage: View {
                                 + Text("\u{00A0}") + Text(Image(systemName: "doc.on.doc")).foregroundStyle(PlayscribeRole.action))
                                 .font(PlayscribeFont.subheadline).monospacedDigit()
                                 .multilineTextAlignment(.leading)
+                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { versionTextHeight = $0 }
                                 .frame(minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
                         }
@@ -318,14 +324,18 @@ struct ReleasePage: View {
                         .accessibilityLabel("Copy PS5 version \(r.copyablePS5Version ?? "")")
                         .accessibilityIdentifier("copyPS5Version")
                     }
-                    if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                    if let n = status.note {
+                        // The 44 pt frame pads the version text by (44 - text) / 2 below it; lift the note by that, so the gap is the text's.
+                        Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, noteGap - max(0, 44 - versionTextHeight) / 2)
+                    }
                 }
                 .copyablePS5Version(r, model: model)
             } else {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
                     if let v = status.version { Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary) }
-                    if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true) }
+                    if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, noteGap) }
                 }
                 .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
                 .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
