@@ -37,6 +37,28 @@ test('a headline that only promises an update ("A free update is also coming!") 
     assert.ok(!isAnnouncementTitle(t), t)
 })
 
+// core-stale-43: teasers that date or announce an update and say nothing is out yet. Measured over all 49,972 stored releases: 64 flip, all teasers.
+test('a teaser headline ("Announcing - ... December Update", "Update Releases November 24th", "Update Release Date Announcement") is an announcement', () => {
+  for (const t of [
+    "Announcing - Phasmophobia's December Update",
+    "Announcing - Phasmophobia's Resonance Update Releases November 24th, 2026",
+    'Announcing: Future Winter Update',
+    'Incursions Update Release Date Announcement',
+    'The Old Peace Update Launches December 10',
+    'Announcing Grim Protocols - Free Update Releasing 3 December',
+  ])
+    assert.ok(isAnnouncementTitle(t), t)
+  for (const t of [
+    'December Update is now available',
+    'FragPunk November 5th Update Announcement',
+    'Strinova November 19, 2026, Update Announcement',
+    "Leena's final major update is here! Release date announced!",
+    'Announcing - Update 1.4 is out now',
+    'Announcing the Manta Update Open Beta',
+  ])
+    assert.ok(!isAnnouncementTitle(t), t)
+})
+
 // bug-059: No Man's Sky names its 2018 updates "NEXT Update 1.52". A version number after "next update" makes it a release, not "the next update".
 test('"NEXT Update 1.52" is a release, not an announcement of the next update (No Man\'s Sky 2018)', () => {
   for (const t of ['NEXT Update 1.52', 'NEXT Update 1.53 Patch Notes', 'No Man\'s Sky NEXT Update 1.57', 'NEXT patch v1.54'])
