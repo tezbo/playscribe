@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { classify, consoleVersionOf, nameRelease, ps5LiveStated, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
 import type { NoteSection } from '../src/types.ts'
-import { cleanText, extractNotes, isPromoLine, isPromoTitle, platformsFor, ps5PageOf, tagNotes } from '../src/ingest/notes.ts'
+import { cleanText, extractNotes, isPromoLine, isPromoTitle, isSocialLine, platformsFor, ps5PageOf, tagNotes, withoutSocialCalls } from '../src/ingest/notes.ts'
 
 test('only a post that says the update is out on PS5 counts as official PS5 evidence', () => {
   assert.ok(ps5LiveStated('Patch 1.04 is now live on PC, PS5 and Xbox Series X|S.'))
@@ -401,4 +401,43 @@ test('a re-read that only drops items holding a web address replaces the stored 
   const last = 'Twitch Drops and platform exclusive items will all be available for free to all players at a later date.'
   store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-07', displayName: 'Glued', kind: 'patch', kindBasis: 'inferred', announcedAt: '2026-08-07T00:00:00Z', notes: [{ title: 'Items', items: [item(last + ': See you again in Wildlands, Ghosts!: (https://x.com/GhostRecon)')] }], sourceId: 'gw-ubisoft-news' })
   assert.equal(store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-07', displayName: 'Glued', kind: 'patch', kindBasis: 'inferred', announcedAt: '2026-08-07T00:00:00Z', notes: [{ title: 'Items', items: [item(last)] }], sourceId: 'gw-ubisoft-news' }).revised, true)
+})
+
+// V-3: feed 38079626 had 8,158 note lines with a web address, a handle or a call to the studio's channels. Real lines.
+test('no web address, handle credit or social call is shown in the notes; the change a line describes keeps its words (V-3)', () => {
+  const gone = [
+    'My Twitter: https://twitter.com/SuperSixStudios',
+    '➡️ Changelog: https://kswh.link/warfare3',
+    'Links: Official Website: https://lordsofthefallen.com/',
+    'Summer by @falco_luna',
+    '@nagurama_',
+    'Join the discussion on (https://twitter.com/Rainbow6Game/), (https://www.instagram.com/rainbow6game/) and (https://www.tiktok.com/@rainbow6game).',
+    'Encountering a bug? Report your experience with (https://www.ubisoft.com/en-us/game/rainbow-six/siege/bug-reporter).',
+  ]
+  for (const line of gone) assert.equal(cleanText(line), '', line)
+  const social = [
+    'Please fly as much as you can and share your opinion in discord: https://discord.com/invite/XSR5pKF',
+    'Follow us on Reddit and @Battlefield to stay informed on the latest news, and @BattlefieldComm for the rollout of updates',
+    'Keep an eye on our socials to get the codes, then show us how you make them your own!',
+    'Remember to follow us on our official social channels for the latest updates and join our community discussions:',
+  ]
+  for (const line of social) assert.equal(isSocialLine(cleanText(line)), true, line)
+  assert.equal(cleanText('-NVIDIA users: To alleviate some of these issues, please update to the newest driver, here: https://www.nvidia.com/en-us/drivers/details/272'), '-NVIDIA users: To alleviate some of these issues, please update to the newest driver')
+  assert.equal(cleanText('New: The max Player count is now registered for the highscore-server ( https://unrailed.com/x )'), 'New: The max Player count is now registered for the highscore-server')
+  // Kept as they are: a change that names a channel, a package name, a resolution.
+  for (const line of ['Fixed a crash when linking your Discord account.', 'API: Released @minecraft/server version 2.11.0', 'Improved 4K@120FPS mode']) {
+    assert.equal(cleanText(line), line)
+    assert.equal(isSocialLine(line), false, line)
+  }
+  // A call is dropped a sentence at a time, so the news beside it stays (Dreamlight Valley, 16 Nov; Astroneer 0.9.0).
+  assert.equal(withoutSocialCalls("Important Note: We're aware of an issue in this update that might impact Nintendo Switch players. Our team is already working on a fix, please stay tuned to our social channels for updates."), "Important Note: We're aware of an issue in this update that might impact Nintendo Switch players. Our team is already working on a fix.")
+  assert.equal(withoutSocialCalls('Harvestables now appear on Radiated and Arid! Please visit the forums, or other social channels, and let us know what you think!'), 'Harvestables now appear on Radiated and Arid!')
+  for (const line of [
+    'If you are thinking of streaming One Military Camp in your Twitch channel, now you’ll find Twitch integration options in the Settings menu.',
+    'Re-added Helicopter levels to the Heist map rotation (we see you discord!)',
+    '● Players will now receive a notification encouraging them to join the regiment’s Discord upon enlisting with a regiment.',
+  ]) assert.equal(withoutSocialCalls(line), line)
+  for (const line of ['X/Twitter: @KILLKNIGHTGame', '@Praeyforthegods on Twitter', '@donna_macaroni, @wandrew17286, @oooooo_li and more.']) assert.equal(cleanText(line), '', line)
+  const notes = tagNotes([{ title: 'Changes', items: ['Fixed the lobby timer.', 'My Twitter: https://twitter.com/SuperSixStudios', 'Keep an eye on our socials to get the codes!'].map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })) }])
+  assert.deepEqual(notes.flatMap((n) => n.items.map((i) => i.text)), ['Fixed the lobby timer.'])
 })

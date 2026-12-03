@@ -512,7 +512,12 @@ const ubisoftNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}):
     throw e
   }
   const wanted = s.mentions?.map(tagKey)
-  const items = ubisoftNewsItems(listing).filter((i) => !wanted || i.tags.some((t) => wanted.includes(tagKey(t))))
+  const all = ubisoftNewsItems(listing)
+  // Ubisoft sometimes tags an article with the wrong game ("Riders Republic Winter Season 21" tagged RAINBOW SIX SIEGE): one
+  // whose title names another game tagged on the page, and not this one, is that game's.
+  const others = new Set(all.flatMap((i) => i.tags.map(tagKey)).filter((t) => t.length > 4 && !wanted?.includes(t)))
+  const namesOther = (title: string) => [...others].some((t) => tagKey(title).includes(t)) && !wanted?.some((w) => tagKey(title).includes(w))
+  const items = all.filter((i) => !wanted || (i.tags.some((t) => wanted.includes(tagKey(t))) && !namesOther(i.title)))
   const origin = new URL(s.url).origin
   const out: Post[] = []
   // A poll opens only the newest few that can be patches, the rate of a normal run; a backfill opens those since its date.

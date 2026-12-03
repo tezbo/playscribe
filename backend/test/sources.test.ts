@@ -671,6 +671,16 @@ test('Ubisoft shared news page: only items tagged with the game are taken, and o
   assert.equal(reads, 1, 'the shared page is read once')
 })
 
+test('Ubisoft shared news page: an article tagged with the wrong game is left to the game its title names', async () => {
+  // Real case, 3 Dec: "Riders Republic Winter Season 21" was tagged RAINBOW SIX SIEGE. Here Last Rites is tagged Siege, while
+  // the page tags another article GHOST RECON WILDLANDS.
+  let n = 0
+  const page = ubiFx('ubisoft-wildlands-game.html').replace(/GHOST RECON WILDLANDS/g, (m) => (++n === 2 ? 'RAINBOW SIX SIEGE' : m))
+  const fetchFn = fakeFetch({ 'https://www.ubisoft.com/en-us/news/ignt.62412': ubiFx('ubisoft-wildlands-last-rites.html'), 'https://www.ubisoft.com/en-us/news/ignt.62457': ubiTeaser(), 'https://www.ubisoft.com/en-us/news': page })
+  const posts = await fetchPosts(fetchFn, { id: 'r6', kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/news', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always', mentions: ['RAINBOW SIX SIEGE'] })
+  assert.deepEqual(posts.map((p) => p.postId), [])
+})
+
 test('Ubisoft news: an article page that fails to load is left for the next run, not filed as news', async () => {
   const s: SourceDef = { id: 'w', kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/games/tom-clancys-ghost-recon-wildlands', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always' }
   const posts = await fetchPosts(fakeFetch({ ...ubiRoutes(), 'https://www.ubisoft.com/en-us/news/ignt.62412': { status: 503 } }), s)

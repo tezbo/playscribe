@@ -267,8 +267,77 @@ export const cleanText = (text: string): string => {
   t = t.replace(/[\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d](?=[\x00-\x7f]|$)|(?<=[\x00-\x7f]|^)[\u200c\u200d]/g, '')
   // A tag cut off at the very end ("“Battle Pass” pack[/h2").
   t = t.replace(/\[\/?(?:h\d|b|i|u|p|url|list|olist|quote|spoiler)\s*$/i, '')
-  return tidyGaps(t.replace(/\s+/g, ' ').trim())
+  return tidyGaps(stripAddresses(t.replace(/\s+/g, ' ').trim()))
 }
+
+// V-3: no web address and no social handle is ever shown. Feed 38079626 had 8,158 such lines in 1,285 games ("My Twitter:
+// https://twitter.com/…", "➡️ Changelog: https://kswh.link/…", "Summer by @falco_luna", Siege's "(https://discord.gg/rainbow6)").
+const ADDRESS = /\(\s*(?:https?:\/\/|www\.)[^\s)]*\s*\)|<?(?:https?:\/\/|\bwww\.(?=[a-z0-9-]+\.[a-z]))[^\s<>"]*>?|\b(?:discord\.gg|discord\.com\/invite|kswh\.link|bit\.ly|t\.co)\/[^\s)]*/gi
+// A handle as a credit or a whole line ("by @falco_luna", "@nagurama_"); a package or path ("@minecraft/server") is not one.
+const HANDLE_CREDIT = /\s*[(\-–—]?\s*\b(?:art |made |created |design(?:ed)? |submitted )?(?:by|from|credit:?|thanks to|courtesy of)\s+@[A-Za-z0-9_]{2,}(?![\w/.])\s*\)?/gi
+const LONE_HANDLE = /^(?:@[A-Za-z0-9_]{2,}(?![\w/])[\s,&]*)+(?:and (?:more|others|many more)[.!]?)?$/i
+const HANDLE = /(?<![\w.@/])@[A-Za-z_][A-Za-z0-9_]{1,}(?![\w/@]|\.[a-z])/
+const stripAddresses = (t: string): string => {
+  if (!/https?:\/\/|www\.|\.gg\/|\/invite\/|\.link\/|bit\.ly|\bt\.co\/|@/i.test(t)) return t
+  const out = t
+    .replace(ADDRESS, ' ')
+    .replace(HANDLE_CREDIT, '')
+    .replace(LONE_HANDLE, '')
+    // What an address leaves behind: "( )", ": :", a dangling "here:" or a list of empty slots (", , and .").
+    .replace(/\(\s*\)|\[\s*\]/g, '')
+    .replace(/(?:\s*[,:;|&\-–—]\s*(?=[,:;|&\-–—.!?]|$))+/g, '')
+    .replace(/\s+(?:and|or)\s*(?=[.!?]|$)/gi, '')
+    .replace(/[\s,]*\bhere\s*:?\s*$/i, '')
+    .replace(/\s+([.,!?;])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  // A line the address was all of, but for its label ("My Twitter:", "Links: Official Website:", "➡️ Changelog:"), goes.
+  if (out === t && !HANDLE.test(t)) return out
+  // A handle beside a channel's name is an address ("X/Twitter: @KILLKNIGHTGame", "@Praeyforthegods on Twitter").
+  if (HANDLE.test(out) && SOCIAL_CHANNEL.test(out) && !OPENS_WITH_CHANGE.test(out)) return ''
+  if (out === t) return out
+  // An address that was the sentence's object ("Join the discussion on …", "Report your experience with …") leaves it hollow.
+  if (/\b(?:on|with|at|via|to|in|from|here)[\s,.:;!?]*$/i.test(out) || isBareLabel(out)) return ''
+  return out
+}
+const isBareLabel = (t: string) => !CHANGE_WORD.test(t) && !/[.!?]$/.test(t) && t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 4
+/**
+ * A call to come and talk on the studio's channels: "Remember to follow us on our official social channels…", "Keep an eye on our
+ * socials to get the codes", "We look forward to seeing you in our Discord community!". Unlike a promo line it is dropped even
+ * beside a change word ("Follow us on Reddit and @Battlefield … for the rollout of updates"), unless it opens with one.
+ */
+const SOCIAL_CHANNEL = /\b(?:discord|twitter|x \(formerly twitter\)|reddit|facebook|instagram|tiktok|youtube|twitch|bluesky|threads|whatsapp|socials|social (?:media|channels?|networks?)|newsletter|forums?|community (?:hub|server|channels?)|official channels)\b/i
+const SOCIAL_CALL = /\b(?:follow(?:ing)?|join(?:ing)?|find us|see you|seeing you|chat(?:ting)? with|talk(?:s|ing)? to|hang out|keep an eye on|stay (?:tuned|up to date|informed|connected)|let us know|reach (?:out|us)|share (?:your|it|them)|tell us|feedback|sign up|subscribe|come say)\b/i
+const OPENS_WITH_CHANGE = /^[^\p{L}\p{N}]*(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)?|improv(?:ed|es)|remov(?:ed|es)|chang(?:ed|es)|updat(?:ed|es)|resolv(?:ed|es)|adjust(?:ed|s)?|new)\b/iu
+const socialSentence = (t: string) => !OPENS_WITH_CHANGE.test(t) && SOCIAL_CHANNEL.test(t) && SOCIAL_CALL.test(t) && /\b(?:us|our|we|you)\b/i.test(t)
+/**
+ * A line without its calls to the studio's channels, judged a sentence at a time, so the news a line carries stays ("We're aware
+ * of an issue … Our team is already working on a fix" keeps that, losing "please stay tuned to our social channels for updates").
+ * Empty when the line was only such calls.
+ */
+export const withoutSocialCalls = (text: string): string => {
+  if (!SOCIAL_CHANNEL.test(text)) return text
+  // Sentences, and lines glued with ": " ("…not visible anymore: We have fixed a lot of issues reported … on our Discord").
+  const pieces = text.split(/((?<=[.!?]):?\s+(?=\S)|:\s+(?=\p{Lu}))/u)
+  let out = ''
+  let changed = false
+  for (let i = 0; i < pieces.length; i += 2) {
+    let p = pieces[i]!
+    // A call glued to a sentence by a comma ("…working on a fix, please stay tuned to our social channels for updates.").
+    const m = p.match(/^(.*?\S),\s+((?:please|and|so) .*)$/i)
+    if (m && socialSentence(m[2]!) && !socialSentence(m[1]!)) {
+      p = `${m[1]}.`
+      changed = true
+    }
+    if (socialSentence(p)) {
+      changed = true
+      continue
+    }
+    out += (out ? (pieces[i - 1] ?? ' ') : '') + p
+  }
+  return changed ? out.trim() : text
+}
+export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
 
 // Where an older parser deleted a studio's bracketed word, a backslash was left in its place (bug-092). Those the backfill
 // couldn't restore are tidied on read:
@@ -321,7 +390,7 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: s.items.filter((i) => !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
+      items: s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const category = itemCategoryOf(i.text, categoryOf(s.title))
         return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
