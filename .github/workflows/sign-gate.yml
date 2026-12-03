@@ -7,6 +7,13 @@ name: Sign gate
 #   QA-SIGN <sha>        Quinn (front end, backend/data)
 #   DESIGN-SIGN <sha>    Iris (needed only when the PR touches the paths listed in DESIGN_PATHS)
 # Backend-only PRs (backend/, relay/, tools/, docs/, workflows) need only QA-SIGN.
+# Risk lanes (Terry, 3 Dec 2026, "yes to all"):
+#   L0  every changed file is docs/, CHANGELOG.md, a root *.md or a backend/src/sources/*.json data file: no sign needed.
+#       CI (Backend) is the check, and the PR can auto-merge as soon as it is green.
+#   copy  label `lane:copy` on a small UI PR (at most 5 files and 40 changed lines, all under ios/Playscribe/ and only
+#       .swift, .strings or .stringsdict): QA-SIGN only, no DESIGN-SIGN. Any bigger or wider PR ignores the label.
+#   L1  backend, relay, tools, workflows: QA-SIGN (unchanged).
+#   L2  any other UI change: QA-SIGN and DESIGN-SIGN (unchanged).
 # Only comments from the repo owner, members and collaborators count. All agents act as Terry's GitHub account,
 # so this proves "a sign was posted for this exact SHA by someone with write access", not which agent typed it;
 # the signer's name and what they opened belong in the same comment (docs: review-merge-handoff skill).
@@ -14,7 +21,7 @@ name: Sign gate
 # A ruleset on main requires the status "signs" (see docs/ci.md "Sign gate").
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
   issue_comment:
     types: [created, edited, deleted]
 
@@ -52,14 +59,24 @@ jobs:
                 const m = line.trim().match(new RegExp('^' + kind + '\\s+([0-9a-f]{7,40})\\b', 'i'));
                 return m && sha.toLowerCase().startsWith(m[1].toLowerCase());
               }));
+            const L0 = [/^docs\//, /^CHANGELOG\.md$/, /^[^/]+\.md$/, /^backend\/src\/sources\/[^/]+\.json$/];
+            const names = f => [f.filename, f.previous_filename].filter(Boolean);
+            if (files.length && files.every(f => names(f).every(n => L0.some(re => re.test(n))))) {
+              const d = `Lane L0: docs and source data only, no sign needed (${sha.slice(0, 7)})`;
+              await github.rest.repos.createCommitStatus({owner, repo, sha, state: 'success', description: d, context: 'signs'});
+              core.info(d); return;
+            }
+            const lines = files.reduce((n, f) => n + f.additions + f.deletions, 0);
+            const copyLane = pr.labels.some(l => l.name === 'lane:copy') && files.length <= 5 && lines <= 40 &&
+              files.every(f => names(f).every(n => /^ios\/Playscribe\/.*\.(swift|strings|stringsdict)$/.test(n)));
             const qa = signed('QA-SIGN');
-            const design = !needDesign || signed('DESIGN-SIGN');
+            const design = !needDesign || copyLane || signed('DESIGN-SIGN');
             const missing = [];
             if (!qa) missing.push('QA-SIGN');
             if (!design) missing.push('DESIGN-SIGN');
             const state = missing.length ? 'pending' : 'success';
             const description = missing.length
               ? `Waiting for ${missing.join(' and ')} on ${sha.slice(0, 7)}`
-              : `QA${needDesign ? ' and design' : ''} signed on ${sha.slice(0, 7)}`;
+              : `${copyLane ? 'Copy lane, QA' : 'QA' + (needDesign ? ' and design' : '')} signed on ${sha.slice(0, 7)}`;
             await github.rest.repos.createCommitStatus({owner, repo, sha, state, context: 'signs', description});
-            core.info(`${state}: ${description} (design needed: ${needDesign})`);
+            core.info(`${state}: ${description} (design needed: ${needDesign}, copy lane: ${copyLane})`);

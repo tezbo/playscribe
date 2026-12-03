@@ -18,3 +18,7 @@ The author posts the CI verdict every time they ask for a review, because review
 **Needs Terry's plain yes**: key copies to Cloudflare or any deploy, leftover branch deletion, TestFlight publishing, domain or money, any message sent outside the project.
 
 Then move the board card (`qa` -> `done`) and end with `Next:`.
+
+## Lanes
+Docs and source-data PRs (L0) need no sign. A PR labelled `lane:copy` (copy-only, at most 5 files and 40 lines) needs QA-SIGN only. See docs/ci.md. After opening a PR, enable auto-merge if the repo allows it and park the thread.
+
