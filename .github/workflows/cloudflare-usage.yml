@@ -1,0 +1,27 @@
+# Read-only check of what the existing CLOUDFLARE_API_TOKEN secret can read, and (when it can) Cloudflare usage and billing,
+# for the cost dashboard (Terry, 3 Dec 2026). Run by hand. It prints only HTTP statuses and counts, never the token or amounts.
+name: Cloudflare usage check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Probe the token
+        run: |
+          api() { curl -s -m 30 -o /tmp/r.json -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4$1"; }
+          echo "token verify: $(api /user/tokens/verify) $(jq -r '.result.status // .errors[0].message' /tmp/r.json)"
+          echo "accounts: $(api /accounts) count=$(jq '.result|length' /tmp/r.json 2>/dev/null)"
+          acct=$(jq -r '.result[0].id // empty' /tmp/r.json)
+          [ -n "$acct" ] || { echo "no account readable"; exit 0; }
+          echo "account subscriptions (needs Billing Read): $(api /accounts/$acct/subscriptions) count=$(jq '.result|length' /tmp/r.json 2>/dev/null) err=$(jq -r '.errors[0].message // empty' /tmp/r.json)"
+          echo "billing history (needs Billing Read): $(api '/user/billing/history?per_page=1') err=$(jq -r '.errors[0].message // empty' /tmp/r.json)"
+          since=$(date -u -d '-1 day' +%Y-%m-%dT%H:%M:%SZ); until=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          q=$(jq -nc --arg a "$acct" --arg s "$since" --arg u "$until" '{query:"query($a:String!,$s:Time!,$u:Time!){viewer{accounts(filter:{accountTag:$a}){workersInvocationsAdaptive(limit:1,filter:{datetime_geq:$s,datetime_leq:$u}){sum{requests}}}}}",variables:{a:$a,s:$s,u:$u}}')
+          code=$(curl -s -m 30 -o /tmp/g.json -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'Content-Type: application/json' -d "$q" https://api.cloudflare.com/client/v4/graphql)
+          echo "analytics graphql (needs Account Analytics Read): $code err=$(jq -r '.errors[0].message // empty' /tmp/g.json)"
