@@ -1774,13 +1774,22 @@ final class AppModel {
     }
 
     /// Quick actions tip (Iris): one line the first two times the Library shows, then never again.
+    /// QA (INTERNAL, bug-094): `-qaTips YES` lets the tip run in a `-qaRoute` launch, which otherwise turns it off with the fold audit.
+    static var qaTipsOn: Bool {
+        #if INTERNAL
+        UserDefaults.standard.bool(forKey: "qaTips")
+        #else
+        false
+        #endif
+    }
+
     /// Whether the tip is due: fewer than two shows ever, and not yet offered this launch (bug-094).
     static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
 
     func showPressTipIfNeeded(force: Bool = false) {
         guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
               toast == nil || force, pill == nil, force || nav.gameID == nil,
-              force || (!FoldAuditSwitch.enabled && !UIAccessibility.isVoiceOverRunning) else { return }
+              force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
         pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
         show(Toast(text: "Press and hold a game to change or remove it"))
