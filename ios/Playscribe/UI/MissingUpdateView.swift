@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Honest-miss, "Loading" (spec state 3 and bug-085): an update page whose release isn't there. It tries once to fetch the game's
-/// history; a spinner labelled "Loading update" shows after 0.5 s; after 10 s with nothing it says "Can’t load updates", with Retry
+/// history; a spinner (VoiceOver label "Loading update", no visible words) shows after 0.5 s; after 10 s with nothing it says "Can’t load updates", with Retry
 /// (E-3). Plain facts in secondary text, one VoiceOver element, whole-word wrap, Retry at least 44 pt tall.
 struct MissingUpdateView: View {
     @Environment(AppModel.self) private var model
@@ -15,14 +15,13 @@ struct MissingUpdateView: View {
             case .quiet:
                 Color.clear.frame(height: 44)
             case .loading:
-                HStack(spacing: 10) {
-                    ProgressView()
-                    Text(HonestMiss.loadingLabel).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                }
-                .frame(minHeight: 44)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(HonestMiss.loadingLabel)
-                .accessibilityIdentifier("missingUpdateLoading")
+                // The spinner alone: a system spinner says "loading" without words (HIG, Iris's retro, polish-spinner-no-loading-text).
+                // "Loading update" stays as the VoiceOver label.
+                ProgressView()
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(HonestMiss.loadingLabel)
+                    .accessibilityIdentifier("missingUpdateLoading")
             case .failed:
                 VStack(alignment: .leading, spacing: 4) {
                     Text(HonestMiss.cantLoad).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
