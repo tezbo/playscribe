@@ -1773,7 +1773,7 @@ final class AppModel {
     /// Quick actions tip (Iris): one line the first two times the Library shows, then never again.
     func showPressTipIfNeeded(force: Bool = false) {
         guard !data.collection.isEmpty, force || (data.pressTipShows ?? 0) < 2, toast == nil || force, pill == nil,
-              force || (!FoldAuditSwitch.enabled && !UIAccessibility.isVoiceOverRunning) else { return }
+              force || ((!FoldAuditSwitch.enabled || UserDefaults.standard.bool(forKey: "qaTips")) && !UIAccessibility.isVoiceOverRunning) else { return }
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
         show(Toast(text: "Press and hold a game to change or remove it"))
     }
