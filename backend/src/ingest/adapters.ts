@@ -3,7 +3,7 @@ import { Blocked, getJson, getText, type FetchFn } from '../http.ts'
 import type { SourceDef } from '../registry.ts'
 import { steamAppIdOf } from '../registry.ts'
 import type { Post } from '../types.ts'
-import { isNewsOnlyTitle } from './claims.ts'
+import { isNewsOnlyTitle, isTestBuildPost } from './claims.ts'
 
 // Source adapters. Each turns one registry source into posts that look like patch notes.
 // Steam's patch posts are not always tagged "patchnotes", so titles count too. "Community
@@ -11,6 +11,28 @@ import { isNewsOnlyTitle } from './claims.ts'
 export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one)\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b/i
 const NOT_PATCH = /community update|dev(eloper)? update|roadmap|sale\b|discount|giveaway|anti-?cheat|an update (from|on)\b|patch delay|release schedule|matchmaking test|survey/i
 export const looksLikePatch = (title: string) => PATCH_TITLE.test(title) && !NOT_PATCH.test(title)
+
+// Some studios put the patch in the post and not its title (core-stale-43, 3 Dec 2026). MADiSON's "POSSESSION Mode is here, new
+// DLC coming and a movie in the works!" opens "A new update for MADiSON is out now"; Drova's "Welcome Polish, Spanish, and
+// Traditional Chinese players!" ends "Changelog Fixed a rare softlock..."; Overwatch's "Season 5: A Grim Doctrine Now Live!" is
+// the season's patch. A PC-only patch ("Today's new patch adds options for PC players", A Plague Tale: Requiem) has none of these.
+const plainBody = (body: string) => body.replace(/\[\/?[^\]]*\]|<[^>]+>|\{STEAM_CLAN_IMAGE\}\S*/g, ' ').replace(/\s+/g, ' ').trim()
+export const bodyAnnouncesPatch = (body: string) => {
+  const text = plainBody(body)
+  return (
+    /\b(?:a|our|the|this|today['\u2019]s)\s+(?:new|latest)\s+(?:update|patch|hot\s*-?fix)\b[^.!?]{0,60}?\b(?:is\s+)?(?:out(?:\s+now)?|now\s+live|live\s+now|is\s+live|(?:has\s+been\s+)?released|now\s+available)\b/i.test(text.slice(0, 300)) ||
+    /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text)
+  )
+}
+// "Season 5: A Grim Doctrine Now Live!": a season that is live is that season's patch on every platform it ships on.
+// A cartoon's season, a fantasy league or an esports season is not the game's ("Hello Neighbor Cartoon Season 1 out now").
+const NOT_GAME_SEASON = /\b(?:cartoon|animated|series|episode|anime|fantasy\s+league|league|esports|championship)\b/i
+export const seasonLiveTitle = (title: string) =>
+  /\bseason\s+\d+\b[^|]{0,60}\b(?:now\s+live|is\s+live|live\s+now|out\s+now)\b/i.test(title) && !NOT_PATCH.test(title) && !NOT_GAME_SEASON.test(title)
+// Only a title-named patch can be a test build that the pipeline then holds back; a body-only signal never makes a playtest a release.
+export const steamPostIsPatch = (title: string, body: string, tags: string[] = []) =>
+  !isNewsOnlyTitle(title, { patchnotesTag: tags.includes('patchnotes') }) &&
+  (tags.includes('patchnotes') || looksLikePatch(title) || (!isTestBuildPost(title) && !/\bexp(?:erimental)?\b/i.test(title) && (seasonLiveTitle(title) || (!NOT_PATCH.test(title) && bodyAnnouncesPatch(body)))))
 
 interface SteamNews {
   appnews: { newsitems: { gid: string; title: string; url: string; date: number; contents: string; tags?: string[] }[] }
@@ -53,7 +75,7 @@ const steam = async (fetchFn: FetchFn, s: SourceDef, count: number, until?: stri
       title: n.title,
       publishedAt: new Date(n.date * 1000).toISOString(),
       body: n.contents,
-      ...(!isNewsOnlyTitle(n.title, { patchnotesTag: !!n.tags?.includes('patchnotes') }) && (n.tags?.includes('patchnotes') || looksLikePatch(n.title)) ? {} : { news: true }),
+      ...(steamPostIsPatch(n.title, n.contents, n.tags) ? {} : { news: true }),
     }))
 }
 
