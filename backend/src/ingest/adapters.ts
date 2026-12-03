@@ -21,6 +21,8 @@ export const bodyAnnouncesPatch = (body: string) => {
   const text = plainBody(body)
   return (
     /\b(?:a|our|the|this|today['\u2019]s)\s+(?:new|latest)\s+(?:update|patch|hot\s*-?fix)\b[^.!?]{0,60}?\b(?:is\s+)?(?:out(?:\s+now)?|now\s+live|live\s+now|is\s+live|(?:has\s+been\s+)?released|now\s+available)\b/i.test(text.slice(0, 300)) ||
+    // "This update is now available on PC, Consoles & Mobile" (Balatro, Friends of Jimbo 4).
+    /\b(?:this|the)\s+(?:free\s+)?(?:update|patch)\s+is\s+(?:now\s+)?(?:available|live|out)\b/i.test(text.slice(0, 400)) ||
     /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text)
   )
 }
@@ -32,7 +34,7 @@ export const seasonLiveTitle = (title: string) =>
 // Only a title-named patch can be a test build that the pipeline then holds back; a body-only signal never makes a playtest a release.
 export const steamPostIsPatch = (title: string, body: string, tags: string[] = []) =>
   !isNewsOnlyTitle(title, { patchnotesTag: tags.includes('patchnotes') }) &&
-  (tags.includes('patchnotes') || looksLikePatch(title) || (!isTestBuildPost(title) && !/\bexp(?:erimental)?\b/i.test(title) && (seasonLiveTitle(title) || (!NOT_PATCH.test(title) && bodyAnnouncesPatch(body)))))
+  (tags.includes('patchnotes') || looksLikePatch(title) || (!isTestBuildPost(title) && !/\bexp(?:erimental)?\b/i.test(title) && (seasonLiveTitle(title) || (!NOT_PATCH.test(title) && !/\b(?:xp|bonus|weekend|giveaway|contest)\b/i.test(title) && bodyAnnouncesPatch(body)))))
 
 interface SteamNews {
   appnews: { newsitems: { gid: string; title: string; url: string; date: number; contents: string; tags?: string[] }[] }

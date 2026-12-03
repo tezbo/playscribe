@@ -13,6 +13,11 @@ test('a post with a changelog of fixes is a patch (Drova)', () => {
   assert.equal(steamPostIsPatch('Welcome Polish, Spanish, and Traditional Chinese players!', body), true)
 })
 
+test('a post that says this update is now available is a patch (Balatro, Friends of Jimbo 4)', () => {
+  const body = 'Customise your decks with stunning new cosmetic card skins featuring fan-favourite characters! This update is now available on PC, Consoles & Mobile.'
+  assert.equal(steamPostIsPatch('Welcoming Friends of Jimbo 4!', body, ['workshop']), true)
+})
+
 test('a season that is now live is a patch (Overwatch)', () => {
   assert.equal(seasonLiveTitle('Overwatch Reign of Talon - Season 5: A Grim Doctrine Now Live!'), true)
   assert.equal(steamPostIsPatch('Overwatch Reign of Talon - Season 5: A Grim Doctrine Now Live!', 'Something truly wicked is being unleashed.', ['vo_marketing_message']), true)
@@ -24,6 +29,7 @@ test('marketing, sales and teasers stay news', () => {
   assert.equal(steamPostIsPatch('New Hades Merchandise!', 'Our merch store has new plushies. Check the changelog of our shop.'), false)
   assert.equal(steamPostIsPatch('25 Days Until DYSPLACED', 'The new DLC is coming soon.'), false)
   assert.equal(steamPostIsPatch('Season 6 is coming soon', 'Next month.'), false)
+  assert.equal(steamPostIsPatch('PLUS 50% XP WEEKEND', 'As a thank you for our latest huge update, +50% XP all weekend! This update is live now.'), false)
   assert.equal(steamPostIsPatch('Hello Neighbor Cartoon Season 1 out now', 'Watch it now.'), false)
   assert.equal(steamPostIsPatch('Season 10 Fantasy League is live!', 'Pick your team.'), false)
   assert.equal(steamPostIsPatch('V2.5 EXP available now!', 'V2.5 Experimental is now available on Steam. Changelog: Fixed storms.'), false)
