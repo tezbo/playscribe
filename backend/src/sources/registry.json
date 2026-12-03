@@ -2690,6 +2690,28 @@
       "links": {
         "official": "https://www.callofduty.com/"
       }
+    },
+    "path-of-exile": {
+      "name": "Path of Exile",
+      "igdbId": 1911,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "path-of-exile-ps-forum",
+          "kind": "poeForum",
+          "url": "https://www.pathofexile.com/forum/view-forum/ps4-patch-notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always"
+        }
+      ],
+      "links": {
+        "official": "https://www.pathofexile.com/",
+        "patchNotes": "https://www.pathofexile.com/forum/view-forum/ps4-patch-notes"
+      }
     }
   }
 }

@@ -298,6 +298,59 @@ export const parseBandaiArticle = (sourceId: string, url: string, html: string):
   if (!title || !at || Number.isNaN(Date.parse(at))) return null
   return { sourceId, postId: url, url, title, publishedAt: new Date(at).toISOString(), body }
 }
+/**
+ * Grinding Gear Games' own forum for a platform's patch notes (Path of Exile's PlayStation Patch Notes): the board lists
+ * threads newest first, and the first post of each thread is the notes. Only threads titled "Patch Notes" become posts (hotfix
+ * and restart threads are one-line notices that would mint odd release names). The post time is shown in the zone the page declares (momentTimezone, America/Chicago) and is converted to the instant it names.
+ */
+export const poeForumLinks = (html: string, pageUrl: string): { url: string; title: string }[] => {
+  const out = new Map<string, string>()
+  for (const m of html.matchAll(/<a href="(\/forum\/view-thread\/\d+)"[^>]*>\s*([\s\S]*?)\s*<\/a>/g)) {
+    const title = m[2]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    if (title && /patch notes/i.test(title) && looksLikePatch(title)) out.set(new URL(m[1]!, pageUrl).toString(), title)
+  }
+  return [...out].map(([url, title]) => ({ url, title }))
+}
+/** "Nov 29, 2026, 5:28:11 PM" shown in an IANA zone, as the instant it names (ms since epoch; NaN when unreadable). */
+export const zonedTime = (shown: string, zone: string): number => {
+  const m = shown.trim().match(/^([A-Za-z]{3}) (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2}):(\d{2}) (AM|PM)$/)
+  const mon = m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m[1]!) : -1
+  if (!m || mon < 0) return NaN
+  const h = (Number(m[4]) % 12) + (m[7] === 'PM' ? 12 : 0)
+  const wall = Date.UTC(Number(m[3]), mon, Number(m[2]), h, Number(m[5]), Number(m[6]))
+  try {
+    const offset = (t: number) => {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date(t)).map((x) => [x.type, Number(x.value)]))
+      return Date.UTC(p.year!, p.month! - 1, p.day!, p.hour!, p.minute!, p.second!) - Math.floor(t / 1000) * 1000
+    }
+    const guess = wall - offset(wall)
+    return wall - offset(guess)
+  } catch {
+    return NaN
+  }
+}
+export const parsePoeThread = (sourceId: string, url: string, title: string, html: string): Post | null => {
+  const body = plain(html.match(/<div class="contentStart"><\/div>\s*<div class="content">([\s\S]*?)<\/div>\s*<div class="signature">/)?.[1] ?? '')
+  const when = html.match(/<span class="post_date">([^<]+)<\/span>/)?.[1]
+  const zone = html.match(/momentTimezone = '([A-Za-z_\/]+)'/)?.[1]
+  const at = when && zone ? zonedTime(when, zone) : NaN
+  if (!body || Number.isNaN(at)) return null
+  return { sourceId, postId: url, url, title, publishedAt: new Date(at).toISOString(), body }
+}
+const poeForum = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
+  const links = poeForumLinks(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url).slice(0, 4)
+  const out: Post[] = []
+  for (const l of links) {
+    try {
+      const p = parsePoeThread(s.id, l.url, l.title, await getText(fetchFn, l.url, { accept: 'text/html' }))
+      if (p) out.push(p)
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
 const bandaiNews = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
   const links = bandaiUpdateLinks(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url).slice(0, 4)
   const out: Post[] = []
@@ -491,6 +544,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'bluesky') return forGame(s, await bluesky(fetchFn, s, opts.until))
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
+  if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
   if (s.kind === 'riotNews') return forGame(s, parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))

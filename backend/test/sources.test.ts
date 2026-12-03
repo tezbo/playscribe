@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews } from '../src/ingest/adapters.ts'
+import { fetchPosts, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
@@ -513,4 +513,40 @@ test('steam-links.json: every entry names a numeric Steam app id', async () => {
   const links = (await import('../src/sources/steam-links.json', { with: { type: 'json' } })).default as Record<string, { steamAppId?: number }>
   for (const [igdbId, v] of Object.entries(links)) if (!igdbId.startsWith('$')) assert.ok(Number.isInteger(v.steamAppId) && v.steamAppId! > 0, `${igdbId} needs a steamAppId`)
   assert.equal(links['416447']!.steamAppId, 1765990)
+})
+
+// feed-gap-batch-1: Path of Exile's own PlayStation patch notes board. Fixtures are trimmed from the live board and thread.
+test('Path of Exile: the PlayStation notes board lists patch threads; the first post is the notes, dated by the zone the page declares', () => {
+  const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+  const links = poeForumLinks(fx('poe-ps4-patch-notes.html'), 'https://www.pathofexile.com/forum/view-forum/ps4-patch-notes')
+  assert.equal(links[0]!.title, '3.30.0e Patch Notes')
+  assert.equal(links[0]!.url, 'https://www.pathofexile.com/forum/view-thread/4021251')
+  assert.deepEqual(links.map((l) => l.title), ['3.30.0e Patch Notes', '3.30.0d Patch Notes', '3.30.0c Patch Notes'])
+  const post = parsePoeThread('path-of-exile-ps-forum', links[0]!.url, links[0]!.title, fx('poe-ps4-thread-3-30-0e.html'))!
+  assert.equal(post.publishedAt, '2026-11-29T23:28:11.000Z')
+  assert.match(post.body, /Fixed Vaal Vessels in Maps/)
+  assert.equal(parsePoeThread('x', 'https://x/', 't', '<html></html>'), null)
+  // Chicago is UTC-6 in winter and UTC-5 in summer; 9:30 PM there is the next UTC day.
+  assert.equal(new Date(zonedTime('Nov 19, 2026, 9:30:27 PM', 'America/Chicago')).toISOString(), '2026-11-20T03:30:27.000Z')
+  assert.equal(new Date(zonedTime('Jul 4, 2026, 12:05:00 AM', 'America/Chicago')).toISOString(), '2026-07-04T05:05:00.000Z')
+  assert.ok(Number.isNaN(zonedTime('Nov 19, 2026, 9:30:27 PM', 'Not/AZone')))
+})
+
+test('Path of Exile board through the pipeline: a live PS5 row from the official board, pending until a post says live, with notes', async () => {
+  const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+  const board = fx('poe-ps4-patch-notes.html')
+  const routes: Record<string, string> = { 'https://www.pathofexile.com/forum/view-forum/ps4-patch-notes': board }
+  for (const m of board.matchAll(/\/forum\/view-thread\/(\d+)/g)) routes[`https://www.pathofexile.com/forum/view-thread/${m[1]}`] = fx('poe-ps4-thread-3-30-0e.html')
+  const { db } = await ingest(routes)
+  const ids = releasesOf(db, 'path-of-exile')
+  assert.deepEqual(ids, ['path-of-exile@3.30.0c', 'path-of-exile@3.30.0d', 'path-of-exile@3.30.0e'])
+  const rel = store.getRelease(db, 'path-of-exile@3.30.0e')!
+  const ps5 = rel.platforms.find((p) => p.platform === 'ps5')!
+  // The board says nothing like "live on PS5", so the row is live from the post but its tag stays pending, exactly like Call of Duty's own page.
+  assert.equal(ps5.status, 'live')
+  assert.equal(ps5.verification, 'pending')
+  assert.equal(ps5.liveAt?.value, '2026-11-29T23:28:11.000Z')
+  assert.equal(rel.platforms.length, 1)
+  assert.ok(!(rel as { ps4?: boolean }).ps4, 'not labelled a PS4 update here')
+  assert.ok(rel.notes.some((sec) => sec.items.length), 'the notes are kept')
 })
