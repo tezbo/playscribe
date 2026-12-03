@@ -289,6 +289,18 @@ test('an escaped bracket in a post is the studio\'s text: its words are kept, no
   assert.deepEqual(extractNotes(body).flatMap((s) => s.items.map((i) => i.text)), ['Fixed ‘Cordin Legendary Fish’ not appearing in the [Fishing Festival] event.', '[Tactical Map] Fixed focus on the filters.', 'Bold stays plain.'])
 })
 
+// Regression fixture (bug-092): the raw Steam body of The Seven Deadly Sins: Origin's 1 Dec server patch, as the API serves it.
+// Since #673 the parser stored "in the \\ event"; a parser change must never delete a studio's bracketed words again.
+test('regression: "\\[The Ultimate Fishing Tournament]" in a real Steam body keeps every word', () => {
+  const body = '[p align="start"]- Fixed an issue where ‘Cordin Legendary Fish’ may intermittently not appear for certain players in the \\[The Ultimate Fishing Tournament] event[/p][p align="start"]\u00a0[/p][p align="start"]- Fixed an issue where players who own the ‘Rozena Wave’ pet are unable to progress with the \\[Catch a Real Big Fish!] quest in the \\[The Ultimate Fishing Tournament] event[/p]'
+  const items = extractNotes(body).flatMap((s) => s.items.map((i) => i.text))
+  assert.deepEqual(items, [
+    '- Fixed an issue where ‘Cordin Legendary Fish’ may intermittently not appear for certain players in the [The Ultimate Fishing Tournament] event',
+    '- Fixed an issue where players who own the ‘Rozena Wave’ pet are unable to progress with the [Catch a Real Big Fish!] quest in the [The Ultimate Fishing Tournament] event',
+  ].map((t) => t.replace(/^- /, '')))
+  for (const t of items) assert.doesNotMatch(t, /\\(?=\s|$)/)
+})
+
 test('stored notes: a group title that was only an image reads "Changes", and escaped titles are cleaned', () => {
   const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
   const out = tagNotes([
