@@ -193,6 +193,19 @@ export interface ReleaseInput {
 const countItems = (notes: NoteSection[]) => notes.reduce((n, s) => n + s.items.length, 0)
 
 /** Creates or merges a release. Returns the id and what changed. */
+/** The words of a set of notes, titles and items in order, without bracketed labels, backslashes or punctuation. */
+const plainWords = (notes: NoteSection[]) =>
+  notes.flatMap((s) => [s.title, ...s.items.map((i) => i.text)]).join(' ').replace(/\[[^\]\n]*\]|\\/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+const bracketCount = (notes: NoteSection[]) => notes.reduce((n, s) => n + (s.title.match(/\[/g)?.length ?? 0) + s.items.reduce((m, i) => m + (i.text.match(/\[/g)?.length ?? 0), 0), 0)
+/**
+ * A re-read whose only change is bracketed labels coming back ("\ FG42 bipod…" read again as "[BIPOD] FG42 bipod…") replaces the
+ * stored notes, even when the items split differently: every other word the reader sees is the same, in the same order (bug-092,
+ * compared after the read-time cleanup, so a promo line both versions drop doesn't count). Any other
+ * difference keeps the fuller rule, so a shorter or truncated re-read never replaces notes.
+ */
+export const onlyRestoresBrackets = (oldNotes: NoteSection[], newNotes: NoteSection[]) =>
+  countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes)) === plainWords(tagNotes(oldNotes))
+
 export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; created: boolean; revised: boolean } => {
   const id = `${input.gameId}@${input.versionKey}`
   const existing = db.prepare('SELECT * FROM releases WHERE id = ?').get(id) as Row | undefined
@@ -212,7 +225,7 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const oldNotes = json<NoteSection[]>(existing.notes, [])
   const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
   const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
-  const notes = fuller ? input.notes : oldNotes
+  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis
