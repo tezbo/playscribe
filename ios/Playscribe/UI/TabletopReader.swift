@@ -225,6 +225,13 @@ struct TabletopReaderStage: View {
                 // hit area (Tabletop, d194c511). The 1 x 1 release title below passes for the same reason.
                 .accessibilityAddTraits(.isStaticText)
                 .accessibilityIdentifier("ps5Status")
+                // Read with the status above (status.spoken), so hidden here. Capped at AX3 like the status line.
+                if let n = status.note {
+                    Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary.opacity(0.92))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                        .accessibilityHidden(true)
+                }
             }
             // The release name for VoiceOver (and J-4). On the overview the title is the name itself, so this element is
             // the heading and the drawn title is not read twice.

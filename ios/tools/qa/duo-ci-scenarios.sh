@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -520,6 +520,14 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS5" with "Version number not confirmed by the publisher." on the update page (Closed
+  # portrait and landscape, std and AX5, dark), the game page row, and the Tabletop stage
+  launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; snap reported744 1-update-portrait
+  launch -qaRoute ps5-state/dawnwalker/live-reported -qaOrientation landscape; sleep 6; snap reported744 2-update-landscape
+  launch -qaRoute ps5-state/dawnwalker/live-reported -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap reported744 3-update-portrait-ax5
+  launch -qaRoute ps5-state/dawnwalker/live-reported -qaAppearance dark; sleep 6; snap reported744 4-update-portrait-dark
+  launch -qaRoute gamepage/dawnwalker; sleep 6; snap reported744 5-gamepage-row
+  launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
 bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
   for g in minecraft dawnwalker; do
     launch -qaRoute gamepage/$g -qaOrientation landscape; snap bug090 $g-landscape

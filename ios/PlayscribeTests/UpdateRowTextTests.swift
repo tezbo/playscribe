@@ -91,6 +91,22 @@ struct UpdateRowTextTests {
         #expect(UpdateRowText(release(name: "P", headline: nil, ps4: true)).status == "Out on PS5")
     }
 
+    /// copy-update-list-year-and-reported (Ezra, 2 Dec): a PS5 number from the PS5 build list reads "Reported as 01.006.000 on PS5"
+    /// on the update page, explained by "Version number not confirmed by the publisher."; the update's list row stays "Out on PS5".
+    @Test("A build-list number carries 'Version number not confirmed by the publisher.'; nothing else does")
+    func reportedVersionNote() {
+        var build = release(name: "P", headline: nil)
+        if let i = build.platforms.firstIndex(where: { $0.platform == .ps5 }) {
+            build.platforms[i].version = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: .now)
+        }
+        #expect(PS5StatusLines(build).note == "Version number not confirmed by the publisher.")
+        #expect(PS5StatusLines(build).spoken == "Out on PS5. Reported as 01.006.000 on PS5. Version number not confirmed by the publisher.")
+        #expect(UpdateRowText(build).status == "Out on PS5")
+        #expect(PS5StatusLines(release(name: "P", headline: nil, version: "01.004.000")).note == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil)).note == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil, verification: .reported)).note == nil)
+    }
+
     /// bug-078: where a headline shows, it is the feed's own words or nothing. The app never invents a filler such as
     /// "Fixes and tuning" for a release that has none.
     @Test("No invented headline filler in the app's views")
