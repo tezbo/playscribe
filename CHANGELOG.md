@@ -5,22 +5,22 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.6.0 candidate
 
-Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 7 fixes issues found in beta 6 testing and adds the first Companion section. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.6 is about one question: what changed in my game? Of the 280 most popular PS5 games that are out, 165 now show their newest PS5 update with its notes. Every other game says plainly that no PS5 notes were found yet, and when it last checked, instead of a blank page or a PC patch. Beta 8 also fixes issues found in beta 7. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for beta 7
-1. Closed, play a video full screen and wait for the controls to fade. Tap the picture or the black band: Exit comes back at the start of the bottom row, and Exit takes you back to the video on the page.
-2. When a Playscribe notification arrives, tap it. A new update opens that update. "PS Plus games leaving soon" opens the Library at the PlayStation Plus card, showing the games that are leaving.
-3. Closed, open an update and scroll partway down. Unfold to Book, then to Open, then close again. The same update stays open at the same place each time (the Library list lands on the same card or row).
-4. Closed, open any game. Its art runs all the way to the right edge, behind the side buttons, and the title sits clear of the art.
-5. Open Minecraft’s newest update: it lists what changed. Across your games, no update says "Fixes and tuning" any more. An update with no notes shows its name only, with no made-up line under it.
-6. Open a game such as The Blood of Dawnwalker and go to Companion. It shows guide groups and a short Sources list at the end. Trophies and Maps links will appear once a game has them. Example entries (and any you bookmarked) no longer show.
-7. Leave the Library open on a deck card for a few seconds, in Closed, in Book and in Tabletop. The art behind the card drifts slowly while the text stays still. With Reduce Motion or Low Power Mode on, the art stays still.
-8. Open a game and stay on What’s new. Every update row shows its year, such as 16 Sep 2026. If a game has a PS4 patch that plays on your PS5, its row says “PS4 update, plays on PS5” once, with no second PS4 label.
-
-Known issue, no need to test: the intro tour can name the wrong place for Updates, and its spoiler tip may not show the switch. The fix is in the next beta.
+Your Duo checks for beta 8
+1. Open five games you play. Each lands on its newest update. It either lists what changed, or says plainly that no notes were found yet, with a Checked time. No game opens blank or shows a PC patch as a PS5 one.
+2. Add a game you haven’t added before. Its page says "Looking for PS5 updates…", then shows them, or says none were found.
+3. In What’s new, every update row shows its year, such as 16 Sep 2026. When a version number is only reported, a short line under it says it isn’t confirmed by the publisher.
+4. Open an update that’s still loading on a slow connection. You see a spinner on its own, with no words beside it.
+5. Open an update from an old notification or share link for an update that’s gone. In every pose you see "Can’t load updates" with Retry, never a blank page and never a different update.
+6. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest. The tour has two steps, its card is readable, and the clock stays readable.
+7. Settings: the "Turn on alerts" row looks tappable, in the accent colour.
+8. Long-press a PS5 version number on an update page and copy it, in every pose.
+9. Book: the game’s art shows once, on the Contents page. More has Swap sides.
+10. Relaunch the app after a day away and open Minecraft. It opens normally, never blank.
 
 Optional, if you have a minute
-9. In your iPhone’s Settings, Privacy & Security, Analytics & Improvements, turn off Share with App Developers. In Playscribe, open Settings, then Crash report test (TestFlight and development builds), then Crash the app, then Crash now. Open Playscribe again the next day. Is Send a crash report at the bottom of Settings? Tell us yes or no either way.
+11. On the largest text size, open News and Upcoming with no connection. The error text wraps whole words.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
