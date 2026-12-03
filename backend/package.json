@@ -16,7 +16,8 @@
     "upcoming": "node --import tsx --no-warnings=ExperimentalWarning scripts/upcoming.ts",
     "publish-diff": "node --import tsx --no-warnings=ExperimentalWarning scripts/publish-diff.ts",
     "coverage-audit": "node --import tsx --no-warnings=ExperimentalWarning scripts/coverage-audit.ts",
-    "game-info": "node --import tsx --no-warnings=ExperimentalWarning scripts/game-info.ts"
+    "game-info": "node --import tsx --no-warnings=ExperimentalWarning scripts/game-info.ts",
+    "feed-state-check": "node --import tsx --experimental-sqlite --no-warnings=ExperimentalWarning scripts/feed-state-check.ts"
   },
   "dependencies": {
     "@hono/node-server": "2.1.5",
