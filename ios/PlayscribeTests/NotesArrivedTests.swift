@@ -2,7 +2,7 @@ import Testing
 import Foundation
 @testable import Playscribe
 
-/// s-notes-arrived-app: the "notes are in" alert routes like any release alert (N-6), shows its own pill in the foreground (N-7)
+/// s-notes-arrived-app: the notes-arrived alert routes like any release alert (N-6), shows its own pill in the foreground (N-7)
 /// and never touches read state or the badge (N-8). Payload: docs/api.md, "Notes arrived push".
 struct NotesArrivedTests {
     private func model() -> AppModel {
@@ -34,9 +34,9 @@ struct NotesArrivedTests {
         }
     }
 
-    @Test("The foreground pill says Notes are in, and keeps the New on PS5 words for a new release (N-7)")
+    @Test("The foreground pill says Patch notes added, and keeps the New on PS5 words for a new release (N-7)")
     func pillWords() {
-        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: true) == "Notes are in: Dawnwalker Update 1.1")
+        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: true) == "Patch notes added: Dawnwalker Update 1.1")
         #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: false) == "New on PS5: Dawnwalker Update 1.1")
     }
 

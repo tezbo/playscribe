@@ -256,7 +256,7 @@ final class AppModel {
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
     var pill: (gameID: String, releaseID: String)?
-    /// s-notes-arrived: the pill says "Notes are in" instead of "New on PS5".
+    /// s-notes-arrived: the pill says "Patch notes added" instead of "New on PS5".
     var pillIsNotesArrived = false
     var addSheetOpen = false {
         didSet {
@@ -2143,9 +2143,9 @@ final class AppModel {
         }
     }
 
-    /// The pill's words: "New on PS5: Game Update 1.1", or "Notes are in: Game Update 1.1" for a notes-arrived alert.
+    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
     static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? "Notes are in" : "New on PS5"): \(game) \(release)"
+        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
     }
 
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
