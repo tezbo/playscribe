@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews } from '../src/ingest/adapters.ts'
+import { fetchPosts, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, poeForumLinks, parsePoeThread } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
@@ -513,4 +513,17 @@ test('steam-links.json: every entry names a numeric Steam app id', async () => {
   const links = (await import('../src/sources/steam-links.json', { with: { type: 'json' } })).default as Record<string, { steamAppId?: number }>
   for (const [igdbId, v] of Object.entries(links)) if (!igdbId.startsWith('$')) assert.ok(Number.isInteger(v.steamAppId) && v.steamAppId! > 0, `${igdbId} needs a steamAppId`)
   assert.equal(links['416447']!.steamAppId, 1765990)
+})
+
+// feed-gap-batch-1: Path of Exile's own PlayStation patch notes board. Fixtures are trimmed from the live board and thread.
+test('Path of Exile: the PlayStation notes board lists patch threads; the first post is the notes, dated in UTC', () => {
+  const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+  const links = poeForumLinks(fx('poe-ps4-patch-notes.html'), 'https://www.pathofexile.com/forum/view-forum/ps4-patch-notes')
+  assert.equal(links[0]!.title, '3.30.0e Patch Notes')
+  assert.equal(links[0]!.url, 'https://www.pathofexile.com/forum/view-thread/4021251')
+  assert.equal(links.length, 6)
+  const post = parsePoeThread('path-of-exile-ps-forum', links[0]!.url, links[0]!.title, fx('poe-ps4-thread-3-30-0e.html'))!
+  assert.equal(post.publishedAt, '2026-11-29T17:28:11.000Z')
+  assert.match(post.body, /Fixed Vaal Vessels in Maps/)
+  assert.equal(parsePoeThread('x', 'https://x/', 't', '<html></html>'), null)
 })

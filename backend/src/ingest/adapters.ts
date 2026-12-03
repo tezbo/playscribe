@@ -298,6 +298,40 @@ export const parseBandaiArticle = (sourceId: string, url: string, html: string):
   if (!title || !at || Number.isNaN(Date.parse(at))) return null
   return { sourceId, postId: url, url, title, publishedAt: new Date(at).toISOString(), body }
 }
+/**
+ * Grinding Gear Games' own forum for a platform's patch notes (Path of Exile's PlayStation Patch Notes): the board lists
+ * threads newest first, and the first post of each thread is the notes. Only threads whose title reads like a patch
+ * become posts. The post time is shown in the site's own clock and read as UTC; Playscribe uses the UTC day only.
+ */
+export const poeForumLinks = (html: string, pageUrl: string): { url: string; title: string }[] => {
+  const out = new Map<string, string>()
+  for (const m of html.matchAll(/<a href="(\/forum\/view-thread\/\d+)"[^>]*>\s*([\s\S]*?)\s*<\/a>/g)) {
+    const title = m[2]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    if (title && looksLikePatch(title)) out.set(new URL(m[1]!, pageUrl).toString(), title)
+  }
+  return [...out].map(([url, title]) => ({ url, title }))
+}
+export const parsePoeThread = (sourceId: string, url: string, title: string, html: string): Post | null => {
+  const body = plain(html.match(/<div class="contentStart"><\/div>\s*<div class="content">([\s\S]*?)<\/div>\s*<div class="signature">/)?.[1] ?? '')
+  const when = html.match(/<span class="post_date">([^<]+)<\/span>/)?.[1]
+  const at = when ? Date.parse(`${when.replace(/,\s*(\d{1,2}:)/, ' $1')} UTC`) : NaN
+  if (!body || Number.isNaN(at)) return null
+  return { sourceId, postId: url, url, title, publishedAt: new Date(at).toISOString(), body }
+}
+const poeForum = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
+  const links = poeForumLinks(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url).slice(0, 4)
+  const out: Post[] = []
+  for (const l of links) {
+    try {
+      const p = parsePoeThread(s.id, l.url, l.title, await getText(fetchFn, l.url, { accept: 'text/html' }))
+      if (p) out.push(p)
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
 const bandaiNews = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
   const links = bandaiUpdateLinks(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url).slice(0, 4)
   const out: Post[] = []
@@ -491,6 +525,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'bluesky') return forGame(s, await bluesky(fetchFn, s, opts.until))
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
+  if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
   if (s.kind === 'riotNews') return forGame(s, parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))
