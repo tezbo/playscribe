@@ -752,3 +752,76 @@ test('a sale post tagged patch notes makes no release; an update "Released for W
   assert.equal(win.platforms.find((p) => p.platform === 'pc')!.status, 'live')
   assert.equal(win.platforms.find((p) => p.platform === 'ps5'), undefined)
 })
+
+// Where Winds Meet, 13 Nov 2026: "BABE WAKE UP it's the wwm anniversay update", an image-only post the day after Update 2.4's notes,
+// made an empty release that hid 2.4 (102 items) as the game's newest PS5 update. The second case is an image-only "Out Now!"
+// a day after its own patch notes, on another day than them.
+const STEAM_DW = 'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260'
+const notesBody = '[h2]Fixes[/h2][list][*]Fixed a crash[*]Fixed a softlock[/list]'
+const releasesOf = (db: ReturnType<typeof openDb>) => (db.prepare(`SELECT id FROM releases WHERE game_id = 'dawnwalker' ORDER BY id`).all() as { id: string }[]).map((r) => r.id)
+
+test('an empty post with no version joins the release its source gave notes for in the 3 days before', async () => {
+  const db = openDb(':memory:')
+  const deps = {
+    db,
+    igdb: null,
+    fetchFn: fakeFetch({
+      [STEAM_DW]: steamNews([
+        { gid: '1', title: 'Update 2.4', date: recent(40), contents: `Update 2.4 is out now.${notesBody}`, tags: ['patchnotes'] },
+        { gid: '2', title: "BABE WAKE UP it's the anniversary update", date: recent(20), contents: '', tags: ['workshop'] },
+        { gid: '3', title: 'Showdown Update - Patch Notes', date: recent(200), contents: notesBody, tags: ['patchnotes'] },
+        { gid: '4', title: 'Showdown Update - Out Now!', date: recent(170), contents: '[img]{STEAM_CLAN_IMAGE}/1/showdown.png[/img]' },
+      ]),
+    }),
+  }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  const ids = releasesOf(db)
+  assert.equal(ids.length, 2, ids.join(', '))
+  assert.ok(ids.includes('dawnwalker@2.4'))
+  const seen = (gid: string) => (db.prepare(`SELECT release_id FROM seen_posts WHERE post_id = ?`).get(gid) as { release_id: string }).release_id
+  assert.equal(seen('2'), 'dawnwalker@2.4')
+  assert.equal(seen('4'), seen('3'))
+  // The joined release keeps its own name, date and notes.
+  const r = getRelease(db, 'dawnwalker@2.4')!
+  assert.equal(r.displayName, 'Update 2.4')
+  assert.equal(r.announcedAt.slice(0, 13), recent(40).slice(0, 13))
+  assert.ok(r.notes.flatMap((s) => s.items).some((i) => i.text === 'Fixed a softlock'))
+})
+
+test('a post with a body, a version, or more than 3 days after the noted release stays its own release', async () => {
+  const db = openDb(':memory:')
+  const deps = {
+    db,
+    igdb: null,
+    fetchFn: fakeFetch({
+      [STEAM_DW]: steamNews([
+        { gid: '1', title: 'Update 2.4', date: recent(120), contents: `Update 2.4 is out now.${notesBody}`, tags: ['patchnotes'] },
+        { gid: '2', title: 'Update 2.5', date: recent(110), contents: '', tags: ['patchnotes'] },
+        { gid: '3', title: 'Halloween update', date: recent(100), contents: 'Pumpkins are back in every town.', tags: ['patchnotes'] },
+        { gid: '4', title: 'Anniversary update', date: recent(20), contents: '' },
+      ]),
+    }),
+  }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  // 2.4, 2.5 (a version), the Halloween post (a body) and the anniversary post (4 days after 2.4's notes): four releases.
+  assert.equal(releasesOf(db).length, 4, releasesOf(db).join(', '))
+})
+
+test('backfill: the empty release an image post made under the old rules goes, and the post joins the noted release', async () => {
+  const db = openDb(':memory:')
+  const items = [
+    { gid: '1', title: 'Update 2.4', date: recent(40), contents: `Update 2.4 is out now.${notesBody}`, tags: ['patchnotes'] },
+    { gid: '2', title: "BABE WAKE UP it's the anniversary update", date: recent(20), contents: '', tags: ['workshop'] },
+  ]
+  const deps = { db, igdb: null, repairClaims: true, fetchFn: fakeFetch({ [STEAM_DW]: steamNews(items) }) }
+  await seedGames(deps)
+  // What the old rules stored: post 2 as its own empty release with an assumed PS5 row.
+  const old = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `major-${recent(20).slice(0, 10)}`, displayName: "BABE WAKE UP it's the anniversary update", kind: 'major', kindBasis: 'inferred', announcedAt: recent(20), notes: [], sourceId: 'dawnwalker-steam' })
+  store.upsertPlatform(db, old.id, 'ps5', { status: 'live', verification: 'assumed', liveAt: store.field(recent(20), 'assumed', 'dawnwalker-steam') })
+  store.markSeen(db, 'dawnwalker-steam', '2', old.id)
+  await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
+  assert.deepEqual(releasesOf(db), ['dawnwalker@2.4'])
+  assert.equal((db.prepare(`SELECT COUNT(*) AS n FROM platform_releases WHERE release_id = ?`).get(old.id) as { n: number }).n, 0)
+})
