@@ -437,7 +437,27 @@ test('no web address, handle credit or social call is shown in the notes; the ch
     'Re-added Helicopter levels to the Heist map rotation (we see you discord!)',
     '● Players will now receive a notification encouraging them to join the regiment’s Discord upon enlisting with a regiment.',
   ]) assert.equal(withoutSocialCalls(line), line)
+  assert.equal(cleanText('Replaced broken Twitch streaming authentication with a dedicated authentication service on www.riftbreaker.com'), 'Replaced broken Twitch streaming authentication with a dedicated authentication service.')
+  assert.equal(cleanText('🔗 http://discord.gg/nba2k'), '')
   for (const line of ['X/Twitter: @KILLKNIGHTGame', '@Praeyforthegods on Twitter', '@donna_macaroni, @wandrew17286, @oooooo_li and more.']) assert.equal(cleanText(line), '', line)
   const notes = tagNotes([{ title: 'Changes', items: ['Fixed the lobby timer.', 'My Twitter: https://twitter.com/SuperSixStudios', 'Keep an eye on our socials to get the codes!'].map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })) }])
   assert.deepEqual(notes.flatMap((n) => n.items.map((i) => i.text)), ['Fixed the lobby timer.'])
+})
+
+// Quinn on #788: only the pointer goes, a sentence at a time; a line goes whole only when no change is left. Real lines.
+test('a line keeps every sentence that is not a pointer, and a change that names a channel is kept (V-3, Quinn on #788)', () => {
+  const shown = (text: string) => tagNotes([{ title: 'C', items: [{ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const }] }])[0]?.items[0]?.text ?? ''
+  assert.equal(shown("We have re-designed and remade each class that is in the game from the ground up. All 19 of our classes have some refined and new unique talents that serve the new face of the game well, along with the synergies between talents. HS2.0 is going to see a shift from chance on hit passives, DOT builds and APS monsters to a more refined skill system, where active talents are the main focus and passive talents support that. For a more in depth look at some of the classes, take a look at our Devlog posts at https://panicartstudios.com/herosiege/?page=devlog!"), "We have re-designed and remade each class that is in the game from the ground up. All 19 of our classes have some refined and new unique talents that serve the new face of the game well, along with the synergies between talents. HS2.0 is going to see a shift from chance on hit passives, DOT builds and APS monsters to a more refined skill system, where active talents are the main focus and passive talents support that.")
+  assert.equal(shown("There's a new *Referral* tab in the Profile page of the watch. You should *only use this page when we announce a referral event is going on!* Then you can refer players to Rec Room using your @username and earn rewards. Look out for the first event in the in game announcements or on our social channels: recroom.com/community"), "There's a new *Referral* tab in the Profile page of the watch. You should *only use this page when we announce a referral event is going on!* Then you can refer players to Rec Room using your @username and earn rewards. Look out for the first event in the in game announcements or on our social channels")
+  assert.equal(shown("Missing Term for \"use connectors to link parts\" added, translated to german and simplified chinese (thanks @deee on discord), rest of languages orderered at loc agency(e.t.a. this week)"), "Missing Term for \"use connectors to link parts\" added, translated to german and simplified chinese, rest of languages orderered at loc agency(e.t.a. this week)")
+  assert.equal(shown('New vehicle: Bruckell LeGran: https://www.youtube.com/watch?v=z8Ir9icop_M'), 'New vehicle: Bruckell LeGran')
+  assert.equal(shown("A big thank you to everyone who reported these issues directly to us! Reports through our Discord support inbox or @ScrappyMail allow us to act on these issues much more effectively without spreading the method publicly. You’re helping keep the game fair and fun for everyone."), 'A big thank you to everyone who reported these issues directly to us! You’re helping keep the game fair and fun for everyone.')
+  assert.equal(shown("We hope you enjoy these new customization options! Don’t hesitate to share your new Photo Mode shots online using #ACPhotoMode for a chance to be featured on our social media channels (@AssassinsCreed)."), 'We hope you enjoy these new customization options!')
+  for (const line of [
+    'For users who have Discord linked, you can also now invite Discord friends to play, or have Discord friends join you straight if you have open party enabled.',
+    'We added a link to our Discord channel that is now available from the main menu screen to help players share their feedback.',
+  ]) assert.equal(shown(line), line)
+  // Trailmakers: a Markdown-escaped bracket before the address.
+  assert.equal(shown('Added various quaternion operations such as normalize, addition, subtraction, multiply with scalar \\(https://discord.com/channels/296562030624899072/1441204155137130648/1441204155137130648)'), 'Added various quaternion operations such as normalize, addition, subtraction, multiply with scalar')
+  assert.equal(shown('Enabled dynamic weather in multiplayer server configuration, see updates in https://www.assettocorsa.net/forum/server-configuration.54830/'), 'Enabled dynamic weather in multiplayer server configuration.')
 })
