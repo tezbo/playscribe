@@ -460,14 +460,27 @@ export const ubisoftArticleMarkdown = (html: string): string => {
   }
   const notesAt = best.search(NOTES_HEADING)
   // The notes parser reads "## " as a heading and "- " as an item: Ubisoft's "#" and "###" levels and "*" items become those,
-  // and images (alt text can hold brackets: "![[ACV] Article - Patch Notes 1.8.0]") and embedded videos go.
-  return (notesAt > 0 ? best.slice(notesAt) : best)
+  // and images (alt text can hold brackets: "![[ACV] Article - Patch Notes 1.8.0]") and embedded videos go. A link keeps only
+  // its words: "[X](https://x.com/GhostRecon)" would otherwise read as a BBCode tag and leave its address in the notes (V-3),
+  // and a backslash line break goes with it.
+  const md = (notesAt > 0 ? best.slice(notesAt) : best)
     .replace(/^#{1,6}[ \t]+/gm, '## ')
     .replace(/^[ \t]*[*+][ \t]+/gm, '- ')
     .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)\s]*\)/g, '')
     .replace(/<div class="article-video">[\s\S]*?<\/div>/g, '')
-    .trim()
+    .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)\s]*(?:\s+"[^"]*")?\)/g, '$1')
+    .replace(/\\$/gm, '')
+  // An article that ends with a sign-off ("## See you again in Wildlands, Ghosts!" and social links, or Siege's "---" rule and
+  // then "Join the discussion on X…" and "Encountering a bug? Report your experience with Bug Reporter.") ends at it, as one
+  // that opens with marketing copy starts at its notes. A footer after a rule has no heading and no items of its own.
+  const outro = [...md.matchAll(/^## .*$/gm)].at(-1)
+  let notes = outro?.index && UBISOFT_OUTRO.test(outro[0]) ? md.slice(0, outro.index) : md
+  const rule = [...notes.matchAll(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm)].at(-1)
+  const footer = rule?.index ? notes.slice(rule.index + rule[0].length) : ''
+  if (rule?.index && footer.length < 600 && !/^(?:## |- )/m.test(footer)) notes = notes.slice(0, rule.index)
+  return notes.replace(/(?:<br\s*\/?>\s*)+$/i, '').trim()
 }
+const UBISOFT_OUTRO = /^## .*\b(?:see you|stay tuned|thank you|thanks|follow us|join us|until next time|happy hunting|good luck|have fun)\b/i
 /**
  * An article that is a patch: it has a patch notes heading, or Ubisoft files it as patch notes and its title names a patch. Neither
  * signal alone is enough: Ubisoft files Twitch Drops posts as patch notes ("The Division 2: Echoes of Central Park Launch Twitch

@@ -379,3 +379,26 @@ test('isPromoTitle hides sale and merch headlines and keeps announcements and ch
                    'Borderlands 4 Free Play Weekend and anniversary sales happening now!', 'This week Play for free & Sales'])
     assert.equal(isPromoTitle(t), false, t)
 })
+
+test('a re-read that only drops items holding a web address replaces the stored notes, though it has fewer items (V-3)', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const store = await import('../src/store.ts')
+  const db = openDb(':memory:')
+  store.upsertGame(db, { id: 'gw', name: 'GW' })
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const add = (notes: NoteSection[]) =>
+    store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-06', displayName: 'Last Rites', kind: 'major', kindBasis: 'inferred', announcedAt: '2026-08-06T16:42:00Z', notes, sourceId: 'gw-ubisoft-news' })
+  const fixes = { title: 'Missions', items: [item('Added graphical options for playing in 4K/60FPS on current gen.')] }
+  // Feed 6b8dad8: Wildlands' sign-off read its social links as text.
+  const outro = { title: 'See you again in Wildlands, Ghosts!', items: [item('Join our Discord to find teammates and get engaged!: (https://x.com/GhostRecon)\\: (https://discord.com/invite/ghostrecon)')] }
+  add([fixes, outro])
+  assert.equal(add([fixes]).revised, true)
+  assert.deepEqual(store.getRelease(db, 'gw@post-2026-08-06')!.notes.map((n) => n.title), ['Missions'])
+  // A shorter re-read that loses a real item (a page that failed half way) does not replace the notes.
+  add([{ title: 'Missions', items: [item('Added graphical options for playing in 4K/60FPS on current gen.'), item('Added the ability to choose the number of AI teammates in your squad.')] }, outro])
+  assert.equal(add([fixes]).revised, false)
+  // The real shape: the sign-off and its links glued onto the last item, which the re-read gives back on its own.
+  const last = 'Twitch Drops and platform exclusive items will all be available for free to all players at a later date.'
+  store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-07', displayName: 'Glued', kind: 'patch', kindBasis: 'inferred', announcedAt: '2026-08-07T00:00:00Z', notes: [{ title: 'Items', items: [item(last + ': See you again in Wildlands, Ghosts!: (https://x.com/GhostRecon)')] }], sourceId: 'gw-ubisoft-news' })
+  assert.equal(store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-07', displayName: 'Glued', kind: 'patch', kindBasis: 'inferred', announcedAt: '2026-08-07T00:00:00Z', notes: [{ title: 'Items', items: [item(last)] }], sourceId: 'gw-ubisoft-news' }).revised, true)
+})

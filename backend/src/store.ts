@@ -212,6 +212,20 @@ const bracketCount = (notes: NoteSection[]) => notes.reduce((n, s) => n + (s.tit
 export const onlyRestoresBrackets = (oldNotes: NoteSection[], newNotes: NoteSection[]) =>
   countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes, false, true)) === plainWords(tagNotes(oldNotes, false, true))
 
+const WEB_ADDRESS = /https?:\/\/|\bwww\.[a-z0-9-]+\./i
+/**
+ * A re-read that only drops items holding a web address (a sign-off's social links, "[X](https://x.com/…)" read as text), every
+ * other item kept word for word: fewer items, yet the better notes, since an address is never a note (V-3).
+ */
+export const onlyDropsAddresses = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
+  const texts = (n: NoteSection[]) => n.flatMap((sec) => sec.items.map((i) => i.text))
+  const kept = new Set(texts(newNotes))
+  const dropped = texts(oldNotes).filter((t) => !kept.has(t))
+  const old = new Set(texts(oldNotes))
+  // A kept item may be the start of a dropped one: Wildlands' last item had the sign-off and its links glued on.
+  return kept.size > 0 && dropped.length > 0 && dropped.every((t) => WEB_ADDRESS.test(t)) && [...kept].every((t) => old.has(t) || dropped.some((d) => d.startsWith(t)))
+}
+
 /** Creates or merges a release. Returns the id and what changed. */
 export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; created: boolean; revised: boolean } => {
   const id = `${input.gameId}@${input.versionKey}`
@@ -232,7 +246,7 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const oldNotes = json<NoteSection[]>(existing.notes, [])
   const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
   const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
-  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) ? input.notes : oldNotes
+  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis

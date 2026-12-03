@@ -615,6 +615,26 @@ test('Ubisoft article: the notes start at its Patch Notes heading, with Markdown
   assert.ok(notes.flatMap((n) => n.items).some((i) => i.text === 'Added graphical options for playing in 4K/60FPS on current gen.'))
   // A nested item is an item of its own, not lost ("Added the ability to choose the number of AI teammates in your squad.").
   assert.ok(notes.flatMap((n) => n.items).some((i) => /number of AI teammates/.test(i.text)))
+  // The real tail: "## See you again in Wildlands, Ghosts!", then "[X](https://x.com/GhostRecon)\\" and three more social links.
+  // It is a sign-off, not notes, and no address may reach the notes (V-3).
+  assert.ok(!/See you again|x\.com|https?:|\]\(/.test(md), md.slice(-300))
+  assert.ok(!notes.some((n) => /See you again/.test(n.title)))
+  assert.ok(!notes.flatMap((n) => n.items).some((i) => /https?:|\(\s*\)|\\/.test(i.text)))
+})
+
+test('Ubisoft article: a link keeps its words, and only a closing sign-off section is cut', () => {
+  const page = (md: string) => `<script>self.__next_f.push([1,${JSON.stringify(`2c:T${Buffer.byteLength(md, 'utf8').toString(16)},${md}`)}])</script>`
+  const body = '# Patch Notes\n\n## Fixes\n\n* Fixed a crash in the [Shooting Range](https://www.ubisoft.com/en-us/game/range).\n\n'
+  const md = ubisoftArticleMarkdown(page(`${body}## Thanks for playing, Operators!\n\n[Discord](https://discord.gg/x)\\\n[X](https://x.com/y)\n`))
+  assert.equal(md, '## Patch Notes\n\n## Fixes\n\n- Fixed a crash in the Shooting Range.')
+  // A last section that is notes stays, even when an earlier heading is friendly.
+  const kept = ubisoftArticleMarkdown(page(`${body}## Known Issues\n\n* Thanks to everyone who reported the lobby bug; a fix is coming.\n`))
+  assert.ok(kept.endsWith('- Thanks to everyone who reported the lobby bug; a fix is coming.'))
+  // Siege's real footer (ignt.64720): a rule, then two lines that are not notes.
+  const siege = ubisoftArticleMarkdown(page(`${body}FIXED - Text Chat is still active after selecting Find Another Match.    \n\n<br>\n\n---\n\nJoin the discussion on [X](https://twitter.com/Rainbow6Game/) and [Discord](https://discord.gg/rainbow6).\n\nEncountering a bug? Report your experience with [Bug Reporter](https://www.ubisoft.com/en-us/game/rainbow-six/siege/bug-reporter).`))
+  assert.ok(siege.endsWith('FIXED - Text Chat is still active after selecting Find Another Match.'), siege)
+  // A rule between sections of notes is not a footer.
+  assert.ok(ubisoftArticleMarkdown(page(`${body}---\n\n## Known Issues\n\n* Lobby can stall.\n`)).endsWith('- Lobby can stall.'))
 })
 
 test('Ubisoft news: an article with patch notes is a patch post, a teaser is a news headline, and only patch candidates are opened', async () => {
