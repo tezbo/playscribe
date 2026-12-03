@@ -203,9 +203,16 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
 }
 
 const STRAY_MARKUP = /\[\/(?:\*|[a-z0-9]+)\]|\[\*\]|\[(?:p|b|i|u|h\d|list|olist|url|img|quote|code|spoiler|noparse|hr|table|tr|td|th)(?:[= ][^\]]*)?\]/gi
-/** Stray BBCode left in stored text by an older parser ("[/*]" items): strip it, and drop what it leaves empty. */
+// Steam's embed tags with attributes ("[dynamiclink href=…]", "[expand type=details]", "[carousel autoadvance=…]", "[video webm=…]"),
+// which the parser before #673 kept, and Steam's image token. Lower case only, as Steam writes them, so a studio's own bracketed
+// label ("[Video Mode]", "\[Strike the Gladiator]") is never touched (bug-091-raw-steam-markup-in-notes).
+const STEAM_EMBED = /\[\/?(?:expand|dynamiclink|carousel|video|previewyoutube)(?:[= ][^\]]*)?\]|\{STEAM_CLAN_IMAGE\}\S*/g
+/**
+ * Stray BBCode left in stored text by an older parser ("[/*]" items, "[expand type=details]"): strip it and keep the words it wraps,
+ * and drop an item it leaves empty. A bare "[]" (an empty checkbox) with nothing after it is dropped too.
+ */
 const stripStray = (items: NoteItem[]): NoteItem[] =>
-  items.map((i) => ({ ...i, text: i.text.replace(STRAY_MARKUP, '').replace(/\s+/g, ' ').trim() })).filter((i) => i.text.length > 0)
+  items.map((i) => ({ ...i, text: i.text.replace(STRAY_MARKUP, '').replace(STEAM_EMBED, ' ').replace(/\s+/g, ' ').trim() })).filter((i) => i.text.length > 0 && i.text !== '[]')
 
 /**
  * Re-applies the platform rules to notes stored earlier, so a rule change reaches old releases. Also keeps source
