@@ -50,9 +50,26 @@ export const pcScopedPost = (text: string) => {
  * True when a post's title scopes it to PC: "PC Hotfix", "DLSS 3 & Reflex PC Update", "Hotfix 1.2 for PC", "Patch 2.1 (PC only)".
  * A title that names PlayStation or another platform alongside PC is not PC-scoped (bug-058).
  */
+// data-pc-only-titles-as-ps5: computer platforms. Plain "Steam" only counts inside a list ("for Steam and Steam Deck").
+const PC_PLATFORM = String.raw`(?:steam\s*deck(?:\u2122)?|steamdeck|mac\s*os(?:\s*\d+(?:\s*(?:and|&|,)\s*\d+)*)?|macos|mac|linux|windows(?:\s*1[01])?|pc)`
+const PC_PLATFORM_LIST = new RegExp(String.raw`\b(?:steam|${PC_PLATFORM})(?:\s*(?:\/|&|,|and)\s*${PC_PLATFORM})+\b|\b${PC_PLATFORM}\b`, 'gi')
+
+/**
+ * A title about a computer platform and nothing else ("Steam Deck Verified", "Mac Hotfix Live!", "[MacOS only] 6/18 Hotfix",
+ * "Linux Stability Update") is not a PS5 update. A title that also names other work keeps its PS5 row: a full patch that mentions the
+ * Deck ("Patch Notes – Ray Tracing, DLSS, UI Fixes and Steam Deck Improvements", "Save crash fix + change default launch option for Steamdeck").
+ */
+export const pcPlatformOnlyTitle = (title: string) => {
+  if (/\b(?:xbox|switch|cross[-\s]?platform|all\s+platforms|other\s+(?:platforms|os(?:es)?))\b/i.test(title)) return false
+  const rest = title.replace(PC_PLATFORM_LIST, 'PCPLAT')
+  if (!rest.includes('PCPLAT')) return false
+  return !/\+|&|,|\band\b|\balongside\b|\bplus\b|\badded\b|\bwith\b[^|]*\b(?:patch|update)\b|\bpatch\s+notes\b|\bmajor\b|\bbiggest\b|\bperformance\b|\bcontent\b|\bseason\b|\bchapter\b|\d+\.\d+/i.test(rest)
+}
+
 export const pcTitledPost = (title: string) => {
   if (PLAYSTATION.test(title) || /\bconsoles?\b|\bpc\s+gaming\b|\bpc\s+performance\b/i.test(title)) return false
   return (
+    pcPlatformOnlyTitle(title) ||
     /\bpc\s+(?:only\s+|version\s+)?(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b/i.test(title) ||
     /\b(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b[^|]{0,40}\b(?:for|on)\s+(?:the\s+)?pc\b(?!\s*(?:,|and|&|\/)\s*\w)/i.test(title) ||
     // core-stale-43: "Latest Update Released for Windows" (Psychonauts 2), "Patch for MacOS": a computer OS named as the target.

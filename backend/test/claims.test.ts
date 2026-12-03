@@ -72,6 +72,27 @@ test('a sale headline naming no update is news; an update "for Windows" or "for 
     assert.ok(!pcTitledPost(t), t)
 })
 
+// data-pc-only-titles-as-ps5: 96 live PS5 rows came from posts titled only about a computer platform. Real titles from the feed.
+test('a title about a computer platform and nothing else is PC-only; a full patch that also names the Deck keeps its PS5 row', () => {
+  for (const t of [
+    'Steam Deck Verified', 'Mac Hotfix Live!', 'PC/Mac Hotfix Live', '[MacOS only] 6/18 Hotfix', '[Windows only] 9/28 (Sun) Hotfix',
+    'Linux Stability Update', 'Fix for macOS 11 and 12', 'Steam Deck / Linux hotfix', 'Fixed Steamdeck & Linux versions!',
+    'Community Patch is now available for Steam and Steam Deck!', 'Kona Halloween Update is Out Now (Windows & Linux)!',
+    'Achievements are now available for macOS and Linux players', 'Minimum Requirements Update (Windows 10 Users)',
+    "Assassin's Creed Mirage: Steam Deck Compatibility Update", 'Steam Deck™ Update',
+  ])
+    assert.ok(pcTitledPost(t), t)
+  for (const t of [
+    'Patch Notes – Ray Tracing, DLSS, UI Fixes and Steam Deck Improvements', 'Save crash fix + change default launch option for Steamdeck',
+    'Major Gameplay, Performance & Steam Deck Update', 'BIGGEST UPDATE YET - Steam Deck 60 FPS, Performance Improvements & More',
+    'Steam Deck Support and Japanese Localization', 'We\u2019re now Steam Deck Verified alongside our bug-blasting patch',
+    'EVERSPACE 2 Steam Deck Verification | Final Cross Platform Technical Update', 'Compatibility update for Steam Deck and other OSes',
+    'Hozy: Hideaways is now available on Mac \u2728 Plus a Small Update!', 'Hexologic Linux Update - Infinite Mode Added!',
+    'Steam Deck Ready with a Game-Changing Patch!', 'Update 1.6.5', 'Hotfix now live on Steam', 'Patch for Windows and PS5',
+  ])
+    assert.ok(!pcTitledPost(t), t)
+})
+
 // bug-059: No Man's Sky names its 2018 updates "NEXT Update 1.52". A version number after "next update" makes it a release, not "the next update".
 test('"NEXT Update 1.52" is a release, not an announcement of the next update (No Man\'s Sky 2018)', () => {
   for (const t of ['NEXT Update 1.52', 'NEXT Update 1.53 Patch Notes', 'No Man\'s Sky NEXT Update 1.57', 'NEXT patch v1.54'])
