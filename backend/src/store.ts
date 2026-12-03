@@ -6,7 +6,7 @@ import { artworkUrl, squareCoverUrl } from './artwork.ts'
 import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { cleanText, mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
+import { cleanText, hasWordGap, mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -124,6 +124,12 @@ const platformFromRow = (r: Row, links: ReleaseLinks): PlatformRelease => ({
   ...alertOf(r as { platform: string; status: string; verification: string; alert_from?: string | null; live_at?: string | null }, links),
 })
 
+/** A headline or key change with a word gap ("in the \ event") reads as nonsense: it goes, and the app shows no subtitle (bug-092). */
+const withoutGaps = (h: { headline?: string; keyChanges?: string[] }) => {
+  const keyChanges = h.keyChanges?.filter((k) => !hasWordGap(k))
+  return { ...(h.headline && !hasWordGap(h.headline) ? { headline: h.headline } : {}), ...(keyChanges?.length ? { keyChanges } : {}) }
+}
+
 export const releaseFromRow = (db: DB, r: Row): Release => {
   // Tagged on read, so stored notes follow the current platform rules.
   const sourceIds = json<string[]>(r.source_ids, [])
@@ -146,7 +152,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
     ...(merged.length ? { mergedGroups: merged } : {}),
     digest: digestOf(notes),
     ...(summaryFor(r.id, notes.some((sec) => sec.items.length)) ?? {}),
-    ...(handWrittenHeadlines().has(r.id) ? {} : headlinesOf(notes, displayName)),
+    ...(handWrittenHeadlines().has(r.id) ? {} : withoutGaps(headlinesOf(notes, displayName))),
     sourceIds,
     links: json(r.links, {}),
     platforms: platformRows.map((p) => platformFromRow(p, json(r.links, {}))),
@@ -192,7 +198,6 @@ export interface ReleaseInput {
 
 const countItems = (notes: NoteSection[]) => notes.reduce((n, s) => n + s.items.length, 0)
 
-/** Creates or merges a release. Returns the id and what changed. */
 /** The words of a set of notes, titles and items in order, without bracketed labels, backslashes or punctuation. */
 const plainWords = (notes: NoteSection[]) =>
   notes.flatMap((s) => [s.title, ...s.items.map((i) => i.text)]).join(' ').replace(/\[[^\]\n]*\]|\\/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
@@ -200,12 +205,14 @@ const bracketCount = (notes: NoteSection[]) => notes.reduce((n, s) => n + (s.tit
 /**
  * A re-read whose only change is bracketed labels coming back ("\ FG42 bipod…" read again as "[BIPOD] FG42 bipod…") replaces the
  * stored notes, even when the items split differently: every other word the reader sees is the same, in the same order (bug-092,
- * compared after the read-time cleanup, so a promo line both versions drop doesn't count). Any other
+ * compared after the read-time cleanup, so a promo line both versions drop doesn't count; lines with a word gap are kept for the
+ * comparison, since those are the lines a re-read restores). Any other
  * difference keeps the fuller rule, so a shorter or truncated re-read never replaces notes.
  */
 export const onlyRestoresBrackets = (oldNotes: NoteSection[], newNotes: NoteSection[]) =>
-  countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes)) === plainWords(tagNotes(oldNotes))
+  countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes, false, true)) === plainWords(tagNotes(oldNotes, false, true))
 
+/** Creates or merges a release. Returns the id and what changed. */
 export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; created: boolean; revised: boolean } => {
   const id = `${input.gameId}@${input.versionKey}`
   const existing = db.prepare('SELECT * FROM releases WHERE id = ?').get(id) as Row | undefined
