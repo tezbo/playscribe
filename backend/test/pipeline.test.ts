@@ -825,3 +825,34 @@ test('backfill: the empty release an image post made under the old rules goes, a
   assert.deepEqual(releasesOf(db), ['dawnwalker@2.4'])
   assert.equal((db.prepare(`SELECT COUNT(*) AS n FROM platform_releases WHERE release_id = ?`).get(old.id) as { n: number }).n, 0)
 })
+
+// bug-092: a backfill re-read whose only change is bracketed labels coming back replaces the stored notes, even with fewer items,
+// so words an older parser deleted ("\[BIPOD]" stored as "\") return. Any other difference keeps the fuller notes.
+test('backfill: a re-read that only brings bracketed labels back replaces the stored notes', async () => {
+  const db = openDb(':memory:')
+  const body = '[list][*]\\[BIPOD] FG42 bipod will clip through the player character hand[*]\\[RCON] V2 Client gets laggy after some time[/list]'
+  const deps = { db, igdb: null, repairClaims: true, fetchFn: fakeFetch({ [STEAM_DW]: steamNews([{ gid: '1', title: 'Update 2.4', date: recent(40), contents: body, tags: ['patchnotes'] }]) }) }
+  await seedGames(deps)
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const stored = [{ title: 'Changes', items: [item('\\ FG42 bipod will clip through the player character hand'), item('\\'), item('\\ V2 Client gets laggy after some time')] }]
+  const old = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: '2.4', displayName: 'Update 2.4', kind: 'major', kindBasis: 'studio', announcedAt: recent(40), notes: stored, sourceId: 'dawnwalker-steam' })
+  store.markSeen(db, 'dawnwalker-steam', '1', old.id)
+  await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
+  const notes = JSON.parse((db.prepare('SELECT notes FROM releases WHERE id = ?').get(old.id) as { notes: string }).notes)
+  assert.deepEqual(notes.flatMap((s: { items: { text: string }[] }) => s.items.map((i) => i.text)), ['[BIPOD] FG42 bipod will clip through the player character hand', '[RCON] V2 Client gets laggy after some time'])
+})
+
+test('backfill: a shorter re-read with other words never replaces the stored notes', async () => {
+  const db = openDb(':memory:')
+  const body = '[list][*]\\[BIPOD] FG42 bipod will clip through the player character hand[/list]'
+  const deps = { db, igdb: null, repairClaims: true, fetchFn: fakeFetch({ [STEAM_DW]: steamNews([{ gid: '1', title: 'Update 2.4', date: recent(40), contents: body, tags: ['patchnotes'] }]) }) }
+  await seedGames(deps)
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const stored = [{ title: 'Changes', items: [item('Fixed a door'), item('Fixed a crash'), item('Added a map')] }]
+  const old = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: '2.4', displayName: 'Update 2.4', kind: 'major', kindBasis: 'studio', announcedAt: recent(40), notes: stored, sourceId: 'dawnwalker-steam' })
+  store.markSeen(db, 'dawnwalker-steam', '1', old.id)
+  store.markSeen(db, 'dawnwalker-steam', '9', old.id)
+  await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
+  const notes = JSON.parse((db.prepare('SELECT notes FROM releases WHERE id = ?').get(old.id) as { notes: string }).notes)
+  assert.equal(notes.flatMap((s: { items: unknown[] }) => s.items).length, 3)
+})
