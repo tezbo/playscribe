@@ -3,8 +3,10 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
+import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
+import { ps5SizeOf } from '../src/ingest/classify.ts'
+import { isTestBuildPost } from '../src/ingest/claims.ts'
 import { registry } from '../src/registry.ts'
 import * as store from '../src/store.ts'
 import { queueNewPs5 } from '../src/push/notify.ts'
@@ -189,7 +191,7 @@ test('Steam posts of the old Ubisoft games make PC rows and no PS5 row; live-ser
 test('every registry game on a Steam source with no PS5 release is either a PC port or patch-only (nothing assumes PS5 for a game we cannot place on PS5)', () => {
   const noPs5 = ['assassins-creed-odyssey', 'assassins-creed-origins', 'assassins-creed-unity', 'assassins-creed-syndicate', 'far-cry-5', 'far-cry-4', 'far-cry-primal', 'far-cry-new-dawn', 'the-division', 'ghost-recon-wildlands', 'ghost-recon-breakpoint']
   for (const g of noPs5) assert.equal(registry.games[g]!.steamIsPcPort, true, g)
-  for (const g of ['rocket-league', 'the-division-2', 'for-honor', 'the-crew-2']) assert.ok(registry.games[g]!.sources.every((s) => s.patchOnly && s.titleMatch), g)
+  for (const g of ['rocket-league', 'the-division-2', 'for-honor', 'the-crew-2']) assert.ok(registry.games[g]!.sources.filter((s) => s.kind === 'steamNews').every((s) => s.patchOnly && s.titleMatch), g)
 })
 
 // bug-059 backfill: scoped to one game (Quinn's condition), nothing else is polled, and no shared press feed is read.
@@ -577,4 +579,122 @@ test('Path of Exile board through the pipeline: a live PS5 row from the official
   assert.equal(rel.platforms.length, 1)
   assert.ok(!(rel as { ps4?: boolean }).ps4, 'not labelled a PS4 update here')
   assert.ok(rel.notes.some((sec) => sec.items.length), 'the notes are kept')
+})
+
+// core-ubisoft-news-route: Ubisoft's own pages. Fixtures are the real Wildlands game page and Last Rites article (3 Dec 2026),
+// trimmed to the page-data rows the reader uses.
+const ubiFx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+// An article page with no notes (the Predator teaser), in the same page-data shape.
+const ubiTeaser = () => {
+  const md = '# The Predator Returns!\n\nHunt or be hunted with the return of the Predator mission.'
+  return `<script>self.__next_f.push([1,${JSON.stringify(`0:null\n2c:T${Buffer.byteLength(md).toString(16)},${md}\n1:null\n`)}])</script>`
+}
+const ubiRoutes = () => ({
+  'https://www.ubisoft.com/en-us/games/tom-clancys-ghost-recon-wildlands': ubiFx('ubisoft-wildlands-game.html'),
+  'https://www.ubisoft.com/en-us/news/ignt.62412': ubiFx('ubisoft-wildlands-last-rites.html'),
+  'https://www.ubisoft.com/en-us/news/ignt.62457': ubiTeaser(),
+})
+
+test('Ubisoft game page: its news items are read from the page data, dated in UTC, newest first', () => {
+  const items = ubisoftNewsItems(ubiFx('ubisoft-wildlands-game.html'))
+  assert.deepEqual(
+    items.map((i) => [i.newsId, i.title, i.publishedAt, i.newsType, i.tags]),
+    [
+      ['ignt.62457', 'The Predator Returns!', '2026-08-09T16:00:00.000Z', 'Season update', ['GHOST RECON WILDLANDS']],
+      ['ignt.62412', 'Ghost Recon Wildlands: Last Rites', '2026-08-06T16:42:00.000Z', 'Season update', ['GHOST RECON WILDLANDS']],
+    ],
+  )
+})
+
+test('Ubisoft article: the notes start at its Patch Notes heading, with Markdown headings, items and no images', () => {
+  const md = ubisoftArticleMarkdown(ubiFx('ubisoft-wildlands-last-rites.html'))
+  assert.ok(md.startsWith('## Patch Notes'), 'the marketing copy before the notes is not notes')
+  assert.ok(!/!\[|staticctf|article-video|^#{3}/m.test(md))
+  const notes = extractNotes(md)
+  assert.deepEqual(notes.map((n) => n.title).slice(0, 3), ['Missions', 'Gameplay & User Experience', 'Store'])
+  assert.ok(notes.flatMap((n) => n.items).some((i) => i.text === 'Added graphical options for playing in 4K/60FPS on current gen.'))
+  // A nested item is an item of its own, not lost ("Added the ability to choose the number of AI teammates in your squad.").
+  assert.ok(notes.flatMap((n) => n.items).some((i) => /number of AI teammates/.test(i.text)))
+})
+
+test('Ubisoft news: an article with patch notes is a patch post, a teaser is a news headline, and only patch candidates are opened', async () => {
+  const opened: string[] = []
+  const routes = ubiRoutes()
+  const fetchFn = (async (u: string | URL | Request, init?: RequestInit) => {
+    opened.push(String(u))
+    return fakeFetch(routes)(u, init)
+  }) as FetchFn
+  const s: SourceDef = { id: 'ghost-recon-wildlands-ubisoft-news', kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/games/tom-clancys-ghost-recon-wildlands', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always' }
+  const posts = await fetchPosts(fetchFn, s)
+  assert.deepEqual(posts.map((p) => [p.postId, !!p.news, p.url]), [
+    ['ignt.62457', true, 'https://www.ubisoft.com/en-us/news/ignt.62457'],
+    ['ignt.62412', false, 'https://www.ubisoft.com/en-us/news/ignt.62412'],
+  ])
+  // The Predator teaser is a "Season update" too, so it is opened; its article has no notes, so it stays a headline.
+  assert.equal(opened.filter((u) => u.includes('/en-us/news/')).length, 2)
+})
+
+test('Ubisoft shared news page: only items tagged with the game are taken, and one read serves every game in a run', async () => {
+  const page = ubiFx('ubisoft-wildlands-game.html').replace(/GHOST RECON WILDLANDS/, 'RAINBOW SIX SIEGE')
+  let reads = 0
+  const fetchFn = (async (u: string | URL | Request) => {
+    if (String(u) === 'https://www.ubisoft.com/en-us/news') reads++
+    return fakeFetch({ 'https://www.ubisoft.com/en-us/news/ignt.62412': ubiFx('ubisoft-wildlands-last-rites.html'), 'https://www.ubisoft.com/en-us/news/ignt.62457': ubiTeaser(), 'https://www.ubisoft.com/en-us/news': page })(u)
+  }) as FetchFn
+  const src = (id: string, tag: string): SourceDef => ({ id, kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/news', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always', mentions: [tag] })
+  const siege = await fetchPosts(fetchFn, src('a', 'Rainbow Six Siege'))
+  const wildlands = await fetchPosts(fetchFn, src('b', 'GHOST RECON WILDLANDS'))
+  const division = await fetchPosts(fetchFn, src('c', "TOM CLANCY'S THE DIVISION 2"))
+  assert.deepEqual(siege.map((p) => p.postId), ['ignt.62457'])
+  assert.deepEqual(wildlands.map((p) => p.postId), ['ignt.62412'])
+  assert.equal(division.length, 0)
+  assert.equal(reads, 1, 'the shared page is read once')
+})
+
+test('Ubisoft news: an article page that fails to load is left for the next run, not filed as news', async () => {
+  const s: SourceDef = { id: 'w', kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/games/tom-clancys-ghost-recon-wildlands', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always' }
+  const posts = await fetchPosts(fakeFetch({ ...ubiRoutes(), 'https://www.ubisoft.com/en-us/news/ignt.62412': { status: 503 } }), s)
+  assert.deepEqual(posts.map((p) => p.postId), ['ignt.62457'])
+})
+
+test('Wildlands: the Last Rites article makes a live PS5 update with its notes (stale since 2019 before), never a PC size or version', async () => {
+  const db = openDb(':memory:')
+  const deps = { db, fetchFn: fakeFetch(ubiRoutes()), igdb: null }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['ghost-recon-wildlands'] })
+  const rel = db.prepare("SELECT id FROM releases WHERE game_id = 'ghost-recon-wildlands' AND announced_at = '2026-08-06T16:42:00.000Z'").get() as { id: string } | undefined
+  assert.ok(rel, 'Last Rites is a release')
+  const r = store.getRelease(db, rel.id)!
+  const ps5 = r.platforms.find((p) => p.platform === 'ps5')!
+  assert.equal(ps5.status, 'live')
+  assert.equal(ps5.version, null)
+  assert.equal(ps5.sizeBytes, null)
+  assert.ok(r.notes.flatMap((n) => n.items).length >= 50, 'the patch notes are the notes')
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM releases WHERE game_id = 'ghost-recon-wildlands' AND announced_at LIKE '2026-08-09%'").get()!.n, 0, 'the Predator teaser is not a release')
+})
+
+test('a PS5 size comes only from the PS5 line of a post that lists several platforms', () => {
+  assert.equal(ps5SizeOf('Patch size\nNintendo Switch: 897 MB\nPlayStation®5: 2.28 GB\nPlayStation®4: 4.40 GB\nPC: 2.36GB'), 2.28e9)
+  assert.equal(ps5SizeOf('## Patch Sizes\n- Ubisoft Connect: 12.27 GB\n- Steam: 7.8 GB'), null)
+  assert.equal(ps5SizeOf('Xbox Series X|S: 10.53 GB'), null)
+  assert.equal(ps5SizeOf('The patch is 3.5 GB.'), 3.5e9)
+  assert.equal(ps5SizeOf('PS5 download size is 4.2 GB'), 4.2e9)
+})
+
+test('Ubisoft news: a Twitch Drops post filed as patch notes and a season recap named "Update" are headlines; PTS notes are a test build', async () => {
+  const item = (newsId: string, title: string, newsType: string, publicationDate: string) => ({ newsId, title, newsType, publicationDate, tags: [{ name: 'X' }], summary: title })
+  const listing = `<script>self.__next_f.push([1,${JSON.stringify(`5:${JSON.stringify([item('ignt.1', 'The Division 2: Echoes of Central Park Launch Twitch Drops', 'patch_notes', '2026-11-03T00:00:00'), item('ignt.2', 'Operation Split Fire Mid-Season Update', 'Season update', '2026-10-16T00:00:00'), item('ignt.3', 'Y11S3.3 Patch Notes', 'patch_notes', '2026-11-03T10:00:00')])}\n`)}])</script>`
+  const article = (md: string) => `<script>self.__next_f.push([1,${JSON.stringify(`9:T${Buffer.byteLength(md).toString(16)},${md}\n`)}])</script>`
+  const s: SourceDef = { id: 'x', kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/news', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always' }
+  const posts = await fetchPosts(
+    fakeFetch({
+      'https://www.ubisoft.com/en-us/news/ignt.1': article('Tune in from November 3.\n\n## How to earn your rewards\n- Link your accounts'),
+      'https://www.ubisoft.com/en-us/news/ignt.2': article('The season is well underway.\n\n## Legend Division\n- The all-new Legend Division is officially live'),
+      'https://www.ubisoft.com/en-us/news/ignt.3': article('## Refinement changes\n- Reduced recoil'),
+      'https://www.ubisoft.com/en-us/news': listing,
+    }),
+    s,
+  )
+  assert.deepEqual(posts.map((p) => [p.postId, !!p.news]), [['ignt.3', false], ['ignt.1', true], ['ignt.2', true]])
+  assert.ok(isTestBuildPost('Spearfall PTS Patch Notes'))
 })
