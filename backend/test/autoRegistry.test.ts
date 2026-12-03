@@ -129,6 +129,27 @@ test('a game that joins the hand registry takes its IGDB id over from the auto r
   assert.equal(store.releaseIgdbIdFromAuto(db, dawnIgdb, 'someone-else'), 0)
 })
 
+test('a game promoted into the hand registry under its auto id stays in the feed', async () => {
+  const db = openDb(':memory:')
+  // blade-assault-207392 joined the hand registry under the id auto-onboarding gave it; the derived set then dropped it, the row
+  // was retired (auto = 2) and the export left it out from 22 Nov 2026 (with Peace Walker and Horizon Zero Dawn Remastered).
+  const id = 'blade-assault-207392'
+  const igdbId = (await import('../src/registry.ts')).registry.games[id]!.igdbId!
+  store.upsertAutoGame(db, { id, name: 'Blade Assault', igdbId, steamAppId: 1367300 })
+  assert.equal(seedAutoGames(db, []).retired, 1)
+  assert.equal(store.getGameRow(db, id)!.auto, 2)
+  const logs: string[] = []
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null, log: (m: string) => logs.push(m) })
+  assert.equal(store.getGameRow(db, id)!.auto, 0)
+  assert.ok(logs.includes(`${id}: hand registry took over its auto row`))
+  // The next derivation neither retires it again nor takes it back, and a second run is quiet.
+  assert.equal(seedAutoGames(db, []).retired, 0)
+  assert.equal(store.upsertAutoGame(db, { id, name: 'Blade Assault', igdbId, steamAppId: 1367300 }), false)
+  logs.length = 0
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null, log: (m: string) => logs.push(m) })
+  assert.equal(logs.filter((l) => l.startsWith(id)).length, 0)
+})
+
 test('a game IGDB does not link to Steam gets the Steam page a person confirmed in steam-links.json', () => {
   // 416447 (PuckOFF: Reloaded) is in steam-links.json; 77 is not.
   const r = buildAutoRegistry([{ i: 416447, n: 'PuckOFF: Reloaded', d: '2026-10-01' }, { i: 77, n: 'Nothing Linked', d: '2026-10-01' }], new Map(), new Set(), new Set(), '2026-12-02')

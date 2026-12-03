@@ -88,6 +88,10 @@ export const releaseIgdbIdFromAuto = (db: DB, igdbId: number, handId: string) =>
   return Number(r.changes)
 }
 
+/** A hand game whose id an auto row already had (promoted under the same id, like blade-assault-207392) owns that row: it becomes a
+ * hand row (auto = 0), so retiring the derived set never hides it from the export. Returns true when the row changed. */
+export const claimHandRow = (db: DB, id: string) => Number(db.prepare('UPDATE games SET auto = 0 WHERE id = ? AND auto != 0').run(id).changes) > 0
+
 /** Auto rows no longer in the derived set (the game joined the hand registry, or lost its Steam link) are retired (auto = 2):
  * not polled, not exported, history kept. A later derivation that lists the id again reactivates it. Returns the count retired. */
 export const retireAutoGames = (db: DB, keep: Set<string>) => {
