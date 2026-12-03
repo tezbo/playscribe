@@ -37,6 +37,19 @@ test('a headline that only promises an update ("A free update is also coming!") 
     assert.ok(!isAnnouncementTitle(t), t)
 })
 
+// core-stale-43: Psychonauts 2's newest "PS5 updates" were a sale post tagged patch notes and "Latest Update Released for Windows".
+// Measured over all 49,972 stored releases: 10 sale headlines and 4 Windows or Mac titles flip, all correctly.
+test('a sale headline naming no update is news; an update "for Windows" or "for MacOS" is PC-only', () => {
+  for (const t of ['Double Fine PsychOdyssey DLC and the best sale yet!', 'Maid of Sker Sale!', 'The Shapeshifting Detective is on sale!'])
+    assert.ok(isNewsOnlyTitle(t, { patchnotesTag: true }), t)
+  for (const t of ['Autumn sales & Compatibility issues resolved', 'Realms Deep 2021 Sale is live! Buff demo has been updated!', 'New languages and sales!', 'Patch 1.2 and a weekend sale'])
+    assert.ok(!isNewsOnlyTitle(t, { patchnotesTag: true }), t)
+  for (const t of ['Latest Update Released for Windows', 'Patch for MacOS', 'The Riftbreaker Hotfix for Windows Update KB5086672, April 2nd, 2026.'])
+    assert.ok(pcTitledPost(t), t)
+  for (const t of ['Update for Windows and PS5', 'Patch 1.3 for Windows, Mac and consoles', 'Neon Patch: Custom content fix and neon works on Mac!'])
+    assert.ok(!pcTitledPost(t), t)
+})
+
 // bug-059: No Man's Sky names its 2018 updates "NEXT Update 1.52". A version number after "next update" makes it a release, not "the next update".
 test('"NEXT Update 1.52" is a release, not an announcement of the next update (No Man\'s Sky 2018)', () => {
   for (const t of ['NEXT Update 1.52', 'NEXT Update 1.53 Patch Notes', 'No Man\'s Sky NEXT Update 1.57', 'NEXT patch v1.54'])

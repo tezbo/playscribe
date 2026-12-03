@@ -714,3 +714,22 @@ test('a game last filled under older IGDB rules is asked again once, then left a
   await seedGames({ db, fetchFn: fakeFetch({}), igdb })
   assert.equal(calls, first * 2, 'a row from before the rule change is refreshed')
 })
+
+// core-stale-43: Psychonauts 2 showed a sale post and a Windows-only update as its newest PS5 updates.
+test('a sale post tagged patch notes makes no release; an update "Released for Windows" gets no PS5 row', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([
+      { gid: '81', title: 'Latest Update Released for Windows', date: recent(8), contents: 'New features for Windows:[list][*]Added Simplified Chinese[*]Fixed a crash[/list]', tags: ['patchnotes'] },
+      { gid: '82', title: 'Dawnwalker artbook DLC and the best sale yet!', date: recent(4), contents: "We've placed it on sale plenty of times. That day is today.", tags: ['patchnotes'] },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const releaseOf = (gid: string) => (db.prepare('SELECT release_id FROM seen_posts WHERE post_id = ?').get(gid) as { release_id: string | null } | undefined)?.release_id ?? null
+  assert.equal(releaseOf('82'), null, 'the sale post makes no release')
+  const win = getRelease(db, releaseOf('81')!)!
+  assert.equal(win.platforms.find((p) => p.platform === 'pc')!.status, 'live')
+  assert.equal(win.platforms.find((p) => p.platform === 'ps5'), undefined)
+})
