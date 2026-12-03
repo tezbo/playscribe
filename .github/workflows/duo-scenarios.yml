@@ -30,7 +30,8 @@ jobs:
           if [ -n "$APP_REF" ]; then
             cp ios/tools/qa/duo-ci-scenarios.sh /tmp/duo-ci-scenarios.sh
             cp ios/tools/qa/check-no-youtube-buttons.sh /tmp/check-no-youtube-buttons.sh
-            git fetch --depth=1 origin "refs/heads/$APP_REF" && git checkout -q FETCH_HEAD
+            git fetch --depth=1 origin "$APP_REF" && git checkout -q FETCH_HEAD || { echo "app_ref $APP_REF could not be fetched"; exit 1; }
+            git log -1 --format="app built from %H"
             cp /tmp/duo-ci-scenarios.sh ios/tools/qa/duo-ci-scenarios.sh
             cp /tmp/check-no-youtube-buttons.sh ios/tools/qa/check-no-youtube-buttons.sh
           fi
