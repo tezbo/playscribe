@@ -265,6 +265,8 @@ test('stored notes: escapes, Markdown, entities, mojibake and invisible characte
     ['Saves are in %localappdata%\\\\Overdrive\\\\Saved', 'Saves are in %localappdata%\\Overdrive\\Saved'],
     ['\u200d💀 Invert Y option added', '💀 Invert Y option added'],
     ['\u200d', ''],
+    ['Updated menus, \\[read the full blog post here](https://recroom.com/blog)', 'Updated menus, read the full blog post here'],
+    ['\\[Patch notes](https://example.com/notes) are up', 'Patch notes are up'],
   ]
   for (const [raw, want] of cases) assert.equal(cleanText(raw), want, raw)
 })
@@ -275,6 +277,7 @@ test('stored notes: real text that looks like markup is kept', () => {
     '4K@120FPS* / 4K@60FPS [* Requires >= 120Hz TV/Monitor & 2.1 HDMI]',
     'Saves now go to C:\\Users\\Public\\Game\\Saves',
     'Screenshots are in C:\\Users\\(UserName)\\Pictures',
+    'The bun shrugs ¯\\_(ツ)_/¯ when idle',
     'Increases damage by 10%\\.',
     'Invert Y option added, providing immersive exploration 🚶\u200d♂️',
     'Damage x2 *only* in Hard mode',

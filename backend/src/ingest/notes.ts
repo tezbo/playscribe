@@ -253,10 +253,13 @@ const decodeAll = (s: string) => {
  */
 export const cleanText = (text: string): string => {
   let t = text.replace(STRAY_MARKUP, '').replace(STEAM_EMBED, ' ')
-  // Links first: in "C:\\Users\\Public\\[mod.io](http://mod.io/)" the backslash is the path's, not an escape.
+  // Links first. A backslash right before a link at the start of the text or after a space is an escape ("\[read the full blog
+  // post here](https://…)"); after other text it is a path's ("C:\Users\Public\[mod.io](http://mod.io/)") and stays.
+  t = t.replace(/(^|\s)\\(?=\[[^\]\n]+\]\(https?:\/\/)/g, '$1')
   t = t.replace(/\[([^\]\n]+)\]\((?:https?:\/\/)[^)\s]+\)/g, '$1')
-  // Only the escapes Steam's Markdown writes for brackets, emphasis and the backslash itself: "\\(" or "\\-" in a path stays.
-  t = t.replace(/\\([\[\]*_#\\])/g, '$1')
+  // Only the escapes Steam's Markdown writes for brackets, emphasis and the backslash itself: "\(" or "\-" in a path stays,
+  // and so does the shrug's arm ("¯\_(ツ)_/¯").
+  t = t.replace(/(?<!¯)\\([\[\]*_#\\])/g, '$1')
   t = t.replace(/\*{2,}/g, '')
   t = decodeAll(t)
   for (const [from, to] of MOJIBAKE) t = t.replace(from, to)
