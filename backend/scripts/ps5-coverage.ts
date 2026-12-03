@@ -3,7 +3,8 @@
 //   current     = the newest update with a live PS5 row was announced within the last 365 days
 //   with notes  = that update lists at least one note line (a summary with a link is counted apart, as 'summary only', and never as covered)
 // A game with evidence that no patch is expected (the publisher's own page shows its last patch) goes in scripts/ps5-coverage-allow.json
-// with that reason and counts as covered. Never guess.
+// with that reason and the date it was checked, and counts as covered. Never guess. An entry checked more than 90 days ago counts as
+// 'allow expired' until someone reads the publisher's page again (Quinn, 3 Dec 2026): a game can start patching again.
 // Usage: npx tsx scripts/ps5-coverage.ts <feed dir holding v1/> [--top 300] [--list] [--floor 60] [--strip 18]
 //   --floor P  exits 1 when the share is under P percent;  --strip N  exits 1 when any of the first N games (the Popular strip) is not covered.
 import { readFileSync } from 'node:fs'
@@ -12,12 +13,13 @@ const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
 const here = (rel: string) => new URL(rel, import.meta.url).pathname
 const key = (n: string) => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(the|a|an)\b/g, '').replace(/[^a-z0-9]+/g, '')
 
-export type CoverageState = 'covered' | 'allowed' | 'no feed file' | 'no updates' | 'PC-only' | 'stale PS5' | 'current, no notes' | 'summary only'
+export type CoverageState = 'covered' | 'allowed' | 'allow expired' | 'no feed file' | 'no updates' | 'PC-only' | 'stale PS5' | 'current, no notes' | 'summary only'
 
 export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOString().slice(0, 10)) => {
   const cutoff = new Date(Date.parse(today) - 365 * 86400_000).toISOString().slice(0, 10)
   const index = (read(here('../../ios/Playscribe/Resources/Data/ps5-index.json')).games as { i: number; n: string; d?: string | null }[]).slice(0, top)
-  const allow = new Map<number, string>((read(here('./ps5-coverage-allow.json')) as { igdbId: number; reason: string }[]).map((a) => [a.igdbId, a.reason]))
+  const allow = new Map((read(here('./ps5-coverage-allow.json')) as { igdbId: number; reason: string; checked: string }[]).map((a) => [a.igdbId, a]))
+  const recheckBy = new Date(Date.parse(today) - 90 * 86400_000).toISOString().slice(0, 10)
   const feed = read(`${dir}/v1/index.json`).games as { id: string; igdbId: number; name: string }[]
   const byIgdb = new Map(feed.map((g) => [g.igdbId, g]))
   const byName = new Map(feed.map((g) => [key(g.name), g]))
@@ -36,7 +38,8 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
       else if (ps5[0]!.announcedAt.slice(0, 10) < cutoff) state = 'stale PS5'
       else state = (ps5[0]!.notes ?? []).some((s) => s.items.length) ? 'covered' : ps5[0]!.notesKind === 'summary' ? 'summary only' : 'current, no notes'
     }
-    if (state !== 'covered' && allow.has(g.i)) state = 'allowed'
+    const allowed = allow.get(g.i)
+    if (state !== 'covered' && allowed) state = allowed.checked >= recheckBy ? 'allowed' : 'allow expired'
     rows.push({ rank: n + 1, name: g.n, igdbId: g.i, state })
   })
   const ok = rows.filter((r) => r.state === 'covered' || r.state === 'allowed').length
