@@ -375,6 +375,9 @@ final class AppModel {
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
     var sourceSearches: [String: SourceSearch] = [:]
     @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
+    /// bug-094: the quick-actions tip is offered once per launch. A pose change (an unfold) rebuilds the Library and re-runs its
+    /// task, which showed the tip again over the content the player was reading. Not persisted.
+    @ObservationIgnored var pressTipOffered = false
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -1771,9 +1774,23 @@ final class AppModel {
     }
 
     /// Quick actions tip (Iris): one line the first two times the Library shows, then never again.
+    /// QA (INTERNAL, bug-094): `-qaTips YES` lets the tip run in a `-qaRoute` launch, which otherwise turns it off with the fold audit.
+    static var qaTipsOn: Bool {
+        #if INTERNAL
+        UserDefaults.standard.bool(forKey: "qaTips")
+        #else
+        false
+        #endif
+    }
+
+    /// Whether the tip is due: fewer than two shows ever, and not yet offered this launch (bug-094).
+    static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
+
     func showPressTipIfNeeded(force: Bool = false) {
-        guard !data.collection.isEmpty, force || (data.pressTipShows ?? 0) < 2, toast == nil || force, pill == nil,
-              force || (!FoldAuditSwitch.enabled && !UIAccessibility.isVoiceOverRunning) else { return }
+        guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
+              toast == nil || force, pill == nil, force || nav.gameID == nil,
+              force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
+        pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
         show(Toast(text: "Press and hold a game to change or remove it"))
     }
