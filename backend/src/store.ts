@@ -6,7 +6,7 @@ import { artworkUrl, squareCoverUrl } from './artwork.ts'
 import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
+import { cleanText, mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -131,10 +131,12 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
   const { notes: adjacent, merged } = mergeAdjacentGroups(tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
   const { notes, folded } = foldCreatorGroups(adjacent)
+  // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
+  const displayName = cleanText(r.display_name) || r.display_name
   return {
     id: r.id,
     gameId: r.game_id,
-    displayName: r.display_name,
+    displayName,
     kind: r.kind,
     kindBasis: r.kind_basis,
     ...(r.ps4 ? { ps4: true as const } : {}),
@@ -144,7 +146,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
     ...(merged.length ? { mergedGroups: merged } : {}),
     digest: digestOf(notes),
     ...(summaryFor(r.id, notes.some((sec) => sec.items.length)) ?? {}),
-    ...(handWrittenHeadlines().has(r.id) ? {} : headlinesOf(notes, r.display_name)),
+    ...(handWrittenHeadlines().has(r.id) ? {} : headlinesOf(notes, displayName)),
     sourceIds,
     links: json(r.links, {}),
     platforms: platformRows.map((p) => platformFromRow(p, json(r.links, {}))),
@@ -205,9 +207,12 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const sourceIds = new Set<string>(json(existing.source_ids, []))
   sourceIds.add(input.sourceId)
   // Keep the fuller set of notes; a studio label beats an inferred kind; a silent (press-only)
-  // release becomes a real one when an official post turns up.
+  // release becomes a real one when an official post turns up. With as many items, the longer text wins: a backfill re-read
+  // that now keeps words an older parser dropped ("the \[Fishing Festival] event", bug-092) replaces the shorter notes.
   const oldNotes = json<NoteSection[]>(existing.notes, [])
-  const notes = countItems(input.notes) > countItems(oldNotes) ? input.notes : oldNotes
+  const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
+  const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
+  const notes = fuller ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis
