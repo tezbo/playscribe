@@ -1021,7 +1021,7 @@ tourgate8-std|tourgate8-ax5) # tourgate redo, all six poses: the Settings panel 
     drag7 "$name-2drag"; }
   if [ "$s" = tourgate8-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
   gate2 "$z-tabletop" 120 portrait ;;
-tourgate10-std|tourgate10-ax5) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
+tourgate10-std|tourgate10-ax5|tourgate10-ax5skip) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
     sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
@@ -1067,7 +1067,8 @@ tourgate10-std|tourgate10-ax5) # tourgate redo, all six poses: the Settings pane
     sleep 3
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate10 "$name-skip-welcome"
     else sim-use tap --label "Skip tour" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate10 "$name-skip-tour"; fi; }
-  if [ "$s" = tourgate10-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  if [ "$s" != tourgate10-std ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  if [ "$s" != tourgate10-ax5skip ]; then
   gate2 "$z-closed-portrait"
   TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
   gate2 "$z-book" 90 landscape-left
@@ -1075,7 +1076,11 @@ tourgate10-std|tourgate10-ax5) # tourgate redo, all six poses: the Settings pane
   gate2 "$z-tabletop" 120 portrait
   gate2 "$z-open-portrait" 180 portrait
   skipgate "$z-closed-portrait"
-  skipgate "$z-tabletop" 120 portrait ;;
+  fi
+  skipgate "$z-tabletop" 120 portrait
+  if [ "$s" = tourgate10-ax5skip ]; then
+    launch -qaRoute gamepage/drova-forsaken-kin-141490; sleep 9; snap tourgate10 drova-std
+  fi ;;
 tourgate3-std) # tourgate redo, all six poses: the Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
