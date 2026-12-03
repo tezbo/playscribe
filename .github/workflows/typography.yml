@@ -14,3 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/ci/typography_guard.py --gha
+      # copy-lint (Ezra, 2 Dec 2026): dates without a year and promise words too; new strings only, see tools/copy-lint/README.md.
+      - run: python3 tools/copy-lint/copy_lint.py ios/Playscribe --baseline tools/copy-lint/baseline.txt
