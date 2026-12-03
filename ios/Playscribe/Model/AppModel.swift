@@ -1688,6 +1688,7 @@ final class AppModel {
         addedOrder = ids
         nav.anchors["library"] = "lib-\(ids[0])"
         for g in new { startSourceSearch(g) }
+        for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
         #if INTERNAL
