@@ -1,0 +1,36 @@
+---
+name: feed-state-check
+description: Use before opening or merging any backend PR that changes ingest, notes parsing, export or the store, to run the change against a live Feed snapshot and catch coverage drops, lost releases or silently deleted note words.
+---
+
+# Feed state check
+
+Run one command before you open or merge a backend change:
+
+```sh
+cd backend
+npm run feed-state-check                                   # read-time changes (export, notes cleanup, store)
+npm run feed-state-check -- --backfill game-a,game-b --since 2025-01-01   # parser or ingest changes: re-read those games first
+```
+
+What the command does:
+
+1. It takes the live Feed snapshot from the `feed` branch. That snapshot gives it the live export (the "before") and the state database.
+2. With `--backfill`, it re-reads those games' official posts on a copy of the database, the way a Feed backfill run does: the same sources at the normal rate.
+3. It exports the copy with your working tree (the "after").
+4. It prints top-300 covered (covered only, and with allowed), games, releases, note lines, and note words for a fixed sample: every release of the top-300 index games. Games that lose words are listed with examples.
+
+It fails (exit 1) when any of these happen:
+- top-300 covered drops;
+- the release count drops;
+- the sample loses words.
+
+A parser change can delete words while keeping every line, as #673 did ("the \[Fishing Festival] event" became "the \ event"). Counting words catches that; counting lines does not (lesson s1-parser-silent-deletion, bug-092).
+
+If words go on purpose, as with a cleanup that drops broken lines, read the listed lines first. Then rerun with `--accept-word-loss`, and quote the numbers in the PR body.
+
+**Choosing games for a parser change:** pick ones whose posts use the shape you changed, and include the newest PS5 games first. Check that each fresh parse keeps every word that the stored notes had.
+
+**Caveat:** the "before" was exported by main as of the last Feed run. A backend change merged since then shows up in the diff too.
+
+It takes about 1.5 minutes without a backfill.
