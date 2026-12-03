@@ -28,6 +28,8 @@ ADMIN_TOKEN=dev npm start                  # API on :8080, polls hourly
 npm run confirm -- dawnwalker@1.1 --source dawnwalker-news --version 01.004.000
 ```
 
+Before you push a change to a parser, extractor, notes cleanup, the store or the export, run `npm run feed-state-check` (as `npm run feed-state-check -- --backfill <game,game…> --since <YYYY-MM-DD>`, with the `--` so npm passes the flags on, when the change affects how posts are read). It runs your working tree against a snapshot of the live Feed and fails if top-300 coverage drops, the release count drops, or note words go missing. The skill `.claude/skills/feed-state-check` explains the output.
+
 ## Configuration
 
 | Variable | |
