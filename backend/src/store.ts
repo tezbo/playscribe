@@ -382,7 +382,12 @@ const ownPs5Row = (db: DB, releaseId: string, sourceId: string, publishedAt: str
   const f = json<Field<string> | null>(row?.live_at, null)
   if (!row || !f || f.sourceId !== sourceId) return null
   if (f.value === publishedAt) return row
-  return f.verification === 'assumed' && f.value > publishedAt && f.value.slice(0, 10) === publishedAt.slice(0, 10) ? row : null
+  if (f.verification !== 'assumed' || f.value <= publishedAt) return null
+  if (f.value.slice(0, 10) === publishedAt.slice(0, 10)) return row
+  // data-pc-only-titles-as-ps5: a time the post stated for a later day ("a small update coming tomorrow, October 29") is still this
+  // post's claim when no other post of this source feeds the release. Within a week only; a later post would have its own time.
+  const others = (db.prepare('SELECT COUNT(*) AS n FROM seen_posts WHERE release_id = ? AND source_id = ?').get(releaseId, sourceId) as { n: number }).n
+  return others <= 1 && Date.parse(f.value) - Date.parse(publishedAt) <= 7 * 86400e3 ? row : null
 }
 
 /** True when this release's PS5 row is an assumed claim held announced until a time this source's post stated. */
@@ -395,7 +400,10 @@ export const heldByStatedTime = (db: DB, releaseId: string, sourceId: string) =>
 /** Backfill repair: the post's old claim ("live at the post time") is replaced by what it really says. */
 export const repairOwnLiveAt = (db: DB, releaseId: string, sourceId: string, publishedAt: string, liveAt: Field<string> | null, status: PlatformStatus) => {
   if (status === 'live' && liveAt?.value === publishedAt) return
-  if (!ownPs5Row(db, releaseId, sourceId, publishedAt)) return
+  const own = ownPs5Row(db, releaseId, sourceId, publishedAt)
+  if (!own) return
+  // Already what the post says: leave the row (and its alert state) alone.
+  if (own.status === status && json<Field<string> | null>(own.live_at, null)?.value === liveAt?.value) return
   db.prepare("UPDATE platform_releases SET status = ?, live_at = ?, alert_from = NULL, updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(status, JSON.stringify(liveAt), now(), releaseId)
   db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), releaseId)
 }

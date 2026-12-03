@@ -246,6 +246,20 @@ test('backfill repairs rows the old rules made from the same post, and leaves ot
   assert.equal(ps5Of(db, 'dawnwalker@10.3.0'), undefined)
 })
 
+// data-pc-only-titles-as-ps5: AC Mirage's "Steam Deck Compatibility Update" said "coming tomorrow, October 29", so its old PS5 row was
+// dated the next day. The backfill must still see that row as the post's own claim and drop it.
+test('backfill drops a PS5 row a PC-only post made at a time it stated for a later day', async () => {
+  const { db, deps } = await setup([{ gid: '1', title: 'Steam Deck Compatibility Update', date: ago(10), contents: 'A small update coming tomorrow will allow Steam Deck compatibility.', tags: ['patchnotes'] }])
+  const id = (db.prepare("SELECT release_id FROM seen_posts WHERE post_id = '1'").get() as { release_id: string }).release_id
+  const pc = store.getRelease(db, id)!.platforms.find((p) => p.platform === 'pc')!.liveAt!
+  // The old rules: live on PS5 the next day, as the post stated.
+  const nextDay = new Date(Date.parse(pc.value) + 86400e3).toISOString()
+  store.upsertPlatform(db, id, 'ps5', { status: 'live', verification: 'assumed', liveAt: store.field(nextDay, 'assumed', pc.sourceId) })
+  assert.ok(ps5Of(db, id))
+  await runIngest(deps, { force: true, until: new Date(Date.now() - 90 * 86400e3).toISOString() })
+  assert.equal(ps5Of(db, id), undefined)
+})
+
 test('backfill drops the mislabelled release the same post made before (10.2 -> 10.2.2a)', async () => {
   const { db, deps } = await setup([{ gid: '1', title: '10.2.2a Backend Bugfix Patch', date: ago(10), contents: 'Fixed a backend bug. Live on PC.', tags: ['patchnotes'] }])
   const pc = store.getRelease(db, 'dawnwalker@10.2.2a')!
