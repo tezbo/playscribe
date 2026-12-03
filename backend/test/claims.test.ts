@@ -38,7 +38,7 @@ test('a headline that only promises an update ("A free update is also coming!") 
 })
 
 // core-stale-43: Psychonauts 2's newest "PS5 updates" were a sale post tagged patch notes and "Latest Update Released for Windows".
-// Measured over all 49,972 stored releases: 10 sale headlines and 4 Windows or Mac titles flip, all correctly.
+// Measured over all 49,972 stored releases: 9 sale headlines and 4 Windows or Mac titles flip, all correctly.
 test('a sale headline naming no update is news; an update "for Windows" or "for MacOS" is PC-only', () => {
   for (const t of ['Double Fine PsychOdyssey DLC and the best sale yet!', 'Maid of Sker Sale!', 'The Shapeshifting Detective is on sale!'])
     assert.ok(isNewsOnlyTitle(t, { patchnotesTag: true }), t)
