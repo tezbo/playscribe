@@ -318,6 +318,14 @@ test('stored notes: a leftover word gap is tidied, or the line is dropped when t
     '\\',
     'Saves are on drive C:\\ by default',
     '“Battle Pass” pack[/h2',
+    'Go to %LocalAppData%\\..\\LocalLow\\nexon\\DAVE THE DIVER and delete the folder',
+    'Delete C:\\Users\\ -your user name here-\\AppData\\Local\\Cavity_Busters to reset',
+    'Saves are in C:\\Users\\[username]\\AppData\\LocalLow\\Game',
+    'Photomode images now save here: C:\\Users\\Saved Games\\id Software\\ DOOMEternal\\base\\screenshots',
+    '\\PC: \\ Fixed issue where Interrogate ability could be used while the settings menu is open.',
+    '[How to Play] \\ Fixed issue where the selected role would not stay highlighted.',
+    'Event Entry: \\ - [Top Pick] - \\',
+    '\\[Kharkov\\]\\[H2\\] Piles of snow has no collision with the player',
   ]
   assert.deepEqual(tagNotes([{ title: 'Changes', items: raw.map(item) }])[0]!.items.map((i) => i.text), [
     'FG42 bipod will clip through the player character hand when deploying',
@@ -326,6 +334,13 @@ test('stored notes: a leftover word gap is tidied, or the line is dropped when t
     'Go to C:\\Users\\Public\\Nippon Ichi Software, Inc\\Disgaea 6 Complete, open the ID folder',
     'Saves are on drive C:\\ by default',
     '“Battle Pass” pack',
+    'Go to %LocalAppData%\\..\\LocalLow\\nexon\\DAVE THE DIVER and delete the folder',
+    'Delete C:\\Users\\ -your user name here-\\AppData\\Local\\Cavity_Busters to reset',
+    'Saves are in C:\\Users\\[username]\\AppData\\LocalLow\\Game',
+    'Photomode images now save here: C:\\Users\\Saved Games\\id Software\\ DOOMEternal\\base\\screenshots',
+    'PC: Fixed issue where Interrogate ability could be used while the settings menu is open.',
+    '[How to Play] Fixed issue where the selected role would not stay highlighted.',
+    '[Kharkov][H2] Piles of snow has no collision with the player',
   ])
   // A release whose every line had a gap ends with no notes, which the app shows as "No patch notes found for this update yet".
   assert.deepEqual(tagNotes([{ title: 'Changes', items: [item('Available in the \\ mode.'), item('\\')] }]), [])

@@ -259,7 +259,7 @@ export const cleanText = (text: string): string => {
   t = t.replace(/\[([^\]\n]+)\]\((?:https?:\/\/)[^)\s]+\)/g, '$1')
   // Only the escapes Steam's Markdown writes for brackets, emphasis and the backslash itself: "\(" or "\-" in a path stays,
   // and so does the shrug's arm ("¯\_(ツ)_/¯").
-  t = t.replace(/(?<!¯)\\([\[\]*_#\\])/g, '$1')
+  t = t.replace(/(?<!¯)\\([\[\]*_#\\])/g, (m, c: string, i: number, all: string) => ((c === '[' || c === ']') && inPath(all, i) ? m : c))
   t = t.replace(/\*{2,}/g, '')
   t = decodeAll(t)
   for (const [from, to] of MOJIBAKE) t = t.replace(from, to)
@@ -277,10 +277,32 @@ export const cleanText = (text: string): string => {
 // - a gap inside a sentence ("in the \ event", "in \, \, and \ difficulties") has lost the word that carries its meaning, so
 //   the line is dropped (hasWordGap) and the "Read full notes" row has the full text.
 // A drive or path backslash ("C:\ ", "C:\Users\Name") is never a gap.
+/**
+ * Whether the backslash at i sits inside a file path: its run of non-space characters starts with a drive ("C:") or a variable
+ * ("%LocalAppData%"), or has another backslash ("Saved\SaveGames\"). Such a backslash is the path's, never a gap or an escape
+ * (Quinn on #776: "%LocalAppData%\..\LocalLow", "C:\Users\ -your user name here-\AppData", "C:\Users\[username]\AppData").
+ */
+const inPath = (s: string, i: number) => {
+  let a = i
+  while (a > 0 && !/\s/.test(s[a - 1]!)) a--
+  let b = i + 1
+  while (b < s.length && !/\s/.test(s[b]!)) b++
+  const token = s.slice(a, b)
+  // Escaped brackets next to it ("\\[Kharkov]\\[H2]") are labels, not path separators.
+  const slash = (t: string) => t.replace(/\\[[\]]/g, '').includes('\\')
+  if (/^(?:[A-Za-z]:|%[^%\s]+%)/.test(token) || slash(s.slice(a, i) + s.slice(i + 1, b))) return true
+  // A path with spaces in it ("C:\Users\Saved Games\id Software\ DOOMEternal\base"): the word before or after has a backslash.
+  const before = s.slice(0, a).trimEnd().split(/\s+/).pop() ?? ''
+  const after = s.slice(b).trimStart().split(/\s+/)[0] ?? ''
+  return slash(before) || slash(after)
+}
 const LEADING_GAPS = /^(?:\\\s*)+/
 const STUCK_GAP = /(?<![A-Za-z]:)(?<=[^\s\\])\\(?=[\s.,:;!?)]|$)/g
 const WORD_GAP = /(?:^|\s)\\(?=[\s.,:;!?)]|$)/
-const tidyGaps = (t: string) => t.replace(LEADING_GAPS, '').replace(STUCK_GAP, '').trim()
+// A gap right after a label and before a sentence ("PC: \ Fixed…", "[How to Play] \ Fixed…") sits between them, not inside one.
+const LABEL_GAP = /(?<=[:\]])\s*\\\s+(?=\p{Lu})/gu
+const tidyGaps = (t: string) =>
+  t.replace(LEADING_GAPS, '').replace(LABEL_GAP, ' ').replace(STUCK_GAP, (m, i: number, all: string) => (inPath(all, i) ? m : '')).trim()
 /** A line, title or headline that still has a gap where a word was: it reads as nonsense, so it is not shown. */
 export const hasWordGap = (t: string) => WORD_GAP.test(t)
 /** A group title after the same cleanup. One that was only markup (an image as a heading) reads "Changes". */
