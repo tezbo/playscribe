@@ -157,6 +157,8 @@ export const seedGames = async (deps: IngestDeps) => {
       firstRelease: info?.firstRelease,
       ps5TitleIds: g.ps5TitleIds,
     })
+    // An auto row promoted into the hand registry under its own id would otherwise stay retired (auto = 2) and drop out of the feed.
+    if (store.claimHandRow(deps.db, id)) deps.log?.(`${id}: hand registry took over its auto row`)
   }
 }
 
