@@ -569,6 +569,13 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
   sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
   launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
   launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
+bug093-std|bug093-ax5) # bug-093: a game just added reads its history at once, so the Library hero is not "No patch notes yet" while the page has notes.
+  # Minecraft added by source-on-add/minecraft/found/library, Closed portrait and Book, each shot at 3 s and again settled at 12 s.
+  if [ "$s" = bug093-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
+  launch -qaRoute source-on-add/minecraft/found/library $ex; sleep 1; snap bug093 $z-closed-portrait-early
+  sleep 11; snap bug093 $z-closed-portrait-settled
+  launch -qaRoute source-on-add/minecraft/found/library $ex; fold 90 landscape-left; sleep 1; snap bug093 $z-book-early
+  sleep 11; snap bug093 $z-book-settled ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
