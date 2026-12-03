@@ -94,7 +94,7 @@ extension AppModel {
     /// Whether an added game needs its history fetched now: the feed follows it, but none is held yet (bug-093: a tracked game
     /// added from search showed "No patch notes yet" on the hero until the next refresh, while its page already had notes).
     func needsHistoryLoad(_ game: CatalogGame) -> Bool {
-        feedIndexGames != nil && feedTracksGame(game.id) && gameReleases[game.id] == nil && ps5Releases(game.id).isEmpty
+        feedTracksGame(game.id) && gameReleases[game.id] == nil && ps5Releases(game.id).isEmpty
     }
 
     /// What the in-between state becomes once the history fetch returns: a held history ends it (the updates show, or the
@@ -113,7 +113,13 @@ extension AppModel {
             guard !Task.isCancelled else { return }
             self.sourceSearchTasks[id] = nil
             if let phase = Self.historyLoadResult(historyHeld: self.gameReleases[id] != nil) {
-                self.finishSourceSearch(id, phase)
+                // The index (read just now) does not follow this game after all: it is a source-on-add game, so search as one.
+                if !self.feedTracksGame(id), self.feedIndexGames != nil {
+                    self.sourceSearches[id] = nil
+                    self.startSourceSearch(game)
+                } else {
+                    self.finishSourceSearch(id, phase)
+                }
             } else {
                 self.sourceSearches[id] = nil
             }
