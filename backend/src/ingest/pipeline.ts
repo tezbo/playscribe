@@ -8,7 +8,7 @@ import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
 import { isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from './claims.ts'
-import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5StatusOf, sizeBytesOf } from './classify.ts'
+import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5SizeOf, ps5StatusOf, sizeBytesOf } from './classify.ts'
 import { IGDB_REV, type Igdb } from './igdb.ts'
 import { extractNotes, mentionsPs4, mentionsPs5, ps5PageOf, isPromoTitle } from './notes.ts'
 
@@ -305,7 +305,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   const officialPs5 = (releaseId: string, ps5Only = true) => {
     db.prepare('UPDATE releases SET ps4 = 0 WHERE id = ? AND ps4 = 1').run(releaseId)
     const version = consoleVersionOf(text, { ps5Only })
-    const size = sizeBytesOf(text)
+    const size = ps5SizeOf(text)
     const input = {
       status: stated ? ('announced' as const) : ('live' as const),
       verification: 'official' as const,
@@ -397,7 +397,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   }
   const status = ps5StatusOf(text)
   const version = consoleVersionOf(text, { ps5Only: s.ps5Signal === 'always' })
-  const size = sizeBytesOf(text)
+  const size = ps5SizeOf(text)
   store.upsertPlatform(db, releaseId, 'ps5', {
     status,
     verification: 'pending',

@@ -3,7 +3,7 @@ import { Blocked, getJson, getText, type FetchFn } from '../http.ts'
 import type { SourceDef } from '../registry.ts'
 import { steamAppIdOf } from '../registry.ts'
 import type { Post } from '../types.ts'
-import { isNewsOnlyTitle, isTestBuildPost } from './claims.ts'
+import { isNewsOnlyTitle, isTestBuildPost, pcTitledPost } from './claims.ts'
 
 // Source adapters. Each turns one registry source into posts that look like patch notes.
 // Steam's patch posts are not always tagged "patchnotes", so titles count too. "Community
@@ -392,6 +392,140 @@ const bandaiNews = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
   return out
 }
 
+/**
+ * Ubisoft's own site (www.ubisoft.com, allowed 3 Dec 2026): a game's page, or the shared /news page, lists its news as Next.js
+ * page data, and each article page carries the full article as Markdown in the same data. Only public pages are read: one
+ * listing a run (shared by the sources that use it) and at most a few new articles, with our own User-Agent. Never Ubisoft's
+ * internal news API.
+ */
+/** The text a Next.js app-router page streams in its self.__next_f.push([1, "..."]) scripts, joined. */
+export const nextFlight = (html: string): string => {
+  let out = ''
+  for (const m of html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)) {
+    try {
+      out += JSON.parse(m[1]!) as string
+    } catch {
+      // a broken chunk is skipped
+    }
+  }
+  return out
+}
+export type UbisoftNewsItem = { newsId: string; title: string; publishedAt: string; newsType: string; tags: string[]; summary: string }
+/** The news items a ubisoft.com page carries, newest first. Their times have no zone; the site shows them as UTC. */
+export const ubisoftNewsItems = (html: string): UbisoftNewsItem[] => {
+  const found = new Map<string, UbisoftNewsItem>()
+  const walk = (o: unknown): void => {
+    if (Array.isArray(o)) return o.forEach(walk)
+    if (!o || typeof o !== 'object') return
+    const r = o as Record<string, unknown>
+    if (typeof r.newsId === 'string' && /^ignt\.\d+$/.test(r.newsId) && typeof r.title === 'string' && typeof r.publicationDate === 'string') {
+      const at = Date.parse(/[zZ]$|[+-]\d\d:?\d\d$/.test(r.publicationDate) ? r.publicationDate : `${r.publicationDate}Z`)
+      if (!Number.isNaN(at) && !found.has(r.newsId))
+        found.set(r.newsId, {
+          newsId: r.newsId,
+          title: r.title.trim(),
+          publishedAt: new Date(at).toISOString(),
+          newsType: typeof r.newsType === 'string' ? r.newsType : '',
+          tags: Array.isArray(r.tags) ? r.tags.map((t) => (t as { name?: unknown } | null)?.name).filter((n): n is string => typeof n === 'string') : [],
+          summary: typeof r.summary === 'string' ? r.summary.trim() : '',
+        })
+    }
+    Object.values(r).forEach(walk)
+  }
+  for (const line of nextFlight(html).split('\n')) {
+    const row = line.match(/^[0-9a-f]+:([[{].*)$/)?.[1]
+    if (!row) continue
+    try {
+      walk(JSON.parse(row))
+    } catch {
+      // a row that is not JSON (text, references) holds no list
+    }
+  }
+  return [...found.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+}
+const NOTES_HEADING = /^#{1,4}\s*(?:patch|release|update)\s+notes\b/im
+/**
+ * An article page's Markdown: the longest text row of its page data ("2c:T29b9,# Intel Drop: ...", where the hex is the length
+ * in UTF-8 bytes). An article that sells the update before its notes ("Ghost Recon Wildlands: Last Rites") is cut to start at
+ * its "Patch Notes" heading, so the notes are the notes and not the marketing copy.
+ */
+export const ubisoftArticleMarkdown = (html: string): string => {
+  const flight = Buffer.from(nextFlight(html), 'utf8')
+  const text = flight.toString('latin1')
+  let best = ''
+  for (const m of text.matchAll(/(?:^|\n)[0-9a-f]+:T([0-9a-f]+),/g)) {
+    const start = m.index + m[0].length
+    const md = flight.subarray(start, start + parseInt(m[1]!, 16)).toString('utf8')
+    if (md.length > best.length) best = md
+  }
+  const notesAt = best.search(NOTES_HEADING)
+  // The notes parser reads "## " as a heading and "- " as an item: Ubisoft's "#" and "###" levels and "*" items become those,
+  // and images (alt text can hold brackets: "![[ACV] Article - Patch Notes 1.8.0]") and embedded videos go.
+  return (notesAt > 0 ? best.slice(notesAt) : best)
+    .replace(/^#{1,6}[ \t]+/gm, '## ')
+    .replace(/^[ \t]*[*+][ \t]+/gm, '- ')
+    .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)\s]*\)/g, '')
+    .replace(/<div class="article-video">[\s\S]*?<\/div>/g, '')
+    .trim()
+}
+/**
+ * An article that is a patch: it has a patch notes heading, or Ubisoft files it as patch notes and its title names a patch. Neither
+ * signal alone is enough: Ubisoft files Twitch Drops posts as patch notes ("The Division 2: Echoes of Central Park Launch Twitch
+ * Drops"), and a season recap's title names an update ("Operation Split Fire Mid-Season Update", the day after Siege's own notes).
+ */
+const ubisoftPatch = (item: UbisoftNewsItem, md: string) =>
+  !pcTitledPost(item.title) &&
+  !isNewsOnlyTitle(item.title, { patchnotesTag: item.newsType === 'patch_notes' }) &&
+  (NOTES_HEADING.test(md) || (item.newsType === 'patch_notes' && looksLikePatch(item.title)))
+// Article kinds that can hold a patch's notes (a season or content update); others ("brand_community", "Esports") are news.
+const UBISOFT_MAYBE_PATCH = new Set(['patch_notes', 'Season update', 'In-Game Content', 'New content', 'Release'])
+// Per fetcher, so a run's sources share one read of a listing and separate runs (and tests) never share one.
+const ubisoftListings = new WeakMap<FetchFn, Map<string, { at: number; html: Promise<string> }>>()
+const tagKey = (t: string) => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'").toLowerCase().trim()
+const ubisoftNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
+  // Several games share the /news page: it is read once a run, not once per game.
+  const listings = ubisoftListings.get(fetchFn) ?? new Map<string, { at: number; html: Promise<string> }>()
+  ubisoftListings.set(fetchFn, listings)
+  let cached = listings.get(s.url)
+  if (!cached || Date.now() - cached.at > 15 * 60_000) {
+    cached = { at: Date.now(), html: getText(fetchFn, s.url, { accept: 'text/html' }) }
+    listings.set(s.url, cached)
+  }
+  let listing: string
+  try {
+    listing = await cached.html
+  } catch (e) {
+    listings.delete(s.url)
+    throw e
+  }
+  const wanted = s.mentions?.map(tagKey)
+  const items = ubisoftNewsItems(listing).filter((i) => !wanted || i.tags.some((t) => wanted.includes(tagKey(t))))
+  const origin = new URL(s.url).origin
+  const out: Post[] = []
+  // A poll opens only the newest few that can be patches, the rate of a normal run; a backfill opens those since its date.
+  const limit = opts.until ? 20 : 4
+  let opened = 0
+  for (const item of items) {
+    const url = `${origin}/en-us/news/${item.newsId}`
+    const base = { sourceId: s.id, postId: item.newsId, url, title: item.title, publishedAt: item.publishedAt, tags: item.tags }
+    const maybePatch = (UBISOFT_MAYBE_PATCH.has(item.newsType) || looksLikePatch(item.title)) && !pcTitledPost(item.title)
+    if (!maybePatch) {
+      out.push({ ...base, body: item.summary || item.title, news: true })
+      continue
+    }
+    // One left unopened, or one that failed to load, is left for a later run rather than filed as news.
+    if (opened >= limit || (opts.until && item.publishedAt < opts.until)) continue
+    opened++
+    try {
+      const md = ubisoftArticleMarkdown(await getText(fetchFn, url, { accept: 'text/html' }))
+      if (md) out.push(ubisoftPatch(item, md) ? { ...base, body: md } : { ...base, body: item.summary || item.title, news: true })
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
 const mojangNotes = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
   const base = s.url.replace(/[^/]+$/, '')
   const d = await getJson<{ entries: MojangEntry[] }>(fetchFn, s.url)
@@ -571,6 +705,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'bluesky') return forGame(s, await bluesky(fetchFn, s, opts.until))
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
+  if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
   if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
   if (s.kind === 'riotNews') return forGame(s, parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })))
