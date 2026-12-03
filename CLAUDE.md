@@ -15,6 +15,7 @@ PS5-first patch notes for iPhone Duo. Read these before changing app behaviour o
 - No source names, URLs or credits in the UI. Verification tags are the only provenance signal. V-3 in `docs/ux-acceptance.md` is the full rule and has two exceptions. First, a link row names the destination it opens by brand, from the link host ("Read full notes on Steam", "PS5 update page on PlayStation", "All patch notes on Ubisoft"); never an address. Companion's Sources footer, which names only the sources of the blocks shown on that page, is the other exception (V-3).
 - A PC version number is never shown as a PS5 version.
 - Navigation containers sit outside every `ArrangementView`.
+- Merge only with `tools/merge-pr.sh <PR> <signed sha>`, as its own command: a plain squash at the signed head once `signs` is green. Make any PR edit before the signs. If auto mode refuses a merge, don't retry: work out what differed from the last merge that passed, then tell the coordinator.
 
 ## iOS app (`ios/`)
 
