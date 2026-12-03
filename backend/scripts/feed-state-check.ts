@@ -17,8 +17,9 @@
 //
 // "Before" was exported by main as of the last Feed run, so a change merged to main since then shows up in the diff too.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve, sep } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { openDb } from '../src/db.ts'
 import { exportStatic } from '../src/export.ts'
@@ -37,6 +38,14 @@ if (backfill.length && !since) throw new Error('--backfill needs --since <YYYY-M
 
 const repo = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
 const git = (...a: string[]) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 30 })
+
+// The work dir is wiped, so only a dir that is missing, empty, under the OS temp dir, or an earlier run's (it holds state.db).
+const safeToWipe = (dir: string) => {
+  if (!existsSync(dir)) return true
+  const real = realpathSync(dir), tmp = existsSync(tmpdir()) ? realpathSync(tmpdir()) : resolve(tmpdir())
+  return readdirSync(real).length === 0 || real.startsWith(tmp + sep) || existsSync(join(real, 'state.db'))
+}
+if (!safeToWipe(resolve(work))) throw new Error(`--work ${work} is not empty, not under ${tmpdir()} and not an earlier check's folder; refusing to wipe it`)
 
 // 1. The live Feed snapshot.
 rmSync(work, { recursive: true, force: true })
