@@ -385,7 +385,10 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // An official account or status page that is only about PS5 (or ships to every platform at once) and says the update is live
   // ("Patch 2.09 ... is now live", a completed downtime) does not need to name PS5 to make the PS5 row official.
   const liveHere = s.ps5Signal === 'always' && s.trust === 'official' && !stated && !/\b(coming soon|soon|will be|upcoming|certification|later|next week|expected)\b/i.test(text) && ps5StatusOf(text) !== 'announced' && /\b(now live|is live|live now|out now|now out|available now|now available|rolling out|deployed|is out|has been completed|has been released)\b/i.test(text)
-  if (ps5LiveStated(text) || liveHere) {
+  // The same account giving a later time for the update ("An update will be implemented starting from September 4, 2026 8:00 (UTC)",
+  // Dragon Ball: Sparking! ZERO's notices) is official too: held announced until that time, then live (store.promoteStated).
+  const statedHere = s.ps5Signal === 'always' && s.trust === 'official' && !!stated && ps5StatusOf(text) !== 'notPlanned'
+  if (ps5LiveStated(text) || liveHere || statedHere) {
     officialPs5(releaseId, s.ps5Signal !== 'always')
     return releaseId
   }
