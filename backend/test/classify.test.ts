@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { classify, consoleVersionOf, nameRelease, ps5LiveStated, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
 import type { NoteSection } from '../src/types.ts'
-import { extractNotes, isPromoLine, isPromoTitle, platformsFor, ps5PageOf, tagNotes } from '../src/ingest/notes.ts'
+import { cleanText, extractNotes, isPromoLine, isPromoTitle, platformsFor, ps5PageOf, tagNotes } from '../src/ingest/notes.ts'
 
 test('only a post that says the update is out on PS5 counts as official PS5 evidence', () => {
   assert.ok(ps5LiveStated('Patch 1.04 is now live on PC, PS5 and Xbox Series X|S.'))
@@ -240,8 +240,64 @@ test('stored notes: a Steam embed tag on its own is dropped, and words it wraps 
 
 test('stored notes: a studio’s own bracketed label is not markup and stays as written', () => {
   const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
-  const kept = ['[Axl Low]', '[ General ]', '[New]', '■ Photography Upgrade: Added \\[Video Mode]', 'Fixed the Boss \\[Strike the Gladiator] damage.', '[Video] Added an FSR option.', '[] Fixed the issue with the chess piece reward.']
+  const kept = ['[Axl Low]', '[ General ]', '[New]', '[Video] Added an FSR option.', '[] Fixed the issue with the chess piece reward.']
   assert.deepEqual(tagNotes([{ title: 'Changes', items: kept.map(item) }])[0]!.items.map((i) => i.text), kept)
+  // An escaped bracket is the studio's own bracket: it loses the backslash (bug-092), and the embed rule still leaves it alone.
+  const escaped = ['■ Photography Upgrade: Added \\[Video Mode]', 'Fixed the Boss \\[Strike the Gladiator] damage.']
+  assert.deepEqual(tagNotes([{ title: 'Changes', items: escaped.map(item) }])[0]!.items.map((i) => i.text), ['■ Photography Upgrade: Added [Video Mode]', 'Fixed the Boss [Strike the Gladiator] damage.'])
+})
+
+// bug-092-escaped-brackets-and-markup-residue: one cleanup on read. Real shapes from feed 4410cc8.
+test('stored notes: escapes, Markdown, entities, mojibake and invisible characters are cleaned on read', () => {
+  const cases: [string, string][] = [
+    ['\\[Ver. 2.03] Patch Notes (September 24, 2026)', '[Ver. 2.03] Patch Notes (September 24, 2026)'],
+    ['\\[“No Man Left Behind” DLC] Fixed a tree collision.', '[“No Man Left Behind” DLC] Fixed a tree collision.'],
+    ['**Cooked Meat**: Using a placeholder icon.', 'Cooked Meat: Using a placeholder icon.'],
+    ['Report any bug to our [support platform](https://support.example.com/hc/requests/new).', 'Report any bug to our support platform.'],
+    ['Fix C:\\Users\\Public\\[mod.io](http://mod.io/)\\3791 mods not installing', 'Fix C:\\Users\\Public\\mod.io\\3791 mods not installing'],
+    ['Boss &amp;amp; Elite Enemy Resource', 'Boss & Elite Enemy Resource'],
+    ['Her Strike &lsquo;suggestions&rsquo; last longer', 'Her Strike ‘suggestions’ last longer'],
+    ['[Enhanced &middot; Fortune Challenge] fixed', '[Enhanced · Fortune Challenge] fixed'],
+    ['Guardian of The Heartâ€™s third phase', 'Guardian of The Heart’s third phase'],
+    ['The â€œRacing DNAâ€\u009d event', 'The “Racing DNA” event'],
+    ['\u200bA security vulnerability has been fixed.', 'A security vulnerability has been fixed.'],
+    ['Thanks for subscribing.[/i ] Fixed a door.', 'Thanks for subscribing. Fixed a door.'],
+    ['Saves are in %localappdata%\\\\Overdrive\\\\Saved', 'Saves are in %localappdata%\\Overdrive\\Saved'],
+    ['\u200d💀 Invert Y option added', '💀 Invert Y option added'],
+    ['\u200d', ''],
+  ]
+  for (const [raw, want] of cases) assert.equal(cleanText(raw), want, raw)
+})
+
+test('stored notes: real text that looks like markup is kept', () => {
+  const kept = [
+    'Added From Creation Object, Instance List<string>, Set Element',
+    '4K@120FPS* / 4K@60FPS [* Requires >= 120Hz TV/Monitor & 2.1 HDMI]',
+    'Saves now go to C:\\Users\\Public\\Game\\Saves',
+    'Screenshots are in C:\\Users\\(UserName)\\Pictures',
+    'Increases damage by 10%\\.',
+    'Invert Y option added, providing immersive exploration 🚶\u200d♂️',
+    'Damage x2 *only* in Hard mode',
+    'NARAKA：BLADEPOINT Update – December 3rd, 2026',
+    'Fixed the &-key binding and a 5% drop rate',
+  ]
+  for (const t of kept) assert.equal(cleanText(t), t)
+})
+
+test('an escaped bracket in a post is the studio\'s text: its words are kept, not stripped as a tag (bug-092)', () => {
+  const body = '[list][*]Fixed ‘Cordin Legendary Fish’ not appearing in the \\[Fishing Festival] event.[*]\\[Tactical Map] Fixed focus on the filters.[*][b]Bold[/b] stays plain.[/list]'
+  assert.deepEqual(extractNotes(body).flatMap((s) => s.items.map((i) => i.text)), ['Fixed ‘Cordin Legendary Fish’ not appearing in the [Fishing Festival] event.', '[Tactical Map] Fixed focus on the filters.', 'Bold stays plain.'])
+})
+
+test('stored notes: a group title that was only an image reads "Changes", and escaped titles are cleaned', () => {
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = tagNotes([
+    { title: '[img src="{STEAM_CLAN_IMAGE}/46141241/62440d0d7be1e95be935792f259fc736f4405bcd.jpg"]', items: [item('Fixed a door.')] },
+    { title: '\\[Bug Fixes]', items: [item('Fixed a crash.')] },
+    { title: '🛠️ **Bug Fixes & Improvements**', items: [item('Fixed a hang.')] },
+  ])
+  assert.deepEqual(out.map((s) => s.title), ['Changes', '[Bug Fixes]', '🛠️ Bug Fixes & Improvements'])
+  assert.equal(out[1]!.items[0]!.category, 'fixed')
 })
 
 // r054-news-promo-merch-filter: headline judgement, titles only.

@@ -14,6 +14,10 @@ export const toLines = (body: string) =>
   decode(
     body
       .replace(/\r/g, '')
+      // An escaped bracket ("the \[Fishing Festival] event") is the studio's own text, never a tag: hold it aside so the tag
+      // stripping below can't take the words with it (bug-092; since #673 "[Fishing Festival]" read as a tag with an attribute).
+      .replace(/\\\[/g, '\uE000')
+      .replace(/\\\]/g, '\uE001')
       // Platform tags look like BBCode; keep them as "PC:" so they survive tag stripping.
       .replace(/\[(PC|PS5|PS4|Xbox|Xbox Series X\|?S)\]/gi, '$1:')
       // A list item that is itself a small heading ("[*] [h3]Animal petting[/h3]") is an item.
@@ -28,6 +32,8 @@ export const toLines = (body: string) =>
       .replace(/\[\/?[a-z0-9]+(?:[= ][^\]]*)?\]/gi, '')
       .replace(/<[^>]+>/g, ''),
   )
+    .replace(/\uE000/g, '[')
+    .replace(/\uE001/g, ']')
     .split('\n')
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter(Boolean)
@@ -202,7 +208,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   return sections.filter((s) => s.items.length)
 }
 
-const STRAY_MARKUP = /\[\/(?:\*|[a-z0-9]+)\]|\[\*\]|\[(?:p|b|i|u|h\d|list|olist|url|img|quote|code|spoiler|noparse|hr|table|tr|td|th)(?:[= ][^\]]*)?\]/gi
+const STRAY_MARKUP = /\[\/(?:\*|[a-z0-9]+)\s*\]|\[\*\]|\[(?:p|b|i|u|h\d|list|olist|url|img|quote|code|spoiler|noparse|hr|table|tr|td|th)(?:[= ][^\]]*)?\]/gi
 // Steam's embed tags with attributes ("[dynamiclink href=…]", "[expand type=details]", "[carousel autoadvance=…]", "[video webm=…]"),
 // which the parser before #673 kept, and Steam's image token. Lower case only, as Steam writes them, so a studio's own bracketed
 // label ("[Video Mode]", "\[Strike the Gladiator]") is never touched (bug-091-raw-steam-markup-in-notes).
@@ -212,7 +218,54 @@ const STEAM_EMBED = /\[\/?(?:expand|dynamiclink|carousel|video|previewyoutube)(?
  * and drop an item it leaves empty. A bare "[]" (an empty checkbox) with nothing after it is dropped too.
  */
 const stripStray = (items: NoteItem[]): NoteItem[] =>
-  items.map((i) => ({ ...i, text: i.text.replace(STRAY_MARKUP, '').replace(STEAM_EMBED, ' ').replace(/\s+/g, ' ').trim() })).filter((i) => i.text.length > 0 && i.text !== '[]')
+  items.map((i) => ({ ...i, text: cleanText(i.text) })).filter((i) => i.text.length > 0 && i.text !== '[]')
+
+// Text that the web turned into mojibake (UTF-8 read as Windows-1252): "Heartâ€™s" is "Heart’s".
+const MOJIBAKE: [RegExp, string][] = [
+  [/â€™/g, '’'],
+  [/â€˜/g, '‘'],
+  [/â€œ/g, '“'],
+  [/â€[\u009d\u201d]/g, '”'],
+  [/â€“/g, '–'],
+  [/â€”/g, '—'],
+  [/â€¦/g, '…'],
+]
+const MORE_ENTITIES: Record<string, string> = { lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', middot: '·', hellip: '…', ndash: '–', mdash: '—', trade: '™', reg: '®', copy: '©' }
+/** Entities, decoded until none is left, so a double-encoded "&amp;amp;" ends as "&". */
+const decodeAll = (s: string) => {
+  for (let n = 0; n < 3 && /&(?:[a-z]{2,8}|#\d{1,6}|#x[0-9a-f]{1,6});/i.test(s); n++) {
+    const next = decode(s).replace(/&([a-z]{2,8});/gi, (m, e) => MORE_ENTITIES[e.toLowerCase()] ?? m)
+    if (next === s) break
+    s = next
+  }
+  return s
+}
+
+/**
+ * One cleanup, run on read, for what posts leave behind in stored text (bug-092-escaped-brackets-and-markup-residue):
+ * - BBCode and Steam embed tags, keeping the words they wrap (bug-091);
+ * - Markdown escapes ("\[Ver. 2.03]" is "[Ver. 2.03]"), bold markers ("**Fixed**") and links ("[support](https://…)" keeps "support");
+ * - HTML entities, including double-encoded ones, and mojibake;
+ * - zero-width spaces, word joiners and byte-order marks, and non-breaking spaces.
+ * It keeps on purpose: a backslash before anything else (Windows paths, "C:\\Users\\(UserName)"), single asterisks ("4K@120FPS*"), a
+ * footnote in brackets ("[* Requires >= 120Hz…]"), text in angle brackets ("List<string>"), and the zero-width joiner inside
+ * emoji ("🚶‍♂️").
+ */
+export const cleanText = (text: string): string => {
+  let t = text.replace(STRAY_MARKUP, '').replace(STEAM_EMBED, ' ')
+  // Links first: in "C:\\Users\\Public\\[mod.io](http://mod.io/)" the backslash is the path's, not an escape.
+  t = t.replace(/\[([^\]\n]+)\]\((?:https?:\/\/)[^)\s]+\)/g, '$1')
+  // Only the escapes Steam's Markdown writes for brackets, emphasis and the backslash itself: "\\(" or "\\-" in a path stays.
+  t = t.replace(/\\([\[\]*_#\\])/g, '$1')
+  t = t.replace(/\*{2,}/g, '')
+  t = decodeAll(t)
+  for (const [from, to] of MOJIBAKE) t = t.replace(from, to)
+  // Zero-width joiners stay only inside emoji ("🚶‍♂️"): one at either end of the text or beside plain text is dropped.
+  t = t.replace(/[\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d](?=[\x00-\x7f]|$)|(?<=[\x00-\x7f]|^)[\u200c\u200d]/g, '')
+  return t.replace(/\s+/g, ' ').trim()
+}
+/** A group title after the same cleanup. One that was only markup (an image as a heading) reads "Changes". */
+const cleanTitle = (title: string) => cleanText(title) || 'Changes'
 
 /**
  * Re-applies the platform rules to notes stored earlier, so a rule change reaches old releases. Also keeps source
@@ -222,7 +275,7 @@ const stripStray = (items: NoteItem[]): NoteItem[] =>
 
 export const tagNotes = (sections: NoteSection[], steamOnly = false): NoteSection[] =>
   sections.map((s0) => {
-    const s = { ...s0, items: stripStray(s0.items) }
+    const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items) }
     const section = sectionPlatforms(s.title)
     return {
       ...s,
