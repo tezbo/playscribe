@@ -105,6 +105,8 @@ test('"NEXT Update 1.52" is a release, not an announcement of the next update (N
 test('a post listing platform builds without PlayStation, or rolling out to other platforms later, is PC-scoped', () => {
   assert.ok(pcScopedPost('Hotfix\nWindows: v1.0.6.2132\nMac: v1.0.6.776\n- Fixed a crash'))
   assert.ok(pcScopedPost('We added a new option on PC and are rolling it out soon to other platforms.'))
+  // Dave the Diver writes "Window: v1.0.6.2021 / Mac: v1.0.6.681" (data-pc-only-titles-as-ps5; the only such post in 10,334 top-300 Steam posts).
+  assert.ok(pcScopedPost('[p][b]\u25c8 Update version:[/b][/p][list][*][p]Window: v1.0.6.2021[/p][/*][*][p]Mac: v1.0.6.681[/p][/*][/list][p][b]\u25c8 Update Content:[/b][/p]'))
   assert.ok(!pcScopedPost('Windows: v1.0.6.2132\nMac: v1.0.6.776\nPS5: 1.0.6'))
   assert.ok(!pcScopedPost('Fixed a crash on startup.'))
 })
