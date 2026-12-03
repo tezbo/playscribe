@@ -328,6 +328,8 @@ struct ReleasePage: View {
                         // The 44 pt frame pads the version text by (44 - text) / 2 below it; lift the note by that, so the gap is the text's.
                         Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
                             .padding(.top, noteGap - max(0, 44 - versionTextHeight) / 2)
+                            // It overlaps the bottom of the copy button's 44 pt frame: read-only text, so taps go to the button (Iris, #749).
+                            .allowsHitTesting(false)
                     }
                 }
                 .copyablePS5Version(r, model: model)
