@@ -508,6 +508,13 @@ noart) # bug-076: no-hero-art game (Tomb Raider: Catalyst, 381234): the thumbnai
   launch -qaRoute index-game/381234 -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap noart 6-landscape-ax5
   launch -qaRoute index-game/381248; sleep 6; snap noart 7-other-portrait
   launch -qaRoute index-game/381248 -qaOrientation landscape; sleep 6; snap noart 8-other-landscape ;;
+opened23) # beta 8 gate: opened games across coverage states, Closed portrait std, gamepage route
+  for g in overwatch madison-164243 drova-forsaken-kin-141490 gta5 re-village dragon-age-the-veilguard-30208 re4 roblox path-of-exile god-of-war-19560 the-last-of-us-part-i-204350 cyberpunk-2077 wolverine stray-110248 tunic-23733; do
+    launch -qaRoute gamepage/$g; sleep 5; snap opened23 $g-std
+  done
+  launch -qaRoute gamepage/path-of-exile -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap opened23 path-of-exile-ax5
+  launch -qaRoute gamepage/re4 -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap opened23 re4-ax5
+  launch -qaRoute index-game/142391; sleep 6; snap opened23 index-142391-std ;;
 honestmiss-std|honestmiss-ax5|honestmiss-dark) # #718 (Max): honest-miss states, 4 poses x routes; std (light), ax5 (light), dark (std) (app_ref = claude/ branch of #718)
   case "$s" in honestmiss-ax5) ex="-UIPreferredContentSizeCategoryName $AX5";; honestmiss-dark) ex="-qaAppearance dark";; *) ex="";; esac
   for r in no-notes-update/minecraft/page no-notes-update/minecraft pc-only/dawnwalker/page pc-only/dawnwalker gamepage/dawnwalker demo; do
