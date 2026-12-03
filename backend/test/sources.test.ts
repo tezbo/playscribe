@@ -262,6 +262,34 @@ test('Bandai Namco game page: the update article is dated by its own publish tim
   assert.match(post.body, /out now on PC, PlayStation 5/)
 })
 
+test('Bandai Namco news page: absolute article links count too (Dragon Ball: Sparking! ZERO)', () => {
+  // The game's own news page links by absolute URL, newest first; articles that are not updates are left out.
+  const page = ['dragon-ball-sparking-zero-update-notice-december-1-2026', 'dragon-ball-sparking-zero-climb-the-tower-of-power', 'dragon-ball-sparking-zero-patch-note-september-22-2025']
+    .map((slug) => `<a class="card" href="https://www.bandainamcoent.com/news/${slug}"><!----></a>`).join('') + '<a href="https://example.com/news/other-game-update-1">x</a>'
+  assert.deepEqual(bandaiUpdateLinks(page, 'https://www.bandainamcoent.com/games/dragon-ball-sparking-zero/news').map((u) => u.split('/').pop()), ['dragon-ball-sparking-zero-update-notice-december-1-2026', 'dragon-ball-sparking-zero-patch-note-september-22-2025'])
+})
+
+test('Bandai notice that gives a later time is official on PS5 from that time, not the post time (Dragon Ball: Sparking! ZERO)', async () => {
+  const db = openDb(':memory:')
+  const game = 'dragon-ball-sparking-zero-279634'
+  const art = 'https://www.bandainamcoent.com/news/dragon-ball-sparking-zero-update-notice-september-4-2026'
+  const deps = {
+    db,
+    igdb: null,
+    fetchFn: fakeFetch({
+      'https://www.bandainamcoent.com/games/dragon-ball-sparking-zero/news': `<a class="card" href="${art}"><!----></a>`,
+      [art]: '<title>DRAGON BALL: Sparking! ZERO - Update Notice September 4, 2026 | Bandai Namco</title><script>{"datePublished":"2026-09-03T07:00:00.000Z"}</script>' +
+        '<bnea-ui-article-body><p>An update will be implemented starting from September 4, 2026 8:00 (UTC) .</p><p>Maintenance is planning from September 4 7:50 to 9:00 (UTC) in conjunction with the update .</p>' +
+        '<p>Target Platforms: PlayStation 5, Xbox Series X|S, PC</p><h3>Other</h3><ul><li>Improved overall game stability.</li></ul></bnea-ui-article-body>',
+    }),
+  }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: [game] })
+  // Held announced until the stated time, then taken live by promoteStated in the same run (the time has passed): dated 4 Sep 08:00, not the 3 Sep post.
+  const ps5 = ps5Of(db, `${game}@major-2026-09-03`)!
+  assert.deepEqual([ps5.status, ps5.verification, ps5.liveAt?.verification, ps5.liveAt?.value], ['live', 'official', 'official', '2026-09-04T08:00:00.000Z'])
+})
+
 test('Bandai post for 1.2 replaces the reported 13 Nov date with the official 17 Nov one; newest stays 1.2 and nothing is pushed again', async () => {
   const db = openDb(':memory:')
   const deps = { db, fetchFn: fakeFetch(bandaiRoutes(bandaiFx('bandai-dawnwalker-update-1-2.html'), art11())), igdb: null }
