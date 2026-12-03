@@ -455,6 +455,20 @@ test('"Patch 10.2" and "Patch 10.2.0" months apart are different patches; "2.0" 
   assert.equal(equivalentRelease(db, 'dawnwalker', '10.2', '2026-09-16T15:06:00.000Z')?.id, 'dawnwalker@10.2.0')
 })
 
+test('core-pc-only-13: a version number reused over a year later is a new patch, and its hotfixes join it (Hades II "Patch 2")', async () => {
+  const db = openDb(':memory:')
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null })
+  const t = new Date().toISOString()
+  db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES ('dawnwalker@2', 'dawnwalker', '2', 'Patch 2', 'patch', 'studio', '2024-06-04T18:32:02.000Z', '[]', '[]', 'x', ?, ?)`).run(t, t)
+  const key = (at: string) => store.recycledVersionKey(db, 'dawnwalker', '2', at, 365)
+  assert.equal(key('2024-06-20T10:00:00.000Z'), '2', 'a hotfix weeks later is the same patch')
+  assert.equal(key('2026-04-14T16:07:13.000Z'), '2-2026-04-14', 'two years later is a new patch, dated')
+  assert.equal(key('2026-04-14T16:07:13.000Z'), '2-2026-04-14')
+  db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES ('dawnwalker@2-2026-04-14', 'dawnwalker', '2-2026-04-14', 'Patch 2', 'patch', 'studio', '2026-04-14T16:07:13.000Z', '[]', '[]', 'x', ?, ?)`).run(t, t)
+  assert.equal(key('2026-07-28T10:00:00.000Z'), '2-2026-04-14', 'its hotfix months later joins the new patch, not the 2024 one')
+  assert.equal(store.recycledVersionKey(db, 'dawnwalker', '3', '2026-07-28T10:00:00.000Z', 365), '3', 'an unused number is unchanged')
+})
+
 test('richer alerts (r050): counts in the title, headline body, counts fallback', () => {
   const d = { new: 3, fixed: 12, balance: 0, other: 1, ps5: 2 }
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { ...d, topNew: ['New skill tree'] }), { title: 'Dawnwalker: 3 new, 12 fixed, 2 PS5-only', body: 'Update 1.1: New skill tree' })

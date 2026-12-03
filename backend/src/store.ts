@@ -514,6 +514,22 @@ export const versionIdentity = (key: string) => {
  * The stored release that is the same patch under another spelling of its version ("Update 1.4" from the press,
  * "Update 1.4.0" from Steam), announced within 3 days. Months apart they are different patches and stay separate.
  */
+/**
+ * A version number reused more than `days` after the release stored under it is a different patch ("Patch 2" in Early Access, 2024, and
+ * "Post-Launch Patch 2", 2026, both key "2"): without this, the later posts merged into the old release and the new patch never showed.
+ * Returns the key to store under: the plain key while it is fresh, else a dated one (`2-2026-04-14`), reusing a dated release of the
+ * same number within `days` so a patch and its hotfixes stay one release.
+ */
+export const recycledVersionKey = (db: DB, gameId: string, versionKey: string, publishedAt: string, days: number): string => {
+  const base = db.prepare('SELECT announced_at FROM releases WHERE id = ?').get(`${gameId}@${versionKey}`) as { announced_at: string } | undefined
+  const gap = (a: string) => Math.abs(Date.parse(publishedAt) - Date.parse(a)) / 86400e3
+  if (!base || gap(base.announced_at) <= days) return versionKey
+  const dated = (db.prepare(`SELECT version_key, announced_at FROM releases WHERE game_id = ? AND version_key GLOB ?`).all(gameId, `${versionKey}-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]`) as { version_key: string; announced_at: string }[])
+    .filter((r) => gap(r.announced_at) <= days)
+    .sort((a, b) => gap(a.announced_at) - gap(b.announced_at))[0]
+  return dated?.version_key ?? `${versionKey}-${publishedAt.slice(0, 10)}`
+}
+
 export const equivalentRelease = (db: DB, gameId: string, versionKey: string, announcedAt: string): { id: string; version_key: string } | undefined => {
   const want = versionIdentity(versionKey)
   return (
