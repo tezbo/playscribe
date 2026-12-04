@@ -1,3 +1,4 @@
+import SwiftUI
 import Testing
 import Foundation
 @testable import Playscribe
@@ -74,6 +75,16 @@ struct LibrarySortsTests {
         #expect(w == "1\u{00A0}May 2027")
         #expect(AppModel.sortLineForWrapping("Released 14\u{00A0}Jan\u{00A0}2027") == "14\u{00A0}Jan 2027")
         #expect(AppModel.sortLineForWrapping("12 Oct") == "12 Oct")
+    }
+
+    @Test("bug-096: Tabletop opens the sort choices as a list in the page at every size; every other pose keeps the menu")
+    func inlineListOnlyInTabletop() {
+        for size in [DynamicTypeSize.large, .xxxLarge, .accessibility1, .accessibility5] {
+            #expect(LibraryListControls.opensInline(pose: .tabletop, size: size), "\(size)")
+            for pose in [Pose.closed, .flat, .book] {
+                #expect(!LibraryListControls.opensInline(pose: pose, size: size), "\(pose) \(size)")
+            }
+        }
     }
 
     @Test("The sort survives a relaunch: it is part of the saved state, and a state saved before the new cases still loads")
