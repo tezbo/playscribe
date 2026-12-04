@@ -65,6 +65,12 @@ jobs:
           mkdir -p out
           set -o pipefail   # a scenario check that fails (exit 1) fails the job, not just tee
           ios/tools/qa/duo-ci-scenarios.sh "$UDID" out $SCENARIOS 2>&1 | tee out/scenarios.log
+      - name: Elements off screen (bug-095)
+        # Lists every element in the UI dumps that starts left of the screen or runs past its right edge. Shown, not gating:
+        # a scenario that scrolls on purpose can leave things off screen; Quinn reads it with each sign.
+        if: always()
+        continue-on-error: true
+        run: python3 ios/tools/qa/check_onscreen.py out
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: duo-scenarios, path: out }
