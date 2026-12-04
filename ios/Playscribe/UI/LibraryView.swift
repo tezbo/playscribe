@@ -471,6 +471,7 @@ struct LibraryShelf: View {
                     if !cardFirst && model.libraryTab == .playing { keepCurrentAsk }
                 }
                 if model.libraryTab == .upcoming {
+                    UpcomingSortLabel()
                     UpcomingView()
                 } else {
                 // Tabletop: the search button and A to Z strip come after the tiles (see below), so a first view shows games.
@@ -527,6 +528,7 @@ struct LibraryShelf: View {
                             if all.count >= 2 && layout == .tiles {
                                 FilterBar().frame(maxWidth: .infinity, alignment: .leading).clipped().contentShape(Rectangle())
                             }
+                            if all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
                             if layout == .tiles { pageGrid(Array(rows.prefix(leftCount)), fit: left).namedFrame("libraryGames") }
                             // One order in every pose (Terry, 19 Nov: PS Plus moved above or below other sections between poses):
                             // the alerts, catch-up and PS Plus cards always follow the games. Here, under the left page's tiles.
@@ -599,6 +601,8 @@ struct LibraryShelf: View {
                 if duo.pose == .tabletop && all.count >= 2 && layout == .tiles && !typeSize.isAccessibilitySize {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
+                // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -783,34 +787,73 @@ extension AppModel {
     }
 }
 
-/// D-12: the View menu under Add: Tiles or List, Sort and Filter. Every choice persists (D-13).
+/// D-12: the View menu under Add: Tiles or List. Sort lives in the list-controls row above the tiles (s-07-library-sorts) and the
+/// status filter in the chips, so each choice is in one place.
 struct LibraryViewMenu: View {
-    @Environment(AppModel.self) private var model
     @AppStorage(LibraryLayout.key) private var layout: LibraryLayout = .tiles
 
     var body: some View {
-        @Bindable var model = model
-        let rows = model.libraryRows
         Menu {
             Picker("Show as", selection: $layout) {
                 ForEach(LibraryLayout.allCases) { Label($0.label, systemImage: $0.symbol).tag($0) }
             }
             .pickerStyle(.inline)
-            Picker("Sort by", selection: $model.data.nav.sort) {
-                ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
-            }
-            .pickerStyle(.menu)
-            Picker("Show", selection: $model.data.nav.filter) {
-                ForEach(LibraryFilter.allCases) { f in
-                    let n = f.status.map { st in rows.filter { $0.status == st }.count } ?? rows.count
-                    Text("\(f.label) (\(n))").tag(f)
-                }
-            }
-            .pickerStyle(.menu)
         } label: {
-            Label("View", systemImage: model.nav.filter == .all ? layout.symbol : "line.3.horizontal.decrease.circle.fill")
+            Label("View", systemImage: layout.symbol)
         }
         .accessibilityShowsLargeContentViewer()
+    }
+}
+
+/// Upcoming has one order (J-11), so no menu: the same words as the Library's button, as plain text that cannot be tapped.
+struct UpcomingSortLabel: View {
+    static let words = "Sorted by: Release date, soonest first"
+    var body: some View {
+        Text(Self.words)
+            .font(PlayscribeFont.subheadline)
+            .foregroundStyle(PlayscribeRole.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .accessibilityIdentifier("upcomingSortLabel")
+    }
+}
+
+/// s-07-library-sorts: the tiles' own header. One pull-down button that always says the active sort in words, never only an icon.
+/// Not a chip (a chip picks with one tap): the label in secondary ink, the value semibold in the action colour, the chevron in the
+/// action colour, on the chip fill in a capsule, at least 44 pt tall. No menu title (HIG pull-down buttons: the button says it).
+struct LibraryListControls: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        @Bindable var model = model
+        HStack(spacing: 12) {
+            Menu {
+                Picker("", selection: $model.data.nav.sort) {
+                    ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            } label: {
+                // Whole words at every size: wraps, never truncates.
+                Text("\(Text("Sorted by: ").foregroundStyle(PlayscribeRole.textSecondary))\(Text(model.nav.sort.value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
+                    .font(PlayscribeFont.subheadline)
+                    .foregroundStyle(PlayscribeRole.action)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
+                    .frame(minHeight: 44)
+                    .background(PlayscribeRole.chipFill, in: Capsule())
+            }
+            .accessibilityLabel("Sorted by")
+            .accessibilityValue(model.nav.sort.label)
+            .accessibilityIdentifier("librarySortMenu")
+            .tappableFrame()
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .namedFrame("libraryListControls")
     }
 }
 
@@ -1297,6 +1340,10 @@ extension AppModel {
     func tileDate(_ row: LibraryRow) -> (kind: TileDateKind, text: String) {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
         if sourceSearches[row.id]?.isSearching == true { return (.none, SourceCopy.searching) }
+        // The date follows the sort, so the order explains itself (library-sorts spec): the day added or the release day, with the year.
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+            return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
+        }
         if let r = row.latest {
             let d = r.ps5Date
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
@@ -1306,6 +1353,17 @@ extension AppModel {
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
         return (.none, "TBA")
+    }
+
+    /// "Added 3 Nov 2026" or "Released 14 Jan 2027" under the Date added and Release date sorts; nil for the other two (the update date
+    /// shows as always) and for a release date that is not known. No-break spaces keep a date whole across a wrap.
+    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?) -> String? {
+        func full(_ d: Date) -> String { d.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}") }
+        switch sort {
+        case .added: return "Added " + full(addedAt)
+        case .released: return releaseDate.map { "Released " + full($0) }
+        case .updated, .name: return nil
+        }
     }
 
     /// "12 Oct" this year, "Jul 2025" before, joined by a no-break space so a caption never splits a date across lines at large
@@ -1331,6 +1389,11 @@ extension AppModel {
     func tileAccessibilityLabel(_ row: LibraryRow) -> String {
         let state = tileDate(row)
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
+        // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+            let words = line.prefix(1).lowercased() + line.dropFirst()
+            return "\(row.game.name), \(words), \(row.status.label.lowercased())" + (state.kind == .unread ? ", new update" : "")
+        }
         let when: String
         switch state.kind {
         case .unread, .recent, .older: when = Self.tileUpdateWords(state.kind, state.text)

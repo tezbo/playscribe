@@ -48,10 +48,22 @@ enum LibraryFilter: String, Codable, CaseIterable, Hashable, Identifiable {
     var status: OwnershipStatus? { OwnershipStatus(rawValue: rawValue) }
 }
 
+/// s-07-library-sorts (design/library-sorts/spec.md): the Library's four sorts. Raw values of the first and last stay as they were
+/// saved, so an older state decodes unchanged.
 enum LibrarySort: String, Codable, CaseIterable, Hashable, Identifiable {
-    case updated, name
+    case updated, added, released, name
     var id: String { rawValue }
-    var label: String { self == .updated ? "Recently updated on PS5" : "Name" }
+    /// The menu item: the full words.
+    var label: String {
+        switch self {
+        case .updated: "Recently updated on PS5"
+        case .added: "Date added"
+        case .released: "Release date"
+        case .name: "Name"
+        }
+    }
+    /// The words the always-visible button shows after "Sorted by:".
+    var value: String { self == .updated ? "Recently updated" : label }
 }
 
 struct Bookmark: Codable, Hashable {
@@ -692,11 +704,36 @@ final class AppModel {
         let rows = libraryRows.filter { r in
             (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || r.game.name.lowercased().contains(q))
         }
-        switch nav.sort {
+        return Self.sortedRows(rows, by: nav.sort)
+    }
+
+    /// The four orders. Every tie falls back to Name (then id, so equal names keep one order from launch to launch).
+    static func sortedRows(_ rows: [LibraryRow], by sort: LibrarySort, now: Date = .now) -> [LibraryRow] {
+        func byName(_ a: LibraryRow, _ b: LibraryRow) -> Bool {
+            switch a.game.name.localizedStandardCompare(b.game.name) {
+            case .orderedAscending: true
+            case .orderedDescending: false
+            case .orderedSame: a.id < b.id
+            }
+        }
+        switch sort {
         case .name:
-            return rows.sorted { $0.game.name.localizedCaseInsensitiveCompare($1.game.name) == .orderedAscending }
+            return rows.sorted(by: byName)
         case .updated:
-            return rows.sorted { Self.updatedFirst($0.updatedKey, $1.updatedKey) }
+            // Unchanged from r053 (three groups); its last tie-break is the name.
+            return rows.sorted { Self.updatedFirst($0.updatedKey, $1.updatedKey, now: now) }
+        case .added:
+            return rows.sorted { $0.addedAt != $1.addedAt ? $0.addedAt > $1.addedAt : byName($0, $1) }
+        case .released:
+            // Newest first; a game with no date goes last.
+            return rows.sorted { a, b in
+                switch (a.game.releaseDate?.isoDay, b.game.releaseDate?.isoDay) {
+                case let (x?, y?) where x != y: return x > y
+                case (_?, nil): return true
+                case (nil, _?): return false
+                default: return byName(a, b)
+                }
+            }
         }
     }
 
