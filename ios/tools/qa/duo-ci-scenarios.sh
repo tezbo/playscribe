@@ -626,6 +626,17 @@ bug096-std|bug096-ax5) # bug-096 (#797): the sort choices in Tabletop open as a 
       sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096 "$z-$pn-menu"
     done
   fi ;;
+bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
+  ex="-UIPreferredContentSizeCategoryName $AX5"
+  launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
+  sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2
+  for i in 0 1 2 3; do
+    snap bug096b "ax5-tt-step$i"
+    echo "bug096b step$i: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Sorted by|librarySortItem' | cut -c1-110 | tr '\n' ';')"
+    sim-use swipe --from 300,900 --to 300,640 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  done
+  sim-use tap --id "librarySortItem-name" --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096b ax5-tt-picked
+  echo "bug096b after Name: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Sorted by' | cut -c1-110 | tr '\n' ';')" ;;
 sortsx) # #793 additions from Iris: one tile per sort (date line), the sort menu open with its checkmark, and the AX5 capsule in Book, light and dark.
   for r in sort/updated sort/added sort/released sort/name; do launch -qaRoute $r; sleep 2; snap sortsx "std-${r//\//-}-cp"; done
   launch -qaRoute library/playing; sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx std-menu-cp
