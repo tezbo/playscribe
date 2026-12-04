@@ -709,6 +709,17 @@ opened24) # v0.7.0-beta.1 gate: opened games across coverage states (same list a
   done
   for g in path-of-exile re4; do launch -qaRoute gamepage/$g -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap opened24 $g-ax5; done
   launch -qaRoute index-game/142391; sleep 6; snap opened24 index-142391-std ;;
+notes801-std|notes801-ax5) # #801 (notes alert copy): no-notes-update new and old, and the Settings notifications footer, in six poses.
+  ex=""; z=std; if [ "$s" = notes801-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; fi
+  for r in no-notes-update/dawnwalker no-notes-update/dawnwalker/old settings; do rn=${r//\//-}
+    for pz in "0:portrait:cp" "90:landscape-left:book" "180:landscape-left:ol" "90:portrait:tt" "180:portrait:op"; do IFS=: read -r ang ori pn <<<"$pz"
+      launch -qaRoute $r $ex; if [ "$ang" != 0 ]; then fold $ang $ori; fi; sleep 8
+      if [ $r = settings ]; then for i in 1 2 3 4 5 6 7 8; do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'one alert when' && break; sim-use swipe --from 300,800 --to 300,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done; fi
+      snap notes801 "$z-$rn-$pn"
+      echo "notes801 $z $rn $pn: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|No patch notes|one alert' | cut -c1-200 | tr '\n' ';')"
+    done
+    launch -qaRoute $r $ex -qaOrientation landscape; sleep 8; snap notes801 "$z-$rn-cl"
+  done ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
