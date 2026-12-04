@@ -697,6 +697,14 @@ struct LibraryShelf: View {
             }
             model.plusCardFocus = false
         }
+        // s-08: an inline Sort or Genre list opened (Tabletop): bring the buttons and their list to the top of the page, so the list is
+        // on screen and the page's edge fade is not the only hint that it goes on (Quinn, AX5 Tabletop).
+        .onChange(of: model.libraryListOpenTick) { _, _ in
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(200))
+                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("libraryListControls", anchor: .top) }
+            }
+        }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
         .task(id: poseKey) {
             // Only when the page was read in another pose: the first appearance, Back from a game and the QA routes keep the exact
@@ -912,7 +920,11 @@ struct LibraryListControls: View {
     /// "3 games", "1 game": the menu's subtitle under each genre (never in brackets after the title).
     static func gamesWord(_ n: Int) -> String { n == 1 ? "1 game" : "\(n) games" }
 
-    private func toggle(_ k: Kind) { withAnimation(.easeOut(duration: 0.15)) { openList = openList == k ? nil : k } }
+    private func toggle(_ k: Kind) {
+        let opening = openList != k
+        withAnimation(.easeOut(duration: 0.15)) { openList = opening ? k : nil }
+        if opening { model.libraryListOpenTick += 1 }
+    }
 
     private func choiceRow(_ title: String, subtitle: String? = nil, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
         Button {
@@ -979,6 +991,7 @@ struct LibraryListControls: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .namedFrame("libraryListControls")
+        .id("libraryListControls")
         // The genres of every library game, so the menu has its list (and a saved genre nobody has any more resets).
         .task { await model.loadLibraryGenres() }
     }

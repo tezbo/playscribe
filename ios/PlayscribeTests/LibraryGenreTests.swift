@@ -39,4 +39,17 @@ struct LibraryGenreTests {
         raw["genre"] = nil
         #expect(try JSONDecoder().decode(NavState.self, from: JSONSerialization.data(withJSONObject: raw)).genre == nil)
     }
+
+    @Test("A genre capsule on a game page leaves the game and opens the Library on Playing, status All, with that genre set")
+    func capsuleOpensLibrary() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "genre-\(UUID().uuidString).json"))
+        m.resetDemo()
+        let id = try #require(m.data.collection.first?.gameID)
+        m.openGame(id, chapter: .updates, releaseID: nil)
+        #expect(m.nav.gameID == id)
+        m.nav.filter = .owned
+        m.showLibrary(genre: "Adventure")
+        #expect(m.nav.gameID == nil && m.nav.tab == .library)
+        #expect(m.nav.genre == "Adventure" && m.nav.filter == .all && m.libraryTab == .playing)
+    }
 }
