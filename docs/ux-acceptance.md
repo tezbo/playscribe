@@ -413,6 +413,7 @@ Open becomes Book, and Open portrait becomes Tabletop, with nothing moving excep
   - The second option is **List**: today's rows (old B-1).
   - A "View" menu sits on the Library's rail under "+" (symbol `square.grid.2x2` or `list.bullet`, matching the current view). It holds View (Tiles / List), Sort (Recently updated on PS5 / Name) and Filter (All / Owned / Wishlist / Watching). The filter chips stay as a shortcut.
   - Acceptance: a first launch shows Tiles in every pose. Switching to List persists (D-13).
+- **D-12a Library sorts (s-07-library-sorts, spec design/library-sorts/spec.md).** The Library's order is chosen from one pull-down button directly above the tiles (the tiles' own header, in the B-12 order test as `libraryListControls`), never only an icon: "Sorted by: Recently updated" with the value in words. Four sorts, default Recently updated on PS5: Date added (newest first), Release date (newest first, unknown last), Name (A to Z). Every tie falls back to Name. The tile's date line follows the sort: "Added 3 Nov 2026" or "Released 14 Jan 2027"; the other two keep the update date. The rail's View menu keeps only Tiles or List. Upcoming has no menu: a plain label "Sorted by: Release date, soonest first". The genre half of the spec is s-08-library-genre-filter.
 - **D-13 Every display choice persists.** Each one is stored with `@AppStorage` (or the SwiftData settings model), survives relaunch, pose changes and updates, and is the same on both displays:
   - Library view, sort and filter (D-12);
   - reading side (D-10);
