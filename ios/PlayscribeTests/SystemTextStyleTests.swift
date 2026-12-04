@@ -21,10 +21,11 @@ struct SystemTextStyleTests {
         #expect(offenders.isEmpty, "system text styles instead of roles: \(offenders)")
     }
 
-    @Test func genresJoinWithComma() throws {
+    @Test func genresAreCapsulesNeverDotJoined() throws {
         let src = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Playscribe/UI/GameBookParts.swift"), encoding: .utf8)
         #expect(!src.contains("genres.joined(separator: \" \u{00B7} \")"))  // dot-ok: the banned join, never shown
-        #expect(src.contains("genres.joined(separator: \", \")"))
+        // s-08: every genre on a game page is a tappable capsule, in the page and in Tabletop's lower half.
+        #expect(src.contains("ForEach(genres, id: \\.self) { g in GenreLink(genre: g) }"))
     }
 }
