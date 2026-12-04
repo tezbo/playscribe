@@ -700,6 +700,15 @@ genre798e) # #798 ce1568b: Tabletop game page lower half at the TOP (capsules si
       echo "genre798e tt after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Genre|Sorted by' | cut -c1-140 | tr '\n' ';')"
     fi
   done ;;
+opened24) # v0.7.0-beta.1 gate: opened games across coverage states (same list as beta 8), Closed portrait std, AX5 for two; logs each page's first update row and any address or handle in the outline.
+  for g in overwatch madison-164243 drova-forsaken-kin-141490 gta5 re-village dragon-age-the-veilguard-30208 re4 roblox path-of-exile god-of-war-19560 the-last-of-us-part-i-204350 cyberpunk-2077 wolverine stray-110248 tunic-23733 dawnwalker; do
+    launch -qaRoute gamepage/$g; sleep 6; snap opened24 $g-std
+    U=$(sim-use ui --device "$UDID" 2>/dev/null)
+    echo "opened24 $g: $(echo "$U" | grep -E 'Out on PS5|Reported as|No patch notes|No PS5|Not planned|Announced|Checked' | cut -c1-130 | head -4 | tr '\n' ';')"
+    echo "opened24 $g addr: $(echo "$U" | grep -ciE 'https?://|www\.|\.com|@[a-z0-9_]+')"
+  done
+  for g in path-of-exile re4; do launch -qaRoute gamepage/$g -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap opened24 $g-ax5; done
+  launch -qaRoute index-game/142391; sleep 6; snap opened24 index-142391-std ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
