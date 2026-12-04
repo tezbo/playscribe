@@ -690,6 +690,16 @@ genre798d) # #798 follow-up: capsule tap by coordinates (label tap did not navig
     echo "genre798d book step$i: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by' | cut -c1-120 | tr '\n' ';')"
     sim-use swipe --from 400,1000 --to 400,500 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
   done ;;
+genre798e) # #798 ce1568b: Tabletop game page lower half at the TOP (capsules sit under the title), std and AX5, then a tap by id on the capsule.
+  for z in std ax5; do ex=""; [ $z = ax5 ] && ex="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute gamepage/dawnwalker $ex; fold 90 portrait; sleep 15
+    snap genre798e "$z-tt-page-top"
+    echo "genre798e $z tt: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|genreLink' | cut -c1-170 | tr '\n' ';')"
+    if [ $z = std ]; then
+      echo "genre798e tt tap by id: $(sim-use tap --id 'genreLink-Role-playing (RPG)' --device "$UDID" 2>&1 | head -1)"; sleep 4; snap genre798e std-tt-after-tap
+      echo "genre798e tt after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Genre|Sorted by' | cut -c1-140 | tr '\n' ';')"
+    fi
+  done ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
