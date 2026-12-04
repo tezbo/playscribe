@@ -81,7 +81,7 @@ struct LibrarySortsTests {
         #expect(LibraryListControls.opensInline(pose: .tabletop, size: .accessibility5))
         #expect(LibraryListControls.opensInline(pose: .tabletop, size: .accessibility3))
         #expect(!LibraryListControls.opensInline(pose: .tabletop, size: .large))
-        #expect(!LibraryListControls.opensInline(pose: .tabletop, size: .accessibility2))
+        #expect(!LibraryListControls.opensInline(pose: .tabletop, size: .xxxLarge))
         for pose in [Pose.closed, .flat, .book] {
             #expect(!LibraryListControls.opensInline(pose: pose, size: .accessibility5), "\(pose)")
         }
