@@ -569,6 +569,21 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
   sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
   launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
   launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
+bug095-std|bug095-ax5) # bug-095 (#794): nothing starts left of the screen edge in Open landscape and Open portrait: Upcoming, Playing, a game page, Settings. Logs the smallest x of any element.
+  if [ "$s" = bug095-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
+  minx() { sim-use ui --device "$UDID" 2>/dev/null | python3 -c 'import re,sys
+xs=[]
+for l in sys.stdin:
+    if "poseProbe" in l or "foldAudit" in l or "libraryDuo" in l or "qa-" in l: continue
+    m=re.findall(r"\((-?[0-9.]+),(-?[0-9.]+) ([0-9.]+)x([0-9.]+)\)\s*$", l.rstrip())
+    if m and float(m[0][2])>3: xs.append((float(m[0][0]), l.strip()[:70]))
+xs.sort(); print("min x", xs[0] if xs else None)'; }
+  for r in library/upcoming library/playing gamepage/dawnwalker settings; do
+    for pz in "180:landscape-left:ol" "180:portrait:op"; do IFS=: read -r ang ori pn <<<"$pz"
+      launch -qaRoute $r $ex; fold $ang $ori; sleep 3; snap bug095 "$z-${r//\//-}-$pn"
+      echo "bug095 $z $r $pn: $(minx)"
+    done
+  done ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
