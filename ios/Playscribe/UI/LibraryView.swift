@@ -1263,11 +1263,12 @@ struct TileCaption: View {
             if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else {
-            Text(state.text)
+            Text(typeSize.isAccessibilitySize ? LibraryShelf.sortLineForWrapping(state.text) : state.text)
                 .padding(.top, typeSize.isAccessibilitySize ? 4 : 0)
                 // Never scaled and never truncated: a date that does not fit one line wraps (the column is 84 pt or more, the
                 // caption is capped at AX3, so "22 Oct" fits one line at every size in practice).
-                .lineLimit(2)
+                // The Date added and Release date lines are longer ("Added 1 May 2027"), so at accessibility sizes they get four.
+                .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             }
@@ -1364,6 +1365,15 @@ extension AppModel {
         case .released: return releaseDate.map { "Released " + full($0) }
         case .updated, .name: return nil
         }
+    }
+
+    /// Accessibility sizes: "Added 1 May 2027" may break between the day and month and the year, but never loses the year to an
+    /// ellipsis in a narrow Book column (Iris, #793: "Added 1 May…"). Day and month stay together; the label and the year are free.
+    static func sortLineForWrapping(_ text: String) -> String {
+        guard text.hasPrefix("Added") || text.hasPrefix("Released") else { return text }
+        let words = text.replacingOccurrences(of: "\u{00A0}", with: " ").split(separator: " ").map(String.init)
+        guard words.count == 4 else { return text }
+        return "\(words[0]) \(words[1])\u{00A0}\(words[2]) \(words[3])"
     }
 
     /// "12 Oct" this year, "Jul 2025" before, joined by a no-break space so a caption never splits a date across lines at large
