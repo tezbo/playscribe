@@ -463,15 +463,15 @@ struct GameLinks: View {
     }
 }
 
-/// Tabletop: the genres line under the title (Iris, bug-tabletop-game-details-missing). Whole words, wraps, hidden with no genres.
+/// Tabletop: the genres under the title in the lower half (Iris, bug-tabletop-game-details-missing), as capsules that open the Library on that genre. Hidden with no genres.
 struct GameGenresLine: View {
     var game: CatalogGame
     var body: some View {
         let info = game.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
         let genres = info?.genres ?? game.igdbID.flatMap { UpcomingStore.shared.extras[$0] }?.genres ?? []
         if !genres.isEmpty {
-            Text(genres.joined(separator: ", ")).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            // s-08: the lower half is where controls live, so each genre is a tappable capsule here (the stage stays view only).
+            FlowLayout(spacing: 8) { ForEach(genres, id: \.self) { g in GenreLink(genre: g) } }
         }
     }
 }
