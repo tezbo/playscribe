@@ -827,9 +827,9 @@ struct LibraryListControls: View {
     @Environment(\.duo) private var duo
     @State private var listOpen = false
 
-    /// Tabletop at accessibility sizes: the lower half is about 537 pt and the four sort items need more than that as a system menu
-    /// (Name started at y 944 of 951 at AX5, bug-096), so the choices open as a list in the page, below the button, and the page scrolls.
-    static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop && size.isAccessibilitySize }
+    /// Tabletop, every size (Iris, genre pass): the lower half is about 537 pt and the sort items need more than that as a system menu at
+    /// AX5 (Name started at y 944 of 951, bug-096), so one way to open in this pose: the choices as a list in the page, below the button.
+    static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop }
 
     private var label: some View {
         // Whole words at every size: wraps, never truncates.
