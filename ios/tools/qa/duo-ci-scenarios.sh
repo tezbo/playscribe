@@ -611,6 +611,21 @@ sortsz2) # #793 (1ee2fcf): AX5 tile date lines in sort/added and sort/released, 
       sim-use swipe --from $a --to $b --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsz2 "ax5-${r//\//-}-$pn-scrolled2"
     done
   done ;;
+bug096-std|bug096-ax5) # bug-096 (#797): the sort choices in Tabletop open as a list in the page below the division (every row y > 414, Name reachable by scroll); Book and Open keep the system menu.
+  ex=""; z=std; if [ "$s" = bug096-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; fi
+  launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3; snap bug096 "$z-tt-closed"
+  sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096 "$z-tt-list"
+  echo "bug096 $z tt list: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Recently|Date added|Release date|Button +"Name"' | cut -c1-140 | tr '\n' ';')"
+  sim-use swipe --from 300,800 --to 300,350 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096 "$z-tt-list-scrolled"
+  echo "bug096 $z tt scrolled: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Recently|Date added|Release date|Button +"Name"' | cut -c1-140 | tr '\n' ';')"
+  sim-use tap --label "Name" --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096 "$z-tt-picked-name"
+  echo "bug096 $z tt after Name: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Sorted by' | cut -c1-140 | tr '\n' ';')"
+  if [ $z = ax5 ]; then
+    for pz in "90:landscape-left:book" "180:landscape-left:ol"; do IFS=: read -r ang ori pn <<<"$pz"
+      launch -qaRoute library/playing $ex; fold $ang $ori; sleep 3
+      sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096 "$z-$pn-menu"
+    done
+  fi ;;
 sortsx) # #793 additions from Iris: one tile per sort (date line), the sort menu open with its checkmark, and the AX5 capsule in Book, light and dark.
   for r in sort/updated sort/added sort/released sort/name; do launch -qaRoute $r; sleep 2; snap sortsx "std-${r//\//-}-cp"; done
   launch -qaRoute library/playing; sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx std-menu-cp
