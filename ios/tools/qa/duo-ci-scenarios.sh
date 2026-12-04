@@ -642,6 +642,17 @@ genre798) # #798 (s-08 genre filter): Closed portrait with a genre, Book AX5 sor
   echo "genre798 page: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Shows your' | cut -c1-140 | tr '\n' ';')"
   sim-use tap --label "Shows your" --device "$UDID" >/dev/null 2>&1; sleep 4; snap genre798 std-cp-after-capsule
   echo "genre798 after capsule: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|Playing' | cut -c1-140 | tr '\n' ';')" ;;
+genre798b) # #798 extras for Iris: dark Closed portrait with a genre, game-page capsule row at AX5 and in Tabletop, empty state attempt (a genre no game has).
+  G="Role-playing+(RPG)"
+  xcrun simctl ui "$UDID" appearance dark
+  launch -qaRoute genre/$G; sleep 10; snap genre798b dark-cp-rpg
+  xcrun simctl ui "$UDID" appearance light
+  launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sleep 12; snap genre798b ax5-cp-gamepage
+  echo "genre798b ax5 page: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Shows your' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute gamepage/dawnwalker; fold 90 portrait; sleep 12; snap genre798b std-tt-gamepage
+  echo "genre798b tt page: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Shows your' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute genre/Zzz+Nothing; sleep 4; snap genre798b std-cp-nogenre
+  echo "genre798b nogenre: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|No .* games|Show all' | cut -c1-140 | tr '\n' ';')" ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
