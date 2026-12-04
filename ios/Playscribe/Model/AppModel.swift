@@ -107,6 +107,8 @@ struct NavState: Codable, Hashable {
     var anchors: [String: String] = [:]
     var filter: LibraryFilter = .all
     var sort: LibrarySort = .updated
+    /// s-08-library-genre-filter: the one genre narrowing the Library (nil: All genres). Optional so older saved state decodes.
+    var genre: String?
     var lastGameID: String?
     var noteDraft: [String: String] = [:]
     /// D-2: the release the Page shows, per game. Optional so older saved state still decodes.
@@ -701,10 +703,68 @@ final class AppModel {
 
     func shownRows() -> [LibraryRow] {
         let q = libraryQuery.trimmingCharacters(in: .whitespaces).lowercased()
+        let genre = activeGenre
         let rows = libraryRows.filter { r in
             (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || r.game.name.lowercased().contains(q))
+                && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
         return Self.sortedRows(rows, by: nav.sort)
+    }
+
+    // MARK: - Genre filter (s-08-library-genre-filter, design/library-sorts/spec.md)
+
+    /// A game's genres: its info page's, else the Upcoming feed's. Empty until that data has loaded.
+    static func genres(of game: CatalogGame) -> [String] {
+        guard let n = game.igdbID else { return [] }
+        return GameInfoStore.shared.basics[n]?.genres ?? UpcomingStore.shared.extras[n]?.genres ?? []
+    }
+
+    /// The genres in the current view (the status chip applied, the search text not), A to Z, each with its game count.
+    /// "All genres" is the menu's own first item and is not in this list.
+    static func genreCounts(_ rows: [LibraryRow], genresOf: (CatalogGame) -> [String] = { genres(of: $0) }) -> [(genre: String, count: Int)] {
+        var counts: [String: Int] = [:]
+        for r in rows { for g in Set(genresOf(r.game)) { counts[g, default: 0] += 1 } }
+        return counts.map { (genre: $0.key, count: $0.value) }
+            .sorted { $0.genre.localizedStandardCompare($1.genre) == .orderedAscending }
+    }
+
+    func genreCountsInView() -> [(genre: String, count: Int)] {
+        Self.genreCounts(libraryRows.filter { nav.filter.status == nil || $0.status == nav.filter.status })
+    }
+
+    /// True once every library game's genre data is here, so "no game has this genre" can be told from "not loaded yet".
+    var genreDataReady: Bool {
+        libraryRows.allSatisfy { r in
+            guard let n = r.game.igdbID else { return true }
+            return GameInfoStore.shared.basics[n] != nil || UpcomingStore.shared.extras[n] != nil
+        }
+    }
+
+    /// The genre in force: the chosen one, unless the data has loaded and no game in the library has it any more (it then
+    /// reads as All genres, and `resetGenreIfGone` clears the saved choice).
+    var activeGenre: String? {
+        guard let g = nav.genre else { return nil }
+        if genreDataReady && !libraryRows.contains(where: { Self.genres(of: $0.game).contains(g) }) { return nil }
+        return g
+    }
+
+    func resetGenreIfGone() { if nav.genre != nil && activeGenre == nil { nav.genre = nil } }
+
+    /// Library tab ready: loads the info shard of every library game, so the genre menu has its genres.
+    func loadLibraryGenres() async {
+        for n in Set(libraryRows.compactMap(\.game.igdbID)) where GameInfoStore.shared.basics[n] == nil {
+            await GameInfoStore.shared.load(igdbID: n)
+        }
+        resetGenreIfGone()
+    }
+
+    /// A game page's genre link: the Library on Playing with this genre and the status chip on All (spec).
+    func showLibrary(genre: String) {
+        nav.filter = .all
+        nav.genre = genre
+        libraryQuery = ""
+        libraryTab = .playing
+        showLibrary()
     }
 
     /// The four orders. Every tie falls back to Name (then id, so equal names keep one order from launch to launch).
@@ -1124,6 +1184,9 @@ final class AppModel {
     var plusCardForced = false
     /// bug-079: set by a PS Plus notification tap; the Library scrolls the PS Plus card to its top, then clears it.
     var plusCardFocus = false
+    /// Tabletop's Sort and Genre lists open inline; each opening bumps this and the Library scrolls the controls to the top so the
+    /// list shows whole (AX5: the lower half is shorter than the controls and the list together).
+    var libraryListOpenTick = 0
 
     /// N-6 (0.5.6, Card D): a notification or link opens the update page itself. Back goes to the game's What's new, then
     /// the Library, whatever tab was showing.
@@ -1276,6 +1339,14 @@ final class AppModel {
         case "sort" where parts.count == 1:
             resetDemo()
             if let sort = LibrarySort(rawValue: parts[0]) { nav.sort = sort }
+            showLibrary()
+        // QA (INTERNAL, s-08-library-genre-filter): "genre/<genre>[/<sort>]" is the demo Library with that genre chosen ("+" stands
+        // for a space: Role-playing+(RPG)) and optionally a sort. With no genre data loaded (no network) the list is empty, which is
+        // the empty state: "No <genre> games in All" and Show all genres.
+        case "genre" where !parts.isEmpty:
+            resetDemo()
+            nav.genre = parts[0].replacingOccurrences(of: "+", with: " ")
+            if parts.count > 1, let sort = LibrarySort(rawValue: parts[1]) { nav.sort = sort }
             showLibrary()
         case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the

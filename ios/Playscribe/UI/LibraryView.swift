@@ -489,8 +489,14 @@ struct LibraryShelf: View {
                 }
                 if rows.isEmpty {
                     VStack(spacing: 12) {
+                        if let g = model.activeGenre {
+                            // s-08: "No Racing games in Owned" and the way back, never a blank list.
+                            Text("No \(g) games in \(model.nav.filter.label)").font(PlayscribeFont.headline).multilineTextAlignment(.center)
+                            Button("Show all genres") { model.nav.genre = nil }.hitTarget()
+                        } else {
                         Text("No \(model.nav.filter == .all ? "" : model.nav.filter.label.lowercased() + " ")games").font(PlayscribeFont.headline)
                         Button("Show all") { model.nav.filter = .all; model.libraryQuery = "" }.hitTarget()
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 40)
@@ -691,6 +697,14 @@ struct LibraryShelf: View {
             }
             model.plusCardFocus = false
         }
+        // s-08: an inline Sort or Genre list opened (Tabletop): bring the buttons and their list to the top of the page, so the list is
+        // on screen and the page's edge fade is not the only hint that it goes on (Quinn, AX5 Tabletop).
+        .onChange(of: model.libraryListOpenTick) { _, _ in
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(200))
+                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("libraryListControls", anchor: .top) }
+            }
+        }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
         .task(id: poseKey) {
             // Only when the page was read in another pose: the first appearance, Back from a game and the QA routes keep the exact
@@ -825,82 +839,161 @@ struct LibraryListControls: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.duo) private var duo
-    @State private var listOpen = false
+
+    private enum Kind { case sort, genre }
+    /// Tabletop only: which list is open under the buttons (one at a time).
+    @State private var openList: Kind?
 
     /// Tabletop, every size (Iris, genre pass): the lower half is about 537 pt and the sort items need more than that as a system menu at
-    /// AX5 (Name started at y 944 of 951, bug-096), so one way to open in this pose: the choices as a list in the page, below the button.
+    /// AX5 (Name started at y 944 of 951, bug-096), so one way to open in this pose: the choices as a list in the page, below the buttons.
     static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop }
+    private var inline: Bool { Self.opensInline(pose: duo.pose, size: typeSize) }
 
-    private var label: some View {
+    private func label(_ lead: String, _ value: String, selected: Bool = false, oneLine: Bool) -> some View {
         // Whole words at every size: wraps, never truncates.
-        Text("\(Text("Sorted by: ").foregroundStyle(PlayscribeRole.textSecondary))\(Text(model.nav.sort.value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
+        Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
             .font(PlayscribeFont.subheadline)
             .foregroundStyle(PlayscribeRole.action)
             .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
+            // `oneLine`: the side-by-side try, which asks for the whole line so ViewThatFits can tell when it does not fit.
+            .fixedSize(horizontal: oneLine, vertical: true)
             .padding(.horizontal, 14)
             .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
-            .frame(minHeight: 44)
-            .background(PlayscribeRole.chipFill, in: Capsule())
+            .frame(maxWidth: oneLine ? nil : .infinity, minHeight: 44, alignment: .leading)
+            .modifier(SelectableChipGround(on: selected))
     }
 
-    var body: some View {
+    private var genres: [(genre: String, count: Int)] { model.genreCountsInView() }
+    /// The Genre button shows when there are genres to choose, or one is chosen (so a filtered Library always says so).
+    private var showsGenre: Bool { model.activeGenre != nil || !genres.isEmpty }
+
+    @ViewBuilder private func sortButton(oneLine: Bool) -> some View {
         @Bindable var model = model
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 12) {
-                if Self.opensInline(pose: duo.pose, size: typeSize) {
-                    Button { withAnimation(.easeOut(duration: 0.15)) { listOpen.toggle() } } label: { label }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Sorted by")
-                        .accessibilityValue(model.nav.sort.label)
-                        .accessibilityHint(listOpen ? "Closes the list" : "Opens the list")
-                        .accessibilityIdentifier("librarySortMenu")
-                        .tappableFrame()
-                } else {
-                    Menu {
-                        Picker("", selection: $model.data.nav.sort) {
-                            ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
+        Group {
+            if inline {
+                Button { toggle(.sort) } label: { label("Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(openList == .sort ? "Closes the list" : "Opens the list")
+            } else {
+                Menu {
+                    Picker("", selection: $model.data.nav.sort) {
+                        ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } label: { label("Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+            }
+        }
+        .accessibilityLabel("Sorted by")
+        .accessibilityValue(model.nav.sort.label)
+        .accessibilityIdentifier("librarySortMenu")
+        .tappableFrame()
+    }
+
+    @ViewBuilder private func genreButton(oneLine: Bool) -> some View {
+        let active = model.activeGenre
+        Group {
+            if inline {
+                Button { toggle(.genre) } label: { label("Genre: ", active ?? "All", selected: active != nil, oneLine: oneLine) }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(openList == .genre ? "Closes the list" : "Opens the list")
+            } else {
+                Menu {
+                    Button { model.nav.genre = nil } label: {
+                        if active == nil { Label("All genres", systemImage: "checkmark") } else { Text("All genres") }
+                    }
+                    ForEach(genres, id: \.genre) { g in
+                        Button { model.nav.genre = g.genre } label: {
+                            if active == g.genre { Label(g.genre, systemImage: "checkmark") } else { Text(g.genre) }
+                            Text(Self.gamesWord(g.count))
                         }
-                        .pickerStyle(.inline)
-                        .labelsHidden()
-                    } label: { label }
-                    .accessibilityLabel("Sorted by")
-                    .accessibilityValue(model.nav.sort.label)
-                    .accessibilityIdentifier("librarySortMenu")
-                    .tappableFrame()
+                    }
+                } label: { label("Genre: ", active ?? "All", selected: active != nil, oneLine: oneLine) }
+            }
+        }
+        .accessibilityLabel("Genre")
+        .accessibilityValue(active ?? "All genres")
+        .accessibilityIdentifier("libraryGenreMenu")
+        .tappableFrame()
+    }
+
+    /// "3 games", "1 game": the menu's subtitle under each genre (never in brackets after the title).
+    static func gamesWord(_ n: Int) -> String { n == 1 ? "1 game" : "\(n) games" }
+
+    private func toggle(_ k: Kind) {
+        let opening = openList != k
+        withAnimation(.easeOut(duration: 0.15)) { openList = opening ? k : nil }
+        if opening { model.libraryListOpenTick += 1 }
+    }
+
+    private func choiceRow(_ title: String, subtitle: String? = nil, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            withAnimation(.easeOut(duration: 0.15)) { openList = nil }
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: "checkmark").opacity(selected ? 1 : 0).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                    if let subtitle { Text(subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
                 }
                 Spacer(minLength: 0)
             }
-            if listOpen && Self.opensInline(pose: duo.pose, size: typeSize) {
-                VStack(alignment: .leading, spacing: 0) {
+            .font(PlayscribeFont.subheadline.weight(selected ? .semibold : .regular))
+            .foregroundStyle(selected ? PlayscribeRole.action : PlayscribeRole.textPrimary)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityLabel(subtitle.map { "\(title), \($0)" } ?? title)
+        .accessibilityIdentifier(id)
+        .tappableFrame()
+    }
+
+    @ViewBuilder private var inlineList: some View {
+        if inline, let open = openList {
+            VStack(alignment: .leading, spacing: 0) {
+                switch open {
+                case .sort:
                     ForEach(LibrarySort.allCases) { sort in
-                        Button {
-                            model.data.nav.sort = sort
-                            withAnimation(.easeOut(duration: 0.15)) { listOpen = false }
-                        } label: {
-                            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                Image(systemName: "checkmark").opacity(model.nav.sort == sort ? 1 : 0).accessibilityHidden(true)
-                                Text(sort.label).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
-                                Spacer(minLength: 0)
-                            }
-                            .font(PlayscribeFont.subheadline.weight(model.nav.sort == sort ? .semibold : .regular))
-                            .foregroundStyle(model.nav.sort == sort ? PlayscribeRole.action : PlayscribeRole.textPrimary)
-                            .padding(.vertical, 10)
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(model.nav.sort == sort ? .isSelected : [])
-                        .accessibilityIdentifier("librarySortItem-\(sort.rawValue)")
-                        .tappableFrame()
+                        choiceRow(sort.label, selected: model.nav.sort == sort, id: "librarySortItem-\(sort.rawValue)") { model.data.nav.sort = sort }
+                    }
+                case .genre:
+                    choiceRow("All genres", selected: model.activeGenre == nil, id: "libraryGenreItem-all") { model.nav.genre = nil }
+                    ForEach(genres, id: \.genre) { g in
+                        choiceRow(g.genre, subtitle: Self.gamesWord(g.count), selected: model.activeGenre == g.genre, id: "libraryGenreItem-\(g.genre)") { model.nav.genre = g.genre }
                     }
                 }
-                .padding(.horizontal, 14)
-                .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
+            .padding(.horizontal, 14)
+            .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            // One line when both fit whole; stacked, each full width, Sort first, when they do not (AX sizes: never truncated,
+            // never a sideways scroller).
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    sortButton(oneLine: true)
+                    if showsGenre { genreButton(oneLine: true) }
+                    Spacer(minLength: 0)
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    sortButton(oneLine: false)
+                    if showsGenre { genreButton(oneLine: false) }
+                }
+            }
+            inlineList
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .namedFrame("libraryListControls")
+        .id("libraryListControls")
+        // The genres of every library game, so the menu has its list (and a saved genre nobody has any more resets).
+        .task { await model.loadLibraryGenres() }
     }
 }
 
