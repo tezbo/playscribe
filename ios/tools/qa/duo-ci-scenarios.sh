@@ -673,6 +673,8 @@ genre798d) # #798 follow-up: capsule tap by coordinates (label tap did not navig
   for i in 1 2 3 4 5 6; do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Shows your' && break; sim-use swipe --from 300,800 --to 300,350 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done
   L=$(sim-use ui --device "$UDID" 2>/dev/null | grep -F '#genreLink-Role-playing' | head -1); echo "genre798d capsule: $L"
   XY=$(echo "$L" | python3 -c 'import re,sys;m=re.search(r"\((\d+),(\d+) (\d+)x(\d+)\)",sys.stdin.read());print(f"{int(m[1])+int(m[3])//2},{int(m[2])+int(m[4])//2}" if m else "")')
+  echo "genre798d tap by id: $(sim-use tap --id 'genreLink-Role-playing (RPG)' --device "$UDID" 2>&1 | head -1)"; sleep 4; snap genre798d std-cp-after-capsule-tap-id
+  echo "genre798d after id tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|genreLink' | cut -c1-140 | tr '\n' ';')"
   echo "genre798d tap at $XY"; [ -n "$XY" ] && sim-use tap -x ${XY%,*} -y ${XY#*,} --device "$UDID" >/dev/null 2>&1; sleep 4; snap genre798d std-cp-after-capsule-tap
   echo "genre798d after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|Library' | cut -c1-140 | tr '\n' ';')"
   launch -qaRoute genre/Role-playing+\(RPG\)/added -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 12
