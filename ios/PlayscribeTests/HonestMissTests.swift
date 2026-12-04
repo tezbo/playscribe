@@ -55,7 +55,7 @@ struct HonestMissTests {
         let fresh = release("a", "Update 1.2", .ps5, daysAgo: 1, notes: false)
         let aged = release("a", "Update 1.2", .ps5, daysAgo: 4, notes: false)
         let withNotes = release("a", "Update 1.2", .ps5, daysAgo: 1, notes: true)
-        #expect(HonestMiss.pageLine(fresh) == "No patch notes yet. We check for them on every update check.")
+        #expect(HonestMiss.pageLine(fresh) == "No patch notes yet. Playscribe looks for them every time it checks for updates.")
         #expect(HonestMiss.pageLine(aged) == HonestMiss.pageNoNotes)
         #expect(!HonestMiss.notesOnTheWay(withNotes))
         #expect(!HonestMiss.notesOnTheWay(release("p", "Patch 9", .pc, daysAgo: 1, notes: false)))
