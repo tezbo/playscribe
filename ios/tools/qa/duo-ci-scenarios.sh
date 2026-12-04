@@ -594,6 +594,16 @@ sorts-std|sorts-ax5|sorts-dark) # s-07-library-sorts (#793): the "Sorted by" but
     done
   fi
   xcrun simctl ui "$UDID" appearance light ;;
+sortsx) # #793 additions from Iris: one tile per sort (date line), the sort menu open with its checkmark, and the AX5 capsule in Book, light and dark.
+  for r in sort/updated sort/added sort/released sort/name; do launch -qaRoute $r; sleep 2; snap sortsx "std-${r//\//-}-cp"; done
+  launch -qaRoute library/playing; sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx std-menu-cp
+  echo "sortsx menu cp: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'Recently|Date added|Release|Name|checkmark' | cut -c1-120 | tr '\n' ';')"
+  for ap in light dark; do
+    xcrun simctl ui "$UDID" appearance $ap
+    launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 3; snap sortsx "ax5-$ap-book"
+    sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx "ax5-$ap-book-menu"
+  done
+  xcrun simctl ui "$UDID" appearance light ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
