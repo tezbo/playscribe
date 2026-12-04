@@ -1272,6 +1272,11 @@ final class AppModel {
             qaLaunchOnly = true
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         case "plus-demo": resetDemo(); PlusStore.shared.qaShowDemoMonth()
+        // QA (INTERNAL, s-07-library-sorts): "sort/<updated|added|released|name>" is the demo Library with that sort active.
+        case "sort" where parts.count == 1:
+            resetDemo()
+            if let sort = LibrarySort(rawValue: parts[0]) { nav.sort = sort }
+            showLibrary()
         case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the
         // 6 s Undo toast shows. The long-press menu and the yellow Wishlist disc show on the demo library as is.
