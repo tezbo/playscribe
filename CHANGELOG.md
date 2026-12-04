@@ -3,6 +3,24 @@
 Playscribe follows semantic versioning. Each `## x.y.z` section becomes that build's "What to Test" in TestFlight,
 so write it for testers. Release steps are in docs/release.md.
 
+## 0.7.0 candidate
+
+Playscribe 0.7 starts with finding your games faster. The Library can now be sorted four ways, and the sort in use is always shown in words. This beta also fixes issues found in 0.6.0. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+
+Your Duo checks for 0.7.0 beta 1
+1. In the Library, tap "Sorted by: Recently updated" and pick Date added, then Release date, then Name. The list reorders each time, the button shows the new choice, and each tile’s date line matches it (such as "Added 3 Nov 2026").
+2. Pick a sort, close the app fully and open it again. The same sort is still on.
+3. Tabletop, at your usual text size and at the largest: open the sort choices. They open as a list in the lower half, every choice fully on screen, nothing above the fold.
+4. Open Upcoming with the Duo fully open, upright and sideways. The title and its "Sorted by: Release date, soonest first" line show in full, not cut off at the left.
+5. Add a game you haven’t added before. The top of the Library says "Looking for PS5 updates…", then shows its newest update, never "No patch notes yet" when its page has notes.
+6. Open a game, then unfold the Duo. The "Press and hold a game" tip never appears over the notes.
+7. Open five games you play. Each lands on its newest update with what changed, or says plainly that no notes were found yet. No notes show a web address or a social handle.
+
+Optional, if you have a minute
+8. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
+
+Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
+
 ## 0.6.0
 
 Playscribe 0.6 is about one question: what changed in my game? Of the 280 most popular PS5 games that are out, 171 now show their newest PS5 update with its notes. The rest show the latest PS5 update we have, or say plainly that no PS5 notes were found yet, instead of a blank page or a PC patch. Notes no longer show stray formatting codes, and words that were missing from some notes are back. Beta 8 also fixes issues found in beta 7. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
