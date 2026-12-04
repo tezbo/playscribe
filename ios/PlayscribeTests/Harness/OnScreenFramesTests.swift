@@ -26,8 +26,12 @@ struct OnScreenFramesTests {
         return m
     }
 
-    @Test(arguments: poses, sizes, pages)
-    func noFrameLeavesTheScreen(_ id: String, _ size: UIContentSizeCategory, _ page: String) async throws {
+    @Test(arguments: poses, sizes)
+    func noFrameLeavesTheScreen(_ id: String, _ size: UIContentSizeCategory) async throws {
+        for page in Self.pages { try await check(id, size, page) }
+    }
+
+    private func check(_ id: String, _ size: UIContentSizeCategory, _ page: String) async throws {
         let p = HarnessPose.named(id)
         let r = try #require(await FoldHost.render(p, type: size, model: prepare(page)), "\(id): a window scene to host in")
         defer { FoldHost.dispose(r) }
