@@ -626,6 +626,22 @@ bug096-std|bug096-ax5) # bug-096 (#797): the sort choices in Tabletop open as a 
       sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap bug096 "$z-$pn-menu"
     done
   fi ;;
+genre798) # #798 (s-08 genre filter): Closed portrait with a genre, Book AX5 sort Date added + RPG, Tabletop with the Genre list open, the game-page genre capsule. Needs the live feed for genre data.
+  G="Role-playing+(RPG)"
+  launch -qaRoute genre/$G; sleep 10; snap genre798 std-cp-rpg
+  echo "genre798 cp: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|No .* games|Show all' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute genre/$G/added -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 12; snap genre798 ax5-book-rpg-added
+  echo "genre798 book: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|No .* games|Show all' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute genre/$G; fold 90 portrait; sleep 12; snap genre798 std-tt-rpg
+  sim-use tap --label "Genre" --device "$UDID" >/dev/null 2>&1; sleep 2; snap genre798 std-tt-genre-list
+  echo "genre798 tt list: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|All genres|Genre|Role|Action|Adventure' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute genre/$G -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 12
+  sim-use tap --label "Genre" --device "$UDID" >/dev/null 2>&1; sleep 2; snap genre798 ax5-tt-genre-list
+  echo "genre798 ax5 tt list: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|All genres|Genre|Role' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute gamepage/dawnwalker; sleep 12; snap genre798 std-cp-gamepage
+  echo "genre798 page: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Shows your' | cut -c1-140 | tr '\n' ';')"
+  sim-use tap --label "Shows your" --device "$UDID" >/dev/null 2>&1; sleep 4; snap genre798 std-cp-after-capsule
+  echo "genre798 after capsule: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|Playing' | cut -c1-140 | tr '\n' ';')" ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
