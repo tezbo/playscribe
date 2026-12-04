@@ -668,6 +668,26 @@ genre798c) # #798: the game-page genre capsules sit in the About section below t
       echo "genre798c after tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by' | cut -c1-140 | tr '\n' ';')"
     fi
   done ;;
+genre798d) # #798 follow-up: capsule tap by coordinates (label tap did not navigate), AX5 Tabletop Genre list scrolled, Book AX5 left column scrolled to the Genre control.
+  launch -qaRoute gamepage/dawnwalker; sleep 10
+  for i in 1 2 3 4 5 6; do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Shows your' && break; sim-use swipe --from 300,800 --to 300,350 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done
+  L=$(sim-use ui --device "$UDID" 2>/dev/null | grep -F '#genreLink-Role-playing' | head -1); echo "genre798d capsule: $L"
+  XY=$(echo "$L" | python3 -c 'import re,sys;m=re.search(r"\((\d+),(\d+) (\d+)x(\d+)\)",sys.stdin.read());print(f"{int(m[1])+int(m[3])//2},{int(m[2])+int(m[4])//2}" if m else "")')
+  echo "genre798d tap at $XY"; [ -n "$XY" ] && sim-use tap --coords "$XY" --device "$UDID" >/dev/null 2>&1; sleep 4; snap genre798d std-cp-after-capsule-tap
+  echo "genre798d after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by|Library' | cut -c1-140 | tr '\n' ';')"
+  launch -qaRoute genre/Role-playing+\(RPG\)/added -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 12
+  sim-use tap --label "Genre" --device "$UDID" >/dev/null 2>&1; sleep 2
+  for i in 0 1 2 3; do
+    snap genre798d "ax5-tt-list-step$i"
+    echo "genre798d ax5 tt step$i: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|All genres|Adventure|Hack|Role' | cut -c1-120 | tr '\n' ';')"
+    sim-use swipe --from 300,900 --to 300,640 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  done
+  launch -qaRoute genre/Role-playing+\(RPG\)/added -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 12
+  for i in 0 1 2; do
+    snap genre798d "ax5-book-left-step$i"
+    echo "genre798d book step$i: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by' | cut -c1-120 | tr '\n' ';')"
+    sim-use swipe --from 400,1000 --to 400,500 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+  done ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
