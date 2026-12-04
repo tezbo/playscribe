@@ -135,19 +135,19 @@ A later confirmation does not push again.
 
 ### Notes arrived push (s-notes-arrived)
 
-Sent once per release, when notes first appear for a release whose PS5 row already went live and pushed. It is a second, separate alert: the release push says the update is out, this one says its notes are in. Same 72-hour guard as the release push, to followers whose `notify` allows it, and never for a release the player has no row for.
+Sent once per release, when notes first appear for a release whose PS5 row already went live and pushed. It is a second, separate alert: the release push says the update is out, this one says its patch notes were added. Same 72-hour guard as the release push, to followers whose `notify` allows it, and never for a release the player has no row for.
 
 ```json
 {
   "aps": {
-    "alert": { "title": "The Blood of Dawnwalker: notes are in", "body": "Update 1.1: Added photo mode" },
+    "alert": { "title": "The Blood of Dawnwalker: patch notes added", "body": "Update 1.1: Added photo mode" },
     "sound": "default", "thread-id": "dawnwalker", "interruption-level": "active", "relevance-score": 1
   },
   "gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "notes-arrived", "verification": "official"
 }
 ```
 
-- Same `gameId` and `releaseId` as the release push, plus `kind: "notes-arrived"`. Title is `<Game>: notes are in`; body is `<display name>: <headline>` with the headline rule of the digest alert (60 characters at a word boundary). No counts and no `digest` object. Sound is the release push's (`default`); inside a device's quiet hours the same delivery path sends it passive and silent, and outside them it is a full alert.
+- Same `gameId` and `releaseId` as the release push, plus `kind: "notes-arrived"`. Title is `<Game>: patch notes added`; body is `<display name>: <headline>` with the headline rule of the digest alert (60 characters at a word boundary). No counts and no `digest` object. Sound is the release push's (`default`); inside a device's quiet hours the same delivery path sends it passive and silent, and outside them it is a full alert.
 - `apns-collapse-id` is `<releaseId>#notes` (the release id cut to 58 bytes first, so the 64-byte cap never drops the suffix), so it never replaces the release push, and a second send for the same release replaces itself. The app never sees it.
 - The app routes it like any release alert (N-6): the update page, in whatever pose. Foreground (N-7): no banner; the pill reads "Patch notes added: <Game> <display name>" and the history is refreshed. It never marks a release unread, so the badge (N-8) is unchanged: an unread release was already counted when it went live, and a read one stays read.
 - Sample for the simulator: `xcrun simctl push booted co.codeconnectors.playscribe ios/tools/qa/notes-arrived.apns`.
