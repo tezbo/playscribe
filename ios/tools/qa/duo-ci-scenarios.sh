@@ -602,6 +602,15 @@ sortsz) # #793 head 8172d47 (Iris): AX5 tile date lines in sort/added and sort/r
       echo "sortsz $r $pn: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '…|\.\.\.' | cut -c1-110 | head -5 | tr '\n' ';')"
     done
   done ;;
+sortsz2) # #793 (1ee2fcf): AX5 tile date lines in sort/added and sort/released, scrolled to the tiles; Closed portrait first (so the device is upright), then Book.
+  for pz in "0:portrait:cp:230,700:230,250" "90:landscape-left:book:680,600:680,200"; do IFS=: read -r ang ori pn a b <<<"$pz"
+    for r in sort/added sort/released; do
+      launch -qaRoute $r -UIPreferredContentSizeCategoryName $AX5
+      if [ "$ang" != 0 ]; then fold $ang $ori; fi; sleep 3; snap sortsz2 "ax5-${r//\//-}-$pn-top"
+      sim-use swipe --from $a --to $b --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsz2 "ax5-${r//\//-}-$pn-scrolled"
+      sim-use swipe --from $a --to $b --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsz2 "ax5-${r//\//-}-$pn-scrolled2"
+    done
+  done ;;
 sortsx) # #793 additions from Iris: one tile per sort (date line), the sort menu open with its checkmark, and the AX5 capsule in Book, light and dark.
   for r in sort/updated sort/added sort/released sort/name; do launch -qaRoute $r; sleep 2; snap sortsx "std-${r//\//-}-cp"; done
   launch -qaRoute library/playing; sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx std-menu-cp
