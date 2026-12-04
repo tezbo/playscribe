@@ -653,6 +653,21 @@ genre798b) # #798 extras for Iris: dark Closed portrait with a genre, game-page 
   echo "genre798b tt page: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Shows your' | cut -c1-140 | tr '\n' ';')"
   launch -qaRoute genre/Zzz+Nothing; sleep 4; snap genre798b std-cp-nogenre
   echo "genre798b nogenre: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|No .* games|Show all' | cut -c1-140 | tr '\n' ';')" ;;
+genre798c) # #798: the game-page genre capsules sit in the About section below the fold; scroll to them (cp std, cp AX5, Tabletop), shoot, tap one.
+  for cfg in "std:cp:0:portrait:300,800:300,350" "ax5:cp:0:portrait:230,700:230,250" "std:tt:90:portrait:300,880:300,600"; do IFS=: read -r z pn ang ori a b <<<"$cfg"
+    ex=""; [ $z = ax5 ] && ex="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute gamepage/dawnwalker $ex; if [ "$ang" != 0 ]; then fold $ang $ori; fi; sleep 10
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+      if sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Shows your'; then break; fi
+      sim-use swipe --from $a --to $b --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
+    done
+    snap genre798c "$z-$pn-capsules"
+    echo "genre798c $z $pn after $i swipes: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Shows your' | cut -c1-150 | tr '\n' ';')"
+    if [ $z = std ] && [ $pn = cp ]; then
+      sim-use tap --label "Shows your" --device "$UDID" >/dev/null 2>&1; sleep 4; snap genre798c std-cp-after-tap
+      echo "genre798c after tap: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Genre|Sorted by' | cut -c1-140 | tr '\n' ';')"
+    fi
+  done ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
