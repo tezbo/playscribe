@@ -106,7 +106,7 @@ struct LibrarySortsTests {
         let controls = try #require(src.range(of: "struct LibraryListControls"))
         let menuSrc = String(src[menu.lowerBound..<controls.lowerBound])
         #expect(!menuSrc.contains("\"Sort by\"") && !menuSrc.contains("\"Show\""))
-        let controlsSrc = String(src[controls.lowerBound...].prefix(1800))
+        let controlsSrc = String(src[controls.lowerBound...].prefix(6000))
         #expect(controlsSrc.contains("Sorted by: ") && controlsSrc.contains("chevron.up.chevron.down") && controlsSrc.contains("minHeight: 44"))
         #expect(!controlsSrc.contains("navigationTitle"), "no menu title")
     }
