@@ -256,6 +256,8 @@ final class AppModel {
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
     var pill: (gameID: String, releaseID: String)?
+    /// s-notes-arrived: the pill says "Patch notes added" instead of "New on PS5".
+    var pillIsNotesArrived = false
     var addSheetOpen = false {
         didSet {
             if addSheetOpen && !oldValue { addIsSystemSheet = livePose != .tabletop && !liveRightPage }
@@ -1233,7 +1235,7 @@ final class AppModel {
             qaLaunchOnly = true
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         case "plus-demo": resetDemo(); PlusStore.shared.qaShowDemoMonth()
-        case "pill": holdQAPill()
+        case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the
         // 6 s Undo toast shows. The long-press menu and the yellow Wishlist disc show on the demo library as is.
         case "quick" where parts.first == "tip": resetDemo(); nav.anchors["library"] = "lib-kcd2"; showPressTipIfNeeded(force: true)
@@ -1916,7 +1918,7 @@ final class AppModel {
 
     /// QA (INTERNAL, `-qaRoute pill`): hold the "New on PS5" pill on screen (no 4 s timeout) so a swipe-dismiss
     /// can be tested. Uses the newest On PS5 release in the collection. Nothing user-facing changes.
-    func holdQAPill() {
+    func holdQAPill(notesArrived: Bool = false) {
         var newest: Release?
         var gameID = ""
         for entry in data.collection {
@@ -1927,7 +1929,7 @@ final class AppModel {
             }
         }
         guard let r = newest else { return }
-        showPill(gameID: gameID, releaseID: r.id, after: 3600)
+        showPill(gameID: gameID, releaseID: r.id, after: 3600, notesArrived: notesArrived)
     }
 
     /// QA and tests: the full demo library with exactly one fresh, unread On PS5 update (so the Library
@@ -2130,10 +2132,27 @@ final class AppModel {
         NotificationService.shared.updateBadge(badgeCount)
     }
 
+    /// s-notes-arrived (N-7): the notes of a release that is already out arrived while the app is open. No banner; the history is
+    /// fetched so the page has them, and a pill says so unless that update is on screen. It never changes read state or the badge.
+    func notesArrivedInForeground(gameID: String, releaseID: String) {
+        tick()
+        Task { [weak self] in
+            await self?.refreshHistories([gameID])
+            guard let self else { return }
+            if !self.isViewing(gameID, releaseID) { self.showPill(gameID: gameID, releaseID: releaseID, notesArrived: true) }
+        }
+    }
+
+    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    static func pillText(game: String, release: String, notesArrived: Bool) -> String {
+        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
+    }
+
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
     /// Under VoiceOver it stays until dismissed.
-    func showPill(gameID: String, releaseID: String, after seconds: Double = 4) {
+    func showPill(gameID: String, releaseID: String, after seconds: Double = 4, notesArrived: Bool = false) {
         pill = (gameID, releaseID)
+        pillIsNotesArrived = notesArrived
         guard !UIAccessibility.isVoiceOverRunning else { return }
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
