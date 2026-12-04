@@ -457,6 +457,64 @@ notify) # bug-079: every notification type opens its own screen, cold (app not r
     done
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
+notesarrived-std|notesarrived-ax5) # s-notes-arrived-app (#792): the notes-arrived push opens the update (N-6), the foreground pill (N-7). Helpers copied from notify; (was: every notification type opens its own screen, cold and warm, left
+  # on another screen), no banner. Each payload (ios/tools/qa/*.apns) is pushed with simctl and its banner tapped at the top.
+  launch -qaRoute ask-notifications; sleep 3; sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'allow|notif' | head -3
+  sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  # The Settings app's first launch is slow; the first three warm banners in run 46117585194 came while it was still starting.
+  xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; sleep 8
+  # The banner shows for a few seconds and the tap sometimes came after it went (run 46120429490: Settings still in front). When
+  # Playscribe is not in front 5 s after the tap, the banner was missed, not mis-routed: the same payload is pushed and tapped once more.
+  # What the tap opened is still checked below either way.
+  # The app writes what the tap delivered to Documents/qa-last-response.txt (INTERNAL). That file, not sim-use's tree, says
+  # whether the tap reached the app: after a relaunch the tree can still show the home screen (run 46149163927), and a retry
+  # then tapped inside the app.
+  qresp() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && cat "$c/Documents/qa-last-response.txt" 2>/dev/null; }
+  qclear() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && rm -f "$c/Documents/qa-last-response.txt"; }
+  banner() {
+    # Three pushes at most: in each of the last two runs one push of 24 never got a tap through (a different case each time).
+    local try n t; qclear; for try in 1 2 3; do
+      # sim-use tracks the app it last drove; once that process is gone its tree warns "has not relaunched since it
+      # disappeared" and the banner never showed in it, so taps fell back to a blind position (run 46160156530). Re-baseline
+      # it so the tree is SpringBoard's (or Settings'), banner included.
+      sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
+      xcrun simctl push "$UDID" $B "$(dirname "$0")/$1.apns" >/dev/null
+      # Tap the banner by its element (#NotificationShortLookView, run 46135595243) once it shows; tap again while it is
+      # still showing, up to 3 taps (a tap mid-slide was ignored, run 46154680084), never once it is gone, as the next tap
+      # would land inside the app. If it never shows, one tap at the top centre.
+      if sim-use tap "#NotificationShortLookView" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; then echo "banner $1 tapped"
+        for t in 1 2 3; do
+          for n in 1 2 3; do sleep 1; [ -n "$(qresp)" ] && break 3; done
+          sim-use ui --device "$UDID" 2>/dev/null | grep -q '#NotificationShortLookView' || break
+          echo "notify $1: banner still showing after tap $t"
+          sim-use tap "#NotificationShortLookView" --device "$UDID" >/dev/null 2>&1
+        done
+      else echo "banner $1 not seen"; sim-use tap -x "${BX:-233}" -y 60 --device "$UDID" >/dev/null 2>&1; fi
+      # Wait up to 12 s for the app to report the response (a cold launch is slow).
+      for n in 1 2 3 4 5 6; do sleep 2; [ -n "$(qresp)" ] && break 2; done
+      echo "notify $1: after try $try: $(sim-use ui --device "$UDID" 2>/dev/null | head -1)"
+      echo "notify $1: banner missed on try $try"
+    done
+    # Give the screen time to settle and sim-use time to see the app before the still.
+    for n in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | head -2 | grep -q 'App: Playscribe' && break; sleep 1; done; sleep 3; }
+  if [ "$s" = notesarrived-ax5 ]; then xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large; z=ax5; ex="-UIPreferredContentSizeCategoryName $AX5"; else z=std; ex=""; fi
+  launch -qaRoute settings; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 5; banner team; echo "notesarrived warm-up: $(qresp)"
+  # (1) Push with the app closed and tap the banner in Closed portrait, then unfold: Book, Open landscape, Tabletop (shown in place), and Closed landscape.
+  for kind in notes-arrived; do
+    for pose in "0 portrait closed-portrait" "90 landscape-left book" "180 landscape-left open-landscape" "90 portrait tabletop" "180 portrait open-portrait" "0 landscape-left closed-landscape"; do
+      read -r ang ori pname <<<"$pose"
+      launch -qaRoute settings; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 0 portrait; sleep 3
+      banner $kind; echo "notesarrived $kind $z closed: qa-response: $(qresp)"
+      fold $ang $ori; sleep 3; snap notesarrived "$z-$kind-$pname"
+      echo "notesarrived $kind $z $pname: $(sim-use ui --device "$UDID" 2>/dev/null | grep -iE 'dawnwalker|Notes are in' | head -2 | cut -c1-120 | tr '\n' ';')"
+    done
+  done
+  # (2) The foreground pill: -qaRoute pill/notes in each pose.
+  for pose in "0 portrait closed-portrait" "0 landscape-left closed-landscape" "90 landscape-left book" "180 landscape-left open-landscape" "90 portrait tabletop" "180 portrait open-portrait"; do
+    read -r ang ori pname <<<"$pose"
+    launch -qaRoute pill/notes $ex; fold $ang $ori; sleep 2; snap notesarrived "$z-pill-$pname"
+  done
+  xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
