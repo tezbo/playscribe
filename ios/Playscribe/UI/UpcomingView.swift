@@ -122,10 +122,13 @@ enum LibraryControl {
 
 struct UpcomingView: View {
     @Environment(AppModel.self) private var model
-    /// The grid area's width: the scroll container's width less the page's own side insets, read from a probe sized by the container,
+    /// The grid area's width: the scroll container's width less the page's two 16 pt side insets, read from a probe sized by the container,
     /// so this view's own grid can never widen it. The old reading measured this view's content, which latched at a wider transient
     /// and sat 26 pt (landscape) and 83 pt (portrait) left of the screen at standard text in Open (bug-095).
     @State private var width: CGFloat = 0
+    /// The Library page's side inset (16 pt each side in every pose that reaches this branch). A constant, because reading the
+    /// probe's own position fed the shift back into the width: -83 pt in portrait made the width 83 x 2 wider again.
+    static let pageInset: CGFloat = 16
     @Environment(\.duo) private var duo
     @Environment(\.railWidth) private var railWidth
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -358,7 +361,7 @@ struct UpcomingView: View {
         .background(alignment: .topLeading) {
             Color.clear.frame(width: 1, height: 1)
                 .containerRelativeFrame(.horizontal)
-                .onGeometryChange(for: CGFloat.self) { max(0, $0.size.width - 2 * $0.frame(in: .scrollView).minX) } action: { width = $0 }
+                .onGeometryChange(for: CGFloat.self) { max(0, $0.size.width - 2 * Self.pageInset) } action: { width = $0 }
         }
         .task { await UpcomingStore.shared.load() }
     }
