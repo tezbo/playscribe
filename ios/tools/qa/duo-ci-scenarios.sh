@@ -604,6 +604,19 @@ sortsx) # #793 additions from Iris: one tile per sort (date line), the sort menu
     sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx "ax5-$ap-book-menu"
   done
   xcrun simctl ui "$UDID" appearance light ;;
+sortsy-upc) # #793: Upcoming in Open landscape and Open portrait at standard text (the page sat 26 and 83 pt left of the screen); shot at 3 s and again at 9 s, to tell a settle from a real offset.
+  for pz in "180:landscape-left:ol" "180:portrait:op"; do IFS=: read -r ang ori pn <<<"$pz"
+    launch -qaRoute library/upcoming; fold $ang $ori; sleep 3; snap sortsy upc-$pn-3s; sleep 6; snap sortsy upc-$pn-9s
+    echo "sortsy $pn: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Heading +"Library' | cut -c1-80)"
+  done ;;
+sortsy-cap) # #793 (Iris): the "Sorted by" capsule at AX5 in Book, light and dark, scrolled to it, and its menu open.
+  for ap in light dark; do
+    xcrun simctl ui "$UDID" appearance $ap
+    launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $AX5; fold 90 landscape-left; sleep 3; snap sortsy "ax5-$ap-book-top"
+    sim-use swipe --from 230,500 --to 230,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsy "ax5-$ap-book-scrolled"
+    sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsy "ax5-$ap-book-menu"
+  done
+  xcrun simctl ui "$UDID" appearance light ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
