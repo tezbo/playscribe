@@ -1337,6 +1337,14 @@ final class AppModel {
             resetDemo()
             if let sort = LibrarySort(rawValue: parts[0]) { nav.sort = sort }
             showLibrary()
+        // QA (INTERNAL, s-08-library-genre-filter): "genre/<genre>[/<sort>]" is the demo Library with that genre chosen ("+" stands
+        // for a space: Role-playing+(RPG)) and optionally a sort. With no genre data loaded (no network) the list is empty, which is
+        // the empty state: "No <genre> games in All" and Show all genres.
+        case "genre" where !parts.isEmpty:
+            resetDemo()
+            nav.genre = parts[0].replacingOccurrences(of: "+", with: " ")
+            if parts.count > 1, let sort = LibrarySort(rawValue: parts[1]) { nav.sort = sort }
+            showLibrary()
         case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the
         // 6 s Undo toast shows. The long-press menu and the yellow Wishlist disc show on the demo library as is.
