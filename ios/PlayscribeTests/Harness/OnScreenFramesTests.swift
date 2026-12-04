@@ -43,6 +43,6 @@ struct OnScreenFramesTests {
         let bad = all.filter { $0.width > 1 && ($0.minX < -0.5 || $0.maxX > w.width + 0.5) }
         let held = page == "playing" || page == "upcoming"
         print("harness on-screen: \(id) \(size.rawValue) \(page) outside (\(held ? "held" : "info")): \(bad.map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))x\(Int($0.height))" })")
-        if held { #expect(bad.isEmpty, "\(id) \(size.rawValue) \(page): frames outside 0...\(Int(w.width)): \(bad.map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))x\(Int($0.height))" })")
+        if held { #expect(bad.isEmpty, "\(id) \(size.rawValue) \(page): frames outside 0...\(Int(w.width)): \(bad.map { "\(Int($0.minX)),\(Int($0.minY)) \(Int($0.width))x\(Int($0.height))" })") }
     }
 }
