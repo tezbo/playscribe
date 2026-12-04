@@ -52,4 +52,12 @@ struct LibraryGenreTests {
         #expect(m.nav.gameID == nil && m.nav.tab == .library)
         #expect(m.nav.genre == "Adventure" && m.nav.filter == .all && m.libraryTab == .playing)
     }
+
+    @Test("Genre names show curly apostrophes everywhere, and the filter key matches what is shown")
+    func curlyApostrophe() {
+        #expect(GameBasics.displayGenre("Hack and slash/Beat 'em up") == "Hack and slash/Beat \u{2019}em up")
+        #expect(GameBasics.displayGenre("Racing") == "Racing")
+        var b = GameBasics(); b.genres = ["Hack and slash/Beat 'em up", "Adventure"]
+        #expect(b.curlyGenres().genres == ["Hack and slash/Beat \u{2019}em up", "Adventure"])
+    }
 }
