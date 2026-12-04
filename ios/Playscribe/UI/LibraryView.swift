@@ -1367,13 +1367,15 @@ extension AppModel {
         }
     }
 
-    /// Accessibility sizes: "Added 1 May 2027" may break between the day and month and the year, but never loses the year to an
-    /// ellipsis in a narrow Book column (Iris, #793: "Added 1 May…"). Day and month stay together; the label and the year are free.
+    /// Accessibility sizes: the tile shows the date alone ("1 May 2027") under the Date added and Release date sorts. A tile column
+    /// is too narrow for the word "Released" at these sizes (Quinn, #793: it broke as "Releas" and "ed"), and the sort button above
+    /// already says which date this is; VoiceOver still reads the whole line. The day and month stay together, the year may drop to
+    /// the next line, nothing is cut.
     static func sortLineForWrapping(_ text: String) -> String {
         guard text.hasPrefix("Added") || text.hasPrefix("Released") else { return text }
         let words = text.replacingOccurrences(of: "\u{00A0}", with: " ").split(separator: " ").map(String.init)
         guard words.count == 4 else { return text }
-        return "\(words[0]) \(words[1])\u{00A0}\(words[2]) \(words[3])"
+        return "\(words[1])\u{00A0}\(words[2]) \(words[3])"
     }
 
     /// "12 Oct" this year, "Jul 2025" before, joined by a no-break space so a caption never splits a date across lines at large

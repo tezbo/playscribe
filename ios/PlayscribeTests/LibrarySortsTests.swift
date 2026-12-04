@@ -68,11 +68,11 @@ struct LibrarySortsTests {
         #expect(AppModel.sortDateLine(.name, addedAt: added, releaseDate: released) == nil)
     }
 
-    @Test("At accessibility sizes the sort line may wrap before the year, with the day and month together, and always keeps its year (Iris, #793)")
+    @Test("At accessibility sizes the tile shows the sort date alone, day and month together, and always keeps its year (Iris, Quinn, #793)")
     func sortLineWraps() {
         let w = AppModel.sortLineForWrapping("Added 1\u{00A0}May\u{00A0}2027")
-        #expect(w == "Added 1\u{00A0}May 2027")
-        #expect(AppModel.sortLineForWrapping("Released 14\u{00A0}Jan\u{00A0}2027") == "Released 14\u{00A0}Jan 2027")
+        #expect(w == "1\u{00A0}May 2027")
+        #expect(AppModel.sortLineForWrapping("Released 14\u{00A0}Jan\u{00A0}2027") == "14\u{00A0}Jan 2027")
         #expect(AppModel.sortLineForWrapping("12 Oct") == "12 Oct")
     }
 
