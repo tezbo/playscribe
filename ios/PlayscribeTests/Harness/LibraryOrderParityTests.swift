@@ -14,7 +14,7 @@ import UIKit
 /// landscape); what this test forbids is a block that appears, vanishes or moves when only the text size changes.
 @MainActor
 struct LibraryOrderParityTests {
-    nonisolated static let blocks = ["libraryChips", "libraryGames", "latestDeck", "libraryCards"]
+    nonisolated static let blocks = ["libraryChips", "libraryListControls", "libraryGames", "latestDeck", "libraryCards"]
     nonisolated static let poses = ["closed", "closedLandscape", "open", "openPortrait", "book", "tabletop"]
 
     private func order(_ r: Rendered) -> [String] {
@@ -40,6 +40,14 @@ struct LibraryOrderParityTests {
         // Everything but the chips keeps its order.
         #expect(standard.filter { $0 != "libraryChips" } == large.filter { $0 != "libraryChips" },
                 "\(id) B-12: a block other than the chips moved at \(size.rawValue): std \(standard), AX \(large)")
+
+        // s-07-library-sorts: the sort row is the tiles' own header, so it directly precedes them in every pose and at every size.
+        for (label, o) in [("std", standard), ("AX", large)] {
+            if let c = o.firstIndex(of: "libraryListControls"), let g = o.firstIndex(of: "libraryGames") {
+                #expect(c + 1 == g, "\(id) B-12: at \(label) the list controls directly precede the tiles (\(o))")
+            }
+        }
+        #expect(standard.contains("libraryListControls"), "\(id): the demo Library shows the sort row (\(standard))")
 
         guard let chipsStd = standard.firstIndex(of: "libraryChips"), let gamesStd = standard.firstIndex(of: "libraryGames"),
               let chipsAX = large.firstIndex(of: "libraryChips"), let gamesAX = large.firstIndex(of: "libraryGames") else { return }
