@@ -569,6 +569,31 @@ welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/
   sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
   launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
   launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
+sorts-std|sorts-ax5|sorts-dark) # s-07-library-sorts (#793): the "Sorted by" button above the tiles in six poses, the default, sort/added and Upcoming; sort/released in two poses; the Tabletop sort menu (items must sit below the division).
+  ex=""; z=std; mode=light
+  if [ "$s" = sorts-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; fi
+  if [ "$s" = sorts-dark ]; then xcrun simctl ui "$UDID" appearance dark; z=dark; mode=dark; fi
+  poses="0:portrait:cp 0:landscape-left:cl 90:landscape-left:book 180:landscape-left:ol 90:portrait:tt 180:portrait:op"
+  [ $mode = dark ] && poses="0:portrait:cp 180:landscape-left:ol 90:portrait:tt"
+  for r in library/playing sort/added library/upcoming; do
+    for pz in $poses; do IFS=: read -r ang ori pn <<<"$pz"
+      launch -qaRoute $r $ex
+      if [ "$ang" != 0 ] || [ "$ori" != portrait ]; then fold $ang $ori; fi; sleep 3
+      snap sorts "$z-${r//\//-}-$pn"
+      # Tabletop: open the sort menu and report every item frame against the division (the fold, in the pose line).
+      if [ "$pn" = tt ] && [ "$r" = library/playing ]; then
+        sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1 || sim-use tap --id "sortMenu" --device "$UDID" >/dev/null 2>&1; sleep 2
+        snap sorts "$z-menu-tt"
+        echo "sorts menu tt: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|MenuItem|Button +\"(Recently|Date added|Release|Name)' | cut -c1-140 | tr '\n' ';')"
+      fi
+    done
+  done
+  if [ $mode != dark ]; then
+    for pz in "0:portrait:cp" "180:landscape-left:ol"; do IFS=: read -r ang ori pn <<<"$pz"
+      launch -qaRoute sort/released $ex; if [ "$ang" != 0 ]; then fold $ang $ori; fi; sleep 3; snap sorts "$z-sort-released-$pn"
+    done
+  fi
+  xcrun simctl ui "$UDID" appearance light ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
