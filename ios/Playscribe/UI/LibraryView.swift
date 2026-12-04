@@ -824,33 +824,80 @@ struct UpcomingSortLabel: View {
 struct LibraryListControls: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.duo) private var duo
+    @State private var listOpen = false
+
+    /// Tabletop at accessibility sizes: the lower half is about 537 pt and the four sort items need more than that as a system menu
+    /// (Name started at y 944 of 951 at AX5, bug-096), so the choices open as a list in the page, below the button, and the page scrolls.
+    static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop && size.isAccessibilitySize }
+
+    private var label: some View {
+        // Whole words at every size: wraps, never truncates.
+        Text("\(Text("Sorted by: ").foregroundStyle(PlayscribeRole.textSecondary))\(Text(model.nav.sort.value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
+            .font(PlayscribeFont.subheadline)
+            .foregroundStyle(PlayscribeRole.action)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 14)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
+            .frame(minHeight: 44)
+            .background(PlayscribeRole.chipFill, in: Capsule())
+    }
 
     var body: some View {
         @Bindable var model = model
-        HStack(spacing: 12) {
-            Menu {
-                Picker("", selection: $model.data.nav.sort) {
-                    ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 12) {
+                if Self.opensInline(pose: duo.pose, size: typeSize) {
+                    Button { withAnimation(.easeOut(duration: 0.15)) { listOpen.toggle() } } label: { label }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Sorted by")
+                        .accessibilityValue(model.nav.sort.label)
+                        .accessibilityHint(listOpen ? "Closes the list" : "Opens the list")
+                        .accessibilityIdentifier("librarySortMenu")
+                        .tappableFrame()
+                } else {
+                    Menu {
+                        Picker("", selection: $model.data.nav.sort) {
+                            ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
+                        }
+                        .pickerStyle(.inline)
+                        .labelsHidden()
+                    } label: { label }
+                    .accessibilityLabel("Sorted by")
+                    .accessibilityValue(model.nav.sort.label)
+                    .accessibilityIdentifier("librarySortMenu")
+                    .tappableFrame()
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
-            } label: {
-                // Whole words at every size: wraps, never truncates.
-                Text("\(Text("Sorted by: ").foregroundStyle(PlayscribeRole.textSecondary))\(Text(model.nav.sort.value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
-                    .font(PlayscribeFont.subheadline)
-                    .foregroundStyle(PlayscribeRole.action)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
-                    .frame(minHeight: 44)
-                    .background(PlayscribeRole.chipFill, in: Capsule())
+                Spacer(minLength: 0)
             }
-            .accessibilityLabel("Sorted by")
-            .accessibilityValue(model.nav.sort.label)
-            .accessibilityIdentifier("librarySortMenu")
-            .tappableFrame()
-            Spacer(minLength: 0)
+            if listOpen && Self.opensInline(pose: duo.pose, size: typeSize) {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(LibrarySort.allCases) { sort in
+                        Button {
+                            model.data.nav.sort = sort
+                            withAnimation(.easeOut(duration: 0.15)) { listOpen = false }
+                        } label: {
+                            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                Image(systemName: "checkmark").opacity(model.nav.sort == sort ? 1 : 0).accessibilityHidden(true)
+                                Text(sort.label).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                                Spacer(minLength: 0)
+                            }
+                            .font(PlayscribeFont.subheadline.weight(model.nav.sort == sort ? .semibold : .regular))
+                            .foregroundStyle(model.nav.sort == sort ? PlayscribeRole.action : PlayscribeRole.textPrimary)
+                            .padding(.vertical, 10)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(model.nav.sort == sort ? .isSelected : [])
+                        .accessibilityIdentifier("librarySortItem-\(sort.rawValue)")
+                        .tappableFrame()
+                    }
+                }
+                .padding(.horizontal, 14)
+                .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .namedFrame("libraryListControls")

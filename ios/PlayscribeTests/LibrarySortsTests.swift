@@ -76,6 +76,17 @@ struct LibrarySortsTests {
         #expect(AppModel.sortLineForWrapping("12 Oct") == "12 Oct")
     }
 
+    @Test("bug-096: only Tabletop at accessibility sizes opens the sort choices as a list in the page; every other pose and size keeps the menu")
+    func inlineListOnlyInTabletopAtAX() {
+        #expect(LibraryListControls.opensInline(pose: .tabletop, size: .accessibility5))
+        #expect(LibraryListControls.opensInline(pose: .tabletop, size: .accessibility3))
+        #expect(!LibraryListControls.opensInline(pose: .tabletop, size: .large))
+        #expect(!LibraryListControls.opensInline(pose: .tabletop, size: .accessibility2))
+        for pose in [Pose.closed, .flat, .book] {
+            #expect(!LibraryListControls.opensInline(pose: pose, size: .accessibility5), "\(pose)")
+        }
+    }
+
     @Test("The sort survives a relaunch: it is part of the saved state, and a state saved before the new cases still loads")
     func persistence() throws {
         var nav = NavState()
