@@ -594,6 +594,14 @@ sorts-std|sorts-ax5|sorts-dark) # s-07-library-sorts (#793): the "Sorted by" but
     done
   fi
   xcrun simctl ui "$UDID" appearance light ;;
+sortsz) # #793 head 8172d47 (Iris): AX5 tile date lines in sort/added and sort/released, Book and Closed portrait; the date line must wrap with the year, no ellipsis.
+  for r in sort/added sort/released; do
+    for pz in "0:portrait:cp" "90:landscape-left:book"; do IFS=: read -r ang ori pn <<<"$pz"
+      launch -qaRoute $r -UIPreferredContentSizeCategoryName $AX5
+      if [ "$ang" != 0 ]; then fold $ang $ori; fi; sleep 3; snap sortsz "ax5-${r//\//-}-$pn"
+      echo "sortsz $r $pn: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '…|\.\.\.' | cut -c1-110 | head -5 | tr '\n' ';')"
+    done
+  done ;;
 sortsx) # #793 additions from Iris: one tile per sort (date line), the sort menu open with its checkmark, and the AX5 capsule in Book, light and dark.
   for r in sort/updated sort/added sort/released sort/name; do launch -qaRoute $r; sleep 2; snap sortsx "std-${r//\//-}-cp"; done
   launch -qaRoute library/playing; sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap sortsx std-menu-cp
