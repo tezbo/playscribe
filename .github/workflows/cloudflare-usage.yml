@@ -20,7 +20,7 @@ jobs:
           echo "own token policies: $(api /user/tokens/$tid) $(jq -c '[.result.policies[]? | {effect, res: (.resources|keys|map(sub("com.cloudflare.api.";""))), perms: [.permission_groups[].name]}]' /tmp/r.json 2>/dev/null | cut -c1-1500) err=$(jq -r '.errors[0].message // empty' /tmp/r.json)"
           echo "accounts list: $(api /accounts) count=$(jq '.result|length' /tmp/r.json)"
           for a in $(jq -r '.result[].id' /tmp/r.json); do
-            echo "account ${a:0:6} name=$(jq -r --arg a "$a" '.result[]|select(.id==$a)|.name' /tmp/r.json) relay=$([ "$a" = 1ae12701176ab185c99bf46eaff62a18 ] && echo yes || echo no)"
+            echo "account ${a:0:6} relay=$([ "$a" = 1ae12701176ab185c99bf46eaff62a18 ] && echo yes || echo no)"
             echo "  kv namespaces: $(api /accounts/$a/storage/kv/namespaces?per_page=1)"
             echo "  workers scripts: $(api /accounts/$a/workers/scripts)"
             echo "  subscriptions: $(api /accounts/$a/subscriptions) count=$(jq '.result|length' /tmp/r.json 2>/dev/null)"
