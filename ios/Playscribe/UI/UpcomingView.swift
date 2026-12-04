@@ -122,8 +122,9 @@ enum LibraryControl {
 
 struct UpcomingView: View {
     @Environment(AppModel.self) private var model
-    /// Measured width of the grid area, so the columns can share it out exactly.
-    @State private var width: CGFloat = 0
+    /// The grid area's width, from the container the way the Library's own grid takes it (flatFit): never measured off this view's
+    /// own content, which latched at a wider transient and pushed the page past the left edge at std in Open (bug-095).
+    private var width: CGFloat { max(0, duo.size.width - railWidth - 32) }
     @Environment(\.duo) private var duo
     @Environment(\.railWidth) private var railWidth
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -353,7 +354,6 @@ struct UpcomingView: View {
                 section("Coming to PS5", games: more, watching: false)
             }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .task { await UpcomingStore.shared.load() }
     }
 }
