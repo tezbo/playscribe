@@ -1263,7 +1263,7 @@ struct TileCaption: View {
             if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else {
-            Text(typeSize.isAccessibilitySize ? LibraryShelf.sortLineForWrapping(state.text) : state.text)
+            Text(typeSize.isAccessibilitySize ? AppModel.sortLineForWrapping(state.text) : state.text)
                 .padding(.top, typeSize.isAccessibilitySize ? 4 : 0)
                 // Never scaled and never truncated: a date that does not fit one line wraps (the column is 84 pt or more, the
                 // caption is capped at AX3, so "22 Oct" fits one line at every size in practice).

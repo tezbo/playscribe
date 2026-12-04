@@ -70,10 +70,10 @@ struct LibrarySortsTests {
 
     @Test("At accessibility sizes the sort line may wrap before the year, with the day and month together, and always keeps its year (Iris, #793)")
     func sortLineWraps() {
-        let w = LibraryShelf.sortLineForWrapping("Added 1\u{00A0}May\u{00A0}2027")
+        let w = AppModel.sortLineForWrapping("Added 1\u{00A0}May\u{00A0}2027")
         #expect(w == "Added 1\u{00A0}May 2027")
-        #expect(LibraryShelf.sortLineForWrapping("Released 14\u{00A0}Jan\u{00A0}2027") == "Released 14\u{00A0}Jan 2027")
-        #expect(LibraryShelf.sortLineForWrapping("12 Oct") == "12 Oct")
+        #expect(AppModel.sortLineForWrapping("Released 14\u{00A0}Jan\u{00A0}2027") == "Released 14\u{00A0}Jan 2027")
+        #expect(AppModel.sortLineForWrapping("12 Oct") == "12 Oct")
     }
 
     @Test("The sort survives a relaunch: it is part of the saved state, and a state saved before the new cases still loads")
