@@ -22,6 +22,14 @@ struct LibraryView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
 
+    /// Closed landscape: the Checked line is the bar's subtitle under the inline title (system place for status text, Iris on #803).
+    /// A failed check keeps its line on the page, because it carries the Retry button.
+    private var libraryStatusSubtitle: String {
+        guard duo.pose == .closed && duo.isLandscape, model.libraryTab == .playing else { return "" }
+        if case .failed = model.feedStatus { return "" }
+        return model.feedStatusLine ?? ""
+    }
+
     var body: some View {
         Group {
             if model.data.collection.isEmpty || model.firstRunHold {
@@ -47,7 +55,10 @@ struct LibraryView: View {
         }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
-        .navigationTitle(duo.pose == .tabletop ? "Library" : "")
+        // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
+        // tiles shows without a scroll; a plain inline title carries no large-title state to leave behind.
+        .navigationTitle(duo.pose == .tabletop || (duo.pose == .closed && duo.isLandscape) ? "Library" : "")
+        .navigationSubtitle(libraryStatusSubtitle)
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             // Add trails, Settings leads: the system collapsed a second trailing item away in Closed and
@@ -236,6 +247,10 @@ struct LibraryShelf: View {
 
     /// Closed landscape (container wider than tall): the compact first screen.
     private var closedWide: Bool { duo.pose == .closed && duo.isLandscape }
+    /// Closed landscape below accessibility sizes: chips, Sort and Genre on one row (Iris on #803, by size class).
+    private var filterRowMerged: Bool {
+        closedWide && !typeSize.isAccessibilitySize && model.libraryTab == .playing
+    }
 
     /// The one exception to one order in every pose (docs/ux-acceptance.md B-12, Nadia 24 Nov): at accessibility sizes in Closed
     /// (portrait and landscape) and Tabletop the filter chips follow the tiles, so a game is on the first screen. Nothing else moves.
@@ -436,10 +451,16 @@ struct LibraryShelf: View {
                 // title is the navigation bar's, so there the line leads the lower half.
                 if duo.pose == .tabletop && model.libraryTab == .playing { FeedStatusLine() }
                 if duo.pose != .tabletop && !heroOnRightPage {
-                    Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .id("library-title")
-                    if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                    if closedWide {
+                        // The title is the bar's (see navigationTitle); the Checked line leads the page.
+                        Color.clear.frame(height: 0).id("library-title")
+                        if model.libraryTab == .playing, case .failed = model.feedStatus { FeedStatusLine() }
+                    } else {
+                        Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .id("library-title")
+                        if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                    }
                 }
                 // Book: the control stays on the left page; it never crosses the fold (Iris, hero-wide-layouts).
                 if closedWide {
@@ -595,6 +616,24 @@ struct LibraryShelf: View {
                         if duo.pose == .book, let fold = duo.division {
                             FilterBar().frame(width: max(0, fold.minX - 24 - 16), alignment: .leading)
                                 .clipped().contentShape(Rectangle())
+                        } else if filterRowMerged {
+                            // Closed landscape at standard size (Iris on #803): the chips and the Sort and Genre buttons share one
+                            // row, so the first row of tiles shows.
+                            // The chips scroll sideways when the width is short (Iris: never dropped); Sort and Genre keep their size.
+                            // Only where the chips keep most of their row beside the two buttons (364 pt; they scroll sideways for the rest): a narrower page stacks
+                            // the two rows as before. Decided from the container's width, never the device.
+                            if duo.size.width - railWidth - 32 >= 640 {
+                                HStack(spacing: 8) {
+                                    FilterBar(trailingRoom: 0).frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls(spacing: 8, shortSort: true).fixedSize(horizontal: true, vertical: false)
+                                }
+                                .frame(minHeight: 44)
+                            } else {
+                                VStack(alignment: .leading, spacing: 14) {
+                                    FilterBar().frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls()
+                                }
+                            }
                         } else {
                             FilterBar().frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -608,7 +647,7 @@ struct LibraryShelf: View {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
                 // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
-                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles) { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -680,7 +719,8 @@ struct LibraryShelf: View {
             }
             .scrollTargetLayout()
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.top, closedWide ? -14 : 12)   // closed landscape: a tighter gap under the bar (Iris on #803); more clips the fold harness's picker frame
+            .padding(.bottom, 12)
             .padding(.trailing, railWidth)
             .coordinateSpace(name: LibraryScroll.contentSpace)
             if duo.pose != .tabletop { EdgeFadeClearance() }
@@ -836,6 +876,10 @@ struct UpcomingSortLabel: View {
 /// Not a chip (a chip picks with one tap): the label in secondary ink, the value semibold in the action colour, the chevron in the
 /// action colour, on the chip fill in a capsule, at least 44 pt tall. No menu title (HIG pull-down buttons: the button says it).
 struct LibraryListControls: View {
+    /// Gap between the Sort and Genre buttons when they share a line.
+    var spacing: CGFloat = 12
+    /// The merged Closed landscape row drops the "Sorted by: " lead so the four chips keep their whole row (Iris on #803); the VoiceOver label stays "Sorted by".
+    var shortSort = false
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.duo) private var duo
@@ -871,7 +915,7 @@ struct LibraryListControls: View {
         @Bindable var model = model
         Group {
             if inline {
-                Button { toggle(.sort) } label: { label("Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+                Button { toggle(.sort) } label: { label(shortSort ? "" : "Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
                     .buttonStyle(.plain)
                     .accessibilityHint(openList == .sort ? "Closes the list" : "Opens the list")
             } else {
@@ -881,7 +925,7 @@ struct LibraryListControls: View {
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
-                } label: { label("Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+                } label: { label(shortSort ? "" : "Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
             }
         }
         .accessibilityLabel("Sorted by")
@@ -977,7 +1021,7 @@ struct LibraryListControls: View {
             // One line when both fit whole; stacked, each full width, Sort first, when they do not (AX sizes: never truncated,
             // never a sideways scroller).
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
+                HStack(spacing: spacing) {
                     sortButton(oneLine: true)
                     if showsGenre { genreButton(oneLine: true) }
                     Spacer(minLength: 0)
@@ -1000,6 +1044,8 @@ struct LibraryListControls: View {
 
 /// Filter pills on one line; Sort lives in the View menu (D-12).
 struct FilterBar: View {
+    /// Room kept after the last chip in the scrolling row; the merged Closed landscape row asks for none.
+    var trailingRoom: CGFloat = 24
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -1055,7 +1101,7 @@ struct FilterBar: View {
                 HStack(spacing: 8) {
                     ForEach(LibraryFilter.allCases) { f in chip(f, rows: rows) }
                 }
-                .padding(.trailing, 24)
+                .padding(.trailing, trailingRoom)
             }
             .edgeFade(40)
         }
