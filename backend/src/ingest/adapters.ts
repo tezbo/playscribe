@@ -85,6 +85,7 @@ const steam = async (fetchFn: FetchFn, s: SourceDef, count: number, until?: stri
       title: n.title,
       publishedAt: new Date(n.date * 1000).toISOString(),
       body: n.contents,
+      ...(n.tags?.length ? { tags: n.tags } : {}),
       ...(steamPostIsPatch(n.title, n.contents, n.tags) ? {} : { news: true }),
     }))
 }

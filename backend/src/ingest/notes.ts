@@ -126,7 +126,15 @@ const PROMO_LINE = new RegExp(
     '\\bgiveaway\\b',
     "\\b(?:merry christmas|happy (?:holidays|new year|halloween)|season'?s greetings)\\b",
     '\\bcontinue your (?:adventure|journey)\\b',
+    '^patch notes for\\b.{0,160}\\b(?:are|is) (?:now )?(?:available|live|out)\\b',
+    '\\b(?:read|scroll) (?:through|down)\\b.{0,60}\\b(?:list|notes|changes) (?:of|below)\\b|\\bthe list of (?:most )?(?:important )?changes below\\b',
     '^(?:a big |a huge |many |so much )?thank(?:s| you)\\b[^.!?]{0,80}[.!]?$',
+    // A call to watch a stream or live event ("Join us this Wednesday at 5 PM CEST for a closer look", "Tune in on Twitch, YouTube or Steam"), bug-099.
+    '\\b(?:join us|tune in|watch (?:it |us )?(?:live)?)\\b[^.!?]{0,80}\\b(?:live|streams?|redstreams?|twitch|youtube|\\d{1,2}(?::\\d{2})?\\s?(?:am|pm)\\b|(?:CEST|CET|PST|PDT|UTC|GMT|EST|EDT)\\b)',
+    '\\blive on (?:twitch|youtube)\\b',
+    // Credits for a poster or illustration, and "art by" lines: not a change.
+    '^(?:a (?:big |huge )?|many )?thank(?:s| you)?\\b.{0,300}\\b(?:contributions?|illustrations?|artwork|key art)\\b',
+    '^(?:cover |key |original |promo(?:tional)? )?(?:art|artwork|illustration|image|screenshots?)(?: by\\b|:)',
   ].join('|'),
   'i',
 )
@@ -172,6 +180,9 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   }
   let inList = false
   let lastItem: NoteItem | null = null
+  // Prose before the first heading of a post that goes on to list its changes under headings is the post's intro, not a change (bug-099).
+  let sawHeading = false
+  const intro: NoteItem[] = []
   for (const line of toLines(body)) {
     if (line === '§end') {
       inList = false
@@ -183,6 +194,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
     const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
     if (heading) {
+      sawHeading = true
       lastItem = null
       open(heading.replace(/:$/, ''))
       continue
@@ -203,8 +215,11 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
     current!.items.push(item)
+    if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null
   }
+  const listed = sections.reduce((n, sec) => n + sec.items.filter((i) => !intro.includes(i)).length, 0)
+  if (sawHeading && listed >= 5) for (const i of intro) if (!/^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i.test(i.text) && !PS5.test(i.text)) for (const sec of sections) sec.items = sec.items.filter((x) => x !== i)
   return sections.filter((s) => s.items.length)
 }
 
