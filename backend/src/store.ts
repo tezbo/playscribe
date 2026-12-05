@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, hasWordGap, mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
+import { cleanText, hasWordGap, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -140,8 +140,8 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
   const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
-  const { notes: adjacent, merged } = mergeAdjacentGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
-  const { notes, folded } = foldCreatorGroups(adjacent)
+  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
   const displayName = cleanText(r.display_name) || r.display_name
   return {
