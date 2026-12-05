@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Testing
 @testable import Playscribe
@@ -33,5 +34,18 @@ struct CoverGoLiveTests {
     func reduceMotionIsStill() {
         #expect(CoverMotion.keyArt.resolved(reduceMotion: true, autoplay: true) == .still)
         #expect(CoverMotion.keyArt.resolved(reduceMotion: false, autoplay: false) == .keyArt)
+    }
+}
+
+/// Iris, cover-wrap spec 4: the settle behaviour only decides between the cover and the Library.
+struct CoverSettleTests {
+    @Test func aReleaseInsideTheCoverSettlesOnTheNearerEnd() {
+        #expect(CoverSettle.rest(100, coverEnd: 500) == 0)
+        #expect(CoverSettle.rest(300, coverEnd: 500) == 500)
+    }
+    @Test func pastTheCoverOrOffIsLeftAlone() {
+        #expect(CoverSettle.rest(700, coverEnd: 500) == 700)
+        #expect(CoverSettle.rest(300, coverEnd: 0) == 300)
+        #expect(CoverSettle.rest(0, coverEnd: 500) == 0)
     }
 }

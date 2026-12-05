@@ -821,6 +821,8 @@ struct LibraryShelf: View {
         .scrollClipDisabled(coverShown)
         // The scroll view itself runs under the status bar while the cover leads, so the art starts at the screen's top edge.
         .ignoresSafeArea(.container, edges: coverShown ? .top : [])
+        // Iris, cover-wrap spec 4: a release inside the cover's range settles on the cover or on the Library; nothing pulls the reader back up.
+        .scrollTargetBehavior(CoverSettle(coverEnd: coverShown ? max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14) + 2 : 0))
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
@@ -2041,4 +2043,19 @@ struct SelectableChipGround: ViewModifier {
 /// Names the Library's scroll content so a view in it can read where it sits from the content's top, which a scroll does not change.
 enum LibraryScroll {
     static let contentSpace = "libraryContent"
+}
+
+
+/// Where a scroll that ends inside the cover's range comes to rest: the cover (0) or the Library (`coverEnd`), whichever is nearer.
+/// A target past the cover is left alone, and a target that was never inside it never moves. `coverEnd` 0 turns it off.
+struct CoverSettle: ScrollTargetBehavior {
+    var coverEnd: CGFloat
+    /// The offset a scroll aimed at `y` comes to rest at.
+    static func rest(_ y: CGFloat, coverEnd: CGFloat) -> CGFloat {
+        guard coverEnd > 0, y > 0, y < coverEnd else { return y }
+        return y < coverEnd / 2 ? 0 : coverEnd
+    }
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        target.rect.origin.y = Self.rest(target.rect.minY, coverEnd: coverEnd)
+    }
 }
