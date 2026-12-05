@@ -1,0 +1,589 @@
+{
+ "game": {
+  "id": "metal-gear-solid-peace-walker-master-collection-version-391792",
+  "igdbId": 391792,
+  "name": "Metal Gear Solid: Peace Walker - Master Collection Version",
+  "cover": {
+   "imageId": "coblhp",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coblhp.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5f03",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5f03.jpg"
+  },
+  "ps5Release": "2026-08-27",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "metal-gear-solid-peace-walker-master-collection-version-391792@1.3.2",
+   "gameId": "metal-gear-solid-peace-walker-master-collection-version-391792",
+   "displayName": "Update 1.3.2",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-18T04:07:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Ver.1.3.2 releases September 18th, 2026.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ver.1.3.2 Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please check the list of changes below for details on the main improvements and fixes in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed the search method when executing Search Host.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some other minor issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Fixed some other minor issues",
+   "keyChanges": [
+    "Fixed some other minor issues",
+    "Ver.1.3.2 releases September 18th, 2026",
+    "Changed the search method when executing Search Host"
+   ],
+   "sourceIds": [
+    "mgs-peace-walker-mc-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2492660/view/1844115010493786"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-18T04:07:44.000Z",
+      "verification": "official",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.747Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-18T04:07:44.000Z",
+      "verification": "assumed",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.747Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-18T04:07:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-22T22:23:12.519Z"
+  },
+  {
+   "id": "metal-gear-solid-peace-walker-master-collection-version-391792@1.3.1",
+   "gameId": "metal-gear-solid-peace-walker-master-collection-version-391792",
+   "displayName": "Update 1.3.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-02T10:31:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Ver.1.3.1 releases September 2nd, 2026.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ver.1.3.1 (including fixes made in the beta branch) releases September 2nd, 2026.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For players on the beta branch, please revert back to the \"Default Public Version\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, for players who have temporarily set their polling/report rate to \"125\", please return them to their original values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ver.1.3.1 Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please check the list of changes below for details on the main improvements and fixes in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed control issues with keyboard and mouse which would occur under certain configurations.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed issue where players would be unable to progress upon using the \"Camera\" under certain configurations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "*In order for pictures to be saved, the Steam Overlay must be enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The setting can be enabled from Steam > Settings > In Game > \"Enable the Steam Overlay while in-game\".",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed some other minor issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The information listed on the store page has been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The changes made are listed below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added \"Portuguese - Brazil\" to supported languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated required storage under system requirements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before change: 8GB",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After change: 21GB",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added \"Portuguese - Brazil\" to supported languages",
+   "keyChanges": [
+    "Added \"Portuguese - Brazil\" to supported languages",
+    "Fixed some other minor issues",
+    "Fixed issue where players would be unable to progress upon using the \"Camera\" under certain configurations"
+   ],
+   "sourceIds": [
+    "mgs-peace-walker-mc-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2492660/view/1842846814439939"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T10:31:01.000Z",
+      "verification": "official",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.745Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T10:31:01.000Z",
+      "verification": "assumed",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.746Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-02T10:31:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-22T22:23:12.518Z"
+  },
+  {
+   "id": "metal-gear-solid-peace-walker-master-collection-version-391792@major-2026-09-01",
+   "gameId": "metal-gear-solid-peace-walker-master-collection-version-391792",
+   "displayName": "Beta Update Notice",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-01T09:35:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The currently available beta version has been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjustments have been made to mouse sensitivity when using mouse controls. If you have previously adjusted the mouse sensitivity in the in-game options, please readjust your settings after applying the beta update.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "As this is a beta version, other issues may occur. We appreciate your understanding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter any issues while using the beta version, please revert to the standard version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For instructions on how to apply the beta version, please refer to the previous patch notes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will share details on future updates as soon as they are finalized. We appreciate your patience and understanding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "The currently available beta version has been updated",
+   "keyChanges": [
+    "The currently available beta version has been updated",
+    "As this is a beta version, other issues may occur. We appreciate your understanding",
+    "If you encounter any issues while using the beta version, please revert to the standard version"
+   ],
+   "sourceIds": [
+    "mgs-peace-walker-mc-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2492660/view/1842212951312824"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T09:35:40.000Z",
+      "verification": "official",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.744Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-22T22:23:12.517Z"
+  },
+  {
+   "id": "metal-gear-solid-peace-walker-master-collection-version-391792@post-2026-08-28",
+   "gameId": "metal-gear-solid-peace-walker-master-collection-version-391792",
+   "displayName": "Notice Regarding Keyboard and Mouse Control Issues",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-28T10:58:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have received reports that some users are experiencing issues when using mouse controls in METAL GEAR SOLID: Peace Walker - Master Collection Version, included in METAL GEAR SOLID: MASTER COLLECTION Vol.2. The occurrence of these issues appears to vary depending on the mouse being used.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We are currently investigating the cause of this issue. However, we expect that implementing a fix will take some time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a temporary workaround, please try setting your mouse polling rate (report rate) to 125 Hz.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note that this workaround is not necessary for users who are playing with a gamepad, or for users who are using a keyboard and mouse and are not experiencing any issues during gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you are experiencing this issue and are unable to change your mouse polling rate (report rate), please follow the instructions below to apply the beta version and check whether the issue is resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note that, as this is a beta version, additional issues may occur. We appreciate your understanding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter any issues while using the beta version, we kindly ask that you revert to the standard version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, we have confirmed that, in some environments, using the beta version may increase mouse sensitivity. Mouse sensitivity can be adjusted in the in-game options menu, so please check and adjust this setting as needed.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Instructions for downloading and applying the beta version are provided below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Go to your Library from within the Steam Client and select \"METAL GEAR SOLID: Peace Walker - Master Collection Version\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Right click and select “Properties”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select “Betas” and input ”638u7C6ABYvDdBGv” in the \"Private Betas\" field, and click \"Check Code.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once the code has been successfully verified, \"beta\" will appear in the available beta branches. Change the game version from \"Default Public Version\" to \"beta\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After switching to the beta branch, the download will begin automatically. Once the download is complete, you will be able to play the beta version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To return to the original release version, change the beta participation setting from \"beta\" to \"Default Public Version\" .",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After switching back, the download will begin automatically. Once the download is complete, you will be able to play the original release version again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you changed your mouse polling rate (report rate) to 125 Hz, please revert the setting before launching the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We will share details on future updates as soon as they are finalized. We appreciate your patience and understanding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Instructions for downloading and applying the beta version are provided below",
+   "keyChanges": [
+    "Instructions for downloading and applying the beta version are provided below",
+    "Right click and select “Properties”",
+    "Select “Betas” and input ”638u7C6ABYvDdBGv” in the \"Private Betas\" field, and click \"Check Code.\""
+   ],
+   "sourceIds": [
+    "mgs-peace-walker-mc-steam"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2492660/view/1842212951302793"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T10:58:43.000Z",
+      "verification": "official",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.743Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T10:58:43.000Z",
+      "verification": "assumed",
+      "sourceId": "mgs-peace-walker-mc-steam",
+      "checkedAt": "2026-12-03T09:43:31.743Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-28T10:58:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-22T22:23:12.516Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,1719 @@
+{
+ "game": {
+  "id": "wreckreation-2-410777",
+  "igdbId": 410777,
+  "name": "Wreckreation 2",
+  "cover": {
+   "imageId": "cocjpo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocjpo.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6ayr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6ayr.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "wreckreation-2-410777@patch-2026-10-13",
+   "gameId": "wreckreation-2-410777",
+   "displayName": "Surprise Playtest Patch! More Fixes for Physics, AI and Takedowns",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-13T07:09:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We hadn't planned to release another patch quite so soon after the last one (Friday), but we've made some useful fixes over the last few days, so we thought we'd get them out to you yesterday (Monday) rather than wait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update includes improvements to Takedowns, collision physics, AI navigation and a few other things that players have been reporting. We've also made some more changes to the city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here's what's changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crashes, Damage & Takedowns",
+     "items": [
+      {
+       "text": "Tailgate Takedowns now require you to tailgate for longer. They were being awarded far too generously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved T-bone detection, so collisions that look like T-bones are more likely to result in a crash rather than a huge, unexpected deflection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an unfair slowdown when drifting into the side of a parked car.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Progression",
+     "items": [
+      {
+       "text": "Unlocking a new car no longer automatically switches you to that vehicle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upgrading a car still switches you to it, but it will no longer start damaged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Physics",
+     "items": [
+      {
+       "text": "Smoothed out road seams to reduce the occasional bunny hopping we've been seeing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various other physics fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "AI",
+     "items": [
+      {
+       "text": "Improved how the AI navigates fixed obstacles, including chevrons, central reservations, freeway barriers and L-Train jumps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved AI driving in areas with lots of objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "City",
+     "items": [
+      {
+       "text": "More work on the buildings in the industrial area, including improved signage and billboards and additional levels near the freeway.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing trees and pavements around the harbour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed shortcuts near the harbour incorrectly appearing as full roads on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various collision fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Art improvements to the Settings screen (still work in progress).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Take Screenshot button can now be rebound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other Fixes",
+     "items": [
+      {
+       "text": "Various fixes based on crash reports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "An attempted fix for the game occasionally failing to exit correctly. We're not yet certain whether this resolves it completely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "It's almost impossible to write a definitive list of known issues at the moment because we're still working on so much of the game! But here are some of the main things we're aware of.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Respawns after Takedowns/Crashes: Cars can still occasionally recover in the wrong place (for example, on buildings or railway tracks), or without a period of invincibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Physics, camera and handling: Occasional issues remain, including cars bouncing into the air, getting stuck or behaving strangely when landing on uneven surfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Traffic: Vehicles can still change lanes suddenly or be positioned unfairly around corners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "AI balancing: The AI can still be too difficult in some situations and too easy in others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rolling starts: These have only recently been introduced to the Playtest and need further work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tailgate Takedowns: We've adjusted the requirements in this patch, but we'll continue to review how they're being awarded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual clarity and performance: Some players are experiencing blurriness, stuttering or frame-rate drops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are also plenty of other aspects of the game design that aren't final yet. For example, events will feature vehicles from different classes rather than always being restricted to a single class, and we're still working through the progression system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our focus remains on making sure that every race is a battle, and we're continuing to make changes based on what we're seeing and what you're telling us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 7,
+    "balance": 0,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "Improved AI driving in areas with lots of objects",
+   "keyChanges": [
+    "Improved AI driving in areas with lots of objects",
+    "Improved how the AI navigates fixed obstacles, including chevrons, central reservations, freeway barriers and L-Train jumps",
+    "Fixed an unfair slowdown when drifting into the side of a parked car"
+   ],
+   "sourceIds": [
+    "steam-4734020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4734020/view/1846018067943171"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-13T07:09:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.962Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:32.962Z"
+  },
+  {
+   "id": "wreckreation-2-410777@4",
+   "gameId": "wreckreation-2-410777",
+   "displayName": "Patch 4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-09T16:35:06.000Z",
+   "notes": [
+    {
+     "title": "The AI Fights Back",
+     "items": [
+      {
+       "text": "We’ve made a lot more improvements to the AI in this build, and the other drivers will put up more of a fight. We’re still working on getting the balance right. If you’re an experienced racer, you may find you can get ahead and stay there relatively easily. If you are prone to the occasional crash, one or more of the AI racers can sometimes get too far ahead to catch, particularly on Very Hard difficulty. This is all being balanced at the moment using your data. You can change the difficulty at any time in Gameplay Settings. The default is Medium. Here's a preview of the new battling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Aftertouch Camera has been fixed!",
+     "items": [
+      {
+       "text": "Want to take your rivals down with you when you crash? We've fixed an issue where the camera sometimes refused to look behind you. Now you can see exactly who's coming and take them down with you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Rolling Starts – NEW!",
+     "items": [
+      {
+       "text": "We've introduced rolling starts for Races, so you're already moving when the lights go green.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This is our first implementation, and there's still plenty of work to do on them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Standing starts remain in Wreckoning events, where you're racing against the clock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Boost Starts – Get off the line faster!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There aren't currently any in-game instructions for performing a Boost Start, so here's how to do one:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hold the gas through the countdown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tap the brake when the engine revs. You'll hear the tyres squeal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Release and re-press the gas just before the lights go green.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Handbrake and Drifting",
+     "items": [
+      {
+       "text": "We've improved the handbrake and drifting behaviour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We found that some players were using the handbrake instead of normal braking and then struggling to initiate a drift. The handbrake should now help kick the car into a drift more consistently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here Ben demonstrates a normal handbrake turn (to standstill) and then 2 handbrake-turn-into-drift transitions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other Improvements",
+     "items": [
+      {
+       "text": "Improved collisions with traffic, kerbs and the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Smoother transitions when returning from the Takedown camera or recovering from Crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Unlocking a new car no longer automatically switches you into it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Performance improvements to streaming, addressing some of the biggest frame-rate dips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Parked vehicles in events are now the same every time you play the event, so you can learn the placement and improve your times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "World - Silo area art pass, dock cranes, facades, signs, decals, and industrial area changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Photo Mode - Screenshots with the HUD on can now be taken using LB, Chevrons can now be turned off in photo mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed boost flames and exhaust locators on the Nebraska Forged, Outlaw, and all three Nightranger tiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Nightranger deformation value.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The license plate light no longer flashes when the car returns from the AI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Only paint liveries you have access to are shown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "This is still a work in progress, and we're aware of several areas that need further attention:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Respawns after Takedowns/Crashes: Cars can still occasionally recover in the wrong place (for example, on buildings or railway tracks), or without a period of invincibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Physics, camera and handling: Occasional issues remain, including cars bouncing into the air, getting stuck or behaving strangely when landing on uneven surfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Traffic: Vehicles can still change lanes suddenly or be positioned unfairly around corners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "AI balancing: The AI can still be too difficult in some situations and too easy in others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rolling starts: This is their first appearance in the Playtest, and they need further work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tailgate Takedowns: These are currently being awarded too generously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual clarity and performance: Some players are experiencing blurriness, stuttering or frame-rate drops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're continuing to investigate these issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "How does the racing feel?",
+     "items": [
+      {
+       "text": "We're particularly interested in how the racing feels in this build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Are you getting good battles with the AI? Does winning feel earned, and when you lose, does it feel fair?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let us know using the feedback form linked from the Main Menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And if you're still yet to book your place in the playtest, you can sign up on the Wreckreation 2 Steam page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 15,
+    "fixed": 5,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0,
+    "topNew": [
+     "We've introduced rolling starts for Races, so you're already moving when the lights go green.",
+     "Standing starts remain in Wreckoning events, where you're racing against the clock.",
+     "Boost Starts – Get off the line faster!"
+    ]
+   },
+   "headline": "Standing starts remain in Wreckoning events, where you're racing against the clock",
+   "keyChanges": [
+    "Standing starts remain in Wreckoning events, where you're racing against the clock",
+    "Boost Starts – Get off the line faster!",
+    "Hold the gas through the countdown"
+   ],
+   "sourceIds": [
+    "steam-4734020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4734020/view/1846018067933972"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T16:35:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.961Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T16:35:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.961Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-09T16:35:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:32.961Z"
+  },
+  {
+   "id": "wreckreation-2-410777@3",
+   "gameId": "wreckreation-2-410777",
+   "displayName": "Patch 3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-02T14:06:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Head to our Steam page to sign up for the Playtest now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've released our 3rd patch for this Playtest. All the details are below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "AI",
+     "items": [
+      {
+       "text": "Very Hard AI rarely crash now unless they're in a battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More tuning of AI cornering and boost starts based on the difficulty you pick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Handling",
+     "items": [
+      {
+       "text": "Tailgating boost now needs 100mph or more, and you need to be within 15m of the car in front, down from 30m.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The car no longer slows and glides the last 1-2m to the ground when landing a big jump.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved drifting out of storm drains.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Traffic",
+     "items": [
+      {
+       "text": "Fixed random traffic cars speeding off into the distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Traffic cars now turn their front wheels when cornering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed long stalls when traffic lights load in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked heavy vehicle impacts to make them more consistent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Vehicles",
+     "items": [
+      {
+       "text": "Fixed a bug where your customised paint would reset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New liveries for the Kumo, with bonus liveries if you are a Discord member or Patreon subscriber.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Camera & Effects",
+     "items": [
+      {
+       "text": "Full-screen motion blur while boosting is turned right down, leaving only the radial blur around the edges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cutscene cameras now keep a consistent field of view, including when a cutscene ends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "City",
+     "items": [
+      {
+       "text": "Track fixes in the park and on sliproads: wall collision, snap errors, walls poking through, tidied undersides, and a fix for crashes on barrier ends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Art pass: new commercial and alleyway facades, more detail on silos and bridge parts, and a landscape fix around the city sculpture.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Art performance pass across the city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Map",
+     "items": [
+      {
+       "text": "The map now covers bridges fully, and has been updated throughout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Photo mode pictures now save to your Pictures folder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The central Wreckords message no longer pops in and out when you unpause.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unpausing while off-road no longer shows {ROAD}",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed broken photo mode input.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rebinding controls now saves correctly, no longer crashes when two keys are pressed on the same frame, and PS5 rebinding is fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 19,
+    "ps5": 1
+   },
+   "headline": "Improved drifting out of storm drains",
+   "keyChanges": [
+    "Improved drifting out of storm drains",
+    "New liveries for the Kumo, with bonus liveries if you are a Discord member or Patreon subscriber",
+    "Fixed random traffic cars speeding off into the distance"
+   ],
+   "sourceIds": [
+    "steam-4734020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4734020/view/1845383656386463"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T14:06:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.959Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T14:06:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.959Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-02T14:06:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:32.960Z"
+  },
+  {
+   "id": "wreckreation-2-410777@major-2026-09-29",
+   "gameId": "wreckreation-2-410777",
+   "displayName": "The Biggest Playtest Update Yet : A Better Battle",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-29T11:51:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We've just released our biggest Playtest update so far.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A lot has changed since the last build, including lots of work on the AI and Boost, major changes to the camera, further handling improvements and a rethink of collisions with traffic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wreckreation 2 is a return to classic arcade racing where every race is a battle. Winning means driving fast, taking risks, finding opportunities and knowing when to race and when to fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A lot of the work in this update is about getting us closer to that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "AI",
+     "items": [
+      {
+       "text": "We've made substantial changes to the racing AI in this build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The aim is to create close, competitive races where the other cars are there to race and fight with you, but where the result still comes down to how well you race.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you drive well, you should be able to battle for the win. If you make mistakes or don't take your opportunities, your rivals will take advantage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also been working on how the AI uses shortcuts and behaves across different parts of the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The AI's overall performance should increasingly reflect the difficulty you've chosen. However this is a WIP and we are relying on looking at the times and positions you achieve in the playtest in order to be able to tune this further.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Boost",
+     "items": [
+      {
+       "text": "Boost has changed significantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've changed both how you earn it and how it feels when you use it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are now different ways to earn boost depending on what event you're in. Races are all about battling. Wreckonings are all about dangerous, skilful driving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Camera",
+     "items": [
+      {
+       "text": "The camera has had some major changes in this build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've changed the base field of view, the way the camera behaves under Boost and the camera positioning on individual vehicles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here on the Kumo we lowered the low chase camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And then added a second higher chase camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Traffic collisions",
+     "items": [
+      {
+       "text": "We've changed the rules around collisions with traffic to make the outcomes fairer and more predictable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Glancing blows shouldn't be treated the same way as driving head on into something. There's been a surprising amount of work involved in teaching the game the difference.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The result should be fewer crashes that feel unfair, without taking away the danger of racing through traffic at speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "And there's plenty more",
+     "items": [
+      {
+       "text": "We've made further changes across handling, traffic, events and the world, alongside lots of smaller improvements and fixes throughout the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also removed Live Trophies for now, and there are several new settings worth checking out, including vibration, camera options and keyboard mapping.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tell us what you think",
+     "items": [
+      {
+       "text": "If you're in the Playtest, please spend some time with the new build and try different events and difficulty settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When you've played it, we'd really like your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've made that easier too: select Feedback from the main menu and it will now take you directly to the feedback form.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're developing Wreckreation 2 directly with players through these Playtests. We're not just looking for bugs; we want to understand how the game feels to play and whether the changes we're making are taking the racing in the right direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So get out there, race, fight, take some risks – and tell us what you think.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll be extending the playtest to more people this week, so if you'd like to reserve your slot, you can do it now via our Steam page",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 26,
+    "ps5": 0
+   },
+   "headline": "A lot of the work in this update is about getting us closer to that",
+   "keyChanges": [
+    "A lot of the work in this update is about getting us closer to that",
+    "Boost has changed significantly",
+    "The camera has had some major changes in this build"
+   ],
+   "sourceIds": [
+    "steam-4734020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4734020/view/1844751498233983"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-29T11:51:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.958Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:32.958Z"
+  },
+  {
+   "id": "wreckreation-2-410777@1",
+   "gameId": "wreckreation-2-410777",
+   "displayName": "Patch 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-17T10:00:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The first patch for Playtest 2 is here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch includes a new vehicle camera. It's an experiment to increase the sense of speed. Paired with a new radial blur and the removal of the ticker, we think it makes the game feel faster and more exciting. We'd like to know whether it feels better or worse. You can switch back to the 'Classic' (ie previous, adjustable) camera at any time in 'Settings'.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Events",
+     "items": [
+      {
+       "text": "Lapped: start moved out from under the L-Train, traffic rebalanced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A River Runs Through It: Fixed the checkpoint order being wrong.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "City Hitter: Fixed the missing chevron near checkpoint 8.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wreckonings are prioritised when two events unlock at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Art pass on the Wreckoning display widgets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Cars",
+     "items": [
+      {
+       "text": "Boot and bonnet no longer open when you aren't crashing as they caused visibility issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the manual door open/close control as it serves no gameplay purpose.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Camera",
+     "items": [
+      {
+       "text": "Lower the vehicle camera angle, make it less dynamic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New radial blur, motion blur turned down to keep the road crisp while keeping the edge-of-screen speed blur.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option in settings to switch back to the legacy camera.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Traffic",
+     "items": [
+      {
+       "text": "Balanced traffic across various roads sizes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed traffic failing to spawn under the freeway and the L-Train.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "AI",
+     "items": [
+      {
+       "text": "Fixed AI getting stuck on Been Around The Block.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Handling & Physics",
+     "items": [
+      {
+       "text": "Fixed wheels randomly catching on the road and causing a crash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the vehicle not crashing when hitting a wall mid-jump.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "City",
+     "items": [
+      {
+       "text": "Added chainlink to the smash gates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shortcut LED signs are now breakable and lowered into your eyeline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the gravel mound ramps in the construction areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed landscape poking through the river wall, and widened the seawall on the storm drain exit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleared the remaining obstacles in the L-Train, and added flashing lights and gap accessories to the train gaps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated billboards and signs in the industrial area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed physics props intersecting along the storm drain borders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Raised the L-Train jump so you can make it in the Kumo without boosting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "UI & Presentation",
+     "items": [
+      {
+       "text": "Removed the ticker from events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shortcut edges now show up on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the title screen on non-16:9 displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tidied up the takedown screen, with animation polish and widget alignment fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Audio settings now save with your other settings and apply on startup, fixing the loud intro video. They no longer reset when you clear progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New loading screens added. Images always fit and crop now rather than stretching, plus further tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed spurious \"33% / 100% of roads discovered\" unlock message.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stability",
+     "items": [
+      {
+       "text": "Various crash fixes from crash reports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Major Known Issues under Investigation",
+     "items": [
+      {
+       "text": "Look behind camera is broken on Legacy Camera system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corruption on map junctions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Occasionally an Aftertouch Takedown resets you too far back/AI too far forward",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player car control issues during Takedown camera and buggy post-Takedown camera behaviour",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some walls are overly bouncy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mismatch between checkpoint widget and the minimap icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Respawning stationary after hitting the water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resetting where Photo Mode last used in some circumstances (yet to be reproed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Flatbeds shooting forward, traffic collisions generally (see below)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Storm Drains still cause some handling issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The priority things we're working on are",
+     "items": [
+      {
+       "text": "Rebalance the Race AI to make it fairer across all difficulty levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase the amount of in-race Battling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stop traffic lurking around corners to reduce unfair crashes when you have no time to react to them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Make Crash rules and reactions from vehicle impacts consistent and understandable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Camera changes for sense of speed looking at General FOV and Boost differentiation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalance Boost system to reward Aggressive Driving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dirty up the Industrial area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Continue to add more alternate routes and shortcuts in the main city; remove dead areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you don't yet have access, please just bear with us. We are letting people in gradually so as to manage the process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 9,
+    "balance": 1,
+    "other": 39,
+    "ps5": 0
+   },
+   "headline": "Added an option in settings to switch back to the legacy camera",
+   "keyChanges": [
+    "Added an option in settings to switch back to the legacy camera",
+    "Added chainlink to the smash gates",
+    "New radial blur, motion blur turned down to keep the road crisp while keeping the edge-of-screen speed blur"
+   ],
+   "sourceIds": [
+    "steam-4734020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4734020/view/1844115010491520"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-17T10:00:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-4734020",
+      "checkedAt": "2026-12-02T17:23:32.956Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:32.956Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "a675926efb73",
+   "text": "Look behind camera is broken on Legacy Camera system.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "f48d39d0e3bd",
+   "text": "Corruption on map junctions.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "3086a4fe24f0",
+   "text": "Occasionally an Aftertouch Takedown resets you too far back/AI too far forward",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "943159135186",
+   "text": "Player car control issues during Takedown camera and buggy post-Takedown camera behaviour",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "5420c196a055",
+   "text": "Some walls are overly bouncy",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "be0ddaa41849",
+   "text": "Mismatch between checkpoint widget and the minimap icons",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "493a95e0074b",
+   "text": "Respawning stationary after hitting the water",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "83f9c7219bca",
+   "text": "Resetting where Photo Mode last used in some circumstances (yet to be reproed)",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "bde08efe2659",
+   "text": "Flatbeds shooting forward, traffic collisions generally (see below)",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "fdc378505fdd",
+   "text": "Storm Drains still cause some handling issues",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@1"
+  },
+  {
+   "id": "ed44de6f7519",
+   "text": "This is still a work in progress, and we're aware of several areas that need further attention:",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "f435e723ee2d",
+   "text": "Respawns after Takedowns/Crashes: Cars can still occasionally recover in the wrong place (for example, on buildings or railway tracks), or without a period of invincibility.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "a38ad7b22a76",
+   "text": "Physics, camera and handling: Occasional issues remain, including cars bouncing into the air, getting stuck or behaving strangely when landing on uneven surfaces.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "44937310ac98",
+   "text": "Traffic: Vehicles can still change lanes suddenly or be positioned unfairly around corners.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "f4d13ae6d70c",
+   "text": "AI balancing: The AI can still be too difficult in some situations and too easy in others.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "02a84536853b",
+   "text": "Rolling starts: This is their first appearance in the Playtest, and they need further work.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "9de15275a536",
+   "text": "Tailgate Takedowns: These are currently being awarded too generously.",
+   "status": "addressed",
+   "firstReleaseId": "wreckreation-2-410777@4",
+   "addressedBy": "wreckreation-2-410777@patch-2026-10-13",
+   "addressedAt": "2026-10-13T07:09:45.000Z"
+  },
+  {
+   "id": "9fa1d08df20f",
+   "text": "Visual clarity and performance: Some players are experiencing blurriness, stuttering or frame-rate drops.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "c5907aeef612",
+   "text": "We're continuing to investigate these issues.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@4"
+  },
+  {
+   "id": "c6ba6dbb6cb1",
+   "text": "It's almost impossible to write a definitive list of known issues at the moment because we're still working on so much of the game! But here are some of the main things we're aware of.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@patch-2026-10-13"
+  },
+  {
+   "id": "4ef0bf23da8b",
+   "text": "Rolling starts: These have only recently been introduced to the Playtest and need further work.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@patch-2026-10-13"
+  },
+  {
+   "id": "757ffdf422b7",
+   "text": "Tailgate Takedowns: We've adjusted the requirements in this patch, but we'll continue to review how they're being awarded.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@patch-2026-10-13"
+  },
+  {
+   "id": "7bea53f552df",
+   "text": "There are also plenty of other aspects of the game design that aren't final yet. For example, events will feature vehicles from different classes rather than always being restricted to a single class, and we're still working through the progression system.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@patch-2026-10-13"
+  },
+  {
+   "id": "84e081358271",
+   "text": "Our focus remains on making sure that every race is a battle, and we're continuing to make changes based on what we're seeing and what you're telling us.",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@patch-2026-10-13"
+  },
+  {
+   "id": "6fdb2b2feefc",
+   "text": "We hope you enjoy playing!",
+   "status": "open",
+   "firstReleaseId": "wreckreation-2-410777@patch-2026-10-13"
+  }
+ ]
+}

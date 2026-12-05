@@ -1,0 +1,909 @@
+{
+ "game": {
+  "id": "magical-blush-378222",
+  "igdbId": 378222,
+  "name": "Magical Blush",
+  "cover": {
+   "imageId": "coav8l",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coav8l.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4plv",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4plv.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "magical-blush-378222@1.07",
+   "gameId": "magical-blush-378222",
+   "displayName": "Hotfix 1.07",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-02T03:00:57.000Z",
+   "notes": [
+    {
+     "title": "Hot Fix: 1.07",
+     "items": [
+      {
+       "text": "QoL: Added the option to change the magic kit switching input behavior: Toggle / Hold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "QoL: Improved character control near edges when using a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Fixed a softlock that could occur when defeating the Wind Boss (Saschi) during the boss's grab attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Fixed several collision bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Fixed a softlock that could occur when reaching distant platforms in the Great Library.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "SFX: Added some sound effects to enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "QoL: Added the option to change the magic kit switching input behavior: Toggle / Hold",
+   "keyChanges": [
+    "QoL: Added the option to change the magic kit switching input behavior: Toggle / Hold",
+    "QoL: Improved character control near edges when using a controller",
+    "BUG FIXED: Fixed several collision bugs"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1845383656384743"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T03:00:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.943Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T03:00:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.943Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-02T03:00:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.943Z"
+  },
+  {
+   "id": "magical-blush-378222@1.06",
+   "gameId": "magical-blush-378222",
+   "displayName": "Hotfix 1.06",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-21T06:02:32.000Z",
+   "notes": [
+    {
+     "title": "Hot Fix: 1.06",
+     "items": [
+      {
+       "text": "BUG FIXED: Summon Ghosts spell lvl 3 cooldown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Electric Dash spell invulnerability window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Boss Yarah would leave the screen and not return during Boss Rush.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Fixed Boss Wyn's health bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Fixed the Boss Rush encounter so the werewolves appear during the final stage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "BUG FIXED: Fixed the overall game completion percentage count in the Save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Quality of Life: Reset the cooldowns of all spells when defeated, accessing the World Map, or interacting with a save zone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Quality of Life: Warn the player that they will lose their keys when leaving for the World Map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "BUG FIXED: Summon Ghosts spell lvl 3 cooldown",
+   "keyChanges": [
+    "BUG FIXED: Summon Ghosts spell lvl 3 cooldown",
+    "BUG FIXED: Electric Dash spell invulnerability window",
+    "BUG FIXED: Boss Yarah would leave the screen and not return during Boss Rush"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1844115010500423"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-21T06:02:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.942Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-21T06:02:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.942Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-21T06:02:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.942Z"
+  },
+  {
+   "id": "magical-blush-378222@1.05",
+   "gameId": "magical-blush-378222",
+   "displayName": "Update 1.05",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-18T03:21:18.000Z",
+   "notes": [
+    {
+     "title": "Update 1.05",
+     "items": [
+      {
+       "text": "NEW FEATURE: CASUAL MODE: A Casual gameplay mode for players who want a more relaxed experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NEW FEATURE: Controller Button Remapping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Quality of Life Improvement: It is now harder to fall into holes, pools, and lava.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quality of Life Improvement: Improved gameplay when playing with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balance adjustment to Kukkra Boss's speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balance adjustment and improved weak point indication when attacking Mapiclopi Boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balance adjustment to the amount of Coins dropped by defeated enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balance adjustment to the cost of spell upgrades in the Grimoire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "BUG FIXED: Opening the minimap while skiing on ice allowed the character's movement direction to be changed. Fixed! The character now maintains the same movement direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "BUG FIXED: Even after unlocking everything in the game, it was not possible to reach 100% completion. Fixed! It is now possible to reach and verify 100% completion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "NEW FEATURE: CASUAL MODE: A Casual gameplay mode for players who want a more relaxed experience",
+   "keyChanges": [
+    "NEW FEATURE: CASUAL MODE: A Casual gameplay mode for players who want a more relaxed experience",
+    "NEW FEATURE: Controller Button Remapping",
+    "Quality of Life Improvement: It is now harder to fall into holes, pools, and lava"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1844115010493724"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-18T03:21:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.941Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-18T03:21:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.941Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-18T03:21:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.941Z"
+  },
+  {
+   "id": "magical-blush-378222@1.04",
+   "gameId": "magical-blush-378222",
+   "displayName": "Hotfix 1.04",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-13T08:26:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings Magisters of Wyn!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've been working our magic on improvements and bug fixes this weekend. Here's what you can expect from those results in the game:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HOT FIX 1.04",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Crash when disabling the Input Icons displayed when switching magic kits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New game controller button sprites.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug Fixed: Key bindings were not being saved. They are now saved correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Bug Fixed: It was possible to activate the bad ending even after collecting Wyn's Bracelet Talisman. Now, the Bracelet must be equipped to activate the good ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Keys would disappear when using teleport.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Implementation: Dark Key and Door - A special key and door designed to block the path to the library.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "New game controller button sprites",
+   "keyChanges": [
+    "New game controller button sprites",
+    "Bug Fixed: Crash when disabling the Input Icons displayed when switching magic kits",
+    "Bug Fixed: Keys would disappear when using teleport"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1843481262699006"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-13T08:26:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.940Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-13T08:26:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.940Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-13T08:26:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.940Z"
+  },
+  {
+   "id": "magical-blush-378222@1.03",
+   "gameId": "magical-blush-378222",
+   "displayName": "Hotfix 1.03",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-12T14:34:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello magisters! Hope we're all enjoying a lovely weekend in Wyn! We have another update for you to correct a number of issues. You can find those detailed below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Be well, and keep hydrated!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HOT FIX 1.03",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Localization Update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Improved performance and collision for the Seismic Ring spell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Corrected the range of the Soul Steal spell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Corrected the range of the Earth Punch spell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed a crash when interacting with the minigame ball interact with Fire Wall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed a particle error when exploding mushrooms using fire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed an error when starting dialogues with the MENU activated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed the Cultist Boss preserving its health between the third and fourth encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed the Fire Key disappearing from the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed returning to the correct save zone after dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixed: Fixed the behavior of the Wyn’s Buckler Talisman.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Be well, and keep hydrated!",
+   "keyChanges": [
+    "Be well, and keep hydrated!",
+    "Bug Fixed: Improved performance and collision for the Seismic Ring spell",
+    "Bug Fixed: Corrected the range of the Soul Steal spell"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1843481262697567"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-12T14:34:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.939Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-12T14:34:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.939Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-12T14:34:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.939Z"
+  },
+  {
+   "id": "magical-blush-378222@1.02",
+   "gameId": "magical-blush-378222",
+   "displayName": "Hotfix 1.02",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-11T20:00:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings again, magisters! We have another patch to improve your experience in Wyn. Check the grimoire below for the changes that have been made!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hot fix 1.02",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several missing minimap icons in Port City of Laos, Skybeyond Spire, and The Breach Stage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing colliders to some rooms in The Breach Stage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "QA: Added visual feedback for equipped spells when switching spell sets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the saving of defeated enemies in The Deep and Crystal Cave Stage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added an option to enable/disable feedback for equipped spells when switching spell sets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the behavior of some spells, including Firewall and Earth Column.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the Zoom system for Windowed and Borderless Windowed modes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "It is now possible to equip the same spell in different slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Added missing colliders to some rooms in The Breach Stage",
+   "keyChanges": [
+    "Added missing colliders to some rooms in The Breach Stage",
+    "Added an option to enable/disable feedback for equipped spells when switching spell sets",
+    "Fixed several missing minimap icons in Port City of Laos, Skybeyond Spire, and The Breach Stage"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1843481262696302"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-11T20:00:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.938Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-11T20:00:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.938Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-11T20:00:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.938Z"
+  },
+  {
+   "id": "magical-blush-378222@1.01",
+   "gameId": "magical-blush-378222",
+   "displayName": "Hotfix 1.01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-11T03:51:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hail and well met, Magisters of Wyn!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you all for your support so far! It's lovely to see players enjoying the game and we appreciate the kind words. We also appreciate the feedback you've been sharing and have used this feedback to fix some issues in the game. Patch notes below for the studious scholars among you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Post-launch update list",
+     "items": [
+      {
+       "text": "Rebalancing the speed of the Kukkra Boss (Spirits Den Stage).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalancing the behavior of the Earth Key (The Breach Stage).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed bug: Abrupt switching between controls/keyboards, removes the issue of being unable to change direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug: Screenshot on STEAM",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed bug: Crash in the Summon Owl sections when colliding with blocking boards in the (The Deep and The Breach Stages)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Fixed bug: Abrupt switching between controls/keyboards, removes the issue of being unable to change…",
+   "keyChanges": [
+    "Fixed bug: Abrupt switching between controls/keyboards, removes the issue of being unable to change direction",
+    "Fixed bug: Crash in the Summon Owl sections when colliding with blocking boards in the (The Deep and The Breach Stages)",
+    "Hail and well met, Magisters of Wyn!"
+   ],
+   "sourceIds": [
+    "steam-3488640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3488640/view/1843481262694015"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-11T03:51:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.937Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-11T03:51:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3488640",
+      "checkedAt": "2026-12-02T16:24:42.937Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-11T03:51:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:42.937Z"
+  }
+ ],
+ "issues": []
+}

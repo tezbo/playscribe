@@ -1,0 +1,3236 @@
+{
+ "game": {
+  "id": "streets-of-rogue-2-220205",
+  "igdbId": 220205,
+  "name": "Streets of Rogue 2",
+  "cover": {
+   "imageId": "co6yzg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6yzg.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2xux",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2xux.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "streets-of-rogue-2-220205@31a",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Patch 31a",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-27T17:15:07.000Z",
+   "notes": [
+    {
+     "title": "Hey, rogues,",
+     "items": [
+      {
+       "text": "A new trailer has dropped at the tinyBuild Connect 2025 publisher showcase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The vid shows the progress Streets of Rogue 2 has made in the past couple of months. Check it out:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The trailer offers a quick look at",
+     "items": [
+      {
+       "text": "The worldbuilding progress (new biomes, chunks)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New animals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More crazy-ass situations that will be possible in the game: ...and more.: Regarding the release date, we know you want it; however, we're still putting the pieces together. As soon as we're ready, you'll know when the game will drop. Meanwhile, you can follow the development here on Steam and take a peek at the Roadmap.: ------------: I’ve updated the Streets of Rogue 2 Alpha Demo with a pretty sizable number of changes. As with the previous couple of updates, these mostly fall under polish and bug fixes. The series of major design and balance improvements that I’ve been planning for a while are still in the works. Plenty of work has been done on this internally, but I want to hold off on adding these changes to the demo until my work on this design pass is more or less finished.: I had hoped to update the demo every month or so until the Early Access release, but I ended up not sticking to that schedule for this update because… well frankly I couldn’t stop working on this thing for long enough to actually create and properly test a new demo build. So anyways, enjoy, but be aware that the demo is still by and large a sandbox where balance is in short supply.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Matt D: Patch Notes | v31a: New Features: Object button prompts - When standing near usable objects, NPCs etc., you’ll see text and a button prompt indicating how you can interact with the object. This feature can be turned off in the Gameplay Settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Graphics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All instances of fire now use animation frames instead of particle effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Particle effects appear when people, items and cars fall into water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alleviated shimmering at the edges of indoor lighting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for floor decals not appearing on the ground after blood explosions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for wreckage sprites not conforming to pixel grid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for wreckage sprites appearing above NPCs and objects after restoring saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs in certain non-standing positions not conforming to pixel grid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed occasional z-sorting issues on headwear defined as Masks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for vehicles’ shadow and alignment circles appearing above the floor layer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Electricity animations on damaged objects are now fulbright when playing in dark areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stoves light up when used",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain animations will ignore slow motion affecting the rest of the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Toned down the intensity of the lights that appear on objects, items and NPCs to avoid them feeling too bright or washed-out",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Light on doors disappears when door is opened",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Car headlights shine properly on objects, NPCs and items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for item held on NPCs’ backs not having an outline",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for depth mask issues with certain animals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted attack animation positioning for a number of animals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Alignment circles underneath animals are properly sized",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Short grass sprites are now considered part of the floor layer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player can sit on chairs, benches etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a bunch of new objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved/fixed a number of object sprites and animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a bunch of new wreckage sprites",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Small fixes to object placement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changes to collision in a bunch of objects to prevent pathfinding issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for instances of Flaming Barrels not displaying their fire animation when indoors, and also playing at wrong frame rate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for objects that are intended to be lit on fire (such as torches) not saving their “on fire” status correctly all the time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for some doors appearing locked when they are not and vice versa",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain tall doors having incorrect lighting at the top",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Interior locked doors can be made from materials other than Steel (previously any locked door would get marked as being impenetrable)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do Not Enter doors are consistently made of Steel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prisons have Do Not Enter doors on them consistently",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for instances of single doors appearing as double doors or garage doors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for locked Glass and “No Entry” doors being impenetrable despite not bearing that appearance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crates are destroyed when opening with Crowbar rather than becoming invisible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for objects with fires not displaying Damaged frames after their fire is extinguished",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for issues lighting fires in Fireplaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All environmental objects that are intended to be lit on fire (such as torches) can be lit on fire using any means the player has",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small fences have more appropriately sized colliders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for inventory items not being able to be combined using the mouse",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for quick-use health item button from SOR1 still working on gamepad (this is removed from the game in SOR2)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases of items on the ground being highlighted when the player is interacting with other objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Shopkeepers outside of towns in strip malls sometimes not having appropriate inventories for their shops",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for thrown weapons being interactable for a split second after the player throws them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Buildings/Environments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a bunch of new floor textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a bunch of new chunks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new type of fence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a number of new rugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rain particle direction during heavy wind is consistent with object animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Non-Playable Characters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new NPC type: Ranger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Animals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new animals: Raccoon, Crocodile",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new cars: Minivan, Vintage Car",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added wreckage sprites for all vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Vehicles now have properly sized colliders, whereas previously all cars were using the same size collider",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for car colliders being much too high when the car entered water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for being able to squeeze a car through some 1-tile-wide spaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Art fixes for a number of vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Car headlight sprites appear lit when headlights turn on",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interface / Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interface now resembles a phone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loads of fixes and improvements to tooltips and in-game menus to help communicate information clearly and concisely. Many of these aren’t covered here, but there’s a TON of them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All right-side menus have been altered to not include multiple scrollbars, so that they can be operated properly via gamepad in all circumstances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Context menus can be scrolled up and down if the number of choices available gets too long to fit on the screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map marker filters are functional, though not in-game yet (just waiting on art assets to enable them)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Icons added to tooltips, and general tooltip rework. Still work in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build Mode is now accessed on gamepad by holding the inventory button, since the right stick button is now dedicated to responding to NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Object sprites in Shop interface appear properly sized",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Speech bubbles contain the name of the NPC who is talking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dirt roads now appear on close-up map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Menu scrollbar handle size is clamped so they can’t become too small",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When certain NPCs’ names are displayed, the name of the location at which they work is also displayed. Currently happens for Clerk, Shopkeeper, Bouncer, and Goons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for Consumables tab in Personal Chest not working properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for item details remaining in the menu when the last item is removed from the player’s personal chest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases of durability bars on item slots being mismatched to their item or nonexistent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for mouse target highlighting objects when the player is using the gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for gamepad target and quest-related icons appearing beneath some tall objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPC map icons often appearing at the NPC’s home location rather than their current location",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Speech bubbles and other similar elements are sorted properly on the z-axis",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Key/button references within tutorials now reference the correct mappings, and may display images in place of text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mousewheel is now used to change the direction of objects in Build Mode, since F is now used as the “Respond to NPCs” button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Support for animated instruction text glyphs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spacing fixes for instruction text button glyphs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for incorrect instruction text appearing when viewing certain inventory filters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific cases of white outlines around NPCs and objects not disappearing as the player walks past",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for white outline sometimes remaining on animals after the player mouses over them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All buildable objects are now capable of being viewed in the crafting and shop interfaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buildable objects with multiple variants are properly sorted in various menu lists",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated title screen art",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When using gamepad, initial selections will default to your most recent character and world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special Abilities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for hacking (and other times player attempts to target far-away objects) sometimes causing errors on gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various new sound effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alleviation of some sounds taking a short time to load the first time they play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Artificial Intelligence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Water-based animals such as Sharks will jump repeatedly when they are on land",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Water-based animals do not move more slowly in the water, as humans do",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for NPCs sometimes not being able to walk through closed unlocked doors to visit venues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs getting stuck between objects and the wall to their south",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs sometimes not being able to leave their beds to go to work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPC leashing is defined much better than it was previously",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for NPCs sometimes facing the wrong direction while sitting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases of NPCs attempting to path to tiny cramped locations that they couldn’t actually get to",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for instances of NPCs sometimes not having a vocal response when they don't want to speak with you due to being Annoyed with you",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs sometimes standing next to chairs, benches etc. instead of sitting down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for chairs not always being properly associated with the table or desk next to them, resulting in more difficulties for NPCs trying to sit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for home base not being marked as an area that wandering NPCs should avoid (note that at least for the time being, you’ll need to place a floor for NPCs to avoid)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPCs are better about not attempting to path through homes and businesses that they do not own",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further fixes for NPCs taking jobs at locations they were not meant to",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for object/floor placement issue that could cause NPCs to receive an incorrect ownership ID and not treat property as their own",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain cases of cars getting stuck on the road",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs not being able to path through Fence doors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs often having difficulty pathing to larger objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "World Generation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects are capable of spawning only on certain days of the week",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for instances of pavement edges appearing in the middle of grass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs being placed in Prisons when they were not meant to if the prison was in the direct center of the building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dirt walking paths now properly connect to concrete roads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dirt walking paths within unique chunks now properly connect to standard dirt walking paths",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for world generation crash involving building placement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for error introduced in previous build that caused NPCs to appear at incorrect locations after the player sleeps to advance time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unimportant wanderer NPCs are prevented from spawning in a chunk when there is no viable spot for them, and have improved checking for potential spots to appear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for cases of NPCs being assigned “job positions” in tiny cramped spaces that they couldn’t get out from, between their assigned object and a wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Wall width is taken into account when environmental objects are shifted slightly after being placed near walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for floating point errors when determining whether or not to shift an object toward a nearby wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs occupying nonexistent beds if the bed was not spawned due to its randomized spawn chance not being met",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases of city border walls appearing in the middle of buildings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for instances of windows not being considered part of a wall within certain game systems, leading to issues with nearby objects and NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for building placed directly outside of cities not displaying pavement when appropriate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player being able to slip behind counters when directly next to the wall in certain cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for walking path transition issues going into Forest biome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for some biome transition tiling issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Forest grass appears properly when beneath the edges of city pavement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for pavement corners at the very edge of cities sometimes not appearing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the sand texture’s noise patterns not generating as intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for entrances in city wall borders not appearing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases of city wall border corners not appearing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Engine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Unity to version 2022.3.60",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Astar Pathfinding plugin to newest version",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better performance updating minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minimap is less likely to display black “unloaded” squares",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Internal (❗NOT VISIBLE IN THE DEMO❗)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added level editor support for “light” off-limits areas, such as the player walking behind a counter, where the penalties may not be as harsh as entering a strictly-off-limits area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added ability to randomize the biome texture of individual objects within the level editor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various small level editor improvements and fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Work on Disguises system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Work on Rat Ocarina and rat swarm functionality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hats and Masks can be worn at the same time, rather than both filling the “headwear” slot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Free Items debug UI now uses the new menu system rather than the SOR1 menu system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Feature: Respond to NPC - Previously, in order to interact with an NPC, the player would need to walk up to the NPC and press the Interact button. Now, NPCs (and potentially objects) have the capability to ask the player for a response through a UI prompt. At this point, the player can press the “Respond to NPC” button (F on keyboard, Right Stick Button on gamepad) to directly respond to the NPC regardless of their location.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Until next time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔗REDDIT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔗TWITTER (X)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔗TIKTOK",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 15,
+    "fixed": 61,
+    "balance": 1,
+    "other": 91,
+    "ps5": 0
+   },
+   "headline": "Added a bunch of new objects",
+   "keyChanges": [
+    "Added a bunch of new objects",
+    "Improved/fixed a number of object sprites and animations",
+    "Added a bunch of new wreckage sprites"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/1800357164574290"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-27T17:15:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.379Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-27T17:15:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.380Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-05-27T17:15:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.380Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@30a",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Patch 30a",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-20T21:40:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "In the previous update, I wrote the following about my intentions for the current update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "“The focus is intended to be design and balance changes with in-game UI updates sprinkled in. Unless I get sidetracked again!”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Want to take a wild guess what happened??",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What started as an earnest attempt to do the “big design/balance pass” ended with me going down some truly gnarly bug-fix rabbit holes. After a painful few weeks, I’m happy to say that a whole bunch of the major remaining bugs that I’d categorize as “very important” have been fixed, and the game is feeling a lot more stable for it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While I did actually manage to do a decent amount of work on gameplay and balance changes, I’ve decided to disable these additions for the time being, as they're not exactly in a shippable state yet. I'd rather save the new changes for a big gameplay revision update, rather than trickling them out. So if you played an earlier iteration of the demo and were waiting for big gameplay changes to happen, this probably isn’t the right time to jump back in. But, lots of necessary progress was indeed made, and I'm very happy to put a lot of this work behind me!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, you can keep an eye on SOR2's progress as we inch closer to the Early Access release by checking out the roadmap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matt D: Patch Notes | v30a",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Car: Cheap Sedan (I may rename this)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cars now have a proper acceleration rate, which will eventually vary based on the type of car and the player’s modifications. Currently, it will take a bit more time to reach top speed than before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Change to how cars handle drifting that should make them feel a bit less floaty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Projectiles shot from vehicles will gradually lose any added momentum that the vehicle has provided, fixing issues like rockets moving extremely slowly when shot out the back of a fast-moving car",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Camera zoom-in while driving has been made much less aggressive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interactions between cars and walls/objects have been adjusted such that more objects and walls are destructible when traveling at appropriate speeds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cars react realistically when hit with banana peels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Positions of abandoned cars are saved under more specific circumstances to reduce old car clutter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for cases where the player could randomly drive faster than they previously could due to the game determining the player was a panicked NPC and allowing them to drive faster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Music",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added two new “action” variants of existing music tracks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fix for music tracks ending early when the application was not in focus for a period of time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Art",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "LOADS of new object animations added. Many of these are very subtle but should add a bit more movement and life to the game world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Foliage no longer plays its “windy” animations by default, as before. These animations will be reserved for certain periods of time such as during a storm, while a more subtle set of animations are now applied for the remainder of the time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Graphics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for Bullets appearing under blades of grass, chest-high objects and bodies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Water Explosion sprites rendering as completely black",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain outfits that were meant to show skin (i.e. crop top) showing an invisible body",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain instances of shadows not appearing next to small Fences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Fence doors not having shadows to their bottom right",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for shadows sometimes not appearing next to Counters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain hairstyles clipping through the top of hats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for players’ and NPCs’ tall hair and hats appearing underneath the top of walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for car chassis not always appearing as the intended colors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for shadows not appearing on certain objects in the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for objects not always appearing in a pixel-perfect position, which could result in the objects feeling just slightly unstable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for some objects not having outlines around them when highlighted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Did a major pass on world objects, with a particular focus on how they are placed into the environment. Numerous fixes relating to the positioning of objects in the game world, fixing issues like objects clipping through walls, some pathing problems, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Bush variants added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All electronic objects now have proper “power on/off” mechanics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Proper “Wall Strength” values added to all wall varieties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Proper “flammability” values added to all wall varieties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players cannot sleep in beds when there is danger nearby",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes for object lighting on tall objects that extend beyond the top of walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Double Doors and Garage Doors placed inside buildings sometimes having the collider of a single door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Objects used in quests (i.e. “Destroy” quests) are not replaced by Butler Bots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for certain objects that got damaged appearing pristine when the player quickly leaves the area and returns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Doors sometimes appearing to be built with the incorrect material (i.e. Wood doors appearing as Steel doors)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Business doors will be locked if the business is intended to be open, but there is no NPC to cover that shift",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for certain objects not being spawned in the world when they should have been",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the player being able to attempt to make speeches at random Podiums throughout the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Sign object appearing invisible when facing certain angles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Killer Plant head disappearing when hit while snapping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Camera and Turret using incorrect sprites",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a number of types of chairs appearing too far away from their accompanying desk or table, sometimes resulting in NPCs not sitting down properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain objects placed by the player in Build Mode appearing above the player on the Z axis when the player is in front of them on the Y axis",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Certain objects can be moused over that previously could not",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buildings/Environments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Job Center door is always unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Non-Playable Characters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPCs and the player no longer always carry weapons in their hands when they are not in a dangerous situation. The weapon may appear on their back instead, much like Keys. I may adjust how this looks visually in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animals react realistically when hit with banana peels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI / Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage number text that appears in rapid succession is separated more to be more readable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for gamepad button images (glyphs) not appearing for certain gamepads, namely PS4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Game auto-detects Xbox, PS4 and Switch gamepads when choosing “recommended” glyphs in settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Fix for cases where the player was not able to select anything using the gamepad on the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the game going in slow motion if the player pressed Cancel on the main menu while “focusing” on tutorial messages with the gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Input fields on the title menus are alphanumeric-only, preventing players from creating impossible filenames",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brighter frames for input text on title menus, as they were extremely hard to see on certain screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for large numbers of purchasable objects not having associated images in the Shop interface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blank spaces are trimmed from the beginning and end of filenames entered by the player to avoid errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better error checking for Resume Game to avoid cases where games load with incorrect/buggy elements intact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for Resume button being selectable on the title screen when it should not be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When mousing over Keys on the map, information about the building will appear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for map markers sometimes displaying incorrect text when viewed with a gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for quest markers sometimes shifting positions frequently on the minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain important map icons (such as Mayor Building) disappearing from the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for target going haywire when aiming a throwable object while driving your car in keyboard/mouse mode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Various small title menu fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shops are now capable of restocking their inventory. Currently, they do this at 5 AM every day and restore the entirety of their inventory, but this will vary a lot more once I give this a proper balance pass.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Banana peels are no longer considered Lethal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Land Mines no longer bounce off cars",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for collision sound effect playing when the player hits small objects with their car, such as foliage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for internal quest-giver error that could manifest itself in various ways",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Artificial Intelligence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a major error that had been present in the last couple of releases that was causing many NPCs to not get assigned to the jobs they were meant to take. This resulted in businesses often being much less populated than they should have been.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPC homeowners who catch the player sleeping in their bed not immediately facing the player and telling them to leave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjustments to NPCs’ pathing locations when pathing to objects, preventing some instances of them getting stuck. Some instances still exist, currently looking into that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an error where NPCs assumed many objects were blocked by walls on the left or right sides, preventing proper pathing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a pathing issue where NPCs would sometimes walk into walls when trying to reach a bed near the wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs who move into homes to replace old NPCs moving in inconsistently in homes with more than one person",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs who move into homes to replace old NPCs having very low health",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for error in algorithm assigning NPCs to jobs in locations outside of cities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected some cases of NPCs working at buildings at which they were not meant to (i.e. Cop appearing at a military outpost)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs who live and work at the same location not going to their job properly if their bed was behind a locked door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "World Streaming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chunks of the game world are now loaded more quickly when necessary to greatly alleviate black squares appearing due to not-yet-loaded sections of the game world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the frequency of minimap updates to alleviate cases where not-yet-loaded parts of the map would appear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fix for minimap sometimes displaying incorrect pieces when the player moves quickly across the map. In cases where chunks have not yet loaded, black squares will appear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleanup and small fixes for new chunk sizes introduced in the previous build",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for cases of player teleporting after resting in a bed or getting stuck in a black void",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for weird issues stemming from the game sometimes getting data from the wrong “chunks” of the world when loading new chunks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Engine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Unity version to 2022.3.57",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Internal (❗NOT VISIBLE IN THE DEMO❗)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is now possible to call quest-givers in the UI to receive new quests instead of physically visiting them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Major changes to the in-game menu UI: The number of tabs has been reduced to 3, with the less important menus being selectable from the first tab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects react differently to different weapons, i.e. your bare fists won't knock down a tree (unless you're remarkably strong), and while you can technically shoot down a tree with a shotgun, it's probably not worth the cost of the bullets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dirt paths, roads, etc., can be extended from one chunk to another very easily, allowing more natural connections to roads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New vehicle added: Armored Boat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Animal: Hermit Crab",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A bunch of new wall varieties added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several new crops added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2 New “Disaster” music tracks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Method for viewing every variant of every game object simultaneously from the level editor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Female Gorillas!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 47,
+    "balance": 1,
+    "other": 67,
+    "ps5": 0
+   },
+   "headline": "New Car: Cheap Sedan (I may rename this)",
+   "keyChanges": [
+    "New Car: Cheap Sedan (I may rename this)",
+    "Added two new “action” variants of existing music tracks",
+    "New Bush variants added"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/1794102528313766"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-20T21:40:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.376Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-20T21:40:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.376Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-03-20T21:40:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.377Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@29",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Patch 29",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-01-31T19:51:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The latest version of the Streets of Rogue 2 alpha demo is here! My primary focuses since the previous version have been improvements to city generation, a greatly expanded save system, and solidifying the frontend UI’s functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Astute readers of the roadmap might remember that I had planned to add Cell Phone functionality this month. I got a bit sidetracked with the world generation improvements, but I had been planning to take care of these before Early Access release anyway. The Cell Phone will probably fit in better with the next update, on which the focus is intended to be design and balance changes with in-game UI updates sprinkled in. Unless I get sidetracked again!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a reminder, I’ll be keeping quiet about SOR2's release date until I’m 100% certain about a specific date. In the meantime, you can track my current progress on the roadmap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch Notes | v29b",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Save System Overhaul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now stores your last 10 auto-saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game can be saved manually from the title menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saves can be deleted and copied from within the game’s UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your most recent game can be resumed with a single button press by clicking Resume on the title screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Saved game menus load much more quickly if the player has a lot of files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More information about saved worlds and characters is available through the menu system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frontend UI Overhaul - Many of the frontend menus were previously using the old Streets of Rogue 1 system. Everything has now been updated to SOR2’s system, which will make it much easier for me to add new menus and menu items going forward. While there is still room for improvement on the visual front, functionality-wise these are getting to be very solid.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New \"chunks\" - Hundreds of new chunks have been added to the pool. Anyone who messed around with SOR1’s level editor will know that “chunks” are the building blocks of the world, and can contain buildings, roads and other features of the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New “chunk” sizes - Four new sizes of these have been added to help flesh out the world, bringing the total to 12. For comparison, SOR1 had 3 sizes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Denser Cities - One of the common complaints about previous versions was that cities tended to have too much open space. This has largely been solved through the use of new types of chunks meant to fill out these spaces without creating an overload of insignificant buildings. City generation will continue to receive improvements throughout development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World Generation Versioning - Previously, any updated to the world generation would cause problems for existing saved games. Now, the game will identify which version of world generation your saved game was using and revert to that version when loading the saved game. In addition, you can choose which world gen version you want to use when starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wreckage sprites - 1,000+ new wreckage sprites have been added, meaning nearly every object in the world should have its own wreckage sprites.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new music track has been added, in addition to new ‘action’ versions of several existing music tracks, which will play during higher intensity moments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "World Generation Bug Fixes - A number of world gen issues from previous versions have been cleaned up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player cannot command NPC employees to stand in deep water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes for various issues relating to drowned NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visual fixes for city edges when other notable buildings were close by",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Status text improvements to avoid text/visual clutter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bunch of fixes relating to claiming land",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bunch of small improvements and optimizations to map displays",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for magnetized items being non-interactable if the player did not have room for them in their inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Items will not initially magnetize toward player if they have no space in their inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for incorrect sound effect often playing for magnetized items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player-built objects sometimes appearing far too bright",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Camera no longer zooms in abruptly when driving through objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lots more minor bug fixes that I didn’t bother to track properly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Internal (not visible in the demo):",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several new animals added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bunch of new crops added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A couple of new vehicles added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Broken-down variant art for all vehicles, and functionality for these",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 31,
+    "ps5": 0
+   },
+   "headline": "New “chunk” sizes - Four new sizes of these have been added to help flesh out the world, bringing…",
+   "keyChanges": [
+    "New “chunk” sizes - Four new sizes of these have been added to help flesh out the world, bringing the total to 12. For comparison, SOR1 had…",
+    "Fixes for various issues relating to drowned NPCs",
+    "Fix for incorrect sound effect often playing for magnetized items"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/1790214123124628"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-31T19:51:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.373Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-31T19:51:02.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.374Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-01-31T19:51:02.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.374Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@27h",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Patch 27h",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-05T22:02:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "At this point, most of the substantial bugs present in the demo have been dealt with. In future updates, I'll be pushing forward with features like full gamepad support and local co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I've been reading all your feedback, and rest assured that the game will be going through some pretty hefty gameplay and balance changes in the near future. The demo needed to be released on a particular timeline for Steam Next Fest, which unfortunately didn't give me the opportunity to implement a big chunk of my planned designs, or do any sort of balance pass. I've been focusing on bug fixes since the demo launch, but that focus will shift soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay tuned, as I'm planning to release a detailed roadmap pretty soon, which should hopefully clear up any confusion about the state of the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "v27h",
+     "items": [
+      {
+       "text": "New Textures for various objects depending on the type of building they were spawned in. Internally a whole bunch of new objects were added that won't yet be visible in the game world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fix for timing-based potential crash in load sequence at 92%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a soft lock error relating to object spawns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for soft-lock attempting to spawn certain types of roadside buildings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player faction starting locations not always appearing on the map if they were too far from the player's initial starting point",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improvements to help ensure NPCs not get stuck between chairs/bed and wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for further cases of cars driven by NPCs getting stuck and facing the wrong angle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a couple of city-to-nature texture transitions where city pavement edges were shown at inappropriate spots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for doors inside apartment buildings not always being locked from the correct side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for effects of Confused carrying over when loading a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Well Rested carries over when loading a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for water explosion particle effects not appearing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Internally made several key map generation fixes, which you'll see in a future build. I'll be releasing all this at once, as this will likely screw up existing saved worlds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 9,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "New Textures for various objects depending on the type of building they were spawned in. Internally…",
+   "keyChanges": [
+    "New Textures for various objects depending on the type of building they were spawned in. Internally a whole bunch of new objects were added…",
+    "Fix for timing-based potential crash in load sequence at 92%",
+    "Fixed a soft lock error relating to object spawns"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/6146943657174074271"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-05T22:02:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.372Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-05T22:02:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.372Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-05T22:02:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.372Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@27g",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Patch 27g",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-28T17:46:09.000Z",
+   "notes": [
+    {
+     "title": "v27g",
+     "items": [
+      {
+       "text": "Adjusted “tank controls” driving handling to conform more easily to 90-degree angles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fix for some oddities resulting from the player returning to the main menu and entering a new world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pressing switches creates a small noise audible by NPCs a short distance away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for player-built floors appearing with incorrect texture upon when the player leaves and returns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for players having “1/1” stats when entering the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player-built walls placed on sand causing the surrounding sand to disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Buffs from food are now kept when loading a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When loading a saved game, status effect timers do not start until the gameplay actually starts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for locations failing to appear at times due to being “overlapped” by a dirt path",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Safe sometimes needing to be destroyed for a Destroy quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases where NPCs could get stuck trying to enter Police Boxes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases where NPC gang members would teleport to the player if the player had imprisoned a fellow gang member",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPC prisoners still technically remaining in the player's party if the player brought them to a Police Box",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Imprisoned NPCs will be properly replaced in their homes and jobs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for giblets appearing near Police Boxes upon leaving and returning to the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Flower Bed Plants being interactable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Prison doors that led directly outdoors being unlocked during the daytime for businesses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs not being interactable while on toilet and bench",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Certain floor textures (such as parking lot lines) will not appear if the building placed on grass rather than pavement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buildings in the wilderness will not sit on pavement unless it’s explicitly required",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for chests appearing to be non-interactable if they were opened prior to a quest item being placed into them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for trees and other environmental objects sometimes appearing on pavement at the edge of cities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for quest flavor text translations not falling back to English translation when text doesn't exist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for quests that involved arresting multiple people completing if only 1 NPC was brought to a Police Box",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If the player is driving a prisoner, they will wait until the car slows down and they can jump out to become mutinous",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for odd barrel icon appearing on map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs not being interactable while on toilet and bench",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases of questgiver NPCs appearing with incorrect facial features on UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Modifications to Cop quest locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for cases where objects for quests would spawn on top of each other",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain quest type variants not being generated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs sometimes spawning more than one of a particular key",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for status effect icons not always appearing after loading a saved game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed graphical issues with Shack rooftop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 25,
+    "balance": 1,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Adjusted “tank controls” driving handling to conform more easily to 90-degree angles",
+   "keyChanges": [
+    "Adjusted “tank controls” driving handling to conform more easily to 90-degree angles",
+    "Fix for some oddities resulting from the player returning to the main menu and entering a new world",
+    "Fix for player-built floors appearing with incorrect texture upon when the player leaves and returns"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/6212245217911958701"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-28T17:46:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.371Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-28T17:46:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.371Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-28T17:46:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.371Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@27e",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Patch 27e",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-23T19:16:57.000Z",
+   "notes": [
+    {
+     "title": "v27e",
+     "items": [
+      {
+       "text": "Reduced RAM usage by a bit, but a more sizeable reduction will be coming in a future update. I didn't add it to this one because its effects on world generation would invalidate existing saved worlds. I'll be working toward a solution of keeping existing worlds intact when such changes are made to world gen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "World generation loading has a consistently decent frame rate without any massive spikes. This will hopefully solve issues some players had with the game crashing during world gen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced world generation time by about 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fix for chunks loading a second time when the player returns to the title screen, resulting in increased RAM usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for cases where world generation could get stuck at 30% due to issues with placement of large cities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for black void appearing upon loading certain saved games, due to quest-related error",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for keys and safe combinations not always being loaded properly when the player quits the game and returns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Mayor Hat being un-retrievable if the Mayor fell down a hole, it will teleport out of the hole (this will be dealt with in some other way in the future)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for gang members getting teleported out of the player's view when their fellow gang members leave the play area. This was also responsible for cars getting stuck when driving with certain NPCs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for quest location icons not zooming in and out on the map if the player had previously discovered that location",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player not being able to drag and drop inventory items in keyboard/mouse mode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for Hacker NPC not properly hacking Car for the player to drive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player stat boosts carrying over permanently when saved games are loaded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Trash Cans and other environmental objects appearing next to homes that the player has built",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a bunch of animal interactions being possible that didn't make sense",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for incorrect website link on title screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Recipes for which the player has crafting ingredients appear at the top of the crafting list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "v27f",
+     "items": [
+      {
+       "text": "Fix for timing-related issue that caused players to start the game stranded in the middle of the ocean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for players being able to access coop menus via the gamepad (it didn't work by the way, no need to save your old builds).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 14,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Reduced world generation time by about 50%",
+   "keyChanges": [
+    "Reduced world generation time by about 50%",
+    "Fix for black void appearing upon loading certain saved games, due to quest-related error",
+    "Fix for Hacker NPC not properly hacking Car for the player to drive"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/6212245217911797832"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-23T19:16:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.369Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-23T19:16:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.370Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-23T19:16:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.370Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@patch-2024-10-21",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "The First Alpha Demo Patch: Partial Controller Support, Bug Fixes",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-21T11:09:04.000Z",
+   "notes": [
+    {
+     "title": "v27c",
+     "items": [
+      {
+       "text": "Partial gamepad support added - Gamepad is usable for most aspects of the game, with the exception of home-building and most content in the menu system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loads of localization fixes all over the place, all Chinese and Russian font issues should be fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for not being able to delete characters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the player being able to teleport their car into Mayor's Office (I may add this back in as a special skill)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Keycard to Mayor Office elevator not always working",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for issues with people who are arrested and sent to Police Boxes not being fully \"cleared\" from the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs refusing to exit car when brought too close to the outdoor Police Box",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Certain items no longer appear in shops. I'm talking about items that the player really shouldn’t have",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animals no longer animate while frozen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for title screen image not appearing when the player returns to the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for error when speaking to upper-level Clerk in Mayor’s Office",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPC Enforcers will not attack an NPC that the player (also an Enforcer) has tased or made dizzy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for NPC hostility issue based on an incorrect assumption that player is hostile toward someone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player being able to interact with NPCs on the ground as if they were alive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player being able to Imprison dead NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain in-game sprites not appearing within text meshes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various tooltip text fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for ammo count not appearing at the top of the screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for error relating to NPCs getting out of cars",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for NPCs sometimes gaining a shop inventory that they weren't supposed to have",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various art fixes and changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Credits list added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "v27d",
+     "items": [
+      {
+       "text": "Fix for food recipes not appearing properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Korean text not appearing properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 16,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Fix for not being able to delete characters",
+   "keyChanges": [
+    "Fix for not being able to delete characters",
+    "Fix for Keycard to Mayor Office elevator not always working",
+    "Fix for NPCs refusing to exit car when brought too close to the outdoor Police Box"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/6212244583190144502"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-21T11:09:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.368Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-21T11:09:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.368Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-21T11:09:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.368Z"
+  },
+  {
+   "id": "streets-of-rogue-2-220205@major-2024-07-18",
+   "gameId": "streets-of-rogue-2-220205",
+   "displayName": "Early Access Launch Date Update; Sign Up for Playtest",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-18T17:10:13.000Z",
+   "notes": [
+    {
+     "title": "I have a couple bits of development news! Here’s the short version",
+     "items": [
+      {
+       "text": "📅 Streets of Rogue 2 is moving from its original release date of August 14th to a new release date of October 22nd.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🎮 We’ll be conducting an Open Playtest on Steam in the near future, free for anyone to join!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "But wait, a new release date? What’s going on here? What sort of shenanigans are at play? Well, I assure you the answer is a lot less interesting than that. I, uh… couldn’t program quite fast enough. :p",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While SoR 2 has had a few more folks working on it than its predecessor, I’m still the sole programmer/designer of this thing. Compared with other disciplines, programmers are notoriously bad at predicting how long a given task will take. Now replace “task” with “entire Early Access-ready game,” and as you can probably imagine, guesstimating correctly gets a tad trickier. I’d been targeting a summer launch for a while, which has led to a pretty intense 2024. And while the original release date would have been technically achievable, it would have also been tighter than I was comfortable with. The new date allows me some breathing room and the opportunity to make the game that much better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new release date will also give me time to conduct a large-scale Pre-Release Playtest. If Streets of Rogue’s history tells me anything, this should benefit development. Before the original SoR went into Early Access, I released a bunch of builds of the game for free. This was super useful for getting player feedback and paved the way for a smooth launch on Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The ETA for the future Playtest is late August / early September. Stay tuned for more news on that!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Go to the game's page and click the \"Request Access\" button to sign up now:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The prospect of releasing a pre-Early Access version of SoR 2 has often crossed my mind. But while SoR 1’s simple level-based structure lent itself well to creating nice little vertical slices of gameplay to iterate on, SoR 2’s long-gestating open world and numerous broader-scale systems have taken longer to gel. Even then, there’s still a LOT of malleability in a lot of areas of the game, which is why I’d like to hear your opinions!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for your patience, everyone! Looking forward to getting the game into your hands!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Join the community",
+     "items": [
+      {
+       "text": "🔗DISCORD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔗REDDIT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Follow Streets of Rogue 2 on social media",
+     "items": [
+      {
+       "text": "🔗TWITTER (X)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔗TIKTOK",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "The ETA for the future Playtest is late August / early September. Stay tuned for more news on that!",
+   "keyChanges": [
+    "The ETA for the future Playtest is late August / early September. Stay tuned for more news on that!",
+    "Go to the game's page and click the \"Request Access\" button to sign up now",
+    "📅 Streets of Rogue 2 is moving from its original release date of August 14th to a new release date of October 22nd"
+   ],
+   "sourceIds": [
+    "steam-2165810"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2165810/view/5969041959965392737"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-18T17:10:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-2165810",
+      "checkedAt": "2026-12-02T16:25:20.366Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:20.366Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,411 @@
+{
+ "game": {
+  "id": "sophie-starlight-whispers-148440",
+  "igdbId": 148440,
+  "name": "Sophie: Starlight Whispers",
+  "cover": {
+   "imageId": "co7ft4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ft4.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5hlt",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5hlt.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sophie-starlight-whispers-148440@major-2026-03-14",
+   "gameId": "sophie-starlight-whispers-148440",
+   "displayName": "Update and bugfixes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-14T17:58:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’ve reached the first weekend with Sophie: Starlight Whispers available worldwide, and we’re sending a few fixes in the next update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🐞 Bugs fixed",
+     "items": [
+      {
+       "text": "Fixed the localization of the choice scenes that were appearing only in Portuguese;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where opening the Steam overlay while other UI elements were on screen would prevent the menu from closing or cause conflicts;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed Leon’s side quest, where it was not possible to deliver the items if the game had been saved with the first objective already active;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a temporary safeguard to prevent two swords from being equipped when loading a saved game, while we continue investigating what may cause this behavior;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Additional fixes related to the \"Third Eye\" spell, which could occasionally fail to stop working and leave the screen black;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a progression notification that was not triggering at the correct moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We will continue working to improve the game, and you are helping a lot by reporting the issues you encounter. Our sincere thanks to everyone who has been engaging so much with Sophie.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Reminder",
+     "items": [
+      {
+       "text": "Leaving a review about your experience with the game helps other players get valuable information about Sophie: Starlight Whispers. Don’t forget to leave your review as well!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Youth Gaming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed the localization of the choice scenes that were appearing only in Portuguese",
+   "keyChanges": [
+    "Fixed the localization of the choice scenes that were appearing only in Portuguese",
+    "Fixed a progression notification that was not triggering at the correct moment",
+    "Fixed Leon’s side quest, where it was not possible to deliver the items if the game had been saved with the first objective already active"
+   ],
+   "sourceIds": [
+    "steam-1562140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1562140/view/1826992588598316"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T17:58:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1562140",
+      "checkedAt": "2026-12-02T16:25:16.285Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T17:58:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1562140",
+      "checkedAt": "2026-12-02T16:25:16.285Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-14T17:58:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:16.285Z"
+  },
+  {
+   "id": "sophie-starlight-whispers-148440@post-2026-02-15",
+   "gameId": "sophie-starlight-whispers-148440",
+   "displayName": "Demo Patch Notes #1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-02-15T14:38:54.000Z",
+   "notes": [
+    {
+     "title": "Bugs",
+     "items": [
+      {
+       "text": "Localized the Yes/No buttons on the overwrite save popup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing colliders on some platforms inside the Wizard's Mountain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Subtitles during Sophie's death event against the Skeleton King didn't match the resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "On Oak Park it was possible to go outside the scene limits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Steamdeck",
+     "items": [
+      {
+       "text": "Implemented steamdeck's resolution support",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added cloud save on Steam account",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Now you can use the same save across your Steamdeck and/or PC",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Adjustments",
+     "items": [
+      {
+       "text": "Frontground on Dwarf Forest were cutoff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a few potion charges plant were you fight the skeleton horde on the Castle's Basement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated Sophie's portrait art with the bird people's mark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added the option to skip the dialogue scenes entirely (in addition to advance each phrase)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Youth Gaming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 5,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Frontground on Dwarf Forest were cutoff",
+   "keyChanges": [
+    "Frontground on Dwarf Forest were cutoff",
+    "Added a few potion charges plant were you fight the skeleton horde on the Castle's Basement",
+    "Updated Sophie's portrait art with the bird people's mark"
+   ],
+   "sourceIds": [
+    "steam-1562140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1562140/view/1824644522843563"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-15T14:38:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1562140",
+      "checkedAt": "2026-12-02T16:25:16.283Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-15T14:38:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1562140",
+      "checkedAt": "2026-12-02T16:25:16.283Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-15T14:38:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:16.283Z"
+  },
+  {
+   "id": "sophie-starlight-whispers-148440@major-2023-02-24",
+   "gameId": "sophie-starlight-whispers-148440",
+   "displayName": "Big update for the Sophie demo!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-02-24T23:00:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "After much feedback and learning, today we release a new version of the Sophie demo, which is closer to what we want the full game to be. Improvements have been made to several aspects of the game: mechanics, UI, progression, dynamics, script, etc. We believe we have now achieved the quality we intend to maintain until the end of development to make sure our players have an immersive and fun experience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy this new demo and send us your feedback – it's extremely important to us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special thanks to everyone who has been part of this journey with us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Special thanks to everyone who has been part of this journey with us!",
+   "keyChanges": [
+    "Special thanks to everyone who has been part of this journey with us!"
+   ],
+   "sourceIds": [
+    "steam-1562140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1562140/view/5059268543362016429"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-24T23:00:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-1562140",
+      "checkedAt": "2026-12-02T16:25:16.281Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-24T23:00:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1562140",
+      "checkedAt": "2026-12-02T16:25:16.281Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-02-24T23:00:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:16.281Z"
+  }
+ ],
+ "issues": []
+}

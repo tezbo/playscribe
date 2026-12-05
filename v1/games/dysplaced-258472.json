@@ -1,0 +1,1944 @@
+{
+ "game": {
+  "id": "dysplaced-258472",
+  "igdbId": 258472,
+  "name": "Dysplaced",
+  "cover": {
+   "imageId": "cobjgz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobjgz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5cdo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5cdo.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "dysplaced-258472@0.8.7",
+   "gameId": "dysplaced-258472",
+   "displayName": "Update 0.8.7",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-19T10:28:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Auto-store disable moving with items in player inventory slots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed throwable aim to water bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unified buildable wall ordering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed stash bug allowing items in disabled slots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Petrified wood as fuel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue in Iakara where the player was able to access Reservoir puzzle without opening the ancient door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blocked movement behind death tuto window",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Not flashing emptying hp bar when enemy dies from full hp",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed +0 heal notifications when poisoned with lifesteal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed hoe secondary material counting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed thrown spear sometimes stopping mid-air",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed kick/spear mixup bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some missing drops",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a mid quest dialogue to Elisa in Iakara",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Obstacles wont produce various DOT sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an informative error message when attempting to join a full lobby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Net game world info for clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Other net game fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added missing colliders to certain objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added more time to puzzle level timers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "General terrain fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crash fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 7,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Added some missing drops",
+   "keyChanges": [
+    "Added some missing drops",
+    "Added a mid quest dialogue to Elisa in Iakara",
+    "Added an informative error message when attempting to join a full lobby"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1849827110427859"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T10:28:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.955Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T10:28:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.955Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-19T10:28:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.955Z"
+  },
+  {
+   "id": "dysplaced-258472@0.8.5",
+   "gameId": "dysplaced-258472",
+   "displayName": "Patch 0.8.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-27T11:09:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hoe secondary creating multiple plots at once (skill gated)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Seed bag multiplant option (behind skill)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stamina costs reduced for dodge and jump in combat and some tweaks in stamina calcs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed escing out of build mode pushing menu screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed puzzle door bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPC idle flavor anims enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted axe secondary damages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Campfire deconstruction can be done more freely",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Repopulated the correct dig spot for 'Digging Up Dirt' to solve a related issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added detection for blocking tombstone spawning in unreachable places for open-world levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can revive dead partner by sleeping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Danger zone effects are reset if player revivable corpse is moved out of the zone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revamped some Ananke spire and pylon areas with problematic construction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buried treasures require slightly less accuracy to hit the right spot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed teleport effect sometimes missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stuck spot/hole/terrain fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed building collapser bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Light ray fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crash on controller disconnect",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed local coop join bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lots of optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 6,
+    "balance": 1,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Added detection for blocking tombstone spawning in unreachable places for open-world levels",
+   "keyChanges": [
+    "Added detection for blocking tombstone spawning in unreachable places for open-world levels",
+    "Adjusted axe secondary damages",
+    "Fixed escing out of build mode pushing menu screen"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1847286114048495"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-27T11:09:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.954Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-27T11:09:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.954Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-27T11:09:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.954Z"
+  },
+  {
+   "id": "dysplaced-258472@0.8.4",
+   "gameId": "dysplaced-258472",
+   "displayName": "Patch 0.8.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-12T12:51:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Chests and crevices hidden behind or under other actors now hide their interaction icon until the blocking object has been removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed hoe animation/fx glitches and removed buggy blob shadow from farm bed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Targeting adjustments which make ground sunken floorboards easier to destroy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Traders won't buy eternal materials plus plant matter and scrap wood anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed drowning enemy not counting as killed in quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dead enemy body inv container now floats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can interact with inventory containers while swimming to loot these",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Marking teleport/big fish POI complete on activation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing drops for Plaster buildings and building set base invulnerability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated water and waterfall shaders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Fixed hoe animation/fx glitches and removed buggy blob shadow from farm bed",
+   "keyChanges": [
+    "Fixed hoe animation/fx glitches and removed buggy blob shadow from farm bed",
+    "Fixed drowning enemy not counting as killed in quest",
+    "Fixed missing drops for Plaster buildings and building set base invulnerability"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1846018067940849"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-12T12:51:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.953Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-12T12:51:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.953Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-12T12:51:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.953Z"
+  },
+  {
+   "id": "dysplaced-258472@0.8.2",
+   "gameId": "dysplaced-258472",
+   "displayName": "Patch 0.8.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-29T11:50:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Perk for metal salvage: Chance to salvage metal from explosives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed smelter exploit bug where you could produce stuff without sufficient materials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where 'Razing Opportunity' would cede ownership of player built structures after quest completion. If you suffer from the issue, contact us via email/discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where spirit intro dialogues would get cut off due to playing in coop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed general terrain issues/stuck positions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Iakara market rebuild quest did not remove materials from inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed hidden POI reveal and total count mismatch bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enlist help quest goals in 'Cornering the Market' quest autocompleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Cultist Crossbow loot drops to bolts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed target change while blocking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where 'Rude Banners' was unable to be completed due to a related issue with 'Cornering the Market'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed consecrant bugs like out-of-range attacks, too much pacing around, no counter to close combat bashing and a few other things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Caster staff glow indicates cast readiness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed dialogue trigger bug on stage enter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixes to terrain/collapsable buildings etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stair destruction bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blocked XP cheese by completing/uncompleting quest phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed high jump while targeting bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Perk respec confirm dialogue added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed cold protection from metal armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted sandstone texture",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Steel armor got some bonuses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item/controls bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved explosion visuals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added missing creatures, enemies and bosses to collection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Typo fixes to dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crash bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 16,
+    "balance": 1,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added missing creatures, enemies and bosses to collection",
+   "keyChanges": [
+    "Added missing creatures, enemies and bosses to collection",
+    "Fixed smelter exploit bug where you could produce stuff without sufficient materials",
+    "Fixed an issue where spirit intro dialogues would get cut off due to playing in coop"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1844751498233980"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-29T11:50:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.952Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-29T11:50:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.952Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-29T11:50:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.952Z"
+  },
+  {
+   "id": "dysplaced-258472@patch-2026-09-07",
+   "gameId": "dysplaced-258472",
+   "displayName": "Small Patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-07T10:27:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed bug reporter issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Map cursor bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed aiming bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed built structure disappearance bug (not retroactive)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that sometimes caused multiplayer games to disconnect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rotation of buildable stair corner piece",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed bug reporter issue",
+   "keyChanges": [
+    "Fixed bug reporter issue",
+    "Fixed built structure disappearance bug (not retroactive)",
+    "Fixed a bug that sometimes caused multiplayer games to disconnect"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1842846814452763"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-07T10:27:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.950Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-07T10:27:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.951Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-07T10:27:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.951Z"
+  },
+  {
+   "id": "dysplaced-258472@0.7.11",
+   "gameId": "dysplaced-258472",
+   "displayName": "Patch 0.7.11",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-02T09:39:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Nerfed blood drinker and modified the description",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Owned perks print 2/5 instead of x2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modifier descs normalized to sentence case",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slow brew desc fixed in perks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusting hp and damage display according to difficulty in creature info",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where a number of crevices were unable to be traversed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed buff display bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed lag spike in perks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Helos boss bug regarding world map data registration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Revised dialogue for Jekaja for hinting where the 'Harbormaster' might be located",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed boss dialogues at helos and cultist cave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that could leave the player unarmed in multiplayer mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fishing now always ends correctly in multiplayer mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed bug where your character moves when you use gamepad in char creator after opening with char creator device",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cancel in character creator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Anra conversation anim",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Anra shooting loop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crash bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More loading speed optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 1,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Added Anra conversation anim",
+   "keyChanges": [
+    "Added Anra conversation anim",
+    "Nerfed blood drinker and modified the description",
+    "Fixed an issue where a number of crevices were unable to be traversed"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1842846814439769"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T09:39:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.950Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T09:39:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.950Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-02T09:39:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.950Z"
+  },
+  {
+   "id": "dysplaced-258472@0.7.9.10",
+   "gameId": "dysplaced-258472",
+   "displayName": "Update 0.7.9.10",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-28T06:59:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A tutorial message for perks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loading speed optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hiding irrelevant stats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harvesting gives XP now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stat display improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If common perks run out in a category, show uncommon, rare, legendary properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If all perks run out in a category, show exhausted on category button, disable button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some missing drops to a variety of actors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweaked some Alchemy recipes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added dig spot reveal sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added some missing drops to a variety of actors",
+   "keyChanges": [
+    "Added some missing drops to a variety of actors",
+    "Added dig spot reveal sound",
+    "A tutorial message for perks"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1842212951302225"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T06:59:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.949Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-28T06:59:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.949Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-28T06:59:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.949Z"
+  },
+  {
+   "id": "dysplaced-258472@0.7.8",
+   "gameId": "dysplaced-258472",
+   "displayName": "Update 0.7.8",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-08-11T06:23:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Our summer break is over and we're hard at work on the accumulated feedback. 0.7.8 brings a load of new fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added trader to Runovesi in Helos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added missing location label to Helos teleport in Centricos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some scripting issues for quest 'Clear Waters' and added and clarified dialogue related to the quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Alchemist and Hunter traders now stock herbs and meat respectively",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some placed the player could get stuck in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed steel axe hilt attack range bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed amphora placement bug in multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Scrolling change log with gamepad right thumb",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rotating character in inventory and char creator screens with gamepad right thumb",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No 'new item found' notifications for game start clothes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Renamed Red Polyester and Blue Polyester into Polyester and Nylon respectively",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy turning bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Respawn pos bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map POI fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crash bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Typo fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added trader to Runovesi in Helos",
+   "keyChanges": [
+    "Added trader to Runovesi in Helos",
+    "Added missing location label to Helos teleport in Centricos",
+    "Fixed some placed the player could get stuck in"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1840310314353267"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-11T06:23:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.948Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-11T06:23:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.948Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-11T06:23:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.948Z"
+  },
+  {
+   "id": "dysplaced-258472@0.7.6.2",
+   "gameId": "dysplaced-258472",
+   "displayName": "Update 0.7.6.2",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-25T18:20:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a stuck bug in the Spirit quest line",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed online coop barrier bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added crafting amount info",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crab animation fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combined skill unlocking multiple new buildable notifications into one, and added icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added crafting amount info",
+   "keyChanges": [
+    "Added crafting amount info",
+    "Fixed a stuck bug in the Spirit quest line",
+    "Fixed online coop barrier bug"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1836506165551371"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T18:20:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.946Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T18:20:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.947Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-25T18:20:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.947Z"
+  },
+  {
+   "id": "dysplaced-258472@0.7.4",
+   "gameId": "dysplaced-258472",
+   "displayName": "Update 0.7.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-16T12:32:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We're happy to report that the game is now Steam Deck verified! To be exact, already a previous build passed the verification, but to highlight the event, we'll call this 0.7.4. update a \"Steam Deck Update\".",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The game launched with playable rating and we were happy to publish that at the launch. During the last few weeks, we've been working on the UI scaling so that all important screens scale properly for the smaller screen of the Steam Deck and similar devices. We've personally played the game with Steam Deck and Rog Ally X. After the work we resubmitted the game for Steam Deck verification and we got the verified badge during the weekend!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There's still some stuff we'd like to do like a carousel system for quests when the UI scale is large and larger number of tracked quests starts to overlap with the minimap. Another thing is a separate UI scale modifier for the protagonist comments plus some other tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The performance on Steam Deck is quite good, but it could be better. Obviously the frame rate depends a lot on the choices the users make about the detail level. Dropping some fidelity can make the game run at constant 60 fps, but most players seem to prefer a bit more detail and not quite 60fps. Also, we might be able to squeeze out some more performance later from the engine, but that remains to be seen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "This imade depicts the Steam Deck FPS in Dysplaced - due to the limited amount of daily players, the fps may fluctuate with user detail choices each day.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Anyways, here are the change highlights from the 0.7.4.1",
+     "items": [
+      {
+       "text": "Steam Deck verified",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Cultist Sergeant boss fight beefed up with some rants and other story work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Raised gold dropped by large deposits and added more nodes to the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed ancient furniture being immune to damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Local co-op player no longer gets stuck attacking endlessly when the other player opens build menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed possibility to skip character creation when starting local co-op",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Forcing dismount on death in multiplayer to avoid revive issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Showing off-stage tombstone hints on map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Toolbar radial menu now draws correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Amphora counting bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed smelter progress bar bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed text color bug in story notes screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed stuck spot in Sanctus marble quarry",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed repair quest bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed teleport medal bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minor tool recipe cost tweaks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Food items sorting tweak",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We'll be working hard until the end of June and hopefully we can squeeze out an update next week too. For this week, we'll only update again if something really major is broken as we'll be celebrating Finnish Midsummer this weekend and Friday is a holiday!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 17,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Cultist Sergeant boss fight beefed up with some rants and other story work",
+     "Raised gold dropped by large deposits and added more nodes to the world",
+     "Fixed ancient furniture being immune to damage"
+    ]
+   },
+   "headline": "Cultist Sergeant boss fight beefed up with some rants and other story work",
+   "keyChanges": [
+    "Cultist Sergeant boss fight beefed up with some rants and other story work",
+    "Raised gold dropped by large deposits and added more nodes to the world",
+    "Fixed ancient furniture being immune to damage"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1835236783574125"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T12:32:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.945Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T12:32:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.946Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-16T12:32:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.946Z"
+  },
+  {
+   "id": "dysplaced-258472@0.7.3",
+   "gameId": "dysplaced-258472",
+   "displayName": "Update 0.7.3",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-09T08:28:25.000Z",
+   "notes": [
+    {
+     "title": "A patch with a bunch of bug fixes",
+     "items": [
+      {
+       "text": "Fixed crash when talking to Pottu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added radial menu option for hotbar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed delay on stopping fishing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enabled stopping fishing by switching active tool",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blocked opening inventory while swimming, drowning, or falling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rebalanced upgrade costs for available hand tools",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Distributed more resources across open world levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Regenerated some open world maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Conehead Cave was missing 'disallow_building' keyvalue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some 'owned' chimneys weren't properly parented to houses, making them vulnerable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some missing drops and vo's",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ancient' furniture now all destroyable, dropping marble",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added game version check to main menu multiplayer button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enabled upgrading compound item when one of the parts is maxed out",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed teleports initializing on travel arrive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed persistency bug in caves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed targeting bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gfx glitch at Kalanti Farmlands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor general fixes to stuck terrain, floating objects, minor grammar issues and general inconsistencies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed animals respawning inside player built house etc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moved XP rewards from collection quests to item return phase to stop infinite XP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added COOP enemies to Helos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed scripture POI not marked as read",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Showing tombstones in fast travel map, but highlighting travel points better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gunborg HP upped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixing various Gunborg and blocking bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Regenerated most cave maps due to missing lighting effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Drown bug fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 28,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed crash when talking to Pottu",
+   "keyChanges": [
+    "Fixed crash when talking to Pottu",
+    "Added radial menu option for hotbar",
+    "Fixed delay on stopping fishing"
+   ],
+   "sourceIds": [
+    "steam-2430390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2430390/view/1834602721201130"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-09T08:28:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.944Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-09T08:28:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2430390",
+      "checkedAt": "2026-12-02T16:24:17.944Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-09T08:28:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.944Z"
+  }
+ ],
+ "issues": []
+}

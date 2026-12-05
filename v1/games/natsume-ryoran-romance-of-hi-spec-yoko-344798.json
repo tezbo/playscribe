@@ -1,0 +1,95 @@
+{
+ "game": {
+  "id": "natsume-ryoran-romance-of-hi-spec-yoko-344798",
+  "igdbId": 344798,
+  "name": "Natsume Ryoran: Romance of Hi-Spec Yoko",
+  "cover": {
+   "imageId": "co9ufx",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9ufx.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar41oe",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar41oe.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "natsume-ryoran-romance-of-hi-spec-yoko-344798@post-2025-01-23",
+   "gameId": "natsume-ryoran-romance-of-hi-spec-yoko-344798",
+   "displayName": "Bug Fixes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-01-23T05:41:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where character illustrations would become misaligned when playing the game in \"Windowed\" mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where character illustrations would become misaligned when playing the game in…",
+   "keyChanges": [
+    "Fixed an issue where character illustrations would become misaligned when playing the game in \"Windowed\" mode"
+   ],
+   "sourceIds": [
+    "steam-3202040"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3202040/view/1789580505295170"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-23T05:41:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-3202040",
+      "checkedAt": "2026-12-02T16:24:50.423Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-23T05:41:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3202040",
+      "checkedAt": "2026-12-02T16:24:50.423Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-01-23T05:41:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:50.423Z"
+  }
+ ],
+ "issues": []
+}

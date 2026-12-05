@@ -1,0 +1,3546 @@
+{
+ "game": {
+  "id": "phantom-hysteria-166394",
+  "igdbId": 166394,
+  "name": "Phantom Hysteria",
+  "cover": {
+   "imageId": "co70jw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co70jw.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1p1f",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1p1f.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "phantom-hysteria-166394@hotfix-2023-09-13",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-13T00:44:22.000Z",
+   "notes": [
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Added Floating Combat Text (FCT)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Some audio tuning and optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Three FCT options in settings with toggle as well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase for orb intensity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed end of match screen to display all needed evidence rather than only what you didn't confirm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed end of match screen to say if the lobby picked the correct phantom and not if just the local player did",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fix for items floating when changing mesh/vanity/ DCing from game ect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for phantoms not attacking when getting near players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for phantom meshes being doubled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for immune showing up on totems for FCT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for clients seeing phantom at start of game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Added Floating Combat Text (FCT)",
+   "keyChanges": [
+    "Added Floating Combat Text (FCT)",
+    "Fix for items floating when changing mesh/vanity/ DCing from game ect",
+    "Fix for phantoms not attacking when getting near players"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5211283418275781075"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-13T00:44:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.524Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-13T00:44:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.524Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-13T00:44:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.524Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.2.2",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Hotfix 1.2.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-09T14:25:42.000Z",
+   "notes": [
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "ALL SETTING SAVES HAVE BEEN RESET FOR CHANGES TO TAKE EFFECT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased UV Flashlight battery life to 10 minutes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Phantom orbs are less obvious looking and less likely to show up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Audio optimization pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Graphical optimization pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shadow quality added to graphics settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Anti-Aliasing options simplified",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fog, lighting, and post-processing optimization passes on all maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue causing Bishop Manor's emissive textures to be brighter than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused Nurse Redcliffe's Cleansing Fire ability to do more damage at range than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused Nurse Redcliffe's Cleansing Fire ability to damage players through the shelves in ARPA Warehouse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that broke phantom subtitles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing title patch notes to be un-scrollable with mouse",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue causing player item animations to break when swapping weapons too quickly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing aim assist to work on invisible phantoms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing arcana card tool tips to display the wrong text for their rarity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing controller sensitivity to be tied to game framerate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where phone evac wording was incorrectly displaying the destination",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing vanity items to display the wrong names in store",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Adrenal Shot hold animation to offset correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 1,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Increased UV Flashlight battery life to 10 minutes",
+   "keyChanges": [
+    "Increased UV Flashlight battery life to 10 minutes",
+    "Fixed an issue causing Bishop Manor's emissive textures to be brighter than intended",
+    "Fixed an issue that broke phantom subtitles"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5159491482916399718"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-09T14:25:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.523Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-09T14:25:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.523Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-09T14:25:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.523Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.2.1",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.2.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-02T09:33:13.000Z",
+   "notes": [
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Implemented equipment pegboards on all maps, improving equipment discovery efficiency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Yugo's textures to a higher resolution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Introduced a cross-progression screen catering to new players. This is for players who will be wanting to carry over their progress across all platforms Phantom Hysteria will be released on. Returning players can effortlessly log into their existing accounts by selecting \"Yes,\" whereas selecting \"No\" will lock your progress to Steam only. (If you select no, this will create a new Account and you will lose all current progress.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Incorporated shirt and jacket cosmetic slots in preparation for future vanity items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an FOV slider to the Options menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Substituted the Arpa Warehouse catwalk with a storage area for enhanced gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players now spawn in the training area in P.I.N.E HQ.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue that could sometimes cause a high pitched audio screeching.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved a bug causing players to lose control of their characters when being teleported by Morrigan.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused players to lose control of their character if the phantom execution failed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused the Padded Stock arcana card to not work as intended and has now been updated to only increase the damage of salt-based weapons by 5%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused some in-game badges to be given to all players in a lobby rather than just the player that initiated the action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused some match related badges to not be rewarded to players if they played on Arpa Warehouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 6,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Implemented equipment pegboards on all maps, improving equipment discovery efficiency",
+   "keyChanges": [
+    "Implemented equipment pegboards on all maps, improving equipment discovery efficiency",
+    "Added an FOV slider to the Options menu",
+    "Fixed an issue that could sometimes cause a high pitched audio screeching"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5141476355664342783"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-02T09:33:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.522Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-02T09:33:13.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.522Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-02T09:33:13.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.522Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.2.0",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.2.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-08-25T03:53:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Welcome to the Horror Harmony update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Updated all UI menus to be controller accessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Introduced in-game badge achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Steam achievements for enhanced gaming experience.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New map: ARPA Warehouse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Implemented an aim assist system supporting both controller and Mouse/Keyboard.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added the Dynamic Controller Sensitive system to enhance gameplay control.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Revamped HUD icon visuals for improved clarity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Phone is now the primary menu widget and is opened by \"Escape\" or \"Gamepad Start\" buttons by default",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adaptive HUD button icons that change based on input method (Controller or Keyboard/Mouse).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Refreshed design and animation of the new Arcana Card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revamped the Training area in HQ (Look forward to the upcoming Firing Range!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General VFX optimization pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Refined card mechanics: stacks are now removed upon activation and disabled when depleted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Altered card mechanics to only eliminate slots locked behind new class selection levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Implemented a phantom post-process effect upon taking damage, which enhances visibility when shot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated vanity grids for improved aesthetics, featuring accurate display names and updated skin images.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added \"lock\" icons to the HUD for locked class abilities, providing clear progression goals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Refreshed the Monitor model in HQ for a more immersive experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Snake mini game performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed EMF Barriers on all maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Equipment and Gadget Updates",
+     "items": [
+      {
+       "text": "Enlarged the player's chest flashlight for better visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spirit box now fully operational with all pings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extended Cross energy duration to last continuously for 20 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized adrenal shot mechanics: increased healing potency to 20, speed boost decreased to 10%, stamina regen raised to 3 per tick, and buff duration extended to 45 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sound Changes",
+     "items": [
+      {
+       "text": "Eliminated noise triggers associated with dropping items and reduced noise chance for walking steps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rectified RTCP issues to ensure UI sounds are clear and undistorted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Rectified an issue when petting Harold that previously triggered the Low Health filter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved problem preventing players from seeing after experiencing a second death after being revived.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Issue prohibiting players from reviving deceased teammates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 3,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "Updated all UI menus to be controller accessible",
+   "keyChanges": [
+    "Updated all UI menus to be controller accessible",
+    "Introduced in-game badge achievements",
+    "New map: ARPA Warehouse"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5141475722329334647"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-08-25T03:53:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.521Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-08-25T03:53:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.521Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-08-25T03:53:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.521Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.1.1",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Hotfix 1.1.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-07-24T22:41:47.000Z",
+   "notes": [
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Slight damage nerf for Lucas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated phantom box to only show ghost icon when the voice is evidence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Phantom box subtitles only show for the player holding the phantom box",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated chest light cookie to be clearer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed chestlight malfunction chance for now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lowered max gamma allowed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "New vanity items",
+     "items": [
+      {
+       "text": "Official P.I.N.E Hat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flat Cap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Jester Hat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Party Glasses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Round Glasses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cool Glasses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Football Helmet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hardhat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pure Gold Skin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rock Skin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed issue with flashlight battery percent wouldn't show up for clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where some visual effects wouldn't show up on \"low\" graphics settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where heartbeat sound would continue after game end",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 3,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0,
+    "topNew": [
+     "Official P.I.N.E Hat",
+     "Flat Cap",
+     "Jester Hat"
+    ]
+   },
+   "headline": "Lowered max gamma allowed",
+   "keyChanges": [
+    "Lowered max gamma allowed",
+    "Fixed issue with flashlight battery percent wouldn't show up for clients",
+    "Fixed issue where some visual effects wouldn't show up on \"low\" graphics settings"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5124584051985815141"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-24T22:41:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.520Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-24T22:41:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.520Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-07-24T22:41:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.520Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.1.0",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.1.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-07-22T00:53:39.000Z",
+   "notes": [
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "New Phantom character, \"Nurse Redcliffe\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Phantom model transparency update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Phantom executions and interaction animations are now all in first person",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New AI target acquisition system that relies on sight and sound to attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Phantom AI now have a harder time hearing and seeing players that are crouched",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Glowsticks can reveal hunting phantoms in their light",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New hand held flashlight equipment item",
+     "items": [
+      {
+       "text": "High powered flashlight takes up an equipment slot and has a battery that runs down with use",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Update to \"UV light\" equipment item",
+     "items": [
+      {
+       "text": "UV light now has a battery that runs down with use",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Chestlight",
+     "items": [
+      {
+       "text": "Now has a small random chance to malfunction and dim, requiring to be turned off and back on to fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Spirit Box",
+     "items": [
+      {
+       "text": "The spiritbox can now sometimes pick up on phantom voices (these voices DO NOT count as spiritbox evidence) and now uses phantom character voicelines for evidence. Spiritbox evidence type only occurs if the phantom RESPONDS to you talking to it. There will also be a flashing ghost icon on the spiritbox to indicate a phantom response",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Shaman",
+     "items": [
+      {
+       "text": "Player class \"Shaman\" new level 0 passive \"Nature Tuned\": Reduced stamina loss and can hear unbanished phantoms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General Updates",
+     "items": [
+      {
+       "text": "Player spawn points moved to saferooms and game now starts when all players move from spawn point",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Phantom Hunt alert sound effects removed so phantom hunts are no longer announced or obvious",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added random \"Tips\" to server travel screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added fade out and fade in when a player dies and becomes a ghost themselves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added AI \"Stalking\" feature during investigation phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New UI updates for player bars and phantom health bar that includes cutaway damage animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New UI \"debuff\" screen animations for burn damage over time effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Some new cosmetic hats added to in game store",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Phantom voices can no longer be heard globally pre-banishment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed issue where the \"Survivor\", \"Flak Jacket\", and \"Don't Cross the Streams\" arcana cards were not working as intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where phantom would sometimes disappear for long periods of time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where dead players could move around while on the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where phantom subtitles would sometimes be wrong",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where item animations were delayed for clients resulting in a sluggish feeling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the toilets would sometimes continue to flush",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue preventing some players from logging in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue preventing the use of some phone buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that sometimes punished players for guessing the entity type correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that cause Lucas to try to attack players through walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 10,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "New Phantom character, \"Nurse Redcliffe\"",
+   "keyChanges": [
+    "New Phantom character, \"Nurse Redcliffe\"",
+    "New Phantom model transparency update",
+    "Phantom executions and interaction animations are now all in first person"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5124584051975215759"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-22T00:53:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.519Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-22T00:53:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.519Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-07-22T00:53:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.519Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@major-2023-04-01",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Game Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-04-01T00:28:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "While not a new version update, we have decided to push changes from the current beta version to live! Most of these changes include improvements to the current in-game voice chat, as well as some quality of life and accessibility updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Vivox integration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text-to-speech for text chat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New option in contacts section on phone to mute other players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New option in contacts section on phone to deafen yourself",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Push-to-talk is available in the audio settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can now select device to use for VOIP in audio settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added volume slider for player mic adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added visual indicator when local player is muted or deafened",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added visual indicator when player is speaking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Morrigan and Molly can now cleave with slash attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "\"Coolant Tank\" and \"Don't Cross the Streams\" Arcana cards fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Match result screen should properly display XP, Ducats, and Ash received",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Morrigan's locomotion to be smoother",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Phantom swipes would inconsistently connect with crouched players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disabled Oculus and OpenXR due to issues with users with Oculus tracking causing long load times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "New option in contacts section on phone to mute other players",
+   "keyChanges": [
+    "New option in contacts section on phone to mute other players",
+    "Added volume slider for player mic adjustments",
+    "Added visual indicator when local player is muted or deafened"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/6839319551987275940"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-04-01T00:28:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.517Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-04-01T00:28:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.518Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-04-01T00:28:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.518Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.0.0.6",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.0.0.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-12-20T07:15:31.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Halloween decor has been removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cursor size has been updated to be a bit smaller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party health bars have been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added hover over player names",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Phantom AI targeting system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Phantom AI detection system to allow players to hide more easily while crouching",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Headquarters' lobby monitor now remembers your selected class and character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added randomized rotation physics to thrown objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Lucas's attacks and ult are more accurate but easier to dodge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Med Kit use duration slightly increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Holy Soaker now properly works with \"Parasite\" Arcana card",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Holy Soaker now works with damage buffs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lucas can now hit players when they're crouched",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shoulder light turns off when player dies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "EMF Mine can no longer be placed on anything other than the floor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "EMF Mine deactivates when picked up with something else in hand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cross no longer continues to drain after button release on Client",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed items falling through the road on Boot Hill Cemetery",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Clients and server can accurately see the correct player portraits at all times in lobby",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Party bars correctly update class colors in real time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changing characters no longer resets your class",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Flashlight now turns off properly when player dies in a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that caused some gadgets not to be equipped in loadout when starting a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Look sensitivity doesn't reset on changing player character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused clients to throw items farther than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Clients are able to see their ability cooldowns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Weapon Tuning",
+     "items": [
+      {
+       "text": "Holy Soaker deals reduced damage the further away the splash location is",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "NaCl45 recoil and general use has been more optimized for client side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "EMF pistol alt-fire can now be held until player releases instead of a timed charge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Gadget Tuning",
+     "items": [
+      {
+       "text": "EMF Mine place range from player significantly reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Sound Changes",
+     "items": [
+      {
+       "text": "Added truck SFX for server travel from Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Attuned",
+     "items": [
+      {
+       "text": "Class's max stamina has been reduced by 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Life Steal",
+     "items": [
+      {
+       "text": "Can only steal life from the Phantom if it is within 50 feet in front of the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Miller Time",
+     "items": [
+      {
+       "text": "Cooldown reduced from 60 to 30 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can now be used mid-fire with the NaCl45's alt-fire to increase fan fire shots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Invisible Man",
+     "items": [
+      {
+       "text": "Cooldown reduced from 60 to 30 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Duration reduced from 10 to 2 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "There You Are",
+     "items": [
+      {
+       "text": "Cooldown reduced from 60 to 30 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Duration increased from 5 to 10 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scan now outlines Phantoms in red and other players in green",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Get Em",
+     "items": [
+      {
+       "text": "Cooldown reduced from 120 to 60 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage boost increased from 15 to 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Got You Covered",
+     "items": [
+      {
+       "text": "Cooldown reduced from 60 to 30 seconds when cast on yourself",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cooldown reduced from 60 to 15 seconds when cast on another player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cast time reduced from 2 to 1 second",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage reduction increased by 20%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 16,
+    "balance": 6,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "Added hover over player names",
+   "keyChanges": [
+    "Added hover over player names",
+    "Added randomized rotation physics to thrown objects",
+    "Added truck SFX for server travel from Headquarters"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/5623338145768066364"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-20T07:15:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.516Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-20T07:15:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.517Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-12-20T07:15:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.517Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.0.0.4",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.0.0.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-10-24T07:38:41.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "\"ESC\" key and clicking off the in-game chat box can now both be used to exit the chat box",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a monitor to the training area in Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "The chances of Molly using her ult during Neutralization phase have been slightly lowered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Attuned class's level 50 active ability's duration has been decreased from 15 to 10 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Attuned class's level 0 passive \"Buffed\" has been reworked to \"Spiritual Trade Off\" which now gives 13% increased maximum health but 10% decreased maximum stamina",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Attuned class's level 30 passive's health regen has been decreased by 10%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Salt Shotgun knock back reduction increased from 20% to 50% during Neutralization phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Salt Shotgun damage has been slightly decreased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue during Morrigan's teleport and execute animations that caused players to be stuck in 3rd person perspective",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Attuned class's level 10 active ability now heals the player for the correct amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Neutralizer class's level 30 passive to work with the Holy Soaker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Phantoms can no longer be knocked back while in their ults",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed corner safe spots on Bishop Manor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Lucas firing to the player's left and now correctly fires straight at the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Spirit Box would turn off when switching back to it from another piece of equipment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where display settings would revert back to default when opening the menu or server traveling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Holy Soaker pools should no longer spawn on the sides of the Neutralization phase growths",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stamina regen bug should be fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UV Handprints now display correctly on Sanatorium",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Sound Changes",
+     "items": [
+      {
+       "text": "Lunar Tale Games opening logo animation volume has been lowered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Visual Changes",
+     "items": [
+      {
+       "text": "Attuned class's level 10 healing ability visual effect has been updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Attuned class's level 15 passive spirit trail visual effect has been updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed percentage widget from the Cross",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Holy Shotgun now properly displays as Salt Shotgun on the HUD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Agents of P.I.N.E pet photos have been added to Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More UV decals have been added to Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 11,
+    "balance": 6,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added a monitor to the training area in Headquarters",
+   "keyChanges": [
+    "Added a monitor to the training area in Headquarters",
+    "The chances of Molly using her ult during Neutralization phase have been slightly lowered",
+    "Attuned class's level 50 active ability's duration has been decreased from 15 to 10 seconds"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4714731755425931340"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-24T07:38:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.515Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-24T07:38:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.515Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-10-24T07:38:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.515Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.0.0.3",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Hotfix 1.0.0.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-10-22T03:45:02.000Z",
+   "notes": [
+    {
+     "title": "Bug Fix",
+     "items": [
+      {
+       "text": "Fixed crash that prevented players from joining games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed crash that prevented players from joining games",
+   "keyChanges": [
+    "Fixed crash that prevented players from joining games"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4714731755418053751"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-22T03:45:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.514Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-22T03:45:02.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.514Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-10-22T03:45:02.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.514Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.0.0.2",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.0.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-10-22T00:24:37.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Tutorial has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New posters have been added to Headquarters in the training area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added test Phantom to Headquarters' training area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Molly's ult animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Textures have been updated to improve performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Temporarily removed ending lose animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Halloween update has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Aggression AI shove probability reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Phantom hitboxes have been slightly increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "All difficulties have been made slightly more difficult for groups",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased attack frequency for bigger maps for less down time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Decreased Molly's ult gravity slightly and gave a small amount of time to get out of it as it's starting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed issue where Phantom sounds were not positioned in 3D space properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Morrigan's locomotion animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Lucas staying visible after his ult",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Morrigan's teleport animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed all Phantom execution animations not lining up consistently for server and client",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Molly moves with her ult",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed spring arm issue with kill cam on client",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Spirit Box's phrase repetitions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with Scholar's level 10 ability where player was not able to be targeted by Phantoms when allies were alive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player could cheese Phantoms by standing behind the piano on Bishop Manor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed floating whiteboard on Jones House",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Weapon Tuning",
+     "items": [
+      {
+       "text": "Salt Shotgun now does a slight knockback during Neutralization phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "NaCl45 now has a slight slow effect on headshots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "NaCl45 damage has been slightly lowered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "EMF Pistol charges up a little faster when held but can no longer be held forever",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Gadget Tuning",
+     "items": [
+      {
+       "text": "Thermometer now reads random values between 18 and 25C when not getting freezing temperatures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Sound Changes",
+     "items": [
+      {
+       "text": "Added Phantom attack SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Phantom execute SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Phantom teleport sound when they appear near you",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added RTPCs for health reset at the end of a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Volume for boss music has been slightly lowered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed distance from which Phantoms can be heard from",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly increased volume of the Phantom's teleport",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 11,
+    "balance": 10,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "New posters have been added to Headquarters in the training area",
+   "keyChanges": [
+    "New posters have been added to Headquarters in the training area",
+    "Added test Phantom to Headquarters' training area",
+    "Added Phantom attack SFX"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4714731755417546690"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-22T00:24:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.513Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-22T00:24:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.513Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-10-22T00:24:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.513Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@1.0.0.1",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 1.0.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-10-15T06:42:19.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Changed lobby type wording to Solo/Co-op",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jones House has been updated to help guide players to the basement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matchmaking has been temporarily disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The timer for preparation of the Untethering phase has been lowered to 15 seconds for single player lobbies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wording on the Main Menu has been updated; \"Host Game\" is now \"Create Game\" and \"Join Public\" is now \"Join Game\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Phantom health regen when not all evidence was found has been lowered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Phantom behavior and damage has been adjusted for Novice difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The damage from the EMFG has been buffed slightly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Player collision is now fixed on dead players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Percentage of phantom's health shows 1% when phantom is not dead yet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug when switching Homebase monitor menu tabs would sometimes default the difficulty to Normal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All settings should now be working properly and stored correctly when changing them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player Subtitles will no longer duplicated on client",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 3,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Phantom health regen when not all evidence was found has been lowered",
+   "keyChanges": [
+    "Phantom health regen when not all evidence was found has been lowered",
+    "Phantom behavior and damage has been adjusted for Novice difficulty",
+    "The damage from the EMFG has been buffed slightly"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/6402455182510869002"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-15T06:42:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.512Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-15T06:42:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.512Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-10-15T06:42:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.512Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.5.2",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 0.9.5.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-27T09:39:09.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "New end screen sound effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Radio voice over playback radius increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chest light now has an on and off sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more stats on Match Result screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Burn visual effects from shotgun now follow phantoms properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gadgets attached to player when selecting \"Return to HQ\" during a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Camera no longer goes inside player's mouth when teleported by Morrigan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Equipment can no longer be kicked around by players and phantoms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed players being randomly disconnected from the host when traveling to and from Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased texture streaming budget to prevent blurry textures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed display settings menu not applying changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "KIWI TIME",
+     "items": [
+      {
+       "text": "Kiwi will now when shot by all weapons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Notice",
+     "items": [
+      {
+       "text": "The speech wheel key has been reset to the default input of \"V\" due to a bug. It is able to be rebound to your preferred key!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "New end screen sound effects",
+   "keyChanges": [
+    "New end screen sound effects",
+    "Added more stats on Match Result screen",
+    "Burn visual effects from shotgun now follow phantoms properly"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4589754330749712985"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-27T09:39:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.511Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.511Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.5.1",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Hotfix 0.9.5.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-26T07:52:48.000Z",
+   "notes": [
+    {
+     "title": "Bug Fix",
+     "items": [
+      {
+       "text": "Shotgun no longer deals friendly fire",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Shotgun no longer deals friendly fire",
+   "keyChanges": [
+    "Shotgun no longer deals friendly fire"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4589754330745800253"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-26T07:52:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.510Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-26T07:52:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.510Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-26T07:52:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.510Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.5.0",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 0.9.5.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-26T04:14:12.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Vanity system added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the \"vote\" button from dead player's phones if killed during the Investigation Phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the exit menu to include an option to return to Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the exit menu to have a confirmation pop up to exit the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed the Shaman class's level 50 revive ability not triggering on dead players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"Friendly Fire\" Arcana card to trigger when being shot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Phantom no longer gets stuck on dead player's bodies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "\"I (Don't) Need Healing\" Arcana card no longer adds health when dead",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player's loadouts no longer reset when going back to Headquarters after a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "EMF Barrier will now correctly display its state for clients on Novice difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Volume tuning on game end SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Phantom defeated sequence now correctly replicates on client side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player's weapon and gadgets no longer drop on the ground when characters load in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed empty item in hand when loading into a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimizations for the particles in Molly's ultimate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Neutralizer class's level 50 reveal untethering items ability being granted at level 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Decreased the amount of health gained from Shaman class's level 10 ability \"Healthy\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "EMF Mine stun duration reduced from 5 seconds to 2 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 2,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Decreased the amount of health gained from Shaman class's level 10 ability \"Healthy\"",
+   "keyChanges": [
+    "Decreased the amount of health gained from Shaman class's level 10 ability \"Healthy\"",
+    "EMF Mine stun duration reduced from 5 seconds to 2 seconds",
+    "Fixed the Shaman class's level 50 revive ability not triggering on dead players"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4589754330745247196"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-26T04:14:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.509Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.510Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.4.0",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 0.9.4.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-23T00:20:51.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Molly's ultimate no longer moves player's equipment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Phantoms can no longer kill player at full health",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with player character getting stuck in death pose without being dead",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "VOIP volume fixes and attenuation fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "\"Match Time - All Evidence\" now correctly registers on the leaderboards consistently",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "VFX added to active abilities for Neutralizer class",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dead players can now see phantom's orbs and wisp trails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lucas can now shoot and hit crouched players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Massive AI improvements to phantom's behavior during Investigation Phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Molly's ultimate no longer moves player's equipment",
+   "keyChanges": [
+    "Molly's ultimate no longer moves player's equipment",
+    "Phantoms can no longer kill player at full health",
+    "Fixed issue with player character getting stuck in death pose without being dead"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4589754330733728602"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-23T00:20:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.508Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.509Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.3.0",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 0.9.3.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-19T06:47:54.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Matchmaking integration (experimental)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MainQueue (up to 4 players; experimental)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DuoQueue (2 players)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "TriQueue (3 players)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed chance to save player during Phantom fatality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Weapon Tuning",
+     "items": [
+      {
+       "text": "Minor damage buff to NaCl45, EMF Pistol and Salt Shotgun",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Salt Shotgun now has a chance to apply burn damage to the phantom",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "QoL Changes",
+     "items": [
+      {
+       "text": "Added outline to all computer monitors in Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Weapon descriptions in store updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed player icons on lobby monitor not showing or loading correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed inaccurately listed tool tip when destroying runes during Untethering Phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed items getting stuck behind tables in the Saferoom on all maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed speech wheel causing no mouse input when selecting a window outside of the game",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed Redeem Code menu not closing when exiting the monitor window in Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed phone menu and exit/settings menu from overlapping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Speech wheel menu and exit/settings menu no longer are available from the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Training Manual not being removed from player's screen when exiting the monitor window in Headquarters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed typos on Arcana cards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 2,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added outline to all computer monitors in Headquarters",
+   "keyChanges": [
+    "Added outline to all computer monitors in Headquarters",
+    "Minor damage buff to NaCl45, EMF Pistol and Salt Shotgun",
+    "Salt Shotgun now has a chance to apply burn damage to the phantom"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/6258337460557243531"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-19T06:47:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.508Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.508Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.2.0",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Patch 0.9.2.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-15T04:02:59.000Z",
+   "notes": [
+    {
+     "title": "Gameplay Changes",
+     "items": [
+      {
+       "text": "Leaderboards are now separated into Solo and Group categories",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased time for Untethering Phase for all maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "added to the roster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fatality death should now confirm and not result in movable dead bodies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shotgun reload now works on client side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "added to the roster",
+   "keyChanges": [
+    "added to the roster",
+    "Increased time for Untethering Phase for all maps",
+    "Fatality death should now confirm and not result in movable dead bodies"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/6258337460542254723"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-15T04:02:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.507Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.507Z"
+  },
+  {
+   "id": "phantom-hysteria-166394@0.9.1.2",
+   "gameId": "phantom-hysteria-166394",
+   "displayName": "Hotfix 0.9.1.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-13T09:24:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "New bind animation for Morrigan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More reliable binding logic for EMF weapons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dead players can no longer clip the camera through walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Settings Menu now stores desired settings correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Temporarily removed \"Apply Defaults\" in Settings Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Halved the intensity of the UV Flashlight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added gamma slider in Display Settings Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "EMF Reader no longer gets stuck at certain EMF level when ghost disappears",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "New bind animation for Morrigan",
+   "keyChanges": [
+    "New bind animation for Morrigan",
+    "Added gamma slider in Display Settings Menu",
+    "More reliable binding logic for EMF weapons"
+   ],
+   "sourceIds": [
+    "steam-1774770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1774770/view/4606641560266050256"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-13T09:24:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.506Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-13T09:24:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1774770",
+      "checkedAt": "2026-12-02T16:24:58.506Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-13T09:24:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:58.506Z"
+  }
+ ],
+ "issues": []
+}

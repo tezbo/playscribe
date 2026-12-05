@@ -1,0 +1,3474 @@
+{
+ "game": {
+  "id": "go-go-town-244178",
+  "igdbId": 244178,
+  "name": "Go-Go Town!",
+  "cover": {
+   "imageId": "coc62d",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc62d.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5zk8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5zk8.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "go-go-town-244178@1.0.26909",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26909",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-23T01:38:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "BUGFIX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where using right click to exit inventory would jump through multiple categories instead of just going back to the previous one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where players could get stuck after picking up a tool that was previously in an Instrument Dock that was destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix low chance crash when player is hit while playing instrument",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with Balls that could cause the game to not load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "DESIGN",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now store Instruments as Personal Tools",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fix low chance crash when player is hit while playing instrument",
+   "keyChanges": [
+    "Fix low chance crash when player is hit while playing instrument",
+    "Fixed issue with Balls that could cause the game to not load",
+    "Fixed issue where using right click to exit inventory would jump through multiple categories instead of just going back to the previous one"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1849827110440077"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-23T01:38:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.335Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-23T01:38:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.335Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-23T01:38:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.335Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26853",
+   "gameId": "go-go-town-244178",
+   "displayName": "Patch 1.0.26853",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-11T01:32:24.000Z",
+   "notes": [
+    {
+     "title": "FEATURES",
+     "items": [
+      {
+       "text": "Instruments! Town Co. has dumped music crates in the surrounding wilderness. Head out and open them for musical fun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Get active with new sports equipment, aquired from a new trader Arnold Braunschweiger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "CONTENT",
+     "items": [
+      {
+       "text": "Added: Vehicle - Bumper Car",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument Dock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Recorder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Kids Recorder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Trumpet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Tuba",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Marching Snare",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Triangle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Kazoo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Instrument - Guitar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Soccer Ball",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Beach Ball",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Car Ball",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Dice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Soccer Goal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Soccer Goal Large",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added: Sporty Barrier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed bug where player was unable to delete save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where player was unable to rename towns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some issues with player jumping through walls when getting off chairs inside the player house",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where sub tabs would respond to input when they were hidden in the customisation menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where camera was at the wrong angle if the player talked to the Comptroller while the town hall was rotated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed spelling mistake in Streamer Mode Text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where setting your town name to an empty string would cause it to not save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "GAMEPLAY",
+     "items": [
+      {
+       "text": "New suspension physics: wheeled vehicles now track ground contact at each wheel, so they lean, dip and bounce over bumps, kerbs and slopes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Get some air: hit a kerb or bump at speed and your vehicle will launch, then land with a satisfying bounce.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vehicle-to-vehicle collisions: vehicles now bounce off each other depending on how fast and how hard they hit... and how much they weigh!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spin-outs: a solid hit can send a vehicle spinning out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved terrain collision: the ground now follows the dips and height changes where footpaths meet roads and grass meets dirt, so vehicles and people now follow these more accurately instead of floating across them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Updated all townies and traders to have static color palettes for their clothing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the name of Decorative Packs to be called Dressing Packs in EGO tech. Also updated the Build Dressing objects todo list to include the Dressing build menu icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "IMPROVEMENT",
+     "items": [
+      {
+       "text": "Speed Boost now has a pleasing rainbow effect when placed en-masse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "INPUT",
+     "items": [
+      {
+       "text": "Right Mouse Button now closes menus",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "PERFORMANCE",
+     "items": [
+      {
+       "text": "Improved Performance when rendering Alert UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Performance when determining player actions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 24,
+    "fixed": 7,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0,
+    "topNew": [
+     "Instruments! Town Co. has dumped music crates in the surrounding wilderness. Head out and open them for musical fun.",
+     "Get active with new sports equipment, aquired from a new trader Arnold Braunschweiger",
+     "Added: Vehicle - Bumper Car"
+    ]
+   },
+   "headline": "Get active with new sports equipment, aquired from a new trader Arnold Braunschweiger",
+   "keyChanges": [
+    "Get active with new sports equipment, aquired from a new trader Arnold Braunschweiger",
+    "Added: Vehicle - Bumper Car",
+    "Added: Instrument - Kids Recorder"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1849192144176898"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-11T01:32:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.333Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-11T01:32:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.334Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-11T01:32:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.334Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26502",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26502",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-14T00:41:35.000Z",
+   "notes": [
+    {
+     "title": "FEATURES",
+     "items": [
+      {
+       "text": "Players can now set a 'cursor size' when painting terrain in build mode. Choose 1x1, 2x2 or 3x3 for quick terrain edits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Garbird Slider to Options Menu. Players can now choose the level of Garbird activity present within their towns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "PHOTO MODE",
+     "items": [
+      {
+       "text": "Added Photo Mode!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players can open Photo Mode from the Emote Wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When in Photo Mode, you can select different camera modes, filters, time of day to style photos exactly the way you want",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Any other player who is in photo mode is represented by a little camera drone which shows how they are lining up their shots (meaning you can photobomb at all the right moments)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can trigger a 'Say Cheese!' event at any point to cause all nearby NPCs to wave or cheer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While in photo mode, you still have access to the Emote Wheel to trigger a smile (or frown) whenever you want",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Bathtub interior props now have an alternate visual where they are filled with water.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All interior furniture (chairs, couches, beds, baths, toilets, pianos) can now be used by players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Players can no longer be hit by items while sitting down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the individual Storage Area bins would not get correctly registered and deregistered from industries when they were moved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Workers will be more inclined to return tools after storing items. Should resolve issues where workers would never harvest crab pots while they were holding a fishing rod",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Workers will attempt other Auto Forager actions (crab/lobster pots) before continuing on to other things",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0,
+    "topNew": [
+     "Players can now set a 'cursor size' when painting terrain in build mode. Choose 1x1, 2x2 or 3x3 for quick terrain edits",
+     "Added Garbird Slider to Options Menu. Players can now choose the level of Garbird activity present within their towns"
+    ]
+   },
+   "headline": "Players can now set a 'cursor size' when painting terrain in build mode. Choose 1x1, 2x2 or 3x3 for…",
+   "keyChanges": [
+    "Players can now set a 'cursor size' when painting terrain in build mode. Choose 1x1, 2x2 or 3x3 for quick terrain edits",
+    "Added Garbird Slider to Options Menu. Players can now choose the level of Garbird activity present within their towns",
+    "Players can no longer be hit by items while sitting down"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1843481262700441"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T00:41:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.332Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T00:41:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.332Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-14T00:41:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.332Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26420",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26420",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-01T04:16:08.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fix potential exceptions in animation system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "GAMEPLAY",
+     "items": [
+      {
+       "text": "Increased forage attempts and spawn amounts for Fluff bushes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Increased forage attempts and spawn amounts for Fluff bushes",
+   "keyChanges": [
+    "Increased forage attempts and spawn amounts for Fluff bushes",
+    "Fix potential exceptions in animation system"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1842212951312143"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T04:16:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.331Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T04:16:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.331Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-01T04:16:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.331Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26395",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26395",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-31T03:53:35.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fix wildlife blinking out of existence for online clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix exception on load causing save file to not load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "LANGUAGES",
+     "items": [
+      {
+       "text": "New languages Italian, Dutch, Indonesian, Russian, Polish and Turkish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "ONLINE",
+     "items": [
+      {
+       "text": "Fix jerky movement over long online sessions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "OPTIMISATION",
+     "items": [
+      {
+       "text": "Reduce loading times of big levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimise in game memory usage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "New languages Italian, Dutch, Indonesian, Russian, Polish and Turkish",
+   "keyChanges": [
+    "New languages Italian, Dutch, Indonesian, Russian, Polish and Turkish",
+    "Fix wildlife blinking out of existence for online clients",
+    "Fix exception on load causing save file to not load"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1842212951309002"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-31T03:53:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.330Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-31T03:53:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.331Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-31T03:53:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.331Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26290",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26290",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-20T04:46:16.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed an issue where metal plate footpath was not showing up in sandbox.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix exception on load causing save file to not load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where metal plate footpath was not showing up in sandbox",
+   "keyChanges": [
+    "Fixed an issue where metal plate footpath was not showing up in sandbox",
+    "Fix exception on load causing save file to not load"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1841579228664351"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-20T04:46:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.329Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-20T04:46:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.330Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-20T04:46:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.330Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26261",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26261",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-19T00:03:31.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed jumpable objects not being jumpable when rotated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Allow clients to perform vehicle trick-jumps in multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Added new Metal Plating footpath tile to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Industrial Cog Barrier to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Tire Barrier to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Fuel Pump dressing to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Large Industrial Pipe Arch dressing to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Industrial Pipe Vent dressing to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Industrial Smoke Stack dressing to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Stack of Tires dressing to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Industrial Lamp Post light to Trader Bubblegums inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Mossy Stone Arch barrier to Trader Sprouts inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Mossy Stone Barrier (8 visual variants) to Trader Sprouts inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Hay Bales dressing to Trader Sprouts inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Horse Jump (Cross Rail) dressing to Trader Sprouts inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Rustic Vehicle Stalls to Trader Sprouts inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added new Metal Plating footpath tile to Trader Bubblegums inventory",
+   "keyChanges": [
+    "Added new Metal Plating footpath tile to Trader Bubblegums inventory",
+    "Added new Industrial Cog Barrier to Trader Bubblegums inventory",
+    "Added new Tire Barrier to Trader Bubblegums inventory"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1841579228661216"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-19T00:03:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.328Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-19T00:03:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.328Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-19T00:03:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.328Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26228",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26228",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-17T03:26:06.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Repair saves for those who completed the secret Nightmare story but did not get a Nightmare by marking the vehicle as available to Import",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash when players attempted to craft at the Hairdresser or Movie Theatre while tourists were queueing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where network clients were unable to invite Ronnie",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with Cows milk being positioned incorrectly when the stall was rotated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the interact point was offset on rotated train stations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where couriers could prioritise one type of item over another, resulting in them not delivering something when storage at the destination was close to full",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix abandoned courier vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Quantity and best size of treasures will now be remembered even if you sell the Treasure items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Coin-o-Matic could display the old 'Collect Rewards' prompt",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player could get stuck after vomiting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Recycled materials and tier 3 materials will now appear with sources in the item section of the town info app",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix some bad math sneaking into animation resume times on NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ensure inventory quantities are correctly refreshed when re-entering build mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Increased chance for Muggsy to appear from the train station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Forestry trees and shrubs now allow terraforming underneath. Shrubs can also be moved outside of the forestry zones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "GAMEPLAY",
+     "items": [
+      {
+       "text": "Completing the Nightmare spawn requirements will now automatically add the Nightmare to the 'Discovered' Vehicle list without having sit on it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 1,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Increased chance for Muggsy to appear from the train station",
+   "keyChanges": [
+    "Increased chance for Muggsy to appear from the train station",
+    "Fixed issue where network clients were unable to invite Ronnie",
+    "Fixed issue with Cows milk being positioned incorrectly when the stall was rotated"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1840944183785063"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-17T03:26:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.324Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-17T03:26:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.324Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-17T03:26:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.325Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.26109",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.26109",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-04T04:29:35.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Special Tourist spawners will now correctly notify the player when their respective tourists spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix rare edge case potential crash when application loses focus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix issues with vehicles sliding around when parking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Grots will now stay clean after they have been Bubbled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix an odd mini-map drawing issue that made the overlays look wrong",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix tourists can get stuck trying to put gabage in bin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix worker potentially getting stuck attempting to clear weeds & leaves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed error if coop player is booted out of the game while viewing the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix construction zone filters not appearing on maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix rare exception on exit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moving props will now correctly stamp objects on the ground that shouldn't be there in the same way 'build' does.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix mascot images getting out of sync with the customized mascot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix odd lighting issue on the dirt connected to the Forestry Zone sign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Bonita's hint text to use the correct button prompt for high five.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Planter Box Barrier max rebuy cost was incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed spelling mistake in the building section of the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Mainteance workers would ignore Recycler output storage until you saved and reloaded the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the description for the Day Spa Ego Tech package that refers to the incorrect fitout size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with enclosed collision on certain buildings which was causing NPCs getting stuck inside them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Fixed Eclipse Eel spawn times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tourists will now react to stinky people differently to stinky Garbage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moved Marker Stone prop to the Basic prop group as it doesn't provide the exploration tourist desire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trader areas can now be re-bought in the EGO Tech Rebuy tab and from the build menu shortcut.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "ONLINE",
+     "items": [
+      {
+       "text": "Fixed issue where clients were unable to rename buildings, or see the names of renamed buildings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where spamming opening manage menu could cause clients to freeze",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where network clients could get frozen when opening and closing various menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix issues joining very large hosted saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix network reliability issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where rotated buildings with sub objects could push the sub objects into strange positions for clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 26,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Special Tourist spawners will now correctly notify the player when their respective tourists spawn",
+   "keyChanges": [
+    "Special Tourist spawners will now correctly notify the player when their respective tourists spawn",
+    "fix rare edge case potential crash when application loses focus",
+    "Fix issues with vehicles sliding around when parking"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1839676055896493"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-04T04:29:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.323Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-04T04:29:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.324Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-04T04:29:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.324Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.25992",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.25992",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-28T04:06:23.000Z",
+   "notes": [
+    {
+     "title": "AUDIO",
+     "items": [
+      {
+       "text": "Marked JoeBenny - Sunshine as not streamer safe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "ONLINE",
+     "items": [
+      {
+       "text": "Fixed network client not being able to stand up once they have sat in a mushroom chair",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Network Clients could not see Garbird Feather State Changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed errors when a client is inspecting a storage bin when another player destroys it, or construction commences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved Multiplayer issue where players could load up a menu in the same frame in which they paused the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix lots of network stability/reliability issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix remote clients in online co-op if they remove a treasure from a display, that treasure is no longer available for them to place",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed invisible collision issues for client players when playing multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed 'Any Key To Proceed Dialogue' on Controllers to work with any of the face buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix the Fairy Oudoor Log Chairs showing odd visuals when moving in build mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Treasure/Vehicle disposal confirmation prompt when in split screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Garbirds that are spawned from the Weather Event being Invincible while running around immediately before they are despawned",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where spawned vehicles that intersected with the Courier Garage when spawned could become undrivable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disable 'Hold' Action if the player is interacting with a Storage Bin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where players had to have the EgoTech app installed to perform rebuy operations in the build menu (a potential when playing coop).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with Reset Pan / Reset Zoom options not respecting on/off status",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could place a groffle ride outside the designated tutorial area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where storage bins from the tutorial appeared in the collections app.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a large storage bin from the tutorial appeared in the collections app.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where seats could not be removed after player was booted off them during a cinematic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player 2 could move player 1's map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Workers with Fishing Rods, Drills and Chainsaws can now pick up items off the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Removed industry flavor buildings from the collections app.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the terrain spawn rules for certain bug treasues as well as fixing some bug treasures that were not spawning in the sewers and caves. Also updated some bug and fish spawn time windows to be larger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "GAMEPLAY",
+     "items": [
+      {
+       "text": "The camera will no longer automatically jump to the highlighted zone when selecting it in the build menu -- instead, the player can press a button (prompt in bottom right of the screen) to jump to the zone on demand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed defalut keyboard bind for crafting minigame from '1' to 'F'",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed colours being incorrect on the storage list items when viewing construction site storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fitout Alerts will now change colour to green when there is enough of that item type to craft at least one item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Storage menu will now show all items required for a recipe on the right panel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 22,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed network client not being able to stand up once they have sat in a mushroom chair",
+   "keyChanges": [
+    "Fixed network client not being able to stand up once they have sat in a mushroom chair",
+    "Fixed issue where Network Clients could not see Garbird Feather State Changes",
+    "Fix lots of network stability/reliability issues"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1839041357037333"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-28T04:06:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.322Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-28T04:06:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.322Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-28T04:06:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.322Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.25917",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.25917",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-22T02:04:39.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Classy Glasses now have their own icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing townie to sandbox spawn pool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player could get stuck dancing at the Arcade forever if they were hit with a vehicle the second they started",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated the footprint of the train station to stop placement of objects in front of the exit and entry points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Bonita Townie hint dialogue to inlcude the button prompt for how to open the emote wheel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix being able to hit players when they are vehicle passengers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some safety checks to handle some rare GPU crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated the name of the town goal for Build Tourist Desires to be more descriptive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix error when local coop player leaves the game after looking at the Town Rankings App.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where workers would pick up items, and drop them on the floor instead of putting them into a maker to produce backfill items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tourists will no longer drop held items if they see Garbage on the floor. Only when they are knocked over (for example: hit by vehicle, evictor, leaf blower etc)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the player could terraform under the train station tunnel section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Bonita is now super keen for high-fives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Importing vehicles now has a cap of 4 purchases before restock timeout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Classy Glasses now have their own icon",
+   "keyChanges": [
+    "Classy Glasses now have their own icon",
+    "Added missing townie to sandbox spawn pool",
+    "Fix being able to hit players when they are vehicle passengers"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1839041357022853"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-22T02:04:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.321Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-22T02:04:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.321Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-22T02:04:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.321Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.25886",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.25886",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-20T05:51:55.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed an issue in the introduction that stopped the first train from coming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Explicitly pre-clear rendertarget resources for cumulative draw passes, helps minority hardware that doesn't do this automatically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player being unable to harvest player-specific loot from fishing spots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix rare crash on exit to title",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed building requirements from certain vehicles appearing in the imports app. Now, as long as the vehicle has been discovered it will appear in the Imports App for purchase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some typos in the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player can get stuck in the start of the game by changing the recipe on the first small shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed clamping out of bounds issue for reflection environment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed grammar mistake in Ian Humam's join hint dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Nutmeg's dialogue to refer to the correct name of the Coin 'O Matic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated town goal todo to not refer to Vending Machines as the player doesn't have access to them at that time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced import quantities for Strawberries and Pumpkins from 40 to 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where players could get stuck in infinite dialogue loops",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visual variations not being correctly applied to constructed houses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a forced train spawn for anyone stuck in the opening tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could craft items at the Book Nook.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed grammar mistake in Snappy's join town dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When checking to see how much garbage is on the floor to summon Garbirds, ignore garbage that is not on the town level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where tourists will only window shop at the candy shop and not buy after browsing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix red light visual bug on Intel Integrated Graphics hardware",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Network Clients not having correct lists of Treasures when interacting with Treasure Displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Reduced max simultaneous ambient Garbirds from 4 to 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased hours between ambient Garbird spawns from 5 to 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced frequency of Garbird Spawns during Garbird Weather Event (now 50% chance every 30 in-game minutes)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced maximum number of Garbird Spawns during Garbird Weather Event from 6 to 4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced weighting of Garbird Weather Event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Hide Left/Right Prompts in Crafting Minigame if there are no other recipes to switch to",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 21,
+    "balance": 5,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Reduced max simultaneous ambient Garbirds from 4 to 2",
+   "keyChanges": [
+    "Reduced max simultaneous ambient Garbirds from 4 to 2",
+    "Increased hours between ambient Garbird spawns from 5 to 12",
+    "Reduced maximum number of Garbird Spawns during Garbird Weather Event from 6 to 4"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1838407329264780"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-20T05:51:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.320Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-20T05:51:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.320Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-20T05:51:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.320Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.25859",
+   "gameId": "go-go-town-244178",
+   "displayName": "Hotfix 1.0.25859",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-18T06:47:19.000Z",
+   "notes": [
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed achievements not unlocking for multiplayer clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix rare crash/corruption of saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed achievements not unlocking for multiplayer clients",
+   "keyChanges": [
+    "Fixed achievements not unlocking for multiplayer clients",
+    "Fix rare crash/corruption of saves"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1838407329261362"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-18T06:47:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.319Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-18T06:47:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.319Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-18T06:47:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.319Z"
+  },
+  {
+   "id": "go-go-town-244178@1.0.25831",
+   "gameId": "go-go-town-244178",
+   "displayName": "Patch 1.0.25831",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-16T23:59:25.000Z",
+   "notes": [
+    {
+     "title": "GAMEPLAY FEATURES",
+     "items": [
+      {
+       "text": "Allow browsing of lower resolutions in options menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Player now customises their character before they enter the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Tech Tree with ability to rebuy extra items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Town Rankings now offer rewards at each tier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed time requirement for Town Ranking Challenges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Treasure Hunting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 'Collections' Phone App",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved radiosity lighting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 'Creative' Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 'Town Settings' App (available in Creative Mode)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Maintenance workers will now collect items that are left on the ground outside zones and take them to 'Lost and Found' storage at the Maintenance Office",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved physics stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked End Game Story, you can finally find out what is behind that door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Garbird Pests to the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added New Standalone Tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Sprinklers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Parking Garages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added New Achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Trinket Shop Fitout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed fallback quantitites for loot crates to use coins instead of export tickets as export tickets have been removed from the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Safe now has some dialogue if you interact with it before getting the code.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted Controller Vibration algorithm, should feel less like it is full of bees",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added ability for the player to rename Fitouts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Build mode camera will now cut back to player when returning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Build mode camera will now inherit zoom and pan from previous camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 'Locate Emergency' Emote to help locate Garbirds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated time widget to have an icon showing today's weather forecast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mascots now idle wander near desire props.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed 'hard edge' from map borders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new animations (Mascot Dance, Fitness Tourist idle, Posh Tourist idle)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Full localization pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Many optimisations, improvements and bug fixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "AUDIO",
+     "items": [
+      {
+       "text": "Added music to the title screen, customisation sequence, and a set music track the first time you load the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Boom gate open and close audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fire ASMR audio for Brazier, Campfire, Pizza Oven, Fire Barrel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player emotes now have abstract sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Add Storage Lock/Unlock sound effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"Chill 01\" removed from Streamer-Safe music collection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUGFIX",
+     "items": [
+      {
+       "text": "Fixed player not bringing out phone when in build mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved issue where a player could pick and clone a prop, and then the colour information would persist for unrelated props selected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the Storage Skip couldn't be placed in the Deep Forest and Mine levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where workers who were holding drills at the time of save, would no longer work when loading the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that was causing tourists to drop garbage on the floor if they were interrupted while walking to a place to sit down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Smoothed out train movement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed tile restrictions on horn scare.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix crash if player is moving a widget and they get a boss phonecall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player could not build terrain at 0,0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed widgets not being correctly created on new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where tourists would no longer consume items that were left in the output storage after a fitout changed recipe.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed camera from performing weird movement when starting a game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved player movement on lower frame rates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted sorting for UI HUD Elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added Vombat vehicle to imports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a rumble when a fish is hooked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player was unable to hop off vehicles when on certain terrain types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added appear/disappear effects to various objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Maintenance damaged states are not appearing for client player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed maint workers not idling correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Visuals pop-in if you save and then reload without moving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moving a broken prop does not also move the attached storage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved issue where actors would look for actions while being hit by a vehicle, resulting in some strange behaviour",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where client co-op players could not get on a vehicle immediately after joining a game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved issue where items desires may be set to 0 causing industries to grind to a halt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player was unable to highlight cells around the edge of the map in build mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some camera stuttering when moving the camera near the bounds of the build area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Townie Goobers dialogue so he doesn't tell lies about Mana Extractors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped Storage Skip from displaying two icons in Storage Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Opening storage menu with Dpad Down no longer moves the cursor down one entry in the Storage Menu upon opening",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated interior collision on the Maintenance building to fix potential NPC pathfinding issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped Beetroots appearing in the colour picker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where buildings with construction sites were not correctly applying cloned colours",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed controller navigation skipping over the 'invite code' button in the Multiplayer App",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix visual pop when customizing player appearance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix players can be hit with vehicles while they are sitting on a chair",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stop the player 'hopping' when they replant, or plant last crop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix zone border visuals not appearing when creating a new zone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Online Co-op/Networking has been updated to be be more robust and use less data",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped player from being able to trigger emote wheel in when the customisation or phone menus are active",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed overly shiny indirect reflections of local environment on non-metal surfaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Tourists would appear in the incorrect position when high-fiving as a network client",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped the camera from panning to freshly created zones in build mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix actors from floating over a cliff at map extents by adding a virtual collider around the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where workers would spam pathing errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed camera sometimes snapping to the wrong angle when talking to NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ensure footprint colour updates if wallet changes without having to move the cursor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Hooptie vehicle moving position after loading save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where harvested items did not spawn at the source object correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Mascots would not get changed into their suits at night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ambient shading no longer shows faint banding artifacts on surfaces at certain camera distances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few minor postprocessing related memory leaks that occur when exiting gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix for blur/bloom propogating blocky visual artifacts on some systems",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tent: support custom coloring",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Conservatory: support custom coloring",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix odd flicker on certain zone borders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Bags/Balloons etc not appearing for network clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tools teleporting out of personal storage on load and becoming non-interactable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with the player not being able to sit at various outdoor settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Wobbly Friend becoming tired and failing to wobble after long 8+ hour play sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix vehicle engine jiggles stopping after long 8+ hour play sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed seating exit positions for a variety of chairs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the in-game clock and timers could slowly lose accuracy in very long-running towns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where splitscreen players could see alerts from other levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for items in backpacks not moving correctly when an actor sits down etc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved several animated shader effects that could slowly stutter, jitter, or freeze after long play sessions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues if network player was disconnected as they were joining",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix maintenance workers getting stuck collecting garbage inside buildings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix vehicle becoming non interactable for co-op clients if you store/withdraw multiple vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the interior collision of the Diner fitout which restricted the player from moving past the tables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Freshenators interaction point being offset to the visual.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix brazier/campfire/hotrock fire particles producing INF/NaN's on some hardware",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix ghosted pending construction resources sometimes sticking around for multiplayer clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix garbage not correctly entering the Garbage Disposal for multiplayer clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for stored items sometimes floating in strange positions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiplayer players hearing Rock/Paper/Scissors musical beat while in other levels or far away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Rock/Paper/Scissors music not playing correctly for multiplayer players who join a game while a match is already in progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix rare crash that can occur when swapping town profiles multiple times, followed by loading and saving town",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In multiplayer, fix items sometimes falling to the players feet when transitioning into the makers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Workers will now no longer forage more than they need from forage locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix rare exception in terrain visibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPCs will now participate in Rock Paper Scissors if no other players are available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DESIGN",
+     "items": [
+      {
+       "text": "Baldo townie dialogue and join request has been updated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The build menu items and categories have been reordered to make it easier to navigate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ticket pod has been renamed to the Coin O' Matic Pod and now generates coins instead of export tickets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed 'Export' Feature from the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated fitouts to have exposed tourist desire values in EGO Tech.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All customization items now have a name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All player vehicles can now be driven off road.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added small truck to Imports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated TownCo. Townie Agent dialogue and quest now that exports has been removed. Townie now asks for treasure collection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated join requirements for some of the early townies to be easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed 'Managed Output' from Manage Module, was never working as intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Metal Ingot craft time to be the same as other industry resource craft times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Mana Extractors to not need Mana Nodes anymore. Mana Nodes have been removed from the game now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed farm plots from trader inventory now that we have them in the rebuy tab of EGO tech.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed spelling mistake on the Biz Mascot Body clothing option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced starting fishing zone size to fix issues with early fishing workers taking too long to fish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated size of some dockables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Chum hint text to be more clear about the player having to catch fish and not using workers for their join requirement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Floor Tentacle and Conspiracy Board to game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed side collision on wood bridge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed road tile requirements for car park.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated tourism building to have 4 job slots instead of 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated star values on some items in shops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly reduced the time it takes to catch lobsters and crabs from pots. Was 2.5 game hours, now is 2 game hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced min/max fishing time from 4 to 8 seconds to 3 to 6 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated townie strings that were referencing import tickets that don't exist anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly reduced Agent Toffee's join coin request",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the icon and guide entry to match the updated Maintenance building visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly increased tourist wallet sizes. They now have a little bit more money to spend while in town.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now interact with the Wiggly Friend.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the sort order of props in the transport section of the build menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Look at camera instead of rotating during boss calls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crafting Minigame now uses a single prompt, has a more generous pre and post angle hitbox, and also no longer loses speed when the current recipe runs out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked 'Storage' Menu to add a scroll bar if contents go off screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed 'Recipe' Panels from Storage Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Camera Positioning in Storage Menu now uses current camera rotation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improve mini map performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Antialiasing performance improvements, differentiates Medium and High quality settings with a better balance of cost to quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Allow lights that would otherwise only be on at night-time to also be on when in interior locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved save file size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Renamed 'Friends' app to 'Multiplayer'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added item storage info on manage menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 'Produces' info to tooltip in build mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted customisation menu to be horizontal, instead of vertical",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changed 'inventory' prompt to say 'storage'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brand new Town Ranking UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added tabbing in customisation menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added back prompts for join game, options, and overlay panels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added DPAD Movement prompt for phone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Smoothed out transition when exiting game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disable chatting if there is only one player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better icons for player names / numbers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed hitching when transitioning from landscape -> portrait mode in the phone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added prompts to town info app.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added garbirds to map filters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed selection outline on Items in the build menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a confirm prompt to customisation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Challenge Todo Lists will now hide items as they are completed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Todo lists will now only show up on the primary player's screen when playing in split screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted EGO Value in Phone App to have White text instead of blue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added an on-screen keyboard for jailbreak for controller only platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Made the credits page a bit more pretty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 44,
+    "fixed": 84,
+    "balance": 5,
+    "other": 48,
+    "ps5": 0,
+    "topNew": [
+     "Allow browsing of lower resolutions in options menu",
+     "Player now customises their character before they enter the game",
+     "New Tech Tree with ability to rebuy extra items"
+    ]
+   },
+   "headline": "Allow browsing of lower resolutions in options menu",
+   "keyChanges": [
+    "Allow browsing of lower resolutions in options menu",
+    "Player now customises their character before they enter the game",
+    "New Tech Tree with ability to rebuy extra items"
+   ],
+   "sourceIds": [
+    "steam-2195120"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2195120/view/1838407329258118"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T23:59:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.317Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T23:59:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2195120",
+      "checkedAt": "2026-12-02T16:24:29.318Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-16T23:59:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:29.318Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,103 @@
+{
+ "game": {
+  "id": "hands-over-403826",
+  "igdbId": 403826,
+  "name": "Hands Over",
+  "cover": {
+   "imageId": "coc5fg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc5fg.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5ze1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5ze1.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "hands-over-403826@hotfix-2026-11-27",
+   "gameId": "hands-over-403826",
+   "displayName": "HOTFIX: settings menu",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-27T13:56:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We fixed an issue that could cause the game to freeze in the settings menu for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for reporting it and for your patience while we worked on a fix!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in HANDS OVER!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-4661070"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4661070/view/1850460852989745"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-27T13:56:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-4661070",
+      "checkedAt": "2026-12-02T16:24:31.186Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-27T13:56:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4661070",
+      "checkedAt": "2026-12-02T16:24:31.187Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-27T13:56:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:31.187Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,108 @@
+{
+ "game": {
+  "id": "the-detectorist-guild-373609",
+  "igdbId": 373609,
+  "name": "The Detectorist Guild",
+  "cover": {
+   "imageId": "coc7hg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc7hg.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4grh",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4grh.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-detectorist-guild-373609@major-2025-07-24",
+   "gameId": "the-detectorist-guild-373609",
+   "displayName": "Run n' Map update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-24T05:55:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thanks to our play-testers who noted three things: 1) we'd like to move faster; 2) we don't know where we're going; 3) where are the achievements?! Some excellent points. The game now has a little run button, boosting movement speed by x2 and I honestly don't know how I managed without it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is also a village map and I took the opportunity to revamp the menu items more generally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I have also started on an achievements system. They've been designed and the UI is done. Now, I need to hook them up so they actually activate then figure out the Steam side of things...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "There is also a village map and I took the opportunity to revamp the menu items more generally",
+   "keyChanges": [
+    "There is also a village map and I took the opportunity to revamp the menu items more generally",
+    "I have also started on an achievements system. They've been designed and the UI is done. Now, I need to hook them up so they actually…"
+   ],
+   "sourceIds": [
+    "steam-3248990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3248990/view/1806064758599986"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-24T05:55:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-3248990",
+      "checkedAt": "2026-12-02T16:25:26.650Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-24T05:55:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3248990",
+      "checkedAt": "2026-12-02T16:25:26.651Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-24T05:55:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:26.651Z"
+  }
+ ],
+ "issues": []
+}

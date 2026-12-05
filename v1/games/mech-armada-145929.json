@@ -1,0 +1,922 @@
+{
+ "game": {
+  "id": "mech-armada-145929",
+  "igdbId": 145929,
+  "name": "Mech Armada",
+  "cover": {
+   "imageId": "co2y5v",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2y5v.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arzfx",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arzfx.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "mech-armada-145929@1.01.1767",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 1.01.1767",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-29T10:11:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed description translations for Flamethrower (most languages) and Walker (Japanese)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed description translations for Flamethrower (most languages) and Walker (Japanese)",
+   "keyChanges": [
+    "Fixed description translations for Flamethrower (most languages) and Walker (Japanese)"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/5035622109519789336"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-29T10:11:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.680Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-29T10:11:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.680Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-01-29T10:11:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.680Z"
+  },
+  {
+   "id": "mech-armada-145929@1.01",
+   "gameId": "mech-armada-145929",
+   "displayName": "Update 1.01",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-12-07T07:29:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi Everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After a few long months of work, Mech Armada is finally coming to console. The release date is December 8th. Here on Steam there is also a new update waiting for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Problem",
+     "items": [
+      {
+       "text": "I want to talk a bit about the topic of difficulty, which is (pun intended) a difficult topic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is an understanding among players that roguelikes/roguelites are going to be difficult, especially at first. The heart of these games is to learn to play and develop your skill through multiple retries (and deaths) until you master them, little by little. That means the \"skill floor\" (how skilled you have to be to beat the game, even if just barely) is pretty high. This is a problem for some players, as they may never be able to reach that skill floor and are forced to leave the game, frustrated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In Mech Armada I tried to approach this by having persistent upgrades that will make you more powerful over time, so as you're learning the game you're also getting additional support from extra energy and credits, as well as other bonuses that will add up to make your run more likely to succeed. The rate at which you unlock these is also delicate: too fast and the game becomes too easy too quickly, too slow and you can't really see the benefits for many runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With all of this said, difficulty is still a problem in Mech Armada, as shown by reviews like this one:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the other hand, people are finding the game too easy. And yes, you can increase difficulty quite a bit, so that's not really a concern.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I do believe that some amount of challenge is necessary for the game to be enjoyable, but I don't want to lock players out if they can't reach the skill floor, even after collecting persistent upgrades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Solution",
+     "items": [
+      {
+       "text": "Games like Slay the Spire don't provide an \"easy\" mode, and I can reach the skill floor just fine. This is not true for action games like Hades, where the first boss wrecks me easily on almost every run. Hades is a good example though, because they added an accessibility option to make the game easier for people like me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So I'm doing something similar with Mech Armada.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In most cases players have trouble with their Mechs being destroyed too quickly. So I thought the easiest solution would be to provide an option to add extra health. This has been added in 1.01:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once you activate this, your parts will get between 1-3 extra health points. This applies to transports and torsos, so a typical Mech can gain as many as 6 health points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Outside of this change, 1.01 contains a few fixes and cosmetic improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I'm hoping with this setting you can make it further into the game if you're stuck. Please, let me know what you think in our Discord or in the Steam forums.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "/Sergio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "I want to talk a bit about the topic of difficulty, which is (pun intended) a difficult topic",
+   "keyChanges": [
+    "I want to talk a bit about the topic of difficulty, which is (pun intended) a difficult topic",
+    "So I'm doing something similar with Mech Armada",
+    "After a few long months of work, Mech Armada is finally coming to console. The release date is December 8th. Here on Steam there is also a…"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/4980448574104099004"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-07T07:29:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.679Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-07T07:29:26.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.679Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-12-07T07:29:26.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.679Z"
+  },
+  {
+   "id": "mech-armada-145929@1.0.1593",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 1.0.1593",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-06-21T19:56:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix weapon buffs not displaying properly in unit tooltips when they are modified by difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix weapon buffs not displaying properly in unit tooltips when they are modified by difficulty",
+   "keyChanges": [
+    "Fix weapon buffs not displaying properly in unit tooltips when they are modified by difficulty"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/6214419350723578270"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-21T19:56:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.677Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-21T19:56:46.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.677Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-06-21T19:56:46.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.677Z"
+  },
+  {
+   "id": "mech-armada-145929@1.0.1588",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 1.0.1588",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-06-17T08:01:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix the run ending prematurely after Dr Wrights leaves (oops)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix the run ending prematurely after Dr Wrights leaves (oops)",
+   "keyChanges": [
+    "Fix the run ending prematurely after Dr Wrights leaves (oops)"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/6214419130141815292"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-17T08:01:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.676Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-17T08:01:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.676Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-06-17T08:01:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.676Z"
+  },
+  {
+   "id": "mech-armada-145929@1.0.1587",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 1.0.1587",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-06-16T19:54:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Scientist ability no longer requires Mechs to use their weapons first",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scientist dying ends the run",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Scientist ability no longer requires Mechs to use their weapons first",
+   "keyChanges": [
+    "Scientist ability no longer requires Mechs to use their weapons first",
+    "Scientist dying ends the run"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/6214419130139975504"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-16T19:54:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.675Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-16T19:54:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.675Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-06-16T19:54:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.675Z"
+  },
+  {
+   "id": "mech-armada-145929@0.13",
+   "gameId": "mech-armada-145929",
+   "displayName": "Update 0.13",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-04-29T18:01:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi Everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will be our latest 0.X update. The next one will be 1.0 and I couldn't be more excited about what's coming on that one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But for now, 0.13 is also looking pretty sweet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Daily Part",
+     "items": [
+      {
+       "text": "One idea I've had for a while to encourage you to try new parts is to bonus a different part each day. So now, when you come to the game you'll see the Daily Part in the main menu and you can then start a new run with it (if you haven't unlocked it yet, you'll have to play some more battles first).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I tried to make the bonuses meaningful without being game breaking. Let me know how I did!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Parts",
+     "items": [
+      {
+       "text": "I wanted to add a new batch of parts before full release. Most of the parts so far have centered around weapons and torsos, but there was one transport part that I knew would end up in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Jetpack",
+     "items": [
+      {
+       "text": "It's finally here! While slow to walk around, the Jetpack provides a versatile jump that can clear obstacles and units, providing great maneuverability. While also looking stylish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Smoke Grenade",
+     "items": [
+      {
+       "text": "Don't you hate that the Swarm have both high mobility and long range? Then you need to cloud their vision and strike them from where they can't reach you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Big Rocket",
+     "items": [
+      {
+       "text": "You know what's better than a regular-size missile? A BIG ROCKET. These babies do the most damage out of any weapon in the game (without buffs) - but they're limited.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is it for now, because I've been saving the majority of the work I've done over the last few weeks for 1.0. I'll be announcing the date pretty soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The more eagled-eye among you will notice I've removed the Feedback button from the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Next on Mech Armada: the full release announcement. It's going to happen before you know it. Stay tuned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "/Sergio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "I wanted to add a new batch of parts before full release. Most of the parts so far have centered…",
+   "keyChanges": [
+    "I wanted to add a new batch of parts before full release. Most of the parts so far have centered around weapons and torsos, but there was…",
+    "But for now, 0.13 is also looking pretty sweet",
+    "I tried to make the bonuses meaningful without being game breaking. Let me know how I did!"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/4348798430278868549"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-29T18:01:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.672Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-29T18:01:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.672Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-04-29T18:01:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.672Z"
+  },
+  {
+   "id": "mech-armada-145929@0.12.1261",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 0.12.1261",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-04-02T01:12:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix bosses sometimes facing the wrong way when attacked up close",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix lighting issue editing Mechs in Sandbox right after abandoning a run",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix bosses sometimes facing the wrong way when attacked up close",
+   "keyChanges": [
+    "Fix bosses sometimes facing the wrong way when attacked up close",
+    "Fix lighting issue editing Mechs in Sandbox right after abandoning a run"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/4347669995465730256"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-02T01:12:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.671Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-04-02T01:12:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.671Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-04-02T01:12:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.671Z"
+  },
+  {
+   "id": "mech-armada-145929@0.12.1240",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 0.12.1240",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-03-29T11:18:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix gamepad not working to select a part when running fullscreen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix gamepad not working to select a part when running fullscreen",
+   "keyChanges": [
+    "Fix gamepad not working to select a part when running fullscreen"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/4258723269525992278"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-29T11:18:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.670Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-29T11:18:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.671Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-03-29T11:18:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.671Z"
+  },
+  {
+   "id": "mech-armada-145929@0.12.1203",
+   "gameId": "mech-armada-145929",
+   "displayName": "Hotfix 0.12.1203",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-03-28T03:15:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix Forest map being in the incorrect location",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix visual artifacts highlighting the paths in Campaign Map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix names not being applied properly in Unit Screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Intro leaving the Main Menu in a bad state when launched from Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix tooltip sometimes snapping incorrectly after unit is attacked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix Forest map being in the incorrect location",
+   "keyChanges": [
+    "Fix Forest map being in the incorrect location",
+    "Fix visual artifacts highlighting the paths in Campaign Map",
+    "Fix names not being applied properly in Unit Screen"
+   ],
+   "sourceIds": [
+    "steam-1389360"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1389360/view/4258723269521128089"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-28T03:15:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.669Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-28T03:15:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1389360",
+      "checkedAt": "2026-12-02T16:24:44.669Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-03-28T03:15:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.669Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,846 @@
+{
+ "game": {
+  "id": "alien-strike-blasting-the-intruders-305974",
+  "igdbId": 305974,
+  "name": "Alien Strike: Blasting the Intruders",
+  "cover": {
+   "imageId": "co9kiu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9kiu.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2zw9",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2zw9.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@0.9.9.2",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Update 0.9.9.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-16T21:10:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Gamers! We greatly appreciate all your feedback! Patch 0.9.9.2 Fixes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Boss of stage 6 disappearing from players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Shield collision adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Weapon balancing in the last stage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Text adjustment in the credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Collision adjusted when hanging",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Achievement of the last stage was not being registered by the save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Checkpoint at the middle of stage 9 generating random position in some runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once again, we thank the gaming community for all the feedback sent!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Boss of stage 6 disappearing from players",
+   "keyChanges": [
+    "Boss of stage 6 disappearing from players",
+    "Weapon balancing in the last stage",
+    "Text adjustment in the credits"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1835236783575589"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T21:10:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.713Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T21:10:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.713Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-16T21:10:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.713Z"
+  },
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@0.9.9",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Update 0.9.9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-31T04:36:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Gamers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are immensely grateful for all your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks to this, we have implemented more improvements and fixes within the game. Here is a list of what we are updating in version SV 0.9.9!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixations",
+     "items": [
+      {
+       "text": "Boss sploit (blind spot) in Stages 2, 5, and 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjustment to the boss entrance in Stages 2 and 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New adjustment for Stage 1 Boss, failing on some players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Orbital robot was not dying after the player lost a life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Portuguese text in the difficulty selection menu, corrected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the attack time interval of the Blue Alien (in both difficulties)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Visual adjustment in the weapon HUD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slide loading during pause",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield not destroying while sliding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collision adjustments on a platform in Stage 9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balanced slide (recovery time)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Russian text missing some letters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor scenario corrections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added Features",
+     "items": [
+      {
+       "text": "Stage selection system upon completing the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Retro CRT effect on screen (available in the title screen menu)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shield item with evolution to ShieldX: Once again, we thank the gaming community for all the feedback sent! You guys are awesome!!: We continue to analyze each feedback and message, working on fixes and improvements while we are developing a very cool update with extra content for Alien Strike, stay tuned!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 1,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "New adjustment for Stage 1 Boss, failing on some players",
+   "keyChanges": [
+    "New adjustment for Stage 1 Boss, failing on some players",
+    "Stage selection system upon completing the game",
+    "Retro CRT effect on screen (available in the title screen menu)"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1833968530894656"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-31T04:36:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.712Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-31T04:36:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.712Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-31T04:36:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.712Z"
+  },
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@0.9.8.1",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Patch 0.9.8.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-12T16:16:19.000Z",
+   "notes": [
+    {
+     "title": "Patch 0.9.8.1",
+     "items": [
+      {
+       "text": "• More noticeable projectile fire (Middle Boss Stage 8)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed laser in the last stage (changed to purple color to differentiate it from the flashing red laser)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Adjusted the \"sold\" text layer, which was now overlapping the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Adjusted the SFX of the missile weapon (normal and X version)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the position error of the electric weapon when used on the stairs (left side)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed infinite train loop in Stage 8 on some devices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the boss position error in Stage 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Adjusted respawn check on the ascent of the last section of Stage 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Adjusted the damage parabola of landmines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "More noticeable projectile fire (Middle Boss Stage 8)",
+   "keyChanges": [
+    "More noticeable projectile fire (Middle Boss Stage 8)",
+    "Adjusted the \"sold\" text layer, which was now overlapping the player",
+    "Adjusted the SFX of the missile weapon (normal and X version)"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1832065502824366"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-12T16:16:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.710Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-12T16:16:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.710Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-12T16:16:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.711Z"
+  },
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@0.9.8",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Patch 0.9.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-10T18:00:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Player and motorcycle animation in Stages 3 and 8 fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Green Boss SFX sound in Stage 8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Player and motorcycle animation in Stages 3 and 8 fixed",
+   "keyChanges": [
+    "Player and motorcycle animation in Stages 3 and 8 fixed",
+    "Green Boss SFX sound in Stage 8"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1832065502819747"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-10T18:00:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.709Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-10T18:00:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.710Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-10T18:00:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.710Z"
+  },
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@0.9.7",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Update 0.9.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-09T05:37:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sometimes the player wouldn't lock onto the ladder correctly after dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Return position on the ladder in some locations, causing the player to automatically jump and die.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements not being registered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjustment to the wave interval in Phase 3 between tunnels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full screen button not readjusting the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Adjustments to Co-op Mode",
+     "items": [
+      {
+       "text": "Adjusted camera for facing the boss in Phase 6 and middle boss in Phase 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Player starting in the wrong position in Phase 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted respawn position after using continue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed error where the player wouldn't move after returning to the next phase after dying to the boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Resume button in the menu freezing the game when returning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 5,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Adjusted camera for facing the boss in Phase 6 and middle boss in Phase 1",
+   "keyChanges": [
+    "Adjusted camera for facing the boss in Phase 6 and middle boss in Phase 1",
+    "Player starting in the wrong position in Phase 3",
+    "Adjusted respawn position after using continue"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1832065502816865"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-09T05:37:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.709Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-09T05:37:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.709Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-09T05:37:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.709Z"
+  },
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@post-2026-05-07",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Correction by the head of the final phase",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-05-07T20:21:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Final boss adjustment with an issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Final boss adjustment with an issue",
+   "keyChanges": [
+    "Final boss adjustment with an issue"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1832065502813320"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-07T20:21:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.708Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-07T20:21:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.708Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-07T20:21:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.708Z"
+  },
+  {
+   "id": "alien-strike-blasting-the-intruders-305974@0.4.3",
+   "gameId": "alien-strike-blasting-the-intruders-305974",
+   "displayName": "Update 0.4.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-26T03:41:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Gamers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the latest update, SV 0.4.2, we noticed an issue with multiplayer. Some players were having trouble continuing the game after losing lives, making it impossible to continue gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Therefore, we've released a quick fix for version SV 0.4.3 that corrects this problem. We hope you continue to enjoy our game; we are constantly working to improve the player experience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "In the latest update, SV 0.4.2, we noticed an issue with multiplayer. Some players were having…",
+   "keyChanges": [
+    "In the latest update, SV 0.4.2, we noticed an issue with multiplayer. Some players were having trouble continuing the game after losing…",
+    "Therefore, we've released a quick fix for version SV 0.4.3 that corrects this problem. We hope you continue to enjoy our game; we are…"
+   ],
+   "sourceIds": [
+    "steam-2876150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2876150/view/1825727806706472"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-26T03:41:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.706Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-26T03:41:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2876150",
+      "checkedAt": "2026-12-02T16:23:47.706Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-26T03:41:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:47.706Z"
+  }
+ ],
+ "issues": []
+}

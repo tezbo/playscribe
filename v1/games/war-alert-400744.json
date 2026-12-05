@@ -1,0 +1,141 @@
+{
+ "game": {
+  "id": "war-alert-400744",
+  "igdbId": 400744,
+  "name": "War Alert",
+  "cover": {
+   "imageId": "coc177",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc177.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5u24",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5u24.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "war-alert-400744@major-2026-07-29",
+   "gameId": "war-alert-400744",
+   "displayName": "War Alert PC Demo Version Update Notice",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-29T06:37:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Commanders,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We plan to perform PC Demo version update maintenance from 08:00 to 10:00 UTC on July 30, 2026. The servers will be temporarily unavailable during maintenance, and players will be unable to log in. If the schedule changes, we will share an update through our official channels. We apologize for the inconvenience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update includes the following changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Update Notes",
+     "items": [
+      {
+       "text": "Fixed an issue with the incorrect shared cooldown configuration for the BM-13 Katyusha Rocket Launcher's abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where vision behaved incorrectly when the camera followed an air-dropped unit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue when entering Spectate Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the battle status was incorrect in Custom Rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the DX11 launch prompt and attempted to fix vision display issues in DX11 mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "War Alert Development Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "July 30, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where vision behaved incorrectly when the camera followed an air-dropped unit",
+   "keyChanges": [
+    "Fixed an issue where vision behaved incorrectly when the camera followed an air-dropped unit",
+    "Fixed an issue when entering Spectate Mode",
+    "Fixed an issue where the battle status was incorrect in Custom Rooms"
+   ],
+   "sourceIds": [
+    "steam-3921010"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3921010/view/1839676055881703"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-29T06:37:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-3921010",
+      "checkedAt": "2026-12-03T08:52:14.484Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:52:14.485Z"
+  }
+ ],
+ "issues": []
+}

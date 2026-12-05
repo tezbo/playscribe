@@ -1,0 +1,6960 @@
+{
+ "game": {
+  "id": "bloodrush-undying-wish-255389",
+  "igdbId": 255389,
+  "name": "BloodRush: Undying Wish",
+  "cover": {
+   "imageId": "co6rc5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6rc5.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6yd1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6yd1.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "bloodrush-undying-wish-255389@post-2026-11-24",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Some information on Steam Deck Compatibility",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-24T15:25:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Here are some steps to follow if your game is crashing on the Steam Deck!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Set your Compatibility Tool to 'Proton Stable'. To find that option, go to Properties (the cog icon on the right), and then go to the Compatibility tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "When launching the game, make sure to select the option 'Play on Compatibility Mode (Steam Deck)'. While this setting does remove some cool visual effects from the game, it fixes a lot of the usual crashes that can occur when playing on the Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1849827110446585"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-24T15:25:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.244Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.245Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.10",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.10",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-14T19:27:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This small patch brings various bugfixes and balance adjustments, especially related to the Pride sin!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "When rerolling Rewards at the Crossroads, the lamppost now shines towards rerolled Arenas;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "The Pride sin now stops all Bleeding at Ardor S;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fiery Wind damage now scales by Ardor level (2 per level);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed the Guardiansoul to be completely immune to all knockback;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed the Guardiansoul max Blood to 20 (was 16);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed Optics to increase their damage by 10 for each Act after the first;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Buffed Hyperoptic damage to 50 (was 10);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes",
+     "items": [
+      {
+       "text": "Fixed a rare crash with the Sunburst talent;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare crash with the Transmutation tutorial;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug when rerolling Rewards at the Hub when the Lamplighter is present;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Countershot description text;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed music cutting out at the end of Ephemerality encounters;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted font sizing in the Inventory;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 9,
+    "balance": 6,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "When rerolling Rewards at the Crossroads, the lamppost now shines towards rerolled Arenas;"
+    ]
+   },
+   "headline": "When rerolling Rewards at the Crossroads, the lamppost now shines towards rerolled Arenas",
+   "keyChanges": [
+    "When rerolling Rewards at the Crossroads, the lamppost now shines towards rerolled Arenas",
+    "The Pride sin now stops all Bleeding at Ardor S",
+    "Fiery Wind damage now scales by Ardor level (2 per level)"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1849458702684437"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-14T19:27:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.243Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-14T19:27:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.243Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-14T19:27:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.943Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.9",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-16T12:34:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This patch brings our final Aspect for the Lantern, adjustments for the Inventory, and many buffs and bugfixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Novidades",
+     "items": [
+      {
+       "text": "Esoteric Lantern (Aspect): Press Interact without a target to throw the Lantern, applying knockback, stun and Doom.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Chosen Constellations may now be viewed during a Journey in the Information screen (Tab);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Greatly improved the Star of Yesteryear's flight movement;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the timing for the Galestorm Dash refund;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Black Roses are now shown in the Information screen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the size of some buttons and their text fonts;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Nerfed the base maximum Blood of the Tombfeller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes",
+     "items": [
+      {
+       "text": "Fixed being able to leave the bounds of some arenas and tutorials;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting stuck using the melee attack after trying to shoot;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug using Directional Statues with Slow Motion;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing dialog for Cassius IV;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some bugs with Rerolls in various areas;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 8,
+    "balance": 1,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Chosen Constellations may now be viewed during a Journey in the Information screen (Tab);",
+     "Greatly improved the Star of Yesteryear's flight movement;",
+     "Improved the timing for the Galestorm Dash refund;"
+    ]
+   },
+   "headline": "Chosen Constellations may now be viewed during a Journey in the Information screen (Tab)",
+   "keyChanges": [
+    "Chosen Constellations may now be viewed during a Journey in the Information screen (Tab)",
+    "Greatly improved the Star of Yesteryear's flight movement",
+    "Improved the timing for the Galestorm Dash refund"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1846651706681300"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T12:34:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.242Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T12:34:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.242Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-16T12:34:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.942Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.8",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-16T18:26:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This patch brings a new Aspect for the Lantern, a new controller option, and a lot of bugfixes related to the gamepad!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Grim Lantern (Aspect): In Death's Door, activating the Lantern stuns and damages all nearby enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "A new option to disable Controller Rumble is available under 'Game';",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Last Dance now provides infinite Dashes during Death's Door;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fiery Wind damage increased to 6 (was 4);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed losing UI focus with the gamepad in some screens;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Star tutorial not showing gamepad controls;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting softlocked during the initial tutorial scenes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed getting infinite resistance to death with Grim Tenacity;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bullets counter next to the mouse appearing when the gamepad is being used;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed protected enemies being able to be Executed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to activate the Sin selection statue with attacks;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed quitting in the Fountain making the player appear red;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to attack the Bibliosoph before combat;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a dialog with Morrigan not having voiceover;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 12,
+    "balance": 2,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Grim Lantern (Aspect): In Death's Door, activating the Lantern stuns and damages all nearby enemies.",
+     "A new option to disable Controller Rumble is available under 'Game';"
+    ]
+   },
+   "headline": "Grim Lantern (Aspect): In Death's Door, activating the Lantern stuns and damages all nearby enemies",
+   "keyChanges": [
+    "Grim Lantern (Aspect): In Death's Door, activating the Lantern stuns and damages all nearby enemies",
+    "A new option to disable Controller Rumble is available under 'Game'",
+    "Last Dance now provides infinite Dashes during Death's Door"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1844115010489872"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-16T18:26:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.241Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-16T18:26:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.241Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-16T18:26:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.940Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@1.0",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Update 1.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-02T21:27:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since it's been a while since our last Major Update, I thought it'd be good to talk a bit about how things are going and the future of our game. So, I have some good news and some bad news.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bad news are, our 1.0 Release is getting slightly delayed. It's not due to development issues, by the way! Our development is basically done, and the stuff that's missing is pretty minor. The reason for our delay is mostly due to release calendar shenanigans, and so we're planning on launching in late November 2026.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So what are the good news? Well, we aren't going to just stand around until then. Along with our 1.0 Release, if everything goes well, we'll be launching Nintendo Switch and Xbox ports for BloodRush, too!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Until then, we hope to launch a few more patches, both big and small, with the usual adjustments, bugfixes, improvements and even a couple new features. The road is a bit longer, but we'll get there, I promise.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Anyway, as always, thank you all for all the support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Anyway, as always, thank you all for all the support!",
+   "keyChanges": [
+    "Anyway, as always, thank you all for all the support!",
+    "Since it's been a while since our last Major Update, I thought it'd be good to talk a bit about how things are going and the future of our…",
+    "So what are the good news? Well, we aren't going to just stand around until then. Along with our 1.0 Release, if everything goes well…"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1842846814441567"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T21:27:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.240Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-02T21:27:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.240Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-02T21:27:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.939Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.7",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-21T12:50:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This patch brings two new Aspects for the Lantern, alongside many balance adjustments and bugfixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Moonward Lantern (Aspect): Interactables such as Directional Statues, Fungus and Spinblades deal double damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fiery Lantern (Aspect): Interact with Executable enemies to gain massive Ardor;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bosses now callout certain attacks and special events during battle with voicelines;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Cardiac Swelling now increases Max Blood by 25 (was 20);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Grim Tenacity now increases Death Resistance by 25% (was 20%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Accursed Heart now costs 2 Soul Levels (was 3);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Scarlet Flask now costs 3 Soul Levels (was 4);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Second Ardent Body Blessing now costs 3 Soul Levels (was 2);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Cryptbreaker leap damage by 10;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed crash when fighting the Witch with the Cepheus Constellation;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed softlock with the Transmutation tutorial;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dialog with Jules, Morrigan and the Lamplighter;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Phleugmatic Cannon being lethal;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 7,
+    "balance": 6,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Moonward Lantern (Aspect): Interactables such as Directional Statues, Fungus and Spinblades deal double damage;",
+     "Fiery Lantern (Aspect): Interact with Executable enemies to gain massive Ardor;",
+     "Bosses now callout certain attacks and special events during battle with voicelines;"
+    ]
+   },
+   "headline": "Fiery Lantern (Aspect): Interact with Executable enemies to gain massive Ardor",
+   "keyChanges": [
+    "Fiery Lantern (Aspect): Interact with Executable enemies to gain massive Ardor",
+    "Bosses now callout certain attacks and special events during battle with voicelines",
+    "Moonward Lantern (Aspect): Interactables such as Directional Statues, Fungus and Spinblades deal double damage"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1841579228668650"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-21T12:50:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.239Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-21T12:50:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.239Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-21T12:50:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.938Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.6",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-30T13:22:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This small patch includes some neat new features and a few bugfixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "For keyboard and mouse users, a counter appears next to the mouse pointer with the current amount of Bullets;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Rarely chosen Talents now have a chance to give extra Bloodstones;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Improved Cassius' trigger cutscene;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the lighting of some explosion effects;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Abraham's Soul Experiment dialog now triggers until the Experiment is actually completed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The game now has a maximum cap for enemy spawning (both for balance and performance);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Blood Orbs now heal 10 Blood (was 8);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Harvest increases Blood Orb healing to 20 (was 16);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Accidentally hitting the Book altar in the Fountain would open the Codex;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Soulmates' soulmates getting randomly stunned;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Reaper's attack indicator size;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the Credits screen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 6,
+    "balance": 2,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Rarely chosen Talents now have a chance to give extra Bloodstones;",
+     "Improved Cassius' trigger cutscene;",
+     "Improved the lighting of some explosion effects;"
+    ]
+   },
+   "headline": "Rarely chosen Talents now have a chance to give extra Bloodstones",
+   "keyChanges": [
+    "Rarely chosen Talents now have a chance to give extra Bloodstones",
+    "Improved Cassius' trigger cutscene",
+    "Improved the lighting of some explosion effects"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1839676055885225"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-30T13:22:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.237Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-30T13:22:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.238Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-30T13:22:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.937Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.5",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-08T16:32:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Heyy fellas! Now I can talk to ya even when I'm dead! Cool, innit?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Take a peek at the ol' Corruptions area after ya bludgeon me, and see what 'appens! (no spoilers!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Bleeding scaling per Act halved (ya know how ya bleed faster when yer deeper in the run? Yeah that's weaker now);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost for bound Souls per Soul Level vastly decreased (basically y'all will get ta upgrade yer Soul Circle thingy with Morrigan way more now);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Targetting for the String vastly improved (Y'know when ya try to hit a Smokeshot or a Bayonet or a Devour an' a pillar is kinda in the way? Well you folks will get to hit these way better!);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed rare crash with Devour (Cassius' cannon was too hungry, sorry y'all);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Slitherbones sometimes facing the wrong direction (They were all getting booze or somethin');",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If yer reading this, leave a Steam review, will ya?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week or whatever!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "xoxo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Bia, the Witch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 6,
+    "balance": 2,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Take a peek at the ol' Corruptions area after ya bludgeon me, and see what 'appens! (no spoilers!)",
+   "keyChanges": [
+    "Take a peek at the ol' Corruptions area after ya bludgeon me, and see what 'appens! (no spoilers!)",
+    "Targetting for the String vastly improved (Y'know when ya try to hit a Smokeshot or a Bayonet or a Devour an' a pillar is kinda in the way?…",
+    "Bleeding scaling per Act halved (ya know how ya bleed faster when yer deeper in the run? Yeah that's weaker now)"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1836506165581176"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-08T16:32:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.236Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-08T16:32:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.236Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-08T16:32:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.936Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.4",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-24T18:15:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone, the largest patch in BloodRush history is here! Four new Talents replacing the Clockwork tree, and reworks for the Sloth sin and the Shattered Blade!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Clockwork + Saturn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Clockwork: Weapon damage applies Doom. After 4 seconds without taking damage, Doom activates, dealing damage equal to Doom. Doom caps at 20;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Blacksun: Stunning enemies activates Doom;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Saturn: For every 6 kills against doomed enemies, receive a Ring that activates Doom on contact and negates one instance of damage. You may have up to 3 rings;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Timeless: Doomed enemies are Executable when their Doom takes over their Blood.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can only Execute doomed enemies;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sloth Sin: On hitting a Parry or Deflect, trigger Ardor S. At Ardor S, any basic weapon attack spends Ardor to stun enemies proportionally to their damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Death's Door lasts 10 extra seconds;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shattered Blade: Regular attacks deal damage in Doom. Blade Arts deal double damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Cassius IV's maximum Blood has been increased to 550 (was 450);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's action cooldown has been decreased to 0.8s (was 1s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's stuns to Revolt (become immune to stun) has been decreased to 2 (was 3);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Wind Dragon's knockback damage has been increased to 20 (was 12);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crimson and Scarlet's Blood limit has been increased to 50% (was 40%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ephemerality, Heartbeat and Exorcism's difficulty scaling have been decreased;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Reduced chance of Reaper attacking even while dead (still investigating this bug);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Cassius IV's death voicelines;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 5,
+    "balance": 6,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Clockwork + Saturn",
+     "Blacksun: Stunning enemies activates Doom;",
+     "Timeless: Doomed enemies are Executable when their Doom takes over their Blood."
+    ]
+   },
+   "headline": "Blacksun: Stunning enemies activates Doom",
+   "keyChanges": [
+    "Blacksun: Stunning enemies activates Doom",
+    "Timeless: Doomed enemies are Executable when their Doom takes over their Blood",
+    "You can only Execute doomed enemies"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1836506165546826"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-24T18:15:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.235Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-24T18:15:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.235Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-24T18:15:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.935Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.3",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-01T14:21:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch brings a new Refinement for the Powderblast Art and some adjustments, fixes and improvements to the rest of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Powdercloud - a new Refinement for Powderblast: send powder in every direction, stunning for double the duration and hitting a larger area;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "The Open Soul blessing now has an improved icon;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Star now glows in the UI when it is ready;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Cassius IV's dash attack's damage has been increased to 65 (was 45);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's stagger threshold has been increased to 18 (was 10);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's Cepheus stagger threshold has been increased to 24 (was 15);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's stagger threshold during the second phase has been increased to 24 (was 15);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's projectile count during the second phase has been increased to 5 (was 3);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius IV's stun immunity duration has been increased to 25s (was 10s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Bibliosoph's stun immunity duration has been increased to 15s (was 10s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bonebasher's impact damage has been tripled;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed being able to skip Cassius IV's second phase with the Inferno Crescendo;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed projectiles deflected by the Reaper flying very slowly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 5,
+    "balance": 8,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "The Open Soul blessing now has an improved icon;",
+     "The Star now glows in the UI when it is ready;"
+    ]
+   },
+   "headline": "The Open Soul blessing now has an improved icon",
+   "keyChanges": [
+    "The Open Soul blessing now has an improved icon",
+    "The Star now glows in the UI when it is ready",
+    "Powdercloud - a new Refinement for Powderblast: send powder in every direction, stunning for double the duration and hitting a larger area"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1833968530897744"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-01T14:21:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.234Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-01T14:21:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.234Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-01T14:21:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.934Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.2",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-18T15:26:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch brings a new Refinement for the Bloodcrash Art, and a lot of buffs for overlooked Talents and Refinements (especially String Arts)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Bloodcatch - a new Refinement for Bloodleap: capture projectiles with Bloodleap to recover Bullets;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Choleric Cannon reduces Bullet cost to 1 (was 2);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Qualia Staff's final strike now stuns for up to 1s and deals up to 16 damage (was 4). The attack also sends a projectile similar to the Staff's regular charge attack;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Countershot damage increased to 8 (was 2) and its stun duration increased to 3s (was 2.5s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Silver Revolver now always ricochets an extra shot (was 75% chance);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bayonet damage increased to 8 (was 4);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Deathspear damage increased to 16 (was 8);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Smokeslam damage increased to 24 (was 8) and its stun duration increased to 4s (was 2s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Librarian stun duration increased to 3s (was 2.5s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Greed's projectiles now deal double as much damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fiery Wind now deals 1 point of lethal damage, then 3 points of nonlethal damage (was 4 lethal);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed Sow and Reap sometimes not triggering when it should;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Lightstar never appearing in the pool;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed game crash on a specific Lamplighter dialog;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some of Morrigan's voicelines taking too much time to start;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed closing tutorials accidentally with the controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support, from the bottom of my heart. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 10,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Bloodcatch - a new Refinement for Bloodleap: capture projectiles with Bloodleap to recover Bullets;"
+    ]
+   },
+   "headline": "Bloodcatch - a new Refinement for Bloodleap: capture projectiles with Bloodleap to recover Bullets",
+   "keyChanges": [
+    "Bloodcatch - a new Refinement for Bloodleap: capture projectiles with Bloodleap to recover Bullets",
+    "Choleric Cannon reduces Bullet cost to 1 (was 2)",
+    "Countershot damage increased to 8 (was 2) and its stun duration increased to 3s (was 2.5s)"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1832700592798815"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-18T15:26:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.231Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-18T15:26:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.231Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-18T15:26:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.933Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.3.1",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.3.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-06T20:30:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This small patch includes some balance adjustments and critical bugfixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a lot of neat new stuff coming in the next few patches, so stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Added a tutorial message for the Lamplighter;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "The Lamplighter lighting animation now looks a bit better;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "During the tutorials for each of the shop menus at the Fountain, you can now see the option you're choosing before buying it;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Bloodtrigger's damage and area have been slightly buffed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Directional Statues' damage now scales with each Act;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optic, Weeper and Hyperoptic's damages now scale with each Act;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rebalanced scaling for the Cryptbreaker and the Sorcerer;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed some of Morrigan's dialog not being triggered properly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Optics exploding in your face when shooting them out after Devouring them;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed softlocks involving Crescendo tutorials;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Exorcism Circles moving around like crazy;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 6,
+    "balance": 4,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Added a tutorial message for the Lamplighter;",
+     "The Lamplighter lighting animation now looks a bit better;"
+    ]
+   },
+   "headline": "Added a tutorial message for the Lamplighter",
+   "keyChanges": [
+    "Added a tutorial message for the Lamplighter",
+    "The Lamplighter lighting animation now looks a bit better",
+    "Bloodtrigger's damage and area have been slightly buffed"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1832065502810203"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-06T20:30:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.230Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-06T20:30:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.230Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-06T20:30:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.932Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@major-2026-05-02",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "The Inferno Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-02T20:27:19.000Z",
+   "notes": [
+    {
+     "title": "New Encounter - William Werner, the Reaper who Abstains",
+     "items": [
+      {
+       "text": "The leader of the Cult of Eternity has finally arrived. William Werner, the Reaper, is the sensitive heart of the Cult, bearing the weight and responsability of the former Death's Rending Scythe. Although it brings him much regret to do this, it is his duty to protect Undeath and stop your Journey... with violence, if necessary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Abilities - Crescendos and Finales",
+     "items": [
+      {
+       "text": "By invoking the power of a Black Rose, the Protagonist can now unleash the hidden potential of each of his weapons, with incredible destructive potential.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bladewaltz - Ephemeral Blade Crescendo",
+     "items": [
+      {
+       "text": "Slash across the arena, dealing very high damage to every enemy in your vicinity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Eureka - Gnossis Staff Crescendo",
+     "items": [
+      {
+       "text": "Hit the ground with force, dealing heavy damage, knockback and stun in a large area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Inferno - Storm Dragon Crescendo",
+     "items": [
+      {
+       "text": "Spew fire from the Dragon, dealing extreme continuous damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Encounter Type - Exorcism",
+     "items": [
+      {
+       "text": "Hold your ground and stay inside the Exorcism Circles that slowly move throughout the arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Enemy - The Sorcerer",
+     "items": [
+      {
+       "text": "The Bibliosoph's old colleagues join him and the Cult in their mission to protect Undeath.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "💎New Talents",
+     "items": [
+      {
+       "text": "🔹🔥 Fiery Wind – Dashes send damaging, piercing firegales.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🌪️ Galestorm – Hold Dashes to extend them, Release perfectly to refund it. Dashes don't regenerate over time anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🌱 Sow and Reap – Blood Orbs appear on hitting enemies with Weapon Arts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🩸 Crimson Oath – When you Execute during Death's Door, increase your maximum Blood by the Blood regained from it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹💀 Undying Wish – When out of Crosses, you may escape Death's Door by healing back to 50.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "💎New Constellations",
+     "items": [
+      {
+       "text": "The two most challenging Constellations have just appeared in the night sky. Call upon them, if you dare.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🏹 Orion, the Hunter– The Reaper now appears in every Minor Encounter;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🐉 Draco, the Dragon– All enemies deal 50% more damage, and attack 2x faster. The Grace period after taking damage is halved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Voice Acting",
+     "items": [
+      {
+       "text": "Even more dialog has been voice-acted, infusing every sentence with a lot more texture.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "🔹 The Gemini Constellation is now stronger, empowering existing Corruptions with extra Blood and Resistance;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "🔹 All enemies now scale their power based on the current Act;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "🔹 Challenge encounters also scale their difficulty based on the current Act;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 0,
+    "balance": 3,
+    "other": 4,
+    "ps5": 0,
+    "topNew": [
+     "Hold your ground and stay inside the Exorcism Circles that slowly move throughout the arena.",
+     "The Bibliosoph's old colleagues join him and the Cult in their mission to protect Undeath.",
+     "🔹🔥 Fiery Wind – Dashes send damaging, piercing firegales."
+    ]
+   },
+   "headline": "Hold your ground and stay inside the Exorcism Circles that slowly move throughout the arena",
+   "keyChanges": [
+    "Hold your ground and stay inside the Exorcism Circles that slowly move throughout the arena",
+    "The Bibliosoph's old colleagues join him and the Cult in their mission to protect Undeath",
+    "🔹🔥 Fiery Wind – Dashes send damaging, piercing firegales"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1831432155574453"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-02T20:27:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.229Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-02T20:27:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.229Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-02T20:27:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.931Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.9",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-10T16:23:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, Wanderers... Undeath can sometimes be frustrating, and I comprehend that. Still, I shan't allow you to put an end to our vision, unfortunately. I hope that, one day, you all come to understand the choice we made for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will see each other soon. For now, enjoy your gifts... mine, to you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Mark of the Beast - a new Refinement for Devour: enemies spat out from the Sanguine Cannon explode after taking any damage, dealing 24 non-lethal damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Radiant Revolver, Reborn - replaces the Light Revolver aspect. The Revolver now deals 8 damage per shot, pierces enemies and stuns for 0.75 seconds. The cost? Every shot now spends 2 Bullets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Greed, Reborn - the Sin of Greed has been reworked. Whenever you spend a Bullet, shoot a projectile towards a random enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Executions recover half as much Blood. At Ardor >= B, Executions recover all Bullets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "The tutorials for Riposte, Crossdash and Bayonet now include an optional section for advanced techniques;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ghostrunner now has an icon;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Tactician's duration nerfed to 1s (was 2s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bonebasher's damage nerfed by 25%;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Wrath now reduces Maximum Blood by 40% (was 25%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Taking damage when Silkcloak is active now reduces Ardor 4x as much;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "The Crater Constellation was inverted (lmao) - Flasks healed 1 when the Constellation was deactivated, and 25 when it was activated;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sunburst stunning enemies indefinitely;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some Whims weren't being completed correctly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Getting softlocked in the Crossroads by not having enough Keys;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rare softlocks during combat against corrupted enemies;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash when using Stringhook on Spinblades;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for all the support, from the bottom of my heart. Please, leave a Steam review if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a good eternity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-The Reaper",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 9,
+    "balance": 4,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Executions recover half as much Blood. At Ardor >= B, Executions recover all Bullets",
+   "keyChanges": [
+    "Executions recover half as much Blood. At Ardor >= B, Executions recover all Bullets",
+    "Ghostrunner now has an icon",
+    "Mark of the Beast - a new Refinement for Devour: enemies spat out from the Sanguine Cannon explode after taking any damage, dealing 24…"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1829528821310647"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-10T16:23:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.227Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-10T16:23:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.228Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-10T16:23:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.930Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.8",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-31T12:41:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This is a small patch aimed at buffing some neglected Aspects and fixing small bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The next patch is going to include some cool reworks for a few Art Refinements and Aspects, as well as improving the new player experience by including optional training objectives for certain Weapon Arts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "The Staff charge attack now has a cool visual effect to show progress time (it looks really cool trust me on this);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enemies now keep spawning in the Training Area for as long as the player is still training new Arts;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "The Light Revolver now has a 75% proc chance (was 50%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Light Revolver now has a 0.75s stun duration (was 0.5);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Silver Revolver now has a 75% proc chance (was 25%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Digest (Refinement for Devour, the Cannon String Art) now heals 24 Blood (was 12);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Getting soft-locked when first acquiring Crook (Staff Dash Art);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Entering a new Journey with test Talents doesn't clear away these Talents;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Text for the Sloth Sin overlapping with itself;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Autodeleting Corruptions when loading a save;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Deathward stops working after closing and reloading a save;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some niche bugs with Weapon-specific Whim objectives;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed controller navigation in Scully's UI;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 9,
+    "balance": 4,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "The Staff charge attack now has a cool visual effect to show progress time (it looks really cool trust me on this);",
+     "Enemies now keep spawning in the Training Area for as long as the player is still training new Arts;"
+    ]
+   },
+   "headline": "Enemies now keep spawning in the Training Area for as long as the player is still training new Arts",
+   "keyChanges": [
+    "Enemies now keep spawning in the Training Area for as long as the player is still training new Arts",
+    "The Staff charge attack now has a cool visual effect to show progress time (it looks really cool trust me on this)",
+    "The Light Revolver now has a 75% proc chance (was 50%)"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1828441623112095"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-31T12:41:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.226Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-31T12:41:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.226Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-31T12:41:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.928Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.7",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-16T21:05:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This small patch brings a new refinement for the Smokeshot, and a few important bugfixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Smokesnap - a new Refinement for the Smokeshot. Teleport behind your enemies and push them towards where you were!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Initial Rotskulls increased to 4;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rotskulls are now received upon acquiring a new Weapon from a defeated Boss;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug that made players get stuck in the Art selection area;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Stringhook's visual effect;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 2,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Smokesnap - a new Refinement for the Smokeshot. Teleport behind your enemies and push them towards where you were!"
+    ]
+   },
+   "headline": "Smokesnap - a new Refinement for the Smokeshot. Teleport behind your enemies and push them towards…",
+   "keyChanges": [
+    "Smokesnap - a new Refinement for the Smokeshot. Teleport behind your enemies and push them towards where you were!",
+    "Initial Rotskulls increased to 4",
+    "Rotskulls are now received upon acquiring a new Weapon from a defeated Boss"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1826992588602454"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-16T21:05:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.225Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-16T21:05:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.225Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-16T21:05:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.927Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.6",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-04T12:27:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Star of Yesteryear burns bright! This patch comes with a new Aspect for the Star and some more rebalancing for the Execution and Ardor systems!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Lightstar - throw the Star to stun an enemy for an indefinite amount of time (until they take damage) and briefly stun all its surrouding enemies!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "In the Art unlock area, players now must practice with their chosen Art before leaving that area for the first time;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added more variation for enemies' wait time, making attacks less simultaneous between enemies of the same type;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a more noticeable reminder that the player has unspent Souls in the Fountain;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an explanation for the Lamplighter's effect on the Crossroads;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Buffed the Execution heal at low Ardor levels, and nerfed that heal for high Ardor levels;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The exact values are (Ardor D -> 5; C -> 10; B -> 20; A -> 30; S -> 55);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Those values were (Ardor D -> 4; C -> 8; B -> 16; A -> 32; S -> 64);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ardor degrades slightly faster at high Ardor levels;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dan's commentary: we've noticed a problem of snowballing in our balance - experienced players are rewarded with a lot of healing, while struggling players have to avoid more damage. With this change, we hope to alleviate this problem a bit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Extra bleeding caused due to Overextending a Region greatly increased;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Art Rewards now stop appearing during the third Act;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed being able to accumulate more than 3 Crosses;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a very niche bug with the Whims tab;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a niche error with the Ghostrunner Talent;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 7,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "In the Art unlock area, players now must practice with their chosen Art before leaving that area for the first time;",
+     "Added more variation for enemies' wait time, making attacks less simultaneous between enemies of the same type;",
+     "Added a more noticeable reminder that the player has unspent Souls in the Fountain;"
+    ]
+   },
+   "headline": "Added a more noticeable reminder that the player has unspent Souls in the Fountain",
+   "keyChanges": [
+    "Added a more noticeable reminder that the player has unspent Souls in the Fountain",
+    "Added an explanation for the Lamplighter's effect on the Crossroads",
+    "Lightstar - throw the Star to stun an enemy for an indefinite amount of time (until they take damage) and briefly stun all its surrouding…"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1826362059918065"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-04T12:27:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.224Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-04T12:27:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.224Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-04T12:27:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.926Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.5",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-19T12:16:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This is a small patch aimed at fixing small bugs found in the first few Journeys of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "The Witch's heal reduced to 4 Blood per cast (was 6);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "The first encounter against Cassius had received the buffs from the previous patch, making it way harder than we intended;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a repeating voiceline during Cassius' first encounter;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a dialog with Morrigan that wasn't properly translated in Portuguese;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Crossmoon GIF, that was too large for its frame;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various bugs involving the Fountain Shop tutorials;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 1,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "The Witch's heal reduced to 4 Blood per cast (was 6)",
+   "keyChanges": [
+    "The Witch's heal reduced to 4 Blood per cast (was 6)",
+    "Fixed a repeating voiceline during Cassius' first encounter",
+    "Fixed a dialog with Morrigan that wasn't properly translated in Portuguese"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1825093633184828"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-19T12:16:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.223Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-19T12:16:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.223Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-19T12:16:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.924Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.4",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-09T14:43:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Cult strikes back. This patch massively rebalances enemy damage values and brings some new music, as well!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These adjustments are aimed at making Acts 2 and 3 tougher to beat at the beginning of the game, while keeping the difficulty as-is for the game's initial Journeys.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "A new song for the Ephemerality combat challenge - Transfixion;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new song for the Heartbeat combat challenge - Effusion;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Slightly improved the Ephemeral Blade's primary attack's animation;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "The Player now must spend at least 6 seconds in Death's Door before recovering. For this duration, they remain invincible and cannot pickup Blood Orbs;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Cryptbreaker's damage increased to 30 (was 25);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Doll's damage increased to 25 (was 10);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Doll's max Blood increased to 16 (was 10);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Hyperoptic's damage increased to 40 (was 20);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "All Shades' max Blood increased to 24 (was 14);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Revolver Shade's damage increased to 12 (was 6);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Dragon Shade's damage increased to 20 (was 10);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Cannon Shade's damage increased to 25 (was 16);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Umbra's Crossdash damage increased to 30 (was 25);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Skullbearer's max Blood increased to 50 (was 40);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Odyle's Bite damage increased to 30 (was 15);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Odyle's Charge damage increased to 25 (was 20);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Witch's Bomb damage increased to 12 (was 8);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Bibliosoph's Magic Circle damage increased to 8 (was 5);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Bibliosoph's Bookbird damage increased to 10 (was 5);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius' Dash damage during his rematch increased to 45 (was 25);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius' Bat damage during his rematch increased to 30 (was 15);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed Weaponmaster Talent not triggering when it should;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed weird SFX effect when a Witchbomb explodes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some dialog text that didn't appear properly (especially in Spanish and French);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Inventory text when no Blessings are yet activated;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed accidentally entering an arena during the Shade ambush scene in Act 3;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rare crash when fighting the Guardiansoul;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed locked Talents appearing in the Inventory Talent window;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 9,
+    "balance": 18,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "A new song for the Ephemerality combat challenge - Transfixion;",
+     "A new song for the Heartbeat combat challenge - Effusion;",
+     "Slightly improved the Ephemeral Blade's primary attack's animation;"
+    ]
+   },
+   "headline": "A new song for the Ephemerality combat challenge - Transfixion",
+   "keyChanges": [
+    "A new song for the Ephemerality combat challenge - Transfixion",
+    "A new song for the Heartbeat combat challenge - Effusion",
+    "Slightly improved the Ephemeral Blade's primary attack's animation"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1823825466505672"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-09T14:43:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.222Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-09T14:43:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.222Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-09T14:43:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.222Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.3",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-22T23:43:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This update brings two new Art Refinements to the game - the Crossmoon and the Cosmic Pull!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "The Crossmoon! Bring enemies with you during the Crossdash, displacing them and pushing them off the arena!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Cosmic Pull! Stun enemies for longer with the Earthbreak, then teleport all stunned enemies to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Slightly reduced the size of the Cryptbreaker's attack hitbox;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed crash that occurs during the boss fight with the Witch and the Beast;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed outdated sprites for the Crosses in some game interfaces;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Shades and Umbras sometimes flying off indefinitely after using String;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "The Crossmoon! Bring enemies with you during the Crossdash, displacing them and pushing them off the arena!",
+     "The Cosmic Pull! Stun enemies for longer with the Earthbreak, then teleport all stunned enemies to you!"
+    ]
+   },
+   "headline": "The Crossmoon! Bring enemies with you during the Crossdash, displacing them and pushing them off…",
+   "keyChanges": [
+    "The Crossmoon! Bring enemies with you during the Crossdash, displacing them and pushing them off the arena!",
+    "The Cosmic Pull! Stun enemies for longer with the Earthbreak, then teleport all stunned enemies to you!",
+    "Slightly reduced the size of the Cryptbreaker's attack hitbox"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1822556746160472"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-22T23:43:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.220Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-22T23:43:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.221Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-01-22T23:43:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.221Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.2",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-07T12:22:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This update vastly improves incoming attacks' visual effects, and changes the reward icon for Death's Door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For our next update, we hope to bring some new Weapon Art Refinements to the game - specifically for the Ephemeral Blade's Crossdash and the Gnossis Staff's Earthbreak.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Enemy melee attacks now have a special effect that plays right before the attack begins - hopefully that helps with Parrying! (This effect appears red when an attack cannot be parried);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Death Defiances are now called Crosses, and have a new icon to represent them;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Magic Circle animation under the Bibliosoph not disappearing properly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rare crash when entering boss encounters;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Death Defiances are now called Crosses, and have a new icon to represent them",
+   "keyChanges": [
+    "Death Defiances are now called Crosses, and have a new icon to represent them",
+    "Enemy melee attacks now have a special effect that plays right before the attack begins - hopefully that helps with Parrying! (This effect…",
+    "Magic Circle animation under the Bibliosoph not disappearing properly"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1821288646576586"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-07T12:22:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.219Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-07T12:22:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.220Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-01-07T12:22:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.220Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.2.1",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.2.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-17T19:09:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone! This small patch includes a couple bugfixes and a cool new feature - test Talents at the Training Area in the Fountain!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Added an object at the Training Area in the Fountain that lets you test unlocked Talents. This is still an in-progress feature, and some Talents may not fully work as of yet;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Rare game crash when selecting new Arts with the Staff equipped;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some Revolver Arts missions not completing properly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added an object at the Training Area in the Fountain that lets you test unlocked Talents. This is…",
+   "keyChanges": [
+    "Added an object at the Training Area in the Fountain that lets you test unlocked Talents. This is still an in-progress feature, and some…",
+    "Rare game crash when selecting new Arts with the Staff equipped",
+    "Some Revolver Arts missions not completing properly"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1819386365087759"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-17T19:09:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.218Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-17T19:09:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.218Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-17T19:09:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.218Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@major-2025-12-09",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "The Neverending Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-09T13:58:27.000Z",
+   "notes": [
+    {
+     "title": "New Boss - Abraham Avicenna, The Bibliosoph",
+     "items": [
+      {
+       "text": "The third member of the Cult of Eternity is here! Abraham Avicenna, the Bibliosoph, is a wizard obsessed with the nature of the Soul. Although not much of a fighter at first, his body seems to spontaneously protect itself from your quest for death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Arena - The Neverending Library",
+     "items": [
+      {
+       "text": "Just as the Cult extended time, the Bibliosoph extends space... infinitely. Fight in this labyrinthian repository of knowledge that persists in all directions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Weapon - The Sanguine Cannon",
+     "items": [
+      {
+       "text": "An ancient invention created by Cassius IV, the Sanguine Cannon shoots explosive bats that fly back to the player upon impact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bloodleap - Dash Weapon Art",
+     "items": [
+      {
+       "text": "Shoot downwards, leaping forward and leaving a bloody explosion for your enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Devour - String Weapon Art",
+     "items": [
+      {
+       "text": "Devour an enemy into your Cannon. Shoot it outward on your next Cannon shot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "💎New Talents",
+     "items": [
+      {
+       "text": "🔹🔥 Hellrounds – Deal double ranged damage. Take damage when trying to shoot without enough Bullets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🔍 Mirrorbreak – Deflected projectiles bounce up to 4 enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🩸 Bloodstatue – Blood Orbs recharge Healing Statues. Healing Statues drop Blood Orbs instead of healing directly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹💀 Deathward – +50% chance to resist Death in Death's Door. Gain a Defiance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🩰 Last Dance – All damage is doubled during Death's Door, but you must remain in it for at least 15 seconds before escaping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Enemies",
+     "items": [
+      {
+       "text": "🔹 🗿 Cryptbreaker – a calcified golem that leaps into the air and lands onto the player;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 👁️ Weeper – a mass of flesh and eyes that shoot tears out of their eyes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 🧣 Shade – ...it's you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Voice Acting",
+     "items": [
+      {
+       "text": "Various game scenes are now voice-acted in portuguese! As new updates come, more dialog will be dubbed, too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "🔹 Some enemies now appear exclusively in certain regions;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 Corruptions are now exclusive to certain regions, and reset after Bosses;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 Improved hit impact VFXs;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "🔹 Crux and Cepheus Constellations are now stronger;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "🔹 Cassius IV, as the third region's Boss, is now stronger;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "🔹 Grim Tenacity has been nerfed down to 20% resistance to Death (was 25%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 0,
+    "balance": 3,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "🔹🔥 Hellrounds – Deal double ranged damage. Take damage when trying to shoot without enough Bullets.",
+     "🔹🔍 Mirrorbreak – Deflected projectiles bounce up to 4 enemies.",
+     "🔹🩸 Bloodstatue – Blood Orbs recharge Healing Statues. Healing Statues drop Blood Orbs instead of healing directly."
+    ]
+   },
+   "headline": "🔹🔍 Mirrorbreak – Deflected projectiles bounce up to 4 enemies",
+   "keyChanges": [
+    "🔹🔍 Mirrorbreak – Deflected projectiles bounce up to 4 enemies",
+    "🔹💀 Deathward – +50% chance to resist Death in Death's Door. Gain a Defiance",
+    "🔹 🗿 Cryptbreaker – a calcified golem that leaps into the air and lands onto the player"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1818118366185454"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-09T13:58:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.217Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-09T13:58:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.217Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-09T13:58:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.217Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.1.6",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.1.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-19T11:01:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "O-Oh, little fellows... how curious..!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It seems the day of my arrival approaches ever closer... and as such, my own instruments of magic glow with renewed power, as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Where were my research notes again...?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "The Gnossis Staff charge attack now launches a piercing projectile at full charge;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "The 'out of bullets' sound repeats way less frequently now when the button is held;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Game crashing when choosing Aspects after defeating a boss;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A short list this time, it seems. If everything goes smoothly, I should have some more results by next month... promising results, in fact!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I hope we see each other soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Bibliosoph",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "The 'out of bullets' sound repeats way less frequently now when the button is held;"
+    ]
+   },
+   "headline": "The 'out of bullets' sound repeats way less frequently now when the button is held",
+   "keyChanges": [
+    "The 'out of bullets' sound repeats way less frequently now when the button is held",
+    "The Gnossis Staff charge attack now launches a piercing projectile at full charge",
+    "Game crashing when choosing Aspects after defeating a boss"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1816849002007290"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-19T11:01:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.216Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-19T11:01:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.216Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-19T11:01:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.216Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.1.5",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.1.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-05T14:02:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyonel! In this update, we've revamped the Sloth Sin and added a new capstone talent for the Clockwork Talent Tree!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "New Talent - Chronoveil: stunned enemies are Executable. Non-stunned enemies are not Executable;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sloth Rework: After performing a Critical (Parries, Deflects, Dodges, etc) generate 4x Ardor and empower your next 3 Bullets with 3x Damage. Enemies attack more frequently and have 2x Stagger Resistance;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a potential niche crash situation involving the Precise Shot;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the sizing of some UI elements;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "New Talent - Chronoveil: stunned enemies are Executable. Non-stunned enemies are not Executable",
+   "keyChanges": [
+    "New Talent - Chronoveil: stunned enemies are Executable. Non-stunned enemies are not Executable",
+    "Sloth Rework: After performing a Critical (Parries, Deflects, Dodges, etc) generate 4x Ardor and empower your next 3 Bullets with 3x…",
+    "Fixed a potential niche crash situation involving the Precise Shot"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1815580768229848"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-05T14:02:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.215Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-05T14:02:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.215Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-05T14:02:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.215Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.1.4",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.1.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-21T13:55:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This small patch fixes game-crashing bugs and adds more variety to the Witch boss fight!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our next patch is planned to include a new Capstone Talent for the Clockwork talent tree and a small rework for the Sloth Sin!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "With Cepheus active, the Witch now may appear outside Odyle's back, throwing Witchbombs around;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Added missing credits;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Game crashing when deflecting the Star of Yesteryear with the Mirrorfold Talent;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Heal Statues not reloading other Heal Statues on activation (leading to a hard lock during the tutorial);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Weird particles appearing in Compatibility mode;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "With Cepheus active, the Witch now may appear outside Odyle's back, throwing Witchbombs around;",
+     "Added missing credits;"
+    ]
+   },
+   "headline": "With Cepheus active, the Witch now may appear outside Odyle's back, throwing Witchbombs around",
+   "keyChanges": [
+    "With Cepheus active, the Witch now may appear outside Odyle's back, throwing Witchbombs around",
+    "Game crashing when deflecting the Star of Yesteryear with the Mirrorfold Talent",
+    "Weird particles appearing in Compatibility mode"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1813674389102017"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-21T13:55:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.214Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-21T13:55:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.214Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-21T13:55:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.214Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.1.3",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.1.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-08T13:16:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! The long-awaited revamp to the Daze Talent Tree is here! We've reworked the Starstruck and Decimation Talents, and added a new one - Sunburst!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "New Talent - Sunburst: enemies killed while stunned cause a Sunburst, stunning all surrounding enemies;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Starstruck Adjustment: Star stuns for 1.5 seconds. It flies for longer, but deals less damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Decimation Rework: Any damage dealt to stunned enemies bounce to all surrounding enemies as well;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Aim Assist was vastly improved;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "An explanation about Weapon Arts now appears at the start of the first Art Selection area;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Dialog music was not looping correctly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Music was erroneously playing before boss encounters;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pressing melee and ranged together sometimes looped the 'out of bullets' sound effect;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "New Talent - Sunburst: enemies killed while stunned cause a Sunburst, stunning all surrounding enemies;",
+     "Starstruck Adjustment: Star stuns for 1.5 seconds. It flies for longer, but deals less damage;",
+     "Decimation Rework: Any damage dealt to stunned enemies bounce to all surrounding enemies as well;"
+    ]
+   },
+   "headline": "Starstruck Adjustment: Star stuns for 1.5 seconds. It flies for longer, but deals less damage",
+   "keyChanges": [
+    "Starstruck Adjustment: Star stuns for 1.5 seconds. It flies for longer, but deals less damage",
+    "Decimation Rework: Any damage dealt to stunned enemies bounce to all surrounding enemies as well",
+    "Aim Assist was vastly improved"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1813041031174721"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-08T13:16:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.212Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-08T13:16:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.213Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-08T13:16:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.213Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.1.2",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.1.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-01T12:49:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch adds control icons for better game readability and fixes some Fountain screen bugs!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As mentioned in the previous changelog, our next patch is going to include a major revamp for the Daze Talent Tree. Stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Control icons added to Interactables and Menus;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Increased brightness contrast in the Constellations Screen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved String visual appearance;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fountain Talents Screen leave button not working properly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fountain Arts Screen leave button not working properly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fountain Sins screen available to be checked before they're unlocked;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bosses not becoming immune to stun when they should;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 6,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Control icons added to Interactables and Menus;",
+     "Increased brightness contrast in the Constellations Screen;",
+     "Improved String visual appearance;"
+    ]
+   },
+   "headline": "Control icons added to Interactables and Menus",
+   "keyChanges": [
+    "Control icons added to Interactables and Menus",
+    "Increased brightness contrast in the Constellations Screen",
+    "Improved String visual appearance"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1811772772442435"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-01T12:49:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.211Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-01T12:49:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.211Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-01T12:49:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.211Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.1.1",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-24T13:19:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch slightly buffs both Boss Encounters, especially when the Cepheus Constellation is active. We've also fixed some bugs and issues reported recently!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our next patch is going to be an exciting one - we're doing a major revamp for the Daze Talent Tree, and it looks absolutely awesome. Stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "New Codex entry for the Ardor System;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Codex entries for mechanics not yet unlocked are now hidden;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the Codex entry for the Flask Reward;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Aim assist now affects melee weapons, too;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "The Witch can now throws her Bombs to further distances;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Witchbombs are now lethal (both to the player and to enemies);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "During its second phase, the Beast is now immune to Witchbombs;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "With Cepheus active, Cassius now launches 5 bat projectiles instead of 3;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "During his second phase, some of Cassius' bat projectiles are now undeflectable;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Improved the Abysm collision in the Fountain;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 3,
+    "balance": 5,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "New Codex entry for the Ardor System;",
+     "Codex entries for mechanics not yet unlocked are now hidden;",
+     "Improved the Codex entry for the Flask Reward;"
+    ]
+   },
+   "headline": "New Codex entry for the Ardor System",
+   "keyChanges": [
+    "New Codex entry for the Ardor System",
+    "Codex entries for mechanics not yet unlocked are now hidden",
+    "Improved the Codex entry for the Flask Reward"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1811772772211335"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-24T13:19:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.210Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-24T13:19:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.210Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-24T13:19:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.210Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@major-2025-09-19",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "The Constellation Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-19T13:00:25.000Z",
+   "notes": [
+    {
+     "title": "✨ The Constellation System ✨",
+     "items": [
+      {
+       "text": "Activate Constellations to add difficulty modifiers to your Journey, in exchange for extra Souls!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹 🍷 Crater - The Cup – Flasks only heal 1 Blood now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹 🐦‍⬛ Corvus - The Crow – Enemies attack more frequently and in greater numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹 ♊ Gemini - The Twins – Add two random extra Corruptions to this Journey.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹 👑 Cepheus - The King – Bosses become stronger and add variation to their attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹 ✝️ Crux - The Southern Cross – Bleeding becomes lethal and slightly faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹 🧭 Pyxis - The Compass – 5 Keys are required to open each Region's gate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Constellations will be added in upcoming updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⭐ New Weapon - The Star of Yesteryear",
+     "items": [
+      {
+       "text": "A powerful boomerang that generates Ardor the more you deflect it. Charge it by spending Bullets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Star Upgrades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 🔁 Trickstar – activate the Star to swap positions with it;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 🩸 Bloodstar – activate the Star to detonate a bloody explosion around it;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 🌟 Twinstar – generate the Star faster and enable multiple Stars in the air;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Finish a Journey for the second time to unlock the Star.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🙋 New Characters",
+     "items": [
+      {
+       "text": "🔹 💡 The Lamplighter – a lone, affable Lamplighter that may appear during your Journeys and light your path;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 🚬 Jules – a sarcastic assistant to Morrigan, helping you with Bloodstones, Talents and Sins;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹 💀 Sir Scully – Morrigan's smith and knight, helping you with Rotskulls, Weapons and Arts;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lamplighter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Jules",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sir Scully",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "💎 Capstone Talents",
+     "items": [
+      {
+       "text": "Impactful and dangerous Talents obtained at the end of a Talent Tree. Dramatically change your journey by choosing these Talents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹❤️‍🔥 Heartburn – Gain 100 Max Blood. Lose 75 Blood at the start of every combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹🔴 Crimson and Scarlet – Can't go over 40% Blood. Recover Blood for all melee damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹🌕 Eclipse – Double all knockback. Enemies take massive damage from hitting the edges of arenas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🔹🧵 Deathloom – The String has no cooldown. Lose a Dash usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "💎 New Talents",
+     "items": [
+      {
+       "text": "🔹⭐ Starstruck – The Star stuns enemies for 1s.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹🪞 Mirrorfold – Deflect the Star to create a Phantom duplicate of it. Shoot a Phantom Star to detonate it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚔️ New Art Refinements",
+     "items": [
+      {
+       "text": "🔹Moonslash - Riposte – Riposte deals heavily increased knockback;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹Hot Reload - Precise Shot – with your last Bullets, hit an enemy with Precise Shot to recover all your Bullets;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹Librarian - Crook – Crook briefly interrupts enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🔹Deathspear - Bayonet – the Bayonet now deals 8 damage instead of 4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🌠 Achievements",
+     "items": [
+      {
+       "text": "Steam achievements have been added to the game! Acquire new weapons and meet new characters to complete them.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New Achievements will be added in each new update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "New Blessing Screen UI;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changes",
+     "items": [
+      {
+       "text": "Sins are now unlocked automatically after unlocking a certain Talent threshold;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Talent unlock cost;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Keys required for each Region reduced to 3;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "After completing 3 Arenas in the same Region, that Region becomes Sanguinary, increasing Bleeding while in their arenas;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 21,
+    "fixed": 0,
+    "balance": 4,
+    "other": 12,
+    "ps5": 0,
+    "topNew": [
+     "A powerful boomerang that generates Ardor the more you deflect it. Charge it by spending Bullets.",
+     "Star Upgrades",
+     "🔹 🔁 Trickstar – activate the Star to swap positions with it;"
+    ]
+   },
+   "headline": "New Constellations will be added in upcoming updates",
+   "keyChanges": [
+    "New Constellations will be added in upcoming updates",
+    "A powerful boomerang that generates Ardor the more you deflect it. Charge it by spending Bullets",
+    "🔹 🔁 Trickstar – activate the Star to swap positions with it"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1811138915425496"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-19T13:00:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.208Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-19T13:00:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.208Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-19T13:00:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.209Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.9",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-04T13:04:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, friends! Aah, you probably don't know me yet, eh? I'm Lamplighter! We'll meet in some future Journey, I hope. Dan and the others are all busy listening to a 'Silksong' or something of the sort, so I'm here to bring you the news! Here's what Dan told me to say:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"So, this is (hopefully!) the last patch before our first Major Update! We have two new Songs in the game - 'Quiromancy' for the Path of the Damned and 'Ethereality' for the Blue Flower! We've also squashed some bugs, too.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Ethereality - New theme for the Blue Flower;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Quiromancy - New theme for the Path of the Damned;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Credits Screen is now skippable;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Saturn Talent stun extension increased to 0.2s (was 0.1s);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Cassius delaying his attack when changing directions;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reroll button not working properly sometimes in the Talent Selection Screen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Slitherbones death animation sometimes not playing;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Safe travels!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Lamplighter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 5,
+    "balance": 1,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Ethereality - New theme for the Blue Flower;",
+     "Quiromancy - New theme for the Path of the Damned;",
+     "Credits Screen is now skippable;"
+    ]
+   },
+   "headline": "Ethereality - New theme for the Blue Flower",
+   "keyChanges": [
+    "Ethereality - New theme for the Blue Flower",
+    "Quiromancy - New theme for the Path of the Damned",
+    "Credits Screen is now skippable"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1809869180033326"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T13:04:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.206Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T13:04:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.206Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-04T13:04:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.206Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.8",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-20T12:41:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This small patch features some visual upgrades for the game, adding bloom and glow to attacks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, stay tuned for updates next month! As September approaches, we're going full steam ahead for our next Major Update, featuring a new weapon, new characters and the Constellation System!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "A new Bloom option under Graphics, controlling the amount of glow coming from attacks and white creatures;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the icons for the Gluttony, Envy and Sloth sins;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Some good news!",
+     "items": [
+      {
+       "text": "One of (if not the most) popular request we've received so far were Achievements. I knew we were going to implement them, but I didn't quite know when.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Well, I'm happy to announce that Achievements are coming with the Constellation Update! As we update the game, more achievements are going to be added with time, so stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0,
+    "topNew": [
+     "A new Bloom option under Graphics, controlling the amount of glow coming from attacks and white creatures;",
+     "Updated the icons for the Gluttony, Envy and Sloth sins;"
+    ]
+   },
+   "headline": "Updated the icons for the Gluttony, Envy and Sloth sins",
+   "keyChanges": [
+    "Updated the icons for the Gluttony, Envy and Sloth sins",
+    "A new Bloom option under Graphics, controlling the amount of glow coming from attacks and white creatures",
+    "Have a nice day!"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1808601382409668"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-20T12:41:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.204Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-20T12:41:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.205Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-20T12:41:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.205Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.7",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-06T12:45:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch mostly improves the tutorialization and readability of some key mechanics. Also, Execution has been tweaked to allow for more Executions against bigger enemies!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Tutorial revamped to be shorter and more dynamic;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The statues at the Arena Hub now display a list of every Reward Type;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Arena Hub UI now displays the Challenge type of challenge encounters;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Vastly improved the visual feedback of the Envy Sin's Bloodsteal effect;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted enemy spawn positions in Hallowed Circle and Wicked Clearing, in order to avoid enemies getting stuck at the arena limit;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Precise Shot targetting improvements;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spikes now appear to deal damage before combat begins (don't worry, this damage is only visual!);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "The Execution threshold is now percentage-based: it now scales to 15% of an enemy's max Blood, for a maximum of 10 Blood;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Glutinous Escape mission not triggering correctly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Inventory not being able to open in some situations;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unusual infinite Dash bug when 'Hold Attack to repeat' is on;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 5,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Tutorial revamped to be shorter and more dynamic;",
+     "The statues at the Arena Hub now display a list of every Reward Type;",
+     "The Arena Hub UI now displays the Challenge type of challenge encounters;"
+    ]
+   },
+   "headline": "Tutorial revamped to be shorter and more dynamic",
+   "keyChanges": [
+    "Tutorial revamped to be shorter and more dynamic",
+    "The statues at the Arena Hub now display a list of every Reward Type",
+    "The Arena Hub UI now displays the Challenge type of challenge encounters"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1807332909537142"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-06T12:45:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.203Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-06T12:45:13.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.203Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-06T12:45:13.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.203Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.6",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-24T12:47:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! As promised, the Tactician and Ardent Rage (now named Crimson Rage) Talents have been reworked! We've also improved the readability of enemy attacks, and made more balance changes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the next patch, we plan on continuing to improve the game's conveyance of mechanics. We're also looking into improving the String's targetting, particularly when used with the Smokeshot, though that might take a while.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "New option to Disable UI around Player added to the Graphics Tab;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New option to Always Show Version Number during gameplay added to the Game Tab;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "The Doll's attack now displays a preview of her attack area, and its hit detection has been improved;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Attacking the Vampire's Sacrifice target deals damage to the Vampire and makes the Sacrifice bolt flash;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The attack preview for the Specter, the Tombfeller and the Beast boss are more accurate;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Smokeshot's targetting has been tweaked - it should be better now, but we hope to keep improving it on upcoming patches;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Tactician Rework - After performing a Ranged Art, regular shots don't cost Bullets for 2s;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crimson Rage Rework - At 40% Blood or less, deal double melee damage for 3s after every kill;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Execution buff - Self-damage on miss has been reduced (10 to 5);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Hit cooldown for Spikes sometimes didn't trigger;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed skip glitch in the Corruption selection area (sorry, MuxaRez!);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 4,
+    "balance": 3,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "New option to Disable UI around Player added to the Graphics Tab;",
+     "New option to Always Show Version Number during gameplay added to the Game Tab;",
+     "The Doll's attack now displays a preview of her attack area, and its hit detection has been improved;"
+    ]
+   },
+   "headline": "New option to Disable UI around Player added to the Graphics Tab",
+   "keyChanges": [
+    "New option to Disable UI around Player added to the Graphics Tab",
+    "New option to Always Show Version Number during gameplay added to the Game Tab",
+    "The attack preview for the Specter, the Tombfeller and the Beast boss are more accurate"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1806064758609446"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-24T12:47:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.202Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-24T12:47:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.202Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-24T12:47:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.202Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.5",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-18T13:52:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! We're getting a bit experimental with this one. Lots of balance changes, including the Ardor System, Talents such as Silkcloak and Ghostrunner, and Cassius' Sacrifice!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the next patch, we have big reworks planned for the Tactician and Ardent Rage Talents (they're a bit boring at the moment) and some more improvements for Cassius' fight. We're also planning on reworking the Tutorial to become more dynamic, but that's probably coming in a patch later down the line.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "New Death Tips explaining how the Execution and the Ardor System works;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enemy Icons in the Codex;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a third Ardent Body Blessing;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Swapped positions for the Death and Fate Blessings;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted enemy spawn rates in some arenas;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balance Adjustments",
+     "items": [
+      {
+       "text": "Soul Circle level scarling is much lower - that means you can now level up much faster;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ardor Levels have smaller sizes - that means it is easier to both gain and lose your Ardor Level;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Silkcloak nerf - At Ardor S, you lose a bit of Ardor instead of taking damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ghostrunner buff - After 10s of not taking damage, you deal 5 nonlethal damage on contact;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Deflect buff - Deflected projectiles now pierce enemies (and make a satisfying sound when hitting them, too!);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cassius nerf - Sacrifice now only heals 25% of his Maximum Blood;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Precise Shot and Smokeshot buff - both only cost 1 Bullet now;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fiery Dragon nerf - you now shoot 4 projectiles (was 5);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Controller device detection (PS or XBOX) improved;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Pickups not working properly during Slow Motion;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Menu option for 'Hold Shoot to repeat' not being selected properly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blessing text not being properly translated on language change;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some missing localization for French, Spanish and Japanese;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted some chinese dialog text;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 8,
+    "balance": 8,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "New Death Tips explaining how the Execution and the Ardor System works;",
+     "Enemy Icons in the Codex;",
+     "Added a third Ardent Body Blessing;"
+    ]
+   },
+   "headline": "New Death Tips explaining how the Execution and the Ardor System works",
+   "keyChanges": [
+    "New Death Tips explaining how the Execution and the Ardor System works",
+    "Enemy Icons in the Codex",
+    "Added a third Ardent Body Blessing"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1805431065371035"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-18T13:52:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.201Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-18T13:52:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.201Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-18T13:52:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.201Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@post-2025-07-08",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "If you've been having crashes, please try Compatibility Mode!",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-08T23:53:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We're trying out a fix for some game crashes that have been reported over the last week. If you've suffered a crash (or some arenas look really funky), please try Compatibility Mode and let us know if it works!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1803527891910731"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-08T23:53:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.199Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-08T23:53:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.199Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-08T23:53:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.199Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.3",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-08T14:31:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch is a beefier one. The Greed and Pride Sin have been reworked, the Revolver Aspects have been buffed, and the Slitherbones has been nerfed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the next patch, we plan on improving understandability of some key mechanics (such as healing statues and arena rewards) and continuing with our QoL improvements and bugfixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Silver Revolver 2.0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Greed Sin 2.0: You regain Bullets with every shot at Ardor B or higher. You lose an Ardor level when taking damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pride Sin 2.0: 2x Ardor at Blood above 50%. You take 2x damage from enemies;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Silver Revolver Aspect 2.0: your bullets have a 20% chance of ricocheting;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Light Revolver buff: your bullets have a 50% chance of stunning (was 20%);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Slitherbones nerf: arrow projectile speed reduced. Attack animation has been tweaked to improve readability;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Doll nerf: attack speed has been decreased;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Envy Sin buff: Healing from indirect damage doesn't get halved anymore;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Weapon Aspects now appear shuffled between all potential weapons;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Deflect time stop effect has been increased;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Smokeshot sometimes not connecting when it should;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Path of the Damned spawn positions were weird;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lanterns not appearing in the Inventory;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Flasks appearing over the new weapon after a Boss' first defeat, leading to confusion;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dialog in chinese not wrapping over to the next line;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Getting infinite Lost Souls with 'Give Up' button exploit fix;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Statues tutorial softlock fix;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 9,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Greed Sin 2.0: You regain Bullets with every shot at Ardor B or higher. You lose an Ardor level when taking damage;",
+     "Pride Sin 2.0: 2x Ardor at Blood above 50%. You take 2x damage from enemies;",
+     "Silver Revolver Aspect 2.0: your bullets have a 20% chance of ricocheting;"
+    ]
+   },
+   "headline": "Pride Sin 2.0: 2x Ardor at Blood above 50%. You take 2x damage from enemies",
+   "keyChanges": [
+    "Pride Sin 2.0: 2x Ardor at Blood above 50%. You take 2x damage from enemies",
+    "Silver Revolver Aspect 2.0: your bullets have a 20% chance of ricocheting",
+    "Light Revolver buff: your bullets have a 50% chance of stunning (was 20%)"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1803527891898047"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-08T14:31:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.198Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-08T14:31:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.198Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-08T14:31:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.198Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.2",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-04T14:16:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, everyone! This patch mostly addresses QoL issues and some visual/experience bugfixes. For fans of the Revolver, we're also buffing the Precise Shot!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the next update, we're looking into buffing/reworking the Greed Sin and introducing more QoL improvements. We're also investigating some crashes ocurring on the Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Precise Shot buff: damage increased from 2 to 4;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bloodtrigger nerf: explosion duration reduced, damage reduced from 10 to 8;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Speedrun timer now only ticks during combat;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hold Button to Repeat now only affects the attack button;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "'Death is Inevitable' text changed to 'Death is Inevitable?' after Cassius' blood bolt;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controls UI text now reads 'Exit' instead of 'Cancel';",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Swapped 'Give Up' and 'Options' button positions;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Enemies getting stuck at the corner of certain arenas;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Confusion around whether to hit or interact with certain Statues;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cassius dash attack hitbox not working;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Codex statue not interactable in the Fountain;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Whims tutorial sometimes losing focus on the Controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reticle Range option being reset after every arena;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reroll UI appearing over dialog;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Game not saving after purchases with Morrigan;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "'Glutinous Hubris' whim text bug;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Morrigan saying 'world' instead of 'word' in English dialog;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 12,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Precise Shot buff: damage increased from 2 to 4;",
+     "Bloodtrigger nerf: explosion duration reduced, damage reduced from 10 to 8;",
+     "Speedrun timer now only ticks during combat;"
+    ]
+   },
+   "headline": "Precise Shot buff: damage increased from 2 to 4",
+   "keyChanges": [
+    "Precise Shot buff: damage increased from 2 to 4",
+    "Bloodtrigger nerf: explosion duration reduced, damage reduced from 10 to 8",
+    "Speedrun timer now only ticks during combat"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1803527891771121"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-04T14:16:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.197Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-04T14:16:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.197Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-04T14:16:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.197Z"
+  },
+  {
+   "id": "bloodrush-undying-wish-255389@0.0.1",
+   "gameId": "bloodrush-undying-wish-255389",
+   "displayName": "Patch 0.0.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-02T15:48:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone, welcome to our first patch! This is mostly to address potential hard-locks and some complaints in regards to the spikes in the Witchery Woods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope to address further QoL and balance suggestions in upcoming patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Improvements",
+     "items": [
+      {
+       "text": "Give Up button - if you're stuck, you may end your Journey prematurely to escape;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spikes now deal damage half as frequently;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spikes have been reduced or removed in various arenas in the Witchery Woods;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Earthbreak description now mentions its stun duration;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Hard-lock after rerolling arenas in the Arena Hub;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cancel label appearing in UIs that can't be cancelled;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Morrigan talking about an upcoming Cassius' rematch after it already happened;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Have a nice day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Dan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 5,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Give Up button - if you're stuck, you may end your Journey prematurely to escape;",
+     "Spikes now deal damage half as frequently;",
+     "Spikes have been reduced or removed in various arenas in the Witchery Woods;"
+    ]
+   },
+   "headline": "Give Up button - if you're stuck, you may end your Journey prematurely to escape",
+   "keyChanges": [
+    "Give Up button - if you're stuck, you may end your Journey prematurely to escape",
+    "Spikes now deal damage half as frequently",
+    "Spikes have been reduced or removed in various arenas in the Witchery Woods"
+   ],
+   "sourceIds": [
+    "steam-2471390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2471390/view/1803527891707785"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-02T15:48:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.195Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-02T15:48:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2471390",
+      "checkedAt": "2026-12-03T08:51:36.195Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-02T15:48:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:36.195Z"
+  }
+ ],
+ "issues": []
+}

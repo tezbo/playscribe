@@ -1,0 +1,407 @@
+{
+ "game": {
+  "id": "little-nightmares-ii-121760",
+  "igdbId": 121760,
+  "name": "Little Nightmares II",
+  "cover": {
+   "imageId": "coa17l",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa17l.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar65wy",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar65wy.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "little-nightmares-ii-121760@post-2021-08-25",
+   "gameId": "little-nightmares-ii-121760",
+   "displayName": "Little Nightmares II: Enhanced Edition - Patch note",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-08-25T14:44:44.000Z",
+   "notes": [
+    {
+     "title": "Driver update",
+     "items": [
+      {
+       "text": "Before playing the Enhanced Edition of the game, please ensure that:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your configuration meets our recommended specs for the Enhanced Edition. Please check the specific gamecard on the store page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All your drivers are updated with the latest version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For AMD graphic cards, please ensure that you have updated to Adrenalin version 21.8.2.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Stutter issues",
+     "items": [
+      {
+       "text": "On AMD Graphic cards RX 6800, RX 6800 XT, and RX 6900 XT the following issue might happen:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "When raytracing is ON, stutter issues have been observed when running quickly through a level for the first time. We are investigating this issue and we are planning to release a patch as soon as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Before playing the Enhanced Edition of the game, please ensure that",
+   "keyChanges": [
+    "Before playing the Enhanced Edition of the game, please ensure that",
+    "All your drivers are updated with the latest version",
+    "When raytracing is ON, stutter issues have been observed when running quickly through a level for the first time. We are investigating this…"
+   ],
+   "sourceIds": [
+    "steam-860510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/860510/view/4022264629333386922"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-25T14:44:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-860510",
+      "checkedAt": "2026-12-03T19:32:44.867Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-25T14:44:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-860510",
+      "checkedAt": "2026-12-03T19:32:44.867Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-08-25T14:44:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T19:32:44.867Z"
+  },
+  {
+   "id": "little-nightmares-ii-121760@patch-2021-03-17",
+   "gameId": "little-nightmares-ii-121760",
+   "displayName": "Little Nightmares II - Game Patch Released",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-03-17T10:14:33.000Z",
+   "notes": [
+    {
+     "title": "Global",
+     "items": [
+      {
+       "text": "Fixed a bug where Six responds to calls during cooperative long-jump moments resulting in failure to catch the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed language issues in the trophies of the Traditional and Simplified Chinese versions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where some objects would disappear, especially when the player died and respawned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Wilderness",
+     "items": [
+      {
+       "text": "Fixed a bug where the key could not be retrieved in the Cabin Attic if the player restarted from checkpoint at a specific moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visual fix for a floating rope in the Cabin Attic key puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Footstep animation fix for Six in the toolshed scene before the raft ride.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "School",
+     "items": [
+      {
+       "text": "Visual fix for lung floating in the air after the Teacher inserts it into the biology model.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual fix for the Teacher not picking up chalk when writing on a chalkboard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted audio parameters on a wiggling drawer to avoid sound corruption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted geometry so that Six doesn’t get stuck on a railing in the schoolyard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Taught Six how to get down from the top of a goalpost in the schoolyard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Allowed Bullies in the Teacher’s study to go around the shelf so they don’t get stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disallowed player from standing on a column frame to skip the puzzle in the Biology room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hospital",
+     "items": [
+      {
+       "text": "Fuse no longer appears early in the Hospital hub when the player follows a very specific set of steps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where the achievement “Objection” does not unlock if the player dies while unlocking the achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ensured that the elevator doors can open for the player if they reload from a checkpoint near the small incinerator below the X-Ray room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ensured that the elevator and switch will reset if the player reloads from a checkpoint near the big incinerator at the end of the Hospital chapter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where the player can survive from the fall from the crawlspace down into the Morgue. Sorry, speedrunners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the way that stuffed animals are put into the incinerator to ensure that the key appears when many stuffed animals are put in at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Visual fix for the patient animation when the Doctor comes to the room after unplugging the respirator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual fix for the X-Ray machine not rendering correctly on all aspect ratios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual fix for light not flickering above the electric chair.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Pale City",
+     "items": [
+      {
+       "text": "Fixed a bug where televisions would not respond to the remote if the player happened to die just as they touched the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blocked a level escape (fall through the world) behind the collapsing ceiling scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted rubble that allowed the player to reach a door handle without Six’s help.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted checkpoint trigger for the cooperative clothesline puzzle so the player cannot skip the puzzle by dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug where Viewers were being de-spawned in the street if the player backtracked after solving the electric water puzzle in the shopping area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Extended grabbable surface around the backside of a TV so that it is less frustrating to climb up it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Transmission Tower",
+     "items": [
+      {
+       "text": "Fixed a texture issue during the ending cinematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 5,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Adjusted audio parameters on a wiggling drawer to avoid sound corruption",
+   "keyChanges": [
+    "Adjusted audio parameters on a wiggling drawer to avoid sound corruption",
+    "Adjusted geometry so that Six doesn’t get stuck on a railing in the schoolyard",
+    "Adjusted rubble that allowed the player to reach a door handle without Six’s help"
+   ],
+   "sourceIds": [
+    "steam-860510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/860510/view/4048146376706014139"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-03-17T10:14:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-860510",
+      "checkedAt": "2026-12-03T19:32:44.866Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-03-17T10:14:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-860510",
+      "checkedAt": "2026-12-03T19:32:44.866Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-03-17T10:14:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T19:32:44.866Z"
+  }
+ ],
+ "issues": []
+}

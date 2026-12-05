@@ -1,0 +1,2233 @@
+{
+ "game": {
+  "id": "generation-zero-65445",
+  "igdbId": 65445,
+  "name": "Generation Zero",
+  "cover": {
+   "imageId": "co66ky",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co66ky.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "lyh3ns7zsql35ie6ekj0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/lyh3ns7zsql35ie6ekj0.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "generation-zero-65445@hotfix-2025-01-16",
+   "gameId": "generation-zero-65445",
+   "displayName": "Showdown Update - Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-01-16T09:22:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before we left for the winter break, you may have seen us mention that we were looking into a few changes to the Showdown Update that would address some of the feedback we saw from the community after its release. This Hotfix is now available to our players on Steam, and will roll out for console players very soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While the changes to Base Defense and the introduction of the new resources tested well with our smaller beta testing group, it's clear that it didn't quite land with the wider playerbase in the way we expected. We saw and listened to your feedback and we are happy to share with you some changes we think will keep this new mechanic interesting while making it more rewarding for all playstyles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have significantly increased the amount of resources you receive from Base Defense missions, which we hope makes your crafting (and hoarding) a bit easier to attain. We also saw a lot of requests for ways to obtain them without needing to complete Base Defense missions. We heard you - Rivals and Tyrants can now drop small amounts of these resources. A Rival or Tyrant should drop resources roughly equivalent to half the resources you would get from doing an Easy Base Defense mission. Rivals can drop Refined Aluminum, Refined Tungsten, and Refined Uranium, while Tyrants can drop Phosphorous and Ethanol.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, we also increased the Base Defense structure health. We hope that together these changes make your resource hunting more varied and exciting!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also fixed some critical mission progression bugs we discovered after the release, made several crash fixes, and polished numerous other issues and bugs we found through testing and player reporting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here is a summary of the hotfix",
+     "items": [
+      {
+       "text": "Crash / Stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General crash fixes and stability improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various performance improvements.: Showdown Missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a potential mission blocker in the radio tower for Exclusion Zone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "General tweaks to Showdown missions breadcrumbing, triggers and timings.: Economy Tweaks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Base Defense economy changes, more resources should be dropped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Base Defense building health has been increased.: Gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some players could not change ammo type after aiming down sight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where experimental weapon drops for Rivals was much lower than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where player skill points were not being reset correctly after the last update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which allowed for instant weapon switching.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Companions will no longer set off or receive damage from Spiked Wall traps in Base Defense.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue on Steam where Companion Armor in the Companion Station could only be changed using a mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a bug where players couldn't use or see the Quality Level 2 N144 Minigun when equipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Recalibrated Portable Homing turrets so they no longer target player structures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the Scout Firebird to ensure explosive payloads now actually explode.: Other fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player screens will no longer display unsupported/null characters when joining or leaving the multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some players were not automatically shown new messages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Field radios now work as intended in multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various animation bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various environmental clipping fixes: ~The Generation Zero Dev Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "Fixed a potential mission blocker in the radio tower for Exclusion Zone",
+   "keyChanges": [
+    "Fixed a potential mission blocker in the radio tower for Exclusion Zone",
+    "Fixed an issue where some players could not change ammo type after aiming down sight",
+    "Fixed an issue where experimental weapon drops for Rivals was much lower than intended"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/1789039014329160"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-16T09:22:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.668Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-16T09:22:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.668Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-01-16T09:22:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.668Z"
+  },
+  {
+   "id": "generation-zero-65445@major-2024-12-12",
+   "gameId": "generation-zero-65445",
+   "displayName": "Showdown Update - Out Now!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-12T09:00:59.000Z",
+   "notes": [],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/1785774543518948"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-12T09:00:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.667Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-12T09:00:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.667Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-12T09:00:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.667Z"
+  },
+  {
+   "id": "generation-zero-65445@major-2024-12-11",
+   "gameId": "generation-zero-65445",
+   "displayName": "Showdown Update - Patch Notes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-11T09:00:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The day has almost come – the Showdown is just 24 hours away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this update, you will collect new Experimental weapons, perfect your item crafting, and face off against FNIX one last time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re extremely proud of what we’ve achieved with our small team within a comparatively short amount of time and we can’t wait to hear what you think about it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let’s get right into what you can expect from tomorrow’s update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Story Missions",
+     "items": [
+      {
+       "text": "Team up with old friends and even a new one as you look into mysterious signals coming from the island of Aspholmen west of Klinte.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "To unlock these new missions, your character has to be level 25 and you have to have played through the main story (the last mission is called Behind the Curtain).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you’ve done all of that, simply start a level 3 Base Assault and enter the secret hatch used to find the locations of Tyrants and you’ll run into a familiar face.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "While we didn’t have as many resources designing the new area as we had when we made Alpine Unrest, we still put in a lot of work to make it feel fresh and engaging. You’ll find bits of environmental storytelling, interesting locations, and one or the other easter egg on Aspholmen. Happy exploring!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Base Defense Revamp",
+     "items": [
+      {
+       "text": "We’ve overhauled the way Base Defense works to make it a more interesting and variable endgame activity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First off, you will now be able to repair your base for free after each Base Defense. We made this change to reduce frustration due to losing hard earned resources in difficult defense missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Secondly, Base Defenses will no longer be about defending the central truck – they are evolving!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each Control Point location will now allow you to build one new type of building each. According to which type of building you can build, you can earn new special materials used for high end crafting. The three building types are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Drill",
+     "items": [
+      {
+       "text": "Produces Phosphorus. Phosphorus is used for Fire Resistance Clothing, Adrenaline, Flares, Grenades, some Augmentation Blueprints, and some base buildings. Drills are special in that instead of just one, you can build three of them in tahe same base – just make sure to place them far from each other.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Chemical Lab",
+     "items": [
+      {
+       "text": "Slowly outputs Ethanol, which is used for Jump Boost and Visibility Reduction clothes, the new Stealth Companion Armor, some Augmentations, and some healing items. Watch out, the Lab periodically explodes when turned on! Try to stay away and keep your buildings at a safe distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Furnace",
+     "items": [
+      {
+       "text": "The Furnace is activated by placing low level crafting materials like Metal inside and selecting a desired output material. It can produce Refined Aluminium, Refined Tungsten, and Refined Uranium.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "During the Base Defense, the Furnace will slowly start producing materials, but it will also heat up. You need to regularly exhaust the excess heat or it won't output the material you want! Listen for the audio cues when it’s time to vent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Experimental Weapons",
+     "items": [
+      {
+       "text": "After the last time we released new Experimentals, you kept asking “What about the AI-76?” and we heard that. In Showdown, you can earn three new EXPs from Rivals and Tyrants:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "“Any Ammo” AI-76",
+     "items": [
+      {
+       "text": "Okay, “any” ammo is a lie, but “almost any ammo” just didn’t sound quite as good. While you won’t be able to put buckshot, rockets, or arrows into this thing, you can certainly load it with .50cal explosive ammo. The same goes for .44, .270, 5.56, 9mm, and of course 7.62. Depending on which ammo you load into the weapon, its fire rate, recoil, damage, and magazine size will change. This allows for some crazy combinations and maximum adaptability to each combat situation. Also, our sound guy Peter did an amazing job making each ammo type sound different and punchy!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "“Dragon’s Breath” Sjöqvist",
+     "items": [
+      {
+       "text": "Any ammo you use with this weapon (we’ve limited it to buckshot and birdshot, since slugs don’t make a lot of sense for this use case) will be augmented with a magnesium payload, setting everything the pellets hit on fire. This includes machines and the ground, but not foliage, so don’t worry about starting any forest fires. Fire in the hole!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "“Smart Gun” HP5",
+     "items": [
+      {
+       "text": "By aiming down sights with this weapon, you can lock onto a specific part on a machine. Any rounds you fire while the lockon is active will automatically adjust their trajectory to fly towards the targeted component. This enables you to maintain maximum destruction even in the most tense situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skill Point Uncap",
+     "items": [
+      {
+       "text": "Over the years, we’ve heard time and time again that our players would like to unlock the full skill tree. Well, now you can! If you reach level 87, you will have earned enough skill points to get every skill. While you’ll still only be able to have one specialization skill active at the same time, you’ll be even more of a threat to the machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Don’t worry if you’ve already leveled up past level 31; the earned skill points will be granted retroactively.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Encumbrance changes",
+     "items": [
+      {
+       "text": "With the Showdown update, being overencumbered no longer prevents you from fast traveling. Also, carrying way more than your maximum encumbrance no longer prevents you from moving, instead moving normally now uses stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is to make inventory management easier and allow for more time spent fighting machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Threat Armor",
+     "items": [
+      {
+       "text": "Threat Armor draws enemy attention away from you and towards your Companion. Just be sure to take some Repair Kits with you so it doesn’t go down!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stealth Armor",
+     "items": [
+      {
+       "text": "Stealth Armor makes enemy machines less likely to attack your Companion, appointing you the role of Tank and protecting your friend from harm. Well, some harm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional Companion Cosmetics",
+     "items": [
+      {
+       "text": "To go along with the new Armors, we have also added 14 new Companion Skins. Five of them can be found around the new and revamped locations, two drop from normal machines and toolboxes, and the rest are limited to Rival loot pools. Whether you want your metallic friend to blend in in a desert environment (for whatever reason), look like a bucket of rust, or assume the look of a dangerous feline predator, these skins are for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rivals also now drop two new Companion Voice Packs: Small Cat and Big Cat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Economy Rebalances",
+     "items": [
+      {
+       "text": "Equipment and Clothes crafting as well as Weapon Augmentation have undergone some major cost changes to accommodate for the new materials and make crafting more intuitive. The amount of materials you get from recycling has also been adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Machines now drop ammo based on the weapons the player is using instead of the machine’s tier and class. Based on the region the looted Machine spawned in, there is also a multiplier that applies to the amount of Ammo that drops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note that to incentivise crafting, Machines will only drop basic ammo types like FMJ and Hollow Point. Other types have to be crafted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To provide you with more space to store the new crafting materials, you can now upgrade your Recycling Station to level 10, which increases the storage capacity to 1600. This has been a highly requested change and you may now hoard resources once more, until you hit the new limit and ask us for another increase. We’ll be waiting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "N16 Model Overhaul",
+     "items": [
+      {
+       "text": "Old Model",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Model",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "After listening to your feedback around the model of the N16, we realised that it wasn’t quite up to our standards. The Showdown Update contains a completely overhauled model for all five tiers of the N16. Enjoy!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Collectable Player Emotes",
+     "items": [
+      {
+       "text": "We’ve hidden nine new dance emotes as collectable VHS tapes around the new locations. Find them all and start a dance party like Östertörn has never seen before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional Vehicle Colors",
+     "items": [
+      {
+       "text": "If there is one thing we’ve always wanted to add, it’s purple and pink vehicle skins. Well, now they’re here! Get yours at your local Rival or Tyrant and thank us later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Design Changes",
+     "items": [
+      {
+       "text": "The firing sounds for the AG5, Möller PP, Klaucke, and silenced COM10 weapons has been improved to a snappier version. Pew pew!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Minigun now has a brief windup sound before it starts to fire. Yes, we know it doesn’t have that in real life, but it just sounds so cool. This is audio only, so it doesn't change the performance of the weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 5 crown version of the AI-76 has been visually updated to look more in line with the progression of the fist four tiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Remote Hacking now plays a nice little sound to indicate whether it was successful or not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text chat has been visually improved. The reason for this is that we wanted it to be prettier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now respawn at Field Radios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Machines",
+     "items": [
+      {
+       "text": "Fixed a bug that caused Hunters to disappear randomly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Vulture freezing and becoming inactive during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Vulture not correctly entering the next combat stage by deploying reinforcements and becoming invulnerable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Vulture prioritizing swedish machines over the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Apoc Tanks and Wolves’ Cluster Mines not deploying correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Missions",
+     "items": [
+      {
+       "text": "Fixed scripted Runners not spawning during “The Hellmouth”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Tylöveden Base Assault not appearing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented turrets from continuing to shoot at players after being destroyed during the “Outpost Sabotage” Procedural Mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Companion",
+     "items": [
+      {
+       "text": "Fixed an issue where the Companion would take too long to spawn after being placed down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Challenges",
+     "items": [
+      {
+       "text": "Fixed the “Off the Grid” challenge not counting properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the achievement “Go-Getter” not counting properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the “Skilled Spotter” Augmentation challenge not counting properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed item icons not displaying when scrolling through the storage box fast",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where multiple worlds would have the same map progression",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a “no title provided” message that sometimes popped up when hovering over another player on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player icon disappearing from the map when zooming in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the challenge screen not correctly showing progress made",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the character preview becoming invisible in the “Profile” and “Team” tabs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that caused pickup notifications to appear multiple times in the loot feed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed a bug that allowed players to place a field radio on themselves in tight spaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Base Assault turrets from shooting through walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Sound",
+     "items": [
+      {
+       "text": "Fixed sound effects playing multiple times when a Base Assault levels up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing sound when recycling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Stability",
+     "items": [
+      {
+       "text": "Fixed multiple crashes during fights",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many minor and edge case crash fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an instance of players loading infinitely in multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "Introduced various rendering optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced FPS drops during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed FPS drops in multiple locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 27,
+    "balance": 1,
+    "other": 38,
+    "ps5": 0
+   },
+   "headline": "Introduced various rendering optimizations",
+   "keyChanges": [
+    "Introduced various rendering optimizations",
+    "Team up with old friends and even a new one as you look into mysterious signals coming from the island of Aspholmen west of Klinte",
+    "To unlock these new missions, your character has to be level 25 and you have to have played through the main story (the last mission is…"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/1785774543486253"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-11T09:00:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.665Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-11T09:00:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.666Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-11T09:00:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.666Z"
+  },
+  {
+   "id": "generation-zero-65445@major-2024-11-26",
+   "gameId": "generation-zero-65445",
+   "displayName": "Showdown Update Announcement Trailer",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-26T15:00:04.000Z",
+   "notes": [],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/1783872412145786"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-26T15:00:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.663Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-26T15:00:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.663Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-26T15:00:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.663Z"
+  },
+  {
+   "id": "generation-zero-65445@hotfix-2024-08-27",
+   "gameId": "generation-zero-65445",
+   "displayName": "August 2024 Update - Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-27T08:09:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've just released a hotfix for the August 2024 Update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It contains various crash fixes and solves two display issues relating to the Companion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also read several reports that players are once again unable to remove the Companion from their storage box. It turns out the fix for this issue was accidentally reversed in the last update, so we've re-reversed it. Thanks for reporting. Enjoy!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Companion",
+     "items": [
+      {
+       "text": "Fixed an issue where only the Runner Module would be selectable in the Companion Station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented the Companion's texture from disappearing when switching paint jobs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Once again allowed the Companion to be removed from the Storage box.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "Several crash fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay tuned for more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Generation Zero Dev Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where only the Runner Module would be selectable in the Companion Station",
+   "keyChanges": [
+    "Fixed an issue where only the Runner Module would be selectable in the Companion Station",
+    "Prevented the Companion's texture from disappearing when switching paint jobs",
+    "It contains various crash fixes and solves two display issues relating to the Companion"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/5875595438705646508"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-27T08:09:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.661Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-27T08:09:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.661Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-27T08:09:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.661Z"
+  },
+  {
+   "id": "generation-zero-65445@major-2024-08-20",
+   "gameId": "generation-zero-65445",
+   "displayName": "August 2024 Update - Patch Notes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-20T08:10:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today's update is focused on performance and is only for our players on Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Here's what's in the patch",
+     "items": [
+      {
+       "text": "Lowered main and video memory consumption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fix for visual glitch when browsing the vehicle station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crash fixes (missiles, ui, rendering, damage over network, climate system).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harvester bio-attack effect should spawn correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And while we're here, we wanna give a big thanks to everyone who helped us out by playing on the Public Test Branch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Generation Zero Dev Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Lowered main and video memory consumption",
+   "keyChanges": [
+    "Lowered main and video memory consumption",
+    "Fix for visual glitch when browsing the vehicle station",
+    "Crash fixes (missiles, ui, rendering, damage over network, climate system)"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/6909171012613126259"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-20T08:10:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.660Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-20T08:10:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.660Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-20T08:10:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.660Z"
+  },
+  {
+   "id": "generation-zero-65445@2",
+   "gameId": "generation-zero-65445",
+   "displayName": "Update 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-11T09:01:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just now, we released a second hotfix for the Skyfire Update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this one, we're removing an instance where players were able to see placeholder text in the base defense turret interface, as well as fixing the bug where players would have augmentations removed from their weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for reporting these issues to us so we could fix them as fast as possible!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cheers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Generation Zero Dev Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Just now, we released a second hotfix for the Skyfire Update",
+   "keyChanges": [
+    "Just now, we released a second hotfix for the Skyfire Update",
+    "The Generation Zero Dev Team",
+    "In this one, we're removing an instance where players were able to see placeholder text in the base defense turret interface, as well as…"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/5842939267359943814"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-11T09:01:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.659Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-11T09:01:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.659Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-11T09:01:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.659Z"
+  },
+  {
+   "id": "generation-zero-65445@hotfix-2024-07-03",
+   "gameId": "generation-zero-65445",
+   "displayName": "Skyfire Update - Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-03T08:01:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After the Skyfire Update, we started seeing some increased crash rates along with a few new issues that are really annoying for players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We decided to hotfix these issues in a patch that just went live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are also working on a bigger update with lots of performance improvements which is up on the Public Test Branch (password qZvOkNujkd1VlKf )right now! More information on its full release will follow soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here's what's in today's patch",
+     "items": [
+      {
+       "text": "Fixed a bug where Shock ammo didn't produce any electric arcs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Those who couldn't remove their Companion from storage after Skyfire should be able to do so again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Meusser Hunting Rifle no longer fires semi-automatically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several rare crash issues at startup and during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for your patience while we fixed these high-priority bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you continue to enjoy fighting the Vulture!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Generation Zero Dev Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug where Shock ammo didn't produce any electric arcs",
+   "keyChanges": [
+    "Fixed a bug where Shock ammo didn't produce any electric arcs",
+    "Fixed several rare crash issues at startup and during combat",
+    "Those who couldn't remove their Companion from storage after Skyfire should be able to do so again"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/5842939267330630455"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-03T08:01:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.658Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-03T08:01:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.658Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-03T08:01:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.658Z"
+  },
+  {
+   "id": "generation-zero-65445@major-2024-06-25",
+   "gameId": "generation-zero-65445",
+   "displayName": "Skyfire Update - Patch Notes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-25T08:07:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are so happy to celebrate the release of the Skyfire Update together with you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For this update, we wanted to do something many players were asking for. We took our time making the right decisions, refining, and polishing to make it worth the wait. Now it’s time to get into what you can expect!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Tyrant: The Vulture",
+     "items": [
+      {
+       "text": "A new enemy has risen among the ranks of the Soviet machines. The Vulture, an improved version of the Firebird, has been added to the pool of Tyrants you can fight for loot and glory. For those confused about the terminology: “Tyrants” is the name for boss-level machines, which currently consists of the Reaper and the Vulture.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We don’t want to spoil the mechanics of the Vulture too much yet, but it will feature some terrifying new combat abilities, a refined visual and sound design, and a new Experimental that’s exclusive to its loot pool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’ve been wanting to add a new boss enemy to GZ for a long time and are so excited we finally got around to it! The Vulture is a major threat and will take even veteran players a while to defeat. Its loot pool will reflect this, but more on that later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All we can say for the fight is… Good luck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Tyrant Spawning Update",
+     "items": [
+      {
+       "text": "The release of the Vulture was the perfect opportunity for us to overhaul the way spawning Tyrants works. We’ve heard a lot of feedback saying that spawning the Reaper felt frustrating because players would have to avoid rivals, which meant missing out on a lot of interesting fights along the way. Well, no more! From now on, you will be required to defeat your rivals in order to unlock a boss fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All rivals will now drop data chips called “Geologistics Cache”. The higher tier and level the rival, the more caches you’ll receive after killing it. Depending on whether the rival was a swedish or a soviet machine, you’ll receive FNIX or soviet caches respectively.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In order to use these keys to triangulate the location of a tyrant, you then have to find a special hatch during a level 3 base assault. After all shield generators have been disabled, the hatch will open. Enter it to reach the tyrant terminal and choose which enemy to seek out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But watch out, the hatch takes damage like every other building during the base assault. You’ll have to exercise some caution when wielding explosives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Experimental Weapon: Meusser Hunting Rifle",
+     "items": [
+      {
+       "text": "This weapon fires a special new ammo type which produces a biochemical laser beam. The longer you charge each shot, the more damage it deals, but don’t let it charge too long, or it’ll overload and set you on fire!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you hit that sweet spot, though, the rifle will deal massive damage and punch right through armor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The experimental Meusser will only drop from the Vulture tyrant. Its ammo uses a new crafting material called “Ultracapacitor”, which is acquired by recycling batteries. To support this, the returns from recycling said batteries have been rebalanced and now requires a minimum batch of only 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Machine perception fixes",
+     "items": [
+      {
+       "text": "We’ve had many reports from players feeling like machines detect them when they’re not supposed to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "To reduce confusion and irritation during gameplay, machines have had their sensors adjusted and they can no longer spot players through hedges. If the player is already in combat and hides behind hedges, the machines will reposition themselves instead of shooting through the thicket. This way, you experience combat more intuitively AND we protect a lot of greenery from unnecessary damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Companion Armor Kits",
+     "items": [
+      {
+       "text": "Many players expressed a desire to repair companion armor on-the-go to give it more survivability while out on the field.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve now changed the companion armor to craftable armor kits. These are still crafted at the Companion Station, but you can decide whether you want to install them immediately or take them with you into battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can equip these armor kits to your weapon wheel and simply throw them at your companion to get it back to full health and armor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note: If you throw an armor kit at a companion that already has armor installed, the new armor will replace the old one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this change, you’ll be able to stay out longer and your companion will survive longer - provided that you look out for it, as a good dog parent does.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updated Loot Feed and inventory UI",
+     "items": [
+      {
+       "text": "We’ve made significant visual improvements to the way collected loot is displayed in your HUD.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The list on the right side of your screen now not only displays the name and amount of items, but also a small preview and, if applicable, a rarity indicator. This will make it much easier to see what you just looted off that rival without spending a lot of time scrolling through its inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On top of this, weapon pickups will now be displayed with a popup and a sound effect, so you’ll never miss the moment you finally get that weapon you’ve wanted!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The look that was previously only applied to the Companion’s inventory has been applied to Plundra and recycling storage as well. This makes navigation and item transfer easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory UI now displays information about individual item stack weights and total weights to make it more apparent what’s weighing you down at any time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Augmentations",
+     "items": [
+      {
+       "text": "To reward you even more for defeating tyrants, we’ve added two new Augmentation Designs that are upgraded by doing just that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Final Round increases the damage done by the last round in each magazine for Pistols.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rapid Reload increases your reload speed temporarily after destroying a machine. We’ll consider adding this to melee weapons if you show us a video of someone reloading a melee weapon, but until then they will be excluded from using this design.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Heavy Weapons Pack",
+     "items": [
+      {
+       "text": "This DLC features four highly-requested weapons straight out of your favorite 80’s action movies. Their high damage outputs come with some tradeoffs, but once you channel your inner action hero, you’ll be dispatching machines almost as fast as FNIX can replace them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Heavy Weapons Pack DLC is available now at $4.99 or applying regional price.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "N144 Minigun",
+     "items": [
+      {
+       "text": "Usually employed as a stationary weapon on vehicles, the Minigun is a lead-spewing monster that excels at shredding machines at the cost of reduced movement speed and high ammo spend. If you have the reserves, the Minigun will be an indispensable tool of destruction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While it is not compatible with an extended magazine (belt?) or shock ammo, Augmentation works perfectly fine and will make the Minigun even more effective.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "MGR-6 Grenade Launcher",
+     "items": [
+      {
+       "text": "A rotary barrel grenade launcher that will make the machines question their decisions to oppose you. If the first grenade does not take out a machine, the next 5 fired in rapid succession probably will. Enjoy the “flomp” sounds as you rain down explosive hell upon the machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Iron Condor Pistol",
+     "items": [
+      {
+       "text": "This heavy pistol packs a punch. Chambered in .44 ammo, it is great at stripping away armor and dealing high damage. Control its high recoil to make it a highly efficient machine killer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "RACS-12 Shotgun",
+     "items": [
+      {
+       "text": "The RACS-12 makes the best out of each shotgun shell, peppering machines with high-damage pellets at a high rate of fire. Get up close and personal with the machines and show them you mean business.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Thank you!",
+     "items": [
+      {
+       "text": "Before we get to the design changes and bug fixes, we’d like to take a moment to thank you once more. We’re so incredibly proud of how far Generation Zero has come and we’ll keep working to make it even better, taking your feedback into consideration with every update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Next, we’ll focus on another big round of performance improvements and introducing new elements to make the endgame experience more engaging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Looking forward to talking to you,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Generation Zero Dev Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Design changes",
+     "items": [
+      {
+       "text": "Inventory screen UI update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the Tank railgun sound and visual effects as well as the impact sound where the projectile lands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the volume of shock ammo sound effects to cut down on earplug expenditure in the Resistance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "FNIX base shield generator damage effects are now less bright",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large caliber weapons have a new \"large caliber\" bullet impact effect set. This applies to the Iron Condor, the magnus revolver, and the PVG90.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 40 mm grenade (N79, MGR launcher) explosion areas have been reduced to better balance the amount of damage they do.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Acidic, Scorching, Uranium Infused and Adhesive weapon augment bullet hits now have custom bullet hit effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Multiplayer",
+     "items": [
+      {
+       "text": "Fixed an instance of clients not seeing the effects of throwables used by the host",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several instances of clients not seeing machines and base assault buildings in multiplayer. Some instances may still remain, so please keep reporting them if they happen!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Inventory",
+     "items": [
+      {
+       "text": "Fixed an issue where players would lose items when quitting immediately after picking them up from storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Vehicles",
+     "items": [
+      {
+       "text": "Fixed a bug where deployables jitter or become misaligned while on a flakmoped flatbed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Companions spawning in front of moving vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Crashes",
+     "items": [
+      {
+       "text": "Fixed a crash occurring just after fast traveling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Missions",
+     "items": [
+      {
+       "text": "Fixed an issue where barcodes were not dropping for the Sorken bunker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where a certain NPC was still present in the barn after completing “An Invitation”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a mission blocker during “The Farm” that could occur if the player had already completed the mission in multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Procedural Mission “Resistance Radio Maintenance” would count too many repair kits being used",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Machines",
+     "items": [
+      {
+       "text": "Fixed an instance of harvester missiles being extremely slow. Slow motion mode deactivated!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed all Firebirds having a 90% hacking chance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Tank’s Tick Pods clipping through it when shot off",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed a display issue that would cause item previews to be too big or misaligned in the looting window",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Fixed augmentation sounds looping after augmenting a weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Re-added a missing sound to the Storage box upgrade action",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Resolved a bug where playing a 3rd person emote while overencumbered would get the player stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "NPCs can sometimes be invisible. This is circumvented by restarting the game and we are looking into fixing it with the next update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Safehouses might get lost when logging in. This is most commonly encountered on PlayStation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Clients can crash when riding a motorbike in a densely populated area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 18,
+    "balance": 1,
+    "other": 37,
+    "ps5": 1
+   },
+   "headline": "All we can say for the fight is… Good luck",
+   "keyChanges": [
+    "All we can say for the fight is… Good luck",
+    "Final Round increases the damage done by the last round in each magazine for Pistols",
+    "If you hit that sweet spot, though, the rifle will deal massive damage and punch right through armor"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/5759622039993648599"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-25T08:07:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.656Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-25T08:07:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.657Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-25T08:07:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.657Z"
+  },
+  {
+   "id": "generation-zero-65445@major-2024-06-11",
+   "gameId": "generation-zero-65445",
+   "displayName": "Skyfire Update Announcement Trailer",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-11T14:00:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Watch the announcement trailer for our next major update: Skyfire!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Face off against the terrifying Vulture, a new Tyrant class enemy in the form of an evolved Firebird. Arm yourself with your best equipment and rally your allies to defeat this menacing new foe.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Watch the announcement trailer for our next major update: Skyfire!",
+   "keyChanges": [
+    "Watch the announcement trailer for our next major update: Skyfire!",
+    "Face off against the terrifying Vulture, a new Tyrant class enemy in the form of an evolved Firebird. Arm yourself with your best equipment…"
+   ],
+   "sourceIds": [
+    "steam-704270"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/704270/view/5746109972567217768"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-11T14:00:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.654Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-11T14:00:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-704270",
+      "checkedAt": "2026-12-02T16:24:27.654Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-11T14:00:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:27.654Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "566065522a26",
+   "text": "NPCs can sometimes be invisible. This is circumvented by restarting the game and we are looking into fixing it with the next update.",
+   "status": "open",
+   "firstReleaseId": "generation-zero-65445@major-2024-06-25"
+  },
+  {
+   "id": "e688bf70930b",
+   "text": "Safehouses might get lost when logging in. This is most commonly encountered on PlayStation.",
+   "status": "open",
+   "firstReleaseId": "generation-zero-65445@major-2024-06-25"
+  },
+  {
+   "id": "7b98dd8307b0",
+   "text": "Clients can crash when riding a motorbike in a densely populated area",
+   "status": "open",
+   "firstReleaseId": "generation-zero-65445@major-2024-06-25"
+  }
+ ]
+}

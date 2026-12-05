@@ -1,0 +1,202 @@
+{
+ "game": {
+  "id": "ghost-haunting-360552",
+  "igdbId": 360552,
+  "name": "Ghost Haunting",
+  "cover": {
+   "imageId": "coa9iu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa9iu.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3zvd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3zvd.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "ghost-haunting-360552@1.0.18",
+   "gameId": "ghost-haunting-360552",
+   "displayName": "Hotfix 1.0.18",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-17T21:59:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you so much for playing the GHOST HAUNTING demo and for reporting the bugs you ran into. Your feedback helped a lot: we’ve tracked down and fixed most of the reported issues. If you enjoyed the demo, spread the word.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new version is even better than the one you played.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the alternative font randomly changing size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the pixel font mixing up zero and the letter O (0 ↔ O)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed gamepad direct mode switching the hotspot display to the mouse cursor",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed incorrect scaling in widescreen mode. Should now scale correctly in widescreen mode, let us know if it persists",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the screen being cut off on the left and right at some resolutions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some smaller fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added tutorials for the additional control presets (Direct, Mouse)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added control maps for the additional control presets (Direct, Mouse)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added new animations for hotspot icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweak",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When playing with a game pad the X Cursor only appears when you use the analog stick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Still running into problems? Let us know, we’re on it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added new animations for hotspot icons",
+   "keyChanges": [
+    "Added new animations for hotspot icons",
+    "Fixed the alternative font randomly changing size",
+    "Fixed the pixel font mixing up zero and the letter O (0 ↔ O)"
+   ],
+   "sourceIds": [
+    "steam-3594530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3594530/view/1849458702695557"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-17T21:59:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-3594530",
+      "checkedAt": "2026-12-02T16:24:28.011Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-17T21:59:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3594530",
+      "checkedAt": "2026-12-02T16:24:28.012Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-17T21:59:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:28.012Z"
+  }
+ ],
+ "issues": []
+}

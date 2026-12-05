@@ -1,0 +1,382 @@
+{
+ "game": {
+  "id": "meifumado-176026",
+  "igdbId": 176026,
+  "name": "Meifumado",
+  "cover": {
+   "imageId": "co3zg2",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3zg2.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1jzq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1jzq.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "meifumado-176026@1.0.1.14",
+   "gameId": "meifumado-176026",
+   "displayName": "Update 1.0.1.14",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-28T19:35:57.000Z",
+   "notes": [
+    {
+     "title": "Fixed",
+     "items": [
+      {
+       "text": "Game could freeze or crash while climbing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Can't change an area after being hit when all enemies are dead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Can't change an area after returning to previously visited areas and attacking dead enemies with a bomb or shuriken.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "IMPORTANT NOTE",
+     "items": [
+      {
+       "text": "An option to change controls for gamepad was added in one of the previous patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So if you wish to use left stick instead of D-pad for movement, for example, it can be done in the options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Game could freeze or crash while climbing",
+   "keyChanges": [
+    "Game could freeze or crash while climbing",
+    "Can't change an area after being hit when all enemies are dead",
+    "Can't change an area after returning to previously visited areas and attacking dead enemies with a bomb or shuriken"
+   ],
+   "sourceIds": [
+    "steam-1954130"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1954130/view/5963413094360163320"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-28T19:35:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.030Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-28T19:35:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.030Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-28T19:35:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:45.030Z"
+  },
+  {
+   "id": "meifumado-176026@1.0.1.5",
+   "gameId": "meifumado-176026",
+   "displayName": "Update 1.0.1.5",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-24T00:04:54.000Z",
+   "notes": [
+    {
+     "title": "Fixed",
+     "items": [
+      {
+       "text": "Game crashing in certain areas which player visited before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Broken save before the final boss causing crash during loading. The save is fixed now and will load the game properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Can't change location after defeating Pyro (the second boss).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Screen gets very dark when the game is loaded from menu right after dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Game crashing in certain areas which player visited before",
+   "keyChanges": [
+    "Game crashing in certain areas which player visited before",
+    "Can't change location after defeating Pyro (the second boss)",
+    "Screen gets very dark when the game is loaded from menu right after dying"
+   ],
+   "sourceIds": [
+    "steam-1954130"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1954130/view/5963413094342617945"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-24T00:04:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.029Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-24T00:04:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.029Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-24T00:04:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:45.029Z"
+  },
+  {
+   "id": "meifumado-176026@1.0.1.3",
+   "gameId": "meifumado-176026",
+   "displayName": "Update 1.0.1.3",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-23T15:52:20.000Z",
+   "notes": [
+    {
+     "title": "Bugs fixed",
+     "items": [
+      {
+       "text": "Game could crash after using a consumable item outside inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "After equipping a Dao Monk Robe armour, any other equipped piece of armour would reduce the chi bar. Loading a save now, will return the lost chi if you've encountered the bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Game could crash after using a consumable item outside inventory",
+   "keyChanges": [
+    "Game could crash after using a consumable item outside inventory",
+    "After equipping a Dao Monk Robe armour, any other equipped piece of armour would reduce the chi bar. Loading a save now, will return the…"
+   ],
+   "sourceIds": [
+    "steam-1954130"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1954130/view/5969041959983420091"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-23T15:52:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.028Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-23T15:52:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.029Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-23T15:52:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:45.029Z"
+  },
+  {
+   "id": "meifumado-176026@1.0.1.1",
+   "gameId": "meifumado-176026",
+   "displayName": "Update 1.0.1.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-22T21:57:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added an option to change controls for a gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Some minor bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added an option to change controls for a gamepad",
+   "keyChanges": [
+    "Added an option to change controls for a gamepad",
+    "Some minor bug fixes"
+   ],
+   "sourceIds": [
+    "steam-1954130"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1954130/view/5969041959980699457"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-22T21:57:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.027Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-22T21:57:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1954130",
+      "checkedAt": "2026-12-02T16:24:45.027Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-22T21:57:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:45.027Z"
+  }
+ ],
+ "issues": []
+}

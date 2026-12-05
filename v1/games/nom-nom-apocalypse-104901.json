@@ -1,0 +1,99 @@
+{
+ "game": {
+  "id": "nom-nom-apocalypse-104901",
+  "igdbId": 104901,
+  "name": "Nom Nom Apocalypse",
+  "cover": {
+   "imageId": "co2qur",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2qur.jpg"
+  },
+  "squareCover": null,
+  "artwork": null,
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "nom-nom-apocalypse-104901@1.2.15",
+   "gameId": "nom-nom-apocalypse-104901",
+   "displayName": "Update 1.2.15",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-10-03T03:24:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patched menu deselection issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed gun clip mismatching gun ammo amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed gun clip mismatching gun ammo amount",
+   "keyChanges": [
+    "Fixed gun clip mismatching gun ammo amount",
+    "Patched menu deselection issue"
+   ],
+   "sourceIds": [
+    "steam-882760"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/882760/view/3938951840889589202"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-03T03:24:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-882760",
+      "checkedAt": "2026-12-02T16:24:54.072Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-10-03T03:24:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-882760",
+      "checkedAt": "2026-12-02T16:24:54.072Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-10-03T03:24:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.072Z"
+  }
+ ],
+ "issues": []
+}

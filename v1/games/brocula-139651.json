@@ -1,0 +1,997 @@
+{
+ "game": {
+  "id": "brocula-139651",
+  "igdbId": 139651,
+  "name": "Brocula",
+  "cover": {
+   "imageId": "co8786",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8786.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arxr6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arxr6.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "brocula-139651@1.0.0.28",
+   "gameId": "brocula-139651",
+   "displayName": "Patch 1.0.0.28",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-22T08:24:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I hope you're all enjoying Brocula so far! I'm excited to announce a new update based on your feedback and suggestions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here are the patch notes for version 1.0.0.28",
+     "items": [
+      {
+       "text": "Butcher now uses volume settings from SFX while chopping meat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Colin's sweeping sounds are now controlled by SFX settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the extremely bright light issue in certain areas at night.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved a soft lock issue with the garden farming table when deleting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Additional Everchanging Forest water tile fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brocula can now walk on roads, our most requested feature. Apologies for the delay!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the ability to manually change the language via settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "I know the game is far from perfect, but I'm always on the lookout for constructive feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming Changes",
+     "items": [
+      {
+       "text": "I'm also thrilled to share that work has begun on the Expansion Pack. Here's a sneak peek of the new area:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "View Tweet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prateek",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destroyer Doggo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Added the ability to manually change the language via settings",
+   "keyChanges": [
+    "Added the ability to manually change the language via settings",
+    "Fixed the extremely bright light issue in certain areas at night",
+    "Resolved a soft lock issue with the garden farming table when deleting"
+   ],
+   "sourceIds": [
+    "steam-1364740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1364740/view/5759622039982755174"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-22T08:24:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.660Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-22T08:24:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.660Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-22T08:24:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:57.660Z"
+  },
+  {
+   "id": "brocula-139651@1.0.0.23",
+   "gameId": "brocula-139651",
+   "displayName": "Patch 1.0.0.23",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-25T12:31:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This patch is primarily to fix some minor issues and add 1-2 new features. Here is the detailed list of things are in this new patch/version of the game:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where in all stores where when you press up or down more times than there are items, the other items all move to the right.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased the space between the fence and the constructed items outside the castle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug where you have to go out of the collider zone to collect mud again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Items now have a white outline to tell the player what is selected for better visual indication",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now delete a placed object.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed zero items in player inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adding Discord QR code for easy access to the community",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the trunk where last item from player inventory would not update the view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed consumption quantity in Church Table deposit where Bread and Juice were being consumed more that required.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player created trunks can now use be opened with single key press instead of Hold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed translation issue for Library buy shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players now have the ability to create trunks in the mines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where player crafted trunk would lose item information.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Inventory item mismatch on pause screen issue. This issue refers to the part where when a player looks at their inventory and they see the next item from the list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I hope these fixes will make the game better for the players. Thank you once again for all the feedback for the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prateek / Destroyer Doggo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 1,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Increased the space between the fence and the constructed items outside the castle",
+   "keyChanges": [
+    "Increased the space between the fence and the constructed items outside the castle",
+    "Fixed a bug where you have to go out of the collider zone to collect mud again",
+    "Fixed zero items in player inventory"
+   ],
+   "sourceIds": [
+    "steam-1364740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1364740/view/5741605105614444060"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-25T12:31:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.658Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-25T12:31:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.658Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-25T12:31:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:57.659Z"
+  },
+  {
+   "id": "brocula-139651@1.0.0.20",
+   "gameId": "brocula-139651",
+   "displayName": "Patch 1.0.0.20",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-13T05:13:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi All, thank you for all the feedback in making the game better. Here are some of the things that are going out in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with bus stop where if player tries to from Mines to Grey’s farm, going back to the city breaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced cooking timing of items in the restaurant by 100%. That means all items cook twice as fast from the last build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated colliders in restaurant where players can open both fridge and vegetable container at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated timing for Garage customers. They now wait twice the original time making it easier for players to get 5 star rating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adding a 10 second timer to sleeping mechanics which will force the player out incase it falls into infinite sleep issue. Note: infinite sleep code was fully removed in the past patch, so I believe this should fully fix it (T _ T): Thank you once again for being patient while I fix these bugs.: Prateek / Destroyer Doggo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Reduced cooking timing of items in the restaurant by 100%. That means all items cook twice as fast…",
+   "keyChanges": [
+    "Reduced cooking timing of items in the restaurant by 100%. That means all items cook twice as fast from the last build",
+    "Fixed a bug with bus stop where if player tries to from Mines to Grey’s farm, going back to the city breaks",
+    "Updated colliders in restaurant where players can open both fridge and vegetable container at the same time"
+   ],
+   "sourceIds": [
+    "steam-1364740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1364740/view/5768625435408981421"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-13T05:13:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.657Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-13T05:13:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.657Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-13T05:13:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:57.657Z"
+  },
+  {
+   "id": "brocula-139651@1.0.0.19",
+   "gameId": "brocula-139651",
+   "displayName": "Patch 1.0.0.19",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-12T03:49:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi All,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you so much for playing the game. And thank you for the positive feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here are some of the changes that went live with v1.0.0.19 and v1.0.0.18",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed infinite sleep bug where players slept either for more than 2 days or forever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Coffee shop infinite transfers. Now it doesnt let players transfer infinite coffee cans to player inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed performance and frame rate drops on closing Pause Screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added Bird Flapping sound controls in the Settings menu. You can now control the volume of Bird flapping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug where Cinematic Trailer would blank out on Steam deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "What is currently being worked on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Key Remapping (This feature is still buggy and I cant push it live)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ability to move placement items (some people want to move things around for better reachability, so i would like to work on it in the coming days)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An easy and hard mode where player can decide how long customers can wait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I hope this gives people an idea about the game and where it is heading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prateek / Destroyer Doggo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Added Bird Flapping sound controls in the Settings menu. You can now control the volume of Bird…",
+   "keyChanges": [
+    "Added Bird Flapping sound controls in the Settings menu. You can now control the volume of Bird flapping",
+    "Fixed infinite sleep bug where players slept either for more than 2 days or forever",
+    "Fixed performance and frame rate drops on closing Pause Screen"
+   ],
+   "sourceIds": [
+    "steam-1364740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1364740/view/5768625435405127122"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-12T03:49:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.656Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-12T03:49:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.656Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-12T03:49:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:57.656Z"
+  },
+  {
+   "id": "brocula-139651@1.0.0.17",
+   "gameId": "brocula-139651",
+   "displayName": "Patch 1.0.0.17",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-10T13:29:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Woah , so many negative reviews. I wont lie that It does sting a little bit, but tbh it was totally my fault for not testing the game thoroughly. And I am gonna make up for it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I have been listening to your feedback for past few days and been making changes accordingly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I am updating the game with following changes as per the feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- More time in a Day. Day-Night cycle has been changed from 10 min cycle to 15 min cycle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- NPCs now reach their day destination faster, especially when the player is asleep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Fixed an issue where NPC don’t even get out of their homes if save time is close to start of the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Ability to get out of soft locks. A few people notified that they were stuck with crafting menu while running. You can now close this menu with the back button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Fixed a bug where street and building lights do not work as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Overall stamina consumption time is reduced to 1.5 seconds from 1 second.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Placing a new object outside the castle is more fluid now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Fixed a bug where Writing table was generating blue diamonds outside of interaction zone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Everchanging forest exit is now fixed. Also reduced the complexity of the forest for better gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Trunk now has information about the selected item, space per item, and whether it can be used to increase stamina and health",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Inventory now has information about space required per item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- You don’t need to hold in Garage anymore to get items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- No more pressing hold to chop down trees, break rocks, pickup stones, mud, berries or mushrooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- No more hold for trunk transfers anymore (╯°□°)╯︵ ┻━┻",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- No more hold for Dumpster either.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- No more hold button for sleeping either. PEOPLE SAID NO MORE HOLDS!!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Adding back mouse cursor.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "- Increased Health of Fishing Rod so that it can be used for more number of times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Updated Fishing Mechanics for easy fishing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Increased Bird attack timeout on crops from 400 seconds to 1800 seconds, no more bat complaining about crops getting destroyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Reduced Egg cooking time from 60 seconds to 10 seconds. Eggulaaa FTW!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Fixed start up noise from Tutorial Indicators (so annoying)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Some more minor bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Whats coming next in the next build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Volume control for Walking sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Volume control for Bird sfx",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prateek / Destroyer Doggo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 29,
+    "ps5": 0
+   },
+   "headline": "I have been listening to your feedback for past few days and been making changes accordingly",
+   "keyChanges": [
+    "I have been listening to your feedback for past few days and been making changes accordingly",
+    "I am updating the game with following changes as per the feedback",
+    "More time in a Day. Day-Night cycle has been changed from 10 min cycle to 15 min cycle"
+   ],
+   "sourceIds": [
+    "steam-1364740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1364740/view/5768625435399304058"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-10T13:29:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.655Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-10T13:29:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.655Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-10T13:29:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:57.655Z"
+  },
+  {
+   "id": "brocula-139651@1.0.0.13",
+   "gameId": "brocula-139651",
+   "displayName": "Update 1.0.0.13",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-05-08T06:08:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi Everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I want to express my heartfelt gratitude to each and every one of you who has played the game over the past two days. Your support and feedback mean the world to me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I've been carefully listening to your reports of bugs and requests for new features, and I'm excited to share some of the changes that have been implemented in version 1.0.0.13:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where proper keys couldn't be used when next to the Coffin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a scroll bar to the inventory for easier navigation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Resolved missing translations for 2 NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue of the Doctor getting stuck outside of the Clinic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Investigated reports of players being unable to exit the garage when their shift ends (I'm still unable to replicate this, so if anyone could confirm whether this issue persists, it would be greatly appreciated): Once again, thank you all for your patience and understanding. I hope these improvements enhance your gameplay experience, even if it's just a little bit.: Warm regards,: Prateek / Destroyer Doggo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Added a scroll bar to the inventory for easier navigation",
+   "keyChanges": [
+    "Added a scroll bar to the inventory for easier navigation",
+    "Fixed an issue where proper keys couldn't be used when next to the Coffin",
+    "Resolved missing translations for 2 NPCs"
+   ],
+   "sourceIds": [
+    "steam-1364740"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1364740/view/5768625435390896616"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-08T06:08:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.654Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-08T06:08:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1364740",
+      "checkedAt": "2026-12-02T16:23:57.654Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-08T06:08:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:57.654Z"
+  }
+ ],
+ "issues": []
+}

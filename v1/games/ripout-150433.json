@@ -1,0 +1,2331 @@
+{
+ "game": {
+  "id": "ripout-150433",
+  "igdbId": 150433,
+  "name": "Ripout",
+  "cover": {
+   "imageId": "co7nqb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7nqb.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "aritm",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/aritm.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "ripout-150433@1.41.01",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.41.01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-11T14:34:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We just released a small hotfix, addressing an issue detected since the last update related to the achievement ‘The Collector’ not being triggered after all collectibles are placed in the Hubship.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/1802261838716460"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-11T14:34:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.057Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-11T14:34:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.057Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-06-11T14:34:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.057Z"
+  },
+  {
+   "id": "ripout-150433@1.40.01",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.40.01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-04T14:17:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've rolled out a small hotfix update today to address a couple of critical issues:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resolved an issue where the quest “Cryo Pod” would reappear in players' campaigns even after completion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing task-related pickups to fall into death pits, preventing players from retrieving them and progressing in missions or quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Resolved an issue where the quest “Cryo Pod” would reappear in players' campaigns even after…",
+   "keyChanges": [
+    "Resolved an issue where the quest “Cryo Pod” would reappear in players' campaigns even after completion",
+    "Fixed an issue causing task-related pickups to fall into death pits, preventing players from retrieving them and progressing in missions or…"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/1801617199360977"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-04T14:17:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.056Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-04T14:17:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.056Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-06-04T14:17:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.056Z"
+  },
+  {
+   "id": "ripout-150433@hotfix-2025-05-08",
+   "gameId": "ripout-150433",
+   "displayName": "SteamDeck full support + hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-08T14:37:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Glad to share that we are officially SteamDeck verified! We are still working on RIPOUT updates, so besides fixing everything so we are fully SteamDeck compabile, we have also released a hotfix today to address some issues.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We are SteamDeck verified!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you have SteamDeck, please let us know how it works! :)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Hotfix Patch Notes 1.37.02",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a minor hotfix update for you today, addressing some issues that were detected:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crashes that were happening due to missing segment info for levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the spectating teammate not being shown in the compass to be revived on the resurrection station if there is a light flickering event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Briefing screen text overlapping with the timer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Mission summary timer position overlapping the button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed crashes that were happening due to missing segment info for levels",
+   "keyChanges": [
+    "Fixed crashes that were happening due to missing segment info for levels",
+    "Fixed an issue with the Briefing screen text overlapping with the timer",
+    "Fixed an issue with the Mission summary timer position overlapping the button"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/1799088287834424"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-08T14:37:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.055Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-08T14:37:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.055Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-05-08T14:37:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.055Z"
+  },
+  {
+   "id": "ripout-150433@1.34.07",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.34.07",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-13T15:06:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've been hard at work addressing some issues from the latest patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "This hotfix includes the following changes",
+     "items": [
+      {
+       "text": "Fixed an issue where the player was able to teleport to unreachable areas in the level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Client receiving 'Ripout' achievement when the host does the first ripout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with hazard lasers not dealing damage to players wearing Biopunk and Cadaver suits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with a Soldier getting stuck in the environment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adapted a size for quick notification and text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with spawning visually empty payloads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed session button focus issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resized player Avatar on the sessions page",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the back button so it is clickable on the sessions page, settings page, and tutorial pages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed killzone invisible obstruction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Imported new icons for the keyboard",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue with Heavy Enemy being unable to pursue Player on an elevated platform",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with enemy outline being shown inside the vents when using a Bio scan",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the button background that doesn’t match its border when the button is pressed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the mission tracking input icon on the Mission selection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Pet getting stuck in the platform if ordered to attack/retrieve the target on the platform",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with showing correct information for weapon marks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the Abort mission button in Hubship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added sound for hold button to jump sector",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an input issue on the controller for opening the chat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed key icons showing on the journal widget while using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Discord and patch notes focused state on the Main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused control settings to wrongly detect changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed localization text size issue on Mission failed and Mission success screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed localization issue with delete slot button text size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed mission summary screen tab buttons scale with text size and adjusted visual",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with text overlapping when localized on a Downed screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boarding overlay place and size adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 21,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added sound for hold button to jump sector",
+   "keyChanges": [
+    "Added sound for hold button to jump sector",
+    "Fixed an issue where the player was able to teleport to unreachable areas in the level",
+    "Fixed an issue with the Client receiving 'Ripout' achievement when the host does the first ripout"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/1794102528075783"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-13T15:06:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.054Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-13T15:06:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.054Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-03-13T15:06:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.054Z"
+  },
+  {
+   "id": "ripout-150433@1.32.04",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.32.04",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-11T19:54:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants! We have a small hotfix update for you today, addressing some issues:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new icons for thumb mouse buttons",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed resolution scale not applying correctly when changes are made in settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with navigation and controller recognition in settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with losing focus on the ‘Join game’ page",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Player can teleport to the end door of the final Boss mission and bug out the ending of the mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed resolution scale not applying correctly when changes are made in settings",
+   "keyChanges": [
+    "Fixed resolution scale not applying correctly when changes are made in settings",
+    "Fixed an issue with navigation and controller recognition in settings",
+    "Fixed an issue with losing focus on the ‘Join game’ page"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/1790848102793073"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-11T19:54:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.052Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-11T19:54:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.053Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-11T19:54:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.053Z"
+  },
+  {
+   "id": "ripout-150433@1.28.03",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.28.03",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-23T09:31:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a small hotfix update for you today, addressing some issues:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue with moving platform levels where the platforms were blocking the main path",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added new PC mapping icons, adjusted size and color",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with the grayed-out button when joining the session",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with a failed mission summary screen losing focus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated health, stamina, and flashlight icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed smaller visual issues in the journal widget",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed task timer for clients continuing to be shown after the task is completed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added new PC mapping icons, adjusted size and color",
+   "keyChanges": [
+    "Added new PC mapping icons, adjusted size and color",
+    "Fixed issue with moving platform levels where the platforms were blocking the main path",
+    "Fixed an issue with the grayed-out button when joining the session"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/1786573930746726"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-23T09:31:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.051Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-23T09:31:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.052Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-23T09:31:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.052Z"
+  },
+  {
+   "id": "ripout-150433@1.23.03",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.23.03",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-29T14:06:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hotfix Patch Notes 1.23.03",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we have a small hotfix relating to some issues detected after the latest update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with not showing the session that player has previously joined and left",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Blaster Pistol not receiving proficiency points and leveling up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Patch Notes are redirecting to the Steam News overlay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue with not showing the session that player has previously joined and left",
+   "keyChanges": [
+    "Fixed an issue with not showing the session that player has previously joined and left",
+    "Fixed an issue with Blaster Pistol not receiving proficiency points and leveling up"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/6212245217911986785"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-29T14:06:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.050Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-29T14:06:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.050Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-29T14:06:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.051Z"
+  },
+  {
+   "id": "ripout-150433@major-2024-10-28",
+   "gameId": "ripout-150433",
+   "displayName": "Halloween Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-28T17:09:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Ripout Halloween update is here! With this update, we are bringing you part 2 of the UI redesign, new weapons and garments, many hotfixes, and updates to the existing features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Sidearm - Blaster Pistol",
+     "items": [
+      {
+       "text": "A new sidearm Blaster Pistol is added to the game. Besides shooting out blaster projectiles each projectile will deal fire damage to any enemy it hits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Hotfixes",
+     "items": [
+      {
+       "text": "Fixed crash for clients joining while the host is using melee weapon heavy attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added new support mod icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new HUD critter and pet icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with wrong icons being displayed in the HUD for Enhancements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reworked Flamethrower and Rocket Launcher projectile implementation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue with the Quest Fall 4 Objective missing a subtask",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added VFX and SFX when modules interact with power surge hazard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enabled critical damage for explosive weapons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collectible rewards rework - added notification for when collectibles are picked up and ability to be shown in the Mission Summary screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue when Clients joined the session after the Boss was killed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missile pistol sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed inconsistent critical damage indication",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced melee weapon hit radius from",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Nerfed Melee heavy attack, crit chance, and damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enabled for all sounds (except UI sounds) to be paused when the game is paused",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 6,
+    "balance": 3,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Added new support mod icons",
+   "keyChanges": [
+    "Added new support mod icons",
+    "Added new HUD critter and pet icons",
+    "Added VFX and SFX when modules interact with power surge hazard"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/6212245217911957706"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-28T17:09:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.049Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-28T17:09:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.049Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-28T17:09:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.049Z"
+  },
+  {
+   "id": "ripout-150433@major-2024-09-20",
+   "gameId": "ripout-150433",
+   "displayName": "Ripout - LevelUp Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-20T15:03:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Ripout LevelUp update is here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this update, we are bringing you part 1 of the redesign of the UI, a new player progression feature - weapon proficiency leveling system, and many more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Weapon Proficiency Leveling",
+     "items": [
+      {
+       "text": "Weapon proficiency leveling system is added to the game. With this system, players can level up their proficiency with main weapon mods, sidearms, melee weapons and their Pets. By leveling up the player will receive additional buffs for those weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Complete Garment Set Buffs",
+     "items": [
+      {
+       "text": "With the new update, we are bringing an additional bonuses that will be applied to players when they equip all parts of the same suit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX",
+     "items": [
+      {
+       "text": "Mission Summary Redesign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pet Scan Redesign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HUD and Briefing Screen Redesign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enhancement Station Redesign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotfixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new voice for Synthia the AI companion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue with Payload pickup getting stuck in the docking hub",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Laser beam hazard sometimes not dealing damage to a player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with players getting stuck near the kill zone on Killi Zone levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reworked power surge hazard and how it interacts with enemies and critters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue with critters taking damage after death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where when Pet is thrown and still in release animation will abandon the critter target that has attached to the enemy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with garments, long guns, and tech-scan schematics not being available after the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with controller focus and navigation on the character selection page",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the \"Gear Up\" achievement not unlocking when equipping new sidearms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 2,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Added a new voice for Synthia the AI companion",
+   "keyChanges": [
+    "Added a new voice for Synthia the AI companion",
+    "Reworked power surge hazard and how it interacts with enemies and critters",
+    "With the new update, we are bringing an additional bonuses that will be applied to players when they equip all parts of the same suit"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/6341720536506588918"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-20T15:03:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.048Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-20T15:03:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.048Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-20T15:03:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.048Z"
+  },
+  {
+   "id": "ripout-150433@1.08.02",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.08.02",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-16T14:00:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a small hotfix update for you today, addressing some issues:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the Hosts selected language will also be shown to Clients that don’t have that language selected in settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the default loadout not being available to players after the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a new Arsenal widget for crafting, equipping garments and weapons, and conversion of crafting components",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where a Robot will keep attacking while nothing is in its range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with achievement Gear Up not triggering when players equip a new Sidearm as the first new item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Controller navigation in widgets when a player creates a new character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added a new Arsenal widget for crafting, equipping garments and weapons, and conversion of crafting…",
+   "keyChanges": [
+    "Added a new Arsenal widget for crafting, equipping garments and weapons, and conversion of crafting components",
+    "Fixed an issue with the default loadout not being available to players after the tutorial",
+    "Fixed an issue where a Robot will keep attacking while nothing is in its range"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/6000566704284046058"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-16T14:00:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.047Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-16T14:00:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.047Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-16T14:00:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.047Z"
+  },
+  {
+   "id": "ripout-150433@1.03.02",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.03.02",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-11T14:12:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we have a small hotfix update for you today, addressing some critical issues:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with Flamethrower and Laser weapon camera shakes making the weapons not usable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue with Flamethrower and Laser weapon camera shakes making the weapons not usable",
+   "keyChanges": [
+    "Fixed an issue with Flamethrower and Laser weapon camera shakes making the weapons not usable"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/5746109972567246842"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-11T14:12:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.046Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-11T14:12:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.046Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-11T14:12:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.046Z"
+  },
+  {
+   "id": "ripout-150433@1.02.03",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 1.02.03",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-06T13:59:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "following the 1.0 launch we have been working on fixing some immediate issues. In this hotfix, we have the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that blocked players from progressing after failing the first quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed fatal error that the player experienced while in spectator mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with mission tracking on the controller on the Mission Selection widget and additional UX upgrade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed footstep and gun speed animation speed to be synced and footstep sprint sound adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Mission summary screen showing double stats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with new objective KillZone to prevent more enemies from spawning once the objective is completed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with Localization not working on some parts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Expandable bridge objective to show task marker on the correct terminals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the flamethrower playing fire VFX for clients when the gun is empty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the spectator screen now showing correctly when players join mid-session",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with pet return not fully canceling reload animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue that blocked players from progressing after failing the first quest",
+   "keyChanges": [
+    "Fixed an issue that blocked players from progressing after failing the first quest",
+    "Fixed fatal error that the player experienced while in spectator mode",
+    "Fixed footstep and gun speed animation speed to be synced and footstep sprint sound adjustments"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/5746109972548984483"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-06T13:59:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.045Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-06T13:59:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.045Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-06T13:59:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.045Z"
+  },
+  {
+   "id": "ripout-150433@0.203.01",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 0.203.01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-04-29T14:10:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this hotfix patch we wanted to address some noted issues and additions that have been added to the game:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clients can now see the Jump sector data of the Host",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added damage-hit indicators on all destructible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a game crash caused by killing Bulwark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with some Quests not loading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue with Heavy getting stuck on a corrupted resurrection station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with some Enemy vaulting animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Swarmer dying while still having the shield module attached",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added damage-hit indicators on all destructible",
+   "keyChanges": [
+    "Added damage-hit indicators on all destructible",
+    "Fixed a game crash caused by killing Bulwark",
+    "Fixed an issue with some Quests not loading"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/5759616966679285280"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-29T14:10:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.044Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-29T14:10:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.044Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-04-29T14:10:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.044Z"
+  },
+  {
+   "id": "ripout-150433@0.200.05",
+   "gameId": "ripout-150433",
+   "displayName": "Hotfix 0.200.05",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-04-12T12:56:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope that you are enjoying playing and exploring all the new things that have come with the last Major Update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this hotfix patch we wanted to address some noted issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additions and Updates",
+     "items": [
+      {
+       "text": "Added feature to use Pet Hack on Turrets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated all collectibles in Hub ship to also be visible to clients before they are placed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to convert all more common crafting components into Refine Alloy with one button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Fixed an issue with the Pet gun getting stuck on the player and not being able to be used in some situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Player losing input to fire in the Tutorial sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where when you are in the garment screen and the shuttle is started you can focus on the timer and lose input",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Pet release where if you don't have anything to throw the Pet at, the scan will be disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Pet going through the environment sometimes when being thrown toward the target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Blockade door outline not showing correctly when the door is pinged",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the destructible terminal effect still being visible after the terminal is destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Rangers getting aggroed too late",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Enemies have some delay when exiting the vent and getting aggroed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Soldiers who couldn’t navigate through the destroyed door blockade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with death animations being triggered 2 times for some enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue when you throw a Pet and get down instantly after it, you will get rescued without any gun in your hands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Critters stopped using travel locators",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Rangers that fell in the electricity from the vent would get stuck in the air for a few seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Leapers sometimes not doing ripout animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Sessions screen not updating if the player doesn't close it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Clients not seeing the Armed Bandit machine even when it was placed in the Host hub ship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Soldier ripout animation being played for too long",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 18,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Added feature to use Pet Hack on Turrets",
+     "Updated all collectibles in Hub ship to also be visible to clients before they are placed",
+     "Added option to convert all more common crafting components into Refine Alloy with one button"
+    ]
+   },
+   "headline": "Added feature to use Pet Hack on Turrets",
+   "keyChanges": [
+    "Added feature to use Pet Hack on Turrets",
+    "Updated all collectibles in Hub ship to also be visible to clients before they are placed",
+    "Added option to convert all more common crafting components into Refine Alloy with one button"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/6474562312184748680"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-12T12:56:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.043Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-12T12:56:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.043Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-04-12T12:56:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.043Z"
+  },
+  {
+   "id": "ripout-150433@major-2024-04-05",
+   "gameId": "ripout-150433",
+   "displayName": "RIPOUT: New Beginning Update OUT NOW + Free Weekend",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-04-05T13:49:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow mutants,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ripout’s fourth Major Content Update is here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this update, we are bringing you a revised tutorial and introducing a new AI companion, a new enemy, and many more improvements to quality of life and content. And if you’re still on the fence, RIPOUT will have a free weekend from 10am PST on April 5th to 10am PST on April 8th, so make sure you check out the game if you haven’t already!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tutorial",
+     "items": [
+      {
+       "text": "Learn the basics in the new fully updated and expanded tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The story of the tutorial is expanded to help you understand the start of your journey towards the Sanctuary as well as new tips and mechanics that you will learn to be prepared for any situation that will come your way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Cynthia - AI Companion",
+     "items": [
+      {
+       "text": "Say hello to your new state-of-the-art Synthetic mind pal, Cynthia. She will guide you through your journey to finding Sanctuary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Enemy - Leaper",
+     "items": [
+      {
+       "text": "Introducing Leaper - a smaller, fireball-blasting enemy that can swarm you with its unpredictable movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Sidearm - Missile Pistol",
+     "items": [
+      {
+       "text": "Added to the pool of sidearms we are introducing a new sidearm, Missile Pistol.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This sidearm will send rapid-fire explosive projectiles toward targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Destructible - Blockade Doors",
+     "items": [
+      {
+       "text": "New destructible doors are added to the game. They will occasionally block your path toward progression or the vault rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Additional",
+     "items": [
+      {
+       "text": "We have reconfigured enemies with the ability to jump! Now all enemies can jump to and from any platform and level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vaulting is improved and new animations have been added for each enemy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pet pathfinding is been reworked so pets will find the most optimal path to the target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Price Balance of all schematics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Flamethrower is reworked and new balancing is done for the weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new platforming task and level have been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sessions update - now players can change their session type from within the session options while in the active session",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Robots can now be attacked with Pet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All players will receive quick notifications when crafting components are picked up during the mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Major Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue of enemies not being in the same place while in nests for Client and Server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue for modules disappearing when the pet is recoiled right before the module is retrieved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the turret switching targets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some turrets were invisible to Clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Enemies' behaviour getting paused making the enemies not move",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Pet getting stuck on Player after throwing it towards the target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Pet scan switching between targets in the scan too fast making the targeting unreliable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Minor Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue with camera pitch limits after the player is resurrected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the quick spinning of the Armed Bandit machine not providing items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Clients will see the Enemy drop just by looking at the enemy before killing it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with weapon sound attenuation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Pet turret not firing when thrown for the first time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Pet turret fire effect not being shown when Pet is firing from specific angels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Swarmer not seeing the player when both are next to the edge of vaulting windows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's all until next time. Remember that the free weekend starts at 10am PST on April 5th and ends at 10am PST on April 8th. And thank you all for your continued support of RIPOUT.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 15,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Added to the pool of sidearms we are introducing a new sidearm, Missile Pistol",
+   "keyChanges": [
+    "Added to the pool of sidearms we are introducing a new sidearm, Missile Pistol",
+    "Introducing Leaper - a smaller, fireball-blasting enemy that can swarm you with its unpredictable movement",
+    "New destructible doors are added to the game. They will occasionally block your path toward progression or the vault rooms"
+   ],
+   "sourceIds": [
+    "steam-1558830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1558830/view/5756237364311866279"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-05T13:49:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.041Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-05T13:49:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1558830",
+      "checkedAt": "2026-12-02T16:25:07.041Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-04-05T13:49:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.041Z"
+  }
+ ],
+ "issues": []
+}

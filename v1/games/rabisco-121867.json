@@ -1,0 +1,889 @@
+{
+ "game": {
+  "id": "rabisco-121867",
+  "igdbId": 121867,
+  "name": "Rabisco",
+  "cover": {
+   "imageId": "co3y7o",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3y7o.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arhn3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arhn3.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "rabisco-121867@1.3.5",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.3.5",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-08-18T10:25:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone! 😊",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After almost three weeks of waiting, I can finally announce that achievements and overall Steam integration is back! This project is using the latest version of the Greenworks API and NW.js, so it should be absolutely future proof for quite a few years. 🎮",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you all very much for your patience! I hope you enjoy playing Rabisco and some of its brand new achievements. ✨",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/4828375451936709546"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-08-18T10:25:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.091Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.091Z"
+  },
+  {
+   "id": "rabisco-121867@1.3.3",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.3.3",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-07-29T17:14:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone! 🙂",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update is a lot smaller than the previous one (1.3.1), but very relevant nonetheless. Most of the changes are bug fixes, however there’s quite a big addition to gamepad users here: full analog support. 🎮",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before this update you could only move the main character in 8 fixed directions, which can lead to some very unpredictable results if you’re using an analog stick (which many people do use), so after a lot of try and error I can finally announce that it’s now possible to walk in absolutely any direction by playing the game with a supported gamepad (Xbox, PS4, Switch, etc). If you enjoy using a gamepad I highly recommend you to give Rabisco another try now with this very simple, but cool update. 🎮",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "This was probably the biggest highlight in the update, but I’ll list the rest of the changes down below. 📒",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where conveyor belts could move the main character in incorrect directions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the game version to the window title.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug where the main character could play the wrong animation after finishing a level without any remaining stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the main character could enter sleeping mode while using the eye statue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Merged all three robots from the final level into a single robot thanks to the new dialog system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a few english punctuation issues during cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made a few balancing changes to the way the peanut butter mechanic works in the final levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Well, thank you very much for playing Rabisco, I really appreciate the fact that you gave one of my games a chance! Have a great one. ✨",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Edit 001: Apparently there’s an issue with the Greenworks features, it’s not triggering achievement anymore. I’ll start to investigate this problem and release a patch as soon as possible. 💻",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Edit 002: I know it's taking quite a long time to fix the Greenworks issue (17 days already), but unfortunately I rely on a third party developer to change the base API and he seems to be a little bit busy at the moment. However, he should be back working on it next week, so everyone can get their achievements back! I'm sorry for this inconvenience, thank you all for your amazing support and patience. 💕",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "GitHub issue link in case anyone want to follow our progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Edit 003: Everything is fixed! For further information about this topic, please take a look at the 1.3.5 update patch notes. 🎮",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added the game version to the window title",
+   "keyChanges": [
+    "Added the game version to the window title",
+    "Fixed a bug where conveyor belts could move the main character in incorrect directions",
+    "Fixed a bug where the main character could enter sleeping mode while using the eye statue"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/3664193578956592796"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-07-29T17:14:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.090Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.090Z"
+  },
+  {
+   "id": "rabisco-121867@1.3.1",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.3.1",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2020-07-14T22:27:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone! 😊",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’ve been working with some amazing people from another company (can’t really mention their name right now because of our NDA contract) in order to bring Rabisco to more platforms, to do that, we needed to update quite a lot of stuff in the original project, by adding new features and improving the old ones. Since most of the work is already done, there was literally no reason for me to not release this content as a free update for you all. I’ll list the changes below. 🎮",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please, let me know if you have any issues with this update, so I can fix it as soon as possible! 💻",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Checkpoints - I really want to make my games more accessible, so hardcore players can show their skills by making amazing speedruns, while more casual players can simply have some fun without the frustration of restarting an entire level again because the final segment is too hard or something like that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hard mode - Don't worry, the checkpoints are completely optional and you can toggle them off in the hub world, by interacting with the new skull shrine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New font - The old font relied a lot on the users operational system and on which fonts they had installed in their computer, it could lead to some very weird results in virtual machines for example, so I included a bitmap font in the project files, which will be automatically detected and used by the game, fixing many issues from older versions while also being more readable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New achievements - There are two new achievements as well, you can get one of them by defeating the final boss and the other by activating the hard mode shrine for the first time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New timer - I know some players love to make speedruns, so I added a new timer to the game that will properly format the text like the standard \"00 : 28 : 34\" instead of just \"1714 seconds\". This is more of a quality of life improvement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Splash screen - I added the lovely Green Dinosaur Games logo as a splash screen before the game actually starts, it's a small touch, but definitely helps to show the player who's the studio behind the game in a more memorable way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug fixes - There were some very small bugs in the game that I personally never noticed, at least not before I play tested it for days like I did recently. Well, every single bug I was able to find was absolutely fixed. But, if you ever find anything else that looks out of place just let me know, please.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Well, thank you very much for playing Rabisco, I really appreciate the fact that you gave one of my games a chance! Have a great one. ✨",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "BTW, your in-game progress won't be lost! Everything should stay in place. 💾",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "New achievements - There are two new achievements as well, you can get one of them by defeating the…",
+   "keyChanges": [
+    "New achievements - There are two new achievements as well, you can get one of them by defeating the final boss and the other by activating…",
+    "BTW, your in-game progress won't be lost! Everything should stay in place. 💾",
+    "Hard mode - Don't worry, the checkpoints are completely optional and you can toggle them off in the hub world, by interacting with the new…"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/3516698970147649040"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-07-14T22:27:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.089Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.089Z"
+  },
+  {
+   "id": "rabisco-121867@1.1.7",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.1.7",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2019-10-01T18:59:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recently a speedrunner on Twitch found out that the in-game timer stops before the final boss fight is over, so I rushed to fix this problem, but I also did a few small changes to level 89, because it was incredibly harder than it should be, since the laser guns hitboxes are quite big and the character could also die by touching them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you very much for your incredible support and patience. ːpinkneonheartː",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/2426802221712488593"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-10-01T18:59:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.088Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.088Z"
+  },
+  {
+   "id": "rabisco-121867@1.1.6",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.1.6",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2019-09-21T02:30:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thankfully Ashley was able to recover our most recent project files with the new audio system and a few other changes, everything is now available in the live version of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you didn't had the chance to see the changes in the 1.1.6 version, I'll leave the link to the latest post here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you so so much for your amazing support and patience. ːpinkneonheartː",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "If you didn't had the chance to see the changes in the 1.1.6 version, I'll leave the link to the…",
+   "keyChanges": [
+    "If you didn't had the chance to see the changes in the 1.1.6 version, I'll leave the link to the latest post here"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/2406534841133662347"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-09-21T02:30:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.087Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.087Z"
+  },
+  {
+   "id": "rabisco-121867@1.1.5",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.1.5",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2019-09-15T02:25:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update is a bit bigger than usual, instead of only fixing issues, I also added some very cool new content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now there's secret entrance in the first level of the game, but you will only be able to open the gates after collecting the hidden gems. This is great, because now the gems finally have a purpose, they act as some kind of key. After collecting the gems and opening the gates, you will find a rainbow star, very similar to what is present in the Mario franchise. This rainbow star, will grant you a very nice looking HUE effect and infinite stamina. I believe speedrunners will make a great usage of this item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I also fixed a couple of reported issues. Now, the main character will always have a proper scale (1:1) after reaching the end of a level, instead of a \"stretched\" size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After defeating the finall boss with three dynamite charges, there used to be a forth dynamite round being spawned, which could cause the player to think that there's some kind of hidden secret, but there isn't, so the last dynamite round was removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's it for now. Thank you very very much for everything! Have an amazing day, everyone. ːpinkneonheartː",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "I also fixed a couple of reported issues. Now, the main character will always have a proper scale…",
+   "keyChanges": [
+    "I also fixed a couple of reported issues. Now, the main character will always have a proper scale (1:1) after reaching the end of a level…",
+    "That's it for now. Thank you very very much for everything! Have an amazing day, everyone. ːpinkneonheartː"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/3658535001300588161"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-09-15T02:25:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.086Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.087Z"
+  },
+  {
+   "id": "rabisco-121867@1.1.4",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.1.4",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2019-09-12T16:36:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is the third consecutive day with a small update to improve the general game experience for Rabisco. I'll keep making this kind of update until everything in the game feels in place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you find any kind of bug related to gameplay, audio or visual, just open a new discussion and I'll do my best to fix it ASAP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this specific update, I changed the way the main character is positioned in the hub world. Now, if the player come from the main menu to the hub world, the main character will be positioned in the latest unlocked level block. However, if the player come from any of the 100 levels to the hub world, the main character will be positioned in the equivalent level block. This makes it easier to navigate through the levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I also added a new Z ordering system to improve the game performance on older PCs. Z ordering is the process of telling the computer the order it should render each object in the screen. The new system is kind of experimental, so it should become even more optimized in the near future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new positioned audio system I mentioned previously still is in the works, it shouldn't take much time to be available via free update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you very much for your attention! Have a nice day. :pinkneonheart.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "If you find any kind of bug related to gameplay, audio or visual, just open a new discussion and…",
+   "keyChanges": [
+    "If you find any kind of bug related to gameplay, audio or visual, just open a new discussion and I'll do my best to fix it ASAP",
+    "The new positioned audio system I mentioned previously still is in the works, it shouldn't take much time to be available via free update"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/3658535001291884071"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-09-12T16:36:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.085Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.085Z"
+  },
+  {
+   "id": "rabisco-121867@1.1.3",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.1.3",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2019-09-11T21:41:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here we are with another small update containing some definitive and temporary fixes for recently discovered bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now press F12 to take screenshots without being bothered by the NW.js development tools, that's a definitive fix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, there's a problem where weaker PCs can suffer to run the game if there are too many instances of the same audio clip being played at the same time, so I disabled a few of those sound effects temporally in order to develop a new audio system without ruining the experience for a few player in the mean time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The disabled sounds effects are",
+     "items": [
+      {
+       "text": "Moving spikes swing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cannon shot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Laser gun break",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Flame thrower burst",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pulse beam charge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I'll introduce a new audio system in the near future, so these audio clips will be back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The last thing I would like to mention is the \"Time to sleep\", I noticed that the main character was entering the \"Sleeping\" animation very fast, so I changed the \"Time to sleep\" from 10 seconds to 30 seconds, so it shouldn't trigger very frequently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's it for now. Thank you very very much for your patience and for playing Rabisco! I really hope all of you are enjoying it. ːpinkneonheartː",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "I'll introduce a new audio system in the near future, so these audio clips will be back",
+   "keyChanges": [
+    "I'll introduce a new audio system in the near future, so these audio clips will be back",
+    "Here we are with another small update containing some definitive and temporary fixes for recently discovered bugs",
+    "You can now press F12 to take screenshots without being bothered by the NW.js development tools, that's a definitive fix"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/2408786008258985195"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-09-11T21:41:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.084Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.084Z"
+  },
+  {
+   "id": "rabisco-121867@1.1.2",
+   "gameId": "rabisco-121867",
+   "displayName": "Update 1.1.2",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2019-09-10T15:55:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi, everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rabisco is finally released and I couldn't be happier! Thank you very very much for your amazing support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are starting with a very small patch to fix a black screen problem that could occur during level transitions. It was an engine related problem, but everything should be normal now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you find any bug, please report it to me in the community discussions, I'll try to fix it ASAP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Have a wonderful day! Love you all. ːpinkneonheartː",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "If you find any bug, please report it to me in the community discussions, I'll try to fix it ASAP",
+   "keyChanges": [
+    "If you find any bug, please report it to me in the community discussions, I'll try to fix it ASAP",
+    "Have a wonderful day! Love you all. ːpinkneonheartː",
+    "Rabisco is finally released and I couldn't be happier! Thank you very very much for your amazing support"
+   ],
+   "sourceIds": [
+    "steam-1125860"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1125860/view/2413289226973523712"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2019-09-10T15:55:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-1125860",
+      "checkedAt": "2026-12-02T16:25:03.082Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.082Z"
+  }
+ ],
+ "issues": []
+}

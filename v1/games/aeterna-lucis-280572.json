@@ -1,0 +1,319 @@
+{
+ "game": {
+  "id": "aeterna-lucis-280572",
+  "igdbId": 280572,
+  "name": "Aeterna Lucis",
+  "cover": {
+   "imageId": "co9i7h",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9i7h.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2ong",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2ong.jpg"
+  },
+  "ps5Release": "2026-12-03",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "aeterna-lucis-280572@1.26.0",
+   "gameId": "aeterna-lucis-280572",
+   "displayName": "Patch 1.26.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-04T12:15:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thank you to everyone who has played and sent us reports since launch! This first patch fixes the issues you've reported most, and adds one new option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New option",
+     "items": [
+      {
+       "text": "Stick Deadzone (Options › Accessibility): if your controller's sticks have drifted, raise this setting to stop the Queen or the menus from moving on their own. It goes from 0 to 90% and defaults to 15%. \"Restore defaults\" resets it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "PC: Your resolution and fullscreen settings are now remembered between sessions. Before, the game went back to your monitor's native resolution every time it started. After updating, choose your settings once more and they'll stay.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Light Dash: A slightly drifting stick no longer sends the Light Dash diagonally when you didn't aim it that way. The D-pad now takes priority over the stick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hunter's Journal: The Turquoise Slippery Koctileon was listed under the Sands by mistake. It now appears in the Vaelyss Jungle section, where it actually lives. You won't lose any progress: the kills you've already recorded carry over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Paraguamoya quest: We've added more hints to help you along this quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "PC: After Alt-Tabbing out of the game, the pause menu no longer scrolls through its options on its own.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PC, Switch Pro Controller:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Select button now opens the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Switching to another window no longer leaves the sticks stuck at full tilt, which made the Queen walk by herself and the menus scroll on their own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Please keep the reports coming. They really help!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 7,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Paraguamoya quest: We've added more hints to help you along this quest",
+   "keyChanges": [
+    "Paraguamoya quest: We've added more hints to help you along this quest",
+    "PC, Switch Pro Controller",
+    "The Select button now opens the map"
+   ],
+   "sourceIds": [
+    "steam-2710920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2710920/view/1851095567577763"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-04T12:15:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2710920",
+      "checkedAt": "2026-12-04T17:58:52.684Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-04T12:15:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2710920",
+      "checkedAt": "2026-12-04T17:58:52.684Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-04T12:15:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-04T17:58:52.684Z"
+  },
+  {
+   "id": "aeterna-lucis-280572@patch-2026-10-20",
+   "gameId": "aeterna-lucis-280572",
+   "displayName": "Aeterna Lucis Demo: first patch is live, shaped by your feedback",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-20T15:13:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thank you so much for all the feedback since the demo launched! We've been reading every comment on Steam, Discord, Reddit and social media, and the first patch is already live.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "You can now remap Interact in the Controls menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The mouse cursor hides again when you play with a controller and comes back when you move the mouse",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fast travel is no longer possible during combat, and the Queen can't be hurt while travelling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Queen no longer slides when she runs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lines you can skip now wait for your button press instead of moving on by themselves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New \"Menu Brightness\" setting under Graphics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed Light Dash remapped controls not applying properly when inside the light",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Queen falling from a platform after dying to a trap while holding down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abilities menu localizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Keep it coming! Every message helps us make Aeterna Lucis our purest metroidvania yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See you in the Tower of Light!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "You can now remap Interact in the Controls menu",
+     "Fast travel is no longer possible during combat, and the Queen can't be hurt while travelling",
+     "The Queen no longer slides when she runs"
+    ]
+   },
+   "headline": "You can now remap Interact in the Controls menu",
+   "keyChanges": [
+    "You can now remap Interact in the Controls menu",
+    "Fast travel is no longer possible during combat, and the Queen can't be hurt while travelling",
+    "The Queen no longer slides when she runs"
+   ],
+   "sourceIds": [
+    "steam-2710920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2710920/view/1846651706695673"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T15:13:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-2710920",
+      "checkedAt": "2026-12-03T00:23:51.555Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T00:23:51.556Z"
+  }
+ ],
+ "issues": []
+}

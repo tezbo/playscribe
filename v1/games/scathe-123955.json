@@ -1,0 +1,1348 @@
+{
+ "game": {
+  "id": "scathe-123955",
+  "igdbId": 123955,
+  "name": "Scathe",
+  "cover": {
+   "imageId": "co4hye",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4hye.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arob9",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arob9.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "scathe-123955@2.0",
+   "gameId": "scathe-123955",
+   "displayName": "Update 2.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-05-30T14:55:11.000Z",
+   "notes": [
+    {
+     "title": "Want to fully customize your holiday in Hell? 🔥",
+     "items": [
+      {
+       "text": "Now you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside our current “Escape the Maze” mode, we’ve added two new gameplay modes for those of you who want a dash more (or a dash less) carnage in their infernal soup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Speedrun Mode",
+     "items": [
+      {
+       "text": "For those of you who yearn to dash and tear your way through demons at a record pace, we’ve added a Speedrun Mode. Unleash your inner run-and-gunslinger and take on each of the Guardians in their own gauntlet. Challenge your friends or even the entire Scathe Discord community to speedrun competitions. Do you have what it takes to set a new record time?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Arcade Mode",
+     "items": [
+      {
+       "text": "If you’re looking for a more zen experience as you battle your way through the legions of the damned, we’ve added an Arcade Mode, a stripped back version of Scathe where all you need to do is focus on killing as many enemies as possible to pump up your score. Keep your trigger finger itchy and your legs moving to snag that top score!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scathe now features even more modifiers, so you can totally customize your experience:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon of Choice - You can now start your game with every weapon and every spell available thanks to our All Weapons modifier. Cut out the search time and blast IN to your enemies with a full arsenal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can’t Touch Me - Enjoy feeling untouchable with the Invincibility modifier. Now you can slice your way through demons without fear!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Demonize with Demon Eyes - Tear through your enemies like paper with the Constant Demon Mode modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Live Fast, Die Never - You can forget about checkpoints and collecting extra lives with the Infinite Lives modifier. Toggle this on and you’ll just respawn wherever you were when you died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The More, the Murderier - Select the Demon Overload modifier and get ready for the challenge of your (probably quite short) life. Think of it as Scathe: Now With MORE Demons!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PandAMMOnium - Forget about ammo pickups and shoot to your heart’s content with the Infinite Ammo modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We’ve also made a few quality of life improvements, such as",
+     "items": [
+      {
+       "text": "Dash killing demons will now provide a small health gain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Hell Hammer will now vent off a little bit of steam after every clip to provide a break in firing (and give it a much needed break).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Brand new firing audio for the Hell Hammer - bringing more boom to the room!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Head bob now defaults to zero for a more retro feel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Landing a headshot will now provide you with some extra ammo as a well-earned reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "AI spawn rates and timeouts have been improved in barrier sections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fleshies and other ball-type enemies now drop ammo on death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Collision has been removed on multiple props in zones for a smoother movement experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A bridge has been added to Oxide’s zone to help prevent players from falling into lava.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "And squashed a few more bugs",
+     "items": [
+      {
+       "text": "Swarm AI no longer stops moving if only one section of it remains.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Huge improvements to AI spawning so they don’t spawn too close. This excludes arenas and barrier sections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Toned down the joypad vibration when fighting the enemy Sledge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple areas where AI could become stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Misaligned walls in three zones have been correctly aligned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bridges that would fail to descend correctly when all Demons were eliminated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the joypad prompt would remain static on the screen after losing your last life and disconnecting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Jitters should no longer submerge into the ground in a specific zone after spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you once again to all of the community members who submitted bug reports and we hope you enjoy the shiny new Enforcer Edition of Scathe 🤘",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 9,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0,
+    "topNew": [
+     "Dash killing demons will now provide a small health gain.",
+     "Brand new firing audio for the Hell Hammer - bringing more boom to the room!",
+     "Head bob now defaults to zero for a more retro feel."
+    ]
+   },
+   "headline": "Dash killing demons will now provide a small health gain",
+   "keyChanges": [
+    "Dash killing demons will now provide a small health gain",
+    "Brand new firing audio for the Hell Hammer - bringing more boom to the room!",
+    "Head bob now defaults to zero for a more retro feel"
+   ],
+   "sourceIds": [
+    "steam-1154830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1154830/view/5151600576606531723"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-05-30T14:55:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:11.002Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-05-30T14:55:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:11.003Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-05-30T14:55:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:11.003Z"
+  },
+  {
+   "id": "scathe-123955@2",
+   "gameId": "scathe-123955",
+   "displayName": "Patch 2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-06T14:14:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’re heading back into the fiery depths of the underworld with our second patch for Scathe 🐛",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First of all, we’ve added some major new functionality to improve performance and help make your journey through the infernal labyrinth that much easier!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Alongside FSR 2.1 and DLSS, Scathe now supports Intel XeSS 🔥",
+     "items": [
+      {
+       "text": "Whether you’re using an Intel GPU or not, this new technology will upscale performance without sacrificing image quality, so you can enjoy the underworld at high speed and in high resolution 😈",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We’ve also included a few quality of life changes based on community feedback:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Take Control - Lots of added controller support, so you never have to put that controller down again!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Hit Me With Your Best Shot - Hit point markers have been set in better locations above/around enemies for improved visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Slide to the Left - Sliders in the gameplay settings are now smooth.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Look at Me! - Visual highlights have now been added for any unread items in the gameplay menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Cutting Back - Cutscene files sizes have been reduced to improve performance on less powerful PCs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "And here is a list of the minor bugs that we’ve resolved",
+     "items": [
+      {
+       "text": "The Warlock not saving into the Wiki after being discovered;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The ‘Open the Map’ objective completing when you go into the pause menu instead;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Total Time not increasing when you exit a zone after you’ve passed the 10-hour mark;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various Windows Key combos that have now been disabled due to them causing issues;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The controller sometimes being unable to reconnect after disconnecting;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game freezing sometimes after changing controller bindings;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Issues caused by repeatedly pressing the F11 key;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused when players press the key on the Keybinding or Filters menu when it persists on screen after a zone transition;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Inability to navigate through the main menu options after clicking the ‘OK’ button displayed in the ‘Lost Connection to Host’ pop-up;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused by holding the key and clicking on ‘Settings’ during gameplay;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The host getting stuck on a black screen after initiating Fast Travel and then repeatedly pressing the key to try and cancel it;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Significant pauses between each piece of dialogue in the intro cutscene;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A noninteractive black screen occasionally displaying for 10-15 seconds when starting a new game;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game crashing after repeatedly pressing the ‘Reset’ button in the ‘Revert Changes’ warning pop-up;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The end sequence prompts failing to disappear after bringing up the map between the cutscene and start of gameplay;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused by repeatedly pressing the key when the ending prompts are displayed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The map option still being accessible during the intro and ending cutscenes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The incorrect zone map being displayed during the final cutscene;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A map from a different save slot sometimes being displayed when accessing the map during the intro cutscene;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The enemy Shock Sledge climbing onto and covering the Demon Mode pickup;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The placeholder text ‘Notify Headline’ being displayed when encountering a Demon Mode pickup;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players being able to fast-travel during combat against the Guardians, Minibosses, and in Arena zones;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Hellstone icon appearing greyed out in the World Map;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The misspelling of the word ‘Attacks’ in the ‘Dash’ Wiki;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The ‘Summon’ Dark Magic spell being incorrectly listed as being named ‘Friendly’;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The eyes UI during the Chaos bossfight not updating properly during gameplay;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused by repeatedly pressing the and: keys;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The World Map disappearing after navigating to it from Nature zones;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game occasionally crashing when clients in a multiplayer game brought up the Pause Menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A black screen appearing after repeatedly pressing the key while fast travelling from the entrance zone;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Menu options greying out after double tapping the key during the exit warning pop-up;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused by double tapping the key during the exit warning pop-up;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chains disappearing from the Mini-Boss zones of the World Map after the Mini-Boss has been defeated;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The ‘Revert Changes’ pop-up remaining on the screen while navigating through the options using a keyboard;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Players being unable to navigate the sub-menus of settings with a controller in the Pause Menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players being unable to access the ‘Back’ and ‘Revert’ options in the key binding menu using a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The game not taking any inputs after adjusting the Master Volume in the main menu using a joystick on a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused by attempting to return to gameplay and selecting any setting/sub-setting option at the same time on a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Loss of focus after using the Fast Travel pop-up and then cancelling it using a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The World Map briefly popping up before reverting to the Zone Map when the map is selected;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A soft lock caused by repeatedly pressing the key when the ending prompts are displayed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players being unable to select the zone using the controller or the keyboard in the World Map when a controller is plugged in;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Incorrect Zone IDs being displayed for the ‘Beat the Time’ objective in the Zone next to the Oxide boss fight;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unexplored zones being unlocked automatically in the World Map after using Fast Travel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you once again to all of the community members who submitted bug reports and provided suggestions for this patch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "With all of those pesky bugs out of the way, you’re now free to keep on slaying 🤘",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 42,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "The Warlock not saving into the Wiki after being discovered",
+   "keyChanges": [
+    "The Warlock not saving into the Wiki after being discovered",
+    "The ‘Open the Map’ objective completing when you go into the pause menu instead",
+    "The Total Time not increasing when you exit a zone after you’ve passed the 10-hour mark"
+   ],
+   "sourceIds": [
+    "steam-1154830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1154830/view/5035620387691617639"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-06T14:14:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:11.001Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-06T14:14:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:11.001Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-01-06T14:14:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:11.001Z"
+  },
+  {
+   "id": "scathe-123955@1.0",
+   "gameId": "scathe-123955",
+   "displayName": "Update 1.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-30T15:38:03.000Z",
+   "notes": [
+    {
+     "title": "We’re excited to announce that our first free update has gone live 🔴",
+     "items": [
+      {
+       "text": "All of the quality of life changes we’ve made in this update were based on this community feedback, so we couldn’t have done it without you 🤘",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Below, you’ll find our guide to all of the changes we’ve made to the game, along with a list of bugs that we’ve squashed along the way 🐛",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updated Maps",
+     "items": [
+      {
+       "text": "Want to know what gore-splattered secrets and explosive weapons await you in the infernal labyrinth?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve updated our map system so that zones containing Dark Magic spells, new weapons, and bosses will be signposted on the World Map using new icons 🌎",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zones you’ve already visited will contain information about how many runes you’ve collected, what weapon you picked up there, what spell you picked up there, and your overall percentage completion for that zone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also added a zone map, so you can see clearly where you are in each zone, how many possible exits there are, and how you’ll need to navigate through the zone if you want to reach one of them 🗺️",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fast Travel",
+     "items": [
+      {
+       "text": "We want you to have the smoothest possible trip through Hell, so we’ve added fast travel to Scathe 🏃",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This means you won’t have to backtrack through zones if you need to pick up runes, find spells, or simply enjoy a blood-splattered romp through a zone you particularly enjoy 🩸",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All you need to do is click on a zone you’ve already visited and it will give you the option to fast travel there. If the zone has multiple entrances/exits, you’ll be placed at the entrance where you originally entered the zone, so you can replay your past glory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Objectives System",
+     "items": [
+      {
+       "text": "Every zone now comes with a banner that contains a list of objectives, which will help guide you on your journey through the fiery depths of the underworld 🔥",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These objectives will encourage you to find a certain number of runes in each zone, point you in the direction of exits that lead to weapons/spells/bosses, and much more. As you accomplish each objective, it will be marked off of the checklist, for that extra sense of demonic achievement!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you want a real challenge, there is also a speedrun time set for each zone, so get those running shoes on 💨",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improved Tutorial System",
+     "items": [
+      {
+       "text": "We’ve fleshed out our tutorial system to include more in-depth information on how to use new weapons, Dark Magic spells, and Demon Mode 🔮",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much like the Demon Compendium, you can access this information at any time in the main menu, so all of that demon-slaying knowledge is at your fingertips!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prompts for the face wipe and dash will now no longer be in the sidebar like the tutorials, but will instead be a stronger prompt in the middle of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "To finish, here are a few of the minor bugs that have also been fixed",
+     "items": [
+      {
+       "text": "Voiceovers and subtitles going missing during gameplay;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The host and client both being able to drop out of the world in a certain special door within Zone 34;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The host and client being able to escape the world yet again through the Guardian Doors for Scourge and Chaos;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The achievements “Such Sin” and “Scathe Too” not triggering properly when completed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Game occasionally crashing for one or multiple clients during co-op games after all lives were lost;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Too many Scuttlers spawning during the fight with Scourge, causing FPS drops;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Walls in Zone 28 appearing to be misaligned with the floor;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A pillar in Zone 47 appearing to be misaligned with the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Got any more ideas or feedback you’d like to suggest for our future updates?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 9,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Every zone now comes with a banner that contains a list of objectives, which will help guide you on…",
+   "keyChanges": [
+    "Every zone now comes with a banner that contains a list of objectives, which will help guide you on your journey through the fiery depths…",
+    "If you want a real challenge, there is also a speedrun time set for each zone, so get those running shoes on 💨",
+    "Voiceovers and subtitles going missing during gameplay"
+   ],
+   "sourceIds": [
+    "steam-1154830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1154830/view/4588629064114622759"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-30T15:38:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:10.997Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-30T15:38:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:10.998Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-30T15:38:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.998Z"
+  },
+  {
+   "id": "scathe-123955@1",
+   "gameId": "scathe-123955",
+   "displayName": "Patch 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-13T16:22:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’ve made a few quality of life changes to Scathe to make your journey through the underworld that much smoother 🔥",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also noticed there were a few extra bugs in the infernal labyrinth than we had initially planned, so we’ve gone around with our handy fly swatter (and a flamethrower, for back-up) to squash all of those unwanted bugs 🐛",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you so much to all of the community members who submitted bug reports. We wouldn’t have been able to do it without you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "---------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First of all, we’ve included some quality of life changes in this new build based on community feedback:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Big Boss - The health of all bosses has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s Ball or Nothing - The health of all ball-type enemies (Fleshies, Swampies, Pinballs, Industriballs, and Invisiballs) has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fly, My Pretties! - Demon squishy bits travel further and look better when performing a dash kill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ammo Let You Finish - The number of ammo pick-ups in each zone has been increased and the amount of ammo each weapon can hold has been increased!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon of Choice - You will no longer encounter ammo pick-ups for weapons you haven’t discovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reap What You Sow - An updated model for the Reaper demon has been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Divine Interrupter - The voiceover from the Divine Creator and Sacrilegious can now be enabled/disabled in the Audio Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stop, Hell Hammer Time - The total game time stat has now been added to the pause menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Filter Friendly - All filters will now be unlocked for new users.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "---------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Secondly, here are the bugs that have been squished in our first patch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon Wheel of Misfortune - The bug with the client’s weapon wheel during co-op games has been fixed, so your friends (and fellow enforcers) can rest easy knowing they can now switch between their weapons with impunity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hokus Bogus - Clients were sometimes unable to use spells during co-op games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Music to Our Ears - The bug where the music would stop after various pick-ups or when the Demon Mode spell was used has been resolved, so you can rock out without fear of losing your demon-slaying groove.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Divine Resolution - Scathe now supports ultrawide resolution! We’ve added the new resolution to the menu settings.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Limitless - The Health and Magic Bar would reset after transitioning to new or previous zones during co-op games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Get the Boot - Client’s ID would sometimes fail to update instantly after kicking a player out from a co-op game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Where’s that Warlock - The Warlock mini-boss would sometimes get stuck too high up in the zone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "My Eyes! - The excessive brightness of the lava has been toned down on low graphical settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quoth the Raven - The Raven (Magic Gun) would sometimes disappear after the player lost a life.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "---------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And last but not least, here are a few other minor bugs that have also been resolved:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The incorrect number of lives being displayed for clients during co-op games;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The incorrect amount of ammo being displayed for clients during co-op games;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Magic Bar failing to deplete for the client when using the Raven;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The hanging corpses in the environment showing metal impacts when shot instead of fleshy impacts;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Magic Ring sometimes failing to appear for the client after they rejoined an ongoing co-op session;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game reverting back to the Raven instead of the Magic Ring after transitioning between zones;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Magic Bar continuing to deplete after casting the Freeze spell and while the spell was still active;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sledge and Shock Sledge enemies disappearing completely after a player loses a life;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Razorback enemies becoming stuck after an arena had been cleared;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overlapping text in the name and demon information box for the Grenadier Reaper enemy;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The inconsistency in the Ripper weapon pick-up animation if the player is holding the Raven;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players sometimes taking damage after walking over the corpses of Winnowers during the mini-boss fight;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Demons being able to walk through a barrier in Zone 11;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The “Checking Privileges” pop-up lacking functionality with keyboard and controller;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The secret door in Zone 42 not closing properly after being triggered;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shadow Demons have now been moved so they spawn in more appropriate locations/zones;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Prism enemies now only spawn one at a time, since we discovered they lack collision with one another;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extra spawns from Zone 7 have been removed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The difficulty of Zone 24 has been scaled down to match other zones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "---------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now that we’ve dispatched all of those pesky bugs, we’ll be focusing all of our attention on our upcoming update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve been taking on all of your awesome community feedback and have compiled a list of more quality of life changes we will implement into Scathe based on your feedback. We’ll be releasing an announcement shortly with more details on what will be included in that first update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For now, keep on slaying 🤘",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 48,
+    "ps5": 0
+   },
+   "headline": "The Big Boss - The health of all bosses has been reduced",
+   "keyChanges": [
+    "The Big Boss - The health of all bosses has been reduced",
+    "Fly, My Pretties! - Demon squishy bits travel further and look better when performing a dash kill",
+    "Weapon of Choice - You will no longer encounter ammo pick-ups for weapons you haven’t discovered"
+   ],
+   "sourceIds": [
+    "steam-1154830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1154830/view/4606641560267109470"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-13T16:22:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:10.996Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-13T16:22:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1154830",
+      "checkedAt": "2026-12-02T16:25:10.996Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-13T16:22:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.996Z"
+  }
+ ],
+ "issues": []
+}

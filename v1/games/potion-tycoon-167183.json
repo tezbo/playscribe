@@ -1,0 +1,3054 @@
+{
+ "game": {
+  "id": "potion-tycoon-167183",
+  "igdbId": 167183,
+  "name": "Potion Tycoon",
+  "cover": {
+   "imageId": "co4036",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4036.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar142o",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar142o.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "potion-tycoon-167183@hotfix-2024-10-25",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Another Hotfix-Potion has been brewed",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-25T09:54:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We finished another hotfix, please find the patch notes below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team Snowhound and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changelog v1.0.10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New",
+     "items": [
+      {
+       "text": "Potions can now be renamed by clicking on the potion name in Ledger/Products.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changed customer behaviour: previously, customers would not appear if no cash registers were reachable. Now they will walk up to the house and show an appropriate notification (thought bubble) before walking away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a note to the Sales Booth’s description clarifying that it is not intended as a replacement for Cash Registers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a potential Pause/Resume problem if a tutorial module was triggered right before the daily report.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the price of Raven Aviary accidentally being set to 0. It is now 50c.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Hag’s VIP request not accepting delivery of a potion with Toxic and Sweet tags (as requested) with a 100% success chance. Also exposed the grade requirement for the request.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some game performance improvements when fast forwarding is on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some fixes for more consistent Pause/Resume behaviour after a modal dialog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few text errors in some languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed worker names not appearing in some notifications after loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where hover-ons would stop working after entering the in-game pause menu while a worker pop-up was active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Potions can now be renamed by clicking on the potion name in Ledger/Products",
+   "keyChanges": [
+    "Potions can now be renamed by clicking on the potion name in Ledger/Products",
+    "Added a note to the Sales Booth’s description clarifying that it is not intended as a replacement for Cash Registers",
+    "Some game performance improvements when fast forwarding is on"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/6212245217911850958"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-25T09:54:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.657Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-25T09:54:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.657Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-25T09:54:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.657Z"
+  },
+  {
+   "id": "potion-tycoon-167183@1.0.9",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Hotfix 1.0.9",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-16T13:16:23.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Fixed issue where deleting a product would not reliably clean up obsolete mixtures from",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "inventories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where Ogres could roam out of screen bounds in the Mountain 2 area. They",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "now also come a bit closer to the house for better visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the ESC key not working correctly with the Load Recipe menu in the Alchemy view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing tooltip background in the Accept button in the Construction view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Ledger/Workers page not always updating correctly immediately after hiring a new worker and switching the page.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the storage target dialog not working correctly in some situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potential fix for research not starting when selecting an item in the Research view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Arcane Font not giving the intended workload reduction bonus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sales actions not finishing properly in some languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with the Repeat toggle in cooker and ingredient processor production order lists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed issue where deleting a product would not reliably clean up obsolete mixtures from",
+   "keyChanges": [
+    "Fixed issue where deleting a product would not reliably clean up obsolete mixtures from",
+    "Fixed issue where Ogres could roam out of screen bounds in the Mountain 2 area. They",
+    "Fixed the ESC key not working correctly with the Load Recipe menu in the Alchemy view"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/6212244583172239393"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-16T13:16:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.656Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-16T13:16:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.656Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-16T13:16:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.656Z"
+  },
+  {
+   "id": "potion-tycoon-167183@hotfix-2024-10-10",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Brewing another Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-10T07:58:28.000Z",
+   "notes": [
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Fixed an issue where the tutorial shop cabinet could not be restocked with the starting potion after ending the tutorial without first changing the cabinet selection (for example, to 'None' and then back to the pre-made potion product).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/6931694080290653072"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-10T07:58:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.655Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-10T07:58:28.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.655Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-10T07:58:28.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.655Z"
+  },
+  {
+   "id": "potion-tycoon-167183@hotfix-2024-10-07",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "A Hotfix-Potion has been brewed",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-07T16:00:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you all for your honest and helpful feedback, which helped us with this first hotfix. It addresses an issue with the Workers page in the Ledger where repeated skill filter toggles spammed unintended text entries on top of the worker list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please let us apologize for any inconvenience, and while our testing pre-launch apparently fell short, we'll continue the bugfixing to further improve the experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team Snowhound and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Team Snowhound and Daedalic Entertainment",
+   "keyChanges": [
+    "Team Snowhound and Daedalic Entertainment"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/6350729003509206332"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-07T16:00:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.654Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-07T16:00:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.654Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-07T16:00:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.654Z"
+  },
+  {
+   "id": "potion-tycoon-167183@post-2024-02-09",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Another quick round of fixes!",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-02-09T11:32:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, potion magnates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks to your unabating support, we've extracted and rectified some more unpleasant impurities from the Potion Tycoon concoction. All for the sake of your finest and purest enjoyment!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed launch marketing campaigns not reporting the results.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Trivial potion tag being treated as positive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some trend tags getting duplicated when updating a product.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a safety check for the unlikely case where launch marketing reviewers didn't find anything meaningful to say.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Fixed launch marketing campaigns not reporting the results",
+   "keyChanges": [
+    "Fixed launch marketing campaigns not reporting the results",
+    "Fixed the Trivial potion tag being treated as positive",
+    "Fixed some trend tags getting duplicated when updating a product"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5589599109268611460"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-02-09T11:32:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.652Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-02-09T11:32:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.652Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-02-09T11:32:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.652Z"
+  },
+  {
+   "id": "potion-tycoon-167183@hotfix-2024-01-25",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "A hotfix is out for the latest update!",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-25T15:34:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, potion magnates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "How’s your cult building going? We do hope you’ve been having fun with it and actually found more ways to enjoy Potion Tycoon after the release of the Cult Following content update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What we also know, however, is that alongside new cult followers the last update has infested your potion realm with more annoying problems to frown at and frustrate about. Some of those might have easily ruined a great deal of fun for many of you since last week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We apologize for that and hasten to make amends for the damage it might have done, by rolling out a quick hotfix addressing all those new issues. Building a cult following is never a walk in the park, be it inside a video game or in game development, - we can fully acknowledge that. But however thorny is the path, we still believe it’s all worth it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where graphics were not loading properly when the Graphics Theme setting was modified while the game language was other than English.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where workers would not receive construction/production task orders during tutorial after the house scene was improperly loaded (see previous issue), leading to a tutorial softlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing localizations in Ledger/Revenues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Tycoon milestone/goal not handing out the monetary and tycoon point rewards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where previously selected product launch marketing options would remain active in another game (new or loaded) where they were not yet unlocked, resulting in impossibility to finish a product’s design.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some missing translations and changes to a number of dialogue cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ingredient filter toggles were not functioning in the Alchemy View after having previously exited the view while the ingredient processing selection menu had been active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where no ingredients or filter toggles would be displayed in the Ingredient Book in the Alchemy View after loading a game where no ingredients compatible with the previously selected filters were available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the taste scale tooltip in the Alchemy View getting stuck when pressing ESC to exit the view while hovering over a taste tag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a misleading visual cue from the production setup part of the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced tutorial dimmers’ duration. (Note that this might aggravate potential ‘stuckness’ issues when trying to rush through the tutorial!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where no workers would be available for hire after loading a game and then directly starting a new game without opening the Ledger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed missing localizations in Ledger/Revenues",
+   "keyChanges": [
+    "Fixed missing localizations in Ledger/Revenues",
+    "Fixed the Tycoon milestone/goal not handing out the monetary and tycoon point rewards",
+    "Added some missing translations and changes to a number of dialogue cases"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5519792046248663928"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-25T15:34:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.651Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-25T15:34:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.652Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-01-25T15:34:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.652Z"
+  },
+  {
+   "id": "potion-tycoon-167183@major-2023-12-13",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Dawn ‘til Dusk: light up your busy life with bash and sunshine in this update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-13T17:09:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, potion magnates! Or should we rather say, good day!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For a good few of us winter is already in full swing, with its short sunless days and long dark nights. Depressing, eh? But then we thought - wait, there’s one little thing we can do! There wouldn’t be a better moment to finally dispel the everlasting darkness that has reigned in the world of Potion Tycoon since the dawn of time. So welcome our brand-new feature, the day-night cycle, and let your potion house bask in the warm sunlight before plunging again in the soothing dusk!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Illuminating, isn’t it?! But if you want more ways to light up your tycoon’s daily life ahead of the upcoming holiday season, we do have some. Take pleasure in hosting social get-together events for each faction every few weeks, behold festivities and mingle with visitors. Enjoy the party time! Along with extra profit and special rewards :-)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Last but not least, we’ve thrown into the mix a wealth of improvements to customers’ and workers’ communication and behavior, and added a new Gardener skill to handle ingredient cultivation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We truly hope that both the new content and the updated mechanics will come to your liking (and maybe warrant another playthrough?). In any case, we look forward to hearing your feedback and impressions from the Dawn ‘Till Dusk update shortly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update Title: Dawn ‘Till Dusk",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Headliner Content",
+     "items": [
+      {
+       "text": "Day-night cycle: [] Visual day and night time depiction: [] Daily over-the-clock customer variations and fluctuations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Faction-specific events: [] One day long faction-based random events that offer unique requests and opportunities: [] Extra visual flavor e.g. in the form of partying customers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Customer update: [] Expanded customer wants’ hierarchy: [] Rebalanced customer budgets and action points: [] Enhanced customer communication system (e.g. improved animations and icons)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crew update: [] Worker mood system overhaul: [] New Gardener worker specialization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New",
+     "items": [
+      {
+       "text": "Added a day/night cycle that affects the scenery and customer spawning: [] customers frequent the shop during the day;: [] background graphics reflect the time of the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Introduced new party events for each faction: [] every 7 days (starting from day 14) one of the factions has a one day long party event with greatly increased customer flow;: [] new requests are offered during the events;: [] each event has a main request the player can fulfill to get special rewards (increased customer base size or wealth).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Overhauled/expanded customer wants: [] overhauled potion demand system: High Demand, In Demand and Low Demand attributes can now change over time;: [] each customer now has a profile based on whether they prefer bulk, regular or premium potions;: [] added a new sub-page under Ledger/Factions for a better overview of customer profiles and current potion demand tiers. Note: customer segments can be wrong in existing saves until some new customers are spawned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved customer communication: [] customer pop-ups now more accurately indicate which potion type/category the customer is interested in;: [] potion recipes now have new individual icons displayed next to the category icon to match the icons used by customers;: [] added new customer reactions and updated some existing ones to better indicate customers’ momentary decisions and reasons behind them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new marketing actions to affect the bulk/regular/premium customer distribution, and to improve the demand for a specific potion type.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Overhauled worker mood system: [] worker mood is now calculated hourly based on active modifiers;: [] added a visual mood scale to help read each worker’s mood at a glance;: [] workers get benefits (speed, stamina, experience gain) for good mood and suffer penalties for bad mood;: [] all viable mood-related perks have been updated in compliance with the new system and give an hourly modifier;: [] Tranquil trait now decreases mood change by 50% and Temperamental trait (previously Cry Baby) amplifies mood change by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Introduced a new Gardening skill for workers (with some new perks), which is required to operate cultivation equipment. (Note: workers in existing saves will have 0 points in Gardening).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated worker filtering in the Ledger/Workers page: workers now get sorted based on their primary and secondary skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Updated customer influx modifiers for random events. Now there should be fewer customers during invasions and more customers during manias.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the last day of an ongoing event, the event summary now shows the remaining hours instead of a vague \"another 1 day\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a few additional customer reactions and tuned the existing ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added information about customer wishes to the daily report (e.g. \"didn't enter the shop because they didn't have Mana Potion\").",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Faction event main day start announcement newspapers are now forced open when they trigger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the day/night and event tinting slightly: days are brighter, toned down some oversaturated event tints. Adjusted day/night lighting for the city lights in the background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Angry/Happy walking animations for workers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added missing Gardener and Greaser perks (Zen/Forager, Hauler/SpeedBottler/Tag).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the \"Room rating requirement\" line in the promotion screen to \"Seniority mood modifier\" and changed it to also show the correct mood per hour penalty. Also shown in the current mood per hour breakdown as \"Seniority\" instead of \"Experienced\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a mood resistance parameter (\"Mood Equilibrium\") to make the mood extremes harder to reach.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a \"wants a promotion\" mood penalty for workers who have been eligible for promotion for some time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed customers not immediately looking for the first potions at the start of a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed customers sometimes using the wrong walk animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the missing handling for the \"Hyped\" potion tag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Widened worker popups slightly to avoid text overlap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Main Menu bugging out when rapidly clicking the New Game button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Monster Repellent variant not getting correctly set up in the generic Witch request.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed generic Witch request not actually triggering in the Grand Assembly faction event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed category icons for potions not showing up in VIP request details and added potion icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed wrong tooltip placement in the Alchemy view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed scroll bars in potion picker panels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed launch marketing to apply a Hyped tag instead of Hot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Greasers being spawned with Gardener perks and Gardeners being spawned with Greaser perks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated branding action texts to match their intended effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed text layout and localization issues in Ledger/Factions/Customers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sort potions by demand in Ledger/Factions/Customers, also show Hot potions for all factions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some customer speech bubble icons spilling over the bubbles’ edges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added potion type icons in the potion selection dialogue for VIP request delivery UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added potion type icons to the \"looking for\" text in customer pop-ups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple Ledger/Workers errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixes towards potential potency text animation problems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed event request variables getting randomized every time you chose the \"Let Me Think\" option and then reopened the request dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed occasional render errors in small bottle graphics after loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Construction Menu tab buttons losing their active state after picking an item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the starting worker not having the correct default uniform for their profession.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Alchemy toggle not being disabled in the Construction mode (as switching to Alchemy while in Construction could cause problems).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with tutorial goals sometimes getting displayed within unrelated barks after starting a new playthrough from an active tutorial session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 18,
+    "fixed": 26,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Crew update: [] Worker mood system overhaul: [] New Gardener worker specialization",
+   "keyChanges": [
+    "Crew update: [] Worker mood system overhaul: [] New Gardener worker specialization",
+    "Added a few additional customer reactions and tuned the existing ones",
+    "Added Angry/Happy walking animations for workers"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5397065151386589905"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-13T17:09:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.649Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-13T17:09:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.650Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-12-13T17:09:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.650Z"
+  },
+  {
+   "id": "potion-tycoon-167183@post-2023-09-20",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Small loca fixes",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-09-20T14:20:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everybody,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "we just release a tiny small hotfix that addresses some localization issues for the new content in the following languages:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "French",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spanish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy tycooning!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Team Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Team Snowhound Games and Daedalic Entertainment",
+   "keyChanges": [
+    "Team Snowhound Games and Daedalic Entertainment"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5219165352620270119"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-20T14:20:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.648Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-20T14:20:46.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.648Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-20T14:20:46.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.648Z"
+  },
+  {
+   "id": "potion-tycoon-167183@major-2023-09-13",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Brick & Mortar: the next major content update for Potion Tycoon is here!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-09-13T15:52:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Potion Magnates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As we are approaching our 6-month anniversary in Steam Early Access, we can’t help but look back at our humble beginnings and admit that during this time Potion Tycoon has already shaped into a much better game - thanks to your active contribution above all else!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve kept listening to what you had to say all along and tried to address your most urgent needs and common desires at the earliest opportunity as well as prioritize your demands over our own plans whenever possible. Our third big EA update, “Brick & Mortar”, is no exception to this formula as it brings a bulk of vital changes to the game feature that has received by far the highest number of improvement requests from you - construction!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With “Brick & Mortar” you can finally build wider rooms and move entire premises around your potion house while enjoying multiple other UI/UX improvements throughout construction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But wait, there’s more! We introduced a brand-new location to start your potion business at. Not only does it offer a diverse scenery to behold, but also provides for more spacious house layouts for those who crave ample construction space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lastly, we’ve thrown in a medley of fixes and quality-of-life improvements to top it all off. Please see the full changelog below for further details and let us know how you liked the “Brick & Mortar” update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do be sure to check back and share your feedback after each forthcoming game update as our Early Access journey goes on. We are still as enthusiastic as ever and keep working hard to make Potion Tycoon the best game it can be for old and new fans of tycoon games alike.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "_____",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Construction",
+     "items": [
+      {
+       "text": "Added a new construction site/location: Floodlands (available as a New Game starting location option).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Existing rooms can now be moved in Construction mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rooms can be stretched much wider in Construction mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gaps between rooms are allowed on ground level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated room coloring in Construction mode to only apply to new or changed rooms (also fixes inconsistency when starting construction).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rooms can now be resized up to 29 tiles wide by default, and 47 tiles after unlocking the Advanced Construction research upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made Bottler, Kettle, Mortar, Cultivation Box and Advanced Research Lab 1 tile shorter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Improved the odds of receiving middle range reviews for potions (2-4 stars).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The fame boost from potion reviews now only affects the factions interested in the respective potion category. So a 2+ star review sorcery potion launch will increase fame with Witches and Wizards only.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Higher tier VIPs' endorsement now gives a bigger boost to the launch marketing campaign’s success chance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Launch marketing campaign’s success is made progressively more difficult to achieve at later game stages (as currently it’s too easy to get 4- and 5-star reviews during late game).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Disaster events: skeletons and ghosts can now be temporarily knocked out by throwing a rock at them if you don't have a suitable potion to permanently banish them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI: Improved the New Game options dialog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Room rating now gains a bonus for small rooms, and a penalty for large rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items no longer compatible with the pallet’s modified storage settings are now automatically moved to other pallets (if possible).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Complete overhaul of the Chinese localizations for better quality and consistency (both Traditional and Simplified). This is a still ongoing process which will cover the next updates and fixes, but the first changes should be noticeable already.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Added UI sounds to the New Game dialog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some missing panel opening/closing and button press UI sounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added background ambience sound effects to outdoor environments at both starting game locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Multiple audio mix tunings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed crash when a pallet was removed prior to pasting that pallet's previously copied settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Candelabras not showing a tooltip on hover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Candelabras (intended to be placed on the floor) cannot be hung on the wall anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Construction: Artifacts menu does not reopen when no more artifacts are left in the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Alchemy Authority goal’s requirement text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing Neutral price tag translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed duplicate faction rank-up letters if the previous letter was not opened.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some room contents and their bonuses getting duplicated if the item was built in one room and moved into another room in the same construction session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Room contents are no longer rebuilt if they are moved and then moved back to their original position during construction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Grotto rooms can no longer be placed or resized so that their ceiling is above ground level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Construction: made existing items’ overlays hidden when moving or placing content, to prevent unintended clicks on remove buttons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed resized rooms being rebuilt even if their original size was restored during the same construction session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed wall overhangs being drawn in spots where they shouldn't.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleaned up remnants from a previous duplicate room content entry bug, which could have caused a crash in some situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added loading spinner icon when starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed error messages when starting and then canceling construction while previous room content construction work was still going on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed hireable workers getting duplicated when canceling construction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crates of removed potions lingering around if workers were carrying them when the product was removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the daily report could pop up immediately after loading a saved game if the time was 6:xx.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where localized text might not fit into the Fame Summary panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where label text for loans overlapped their value in Ledger/Revenues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where localized text of some goal completion notifications wouldn't fit inside the notification banners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the \"Choose potions to deliver\" quest deadline option could in some specific situations be used even though the requested potions were no longer available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where adjusting storage targets in Ledger/Ingredients might occasionally affect the wrong target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed customer exits getting logged when a customer was moved to safety from the construction area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple issues related to canceling construction tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some situations where the same delivery task could be assigned to multiple workers (typically as a result of construction-related changes), possibly leading to game crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where workers could move outside of the house when entering staircases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a text issue with the Lady of the Moon's “thank you” dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the \"Ask me again\" option was sometimes available for special event requests (only \"Let me think\" should be available in those situations).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where event requests could in some situations be initialized with the wrong potion specifications, leading to eligible deliveries not being accepted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed game unpausing before the end of the new game start-up sequence (Tutorial start dialogue prompt).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple issues with dimming highlights in different stages of the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixes to improve stability of the tutorial when the player attempts to move too fast through it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the tutorial would get stuck if ingredient seeds were planted into available cultivators prior to the start of the ingredient growth tutorial module.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed tutorial action prompt to only highlight actually unused cultivators during the ingredient growth tutorial module.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Cooker production queue not updating reliably when you move production orders around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed increasing the potency or grade of an existing potion to correctly trigger relaunch and demand upgrade price in Tycoon Points per each crate of it in storage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed quest delivery potion picker's potion pop-ups not displaying the potion's container quality correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed default ingredient storage targets sometimes not being set for the final processed ingredients in a recipe.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash after marking a customer guide sign as removed and then moving it in Construction mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the potion delivery UI would be shown when the deadline was reached for an ingredient or artifact VIP request.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where some events could be started while their earlier instances were still active, leading to problems such as monsters not spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where multiple copies of the same potion tag could be added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the construction overlay for room content could be in the wrong place in the next construction session after moving the item and then moving it back to its original location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed default storage target not being set for products when launching their production via Ledger/Production.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed room background textures stretching a little bit too wide on the right side.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where walls between rooms would not change when changing the room style.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash that could happen upon applying extensive construction changes where the house entrances were temporarily removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the game could start \"playing\" in the background and display a daily report dialogue in the Main menu after viewing the Credits screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed staircase background texture misalignment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 51,
+    "balance": 4,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "Added UI sounds to the New Game dialog",
+   "keyChanges": [
+    "Added UI sounds to the New Game dialog",
+    "Added some missing panel opening/closing and button press UI sounds",
+    "Added background ambience sound effects to outdoor environments at both starting game locations"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5211283418278080586"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-13T15:52:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.646Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-09-13T15:52:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.647Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-09-13T15:52:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.647Z"
+  },
+  {
+   "id": "potion-tycoon-167183@patch-2023-06-23",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "A new patch to banish some invading issues from Potion Tycoon has just landed!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-23T13:16:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, potion magnates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The latest major update has brought in Potion Tycoon a bunch of brand-new mania and disaster game events for you to live through and enjoy. Alas, it also came not without some new technical disasters and issues of its own, regardless of how maniacally we had tried to avoid them. So we kept relentlessly sifting through your feedback and bug reports (which we are extremely grateful for!) for the signs of those nasty invaders to eventually catch and banish them for good. Today we are glad to finally roll out a new patch that should rid the game of the bulk of new bugs, along with some older and sneakier intruders, which have been sticking around for a while.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the full changelog below for more details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And please, keep sharing all your findings and insights with us as you play - it’s so much help!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES (English)",
+     "items": [
+      {
+       "text": "v.0.10.9",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stone Ogre, Skeleton Memorial and Phantom Statue: removed some of their effects which were not intended and added room rating effects description to their tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly reduced the chance of Mania and Disaster events spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When placing the last copy of an artifact in Construction mode, the Artifacts menu gets reopened to improve the UI flow when adding multiple artifacts in quick succession.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed shared cooldowns between events to reduce the likelihood of getting the same kind of event multiple times in a row.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added another possible reward option on successful completion of an event request: a temporary Hot tag for the delivered potion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Stone Ogre's tooltip not showing the potion type it gives an appeal boost to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Possible fix for an issue where an active VIP request’s widget would not properly detect the availability of requested items in stock until the game was restarted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing icons and bottle graphics for starting potions in the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed new music themes for Mania and Disaster events not triggering as expected at events’ start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Mania and Disaster music volumes and some other audio issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Construction fixes: [] Improved room accessibility checks; new rooms must now be connected to ground level through other rooms to get accepted for construction.: [] Fixed issue where after moving a room and then canceling its move its contents would stay in the new location.: [] Fixed issue where clicking to place a room would also immediately pick an existing item up if it happened to be under the cursor.: [] Fixed room types/purposes sometimes not updating properly when moving or removing their defining room contents.: [] Fixed issues with the ESC key and the confirm dialog when reverting changes.: [] Fixed storage pallet’s capacity not getting updated after moving the pallet to another room.: [] Fixed a crash that could randomly occur upon deleting a guidance sign.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues where upon canceling out some confirmation dialogs might unpause the game prematurely when finalizing a product in the Alchemy View.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problems with moving and zooming the Main View camera after zooming during the screenshake VFX (during Monster Invasion event) while under fast forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some event modifiers not getting removed as intended, leading to situations where only one variant of a mania event would be constantly triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Successfully completing a Mania extension request now correctly sets the chance of the matching Disaster event to trigger during that Mania.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed fame reward options granted by event requests potentially using wrong faction texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a small memory leak with the \"Ask Me Later\" option on some requests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 10,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Added another possible reward option on successful completion of an event request: a temporary Hot…",
+   "keyChanges": [
+    "Added another possible reward option on successful completion of an event request: a temporary Hot tag for the delivered potion",
+    "Fixed Stone Ogre's tooltip not showing the potion type it gives an appeal boost to",
+    "Fixed missing icons and bottle graphics for starting potions in the tutorial"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5124581515258393783"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-23T13:16:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.645Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-23T13:16:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.645Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-06-23T13:16:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.645Z"
+  },
+  {
+   "id": "potion-tycoon-167183@major-2023-06-09",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Manias & Disasters: a new major EA update for Potion Tycoon has arrived!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-09T16:20:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, potion magnates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve been looking forward to enriching Potion Tycoon with exciting additional contents and mechanics from its first day in Early Access. And despite a slight detour we took with the previous quality of life update, we kept working hard on some new features that would make Potion Tycoon’s core gameplay more dynamic, more varied and, ultimately, more entertaining. Today we finally began to realize our original EA roadmap as the game’s first proper content update, “Manias & Disasters'', has just gone live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First and foremost, this major update brings a bunch of brand-new random events to your shopkeeper’s table. Not only will these spontaneous encounters change how Potion Tycoon looks, sounds and feels every so often - they will also affect the way you play it on a more fundamental level. Unprompted and rampant, they are going to catch you off-guard and shake up your firmly established business flow with amended needs to satiate, sudden threats to avert and fleeting opportunities to seize. Simply put, expect less routine and more chaos with their arrival. But remember - it’s that kind of chaos that can turn the tides and bring fabulous rewards!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally we'll introduce two public branches which are inteded to smooth out your playing experience during early access. See more details in the changelog below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But enough words - just go explore firsthand what this new Potion Tycoon update has to offer. Hey, and don’t forget to let us know how you liked it - we hold our breath for it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added random events of two types: [] Manias (Bone Fever, Monster Mania, Calling The Ghosts): manic customers run into the shop searching for a specific type of potion;: [] Disasters (Skeleton Invasion, Monster Emergency, Ghostly Mess): monsters emerge and spook both approaching workers and customers, though workers can be commanded to banish them if the corresponding repelling potion is in stock;: [] Disasters usually follow upon Manias of the corresponding type;: [] All events are accompanied with themed visual environmental effects;: [] All events have custom music themes played in the background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 3 new reward artifacts for ending invasion events: Skeleton Memorial, Stone Ogre and Phantom Statue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The event widget shows the approximate duration for the active event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Potions that are trending (Hot) due to an active event will now sell better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more custom animations for the Supporter Pack witch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added two more department sizes. Departments can now be Small, Medium (previously Large), Large (previously Grand), Grand or Royal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 3 new goals (Pharmacy, Sorcery Superstore and Adventure Arcade), one to each goal branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enabled all artifacts to be placed anywhere in the house, including staircases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Event requests' deadline cannot be extended anymore. You can only deliver something immediately or fail the quest when time runs out for a request.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Major balancing update to improve the pacing of the game: [] early game made slightly easier: [] reduced likelihood of randomly getting unfavorable starting conditions: [] more steadily increasing challenge as the game progresses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "[] numerous balancing changes across the board",
+     "items": [
+      {
+       "text": "[] potion price points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] container prices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] alchemy modifier values",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] ingredient properties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] potion attribute appeal modifiers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] worker salaries (and some worker traits)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] purchasable item prices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "[] request requirements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "multiple changes to research paths",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "both difficulty levels affected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Product creation update: [] Added Neutral price tag which replaces Fair price tag as the 0% appeal tag. Fair now gives +5% appeal and is one step below Neutral. All other price tags below Fair were shifted down one step.: [] Changed price bracket colorization to have 3 \"optimal\" green spaces (Neutral, Fair and Bargain), 2 \"viable\" yellow spaces (Pricey and Blowout) and all of the rest are with red implying either no benefits or heavy penalty on appeal.: [] Price point now increases by one step whenever grade surpasses the next whole number. Previously price points were at: 1st price point: 0.5-1.49 grade, 2nd price point 1.5-2.49, 3rd price point 2.5-3.49. Now price points are at: 1st price point 0-0.9, 2nd price point 1-1.9, 3rd price point 2-2.9 and so on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the Welcoming trait customer action point bonus from 4 to 12.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the customer action point bonus for every curiosity artifact (from 8 to 12 for Jar Of Wishes, Wisebeak, Spirit Trap, Old Friend, Mystery Object, Unicorn Shoe, Preserved Troll, Petrified Skull, Grim Pumpkin and from 6 to 8 for the Wheel Of Divination).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Marketing Rite now requires a Veteran Clerk (instead of Master), costs 15TP instead of 20, has a base success chance of 50% (instead of 30%) and yields bigger boosts to launch marketing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Grand Cooker, Big Kettle and Big Mortar now require Veteran workers (instead of Adept).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Re-adjusted Fame and Appeal increases in all marketing and branding actions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed some interactions between the quest deadline choice and delivery picker that could lead to UI problems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Items carried by workers and waiting in machine outputs are now considered when checking storage targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Continue button now behaves more consistently and should always reload the latest save. The game is also saved on exit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash when closing the game during intro videos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The “For hire” workers list now avoids duplicate worker names. Existing saves may still have duplicates in the list until it is refreshed. (Also note that you can rename workers in the Ledger).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various localization fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed event requests showing wrong portrait and letter icon in the quest reminder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Sorbus generic \"Thank You\"-dialogue showing !loc warning for what's supposed to be an empty space except when the player had just completed the Field Trip quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Cabinet refills sometimes getting stuck if the worker could not find a crate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Issue where a newly built item could stay outside a room after canceling construction in some situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed customers sometimes turning around for a split second when exiting the shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tutorials and goals related to stocking potions getting completed in some places where they shouldn't.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed customers sometimes spawning/despawning too close to the house depending on the entrance locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Growth Lamp not showing tooltip on hover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some animation-related optimization - should result in slightly less CPU load depending on the amount of objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where potion appeal wasn't checked properly in Ledger/Segments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where player potions weren't shown properly in Ledger/Segments if the player didn't have any superior potions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed customers getting away without paying if they could not find their way to a Cash Register. Now they will go through non-shop rooms if necessary, and if they still can't pay, the potions are moved back to Shop Cabinets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Alchemy Labs not being checked for existing potion orders when determining whether a potion can be deleted or not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed equipment status icon tooltips being covered by other item pop-ups when on top of each other.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that could occur when a room construction order was canceled after being assigned to a worker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where sorting player and rival houses in Ledger/Leaderboard based on multiple different stats wasn't executed properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where unprocessed ingredients weren't properly marked in Ledger/Ingredients if their storage targets were reached.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Public branches",
+     "items": [
+      {
+       "text": "With this update we establish two public branches you can use if you encounter issues to see if the builds provided there help you to improve your experience. These branches are opt-in and of course our goal is to polish and improve the game continously to make these branches obsolotete as soon as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "rollback: in this branch you'll find the version without the latest update, in case you encounter issues with new content or features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "experimental-public: unstable and mostly untested iterations of the game that are currently in the works to be released soon that may help with issues we already fixed in this branch without having them rolled out to the public yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To get into these branches, right-click on the game in your library list, choose 'Properties' and then 'Betas...', in the following window, please choose the according branch from the dropdown menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Changes"
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 23,
+    "balance": 17,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "Added more custom animations for the Supporter Pack witch",
+   "keyChanges": [
+    "Added more custom animations for the Supporter Pack witch",
+    "Added 3 new goals (Pharmacy, Sorcery Superstore and Adventure Arcade), one to each goal branch",
+    "Added 3 new reward artifacts for ending invasion events: Skeleton Memorial, Stone Ogre and Phantom Statue"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5129083846343109167"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-09T16:20:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.643Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-09T16:20:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.643Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-06-09T16:20:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.644Z"
+  },
+  {
+   "id": "potion-tycoon-167183@hotfix-2023-03-24",
+   "gameId": "potion-tycoon-167183",
+   "displayName": "Potion Tycoon’s second hotfix patch is out to address the dire crash problems!",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-03-24T12:54:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, potion magnates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Another week has passed since we launched Potion Tycoon into Steam Early Access. We are amazed by the amount and quality of the feedback on the game and its specific aspects you’ve shared with us so far! Thank you for your ongoing support and please keep it up this way as our work on Potion Tycoon carries forward!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We know that the EA launch version of Potion Tycoon has been rough to many of you, with crashes ruining the fun and fluency of your playing experience. We are truly sorry about this situation and we have worked relentlessly this entire week to track down and address your reported problems as fast and as fully as we can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now we are finally relieved to let you know that the second hotfix patch 0.9.39 has just rolled out. We hope that it will prevent further game crashes occurring while moving and removing various rooms and equipment across your potion house and, apart from those, fix a number of other annoying quest bugs, UI and localization issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please check out the full changelog appended below for further details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let us know if your Potion Tycoon experience has improved thanks to the patch - it’s our top priority to make it smoother for you with every update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bewitchingly yours,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snowhound Games and Daedalic Entertainment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES (English)",
+     "items": [
+      {
+       "text": "v.0.9.39",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a crash when moving Cookers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Create schematics for Cooker orders in cases where they might be missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(correcting potentially invalid data and crashes caused by previous versions).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various fixes towards crashes and other problems related to removing rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed “Enchanted Lockbox” rogue request potentially always failing when the delivered potion’s grade is between 0.75 and 0.99.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"Enchanted Lockbox\" rogue request using the wrong text and requested",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "potions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where one of the quest letter icons could be left invisible if multiple",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "letters arrived in close succession.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that prevented Librarian requests from spawning correctly 50% of",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "the time. (This fix does not work with existing saved games where the Superiority goal has already been completed.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed worker names sometimes missing characters in Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an instance of a visible placeholder when completing research in Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Chinese text not showing correctly in the Fame trackers when having a",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "small product department.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the customer group in the customer popup not showing up correctly in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "some languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing translation for \"Sorcery\" in the \"Field Trip\" Sorbus’ request. Also",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed a missing line break in the dialogue's Chinese variants.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed quest reward dialogue choices not correctly using hover-on tooltips in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Russian, Chinese and Korean.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the tier 1 rogue request \"Lost Posse\" not showing the request details in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing translation for the product category requirement in Chinese in the",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "\"Adventure Time\" tier 1 rogue request.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed “Lost Scrolls” wizard request’s text in Korean.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing \"Privacy Policy\" translation in some languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Miscellaneous",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some potential errors when updating speech bubbles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added Q and E (A and E on AZERTY keyboards) keys for zooming the camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "on and off in the Main View.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the worker assignment button not doing anything on cultivators’ overlay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where event scripts could break if a dialogue started at the exact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "same time when another event was triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where removed products could still make an appearance in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "marketing reports and rival communiques.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where rooms could be resized so that items moved to it from",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "elsewhere were left outside. Also added more safety checks for moving items in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "general.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soul Mirror now also copies worker perks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a rival script error that could occur in the late game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed unlocking and/or progress tracking problems with the Versatile, Power",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "House, Favors for All and Potion Connoisseur achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a confirmation dialog when deleting saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issues where the game would not always pause while displaying a modal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "dialogue window, potentially leading to UI lock-ups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 24,
+    "balance": 0,
+    "other": 33,
+    "ps5": 0
+   },
+   "headline": "Added Q and E (A and E on AZERTY keyboards) keys for zooming the camera",
+   "keyChanges": [
+    "Added Q and E (A and E on AZERTY keyboards) keys for zooming the camera",
+    "Added a confirmation dialog when deleting saves",
+    "Fixed a crash when moving Cookers"
+   ],
+   "sourceIds": [
+    "steam-1485690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1485690/view/5143713753732242012"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-24T12:54:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.641Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-24T12:54:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1485690",
+      "checkedAt": "2026-12-02T16:24:59.641Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-03-24T12:54:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.641Z"
+  }
+ ],
+ "issues": []
+}

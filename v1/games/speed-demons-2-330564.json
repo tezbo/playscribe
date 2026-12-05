@@ -1,0 +1,375 @@
+{
+ "game": {
+  "id": "speed-demons-2-330564",
+  "igdbId": 330564,
+  "name": "Speed Demons 2",
+  "cover": {
+   "imageId": "co9d3k",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9d3k.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3ase",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3ase.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "speed-demons-2-330564@1.0.0.4",
+   "gameId": "speed-demons-2-330564",
+   "displayName": "Update 1.0.0.4",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-12-03T17:03:34.000Z",
+   "notes": [
+    {
+     "title": "Fixing more stuff",
+     "items": [
+      {
+       "text": "Added a display for how far you've driven each car (replaces the weight if you've driven any distance)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed 12 cars not saving/loading their miles driven correctly (overlapping internal save IDs, sorry)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed last two columns being unselectable with gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed slalom time being exactly correct (1:45.0, for example), but only getting 2 stars (rounding error)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked some turbo-tag slalom/checkpoint races to have slightly more (or slightly slower) demons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked Maverick race to be longer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked Convery Checkpoint to nr more fun and possible to do (and fixed goals)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked Mono Rush Hour to have a little more traffic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked Maverick Slalom (endurance) to be a little shorter (and more possible)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aside from tweaking some near-impossible races, I fixed an issue with save IDs overlapping for vehicles, and made the game display how far you've driven. This replaces the vehicle's weight once you drive it on the race-select screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There were 12 vehicles that had overlapping IDs, and it appears that none of those were saving/loading distance driven correctly. Sorry for missing that issue!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Luke",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added a display for how far you've driven each car (replaces the weight if you've driven any…",
+   "keyChanges": [
+    "Added a display for how far you've driven each car (replaces the weight if you've driven any distance)",
+    "Fixed 12 cars not saving/loading their miles driven correctly (overlapping internal save IDs, sorry)",
+    "Fixed last two columns being unselectable with gamepad"
+   ],
+   "sourceIds": [
+    "steam-2851640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2851640/view/1818118366170761"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-03T17:03:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-2851640",
+      "checkedAt": "2026-12-02T16:25:16.960Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-03T17:03:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2851640",
+      "checkedAt": "2026-12-02T16:25:16.960Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-03T17:03:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:16.960Z"
+  },
+  {
+   "id": "speed-demons-2-330564@1.0.0.3",
+   "gameId": "speed-demons-2-330564",
+   "displayName": "Update 1.0.0.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-24T23:45:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* Added Next Race button to the end-race screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "* Re-balanced the following Race-mode races: Maverick, Fury, LTZ, Hyperion, Nighthawk, and Speck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(See comments for a couple more details)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added Next Race button to the end-race screen",
+   "keyChanges": [
+    "Added Next Race button to the end-race screen",
+    "Re-balanced the following Race-mode races: Maverick, Fury, LTZ, Hyperion, Nighthawk, and Speck",
+    "(See comments for a couple more details)"
+   ],
+   "sourceIds": [
+    "steam-2851640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2851640/view/1816849002021967"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-24T23:45:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-2851640",
+      "checkedAt": "2026-12-02T16:25:16.959Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-24T23:45:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2851640",
+      "checkedAt": "2026-12-02T16:25:16.959Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-24T23:45:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:16.959Z"
+  },
+  {
+   "id": "speed-demons-2-330564@1.0.02",
+   "gameId": "speed-demons-2-330564",
+   "displayName": "Update 1.0.02",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-11-22T12:17:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Sorry about Escape being too difficult. Made the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reload bar changes color for enforcer weapons and jump",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Nighthawk racing showing \"long distance\" as a modifier (it's not a modifier)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked LTZ Escape a bit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made some types of barriers a bit less heavy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made enforcer weapons continue to reload when vehicle is airborne",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly reduce damage to player when life is low",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soft-cap damage from collision damage (prevent huge hits from being too extreme)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mostly ignore damage at start of race (prevent unfair damage when spawning)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Fixed Nighthawk racing showing \"long distance\" as a modifier (it's not a modifier)",
+   "keyChanges": [
+    "Fixed Nighthawk racing showing \"long distance\" as a modifier (it's not a modifier)",
+    "Sorry about Escape being too difficult. Made the following changes",
+    "Reload bar changes color for enforcer weapons and jump"
+   ],
+   "sourceIds": [
+    "steam-2851640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2851640/view/1816849002016668"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-22T12:17:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2851640",
+      "checkedAt": "2026-12-02T16:25:16.958Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-22T12:17:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2851640",
+      "checkedAt": "2026-12-02T16:25:16.958Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-22T12:17:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:16.958Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,2922 @@
+{
+ "game": {
+  "id": "lindwyrm-262827",
+  "igdbId": 262827,
+  "name": "Lindwyrm",
+  "cover": {
+   "imageId": "co7ufo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ufo.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2h2p",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2h2p.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "lindwyrm-262827@0.5.94",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5.94",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-06T10:57:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update is all about polish! We’ve fixed a bunch of bugs and made some UI improvements to make your dungeon-crawling experience even smoother!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also added a short survey to hear your thoughts, your feedback helps us make Lindwyrm even better. Let us know what you think!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Release Notes",
+     "items": [
+      {
+       "text": "New Rune Effect Feature: Rune Effects no longer drop, you collect rune energy and will be rewarded with a Rune Effect when the bar is filled (displayed left bottom). Once you die or teleport to town the bar is reset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Required dungeons to unlock the Guardian Room has been lowered from 5 to 4. This is now also visually displayed on the top center.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unlocked travelers lock entries for rooms, diary pages and enemies now grant permanent stat & attribute bonuses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A system has been implemented that prevents the game from overriding save data if something goes wrong during the saving process (this could lead to data loss in the past)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We added a survey button to the title menu screen to collect even more player feedback",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several map issues have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several network issues have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several graphical improvements for maps have been implemented.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "New Rune Effect Feature: Rune Effects no longer drop, you collect rune energy and will be rewarded…",
+   "keyChanges": [
+    "New Rune Effect Feature: Rune Effects no longer drop, you collect rune energy and will be rewarded with a Rune Effect when the bar is…",
+    "Your Ghostwhale Games Team",
+    "Several map issues have been fixed"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/1793384379369424"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-06T10:57:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.341Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-06T10:57:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.341Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-03-06T10:57:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.341Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.5.69",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5.69",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-01-28T13:15:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We identified an issue which was introduced with the last update (see details below) & we took the chance to correct a smaller problem with the steam achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Release Notes",
+     "items": [
+      {
+       "text": "Combat & Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: An rare error occurred which caused traps to deal more damage to the player as intended and also made the combat text for incoming damage disappear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements (Steam)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: The achievement for dying 100x stopped counting after 10 death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New: Newly unlocked Steam Achievements will notify you immediately instead of after leaving the current map.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Your Ghostwhale Games Team",
+   "keyChanges": [
+    "Your Ghostwhale Games Team",
+    "Bug Fix: The achievement for dying 100x stopped counting after 10 death",
+    "Bug Fix: An rare error occurred which caused traps to deal more damage to the player as intended and also made the combat text for incoming…"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/1789580505468467"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-28T13:15:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.340Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-28T13:15:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.340Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-01-28T13:15:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.340Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.5.65",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5.65",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-01-21T11:25:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve just released a small update which is activating Steam Achievements and contains several improvements and bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Release Notes",
+     "items": [
+      {
+       "text": "Combat & Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Boss monsters were pushed away when player jumped against them. This is no longer possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dungeons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Adjustments and improvements of several dungeons. E.g. Wall collision, gaps in floor, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rune Board",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Effect runes with equal names have been changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Mismatching colour of runes has been corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI & Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "User Feedback: The low health vignette can now be turned off in the game settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Some quests had a problem with showing the correct text and guidance. This has been solved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Music kept playing in some maps when turned off in the settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Coop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: All players will now receive the status effects from aura steles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: The game no longer charges guest player for choosing a free floor at the dungeon portals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Misc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Several typos or missing texts fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New: Steam Achievements are now unlocking.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Known Issue: Does not unlock for already resolved requirements, e.g. boss kill only counts when killed after this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Known Issue: Achievement for dying 100 times currently not counting further than 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "Your Ghostwhale Games Team",
+   "keyChanges": [
+    "Your Ghostwhale Games Team",
+    "Bug Fix: Boss monsters were pushed away when player jumped against them. This is no longer possible",
+    "Bug Fix: Adjustments and improvements of several dungeons. E.g. Wall collision, gaps in floor, etc"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/1789039014495003"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-21T11:25:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.339Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-01-21T11:25:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.339Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-01-21T11:25:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.339Z"
+  },
+  {
+   "id": "lindwyrm-262827@major-2024-12-20",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Insidious Nature Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-20T15:03:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Christmas is just around the corner and what better way to pass the time until presents arrive than with a round of Lindwyrm? Or two or three rounds? We also have something new: the brand-new “Insidious Nature” setting. New environment, new monsters, new features!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Feature Town Defence",
+     "items": [
+      {
+       "text": "The first attack has been averted, but there are still several monsters lurking underground. The villagers have built a protective barrier, but it is only a matter of time before the wood gives way and the monsters storm back into the village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If this happens, you must defend the place, otherwise it will be razed to the ground again and any previous upgrades will be lost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Repair the barrier as best you can so that it holds out for a long time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Return from the Underground as soon as the barrier drops to 0 and defend the mine! If you fail, the monsters will storm into the village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Dungeon Setting: Insidious Nature",
+     "items": [
+      {
+       "text": "New monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New quests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New arsenal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New adventures await you in the insidious nature. A colorful world covered in plants awaits you. But beware! Appearances can be deceptive and not everything is as lovely as it seems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Dungeons",
+     "items": [
+      {
+       "text": "New: A full new dungeon setting is here with more floors to be visited, more monster to be fought, more quests and story, more traps & puzzles to overcome and more equipment to to be found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New: Aura steles can occasionally appear in dungeons that hold little surprises for you, either good or challenging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Player Feedback: Tutorial maps got additional checkpoints to avoid restarting the complete floor in case of failing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixes: Several problems with dungeons have been addressed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monster & Combat",
+     "items": [
+      {
+       "text": "Player Feedback: Kill and destroy streaks will increase their buff effects as the streak continues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Feedback: We made improvements to the hit feedback when attacking monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Feedback: The range of the bow’s arrows has been reduced. Without hitting a monster or an obstacle they would fly forever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Feedback: The amount of remaining monster & number of waves is shown in combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: A whole new ground marker for elite monster. The old effect was barely visible on some floors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: Monster “Orco” rebalanced. The ice version had more health points than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: In co-op mode, a wrong monster health bar was sometimes displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rune Board",
+     "items": [
+      {
+       "text": "Player Feedback: You can now reset applied runes on the rune board.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Feedback: Rune types in board and rune bag follow the same order.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New: More bonus runes added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug Fix: Bonus effects from exchanged special runes could still be activated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Town Upgrade",
+     "items": [
+      {
+       "text": "Player Feedback: The screen was reworked for a better look and feel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New: 1 additional upgrade slot which can be unlocked by solving a certain quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New: The new crafting method “unique +” allows you to upgrade the level of an unique item at the smith.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Town Defence",
+     "items": [
+      {
+       "text": "New: If the barriers which secures the town breaks, all floor entrances are closed and the hero is asked to safe the mine and town again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "User Interface & Settings",
+     "items": [
+      {
+       "text": "Player Feedback: The inventory and setting screens now have transparent background to avoid that monster would attack you while managing equipment or game settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Feedback: The intensity of controller vibration can be adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Feedback: A highlight effect is showing when a guardian floor can be entered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fix: The tooltip window is now refreshing when you upgrade crafting equipment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "New: A notification will tell you when you received an item as a reward from solving quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New: Quest items showing the respective quest in their tooltip texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Bug Fix: Additional sound effects implemented. Several events corrected where a wrong sound was triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "New: New ultimate skills for weapons (hammer, staff, and bow). More weapons to come in future releases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug Fix: The game can now be played in solo) mode without an active internet connection (Steam only).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 18,
+    "fixed": 0,
+    "balance": 0,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "Repair the barrier as best you can so that it holds out for a long time",
+   "keyChanges": [
+    "Repair the barrier as best you can so that it holds out for a long time",
+    "New: More bonus runes added",
+    "New: 1 additional upgrade slot which can be unlocked by solving a certain quest"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/1786573930658320"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-20T15:03:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.337Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-20T15:03:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.337Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-20T15:03:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.337Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.5.21",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5.21",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-21T13:31:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve just released a small update which is mainly stabilising Coop Play Mode. Thanks to your valuable reports, we were able to quickly identify and resolve the issue to enhance the overall gaming experience of Lindwyrm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch notes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have seen reports about invisible or not reacting monster, Traps which are not moving etc while playing in coop mode. This update is addressing that issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note: If you still encounter a similar problem after installing the patch, please send us a screenshot of map (full screen) and how long you were playing in coop until the occurrence in Discord.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We identified an issue with the Quest “A fine pair of Boots” in which it was not possible to find the required Monster. Fixed it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Misc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In some PC setups it could occur that bullets and arrows were flying much slower than intended. Done!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve implemented a quick notice to the game, when there is no (stable) internet connection detected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Your Ghostwhale Games Team",
+   "keyChanges": [
+    "Your Ghostwhale Games Team",
+    "We’ve just released a small update which is mainly stabilising Coop Play Mode. Thanks to your valuable reports, we were able to quickly…",
+    "In some PC setups it could occur that bullets and arrows were flying much slower than intended. Done!"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/1783872411981643"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-21T13:31:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.335Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-21T13:31:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.336Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-21T13:31:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.336Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.5.18",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5.18",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-13T11:31:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve just released an update with several fixes and improvements based on your feedback (details below). Thanks to your valuable reports, we were able to quickly identify and resolve issues to enhance the overall gaming experience of Lindwyrm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch notes",
+     "items": [
+      {
+       "text": "Improvements / Player Feedback",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trap damage has been reduced to improve the overall gaming experience",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More information about the player attributes and resistances has been added to the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New ultimate skill icons have been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Objects that let you reduce your Rune Curse have a small chance to spawn in the underground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Entering a Guardian floor will no longer consume runes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved several environment issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "An option to disable auto-targeting for Controller has been added to the settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rune Board",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Rune Board Effect: Giver of Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players can revive co-op players unlimited times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Rune Board Effect: Elite Enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "5% chance per floor that all monsters spawn as elites",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Rune Board Effect: One More Chance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Saves all the other effect runes upon death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Rune icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Effect runes that were picked up are still unlocked and usable even if not immediately applied to a slot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster & Combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with multiple monster spawning has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with a Golem skill dealing no damage has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with Feirefiz not being invulnerable has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with “Kar the Old” not hitting the player has beeen fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with players getting stuck after being pushed back by a monster skill has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory & Equipment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The unique item “Breastplate of the Phoenix” is now visible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with the HP regeneration of the “Breastplate of the Phoenix” has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with the unique item “Seven-league Boots” triggering a dash when doing a jump-attack has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rune Board",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An issue with the Rune Board not being closed after death has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Effect runes “Gold Explosion” and “Gold Meteor” cannot be added at the same time anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Misc",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several NPC issues have been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several text issues have been fixed (English and German)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several multiplayer issues have been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "Coop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are aware of an issue where monster can be invisible for some of the player in a group. We working hard on a solution for this. If you encounter this issue, you can send us a screen shot in discord from the map where you are playing at in that moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In other occasion while playing in coop, it could happen that the game does not leave the loading screen when entering a new floor. That is under investigation as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 0,
+    "other": 35,
+    "ps5": 0
+   },
+   "headline": "New ultimate skill icons have been added",
+   "keyChanges": [
+    "New ultimate skill icons have been added",
+    "Improved several environment issues",
+    "New Rune Board Effect: Giver of Life"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/1783238125177339"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-13T11:31:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.333Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-13T11:31:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.333Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-13T11:31:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.333Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.5.9",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5.9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-23T13:16:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Adventurers of Lindwyrm,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "this hotfix of update 0.5 is fixing several issues. Please check the details below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are very grateful for our active and supportive community.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Fixed an issue with rune effects not being removed upon death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues with the Rat King and it’s dungeon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Feirefiz keys being used fighting Sepskings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Several missing textures in some dungeons have been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the quest “A Fine Pair of Boots”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the “Ring of the Dwarf King” giving no materials when melted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where removed town upgrades where still available",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with a rune effect not being added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the “Red Armor” torso gave a wrong dash bonus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where save games could become corrupt (saved character cannot be selected)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Characters of reported players have been fixed, please contact us if you faced a similar issue (Discord, Mail, Social Media)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue with rune effects not being removed upon death",
+   "keyChanges": [
+    "Fixed an issue with rune effects not being removed upon death",
+    "Fixed several issues with the Rat King and it’s dungeon",
+    "Fixed an issue with Feirefiz keys being used fighting Sepskings"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/6212245217911789277"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-23T13:16:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.332Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-23T13:16:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.332Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-23T13:16:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.332Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.5",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-18T13:05:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Adventurer,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "this version 0.5 is the first bigger update since the Early Access! It comes with a brandnew Rune Board as well as several improvements based on your feedback and bug fixes (see details below).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy this update and we are looking forward for more feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for the great support so far…road to 1.0 ahead!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rune Board",
+     "items": [
+      {
+       "text": "The Rune Board is not stationary anymore but can be used everywhere and anytime. It’s located in your menu and includes two seperate boards, “Boost Runes” and “Effect Runes”. “Boost Runes” lets you add runes to all your character’s attributes with a limit of 180 for each category such as Offensive, Defensive and Misc. In “Effect Runes” you can add special effects and bonuses that will drop from special monsters (Elite Monster, Guardians and Bosses) or from reward chests. You have three available slots for each category (Offensive, Defensive, Misc). If you die, one spot will be cursed and cannot be used until the curse gets removed at the NPC Albert in Sigiswal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements based on player feedback",
+     "items": [
+      {
+       "text": "Coop - Fallen player in coop sessions can now leave the game at any time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controller - We implemented controller layouts for the most known Controller devices. These can be changed in the Game Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hints - Some new hints made it to the game to give player some more info on how to do certain things in Lindwyrm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Town upgrade - The upgrade management has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Combat & monster",
+     "items": [
+      {
+       "text": "Bosses are now immune to stun effects when they fly off screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bosses can now only be defeated once, making it more consistent with the story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The boss fight with Feirefiz had some visual glitches. These have been corrected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New keys to enter boss rooms. Bosses require a key depending on their elemental setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The poison value of monsters is now scaling correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster power values were not updating, when the player switched between save games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special monster “Goldemar” now drops loot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some monster have been rebalanced in terms of power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Baubas and Golem have been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skills",
+     "items": [
+      {
+       "text": "An issue with the dash attack triggering more than once has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Auto-Dash-Attack item attribute (on unique boots) is now working as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "An issue where an ice dungeon quest could not be resolved has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Follow up quests after defeating bosses were not starting properly. This has been fixed and affected chars will receive the quest automatically after the patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quest NPCs are now still displaying their quest text after a quest has been started or completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The “Piece by Piece” quest is now fully implemented and rewards you with a special equipment item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Co-op",
+     "items": [
+      {
+       "text": "With this update we are introducing cross play. Players from Steam and Epic can now play together!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The group window is now updating accordingly when a player has been revived.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Home teleport is now working when all other group members are in spectator mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General improvements of the synchronisation between host and guest players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Dungeons",
+     "items": [
+      {
+       "text": "Players now have more control over when they face Guardians. After completing every five floors, you can choose to enter a Guardian Floor. To unlock it, you'll need rune types that match the dungeon floors you've just completed. Example: If you cleared three ice, one fire and one physical floor, you'll need three ice, one fire, and one physical rune to enter the Guardian Floor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several minor map improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Several sound effects have been implemented and improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "The reward chest in Sigiswal (town) has been further improved in terms of usability and visibility of the loot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The dash icon now has more than three indicators if the player has increased the dash skill limit with a special rune effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Every monster now has a picture in the death screen if it became the players nemesis.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The dialogue for lifting a rune curse is now more informative and user-friendly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The town upgrade “increased player inventory” is now working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player statistics have been improved and new statistics have been added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Textual correction for several entries in the Traveler's Log, user interface and on items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game performance has been further improved in all dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "In multiplayer, guest players may occasionally experience asynchronous gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In some dungeons some objects may not be displayed properly. We are already working on fixing it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do you have an idea on how we can make Lindwyrm even better? We look forward to your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enjoy the update,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 0,
+    "balance": 0,
+    "other": 40,
+    "ps5": 0,
+    "topNew": [
+     "Coop - Fallen player in coop sessions can now leave the game at any time.",
+     "Hints - Some new hints made it to the game to give player some more info on how to do certain things in Lindwyrm.",
+     "Town upgrade - The upgrade management has been improved."
+    ]
+   },
+   "headline": "Coop - Fallen player in coop sessions can now leave the game at any time",
+   "keyChanges": [
+    "Coop - Fallen player in coop sessions can now leave the game at any time",
+    "Town upgrade - The upgrade management has been improved",
+    "New keys to enter boss rooms. Bosses require a key depending on their elemental setting"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/6212244583179504658"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-18T13:05:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.330Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-18T13:05:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.331Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-18T13:05:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.331Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.4.19",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Update 0.4.19",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-01T10:28:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Adventurers of Lindwyrm,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "thanks for all the feedback, bug reports and on-going support. With this update we are bringing several improvements based on your feedback as well as a bunch of bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please see more details below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Have fun with this update,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Optimized the user interface to work with Ultra Wide Resolution Screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We improved the pathing and combat experience in the Mine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Potion healing amount is now also displayed as a combat text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "The reward from the chest in Sigiswal (Village) for the quest “Mine Work” is now dropping loot on the ground. This helps to see what the actual reward is.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Coop",
+     "items": [
+      {
+       "text": "Closing the stack size selection in the trading window does no longer cancel the entire trade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Duplicating barrels in coop play is no longer possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some visuals in Sigiswal were not updating correctly when switching from coop to solo session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monster & Combat",
+     "items": [
+      {
+       "text": "Fixed a bug where Lamorak had no quest item dropped. Player who defeated Lamorak before the update will receive the item to their inventory automatically with this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New monster entries in the Travelers log now have an info text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Minor corrections for German texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "Fixed a bug where the game stopped working when a specific visual effect was on screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "In coop only the host can see the potion healing combat text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moving platforms may have a “shaky” movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party widget keeps marking group member as death (skull icon) after they have been revived.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound-FX may appear off in volume or positioning or is rarely missing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's next",
+     "items": [
+      {
+       "text": "We're dedicated to making Lindwyrm even more epic and exciting!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here a few examples what to expect with the next update",
+     "items": [
+      {
+       "text": "updating the Rune desk system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "easier access to certain areas in game (mini bosses)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "better user experience in game menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "more unique items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "more improvements based on user feedback and bug fixes: If you encounter any issues with the game or update.: Got an idea to make Lindwyrm even better? We'd love to hear it, share your thoughts with us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 2,
+    "balance": 0,
+    "other": 20,
+    "ps5": 0,
+    "topNew": [
+     "Optimized the user interface to work with Ultra Wide Resolution Screens.",
+     "We improved the pathing and combat experience in the Mine.",
+     "Potion healing amount is now also displayed as a combat text."
+    ]
+   },
+   "headline": "Optimized the user interface to work with Ultra Wide Resolution Screens",
+   "keyChanges": [
+    "Optimized the user interface to work with Ultra Wide Resolution Screens",
+    "Potion healing amount is now also displayed as a combat text",
+    "New monster entries in the Travelers log now have an info text"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/6339469370199811452"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-01T10:28:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.329Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-01T10:28:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.329Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-01T10:28:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.329Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.4.13",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Hotfix 0.4.13",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-20T13:59:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We just released update EA 0.4.13 Hotfix #2 addressing several fixes and improvements (see details below).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please let us know if you run into any issues with the update or the game, we are constantly working to fix and improve Lindwyrm as fast as we can.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Team Ghostwhale Games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "Player lost their quest progress when player had no weapon equipped and saved the game. Unfortunately, it does not fix affected save games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Statistics entry “flawless floors” now counting floors as finished without receiving any damage when the player using the exit portal at the end",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player statistics no longer counting damage monsters have received from traps as player dealt damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Long weapon models (hammer, spears) undergone a rework and now fitting the hands of Player character when equipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monster & Combat",
+     "items": [
+      {
+       "text": "Boss Lamorak did not spawn adds and the fly phase never ended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ground circles to mark the impact zone of Lamorak's meteor rain skill disappeared too early",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster rarely did not attack the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rarely, destroyable objects would not be destroyed when player attacked them weapon less.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jump and dash attacks when fighting weapon less would let the player keep moving during the skill animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player status effects, such as extra healing from belts, or walk speed bonus from rune desk, will now reset their duration when player receives the effect within the active duration again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The status effect bar no longer has gaps when 1 or more effects run out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rune Desk",
+     "items": [
+      {
+       "text": "Fixed a bug where gold and rune costs for bonus nodes were not deducted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Maps",
+     "items": [
+      {
+       "text": "Reached save points in boss Feirefiz' dungeon now working correctly and player can resume from previously reached check points in next run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For boss Parzival’s dungeon, we`ve fixed the speed of raising Lava and reduced the damage from burn effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several Puzzles fixed and improved in dungeons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The mine has no longer monster spawning, when quest “Mine Work” is solved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Coop",
+     "items": [
+      {
+       "text": "We improved the game invitation via Steam. The connection to hosts game is now more stable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Marked “friends only” games of your steam friends can now be seen in game lobby screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPCs had no walking animation for player who joined a coop game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Texts and Localization",
+     "items": [
+      {
+       "text": "Rarely seen Text color code is now fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Fixed the reward chest in town when quest “Mine Work” is resolved. The chest provides the player with rewards and refills over time. Reproduction times are between 15 to 70 minutes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Quest for boss Feirefiz could not be finished. This is fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Several interactable objects now playing a sound (e.g. ground plates, doors & gates)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements and Player Feedback",
+     "items": [
+      {
+       "text": "We heard the Players feedback to improve readability in Traveller's log. done.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The time to hold the button to skip the intro video has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dialogue with NPC could drop game performance. This has been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The kill and destroy Streaks now showing the effective bonuses they give.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Several maps were fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More feedback-based improvements and changes are planned and coming with later updates. We love reading all of your valuable feedback. Thank you so far for all your help and support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Moving platforms have a “shaky” movement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party widget keeps marking group member as death (skull icon) after they were revived",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound-FX may appear off in volume or positioning or is rarely missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full support for ultra-wide screens is in progress, some UI might appear broken",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "German localization still has some typos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is currently the chance that quests for bosses cannot be resolved, if player leaving the map after the boss was killed but did not finish the talk tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Workaround: Make sure to talk to NPCs after you defeated a boss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 2,
+    "balance": 0,
+    "other": 31,
+    "ps5": 0,
+    "topNew": [
+     "We heard the Players feedback to improve readability in Traveller's log. done.",
+     "The time to hold the button to skip the intro video has been reduced.",
+     "Dialogue with NPC could drop game performance. This has been improved."
+    ]
+   },
+   "headline": "The time to hold the button to skip the intro video has been reduced",
+   "keyChanges": [
+    "The time to hold the button to skip the intro video has been reduced",
+    "Dialogue with NPC could drop game performance. This has been improved",
+    "The kill and destroy Streaks now showing the effective bonuses they give"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/6341720536506426431"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-20T13:59:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.327Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-20T13:59:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.328Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-20T13:59:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.328Z"
+  },
+  {
+   "id": "lindwyrm-262827@0.4.5",
+   "gameId": "lindwyrm-262827",
+   "displayName": "Hotfix 0.4.5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-13T09:40:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Lindwyrm Adventurers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We just deployed an update for the Early Access Version containing several fixes and improvements (see details below).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks to your feedback and bug reports we were able to quickly identify and solve the issues. With your ongoing great support, we are constantly improving the overall gaming experience of Lindwyrm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your Ghostwhale Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Rat King Boss Fight has been improved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that the town upgrade dungeon floor shortcut could not be upgraded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where characters have been set back to the tutorial after coop play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where skills were blocked in the Boss Chamber",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where selling or disassembling belts leads to Gold being reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where dying in the tutorial blocked the path",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where old demo characters were stuck in the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We also deleted outdated items from old demo characters to avoid more issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where ads from bosses dropped no healing potions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several Rune Desk issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several UI and Text issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Performance improvements for the Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Several Dungeon issues have been fixed and improved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "Moving Platforms have a “shaky” movement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party Widget keeps marking group member as death (Skull Icon) after they were revived",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound-FX may appear off in volume or positioning or is rarely missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Spear and Hammer 3D model does not match the current character animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full support for ultra-wide screens is in progress, some UI might appear broken",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "German Localization still has some typos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The performance on Steam Deck may still drop during NPC dialogues",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NPC walking animation not visible for co-op clients",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue that the town upgrade dungeon floor shortcut could not be upgraded",
+   "keyChanges": [
+    "Fixed an issue that the town upgrade dungeon floor shortcut could not be upgraded",
+    "Fixed an issue where characters have been set back to the tutorial after coop play",
+    "Fixed an issue where skills were blocked in the Boss Chamber"
+   ],
+   "sourceIds": [
+    "steam-2280020"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2280020/view/6250522009516252309"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-13T09:40:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.326Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-13T09:40:13.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2280020",
+      "checkedAt": "2026-12-02T16:24:40.326Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-13T09:40:13.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.326Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "b7c6bf50e955",
+   "text": "Moving Platforms have a “shaky” movement",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.5"
+  },
+  {
+   "id": "793a0418abb5",
+   "text": "Party Widget keeps marking group member as death (Skull Icon) after they were revived",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.5"
+  },
+  {
+   "id": "7ced5857b311",
+   "text": "Sound-FX may appear off in volume or positioning or is rarely missing",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.5"
+  },
+  {
+   "id": "06d9ef2081d0",
+   "text": "The Spear and Hammer 3D model does not match the current character animations",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.5"
+  },
+  {
+   "id": "739450c62712",
+   "text": "German Localization still has some typos",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.5"
+  },
+  {
+   "id": "ff3e225fb393",
+   "text": "NPC walking animation not visible for co-op clients",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.5"
+  },
+  {
+   "id": "aacb4310e50a",
+   "text": "There is currently the chance that quests for bosses cannot be resolved, if player leaving the map after the boss was killed but did not finish the talk tasks.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.13"
+  },
+  {
+   "id": "0d7536a1374f",
+   "text": "Workaround: Make sure to talk to NPCs after you defeated a boss.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.13"
+  },
+  {
+   "id": "3b39e655f522",
+   "text": "In coop only the host can see the potion healing combat text.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.19"
+  },
+  {
+   "id": "291452e7e5b1",
+   "text": "Moving platforms may have a “shaky” movement.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.19"
+  },
+  {
+   "id": "9a97addea32f",
+   "text": "Party widget keeps marking group member as death (skull icon) after they have been revived.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.4.19"
+  },
+  {
+   "id": "d7c3221ca877",
+   "text": "In multiplayer, guest players may occasionally experience asynchronous gameplay.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5"
+  },
+  {
+   "id": "024242f1e544",
+   "text": "In some dungeons some objects may not be displayed properly. We are already working on fixing it.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5"
+  },
+  {
+   "id": "bb224492f166",
+   "text": "Do you have an idea on how we can make Lindwyrm even better? We look forward to your feedback!",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5"
+  },
+  {
+   "id": "a1fd29abb5fc",
+   "text": "Enjoy the update,",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5"
+  },
+  {
+   "id": "765cdab34e46",
+   "text": "the Ghostwhale Games Team",
+   "status": "addressed",
+   "firstReleaseId": "lindwyrm-262827@0.5",
+   "addressedBy": "lindwyrm-262827@0.5.9",
+   "addressedAt": "2024-10-23T13:16:38.000Z"
+  },
+  {
+   "id": "81e52aa36c88",
+   "text": "Coop",
+   "status": "addressed",
+   "firstReleaseId": "lindwyrm-262827@0.5.18",
+   "addressedBy": "lindwyrm-262827@0.5.65",
+   "addressedAt": "2025-01-21T11:25:37.000Z"
+  },
+  {
+   "id": "9a1d0ce79615",
+   "text": "We are aware of an issue where monster can be invisible for some of the player in a group. We working hard on a solution for this. If you encounter this issue, you can send us a screen shot in discord from the map where you are playing at in that moment.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5.18"
+  },
+  {
+   "id": "21aa9a04eae6",
+   "text": "In other occasion while playing in coop, it could happen that the game does not leave the loading screen when entering a new floor. That is under investigation as well.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5.18"
+  },
+  {
+   "id": "11dd9743ac9b",
+   "text": "Does not unlock for already resolved requirements, e.g. boss kill only counts when killed after this update.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5.65"
+  },
+  {
+   "id": "40298a7cc0ba",
+   "text": "Achievement for dying 100 times currently not counting further than 10.",
+   "status": "open",
+   "firstReleaseId": "lindwyrm-262827@0.5.65"
+  }
+ ]
+}

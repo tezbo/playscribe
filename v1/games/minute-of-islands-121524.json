@@ -1,0 +1,95 @@
+{
+ "game": {
+  "id": "minute-of-islands-121524",
+  "igdbId": 121524,
+  "name": "Minute of Islands",
+  "cover": {
+   "imageId": "co2s48",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2s48.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar61z",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar61z.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "minute-of-islands-121524@post-2021-08-02",
+   "gameId": "minute-of-islands-121524",
+   "displayName": "\"Sentimental Fool\" achievement fix",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-08-02T13:46:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where the \"Sentimental Fool\" achievement wouldn't trigger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the \"Sentimental Fool\" achievement wouldn't trigger",
+   "keyChanges": [
+    "Fixed an issue where the \"Sentimental Fool\" achievement wouldn't trigger"
+   ],
+   "sourceIds": [
+    "steam-1049710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1049710/view/4038025597326249313"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-02T13:46:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1049710",
+      "checkedAt": "2026-12-02T16:24:48.052Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-02T13:46:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1049710",
+      "checkedAt": "2026-12-02T16:24:48.052Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-08-02T13:46:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.052Z"
+  }
+ ],
+ "issues": []
+}

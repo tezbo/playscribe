@@ -1,0 +1,3562 @@
+{
+ "game": {
+  "id": "dead-as-disco-341592",
+  "igdbId": 341592,
+  "name": "Dead as Disco",
+  "cover": {
+   "imageId": "co9qfi",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9qfi.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3k59",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3k59.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "dead-as-disco-341592@major-2026-11-03",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "[Patch Notes] - 3 November Update - Fall Beats",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-03T17:03:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey folks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are excited to be back with another update! After the large Dahlia update, this one focuses on Quality of Life adjustments and a few fun surprises!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotfix #3 - November 12, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Holding Out For a Hero song and challenge would not show in Free Play and Challenge modes: ---: Hotfix #2 - November 9, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted some timing restraints to allow attacks to chain together more quickly and smoothly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue that was causing crashes with some mods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where dodging after exiting the drumkit caused players to warp back towards the drumkit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where applying super armor to Dahlia would cause her to disappear from the spawn list in the Enemy Waves Editor: ---: Hotfix #1 - November 4, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an aerial takedown on Arora could one-shot her in phase 2 and 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Boss Remixes would not show in Free Play mode even when their unlock conditions were met",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some issue when navigating the beat editor with a controller: ---: New Update - November 3, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New Content",
+     "items": [
+      {
+       "text": "Break out your hammer pants - Prophet has a cover of “U Can’t Touch This”, available now in Free Play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Challenge: U Can’t Touch This - compete for a high score in a straightforward survival challenge to the new song",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Challenge: Fallen to Ashes - a bit higher on the difficulty scale, defeat 25 fallen dolls while avoiding Dahlia’s flames",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Challenge: Untouchable - for the more hardcore folks, this one requires you to avoid Stardolls and a Bouncer for 2 minutes without getting hit at all. It’s tough. (fun behind the scenes fact: we originally made this with Prophet instead of the Bouncer. It was… intense.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "2 New Arenas (each with a color variation) are available: The Ashlands and Studio Sanctum",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "The Encore",
+     "items": [
+      {
+       "text": "There is now a new item indicator icon in The Encore for newly available skills, memorabilia, cosmetics, jukebox songs, and dialogue. This should make it more clear when there are things to interact with (existing players may have things marked as new that have already been seen, but viewing them once will clear the indicator)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drums! One of the most common things we see players do when they enter the Encore is walk up to the drums and say “Can I play them?”. Well… now you can! Go take a load off and do some light jamming to your jukebox music",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "Improved the Drumstick Toss to use the player camera direction as the main factor to decide the target, it should now feel more intuitive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the camera and control for the aerial takedown. It is less disorienting and lets you better target where you wanna smash that fellow!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug where sometimes dodging will carry Charlie forward with enemies that are moving far away from him",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Charlie lost momentum when using Bass Invader",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Chain Lightning hits for Thunderstruck now happen at a faster rate than before",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the \"Relentless Pursuit\" skill to give Super Armor after sprinting for 4 beats instead of immediately on start of sprint",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have done some minor improvements to how Charlie blocks certain boss and MSS attacks with his drumsticks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perfect counters now trigger a hit more responsively",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new SFX for Flamecho attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated SFX for Charlie's Thunderstruck ability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Phantom Dance - SFX have been updated. The Pyroette now has SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The SFX for the Show Stopper ability have been updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have done some minor tweaks to the Get Up animation of Charlie after getting knocked down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Story Levels",
+     "items": [
+      {
+       "text": "The enemy that appears for the first transition in Prophet’s level no longer spawns out of bounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Arora's boss intro video sometimes repeated itself",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the smoke visual effect for the Smoke Stan in Dahlia’s Vermilion Dance spawned in an incorrect location",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dahlia no longer clips through the ground during her finale",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where keyboard input stopped working if the Tab key was pressed while a music video style banner was shown",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue with Dahlia's Panther Eyes ability where Charlie's counters could be out of sync with the music",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where, if you managed to interrupt Prophet's bull charge in his last boss phase, Charlie would be able to perfect dodge infinitely",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Infinite Disco",
+     "items": [
+      {
+       "text": "A Search Bar is now available in Free Play, Challenges, and Custom to make finding things easier. We will be introducing sorting options in future updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is now a sorting mode and direction in My Music file picker to make it easier to find files",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The is now a new item indicator for newly unlocked challenges/songs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed how damage is handled in the infinite mode in free play. Every 20 waves now increases the damage that enemies do. Charlie is no longer one shot past round 60, he just takes more damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Hyper Sunrise Challenge text to show arena 1 instead of 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Swap condition boxes for arena swap have been visually polished",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where selecting a challenge sometimes started the wrong challenge after scrolling in the list UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemy spawn count in Custom Challenges sometimes displayed a value 1 lower than the set value",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made tunable mods text to scroll for longer text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Down With Authority Challenge now has Bass Invader as the only skill available",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the artist name displayed for \"La Pantera (Story)\" to Dahlia",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some bugs where the lights in several arenas did not have the proper animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved lighting on Hemlock’s arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the tunable mods Set Max Hearts and Set Max Fever Bars were not removing hearts or bars from player upgrades or other mods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted UI and text for Mods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Green Screen arena thumbnail has been updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a blinding light that could be seen while standing in the water in Boogie Beach",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Beat Editor",
+     "items": [
+      {
+       "text": "We have added a very early version of the Beat Editor for My Music",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When viewing a My Music song, you can now select “Edit Beat Events”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will allow you to set events on certain beats in the song",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Right now, the only functionality is setting Arena Swaps, but this is a foundation that we will be building on over time in future updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We released it in this super-early state just to see how people interact with it to help inform future additions to it. Even though it’s currently very limited, even seeing what folks do with Arena Swaps is helpful. We are currently working on support for more fine-grained control (1/4 of a beat) and enemy spawning: General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced log spam when Medal.TV is not running",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved performance when many afterimages are on screen (burning enemies, Phantom Echoes, Flamechoes)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed Prophet and Dahlia's display names not being localized in dialogue titles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ground dust and impact effects now pick up the floor color in every arena instead of being colored pink",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where enemy hit reactions were not playing with Optimize for Handheld enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Credits have been updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 22,
+    "balance": 4,
+    "other": 31,
+    "ps5": 0
+   },
+   "headline": "2 New Arenas (each with a color variation) are available: The Ashlands and Studio Sanctum",
+   "keyChanges": [
+    "2 New Arenas (each with a color variation) are available: The Ashlands and Studio Sanctum",
+    "Added new SFX for Flamecho attacks",
+    "Improved lighting on Hemlock’s arenas"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1847920302252873"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T17:03:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.172Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T17:03:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.175Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-03T17:03:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.173Z"
+  },
+  {
+   "id": "dead-as-disco-341592@major-2026-10-14",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "The Halloween Mini Update Is Live",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-14T16:08:50.000Z",
+   "notes": [
+    {
+     "title": "🎃 Hey Disco Crew! 🎃",
+     "items": [
+      {
+       "text": "Something crept into the club overnight. The Halloween Update is live, a spooky seasonal drop to keep the floor warm while we cook up what’s to come, and it comes with a little trick, a couple of treats, and a new place to dance in the dark. Grab your glad rags, the spooky season is officially on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A New Challenge: Trick and Treat",
+     "items": [
+      {
+       "text": "There is a new Challenge waiting once you have cleared Dahlia's level. Trick and Treat is our seasonal test of nerve, and it is the velvet rope to everything else in this drop. Clear it and the treats are yours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Treat One: The Disco-o`-Lantern",
+     "items": [
+      {
+       "text": "Score well on the Trick and Treat Challenge and Charlie unlocks the Disc-o`-Lantern, a new cosmetic that is exactly as ridiculous as it sounds and exactly as spooky as you are hoping. Wear it anywhere. We won’t stop you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Treat Two: The Bewitching Pumpkin 8-bit",
+     "items": [
+      {
+       "text": "There is also memorabilia, the Bewitching Pumpkin 8-bit, ready and waiting over at Stix's. A little retro glow for the shelf for you to add to your ever-growing collection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A New Look for the Crypt",
+     "items": [
+      {
+       "text": "The Subcity Crypt has been relit for the occasion, a fresh seasonal take on an arena you already know, dim and moody and dressed for the night. And while you are back home, take a lap around the Dive Bar, the place has been decked out for Halloween too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Show Us Your Pumpkin",
+     "items": [
+      {
+       "text": "That is the drop. Short and sweet, the way a good seasonal treat should be. Pull on the Disc-o`-Lantern, drop into the Subcity Crypt, and show us your look, post a clip or a screenshot and tag Dead as Disco so we can see the floor light up with jack-o-lanterns this week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s all for now, but rest assured, we have much more in store down the road. Until then, keep the lights low and the bass loud, and watch the dark corners of the Dive Bar. The music never dies around here. Neither does anyone else.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay spooky, Disco Crew.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Dead as Disco Team: P.S. Don’t forget that we’re nominated for a Golden Joystick! Vote for us as the Best Early Access Game here: We couldn’t have gotten here without all of you, our amazing community!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "There is a new Challenge waiting once you have cleared Dahlia's level. Trick and Treat is our…",
+   "keyChanges": [
+    "There is a new Challenge waiting once you have cleared Dahlia's level. Trick and Treat is our seasonal test of nerve, and it is the velvet…",
+    "Stay spooky, Disco Crew",
+    "There is also memorabilia, the Bewitching Pumpkin 8-bit, ready and waiting over at Stix's. A little retro glow for the shelf for you to add…"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1846651706674810"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-14T16:08:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.170Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-14T16:08:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.171Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-14T16:08:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.171Z"
+  },
+  {
+   "id": "dead-as-disco-341592@major-2026-09-29",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "[Patch Notes] - 29 September Update - La Pantera",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-29T16:06:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello folks! We are thrilled to announce our biggest Early Access update yet!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our newest Idol, Dahlia, has taken the stage! This means a full new Story level, new dialogue, new cosmetics, new challenges, new skills, new memorabilia, and more! But that's not all, check out below for a ton of new features and improvements that come as part of this update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hotfix October 14, 2026 (Halloween!)",
+     "items": [
+      {
+       "text": "Halloween is heating up! Added a new version of the Subcity Crypt arena (color 2) - available immediately",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new “Trick and Treat” challenge - unlocked by completing Dahlia’s level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new “Disc-o'-Lantern” head cosmetic - unlocked by completing the new “Trick and Treat” challenge with 2 stars or higher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new “Bewitching Pumpkin 8 bit” memorabilia item, to decorate near Stix’s bar - unlocked by completing the new “Trick and Treat” challenge with 2 stars or higher: ___",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Hotfix October 7, 2026",
+     "items": [
+      {
+       "text": "Fixed an issue where sometimes flashback would not hit its intended target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted some input settings on controller to make it easier to do a takedown on a stunned enemy and not accidentally trigger a finisher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where Dahlia’s level could softlock when KOing her with burn during her Panther Eyes attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Charlie could be hit during the transition to the Dahlia boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies were not spawning on Round 2 on the Cosmo Dome arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Beach maps would not have their water after playing on Divine Depths",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Arora would sometimes stay on the ground after an aerial takedown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Small optimizations to Smoke Stans to help with performance: ___",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hotfix October 1, 2026",
+     "items": [
+      {
+       "text": "Adjusted the “Perfect Strikes” node in Charlie’s skill tree to do more damage for basic attacks when perfect. This allows Stan enemies to be stunned in 4 perfect hits instead of 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where re-activation of Thunderstuck (Dex’s ability) were not working properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where sprinting Bass Invader was not working properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where finishing the bouncer in Dahlia’s level at a specific time in the music caused Charlie to move in slow motion and throw the camera off",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where time spent in the dialog at the beginning of Dahlia’s level was counting against the player for scoring penalties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could “ride” the tornado during the Dahlia boss fight: NOTE: Leaderboards have been reset due to the large volume of new changes: ___: NEW IDOL AND STORY LEVEL",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Experience the fiery fury of La Pantera as you battle Dead as Disco's pianist and dancer, Dahlia, in a completely new story level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dahlia prefers longer attack combos as she will jump in and out of Charlie's range. She'll also employ a few tricks as she dances around the battlefield",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new Flamecho enemy will rain fire down on Charlie's head and then rapidly move in to close range for an unblockable strike and counterable follow-up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New skill tree for Dahlia now available after defeating her story level. Her signature ability, Phantom Dance, allows Charlie to do an empowered dodge, leaving an AoE damaging Pyroette in his wake. A follow up attack to that Pyroette can detonate it, causing additional damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New status effect, Burn, deals damage per beat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dahlia will appear in The Encore after she is defeated, with her own set of quests and dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5(!) new songs available: La Pantera (Radio Edit), La Pantera (Boss Remix), Sugar and Spice, Suavemente, and Kumbala",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8 new challenges are available: La Pantera, Rise to Fandom, Sugar and Spice, Sweet Memories, Total Meltdown, Sibling Rivalry, Suavemente, and Kumbala",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New arenas to unlock from Dahlia: The Nightshade and Obsidian Overture",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Dahlia cosmetics can now be unlocked for Charlie to be even more stylish (if that's even possible)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Dance moves are available: Salsa Fan, Honest Hips, and Bad Boy Boogie",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A variety of Dahlia memorabilia items can now be unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Flamecho, Smoking Stan, and Dahlia (boss) added to Infinite Disco: COMBAT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Health bars and targeting indicator have undergone a visual pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked some rules for when health bars appear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is now an indicator next to enemy health bars when Charlie has a Takedown token available. We noticed many players forgetting to use their Takedowns and introduced this as an option. If you prefer the old behavior, it can be toggled off in Settings > Gameplay > UI > Takedown Indicator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dodge indicators now have their button light up during the perfect window. This is to make it more clear when dodges are guaranteed to be safe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Normal counter indicators can no longer change to music synced counter indicators mid-attack (the yellow spikey ones). Additionally, we improved enemy attack behavior to make the music synced counters more consistent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made off-screen indicators more visible by giving them an animation and making them more centered in the game screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lowered the priority of Stan attacks compared to other enemies. In other words, bigger enemies will attack more often",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bass Invader: initial activation cost has been reduced from 2 bars of Fever to 1 bar, but will constantly drain Fever as it charges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bass Invader: when charged and the player runs out of Fever, it will be released automatically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sprint slide attack will no longer drop combo if performed without a target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: initial activation cost reduced from 2 bars to 1 bar, but will start draining Fever as long as it's being charged",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: regains its float hit reaction on the initial summon of the black hole",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: damage on the stab has been increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: added some VFX on initial black hole summon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chain Lightning: added 1 extra bounce for perfect activation of Chain Lightning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perfect Strikes upgrade will no longer grant additional damage boost upon initiating an attack with Perfect timing. Fever gain multiplier value is 20%. KNOWN ISSUE: The in-game text does not correctly reflect this and will be updated in a future patch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matchsticks causes both Drumstick Toss and Backup Sticks to apply Burn. The in-game text does not correctly reflect this and will be updated in a future patch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill tree text, description, and formatting updated across all skill trees",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Included perfect bonuses on Idol Abilities and upgrades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Prophet's barrage counter ending itself early",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed projectiles not being perfectly dodgeable when multiple are fired at once",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where under very rare circumstances Charlie could be launched in the air when fighting Dex in Phase 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some new combat animations: SETTINGS AND KEYBINDINGS",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Settings menu has undergone a visual revamp and reorganization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller buttons can now be remapped under Controller > Controller Mapping: INFINITE DISCO",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Select: new visual pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Select: added a bunch of new triggers for swapping arenas: Dance Move, Flashback, Finisher, Perfect Counter, damage taken, every X KOs, and wave end. You can also select multiple of these at the same time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Select: added the ability to choose the pool of arenas to choose from when an arena swap occurs (so you can exclude Green Screen!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Challenge, Down With Authority: changed Mod to Bass Invader Focus, so only Bass Invader is active and other Idol Abilities are disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Round 60 causing enemies to instantly kill you. After encountering the modifier it would persist into Challenges and early rounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where an arena swap could happen on Takedown input without activating the Takedown ability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Custom: fixed an issue where saving a challenge would use the last hovered song instead of the selected one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom: new UGC Mod which grants unlimited Fever: GENERAL",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Encore: added new dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Encore: cosmetic/memorabilia UI will now show current and target counts under condition (for unlock conditions based on count of something)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Encore: area upgrades now feature speakers, which will play your jukebox music throughout the bar. Basically, as you level up your bar, you'll hear the music better!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Placed \"Restart Level\" as the first option on the death (Results) screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where inputs were being incorrectly ignored when using the shorter perfect input windows mod",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed difficulty select widget losing (and being unable to regain) focus in situations where the boss dialogue was spammed through",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Charlie would be sinking/bouncing on the floor in Prophet's Phase 1 intro",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where moveset sync counters wouldn't trigger correctly on transitions when the player was in a Finisher or a Takedown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Localization fix for ES: \"New Playlist\" was too small in the Song List screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various VO bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small general optimization improvements: SPECIAL THANKS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To the playtesters that played an early version of Dahlia and whose feedback was vital for us making a number of improvements!: KNOWN ISSUES",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dahlia level: if Charlie knocks out the bouncer at the exact right time in the song, he will briefly move in slow motion and experience some camera issues. We are working on a fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dahlia level: Combo currently gets dropped during the Boss intro cutscene. We are working on a fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 20,
+    "balance": 3,
+    "other": 48,
+    "ps5": 0
+   },
+   "headline": "Added a new “Trick and Treat” challenge - unlocked by completing Dahlia’s level",
+   "keyChanges": [
+    "Added a new “Trick and Treat” challenge - unlocked by completing Dahlia’s level",
+    "New status effect, Burn, deals damage per beat",
+    "New arenas to unlock from Dahlia: The Nightshade and Obsidian Overture"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1844751498234744"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-29T16:06:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.168Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-29T16:06:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.169Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-29T16:06:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.169Z"
+  },
+  {
+   "id": "dead-as-disco-341592@post-2026-09-17",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "[Patch Notes] - 17 September - Talk Like a Pirate",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-09-17T16:02:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Arr, mateys! Talk Like a Pirate Day be comin' and some celebration be in order!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new shanty, “Row, Ye Scallywags!” by Vane be added to Free Play in Infinite Disco",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A “Row, Ye Scallywags!” Challenge has been sighted off the port bow (and can be found at the very bottom of the Challenges list)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Those souls that conquer the “Row, Ye Scallyways!” Challenge with 2 Stars or higher will forevermore be able to play it on the jukebox in The Encore: NOTE: This shanty be a licensed song, so lower yer Streamer Safe flag to see it.: Now go and dance till yer boots fly off, or we'll make ye walk the plank!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Arr, mateys! Talk Like a Pirate Day be comin' and some celebration be in order!",
+   "keyChanges": [
+    "Arr, mateys! Talk Like a Pirate Day be comin' and some celebration be in order!",
+    "A new shanty, “Row, Ye Scallywags!” by Vane be added to Free Play in Infinite Disco",
+    "A “Row, Ye Scallywags!” Challenge has been sighted off the port bow (and can be found at the very bottom of the Challenges list)"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1844115010492563"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-17T16:02:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.166Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-17T16:02:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.166Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-17T16:02:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.166Z"
+  },
+  {
+   "id": "dead-as-disco-341592@major-2026-08-03",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "[Patch Notes] - 3 August Update - Midsummer",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-03T16:02:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Join us for some fun in the sun with the Midsummer Update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "August Hotfix #2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some issues that made perfect dodge window too small when cancelling other attacks. This was most noticeable in Intense mode, but applied to all difficulties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In general, dodging should generally feel a bit more accurate and have no unexpected lost inputs: -----: August Hotfix #1: Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed duplicate wave clearing triggering when a wave transition was already pending",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced frequency of backup saves created when exiting Dive Bar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed enemies spawning outside the arena at Boogie Beach when swapping arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased the Perfect input window on Intense difficulty: Also Addressed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Made changes targeting enemies not spawning in free play - let us know if you're still seeing this: Leaderboards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All leaderboards are being reset with this hotfix: Known Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some players are still experiencing dropped inputs, resulting in unfair hits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Save files currently cannot be deleted. You can overwrite an existing save by creating a new one in its place, but a proper delete/save management flow is still in progress: -----: As our second major update, the Midsummer Update comes chock full of fun improvements to the game. There's a bunch of new content to acquire (new song! challenges! arenas! outfits! dance moves!) and use to realize your rockstar fantasy. We are taking full advantage of Early Access to experiment with some difficulty and balance changes that we can't wait to hear your feedback on. New tools in My Music (automatic BPM detection!) and Custom make it even easier to craft your own Disco experience. Plus we've got a whole slew of other additions like Medal.tv integration, Achievements, and (of course) bug fixes!: New Song, Challenges, and Content to unlock!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new remix of Maniac, \"Maniac (Skate Version)\" is in Free Play and featured in new Challenges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4 new arenas are available for unlock: Boogie Beach 1, Boogie Beach 2, Lunar Tides 1, and Lunar Tides 2. Yes, you can kick around the beach ball and destroy the sand castles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4 new full outfits (Head, glasses, clothes, and drumsticks) are available for unlock: D.E.D Original, Summer Flames, Vacay Vibes, and Vice Wave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A goal with these new cosmetics is to start increasing the mix-and-match capability that's available",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elite Stardolls are now available in the Superior Sequencing challenge and for spawning in Custom Challenges. These large Stardolls have Super Armor and will fire 2 shots back to back, so keep your head on a swivel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4 new challenges are available featuring the items listed above: Boogie Beach Bash, Maniac (Skate), Superior Sequencing, and Dance Party",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Memorabilia is available for unlock: Boogie Board, Beach Ball, Inflatable Flamingo Tube, and Maniac (Skate) Record.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Dance Moves available for unlock: Thirsty Thrust, Stylish Shuffle, Smokin' Wave, Moonwalk: Intense Mode is now available for all story levels!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "NOTE: because we are in Early Access, we are experimenting with a variety of ways to introduce difficulty into the game and are excited to hear your feedback to shape the ultimate form that difficulty takes in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This mode is intended to add an additional level of challenge for our players, but is not the upper limit of difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You must clear Amped mode to unlock Intense",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy damage is doubled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perfect windows are reduced by 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Healing hearts are removed from levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moshers, Security Guards, Stardoll Snipers, and Bouncers have Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No checkpoints: Achievement Unlocked: Added Achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam and EGS now both have achievements available to players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These should take into account past play - so our more dedicated players will get a lot of them on login",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NOTE: This is most likely not the final list of Achievements for the game. We wanted to get some basic ones in to get the system online - with the goal to add more later. Since we are in Early Access, these ones are fairly basic as they target things that are unlikely to change: My Music and Automatic BPM/offset detection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are thrilled to announce that we have our first pass of automatic BPM/offset detection in the game! Just press the \"Auto Detect\" button next to Tempo on the My Music window and let it do its magic. We've used it a lot internally - but having all of you using it will help us make sure it's stellar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the in-game file picker and completely replaced Windows file picker with it when using adding \"My Music\". This resolves a few edge case bugs with the Windows file picker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a warning before using the new file picker for streamers so they don't show anything they don't intend to: Challenges and Challenge Playlists",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made the transitions between songs in Challenge playlists to be more seamless",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the UI to show the title and mods to be on the left side of the screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Mods can now be viewed on the pause screen (for any challenges with active mods)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom - Added \"Perfect Window Timing (Multiplier)\" as a tunable mod. So you can tweak how easy or hard it is to have Perfect timing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom - Added the ability to apply Super Armor to enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom - Added \"Takedown Token Regen Duration (Multiplier)\" as a tunable mod. So you can tweak how easy or hard it is to acquire Takedown Tokens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom - Added more UI clarity for when tunable mods are selected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom - Tunable mods will only apply if they are different from their default value",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom - Sunken Stans and Sunken Moshers can now be spawned",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom Challenges now have leaderboards too, so if you share a challenge, you can compare scores with folks playing the same custom challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom Challenges: fixed an issue where the maintain spawn count option sometimes had less enemies over time: Gameplay: Each patch during Early Access we want to listen to player feedback and make adjustments to continue to improve abilities. Overall goals include making sure abilities are impactful (but not overpowered) and that they serve their own niches. We recognize that there is more work to be done to make them feel music matched and that will be a focus in the future. These are also not the final form of the abilities, so expect more changes over time as the game develops. Please keep the feedback coming!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arora skill tree: Singularity has been made riskier to use, but with a couple of buffs as well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Will no longer set enemies airborne and causes generally smaller hit reactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The attack that came out upon release has been removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No more invulnerability upon release",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pull radius has been increased slightly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Will now apply pull to enemies that are air juggled and knocked down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dex skill tree: removed Thunderstruck's multi-tap from base version, it's now part of the upgraded version of Thunderstruck (Ride the Lightning) only",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hemlock skill tree: Bass Invader received a slight damage nerf to try and move away from its total dominance in boss clear speed (don't worry, speedrunners, it's still good). Certain frames of Bass Invader no longer grant Invulnerability but instead grant Uninterruptable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Idol abilities were incorrectly granting Fever Meter upon striking their targets, you will no longer gain Fever Meter from hits as a result of Idol abilities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Windmill will now pull the target towards Charlie on hit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated hit react type for Backup Sticks (charged Drumstick Toss) to a knock-up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drumstick Toss confers a slightly more severe hit reaction to hit enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Super Armor is now a purple-ish/white color in the UI and VFX. This is because the previous yellow was getting confused with the yellow color for counters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where you could interrupt the scripted Echo during the transition from the Reactor arena in Dex's level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where hitting Hemlock while he was doing his transition into phase 3 could rarely cause him to stay in phase 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stardoll lasers now confer a more severe hit reaction upon hitting the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Addressed Stardoll laser visibility in darker arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved lighting for Hemlock level Platform and general optimization pass",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Arora Boss' cleave attack is a little bit louder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "SFX adjustments for Prophet Boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for Charlie falling out of bounds in rare cases on the Bridge in Dex's level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with lumen that caused lighting issues for some players at the transition to the Highway in Prophet's level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated 5 Star score for challenges: Sprint and Slide Real Smooth, It's a Takedown, Heavy Kick Holdout, Windmill For The Win: Medal Integration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We now have a basic integration with Medal.tv to help capture gameplay clips",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inside of Metal, users can select which options they want to auto generate clips",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "By default, the following will automatically create clips: Level Won (Story & Infinite Disco), 3 K.Os within 16 beats, Any 3 of the following within 16 beats of time (Takedown, Perfect Counter, Dance Move): General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charlie and enemies now appear in front of the 3, 2, 1 Countdown UI. Why? Because it's cool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where Studio Smash Hit, Complex Situation and Versus Challenges were not counting toward unlock conditions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Fever Rush not working for the \"Perform Ability\" custom objective",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where \"ability used\" objectives weren't incrementing in some cases if another ability was activated during the ending of the current ability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a couple of cases in the Prophet Level where combo would reset during transitions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix an issue where the camera focus could get in a bad state during the Faith challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the 3-2-1 countdown at start of levels didn't pause when game is paused",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the Skill Tree detail panel where button prompt text for various skills went outside the box",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Slightly improve visibility and usability of offscreen indicators",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General UX/UI improvements on Cosmetics/Memorabilia/Skill Tree details panel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new UI sounds for Infinite Disco UI interface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an icon for random dance selection in the cosmetics UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "UX pass on Advanced Editor, cleaned up hotkey displays",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UX Pass on the My Music Screen. All input fields now have a background to make it more obvious it's an input field. Toned down some of the warning text. Made the buttons more consistent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the water wouldn't always work properly when arena swapping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed leaderboards not being scrollable with Gamepad Right Stick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with leaderboard size expanding more than expected when using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hemlock Will Now Use The Correct Staggered VO Lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some of Prophet's voice lines getting cut off",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Windmill move description updated to be more understandable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the Drill Headspin dance move heart sound was playing twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "There was a train sound coming from the disco ball in The Encore, this no longer happens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed text cutting off for mouse/keyboard when changing key binds",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed framerate drops when using a PS controller through Bluetooth",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some godrays spawning on the cars in Prophet's Highway arena: Localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"Skill Tree\" text on Stage Select is fixed and inside the box for ES, FR, PL, PT",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Japanese and Simplified Chinese incorrect formatting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Localized \"New\" in the Skill Tree menu idol nav icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed incorrect simplified Chinese translation in Custom challenges > Enemy Spawns list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added extra glyphs so Polish characters are displayed correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 25,
+    "balance": 2,
+    "other": 66,
+    "ps5": 0
+   },
+   "headline": "Improved lighting for Hemlock level Platform and general optimization pass",
+   "keyChanges": [
+    "Improved lighting for Hemlock level Platform and general optimization pass",
+    "Added new UI sounds for Infinite Disco UI interface",
+    "Added an icon for random dance selection in the cosmetics UI"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1839676055895153"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-03T16:02:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.162Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-03T16:02:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.165Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-03T16:02:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.163Z"
+  },
+  {
+   "id": "dead-as-disco-341592@1",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "UPDATE 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-16T16:09:26.000Z",
+   "notes": [
+    {
+     "title": "Hey Disco Crew!",
+     "items": [
+      {
+       "text": "Your words: \"When's the next update?\" Our Response: Right now! A New song, New arena, New enemies, New Cosmetics, New dance moves, Fresh leaderboards, and a ton of other improvements!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is our first big needle drop since we launched Early Access a month ago. Built from your reports, your feedback, and your frankly unreasonable high scores. The first two hotfixes warmed up the crowd, now it's time for the headline act.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now onto the details for first stop of our Summer Flames Tour!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New on the Setlist",
+     "items": [
+      {
+       "text": "\"Versus\" by Dex takes the stage! Beat the new Versus Challenge to unlock a new record, and the brand new Mind's Eye arena. Clear it with 2 stars or more and there is a new outfit with your name on it. One Challenge, three rewards. Get in there and mix it up!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fresh Faces in the Pit",
+     "items": [
+      {
+       "text": "Elite Surging Echoes have joined the Tour, and they did not come to be polite. Harder to hit, and packing new moves of their own they're here to shred. Yes, you can spawn them in Custom Challenges. Yes, we want to see what you do with that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Versus Challenge also debuts Super Armored Enemies, extra health, zero flinch they will be a much tougher nut to crack. We haven't added them to Custom Challenges yet, but they will be next update. Tell us how they feel. We're listening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A Step Up for Custom Challenges",
+     "items": [
+      {
+       "text": "We've written a love letter to everyone bending Custom Challenges into beautiful nonsense:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Challenge Playlists are live. String Challenges together, Normal, Custom, any order, and see how many you can take down back to back. Works just like Free Play Playlists. Build the gauntlet. Break your friends. (Send us the clips.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tunable Modifiers. The new Mods section lets you dial in your Challenge: enemy damage multipliers, enemy health, Fever bars, Takedown tokens, Fever generation speed, hearts, and max caps on all of it. Your rules. Your fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Swapping is back in Infinite Disco! You can swap dynamically in Free Play on a round count, a hotkey, or on Takedowns. Creators, this one's for you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enjoy the new toys, and let us know what you want to see next...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bust a Move (On Purpose)",
+     "items": [
+      {
+       "text": "We've added Dance Moves to the cosmetics menu, where they can be unlocked and assigned to one of 4 inputs (1–4 on keyboard, d-pad on controller). Leave a slot empty and Charlie will rock a random unlocked dance instead. Is there a move that kills your groove? Then just remove it from the rotation via the cosmetics menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Some moves from the old random pool now need unlocking, but we've added a bunch of new ones to chase too. Key bindings for Dance Moves have also been updated so the Pause screen and Move List now match.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Fresh Slate, Cleaner Boards",
+     "items": [
+      {
+       "text": "All of the leaderboards have been reset. With the gameplay changes in this update, everyone starts from zero, and we've increased anti-cheat protection, because you told us the boards mattered and we agree. The race for the top starts now. We've also added a setting to hide leaderboards entirely if you just play for the flow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tuning the Mix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balance changes drawn straight from how you're actually playing:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: damage after launch reduced; flat score bonus decreased; full-charge time increased; score is now awarded on black hole release rather than on reaching charge level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fever Meter: Fever gain from perfect inputs reduced; deflecting projectiles now grants Fever",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tap Bass Invader now hits twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "You Reported It, We Fixed It",
+     "items": [
+      {
+       "text": "Fixed Charlie not picking the correct counter when blocking a punch from his right side, thanks Ryze for the Discord report!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Dex escaping bounds in the final phase of his boss fight (he's contractually obligated to stay)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Hemlock ending up under the floor and occasionally refusing to transition his arena in phase 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed enemies spawning outside the playable space in Infinite Disco",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed enemies ending up airborne or above Charlie on perfect counters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Bass Invader change sound persisting after getting hit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bridge transition sync in Dex's level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a hiccup in Shield Guard's counter attack animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "It Just Feels Even Better",
+     "items": [
+      {
+       "text": "New air juggle animations hitting airborne enemies is now as satisfying as it should be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New quick get-up animations when knocked back and dodging in time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Meteor kick animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Charlie's ranged attacks flow better with smarter clockwise/counter-clockwise rotations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Security guard baton slashes are more visible; pick-up FX for hearts and hidden objects pop more",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects blocking the view on Hemlock's platform now properly dither",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lighting quality and optimization pass on Prophet Boss phases 1 and 2, plus updated car flyby sounds and more honk warning variations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Repositioned the Finisher indicator and Health Bar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Access(ible) All Areas",
+     "items": [
+      {
+       "text": "Font adjustments to description text for dyslexic players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New setting to hide leaderboards for players who'd rather not see them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Backstage at The Encore",
+     "items": [
+      {
+       "text": "Encore upgrades are more noticeable; collectables now have a collect sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jukebox DJ Cappy bobs to the beat (as is right and proper)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hemlock is no longer a broken record about the lack of Power Juice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Idols do a lot less moaning and groaning in general",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a minor visual bug with the Encore's ceiling fog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New settings to auto-pause when",
+     "items": [
+      {
+       "text": "The game loses focus or the in-store overlay opens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The platform UI overlay opens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Your controller disconnects mid-set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "The Full Set List",
+     "items": [
+      {
+       "text": "Slight redesign of the Custom menus in Infinite Disco; arena variations now listed directly in the arena list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed needing to exit and re-enter Infinite Disco to see newly unlocked arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed stray blue dots near the border of the Green Screen arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "BPM now displays with 2 decimal places everywhere it should",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advanced Song Editor: beat offsets no longer incorrectly apply to custom BPM sections; setting Tempo now carries through to My Music on initial add",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "My Music: fixed deleting a currently playing song; fixed re-added missing songs sometimes not saving to disk; fixed issues adding songs in the full game after adding them in the Demo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed DLSS quality mode being stuck on Auto when navigating left to right",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Frame Rate Limit (On Battery) no longer stays active while charging",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the game losing focus when tweaking Button Glyphs with a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Free Play bug where popups disrupted the system menu stack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Correct controller \"Back\" prompt now shows when rebinding keyboard keys with a controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the \"Failed to retrieve data\" typo on leaderboards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Turned down the Fever Bar full sounds in the mix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lighting adjustments across various levels and arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted Arora's second-quest repeatable lines for clarity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Widescreen support fixes, text spacing/wrapping adjustments, dialogue tweaks, and localization fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an option to opt out of anonymous telemetry",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various UI/UX improvements, particularly in Custom Challenges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Summer Flame Tour has just started. Drop your feedback on Super Armor, Elite Echoes, and arena swapping, this is Early Access done properly, and your reports shape what comes next.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the next stop!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Dead as Disco Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 13,
+    "balance": 1,
+    "other": 40,
+    "ps5": 0
+   },
+   "headline": "New air juggle animations hitting airborne enemies is now as satisfying as it should be",
+   "keyChanges": [
+    "New air juggle animations hitting airborne enemies is now as satisfying as it should be",
+    "New quick get-up animations when knocked back and dodging in time",
+    "New Meteor kick animation"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1835236783574880"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T16:09:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.159Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T16:09:26.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.160Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-16T16:09:26.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.160Z"
+  },
+  {
+   "id": "dead-as-disco-341592@major-2026-06-16",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "[Patch Notes] - 16 June Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-16T16:07:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Disco Crew!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "June (but released in July!) Hotfix #3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To help address a rare issue where players are reporting lost saves, we have started keeping backup saves at: %localappdata% -> Pagoda -> Saved -> SaveGamesBackup. Find the save you want and then remove the “-backup-x” to overwrite the save with the backup of your choice. We’ll post more detailed instructions on our Discord for anyone that needs it. We are still looking into the root cause of this issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a crash related to having a playlist with multiple My Music songs that no longer exist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some crashes related to specific mods: June Hotfix #2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hopeful fix for an issue that would cause players to fly into the air after the bridge crumble transition in Dex’s level (RIP super flight)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Swap - Changed the swap to be instant, as the wipe outwards was causing some unintended issues. So the instant swap should be better for performance and recording. We will evaluate some fancier swaps in the future",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Swap - Removed Green Screen from the pool of available swaps. We will be looking into giving the player more control over this in the future",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Swap - Fixed an issue where some arenas had incorrect lighting after a swap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arena Swap - Fixed some issues where water effects were not working after an arena swap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a variety of issues in the Advanced Song Editor where offsets would cause the metronome to not align with the visible beat lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players can now unlock the \"I Must Be Perfect\" Graffiti by completing the Versus Challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where players were unable to edit tunable mod settings for an existing custom challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a number of mods were causing crashes. While we can’t guarantee mod compatibility in the future, this was one case the mod creators could not resolve on their own and we were able to supply a fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where playlists were not working in Custom mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where max health and fever mods could persist into Free Play or other Challenges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where leaderboards would not correctly update after restarting a level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed leaderboards not being scrollable with Gamepad Right Stick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some localization text issues in Simplified Chinese: -----: June Hotfix #1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players were incorrectly being told they needed to re-add existing songs to My Music: We are still looking into a number of other reported issues from the June Update and expect to have a second hotfix to address many of them: -----: We are back with our first large update since Early Access Launch! We got out two quick hotfixes in response to the feedback and bugs we received - and this is our first delivery focused on new content (but also bug fixes and adjustments as well!): In this updated we wanted to give some new content across the board (Challenge, Dance Moves, an arena, a new outfit, and even a new song) while adding more tools to the Custom Challenges toolbox.Many of the adjustments we made were drawn directly from feedback and reports from all of you. You'll also see us take full advantage of Early Access by introducing things at an early stage so we can use your feedback to inform future improvements.: Please let us know what you think about all the new toys - we are listening!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "ALL LEADERBOARDS HAVE BEEN RESET. With the changes and new update, we wanted a fresh slate for folks to compete for high scores!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Dex could get out of bounds in the final phase of his boss fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a new animation for Meteor kicks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed bridge transition to be more in sync in Dex's level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Created new quick get-up animations for when the player gets knocked backwards/forwards and initiates a timely dodge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where enemies might end up in the air or above Charlie when performing perfect counters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some objects that were blocking the view on Hemlock's platform now properly dither",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved lighting quality and optimization pass on Prophet Boss's Phase 1 and 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pick-up FX for hearts and hidden objects should be more obvious",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where the Bass Invader change sound persists beyond getting hit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "There are new air juggle animations, so that hitting airborne enemies feels more fun and organic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted security guard baton FX to make slashes more visible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted position of Finisher indicator and Health Bar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We have fixed a bug that prevented Charlie from picking the correct counter where he blocks a punch coming from his right side. Thanks Ryze for the report on Discord!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated car flyby sounds in Prophet. Also added more variations to honk warning indicators",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a hiccup in Shield Guard's counter attack animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have made Charlie's ranged attacks feel more fluid thanks to nicer clockwise vs counter-clockwise rotations based on the previous animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where enemies would sometimes spawn outside of the playable space in Infinite Disco",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Hemlock would end up under the floor during his transition to phase 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Hemlock wouldn't transition his arena to phase 3 in rare occasions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Singularity: Damage after being launched has been reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: Flat score bonus has been decreased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: Time to full charge has been increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Singularity: Now awards score upon release of the blackhole instead of upon achieving charge level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fever Meter: Fever gain from perfect inputs has been reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fever Meter: Deflecting projectiles now grants Fever",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tap Bass Invader now hits twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Challenge Playlists",
+     "items": [
+      {
+       "text": "The Challenge Playlist feature is now live! Make the ultimate Challenge with multiple songs to test your abilities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now string together Challenges in any order you want to see how many Challenges you can defeat back to back",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This functions very similar to Playlists in Free Play Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Normal Challenges and Custom Challenges can both be used in Challenge Playlists",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Song, Arena, Enemy, Cosmetic, and Challenge",
+     "items": [
+      {
+       "text": "A new song called \"Versus\" by Dex is now available! There's a new Versus Challenge to unlock this record for the Jukebox in The Encore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the new Mind's Eye Infinite Disco arena, which can be unlocked by defeating the Versus Challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new cosmetic outfit that can be unlocked by defeating the Versus Challenge with 2 stars or more",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new enemy type: Elite Echoes. These enemies are even harder to hit, with the ability to dodge some Flashback attacks. They also have some new attacks up their sleeve",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Elite Echoes can be spawned in Custom Challenges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The new Challenge spawns enemies with Super Armor. Enemies with Super Armor have additional health (as armor) and do not flinch with being hit. Super Armor enemies are not available in Custom Challenges yet, but are planned for the next update: We'd love to hear your feedback about Super Armor and Elite Echoes to help us in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Selectable Dance Moves",
+     "items": [
+      {
+       "text": "Dance moves have been added to the Cosmetics menu, where they can be unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Dance can be equipped to one of 4 inputs (1,2,3,4 keys on keyboards by default, d-pad for controller).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If no dance is assigned to an input explicitly, a random dance among unlocked ones will be used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dances can be added/removed from random rotation in the Cosmetics menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some Dance Moves that were previously in the old random selection will need to now be unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However there are new Dance Moves to obtain now as well!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the key bindings for Dance move, now the Pause screen and Move List bindings should match",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Arena Swapping",
+     "items": [
+      {
+       "text": "Arena swapping is back in Infinite Disco!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now dynamically swap arenas in Free Play mode, allowing for even more fun capture moments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Options are to swap on a number of rounds, on a hotkey, or on Takedowns: We'd love to hear feedback on what else you'd like to see here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tunable Mods",
+     "items": [
+      {
+       "text": "Added tunable player and enemy settings to Custom Challenges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In the Mods section, you can now modify various settings for your Challenge and input the values you'd like to use",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new supported mods are: Adjust Enemy Damage to Player (multiplier), Add Enemy Health, Add Fever Bars, Add Takedown Tokens, Adjust Fever Generation Speed (multiplier), Add Hearts, Set Max Hearts, Set Max Fever Bars, and Set Max Takedown Tokens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Accessibility",
+     "items": [
+      {
+       "text": "Font adjustments to description text to accommodate dyslexic players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a setting to hide leaderboards for players that would prefer to not see them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "The Encore",
+     "items": [
+      {
+       "text": "Made some of the Encore upgrades more noticeable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a collectable sound for collectables in the Encore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Jukebox DJ Cappy now bobs to the beat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a minor visual bug with the Encore's ceiling fog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Auto-pause",
+     "items": [
+      {
+       "text": "Game can now auto-pause in a few circumstances based on a setting:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pause when in background: Pauses when the game loses focus or the in-store overlay is open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pause on platform UI open: Pauses the game when the platform UI overlay is open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pause when controller disconnected: Pauses if the game is playing with a controller and it disconnects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Adjusted the repeatable lines for Arora's second quest to be more clear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hemlock is no longer a broken record when he gets angry about the lack of Power Juice in the Encore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Idols in general do a lot less moaning and groaning in the Encore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slight redesign of the Custom menus in Infinite Disco",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased anti-cheat protection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed blue dots that appeared when near the border of the Green Screen arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the player had to exit and re-enter Infinite Disco to see recently unlocked arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed BPM being displayed in some places rounded to integer instead of with 2 decimal places",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for an issue with Advanced Song Editor where using a beat offset with custom BPM sections would apply that offset to the sections",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Setting the Tempo in Advanced Editor now changes it in My Music on initial song add",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where it was possible to delete a My Music song that's currently playing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where DLSS's quality mode couldn't be changed from Auto when going from left to right",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where re-adding missing songs to My Music could sometimes not saving to disk",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues when trying to add songs to My Music in the full game after adding them in the Demo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Frame Rate Limit (On Battery) no longer remains active for charging batteries",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed game losing focus when tweaking the \"Button Glyphs\" setting with controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug in Free Play where showing a popup message would cause the system menu stack to get disrupted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If trying to rebind a keyboard key using a controller, the correct controller prompt will appear to go \"Back\"",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed \"Failed to retrieve data\" typo on leaderboards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Infinite Disco now lists arena variations directly in list of arenas, instead of having a separate UI element for variants",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turned down the Fever Bar full sounds in the audio mix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lighting adjustments in various levels and arenas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a number of bugs to properly support widescreen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added option to opt out of sending anonymous telemetry",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various UI and UX improvements, particularly in Custom Challenges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various adjustments for text spacing and wrapping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various dialogue adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various localization fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 30,
+    "balance": 4,
+    "other": 59,
+    "ps5": 0
+   },
+   "headline": "Added a new animation for Meteor kicks",
+   "keyChanges": [
+    "Added a new animation for Meteor kicks",
+    "Improved lighting quality and optimization pass on Prophet Boss's Phase 1 and 2",
+    "Elite Echoes can be spawned in Custom Challenges"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1835236783574874"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T16:07:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.157Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T16:07:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.158Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-16T16:07:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.158Z"
+  },
+  {
+   "id": "dead-as-disco-341592@2",
+   "gameId": "dead-as-disco-341592",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-13T02:06:25.000Z",
+   "notes": [
+    {
+     "title": "Hey Disco Crew!",
+     "items": [
+      {
+       "text": "We have been blown away by all the positive reception and support we’ve received from our players! Dead as Disco has an 95% Overwhelmingly Positive review score globally, and it's sold over over 200k copies in less than a week. This is absolutely mind-blowing, and it's all thanks to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've spent the last week watching player streams and reading feedback, which has helped us narrow down key issues so we can respond to them quickly. This included fixing Hemlock issues we'd never seen before and stack of custom challenge issues we discovered thanks to the crazy things players have been building with them. On Monday we rolled out Hotfix 1, fixing over 30 items directly reported by players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Check out the full Hotfix 1 Patch Notes here",
+     "items": [
+      {
+       "text": "We are going to continue that quick response time with another hotfix planned for next week, followed by a fuller patch in June.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hotfix #2",
+     "items": [
+      {
+       "text": "The next hotfix will be focused around Free Play and Challenge improvements, With over 30 unique songs Free Play has a ton of content for players to experience, so we're focusing on making Free Play more chill and inviting (like the Demo) while challenges continue to offer players, well... a challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjustments to Stage Select to give players more information about each stage and what each difficulty entails. Now you’ll actually know what the differences are!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reducing the amount of friction for getting into Free Play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leaderboards are returning to Free Play songs!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heart drops will be added to Free Play to make the experience more chill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arora’s meteors are still a pain in the butt. We’ve got a couple more tweaks there to make them feel better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some new arenas and challenges! Even with our focus on fixes, we still want to make sure we are putting in some new content as well - even in a hotfix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug fixes - yup, plenty of these!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Then in June, we’ll be looking at a larger patch that’s more feature/content focused. Things to look out for in that patch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Selectable Dances feature. The current Dance Move randomly selecting a dance was always a stopgap. We’ll be introducing the ability to select which dance you want and multiple control bindings so you can style the way you want. Of course, there will be some new dance moves to earn and collect as well!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Challenge playlists. We’ll be giving you the ability to string together challenges back to back to create your own Challenge playlists. We are excited to see what sorts of custom craziness y’all come up with!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More mods for Custom Challenges. Custom challenges is an area that we will continue to improve with each and every patch. We’ll keep adding more - and we want to hear what you want!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The return of Arena Swapping. Players from the early demo and playtests will remember the ability to dynamically swap arenas that we had to remove due to a number of issues. We are bringing this back!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll also introduce a totally new song and arena with this update, so keep your eyes open for more info on that",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Accessibility improvements. One goal for us during Early Access is to continuously improve accessibility. We’ve gotten some feedback from you and we’ll be taking our first step on improving this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Of course, plenty of bug fixes and balance adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And this is just all the stuff coming in the short term! You can check out our roadmap here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As we move into Summer, you’ll start hearing more about the next Idol and all the great new content coming in the leadup to their reveal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s worth noting that our roadmap is intentionally flexible so that we have the ability to respond to what we see from our community. We are always looking at our bug reports, Discord, streams, etc to determine what are the most important things for us to address next. So please keep it coming! We appreciate all your support and can’t wait to keep making Dead as Disco better for you! <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kytsu (James)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Executive Producer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0
+   },
+   "headline": "Reducing the amount of friction for getting into Free Play",
+   "keyChanges": [
+    "Reducing the amount of friction for getting into Free Play",
+    "Leaderboards are returning to Free Play songs!",
+    "Heart drops will be added to Free Play to make the experience more chill"
+   ],
+   "sourceIds": [
+    "steam-3404260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3404260/view/1832700592785177"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-13T02:06:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.152Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-20T23:57:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3404260",
+      "checkedAt": "2026-12-02T16:24:10.155Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-20T23:57:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:10.154Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,561 @@
+{
+ "game": {
+  "id": "demons-of-asteborg-142485",
+  "igdbId": 142485,
+  "name": "Demons of Asteborg",
+  "cover": {
+   "imageId": "co2oc4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2oc4.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "argpr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/argpr.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "demons-of-asteborg-142485@1.1",
+   "gameId": "demons-of-asteborg-142485",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-09-02T14:50:16.000Z",
+   "notes": [
+    {
+     "title": "Dear Asteborgians,",
+     "items": [
+      {
+       "text": "We've been watching you play and we've been reading your feedback since the release at the beginning of August and here we are at the end of the month, patching things up in this 1.1 version ! A big thanks to the community for helping us out making these changes and to all the players really.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The update addresses some difficulty adjustments and includes bugfixes. This 1.1 version also adds achievements and new graphic options to fix screen tearing or lag which could appear on some devices. A macOS version is coming and should be ready to launch in the following days.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please read our kickstarter update if you have been involved with it or if you are waiting for your physical copy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "added: Emulation menu directly accessible from game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: sync mode configuration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: vsync configuration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: Emulation menu localization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: Steam achievements",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "fixed: changing joypad configuration does not trigger random inputs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "added: new Easy mode, the player has an unlimited number of lives and can no longer have a Game Over. When the player has no health left, he will reappear at the last checkpoint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: \"Emulation\" text for all languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: emulation options access in main menu + pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: secret in Castle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: blocks in catacombs when player has the lost fragment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: a \"tutorial\" is now displayed when the player encounters \"ladders\" for the first time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: the game timer now takes into account the game time before a Game Over",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "added: Joelle Geoffroy in the credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "changed: some backers' names were not correct in credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Gareth is now closer to Bohort in Castle cinematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: changed a room in Swamp (T) that was sometimes considered unfair because of a swinging rope.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: fixed mistakes in the Portuguese language",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: corrected some mistakes in the English language",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: zombie tree health decreased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: toxic flower health decreased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Big bone skeleton hands health decreased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Big bone hand possessed charge attack sound effect added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Noggle cannonball attack triggers automaticaly on evasion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Noggle cannonball attack startup duration increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: zombie cow speed increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Zadimus charge window duration increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: Zadimus straight orb attack speed increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: the back of Executioner does not hit while running",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: rat hurtbox decreased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: raid attack hitbox arranged",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: bonewheel hitbox increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: removed Haystack references",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: mod mantis to remove exploit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: sword combo are easier to perform",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: removed spider nest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: cannot do damage to last phase kzorox with regular attacks anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: modified collision in Lucifer room E to avoid getting pushed in the wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: changed Bors to Bohort in German translation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: improved dair hitboxes for Gareth and gareth ragnarok",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: can now damage chests with down air",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: improved down air damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: reduced mp consumption from flamethrower (4 to 3)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: removed -100 coins malus on gameover (normal mode)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: improved Gareth F-air height size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: nerfed last room of Lucifer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: changed Eingange by Steuerung in Deutch translation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: modified self test / fast test to distinguish faulty SRAM but still valid saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: self-test on SRAM only report error if saves are really damaged (ignore SRAM errors if still usable)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: updated SRAM / SAVE methods for safer operation (use data redundancy)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: disable SRAM warning/error message if already displaed (can be re-enable by using self-test)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "changed: updated ROM header (v1.1)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fixed: sometimes when dying with Gareth in Castle, the player reappeared as Bohort, forcing the player to start the level from the beginning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: it happened that when quitting the game in Castle and then resuming the game, the player was Gareth instead of Bohort.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: water movement in Village (P) that could make the player pass through walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: (Kraken Boss) the player was keeping his acceleration when he fell in the water, which caused a continuous fall when reappearing on the raft",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: Noggle health is now displayed at the start",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: Big bone hand catch same frame as being stunned invisibility fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: Big bone initial position",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: Zadimus orb being destroyed same frame as attacked crash fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: Zadimus vs bohort healthbar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: Littlebone burried cancel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: villager zombie hitbox",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: room K black water in village if coming from boulder room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: french flag",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: pumpkin and fork crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: possible bug with Uther in mountain when player don't get all the bonuses in the room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: some stranges collisions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: italian translation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: can now bounce on Mantis with down air + no more damage when player is behind Mantis when it charges",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: music now stops after every boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: fork now update its hitbox outscreen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: removed Maria's ghost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fixed: disable Z80 on SRAM access to avoid possible sound driver corruption",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 23,
+    "balance": 0,
+    "other": 41,
+    "ps5": 0
+   },
+   "headline": "added: Emulation menu directly accessible from game",
+   "keyChanges": [
+    "added: Emulation menu directly accessible from game",
+    "added: sync mode configuration",
+    "added: Emulation menu localization"
+   ],
+   "sourceIds": [
+    "steam-1382790"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1382790/view/4020014099088480437"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-02T14:50:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1382790",
+      "checkedAt": "2026-12-02T16:24:13.259Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-02T14:50:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1382790",
+      "checkedAt": "2026-12-02T16:24:13.259Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-09-02T14:50:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:13.259Z"
+  }
+ ],
+ "issues": []
+}
