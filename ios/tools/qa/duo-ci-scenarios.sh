@@ -720,6 +720,14 @@ notes801-std|notes801-ax5) # #801 (notes alert copy): no-notes-update new and ol
     done
     launch -qaRoute $r $ex -qaOrientation landscape; sleep 8; snap notes801 "$z-$rn-cl"
   done ;;
+gate9) # v0.7.0-beta.1 What to Test checks 2, 5 and 1 by real taps: sort persists across a full relaunch; adding a game shows "Looking for PS5 updates"; Date added by tap.
+  launch -qaRoute library/playing; sleep 6; snap gate9 1-library
+  sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap gate9 2-menu
+  sim-use tap --label "Date added" --device "$UDID" >/dev/null 2>&1; sleep 3; snap gate9 3-date-added
+  echo "gate9 after pick: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Sorted by' | cut -c1-160 | tr '\n' ';')"
+  xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 2; xcrun simctl launch "$UDID" $B >/dev/null; sleep 12; snap gate9 4-relaunched
+  echo "gate9 after relaunch: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Sorted by' | cut -c1-160 | tr '\n' ';')"
+  launch -qaRoute add-via-search/135400/library; for i in 1 2 3 4; do sleep 3; snap gate9 5-add-$i; echo "gate9 add $i: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Looking for|No patch notes|Minecraft' | cut -c1-140 | head -3 | tr '\n' ';')"; done ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
