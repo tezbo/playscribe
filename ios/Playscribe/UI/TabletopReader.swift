@@ -76,7 +76,7 @@ extension AppModel {
         let title = name.isEmpty ? (headline?.isEmpty == false ? headline! : "Update") : name
         let subtitle = headline.flatMap { $0.isEmpty || $0 == title ? nil : $0 }
         var out = [ReaderSection(id: "overview", title: title, subtitle: subtitle, body: qaLongText ? Self.qaLongBody : (r.summary ?? ""))]
-        for (i, k) in (r.keyChanges ?? []).enumerated() {
+        for (i, k) in r.whatsNew(ps5Page: r.isPS5Listed).enumerated() {
             let parts = k.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
             let parsed = ReaderTitle.parse(k)
             if parsed.group == nil, parts.count == 2 {
