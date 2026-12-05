@@ -143,6 +143,8 @@ enum LibraryLayout: String, CaseIterable, Identifiable {
 struct LibraryShelf: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.verticalSizeClass) private var vSize
     @Environment(\.railWidth) private var railWidth
     @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(LibraryLayout.key) private var layout: LibraryLayout = .tiles
@@ -244,6 +246,18 @@ struct LibraryShelf: View {
         }
         return out
     }
+
+    /// s-07-cover-go-live (Iris layout A): in Closed, with updates in the deck, the cover is the Library's first page. It replaces the
+    /// Latest updates deck there, because its pages are the deck's cards. No deck, no cover: the caught-up card stays.
+    /// By size class, never by pose name or device (Iris, cover-wrap spec 1): compact width with regular height only, which is Closed
+    /// portrait and a plain iPhone in portrait. Compact height keeps the deck as signed on #803.
+    private var coverShown: Bool {
+        hSize == .compact && vSize == .regular && duo.pose != .tabletop && !heroOnRightPage
+            && model.libraryTab == .playing && !model.latestDeck.isEmpty
+    }
+    /// What stays under the cover's bottom edge: the Library peeking above the floating tab bar.
+    static let coverPeek: CGFloat = 40
+    static let coverTabBarRoom: CGFloat = 84
 
     /// Closed landscape (container wider than tall): the compact first screen.
     private var closedWide: Bool { duo.pose == .closed && duo.isLandscape }
@@ -447,6 +461,16 @@ struct LibraryShelf: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if coverShown {
+                    // Full bleed under the status bar and across both page margins; its bottom edge leaves the peek and the tab bar's room.
+                    FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: duo.safeArea)
+                        .frame(height: max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14))
+                        .padding(.leading, -(16 + duo.safeArea.leading))
+                        .padding(.trailing, -(16 + duo.safeArea.trailing))
+                        .padding(.top, -(duo.safeArea.top + 12))
+                        .statusBarArt()
+                        .id("library-cover")
+                }
                 // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's
                 // title is the navigation bar's, so there the line leads the lower half.
                 if duo.pose == .tabletop && model.libraryTab == .playing { FeedStatusLine() }
@@ -459,6 +483,9 @@ struct LibraryShelf: View {
                         Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id("library-title")
+                            // The 40 pt peek under the cover: a tap scrolls to the Library (Iris, cover-wrap spec 4).
+                            .onTapGesture { if coverShown { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("library-title", anchor: .top) } } }
+                            .accessibilityAddTraits(coverShown ? .isButton : [])
                         if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                     }
                 }
@@ -593,7 +620,7 @@ struct LibraryShelf: View {
                                                      (duo.size.height * (typeSize.isAccessibilitySize ? 0.46 : 0.42)).rounded()),
                                       moreCount: model.latestDeckOverflow)
                         .id(poseKey)
-                } else if duo.pose != .tabletop && !heroOnRightPage && !closedWide {
+                } else if duo.pose != .tabletop && !heroOnRightPage && !closedWide && !coverShown {
                     // Closed, field focused or holding text: the deck stays MOUNTED but takes no room, no taps and no VoiceOver. Removing it
                     // changed the tree under the focused field and dropped the keyboard after the third key (Mac dd82a22, 3 of 3).
                     let deck = model.latestDeck
