@@ -247,6 +247,10 @@ struct LibraryShelf: View {
 
     /// Closed landscape (container wider than tall): the compact first screen.
     private var closedWide: Bool { duo.pose == .closed && duo.isLandscape }
+    /// Closed landscape below accessibility sizes: chips, Sort and Genre on one row (Iris on #803, by size class).
+    private var filterRowMerged: Bool {
+        closedWide && !typeSize.isAccessibilitySize && model.libraryTab == .playing
+    }
 
     /// The one exception to one order in every pose (docs/ux-acceptance.md B-12, Nadia 24 Nov): at accessibility sizes in Closed
     /// (portrait and landscape) and Tabletop the filter chips follow the tiles, so a game is on the first screen. Nothing else moves.
@@ -612,6 +616,20 @@ struct LibraryShelf: View {
                         if duo.pose == .book, let fold = duo.division {
                             FilterBar().frame(width: max(0, fold.minX - 24 - 16), alignment: .leading)
                                 .clipped().contentShape(Rectangle())
+                        } else if filterRowMerged {
+                            // Closed landscape at standard size (Iris on #803): the chips and the Sort and Genre buttons share one
+                            // row, so the first row of tiles shows. Where they do not fit whole, the two rows stack as before.
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 12) {
+                                    FilterBar().frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls().fixedSize(horizontal: true, vertical: false)
+                                }
+                                .frame(minHeight: 44)
+                                VStack(alignment: .leading, spacing: 14) {
+                                    FilterBar().frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls()
+                                }
+                            }
                         } else {
                             FilterBar().frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -625,7 +643,7 @@ struct LibraryShelf: View {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
                 // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
-                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !filterRowMerged { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -697,7 +715,8 @@ struct LibraryShelf: View {
             }
             .scrollTargetLayout()
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.top, closedWide ? -24 : 12)   // closed landscape: about 8 pt under the bar (Iris on #803)
+            .padding(.bottom, 12)
             .padding(.trailing, railWidth)
             .coordinateSpace(name: LibraryScroll.contentSpace)
             if duo.pose != .tabletop { EdgeFadeClearance() }
