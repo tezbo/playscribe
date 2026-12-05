@@ -620,9 +620,9 @@ struct LibraryShelf: View {
                             // Closed landscape at standard size (Iris on #803): the chips and the Sort and Genre buttons share one
                             // row, so the first row of tiles shows. Where they do not fit whole, the two rows stack as before.
                             ViewThatFits(in: .horizontal) {
-                                HStack(spacing: 12) {
-                                    FilterBar().frame(maxWidth: .infinity, alignment: .leading)
-                                    LibraryListControls().fixedSize(horizontal: true, vertical: false)
+                                HStack(spacing: 8) {
+                                    FilterBar(trailingRoom: 0).frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls(spacing: 8).fixedSize(horizontal: true, vertical: false)
                                 }
                                 .frame(minHeight: 44)
                                 VStack(alignment: .leading, spacing: 14) {
@@ -643,7 +643,7 @@ struct LibraryShelf: View {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
                 // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
-                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !filterRowMerged { LibraryListControls() }
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles) { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -715,7 +715,7 @@ struct LibraryShelf: View {
             }
             .scrollTargetLayout()
             .padding(.horizontal, 16)
-            .padding(.top, closedWide ? -24 : 12)   // closed landscape: about 8 pt under the bar (Iris on #803)
+            .padding(.top, closedWide ? -14 : 12)   // closed landscape: a tighter gap under the bar (Iris on #803); more clips the fold harness's picker frame
             .padding(.bottom, 12)
             .padding(.trailing, railWidth)
             .coordinateSpace(name: LibraryScroll.contentSpace)
@@ -872,6 +872,8 @@ struct UpcomingSortLabel: View {
 /// Not a chip (a chip picks with one tap): the label in secondary ink, the value semibold in the action colour, the chevron in the
 /// action colour, on the chip fill in a capsule, at least 44 pt tall. No menu title (HIG pull-down buttons: the button says it).
 struct LibraryListControls: View {
+    /// Gap between the Sort and Genre buttons when they share a line.
+    var spacing: CGFloat = 12
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.duo) private var duo
@@ -1013,7 +1015,7 @@ struct LibraryListControls: View {
             // One line when both fit whole; stacked, each full width, Sort first, when they do not (AX sizes: never truncated,
             // never a sideways scroller).
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
+                HStack(spacing: spacing) {
                     sortButton(oneLine: true)
                     if showsGenre { genreButton(oneLine: true) }
                     Spacer(minLength: 0)
@@ -1036,6 +1038,8 @@ struct LibraryListControls: View {
 
 /// Filter pills on one line; Sort lives in the View menu (D-12).
 struct FilterBar: View {
+    /// Room kept after the last chip in the scrolling row; the merged Closed landscape row asks for none.
+    var trailingRoom: CGFloat = 24
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -1091,7 +1095,7 @@ struct FilterBar: View {
                 HStack(spacing: 8) {
                     ForEach(LibraryFilter.allCases) { f in chip(f, rows: rows) }
                 }
-                .padding(.trailing, 24)
+                .padding(.trailing, trailingRoom)
             }
             .edgeFade(40)
         }
