@@ -728,6 +728,17 @@ gate9) # v0.7.0-beta.1 What to Test checks 2, 5 and 1 by real taps: sort persist
   xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 2; xcrun simctl launch "$UDID" $B >/dev/null; sleep 12; snap gate9 4-relaunched
   echo "gate9 after relaunch: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Sorted by' | cut -c1-160 | tr '\n' ';')"
   launch -qaRoute add-via-search/135400/library; for i in 1 2 3 4; do sleep 3; snap gate9 5-add-$i; echo "gate9 add $i: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Looking for|No patch notes|Minecraft' | cut -c1-140 | head -3 | tr '\n' ';')"; done ;;
+land803) # #803 Closed landscape Library: std and AX5, All/Owned/Watching chips scrolled, the sort list opened, a game page back; then Closed portrait and Book unchanged.
+  for z in std ax5; do ex=""; [ $z = ax5 ] && ex="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute library/playing $ex -qaOrientation landscape; sleep 8; snap land803 $z-cl-top
+    echo "land803 $z cl: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'pose:|Sorted by|Genre|Watching|Owned|Checked|tile-' | cut -c1-150 | head -9 | tr '\n' ';')"
+    sim-use tap --label "Sorted by" --device "$UDID" >/dev/null 2>&1; sleep 2; snap land803 $z-cl-sort-open
+    sim-use swipe --from 400,300 --to 400,100 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap land803 $z-cl-scrolled
+  done
+  for z in std ax5; do ex=""; [ $z = ax5 ] && ex="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute library/playing $ex; sleep 6; snap land803 $z-cp
+    launch -qaRoute library/playing $ex; fold 90 landscape-left; sleep 6; snap land803 $z-book
+  done ;;
 bug096b) # bug-096 (#797) AX5 Tabletop: open the sort list, then small finger scrolls inside the lower half; each step is shot and dumped right away so the picture and the frames agree.
   ex="-UIPreferredContentSizeCategoryName $AX5"
   launch -qaRoute library/playing $ex; fold 90 portrait; sleep 3
