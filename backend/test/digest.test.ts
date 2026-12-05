@@ -143,7 +143,8 @@ test('bug-102: an interface line never leads while a gameplay line fits; post bl
   const blurb = headlinesOf([{ title: 'Changes', items: [
     it('EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below'), it('General, Audio, and Visual'),
     it('Want to provide us direct feedback about EA SPORTS FC 27?'), it('²Addressed with the help of player feedback or notification'),
-    it('Xbox Series X|S: 11.25 GB'), it('That’s all for this one - thank you for playing!'), it('Addressed various stability issues that could have occurred', 'fixed'),
+    it('Xbox Series X|S: 11.25 GB'), it('Here are your top 3!'), it('A huge thank you to everyone around the world who voted in the poll'), it('Did your favorite Pal make the top spots? You can check out the full list'),
+    it('Added the beta onNeighborChanged event for custom block components', 'new'), it('That’s all for this one - thank you for playing!'), it('Addressed various stability issues that could have occurred', 'fixed'),
   ] }], 'Update 1.2.1')
-  assert.deepEqual([blurb.headline, blurb.keyChanges], ['Addressed various stability issues that could have occurred', undefined])
+  assert.deepEqual([blurb.headline, blurb.keyChanges], ['Addressed various stability issues that could have occurred', ['Added the beta onNeighborChanged event for custom block components']])
 })
