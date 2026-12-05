@@ -387,8 +387,11 @@ struct CoverLockup: View {
     var body: some View {
         HStack(spacing: 6) {
             BrandMark(size: glyph, lit: BrandMark.isLit(totalUnread: model.totalUnread))
+            // One word never breaks mid-letter ("Playscrib / e" at AX5): one line, whole.
             Text(Brand.name).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.onDarkText)
+                .lineLimit(1).fixedSize(horizontal: true, vertical: false)
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Brand.name)
     }
