@@ -262,6 +262,12 @@ struct LibraryShelf: View {
             .flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets.top ?? 0
         return max(live, fallback)
     }
+    /// The cover's own safe area: the window's top inset (the scroll view runs under the status bar), the page's sides.
+    private var coverSafeArea: EdgeInsets {
+        var e = duo.safeArea
+        e.top = Self.windowTopInset(fallback: duo.safeArea.top)
+        return e
+    }
     /// What stays under the cover's bottom edge: the Library peeking above the floating tab bar.
     static let coverPeek: CGFloat = 40
     static let coverTabBarRoom: CGFloat = 84
@@ -470,12 +476,12 @@ struct LibraryShelf: View {
             VStack(alignment: .leading, spacing: 14) {
                 if coverShown {
                     // Full bleed under the status bar and across both page margins; its bottom edge leaves the peek and the tab bar's room.
-                    FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: duo.safeArea)
+                    FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: coverSafeArea)
                         .frame(height: max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14))
                         .namedFrame("frontCover")
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
-                        .padding(.top, -(Self.windowTopInset(fallback: duo.safeArea.top) + 12))
+                        .padding(.top, -12)   // the page's own 12 pt top padding
                         .statusBarArt()
                         .id("library-cover")
                 }
@@ -813,6 +819,8 @@ struct LibraryShelf: View {
         .environment(\.readingMarks, marks)
         // The cover runs under the status bar: the scroll view starts at the safe area, so its clip cut the art there (cream band, 5 Dec stills).
         .scrollClipDisabled(coverShown)
+        // The scroll view itself runs under the status bar while the cover leads, so the art starts at the screen's top edge.
+        .ignoresSafeArea(.container, edges: coverShown ? .top : [])
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
