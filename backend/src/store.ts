@@ -6,6 +6,7 @@ import { artworkUrl, squareCoverUrl } from './artwork.ts'
 import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
+import { registry } from './registry.ts'
 import { cleanText, hasWordGap, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
@@ -130,12 +131,16 @@ const withoutGaps = (h: { headline?: string; keyChanges?: string[] }) => {
   return { ...(h.headline && !hasWordGap(h.headline) ? { headline: h.headline } : {}), ...(keyChanges?.length ? { keyChanges } : {}) }
 }
 
+// Sources that say when an update went live but never what changed (a status page): a release fed only by them has no notes, however it was stored (bug-100).
+const STATUS_SOURCES = new Set(Object.values(registry.games).flatMap((g) => g.sources.filter((x) => x.kind === 'statuspage').map((x) => x.id)))
+
 export const releaseFromRow = (db: DB, r: Row): Release => {
   // Tagged on read, so stored notes follow the current platform rules.
   const sourceIds = json<string[]>(r.source_ids, [])
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
-  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
+  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
   const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
   const displayName = cleanText(r.display_name) || r.display_name

@@ -241,7 +241,8 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // carries the PC number ("update 1.2.11") is just "Update": the PC number is never shown as a PS5 version; the PS5 row keeps its own.
   if (!pcBuildNamed && s.kind === 'rss' && s.trust === 'official' && consoleVersionOf(post.body) && pcNumberIsTitled(naming.displayName, post.body))
     naming = { ...naming, displayName: naming.displayName.replace(/\s+\S+$/, '') || 'Update' }
-  const notes = extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
+  // A status page says when an update went live (the Completed entry), never what changed: its maintenance sentence is not patch notes (bug-100, Fortnite).
+  const notes = s.kind === 'statuspage' ? [] : extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
   const kind = () =>
     classify({ title: post.title, notes, announcedAt: post.publishedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, post.publishedAt), platformReleaseDate: game.ps5_release })
 
