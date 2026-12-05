@@ -1468,6 +1468,28 @@ final class AppModel {
             openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
+        // QA (INTERNAL, bug-097): "repeat-lines/<game>" a live PS5 update whose headline is also What's new bullet 1 and a line in a group,
+        // with bullets 2 and 3 repeated in another group (the Minecraft 26.60 shape).
+        case "repeat-lines" where parts.count == 1:
+            let gameID = parts[0]
+            let now = Date.now
+            let head = "Added custom sounds for Ice block"
+            let b2 = "Fixed multiple narration enumeration problems within modals"
+            let b3 = "Updated order and descriptions of text background opacity options in Accessibility tab"
+            let release = Release(
+                id: "qa-repeat-lines-\(gameID)", gameID: gameID, displayName: "Update 26.60",
+                kind: .patch, kindBasis: .studio, announcedAt: now,
+                notes: [NoteSection(title: "Sounds", items: [NoteItem(text: head)]),
+                        NoteSection(title: "Accessibility Features", items: [NoteItem(text: b2), NoteItem(text: b3)]),
+                        NoteSection(title: "Gameplay", items: [NoteItem(text: "Fixed a crash when loading a save.")])],
+                sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live, version: nil,
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: head, summary: nil, keyChanges: [head, b2, b3], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            openRelease(gameID: gameID, releaseID: release.id)
         case "ps4-update" where parts.count == 1:
             let gameID = parts[0]
             let now = Date.now
