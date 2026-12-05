@@ -620,11 +620,18 @@ struct LibraryShelf: View {
                             // Closed landscape at standard size (Iris on #803): the chips and the Sort and Genre buttons share one
                             // row, so the first row of tiles shows.
                             // The chips scroll sideways when the width is short (Iris: never dropped); Sort and Genre keep their size.
-                            HStack(spacing: 8) {
-                                FilterBar(trailingRoom: 0).frame(maxWidth: .infinity, alignment: .leading)
-                                LibraryListControls(spacing: 8).fixedSize(horizontal: true, vertical: false)
+                            // Only where the chips keep their whole row (350 pt): a narrower page stacks the two rows as before.
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 8) {
+                                    FilterBar(trailingRoom: 0).frame(minWidth: 350, maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls(spacing: 8).fixedSize(horizontal: true, vertical: false)
+                                }
+                                .frame(minHeight: 44)
+                                VStack(alignment: .leading, spacing: 14) {
+                                    FilterBar().frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls()
+                                }
                             }
-                            .frame(minHeight: 44)
                         } else {
                             FilterBar().frame(maxWidth: .infinity, alignment: .leading)
                         }
