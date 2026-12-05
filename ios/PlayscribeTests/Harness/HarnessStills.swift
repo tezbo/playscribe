@@ -60,7 +60,7 @@ struct HarnessStillsTests {
                         file: env["HARNESS_VIEW"].flatMap { $0.isEmpty ? nil : "\($0)-\(id)-\(size)" } ?? "\(id)-\(size)")
     }
 
-    private func still(_ id: String, _ size: String, _ category: UIContentSizeCategory, route: String?, view: String?, tall: Double,
+    func still(_ id: String, _ size: String, _ category: UIContentSizeCategory, route: String?, view: String?, tall: Double,
                        dir: String, file: String) async throws {
         // Seconds per phase (model and render, then PNG), in the index line, so the screen-diffs run time can be read per still.
         let clock = ContinuousClock(), t0 = clock.now

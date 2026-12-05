@@ -65,5 +65,20 @@ extension HarnessPose {
                     occlusions: [CGRect(x: 525, y: -82, width: 144, height: 82)], expected: .tabletop),
     ]
 
-    static func named(_ id: String) -> HarnessPose { catalog.first { $0.id == id }! }
+    /// s-07-iphone-audit: a plain iPhone has no reserved regions, so it is always Closed (or Open when the width class is regular, a Pro Max on
+    /// its side). Not in `catalog`, so no gate or screen-diff matrix counts them. Window sizes are Apple's points; safe areas are the
+    /// standard iPhone ones (portrait 59 top, 34 bottom; landscape 59 each side, 21 bottom). The system tab bar is not drawn offscreen
+    /// as it is on a phone, so these show app-owned layout only.
+    static let iPhones: [HarnessPose] = [
+        HarnessPose(id: "iphone", container: CGSize(width: 393, height: 759), safeArea: UIEdgeInsets(top: 59, left: 0, bottom: 34, right: 0),
+                    compactWidth: true, expected: .closed, inferred: true),
+        HarnessPose(id: "iphoneLandscape", container: CGSize(width: 734, height: 372), safeArea: UIEdgeInsets(top: 0, left: 59, bottom: 21, right: 59),
+                    compactWidth: true, expected: .closed, inferred: true),
+        HarnessPose(id: "promax", container: CGSize(width: 440, height: 860), safeArea: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
+                    compactWidth: true, expected: .closed, inferred: true),
+        HarnessPose(id: "promaxLandscape", container: CGSize(width: 832, height: 419), safeArea: UIEdgeInsets(top: 0, left: 62, bottom: 21, right: 62),
+                    compactWidth: false, expected: .flat, inferred: true),
+    ]
+
+    static func named(_ id: String) -> HarnessPose { (catalog + iPhones).first { $0.id == id }! }
 }
