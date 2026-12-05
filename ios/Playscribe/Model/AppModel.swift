@@ -1048,8 +1048,20 @@ final class AppModel {
             nav.anchors[pageKey] = nav.anchors[ReleaseDetailView.anchorKey(id)]
             nav.anchors[ReadingPlace.offsetKey(pageKey)] = nil
             select(gameID, releaseID: id)
+            // Tabletop pages through sections instead of scrolling: the reader lands on the section that holds the place (bug-099).
+            if let r = release(gameID, id) {
+                readerIndex[gameID] = Self.readerSectionIndex(forAnchor: nav.anchors[pageKey], sections: readerSections(r).map(\.id))
+            }
         }
         nav.detailReleaseID = nil
+    }
+
+    /// bug-099: where a reading place in the scrolling update page falls in Tabletop's sections. The grouped notes are the
+    /// "fixes" section, the game basics are "facts"; above the first group (or with no place) it stays on the overview.
+    static func readerSectionIndex(forAnchor anchor: String?, sections: [String]) -> Int {
+        guard let mark = ReadingPlace.mark(anchor) else { return 0 }
+        let id = mark == "mark-about" ? "facts" : "fixes"
+        return sections.firstIndex(of: id) ?? 0
     }
 
     /// An Updates-tab push waiting for the tab to be on screen (`enterOneColumn`); not persisted.
