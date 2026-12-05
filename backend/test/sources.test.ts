@@ -98,6 +98,14 @@ test('Fortnite: Epic\'s status page makes a release when the downtime is Complet
   const f = ps5Of(db, 'fortnite@43.10')!
   assert.deepEqual([f.status, f.verification, f.liveAt?.value.slice(0, 10)], ['live', 'official', '2026-11-12'])
   assert.equal(f.liveAt?.value, '2026-11-12T10:49:20.000Z', 'dated at the Completed time (the real v43.10 item), not the 09:00 start or the 22:49 scheduling')
+  // bug-100: the maintenance sentence says the update went live, not what changed, so the update has no notes and no headline built from it.
+  const rel = store.getRelease(db, 'fortnite@43.10')!
+  assert.deepEqual(rel.notes, [])
+  assert.equal(rel.headline, undefined)
+  assert.equal(rel.keyChanges, undefined)
+  // A release stored with that sentence before this rule is served without it.
+  db.prepare("UPDATE releases SET notes = ? WHERE id = 'fortnite@43.10'").run(JSON.stringify([{ title: 'Changes', items: [{ text: 'Fortnite: Downtime for v43.10 Update. Completed - The scheduled maintenance has been completed.', ps5ProOnly: false, pcOnly: false, category: 'other' }] }]))
+  assert.deepEqual(store.getRelease(db, 'fortnite@43.10')!.notes, [])
 })
 
 test('the PC number in a studio title is dropped only when the post lists it as PC; no other official RSS name changes', async () => {
@@ -727,4 +735,16 @@ test('Ubisoft news: a Twitch Drops post filed as patch notes and a season recap 
   )
   assert.deepEqual(posts.map((p) => [p.postId, !!p.news]), [['ignt.3', false], ['ignt.1', true], ['ignt.2', true]])
   assert.ok(isTestBuildPost('Spearfall PTS Patch Notes'))
+})
+
+// bug-100: Jun's Takashi session listed trailers, anti-cheat notices, dev blogs and plans as updates for the live-service games.
+test('trailers, teasers and studio news are never updates, even tagged patchnotes; real patch titles that use the same words stay', async () => {
+  const { isNewsOnlyTitle } = await import('../src/ingest/claims.ts')
+  for (const t of ['Destiny 2: Ash & Iron Major Update Trailer', '"Spectre 35" Update Trailer!', 'Tower of Power | Free Update Trailer', 'Competitive Integrity Update: Modified PlayStation 4 Consoles',
+    'An Update from the Anti-Cheat Team - 11/19/2026', 'Dev Blog | Custom Servers: December Update Preview', 'Update Preview & Server Maintenance on Nov 26',
+    '[Important Notice] Details on Client Update & Launcher Replacement on Steam', 'December patch plans and last livestream of the year', 'Sifu | Final Title Update Reveal Teaser'])
+    assert.equal(isNewsOnlyTitle(t, { patchnotesTag: true }), true, t)
+  for (const t of ['Apex Legends: Latest Update 11/25/2026', 'Update 17.0.1', 'Patch Notes 1.4 - Character Reveal', 'Update 2.3 is out now! Watch the trailer', 'Hotfix 1.0.4 (trailer crash fixed)',
+    'Destiny 2: Monument of Triumph Update', 'October 29: Patch Notes', 'Patch 1.3: Anti-Cheat improvements'])
+    assert.equal(isNewsOnlyTitle(t, { patchnotesTag: true }), false, t)
 })
