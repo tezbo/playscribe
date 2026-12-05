@@ -92,15 +92,19 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
   const seen = new Set<string>()
   const keys: string[] = []
   for (const p of picks) {
-    const k = p.text.toLowerCase().slice(0, 40)
+    // bug-097: a closing full stop or spacing doesn't make a different line (Towerborne Update 9 led with "…all attacks" twice).
+    const k = p.text.toLowerCase().replace(/[\s.!…;:,]+$/, '').slice(0, 40)
     if (seen.has(k)) continue
     seen.add(k)
     keys.push(cutAtWord(p.text, 140))
-    if (keys.length === KEY_MAX) break
+    if (keys.length === KEY_MAX + 1) break
   }
   const subtitle = titleSubtitle(displayName)
   const headline = subtitle ? cutAtWord(subtitle) : keys[0] ? cutAtWord(keys[0]) : undefined
-  return { ...(headline ? { headline } : {}), ...(keys.length ? { keyChanges: keys } : {}) }
+  // bug-097: a headline quoted from the first key change is not repeated as What's new bullet 1 (Minecraft 26.60 showed "Added
+  // custom sounds for Ice block" as the subtitle and again as the first bullet); the key changes start at the next line.
+  const shown = subtitle ? keys.slice(0, KEY_MAX) : keys.slice(1, KEY_MAX + 1)
+  return { ...(headline ? { headline } : {}), ...(shown.length ? { keyChanges: shown } : {}) }
 }
 
 // Releases the app bundles with a hand-written headline (the demo games): the feed leaves them alone, because the app lets the feed's value win.
