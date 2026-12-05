@@ -128,3 +128,22 @@ test('developer-only group names fold into the creators group: code identifiers 
   // Words players use, and brand names written in CamelCase with two humps, stay.
   for (const t of ['Realms Hub', 'Gameplay', 'Character Creator', 'DualSense', 'GeForce', 'DirectX', 'Stability and Performance']) assert.equal(isCreatorGroup(t, 'minecraft'), false, t)
 })
+
+// bug-102: FC 27 Update 1.3.0 led with "Added the wage column to the Contract Renewal tab" while its gameplay changes sat lower down.
+test('bug-102: an interface line never leads while a gameplay line fits; post blurbs, labels, footnotes and sizes never lead or list', () => {
+  const it = (text: string, category: 'new' | 'fixed' | 'balance' | 'other' = 'other') => ({ text, category, pcOnly: false, ps5ProOnly: false })
+  const fc = headlinesOf([
+    { title: 'Made the following changes', items: [it('Shorter players are not able to bump much taller opponents off the ball'), it('Adjusted left-stick dribbling responsiveness for taller players', 'balance')] },
+    { title: 'Made the following changes', items: [it('Added the wage column to the Contract Renewal tab under Active Negotiations', 'new')] },
+  ], 'Update 1.3.0')
+  assert.equal(fc.headline, 'Adjusted left-stick dribbling responsiveness for taller players')
+  assert.ok(!fc.keyChanges?.[0]?.includes('wage column'), 'the interface line comes after every gameplay line')
+  // Only interface lines: one still leads, never none.
+  assert.equal(headlinesOf([{ title: 'Changes', items: [it('Added the wage column to the Contract Renewal tab', 'new')] }], 'Update 1.3.1').headline, 'Added the wage column to the Contract Renewal tab')
+  const blurb = headlinesOf([{ title: 'Changes', items: [
+    it('EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below'), it('General, Audio, and Visual'),
+    it('Want to provide us direct feedback about EA SPORTS FC 27?'), it('²Addressed with the help of player feedback or notification'),
+    it('Xbox Series X|S: 11.25 GB'), it('That’s all for this one - thank you for playing!'), it('Addressed various stability issues that could have occurred', 'fixed'),
+  ] }], 'Update 1.2.1')
+  assert.deepEqual([blurb.headline, blurb.keyChanges], ['Addressed various stability issues that could have occurred', undefined])
+})
