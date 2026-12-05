@@ -243,7 +243,7 @@ struct ReleaseBody: View {
                 Text(HonestMiss.pcOnlyBand(for: r)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("pcOnlyBand")
             }
-            let keys = ps5Page ? r.ps5KeyChanges : (r.keyChanges ?? [])
+            let keys = r.whatsNew(ps5Page: ps5Page)
             if !keys.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("What’s new").font(PlayscribeFont.headline).accessibilityAddTraits(.isHeader)

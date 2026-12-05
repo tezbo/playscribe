@@ -134,8 +134,11 @@ struct ModelTests {
         plain.pushLine = nil
         let fallback = NotificationService.body(for: plain)
         #expect(fallback.filter { $0 == ":" }.count == 1 && fallback.count <= 60)
-        // Nothing to say: the plain fallback.
+        // bug-097: the feed drops the key change the headline quotes, so the headline leads the alert when there is no push line.
         plain.keyChanges = nil
+        #expect(plain.headline != nil && NotificationService.headline(for: plain) != nil, "the headline leads when no key change is left")
+        // Nothing to say: the plain fallback.
+        plain.headline = nil
         plain.digest = nil
         #expect(NotificationService.body(for: plain) == "A new update is out")
         plain.digest = .init(new: 3, fixed: 5, ps5: 2)

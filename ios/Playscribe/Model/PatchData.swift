@@ -334,6 +334,15 @@ extension Release {
     /// Key changes fit for a PS5 page: PC-only lines removed.
     var ps5KeyChanges: [String] { (keyChanges ?? []).filter { !PCOnly.matches($0) } }
 
+    /// bug-097 (Iris): What's new without the line the headline already shows, matched on cleaned text. The groups stay whole.
+    func whatsNew(ps5Page: Bool) -> [String] {
+        let keys = ps5Page ? ps5KeyChanges : (keyChanges ?? [])
+        guard let h = ps5Page ? ps5Headline : headline else { return keys }
+        let norm = { (t: String) in LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased() }
+        let head = norm(h)
+        return keys.filter { norm($0) != head }
+    }
+
     /// The headline for a PS5 page; a PC-only headline gives way to the top PS5 key change.
     var ps5Headline: String? {
         if let h = headline, !PCOnly.matches(h) { return h }
