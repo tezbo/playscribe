@@ -439,17 +439,26 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     }
   }).filter((s) => s.items.length)
 
-/** Same-titled groups with nothing between them are one group: the first keeps its title, the items follow in order. Returns the titles that were merged, for the feed's log. */
-export const mergeAdjacentGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
+/**
+ * Same-titled groups are one group, wherever they sit in the notes (bug-098: Minecraft 26.60 listed "Gameplay" twice, two other groups apart,
+ * because the first rule only joined groups that were back to back). The first keeps its title and its place; the later items follow in order.
+ * Returns the titles that were merged, for the feed's log. Groups with no title are never merged with each other.
+ */
+export const mergeSameTitledGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
   const norm = (t: string) => t.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()
   const notes: NoteSection[] = []
+  const at = new Map<string, number>()
   const merged: string[] = []
   for (const s of sections) {
-    const last = notes.at(-1)
-    if (last && norm(s.title) && norm(last.title) === norm(s.title)) {
-      notes[notes.length - 1] = { ...last, items: [...last.items, ...s.items] }
-      merged.push(last.title)
-    } else notes.push(s)
+    const k = norm(s.title)
+    const i = k ? at.get(k) : undefined
+    if (i !== undefined) {
+      notes[i] = { ...notes[i]!, items: [...notes[i]!.items, ...s.items] }
+      merged.push(notes[i]!.title)
+    } else {
+      if (k) at.set(k, notes.length)
+      notes.push(s)
+    }
   }
   return { notes, merged }
 }

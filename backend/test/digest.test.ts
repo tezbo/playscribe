@@ -74,10 +74,10 @@ test('mods and packs stay visible groups: they are for players', async () => {
   for (const t of ['Mods', 'Resource packs', 'Behaviour packs', 'Behavior Packs']) assert.equal(isCreatorGroup(t), false, t)
 })
 
-test('same-titled groups that sit back to back merge; repeats with another group between stay', async () => {
-  const { mergeAdjacentGroups } = await import('../src/ingest/notes.ts')
+test('same-titled groups merge wherever they sit; the first keeps its title and place (bug-098: Minecraft 26.60 Gameplay twice)', async () => {
+  const { mergeSameTitledGroups } = await import('../src/ingest/notes.ts')
   const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
-  const { notes, merged } = mergeAdjacentGroups([
+  const { notes, merged } = mergeSameTitledGroups([
     { title: 'Changes', items: [it('One')] },
     { title: 'changes:', items: [it('Two')] },
     { title: 'Fixes', items: [it('Three')] },
@@ -85,6 +85,14 @@ test('same-titled groups that sit back to back merge; repeats with another group
     { title: '', items: [it('Five')] },
     { title: '', items: [it('Six')] },
   ])
-  assert.deepEqual(notes.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['One', 'Two']], ['Fixes', ['Three']], ['Changes', ['Four']], ['', ['Five']], ['', ['Six']]])
-  assert.deepEqual(merged, ['Changes'])
+  assert.deepEqual(notes.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['One', 'Two', 'Four']], ['Fixes', ['Three']], ['', ['Five']], ['', ['Six']]])
+  assert.deepEqual(merged, ['Changes', 'Changes'])
+})
+
+test('developer-only group names fold into the creators group: code identifiers for every game, Minecraft\'s technical names for Minecraft only (bug-098)', async () => {
+  const { isCreatorGroup } = await import('../src/ingest/creator-groups.ts')
+  for (const t of ['WidgetComponentGizmo', 'WorldSoundOptions', 'minecraft:use_modifiers', '.mcstructure Files']) assert.equal(isCreatorGroup(t), true, t)
+  for (const t of ['Commands', 'Logging', 'Editor', 'Debugger', 'Dedicated Server', 'SoundInstance']) { assert.equal(isCreatorGroup(t, 'minecraft'), true, t); assert.equal(isCreatorGroup(t, 'some-other-game'), false, t) }
+  // Words players use, and brand names written in CamelCase with two humps, stay.
+  for (const t of ['Realms Hub', 'Gameplay', 'Character Creator', 'DualSense', 'GeForce', 'DirectX', 'Stability and Performance']) assert.equal(isCreatorGroup(t, 'minecraft'), false, t)
 })
