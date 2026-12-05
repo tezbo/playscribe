@@ -8,7 +8,7 @@ set -uo pipefail
 UDID=$1; OUT=$2; LABEL=$3
 B=co.codeconnectors.playscribe
 AX5=UICTContentSizeCategoryAccessibilityXXXL
-ROUTES=${ROUTES:-"library/playing library/upcoming-seeded gamepage/dawnwalker ps5-state/dawnwalker/live no-notes-update/dawnwalker two-update/updates settings add first-run"}
+ROUTES=${ROUTES:-"demo sort/updated three-update many-updates/updates gamepage/dawnwalker ps5-state/dawnwalker/live no-notes-update/dawnwalker settings add first-run"}
 mkdir -p "$OUT"
 shoot() { # route orientation size
   local route=$1 ori=$2 size=$3 args=() f
