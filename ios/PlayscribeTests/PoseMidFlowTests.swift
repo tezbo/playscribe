@@ -85,6 +85,21 @@ struct PoseMidFlowTests {
         #expect(m.nav.anchors[ReleaseDetailView.restoreKey(r.id)] == "420", "and the pushed page is told where to come up")
     }
 
+    /// bug-099 (Jun, 0.7.0 beta 1, third build running): Tabletop's stage pages through sections, it does not scroll, so a place
+    /// read in the notes has to pick the section. Two-page kept its place; Tabletop opened on the overview.
+    @Test func aPlaceInTheNotesUnfoldsToTabletopsFixesSection() throws {
+        let m = model()
+        let r = try history(m).first { m.readerSections($0).contains { $0.id == "fixes" } }
+        let release = try #require(r, "no bundled update has grouped notes")
+        m.openGame(release.gameID, chapter: .updates)
+        m.listTap(release.gameID, releaseID: release.id, pushes: true)
+        m.nav.anchors[ReleaseDetailView.anchorKey(release.id)] = ReadingPlace.encode("mark-\(release.id)-fixed")
+        m.livePose = .tabletop
+        m.leaveOneColumn()
+        let sections = m.readerSections(release)
+        #expect(sections[m.readerIndex[release.gameID] ?? 0].id == "fixes")
+    }
+
     /// A tab change before the waiting push lands wins: the push is dropped.
     @Test func aWaitingUpdatesPushIsDroppedIfTheReaderLeavesTheTab() throws {
         let m = model()
