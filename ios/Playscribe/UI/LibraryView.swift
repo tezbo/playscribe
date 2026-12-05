@@ -22,6 +22,14 @@ struct LibraryView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
 
+    /// Closed landscape: the Checked line is the bar's subtitle under the inline title (system place for status text, Iris on #803).
+    /// A failed check keeps its line on the page, because it carries the Retry button.
+    private var libraryStatusSubtitle: String {
+        guard duo.pose == .closed && duo.isLandscape, model.libraryTab == .playing else { return "" }
+        if case .failed = model.feedStatus { return "" }
+        return model.feedStatusLine ?? ""
+    }
+
     var body: some View {
         Group {
             if model.data.collection.isEmpty || model.firstRunHold {
@@ -50,6 +58,7 @@ struct LibraryView: View {
         // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
         // tiles shows without a scroll; a plain inline title carries no large-title state to leave behind.
         .navigationTitle(duo.pose == .tabletop || (duo.pose == .closed && duo.isLandscape) ? "Library" : "")
+        .navigationSubtitle(libraryStatusSubtitle)
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             // Add trails, Settings leads: the system collapsed a second trailing item away in Closed and
@@ -441,7 +450,7 @@ struct LibraryShelf: View {
                     if closedWide {
                         // The title is the bar's (see navigationTitle); the Checked line leads the page.
                         Color.clear.frame(height: 0).id("library-title")
-                        if model.libraryTab == .playing { FeedStatusLine() }
+                        if model.libraryTab == .playing, case .failed = model.feedStatus { FeedStatusLine() }
                     } else {
                         Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
                             .frame(maxWidth: .infinity, alignment: .leading)
