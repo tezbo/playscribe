@@ -398,7 +398,18 @@ struct AddGameSheet: View {
     }
 
     /// A person's own tick (not the pre-ticked sure matches).
-    private func tap(_ g: CatalogGame) { Haptics.selection(); toggle(g) }
+    private func tap(_ g: CatalogGame) {
+        Haptics.selection()
+        let first = picked.isEmpty
+        toggle(g)
+        // bug-103 (Jun, beta 1): the first pick brings up the "Add n game" bar. With the keyboard up the list is a few rows tall, and
+        // the bar sat over the only result, so the next tap on it added the game and closed the sheet. The keyboard goes away with
+        // the first pick (the person is done typing), which gives the list its height back; the field takes it again on a tap.
+        if first, !picked.isEmpty, keyboardHeight > 0 || searchFocused {
+            model.addKeyboardWanted = false
+            searchFocused = false
+        }
+    }
 
     private func toggle(_ g: CatalogGame) {
         if picked[g.id] != nil { picked[g.id] = nil; pickOrder.removeAll { $0 == g.id } } else { picked[g.id] = g; pickOrder.append(g.id) }
