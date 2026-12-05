@@ -625,7 +625,7 @@ struct LibraryShelf: View {
                             if duo.size.width - railWidth - 32 >= 640 {
                                 HStack(spacing: 8) {
                                     FilterBar(trailingRoom: 0).frame(maxWidth: .infinity, alignment: .leading)
-                                    LibraryListControls(spacing: 8).fixedSize(horizontal: true, vertical: false)
+                                    LibraryListControls(spacing: 8, shortSort: true).fixedSize(horizontal: true, vertical: false)
                                 }
                                 .frame(minHeight: 44)
                             } else {
@@ -878,6 +878,8 @@ struct UpcomingSortLabel: View {
 struct LibraryListControls: View {
     /// Gap between the Sort and Genre buttons when they share a line.
     var spacing: CGFloat = 12
+    /// The merged Closed landscape row drops the "Sorted by: " lead so the four chips keep their whole row (Iris on #803); the VoiceOver label stays "Sorted by".
+    var shortSort = false
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.duo) private var duo
@@ -913,7 +915,7 @@ struct LibraryListControls: View {
         @Bindable var model = model
         Group {
             if inline {
-                Button { toggle(.sort) } label: { label("Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+                Button { toggle(.sort) } label: { label(shortSort ? "" : "Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
                     .buttonStyle(.plain)
                     .accessibilityHint(openList == .sort ? "Closes the list" : "Opens the list")
             } else {
@@ -923,7 +925,7 @@ struct LibraryListControls: View {
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
-                } label: { label("Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+                } label: { label(shortSort ? "" : "Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
             }
         }
         .accessibilityLabel("Sorted by")
