@@ -40,11 +40,11 @@ struct LibraryView: View {
                 ArrangementView {
                     LibraryStage()
                 } secondary: {
-                    LibraryShelf()
+                    LibraryShelf().earlyAlertsOffer()
                 }
                 .arrangementViewStyle(.split)
             } else {
-                LibraryShelf()
+                LibraryShelf().earlyAlertsOffer()
             }
         }
         .background(PlayscribeRole.bg)
@@ -277,7 +277,7 @@ struct LibraryShelf: View {
     private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
-            if model.showsNotificationCard, !all.isEmpty {
+            if model.showsNotificationCard, !all.isEmpty, !model.showsEarlyAlertsOffer {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
@@ -1661,6 +1661,8 @@ struct SquareCover: View {
 struct NotificationInviteCard: View {
     @Environment(AppModel.self) private var model
     var gameName: String?
+    /// The early offer's bottom inset: title and both buttons, no body line (Iris, alerts-offer spec).
+    var compact = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -1678,6 +1680,31 @@ struct NotificationInviteCard: View {
     }
 
     var body: some View {
+        if compact && !typeSize.isAccessibilitySize { compactBody } else { fullBody }
+    }
+
+    /// The early offer at standard text: the title on one line, both buttons in a row beside it where they fit, else under it.
+    private var compactBody: some View {
+        let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                Text(headline).font(PlayscribeFont.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+                buttons
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                Text(headline).font(PlayscribeFont.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
+                HStack(spacing: 12) { buttons }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .gesture(SideSwipe { snooze() })
+        .accessibilityAction(named: "Not now") { snooze() }
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+    }
+
+    private var fullBody: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action)
             VStack(alignment: .leading, spacing: 8) {
@@ -1693,7 +1720,7 @@ struct NotificationInviteCard: View {
                     .accessibilityLabel((denied ? "Alerts are off. " : "Be first to know when a patch drops. ") + bodyText)
                     .accessibilityAddTraits(.isHeader)
                 // At the largest sizes the ask card keeps its title and buttons only; denied keeps one short line.
-                if !typeSize.isAccessibilitySize {
+                if !typeSize.isAccessibilitySize && !compact {
                     Text(bodyText)
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1996,4 +2023,32 @@ struct SelectableChipGround: ViewModifier {
 /// Names the Library's scroll content so a view in it can read where it sits from the content's top, which a scroll does not change.
 enum LibraryScroll {
     static let contentSpace = "libraryContent"
+}
+
+
+/// The first alerts offer (s-notes-offer-alerts-early, Iris): the N-1 card as a bottom inset of the Library, in view at any scroll
+/// position and in every pose. Closed and Open: full width above the bar. Book: under the Library page only, 24 pt clear of the hinge band.
+/// Tabletop: it rides the lower half's bottom, below the fold (G-4).
+private struct EarlyAlertsOffer: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            if model.showsEarlyAlertsOffer {
+                let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
+                NotificationInviteCard(gameName: nil, compact: true)
+                    .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
+                    .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Alerts offer")
+                    .accessibilityIdentifier("alertsOffer")
+            }
+        }
+    }
+}
+
+extension View {
+    func earlyAlertsOffer() -> some View { modifier(EarlyAlertsOffer()) }
 }

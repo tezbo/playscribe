@@ -1805,6 +1805,7 @@ final class AppModel {
         defer { Logger(subsystem: "co.codeconnectors.playscribe", category: "add").info("addGames \(laps.joined(separator: "; "), privacy: .public)") }
         #endif
         for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status) }
+        if showsNotificationCard && !tourActive { alertsOfferPending = true }
         #if INTERNAL
         lap("insert")
         #endif
@@ -1977,6 +1978,15 @@ final class AppModel {
 
     /// The alerts card has had an answer: Not now at least once, or the system prompt decided (authorized, denied or provisional).
     private var alertsAnswered: Bool { (data.notificationAsks ?? 0) > 0 || NotificationService.shared.authorization != .notDetermined }
+
+    /// s-notes-offer-alerts-early (Iris, 5 Dec): set when games are added with the alerts card due, so the first offer rides a bottom
+    /// inset the player sees at once, in any pose, instead of waiting after the tiles. Not stored: a later launch uses the list card.
+    var alertsOfferPending = false
+
+    /// The early offer shows once the tour is over and the Add sheet is shut, until the card is answered. Never with N-9 (one ask).
+    var showsEarlyAlertsOffer: Bool {
+        alertsOfferPending && showsNotificationCard && !alertsAnsweredThisSession && !tourActive && !addSheetOpen
+    }
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
