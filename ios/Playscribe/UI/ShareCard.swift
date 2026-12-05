@@ -70,7 +70,8 @@ extension AppModel {
             raw = r.notes.flatMap(\.items).filter { !$0.isPCOnly }.map(\.text)
                 .filter { ShareText.line($0).count <= 120 }
         }
-        return Array(raw.map(ShareText.line).filter { !$0.isEmpty }.prefix(3))
+        var seen = Set<String>()
+        return Array(raw.map(ShareText.line).filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }.prefix(3))
     }
 
     @MainActor func shareCardImage(for r: Release) -> UIImage? {
