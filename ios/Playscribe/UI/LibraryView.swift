@@ -811,6 +811,8 @@ struct LibraryShelf: View {
             else if old == .interacting || old == .decelerating { model.libraryPlace = nil }
         }
         .environment(\.readingMarks, marks)
+        // The cover runs under the status bar: the scroll view starts at the safe area, so its clip cut the art there (cream band, 5 Dec stills).
+        .scrollClipDisabled(coverShown)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
