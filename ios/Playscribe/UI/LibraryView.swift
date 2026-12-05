@@ -472,6 +472,7 @@ struct LibraryShelf: View {
                     // Full bleed under the status bar and across both page margins; its bottom edge leaves the peek and the tab bar's room.
                     FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: duo.safeArea)
                         .frame(height: max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14))
+                        .namedFrame("frontCover")
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
                         .padding(.top, -(Self.windowTopInset(fallback: duo.safeArea.top) + 12))
