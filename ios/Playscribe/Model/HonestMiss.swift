@@ -16,6 +16,19 @@ enum HonestMiss {
     /// The update page, where the notes would be.
     static let pageNoNotes = "No patch notes found for this update yet."
 
+    /// s-notes-alert-app-copy: the first 72 hours after a PS5 update goes live (the window the "patch notes added" alert uses), the
+    /// page says what the app does, present tense, no promise (Ezra). After that it is `pageNoNotes`.
+    static let pageNotesOnTheWay = "No patch notes yet. \(Brand.name) looks for them every time it checks for updates."
+    static let notesWindow: TimeInterval = 72 * 3600
+
+    /// True while a live, official PS5 update with no notes is inside the window.
+    static func notesOnTheWay(_ r: Release, now: Date = .now) -> Bool {
+        hasNoNotes(r) && r.ps5State == .onPS5 && now.timeIntervalSince(r.ps5Date) < notesWindow
+    }
+
+    /// The line the update page shows where the notes would be.
+    static func pageLine(_ r: Release, now: Date = .now) -> String { notesOnTheWay(r, now: now) ? pageNotesOnTheWay : pageNoNotes }
+
     /// State 2, game page, above the update list. `releases` are one game's, newest first by any platform's date.
     /// Nil when the newest patch is on PS5 (or there are no patches at all).
     static func pcOnlyLine(_ releases: [Release], spoken: Bool = false) -> String? {

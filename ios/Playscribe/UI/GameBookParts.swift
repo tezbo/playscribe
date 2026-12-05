@@ -926,12 +926,12 @@ struct TabletopUpdateState: View {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(HonestMiss.pageNoNotes)
+                Text(HonestMiss.pageLine(r))
                 Text(model.timeLine(gameID))
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(HonestMiss.pageNoNotes) \(model.timeLineSpoken(gameID))")
+            .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
             .accessibilityIdentifier("noPatchNotes")
         } else if !model.ps5Releases(gameID).isEmpty {
             // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's

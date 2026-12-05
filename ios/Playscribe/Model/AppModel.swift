@@ -1487,11 +1487,14 @@ final class AppModel {
         // QA (INTERNAL, honest-miss): "pc-only/<game>[/page]" adds a PC-only patch newer than everything the game has, so the game
         // page says its newest patch is PC only; without `/page` it opens that patch's update page (the PC-only band).
         // "no-notes-update/<game>[/page]" adds a live PS5 update with no notes (state 1), likewise.
+        // "/old" (s-notes-alert-app-copy): the update went live four days ago, outside the 72 hour window, so the page shows the plain
+        // "No patch notes found" line instead of the "on the way" one.
         case "pc-only" where parts.count == 1 || parts.count == 2, "no-notes-update" where parts.count == 1 || parts.count == 2:
             let gameID = parts[0]
             let pc = url.host() == "pc-only"
             let now = Date.now
-            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            let old = parts.contains("old")
+            let live = Field(value: old ? now.addingTimeInterval(-4 * 86_400) : now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
             // A PC-only patch: live on PC, and the PS5 row says not planned (a release with no PS5 row at all is hidden from the
             // game's history; ps5State). A PS5 patch: live and official on PS5.
             let platforms = pc
@@ -1506,7 +1509,7 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             tick()   // releases() hides anything arriving after the model's clock
-            if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
+            if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
