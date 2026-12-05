@@ -431,13 +431,25 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const category = itemCategoryOf(i.text, categoryOf(s.title))
         return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
       }),
     }
   }).filter((s) => s.items.length)
+
+/**
+ * bug-097: the same sentence twice in a row in one group is one note ("Fixed an issue where the player could cling to a friendly
+ * NPC while airborne." twice, Crimson Desert 1.06). Only back to back and only a sentence of 3 words or more: a repeat further
+ * down, or in another group, usually carries its heading's meaning ("Armor Damage increased from 1719 to 1733." under Level 04
+ * and Level 05), and a short table cell ("0", "4") is not a sentence.
+ */
+export const withoutAdjacentRepeats = <T extends { text: string }>(items: T[]): T[] => {
+  // Spacing and a closing full stop don't make a different sentence ("Can use Drizzle Water." then "Can use Drizzle Water").
+  const same = (t: string) => t.replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '')
+  return items.filter((i, n) => n === 0 || same(i.text) !== same(items[n - 1]!.text) || same(i.text).split(' ').length < 3)
+}
 
 /** Same-titled groups with nothing between them are one group: the first keeps its title, the items follow in order. Returns the titles that were merged, for the feed's log. */
 export const mergeAdjacentGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
@@ -447,7 +459,8 @@ export const mergeAdjacentGroups = (sections: NoteSection[]): { notes: NoteSecti
   for (const s of sections) {
     const last = notes.at(-1)
     if (last && norm(s.title) && norm(last.title) === norm(s.title)) {
-      notes[notes.length - 1] = { ...last, items: [...last.items, ...s.items] }
+      // bug-097: the merge can put a repeat back to back (Ready or Not Patch 5 ends one "Fixed" group and starts the next with the same line).
+      notes[notes.length - 1] = { ...last, items: withoutAdjacentRepeats([...last.items, ...s.items]) }
       merged.push(last.title)
     } else notes.push(s)
   }

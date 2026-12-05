@@ -34,7 +34,8 @@ test('headlinesOf: quotes the most significant official item, never a greeting; 
     { title: 'Changes', items: [item('Hello everyone, thanks for playing this update!', 'other'), item('Fixed a crash when opening the map', 'fixed'), item('Added Idus Knight and Heavy Knight as new starting classes', 'new'), item('Added a PC-only DLSS toggle for the menu', 'new', true)] },
   ])
   assert.equal(out.headline, 'Added Idus Knight and Heavy Knight as new starting classes')
-  assert.deepEqual(out.keyChanges, ['Added Idus Knight and Heavy Knight as new starting classes', 'Fixed a crash when opening the map'])
+  // bug-097: key changes never repeat the line the headline quotes.
+  assert.deepEqual(out.keyChanges, ['Fixed a crash when opening the map'])
   const shop = headlinesOf([{ title: 'Changes', items: [item('- Lady Loki - Envious Emerald Bundle', 'new'), item('\u2022 Added a new ranked mode for solo players', 'new')] }])
   assert.equal(shop.headline, 'Added a new ranked mode for solo players')
   assert.equal(titleSubtitle('Update 7.2: The Decimation'), 'The Decimation')
@@ -47,7 +48,38 @@ test('headlinesOf drops a trailing tracker id from the headline and key changes'
   const notes = [{ title: 'Fixes', items: [{ text: 'Fixed an issue that caused a black background in the menu (MCPE-240020)', category: 'fixed' as const }] }]
   const r = headlinesOf(notes as never, '')
   assert.equal(r.headline, 'Fixed an issue that caused a black background in the menu')
-  assert.deepEqual(r.keyChanges, ['Fixed an issue that caused a black background in the menu'])
+  assert.equal(r.keyChanges, undefined)
+})
+
+// bug-097: the same note line showed twice, as the headline and again as the first key change, or twice in a row in a group.
+test('bug-097: the headline never repeats as a key change; a subtitle headline keeps every key change', () => {
+  const it = (text: string, category: 'new' | 'fixed' | 'other' = 'fixed') => ({ text, category, pcOnly: false, ps5ProOnly: false })
+  const notes = [{ title: 'Fixes', items: [it('Fixed a crash when loading a world'), it('Fixed the map not opening'), it('Fixed villagers getting stuck in doors'), it('Fixed a sound bug with rain'), it('Fixed creepers despawning early')] }]
+  const plain = headlinesOf(notes, 'Update 1.21.50')
+  assert.ok(plain.keyChanges && !plain.keyChanges.includes(plain.headline!), 'headline repeated in keyChanges')
+  assert.equal(new Set(plain.keyChanges).size, plain.keyChanges!.length)
+  assert.equal(plain.keyChanges!.length, 3)
+  const named = headlinesOf(notes, 'Update 7.2: The Decimation')
+  assert.equal(named.headline, 'The Decimation')
+  assert.equal(named.keyChanges![0], 'Fixed a crash when loading a world')
+})
+
+test('bug-097: back-to-back identical lines in a group collapse to one; short repeats and repeats with a line between stay', async () => {
+  const { withoutAdjacentRepeats } = await import('../src/ingest/notes.ts')
+  const t = (...xs: string[]) => withoutAdjacentRepeats(xs.map((text) => ({ text }))).map((i) => i.text)
+  assert.deepEqual(t('Fixed a crash on load', 'Fixed a crash on load ', 'Fixed rain'), ['Fixed a crash on load', 'Fixed rain'])
+  assert.deepEqual(t('Fixed a crash on load', 'Fixed rain', 'Fixed a crash on load'), ['Fixed a crash on load', 'Fixed rain', 'Fixed a crash on load'])
+  assert.deepEqual(t('Yes', 'Yes'), ['Yes', 'Yes'])
+  assert.deepEqual(t('Can use Drizzle Water.', 'Can use  Drizzle Water'), ['Can use Drizzle Water.'])
+  const { mergeAdjacentGroups } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'fixed' as const })
+  const merged = mergeAdjacentGroups([{ title: 'Fixed', items: [it('Fix more double doors having gaps')] }, { title: 'Fixed', items: [it('Fix more double doors having gaps'), it('Fix rain')] }])
+  assert.deepEqual(merged.notes[0]!.items.map((i) => i.text), ['Fix more double doors having gaps', 'Fix rain'])
+  const stop = headlinesOf([{ title: 'Changes', items: [it('Improved gameplay feel of all attacks.'), it('Improved gameplay feel of all attacks'), it('Improved gameplay feel of all attacks;'), it('Fix rain falling indoors')] }], 'Update 9')
+  assert.deepEqual([stop.headline, stop.keyChanges], ['Improved gameplay feel of all attacks', ['Fix rain falling indoors']])
+  const tagged = tagNotes(extractNotes('[h3]Fixes[/h3][list][*]Fixed a crash when loading a world[*]Fixed a crash when loading a world[*]Fixed rain[/list]'))
+  const lines = tagged.flatMap((s) => s.items.map((i) => i.text))
+  assert.equal(lines.filter((l) => l === 'Fixed a crash when loading a world').length, 1)
 })
 
 test('creator and modder groups fold into one last group, with a log, and never lead a headline', async () => {
