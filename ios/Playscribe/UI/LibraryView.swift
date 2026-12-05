@@ -47,7 +47,9 @@ struct LibraryView: View {
         }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
-        .navigationTitle(duo.pose == .tabletop ? "Library" : "")
+        // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
+        // tiles shows without a scroll; a plain inline title carries no large-title state to leave behind.
+        .navigationTitle(duo.pose == .tabletop || (duo.pose == .closed && duo.isLandscape) ? "Library" : "")
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             // Add trails, Settings leads: the system collapsed a second trailing item away in Closed and
@@ -436,10 +438,16 @@ struct LibraryShelf: View {
                 // title is the navigation bar's, so there the line leads the lower half.
                 if duo.pose == .tabletop && model.libraryTab == .playing { FeedStatusLine() }
                 if duo.pose != .tabletop && !heroOnRightPage {
-                    Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .id("library-title")
-                    if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                    if closedWide {
+                        // The title is the bar's (see navigationTitle); the Checked line leads the page.
+                        Color.clear.frame(height: 0).id("library-title")
+                        if model.libraryTab == .playing { FeedStatusLine() }
+                    } else {
+                        Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .id("library-title")
+                        if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                    }
                 }
                 // Book: the control stays on the left page; it never crosses the fold (Iris, hero-wide-layouts).
                 if closedWide {
