@@ -255,6 +255,13 @@ struct LibraryShelf: View {
         hSize == .compact && vSize == .regular && duo.pose != .tabletop && !heroOnRightPage
             && model.libraryTab == .playing && !model.latestDeck.isEmpty
     }
+    /// The window's top safe area (status bar and camera), which the cover runs under. `duo.safeArea` can read zero here (the Duo
+    /// container sits inside it), which left a cream band above the art (cover stills, 5 Dec).
+    static func windowTopInset(fallback: CGFloat) -> CGFloat {
+        let live = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets.top ?? 0
+        return max(live, fallback)
+    }
     /// What stays under the cover's bottom edge: the Library peeking above the floating tab bar.
     static let coverPeek: CGFloat = 40
     static let coverTabBarRoom: CGFloat = 84
@@ -467,7 +474,7 @@ struct LibraryShelf: View {
                         .frame(height: max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14))
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
-                        .padding(.top, -(duo.safeArea.top + 12))
+                        .padding(.top, -(Self.windowTopInset(fallback: duo.safeArea.top) + 12))
                         .statusBarArt()
                         .id("library-cover")
                 }
