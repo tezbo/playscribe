@@ -424,10 +424,10 @@ struct CompactDeckCard: View {
         // Light art (Iris, taste pass): no veil over the art and no grey haze. heroGround rises from the bottom only, clear at 55%
         // of the card's height up, eased to 90% by the caption's top edge and held under it, so the art above stays clean and the
         // caption sits on ink (white text on 90% ink950 over white art is about 15:1).
-        AdaptiveCaption(card: card)
+        AdaptiveCaption(card: card, height: height)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
                 // The caption's top band (standard sizes) is air kept clear for the chips, not caption: the scrim stops at the text.
-                captionHeight = max(0, $0 - (typeSize.isAccessibilitySize ? 0 : AdaptiveCaption.chipBand))
+                captionHeight = max(0, $0 - (typeSize.isAccessibilitySize || AdaptiveCaption.headlineLines(cardHeight: height) == 3 ? 0 : AdaptiveCaption.chipBand))
             }
             .frame(maxWidth: .infinity, alignment: .bottomLeading)
             .frame(height: height, alignment: .bottomLeading)
@@ -583,6 +583,8 @@ struct SummaryLines: View {
 /// until it does (J-5 caps the card); the chips and the byline always stay.
 struct AdaptiveCaption: View {
     var card: DeckCard
+    /// The card's height (standard sizes), so the headline can be sized to the room under the chip row.
+    var height: CGFloat?
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -597,16 +599,26 @@ struct AdaptiveCaption: View {
         } else {
             // The whole caption when it fits the card; else without the summary line, so nothing is cut (chips, headline and
             // byline always stay).
-            // The room is the card's height less the chip row on its top edge (CompactDeckCard keeps that band clear), so a tall headline
-            // can never run up under the chips; it gives up its summary, then lines, before it would.
-            ViewThatFits(in: .vertical) {
-                CompactCaption(card: card)
-                CompactCaption(card: card, summary: false)
-                CompactCaption(card: card, summary: false, headlineLines: 2)
-                CompactCaption(card: card, summary: false, headlineLines: 1)
+            // The room is the card's height less the chip row on its top edge (kept clear below) and the caption's own padding and byline:
+            // the headline takes as many whole-word lines (1 to 3) as that room holds, and the summary only when all 3 fit with it.
+            let lines = Self.headlineLines(cardHeight: height)
+            if lines < 3 {
+                CompactCaption(card: card, summary: false, headlineLines: lines).padding(.top, Self.chipBand)
+            } else {
+                ViewThatFits(in: .vertical) {
+                    CompactCaption(card: card)
+                    CompactCaption(card: card, summary: false)
+                }
             }
-            .padding(.top, AdaptiveCaption.chipBand)
         }
+    }
+    /// Standard sizes: the headline lines (at most 3) a card of this height holds below the chip row, above the byline and the caption padding.
+    static func headlineLines(cardHeight: CGFloat?) -> Int {
+        guard let h = cardHeight else { return 3 }
+        let line = ceil(UIFont.preferredFont(forTextStyle: .title3).lineHeight)
+        let byline = ceil(UIFont.preferredFont(forTextStyle: .subheadline).lineHeight) + 4
+        let room = h - chipBand - 32 - 4 - byline
+        return max(1, min(3, Int((room / line).rounded(.down))))
     }
     /// The chip row's band on a card's top edge at standard sizes: 12 pt padding, a 24 pt chip and 6 pt of air.
     static let chipBand: CGFloat = 42
