@@ -254,6 +254,7 @@ struct LibraryShelf: View {
     private var coverShown: Bool {
         hSize == .compact && vSize == .regular && duo.pose != .tabletop && !heroOnRightPage
             && model.libraryTab == .playing && !model.latestDeck.isEmpty
+            && !(typeSize.isAccessibilitySize && model.showsEarlyAlertsOffer)
     }
     /// The window's top safe area (status bar and camera), which the cover runs under. `duo.safeArea` can read zero here (the Duo
     /// container sits inside it), which left a cream band above the art (cover stills, 5 Dec).
@@ -274,8 +275,8 @@ struct LibraryShelf: View {
     /// peek (the way into the Library) stays above the offer instead of under it (Quinn, cover + offer still, 6 Dec).
     private var coverHeight: CGFloat {
         let room = duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14
-        // At accessibility sizes the offer is tall (3 title lines, two stacked buttons) and the cover's own content needs its room: the
-        // cover keeps all of it and the offer covers the peek there (it is dismissible, and the page scrolls). 60% squeezed its chips.
+        // At accessibility sizes the offer is tall (3 title lines, two stacked buttons): there the cover gives way to the deck while the
+        // offer is pinned (coverShown, Iris on #817), so no cover is sliced. Without the offer the cover keeps all its room.
         if typeSize.isAccessibilitySize { return max(240, room) }
         return max(max(240, room * 0.6), room - (model.showsEarlyAlertsOffer ? model.earlyOfferHeight : 0))
     }
