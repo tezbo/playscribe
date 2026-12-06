@@ -241,7 +241,8 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // carries the PC number ("update 1.2.11") is just "Update": the PC number is never shown as a PS5 version; the PS5 row keeps its own.
   if (!pcBuildNamed && s.kind === 'rss' && s.trust === 'official' && consoleVersionOf(post.body) && pcNumberIsTitled(naming.displayName, post.body))
     naming = { ...naming, displayName: naming.displayName.replace(/\s+\S+$/, '') || 'Update' }
-  const notes = extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
+  // A status page says when an update went live (the Completed entry), never what changed: its maintenance sentence is not patch notes (bug-100, Fortnite).
+  const notes = s.kind === 'statuspage' ? [] : extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
   const kind = () =>
     classify({ title: post.title, notes, announcedAt: post.publishedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, post.publishedAt), platformReleaseDate: game.ps5_release })
 
@@ -410,6 +411,29 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
 }
 
 /** A sale or merch headline is not news: hidden and logged for Quinn (r054-news-promo-merch-filter). */
+/**
+ * A studio sometimes posts the full patch notes a day or two before the update is out, headed as news ("Check out what's coming to
+ * Cyberpunk 2077 in the Edgerunners 2 Update!", tagged patchnotes by the studio), then a short "is out now" post with a trailer and a link.
+ * The release is the "out now" post, as it must be, but its notes are the fuller earlier post's (bug-099: Cyberpunk 2.5 showed the
+ * stream announcement). Used only when the earlier post is the studio's own patchnotes-tagged post, is within a week, names the same
+ * update number, and holds clearly more note lines than the release post.
+ */
+export const previewNotesBody = (post: Post, all: Post[]): string | null => {
+  const version = post.title.match(/\b\d+\.\d+(?:\.\d+)*\b/)?.[0]
+  if (!version) return null
+  const own = extractNotes(post.body).reduce((n, sec) => n + sec.items.length, 0)
+  let best: { body: string; n: number } | null = null
+  for (const c of all) {
+    if (c === post || !c.news || !c.tags?.includes('patchnotes')) continue
+    const age = Date.parse(post.publishedAt) - Date.parse(c.publishedAt)
+    if (!(age > 0 && age <= 7 * 86400e3)) continue
+    if (!c.title.includes(version) && !c.body.includes(version)) continue
+    const n = extractNotes(c.body).reduce((k, sec) => k + sec.items.length, 0)
+    if (n >= 5 && n >= own * 3 && (!best || n > best.n)) best = { body: c.body, n }
+  }
+  return best?.body ?? null
+}
+
 const addNewsUnlessPromo = (deps: IngestDeps, summary: IngestSummary, gameId: string, post: Post) => {
   if (isPromoTitle(post.title)) {
     summary.newsHidden = (summary.newsHidden ?? 0) + 1
@@ -497,7 +521,8 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
         if (opts.noNewReleases && !(deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id) continue
         tx(deps.db, () => {
           const before = deps.repairClaims ? (deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id : null
-          const releaseId = handlePost(deps, game, s, post, summary)
+          const preview = s.kind === 'steamNews' ? previewNotesBody(post, posts ?? []) : null
+          const releaseId = handlePost(deps, game, s, preview ? { ...post, body: preview } : post, summary)
           store.markSeen(deps.db, s.id, post.postId, releaseId)
           if (before && releaseId && before !== releaseId && (store.dropSupersededRelease(deps.db, before, releaseId, s.id) || store.dropJoinedEmptyRelease(deps.db, before, releaseId, s.id))) {
             deps.log?.(`backfill: dropped ${before}, superseded by ${releaseId}`)

@@ -143,6 +143,8 @@ enum LibraryLayout: String, CaseIterable, Identifiable {
 struct LibraryShelf: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.verticalSizeClass) private var vSize
     @Environment(\.railWidth) private var railWidth
     @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(LibraryLayout.key) private var layout: LibraryLayout = .tiles
@@ -244,6 +246,31 @@ struct LibraryShelf: View {
         }
         return out
     }
+
+    /// s-07-cover-go-live (Iris layout A): in Closed, with updates in the deck, the cover is the Library's first page. It replaces the
+    /// Latest updates deck there, because its pages are the deck's cards. No deck, no cover: the caught-up card stays.
+    /// By size class, never by pose name or device (Iris, cover-wrap spec 1): compact width with regular height only, which is Closed
+    /// portrait and a plain iPhone in portrait. Compact height keeps the deck as signed on #803.
+    private var coverShown: Bool {
+        hSize == .compact && vSize == .regular && duo.pose != .tabletop && !heroOnRightPage
+            && model.libraryTab == .playing && !model.latestDeck.isEmpty
+    }
+    /// The window's top safe area (status bar and camera), which the cover runs under. `duo.safeArea` can read zero here (the Duo
+    /// container sits inside it), which left a cream band above the art (cover stills, 5 Dec).
+    static func windowTopInset(fallback: CGFloat) -> CGFloat {
+        let live = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets.top ?? 0
+        return max(live, fallback)
+    }
+    /// The cover's own safe area: the window's top inset (the scroll view runs under the status bar), the page's sides.
+    private var coverSafeArea: EdgeInsets {
+        var e = duo.safeArea
+        e.top = Self.windowTopInset(fallback: duo.safeArea.top)
+        return e
+    }
+    /// What stays under the cover's bottom edge: the Library peeking above the floating tab bar.
+    static let coverPeek: CGFloat = 40
+    static let coverTabBarRoom: CGFloat = 84
 
     /// Closed landscape (container wider than tall): the compact first screen.
     private var closedWide: Bool { duo.pose == .closed && duo.isLandscape }
@@ -447,6 +474,17 @@ struct LibraryShelf: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if coverShown {
+                    // Full bleed under the status bar and across both page margins; its bottom edge leaves the peek and the tab bar's room.
+                    FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: coverSafeArea)
+                        .frame(height: max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14))
+                        .namedFrame("frontCover")
+                        .padding(.leading, -(16 + duo.safeArea.leading))
+                        .padding(.trailing, -(16 + duo.safeArea.trailing))
+                        .padding(.top, -12)   // the page's own 12 pt top padding
+                        .statusBarArt()
+                        .id("library-cover")
+                }
                 // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's
                 // title is the navigation bar's, so there the line leads the lower half.
                 if duo.pose == .tabletop && model.libraryTab == .playing { FeedStatusLine() }
@@ -459,6 +497,9 @@ struct LibraryShelf: View {
                         Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id("library-title")
+                            // The 40 pt peek under the cover: a tap scrolls to the Library (Iris, cover-wrap spec 4).
+                            .onTapGesture { if coverShown { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("library-title", anchor: .top) } } }
+                            .accessibilityAddTraits(coverShown ? .isButton : [])
                         if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                     }
                 }
@@ -593,7 +634,7 @@ struct LibraryShelf: View {
                                                      (duo.size.height * (typeSize.isAccessibilitySize ? 0.46 : 0.42)).rounded()),
                                       moreCount: model.latestDeckOverflow)
                         .id(poseKey)
-                } else if duo.pose != .tabletop && !heroOnRightPage && !closedWide {
+                } else if duo.pose != .tabletop && !heroOnRightPage && !closedWide && !coverShown {
                     // Closed, field focused or holding text: the deck stays MOUNTED but takes no room, no taps and no VoiceOver. Removing it
                     // changed the tree under the focused field and dropped the keyboard after the third key (Mac dd82a22, 3 of 3).
                     let deck = model.latestDeck
@@ -776,6 +817,12 @@ struct LibraryShelf: View {
             else if old == .interacting || old == .decelerating { model.libraryPlace = nil }
         }
         .environment(\.readingMarks, marks)
+        // The cover runs under the status bar: the scroll view starts at the safe area, so its clip cut the art there (cream band, 5 Dec stills).
+        .scrollClipDisabled(coverShown)
+        // The scroll view itself runs under the status bar while the cover leads, so the art starts at the screen's top edge.
+        .ignoresSafeArea(.container, edges: coverShown ? .top : [])
+        // Iris, cover-wrap spec 4: a release inside the cover's range settles on the cover or on the Library; nothing pulls the reader back up.
+        .scrollTargetBehavior(CoverSettle(coverEnd: coverShown ? max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14) + 2 : 0))
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
@@ -2068,4 +2115,18 @@ private struct EarlyAlertsOffer: ViewModifier {
 
 extension View {
     func earlyAlertsOffer() -> some View { modifier(EarlyAlertsOffer()) }
+}
+
+/// Where a scroll that ends inside the cover's range comes to rest: the cover (0) or the Library (`coverEnd`), whichever is nearer.
+/// A target past the cover is left alone, and a target that was never inside it never moves. `coverEnd` 0 turns it off.
+struct CoverSettle: ScrollTargetBehavior {
+    var coverEnd: CGFloat
+    /// The offset a scroll aimed at `y` comes to rest at.
+    static func rest(_ y: CGFloat, coverEnd: CGFloat) -> CGFloat {
+        guard coverEnd > 0, y > 0, y < coverEnd else { return y }
+        return y < coverEnd / 2 ? 0 : coverEnd
+    }
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        target.rect.origin.y = Self.rest(target.rect.minY, coverEnd: coverEnd)
+    }
 }

@@ -246,7 +246,7 @@ struct SettingsView: View {
                     }
                     #endif
 
-                    // 0.7 front cover (duo-closed-cover): internal preview only until the Library wraps it.
+                    // 0.7 front cover (s-07-cover-go-live): the Library wraps it in Closed; the motion choice is live.
                     CoverMotionSection()
 
                     #if INTERNAL

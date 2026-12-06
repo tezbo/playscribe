@@ -98,6 +98,14 @@ test('Fortnite: Epic\'s status page makes a release when the downtime is Complet
   const f = ps5Of(db, 'fortnite@43.10')!
   assert.deepEqual([f.status, f.verification, f.liveAt?.value.slice(0, 10)], ['live', 'official', '2026-11-12'])
   assert.equal(f.liveAt?.value, '2026-11-12T10:49:20.000Z', 'dated at the Completed time (the real v43.10 item), not the 09:00 start or the 22:49 scheduling')
+  // bug-100: the maintenance sentence says the update went live, not what changed, so the update has no notes and no headline built from it.
+  const rel = store.getRelease(db, 'fortnite@43.10')!
+  assert.deepEqual(rel.notes, [])
+  assert.equal(rel.headline, undefined)
+  assert.equal(rel.keyChanges, undefined)
+  // A release stored with that sentence before this rule is served without it.
+  db.prepare("UPDATE releases SET notes = ? WHERE id = 'fortnite@43.10'").run(JSON.stringify([{ title: 'Changes', items: [{ text: 'Fortnite: Downtime for v43.10 Update. Completed - The scheduled maintenance has been completed.', ps5ProOnly: false, pcOnly: false, category: 'other' }] }]))
+  assert.deepEqual(store.getRelease(db, 'fortnite@43.10')!.notes, [])
 })
 
 test('the PC number in a studio title is dropped only when the post lists it as PC; no other official RSS name changes', async () => {
@@ -153,7 +161,7 @@ test('Minecraft: Mojang\'s Bedrock patch-notes file makes one dated update per e
   const sections = extractNotes(posts[0]!.body)
   assert.deepEqual(sections.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['Added drops', 'Fixed a crash']]])
   const big = parseMojangNotes('m', [{ title: 'x', version: '26.50', date: '2026-09-15' }], { '26.50': '<p>Wilderness Bound is out now!<h1>Game Drop 3</h1><h2>Camp</h2><ul><li>New structure in:<ul><li>Meadow<li>Forest</ul><li>Chests hold loot</ul><h2>Blocks</h2><ul><li>Wool Stairs added</ul>' })
-  assert.deepEqual(extractNotes(big[0]!.body).map((s) => [s.title, s.items.length]), [['Changes', 1], ['Camp', 4], ['Blocks', 1]])
+  assert.deepEqual(extractNotes(big[0]!.body).map((s) => [s.title, s.items.length]), [['Camp', 4], ['Blocks', 1]])  // the intro line ("Wilderness Bound is out now!") before the first heading is not a change (bug-099)
 })
 
 test('Minecraft: the Bedrock notes are about every Bedrock platform, so a post that says "PlayStation" and not "PS5" still counts (bug-074)', () => {
@@ -727,4 +735,46 @@ test('Ubisoft news: a Twitch Drops post filed as patch notes and a season recap 
   )
   assert.deepEqual(posts.map((p) => [p.postId, !!p.news]), [['ignt.3', false], ['ignt.1', true], ['ignt.2', true]])
   assert.ok(isTestBuildPost('Spearfall PTS Patch Notes'))
+})
+
+// bug-100: Jun's Takashi session listed trailers, anti-cheat notices, dev blogs and plans as updates for the live-service games.
+test('trailers, teasers and studio news are never updates, even tagged patchnotes; real patch titles that use the same words stay', async () => {
+  const { isNewsOnlyTitle } = await import('../src/ingest/claims.ts')
+  for (const t of ['Destiny 2: Ash & Iron Major Update Trailer', '"Spectre 35" Update Trailer!', 'Tower of Power | Free Update Trailer', 'Competitive Integrity Update: Modified PlayStation 4 Consoles',
+    'An Update from the Anti-Cheat Team - 11/19/2026', 'Dev Blog | Custom Servers: December Update Preview', 'Update Preview & Server Maintenance on Nov 26',
+    '[Important Notice] Details on Client Update & Launcher Replacement on Steam', 'December patch plans and last livestream of the year', 'Sifu | Final Title Update Reveal Teaser'])
+    assert.equal(isNewsOnlyTitle(t, { patchnotesTag: true }), true, t)
+  for (const t of ['Apex Legends: Latest Update 11/25/2026', 'Update 17.0.1', 'Patch Notes 1.4 - Character Reveal', 'Update 2.3 is out now! Watch the trailer', 'Hotfix 1.0.4 (trailer crash fixed)',
+    'Destiny 2: Monument of Triumph Update', 'October 29: Patch Notes', 'Patch 1.3: Anti-Cheat improvements'])
+    assert.equal(isNewsOnlyTitle(t, { patchnotesTag: true }), false, t)
+})
+
+// bug-099: Terry's Cyberpunk 2.5 page showed the REDstreams announcement, three times over. The studio's patch notes were in an earlier post headed
+// "Check out what's coming ...", tagged patchnotes; the release is the "out now" post. Fixture is trimmed from the live Steam news.
+test('Cyberpunk 2.5: the release is the "out now" post but its notes are the earlier patchnotes-tagged post; stream, credit and intro lines are not notes', async () => {
+  const items = JSON.parse(readFileSync(new URL('./fixtures/cyberpunk-2-5-steam-posts.json', import.meta.url), 'utf8'))
+  const db = openDb(':memory:')
+  const deps = { db, fetchFn: fakeFetch({ 'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1091500': steamNews(items) }), igdb: null }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['cyberpunk-2077'], named: true })
+  const rel = store.getRelease(db, 'cyberpunk-2077@2.5')!
+  assert.equal(rel.announcedAt, '2026-10-22T10:06:54.000Z')
+  const titles = rel.notes.map((sec) => sec.title)
+  assert.ok(titles.includes('Edgerunners Content') && titles.includes('Technology') && titles.includes('Fixes'), titles.join(', '))
+  const all = rel.notes.flatMap((sec) => sec.items.map((i) => i.text))
+  for (const bad of [/REDstreams/i, /Join us/i, /Tune in/i, /thank you to/i, /read through the list/i, /Patch notes for Cyberpunk/i]) assert.ok(!all.some((t) => bad.test(t)), String(bad))
+  assert.equal(new Set(all.map((t) => t.toLowerCase())).size, all.length, 'a line appears once')
+})
+
+test('stream, live-event and credit lines are promo; real change lines that mention the same words are kept', async () => {
+  const { isPromoLine } = await import('../src/ingest/notes.ts')
+  for (const t of [
+    "Join us this Wednesday, October 21st at 5 PM CEST for a closer look at Edgerunners 2 Update (2.5) and some of its new features. We're talking cyberware customization.",
+    'Tune in on Twitch, YouTube or Steam:',
+    'A huge thank you to Taisei Uchida (Original Art), Yukiko Kakita (Ink & Paint Check), and Yuichiro Tozawa (Special Effects) for their contributions to the official illustration.',
+    'Chrome up, chooms! Watch live on Twitch at 5 PM CEST.',
+    "Patch notes for Cyberpunk 2077's Edgerunners 2 Update (2.5) are now available for your early perusal.",
+  ]) assert.equal(isPromoLine(t), true, t)
+  for (const t of ['Fixed an issue where the live stream audio cut out in Photo Mode', 'Added a tune in option to the radio', 'Fixed the Twitch Drops reward not appearing'])
+    assert.equal(isPromoLine(t), false, t)
 })

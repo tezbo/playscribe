@@ -126,7 +126,15 @@ const PROMO_LINE = new RegExp(
     '\\bgiveaway\\b',
     "\\b(?:merry christmas|happy (?:holidays|new year|halloween)|season'?s greetings)\\b",
     '\\bcontinue your (?:adventure|journey)\\b',
+    '^patch notes for\\b.{0,160}\\b(?:are|is) (?:now )?(?:available|live|out)\\b',
+    '\\b(?:read|scroll) (?:through|down)\\b.{0,60}\\b(?:list|notes|changes) (?:of|below)\\b|\\bthe list of (?:most )?(?:important )?changes below\\b',
     '^(?:a big |a huge |many |so much )?thank(?:s| you)\\b[^.!?]{0,80}[.!]?$',
+    // A call to watch a stream or live event ("Join us this Wednesday at 5 PM CEST for a closer look", "Tune in on Twitch, YouTube or Steam"), bug-099.
+    '\\b(?:join us|tune in|watch (?:it |us )?(?:live)?)\\b[^.!?]{0,80}\\b(?:live|streams?|redstreams?|twitch|youtube|\\d{1,2}(?::\\d{2})?\\s?(?:am|pm)\\b|(?:CEST|CET|PST|PDT|UTC|GMT|EST|EDT)\\b)',
+    '\\blive on (?:twitch|youtube)\\b',
+    // Credits for a poster or illustration, and "art by" lines: not a change.
+    '^(?:a (?:big |huge )?|many )?thank(?:s| you)?\\b.{0,300}\\b(?:contributions?|illustrations?|artwork|key art)\\b',
+    '^(?:cover |key |original |promo(?:tional)? )?(?:art|artwork|illustration|image|screenshots?)(?: by\\b|:)',
   ].join('|'),
   'i',
 )
@@ -172,6 +180,9 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   }
   let inList = false
   let lastItem: NoteItem | null = null
+  // Prose before the first heading of a post that goes on to list its changes under headings is the post's intro, not a change (bug-099).
+  let sawHeading = false
+  const intro: NoteItem[] = []
   for (const line of toLines(body)) {
     if (line === '§end') {
       inList = false
@@ -183,6 +194,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
     const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
     if (heading) {
+      sawHeading = true
       lastItem = null
       open(heading.replace(/:$/, ''))
       continue
@@ -203,8 +215,11 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
     current!.items.push(item)
+    if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null
   }
+  const listed = sections.reduce((n, sec) => n + sec.items.filter((i) => !intro.includes(i)).length, 0)
+  if (sawHeading && listed >= 5) for (const i of intro) if (!/^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i.test(i.text) && !PS5.test(i.text)) for (const sec of sections) sec.items = sec.items.filter((x) => x !== i)
   return sections.filter((s) => s.items.length)
 }
 
@@ -431,7 +446,7 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const category = itemCategoryOf(i.text, categoryOf(s.title))
         return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
@@ -439,17 +454,39 @@ export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLine
     }
   }).filter((s) => s.items.length)
 
-/** Same-titled groups with nothing between them are one group: the first keeps its title, the items follow in order. Returns the titles that were merged, for the feed's log. */
-export const mergeAdjacentGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
+/**
+ * bug-097: the same sentence twice in a row in one group is one note ("Fixed an issue where the player could cling to a friendly
+ * NPC while airborne." twice, Crimson Desert 1.06). Only back to back and only a sentence of 3 words or more: a repeat further
+ * down, or in another group, usually carries its heading's meaning ("Armor Damage increased from 1719 to 1733." under Level 04
+ * and Level 05), and a short table cell ("0", "4") is not a sentence.
+ */
+export const withoutAdjacentRepeats = <T extends { text: string }>(items: T[]): T[] => {
+  // Spacing and a closing full stop don't make a different sentence ("Can use Drizzle Water." then "Can use Drizzle Water").
+  const same = (t: string) => t.replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '')
+  return items.filter((i, n) => n === 0 || same(i.text) !== same(items[n - 1]!.text) || same(i.text).split(' ').length < 3)
+}
+
+/**
+ * Same-titled groups are one group, wherever they sit in the notes (bug-098: Minecraft 26.60 listed "Gameplay" twice, two other groups apart,
+ * because the first rule only joined groups that were back to back). The first keeps its title and its place; the later items follow in order.
+ * Returns the titles that were merged, for the feed's log. Groups with no title are never merged with each other.
+ */
+export const mergeSameTitledGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
   const norm = (t: string) => t.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()
   const notes: NoteSection[] = []
+  const at = new Map<string, number>()
   const merged: string[] = []
   for (const s of sections) {
-    const last = notes.at(-1)
-    if (last && norm(s.title) && norm(last.title) === norm(s.title)) {
-      notes[notes.length - 1] = { ...last, items: [...last.items, ...s.items] }
-      merged.push(last.title)
-    } else notes.push(s)
+    const k = norm(s.title)
+    const i = k ? at.get(k) : undefined
+    if (i !== undefined) {
+      // bug-097: the merge can put a repeat back to back (Ready or Not Patch 5 ends one "Fixed" group and starts the next with the same line).
+      notes[i] = { ...notes[i]!, items: withoutAdjacentRepeats([...notes[i]!.items, ...s.items]) }
+      merged.push(notes[i]!.title)
+    } else {
+      if (k) at.set(k, notes.length)
+      notes.push(s)
+    }
   }
   return { notes, merged }
 }

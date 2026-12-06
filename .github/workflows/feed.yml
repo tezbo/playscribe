@@ -217,6 +217,13 @@ jobs:
         continue-on-error: true
         working-directory: backend
         run: npx tsx scripts/ps5-coverage.ts "$GITHUB_WORKSPACE/out" --top 300 --floor 55 --strip 18 --list
+      # Launch gaps (bug-101): a top-300 game more than 14 days past its PS5 launch with no update needs a reason (patchSource false, or an
+      # entry in backend/scripts/launch-gap-notes.json, rechecked every 30 days). An error annotation per game without one. Never fails the run.
+      - name: Launch gaps
+        if: (github.event_name == 'schedule' && github.event.schedule != '47 * * * *') || (inputs.action == 'poll' && !inputs.hot)
+        continue-on-error: true
+        working-directory: backend
+        run: npx tsx scripts/launch-gaps.ts "$GITHUB_WORKSPACE/out"
       - name: Scrub devices
         if: always()
         working-directory: backend

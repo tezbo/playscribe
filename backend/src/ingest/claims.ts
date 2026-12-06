@@ -206,6 +206,15 @@ export const isNewsOnlyTitle = (title: string, opts: { patchnotesTag?: boolean }
   const hasNotes = /\b(?:change\s*-?logs?|(?:patch|release|hot\s*-?fix)\s+notes?|what['\u2019]?s\s+new)\b/i.test(title)
   if (isAnnouncementTitle(title)) return true
   if (hasNotes) return false
+  // bug-100: a trailer, a teaser or a studio's own news about the game is not a patch, whatever Steam tagged it and whatever the body says.
+  // "Ash & Iron Major Update Trailer", "Tower of Power | Free Update Trailer", "Competitive Integrity Update: Modified PlayStation 4 Consoles",
+  // "An Update from the Anti-Cheat Team", "Dev Blog | Custom Servers: December Update Preview", "December patch plans and last livestream".
+  // A title that says it is out ("Update 2.3 is out now! Watch the trailer") is still the release.
+  if (!isOut) {
+    if (!(numbered && namesPatch) && /\b(?:trailers?|teasers?)\b/i.test(title)) return true
+    if (!numbered && !namesPatch && /\b(?:reveal(?:ed)?|cinematic)\b/i.test(title)) return true
+    if (!numbered && /\b(?:anti-?cheat|competitive integrity|dev(?:eloper)?s?['\u2019]?\s*(?:blog|diary)|devblog|state of (?:the )?game|(?:update|patch(?:es)?)\s+(?:preview|plans)|patch plans|road\s?map|important notice)\b/i.test(title)) return true
+  }
   // core-stale-43: a sale headline that names no update, patch, fix or version is news even when Steam tagged it patch notes
   // ("Double Fine PsychOdyssey DLC and the best sale yet!"). "Autumn sales & Compatibility issues resolved" is a release.
   if (/\bsales?\b/i.test(title) && !/\b(?:update[ds]?|patch(?:es)?|hot\s*-?fix(?:es)?|fix(?:es|ed)?|resolved|languages?|v?\d+\.\d+)\b/i.test(title)) return true
