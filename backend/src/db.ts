@@ -151,6 +151,15 @@ CREATE TABLE IF NOT EXISTS dead_tokens (
   found_at TEXT NOT NULL
 );
 
+-- s-notes-alert-lag-headline: one row per PS5 update, the hours from going live on PS5 to its notes first reaching the feed.
+CREATE TABLE IF NOT EXISTS alert_lags (
+  release_id TEXT PRIMARY KEY,
+  game_id TEXT NOT NULL,
+  hours REAL NOT NULL,
+  library INTEGER NOT NULL,
+  top300 INTEGER NOT NULL,
+  measured_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS push_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   release_id TEXT NOT NULL,

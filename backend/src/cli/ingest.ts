@@ -14,7 +14,8 @@ import { exportOneGame, exportStatic } from '../export.ts'
 import { failingSources, healthSummary } from '../health.ts'
 import { infoContractProblems } from '../contract.ts'
 import { feedProblems } from '../quality.ts'
-import { appendFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { Igdb } from '../ingest/igdb.ts'
 import { runIngest, seedGames } from '../ingest/pipeline.ts'
 import { checkOneGame } from '../ingest/checkOne.ts'
@@ -23,7 +24,7 @@ import { fetchPlus, plusMissingCovers, resolvePlusCovers } from '../plusAuto.ts'
 import { loadPlus } from '../plus.ts'
 import { Apns } from '../push/apns.ts'
 import { pushNewPs5, queueNewPs5 } from '../push/notify.ts'
-import { alertLags, lagSummary } from '../alertLag.ts'
+import { alertLags, lagStats, lagStatsSummary, lagSummary, recordLags } from '../alertLag.ts'
 
 const args = process.argv.slice(2)
 const exportDir = args.includes('--export') ? args[args.indexOf('--export') + 1] : undefined
@@ -70,6 +71,11 @@ if (alerts.length) console.log('alerts:', JSON.stringify(alerts))
 const lags = alertLags(db, alerts.filter((a) => a.skipped !== 'notLive').map((a) => a.releaseId))
 for (const l of lags) console.log(`alert lag: ${l.releaseId} ${l.hours.toFixed(1)} h${l.library ? ' (library)' : ''}`)
 const lagMd = lagSummary(lags, config.pushMaxAgeHours)
+// s-notes-alert-lag-headline: keep each update's notes lag, and report the rolling median, p90 and worst 5 (library, top 300, all).
+recordLags(db, lags, config.pushMaxAgeHours)
+const lagWeek = lagStats(db, 7)
+console.log('notes lag (7 days):', JSON.stringify(lagWeek))
+if (exportDir && existsSync(join(exportDir, 'state'))) writeFileSync(join(exportDir, 'state', 'notes-lag.json'), JSON.stringify({ updatedAt: new Date().toISOString(), days: 7, groups: lagWeek }, null, 2))
 apns?.close()
 // A one-game check (--igdb) rewrites only that game's files on top of the feed already in the output folder; without one it exports all.
 if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, checked.gameId) ? { oneGame: checked.gameId } : exportStatic(db, exportDir))
@@ -80,7 +86,7 @@ const problems = exportDir ? feedProblems(exportDir) : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {
-  const md = [lagMd ?? '', healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')
+  const md = [lagMd ?? '', lagStatsSummary(lagWeek), healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')
   if (md) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n')
 }
 if (problems.length) process.exitCode = 1
