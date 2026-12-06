@@ -19,9 +19,13 @@ final class AddConfirmBarTests: XCTestCase {
         let bar = app.buttons["addPicked"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5), "Add bar missing after a pick", file: file, line: line)
         let rows = app.buttons.matching(identifier: "addRow").allElementsBoundByIndex
+        // A row may run under the bar when it is taller than the room above it (AX5: one result is 340 pt tall on a short sheet), as it
+        // does in any scroll view. What the bug broke is reaching it: the part above the bar must be a full tap target (44 pt).
         for r in rows where r.exists && r.frame.height > 0 {
-            XCTAssertFalse(r.frame.intersects(bar.frame),
-                           "the Add bar \(bar.frame) covers a result row \(r.frame): the next tap would add and close", file: file, line: line)
+            guard r.frame.intersects(bar.frame) else { continue }
+            let reachable = min(r.frame.maxY, bar.frame.minY) - r.frame.minY
+            XCTAssertGreaterThanOrEqual(reachable, 44,
+                           "the Add bar \(bar.frame) leaves only \(reachable) pt of the result row \(r.frame) to tap: the next tap would hit the bar", file: file, line: line)
         }
     }
 
