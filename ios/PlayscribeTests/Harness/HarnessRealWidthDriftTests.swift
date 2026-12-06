@@ -41,7 +41,7 @@ struct HarnessRealWidthDriftTests {
             return
         }
         let dx = pk.minX - real.x, dw = pk.width - real.width
-        print("harness error: [info, drift] \(id): picker x \(Int(pk.minX)) width \(Int(pk.width)); real x \(Int(real.x)) width \(Int(real.width)); difference x \(Int(dx)) width \(Int(dw)); ledger x \(Int(real.dx)) width \(Int(real.dw))")
+        print("harness error: [info, drift] \(id): picker x \(Int(pk.minX)) y \(Int(pk.minY))-\(Int(pk.maxY)) width \(Int(pk.width)); real x \(Int(real.x)) width \(Int(real.width)); difference x \(Int(dx)) width \(Int(dw)); ledger x \(Int(real.dx)) width \(Int(real.dw))")
         #expect(abs(dx - real.dx) <= 2, "\(id): harness picker x differs from the real hinge by \(Int(dx)) pt (ledger \(Int(real.dx))); fix FoldHost and zero the ledger, or investigate the drift")
         #expect(abs(dw - real.dw) <= 2, "\(id): harness picker width differs from the real hinge by \(Int(dw)) pt (ledger \(Int(real.dw)))")
     }
