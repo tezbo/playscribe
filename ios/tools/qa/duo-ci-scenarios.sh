@@ -518,9 +518,11 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
   for to in "90 portrait tabletop" "90 landscape-left book" "180 landscape-left open"; do
     read -r angle orient name <<<"$to"
     xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
-    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
+    # -qaHandOffSettle 25: fold() can rest 5 s per retry in a wrong orientation (0172091 handed off in Book through a passing
+    # Tabletop), so the settle outlasts its retries and only the pose it lands in counts. The app ships with 0.8 s.
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -qaHandOffSettle 25; sleep 4
     scroll_end 233,560 233,160 browser-unfold-$name; tapRow; snap browser-unfold 1-closed-before-$name
-    fold $angle $orient; sleep 6   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
+    fold $angle $orient; sleep 30   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
     snap browser-unfold 2-unfolded-to-$name
   done
   # An Open form sheet folded back to Closed (Quinn, #839): the route opens it 30 s after launch, once the fold has landed.

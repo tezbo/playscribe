@@ -426,7 +426,16 @@ final class AppModel {
     /// full screen (Iris, 6 Dec): the handoff can only send the first URL, so the reader would lose their place. RootView writes
     /// livePose while rendering, so this runs later, and only once the pose has settled: unfolding Closed to Open passes the
     /// hinge through Tabletop angles, and a passing pose must not take the page away. Tests shorten the settle time.
-    @ObservationIgnored var browserHandOffSettle: Duration = .milliseconds(800)
+    @ObservationIgnored var browserHandOffSettle: Duration = AppModel.defaultHandOffSettle
+    /// 0.8 s. QA (internal builds, `-qaHandOffSettle <seconds>`): a longer settle, because the simulator's fold helper can rest
+    /// in a wrong orientation for 5 s before it corrects it, and that passing pose must not count in a still.
+    static var defaultHandOffSettle: Duration {
+        #if INTERNAL
+        let qa = UserDefaults.standard.double(forKey: "qaHandOffSettle")
+        if qa > 0 { return .milliseconds(Int(qa * 1000)) }
+        #endif
+        return .milliseconds(800)
+    }
     private func handBrowserOffIfPoseDisallows() {
         guard let page = browserPage, !InAppBrowser.keepsOpenPage(in: livePose) else { return }
         let settle = browserHandOffSettle
