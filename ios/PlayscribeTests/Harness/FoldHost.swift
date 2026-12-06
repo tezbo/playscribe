@@ -177,8 +177,11 @@ enum FoldHost {
         shell.view.addSubview(hc.view)
         hc.view.frame = CGRect(origin: .zero, size: pose.windowSize)
         hc.didMove(toParent: shell)
-        let side = min(200, screen.width / 3, screen.height / 3)
-        window.frame = CGRect(x: (screen.width - side) / 2, y: (screen.height - side) / 2, width: side, height: side)
+        // The window is as large as the pose where the screen allows (20 pt clear of every edge, so it still inherits no safe
+        // area): a 669 pt Book or Open portrait child in a 200 pt window placed its pages against the window, 44 pt left of the
+        // real hinge (docs/fold-harness.md, HarnessRealWidthDriftTests).
+        let winW = min(max(200, pose.windowSize.width), screen.width - 40), winH = min(max(200, pose.windowSize.height), screen.height - 40)
+        window.frame = CGRect(x: (screen.width - winW) / 2, y: (screen.height - winH) / 2, width: winW, height: winH)
         window.rootViewController = shell
         window.isHidden = false
         // The window inherits a safe area from the scene's real screen (the sim's own camera side), which would add to the

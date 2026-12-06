@@ -19,10 +19,10 @@ struct HarnessRealWidthDriftTests {
     static let ledger: [String: Real] = [
         "closed": Real(x: 16, width: 350, dx: 0, dw: -4),
         "closedLandscape": Real(x: 16, width: 220, dx: 0, dw: 0),
-        "book": Real(x: 16, width: 416, dx: -44, dw: 0),
+        "book": Real(x: 16, width: 416, dx: 0, dw: 0),
         "open": Real(x: 16, width: 520, dx: 0, dw: 0),
         "tabletop": Real(x: 16, width: 520, dx: 0, dw: -23),
-        "openPortrait": Real(x: 16, width: 520, dx: -44, dw: 0),
+        "openPortrait": Real(x: 16, width: 520, dx: 0, dw: 0),
     ]
 
     /// The picker: the topmost frame that is at least 200 pt wide and 40 to 50 pt tall.
