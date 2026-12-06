@@ -254,6 +254,7 @@ struct LibraryShelf: View {
     private var coverShown: Bool {
         hSize == .compact && vSize == .regular && duo.pose != .tabletop && !heroOnRightPage
             && model.libraryTab == .playing && !model.latestDeck.isEmpty
+            && !(typeSize.isAccessibilitySize && model.showsEarlyAlertsOffer)
     }
     /// The window's top safe area (status bar and camera), which the cover runs under. `duo.safeArea` can read zero here (the Duo
     /// container sits inside it), which left a cream band above the art (cover stills, 5 Dec).
@@ -270,6 +271,15 @@ struct LibraryShelf: View {
     }
     /// What stays under the cover's bottom edge: the Library peeking above the floating tab bar.
     static let coverPeek: CGFloat = 40
+    /// The cover's height: the screen less the Library peek and the tab bar, and less the pinned alerts offer while it shows, so the
+    /// peek (the way into the Library) stays above the offer instead of under it (Quinn, cover + offer still, 6 Dec).
+    private var coverHeight: CGFloat {
+        let room = duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14
+        // At accessibility sizes the offer is tall (3 title lines, two stacked buttons): there the cover gives way to the deck while the
+        // offer is pinned (coverShown, Iris on #817), so no cover is sliced. Without the offer the cover keeps all its room.
+        if typeSize.isAccessibilitySize { return max(240, room) }
+        return max(max(240, room * 0.6), room - (model.showsEarlyAlertsOffer ? model.earlyOfferHeight : 0))
+    }
     static let coverTabBarRoom: CGFloat = 84
 
     /// Closed landscape (container wider than tall): the compact first screen.
@@ -477,7 +487,7 @@ struct LibraryShelf: View {
                 if coverShown {
                     // Full bleed under the status bar and across both page margins; its bottom edge leaves the peek and the tab bar's room.
                     FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: coverSafeArea)
-                        .frame(height: max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14))
+                        .frame(height: coverHeight)
                         .namedFrame("frontCover")
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
@@ -822,7 +832,7 @@ struct LibraryShelf: View {
         // The scroll view itself runs under the status bar while the cover leads, so the art starts at the screen's top edge.
         .ignoresSafeArea(.container, edges: coverShown ? .top : [])
         // Iris, cover-wrap spec 4: a release inside the cover's range settles on the cover or on the Library; nothing pulls the reader back up.
-        .scrollTargetBehavior(CoverSettle(coverEnd: coverShown ? max(240, duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14) + 2 : 0))
+        .scrollTargetBehavior(CoverSettle(coverEnd: coverShown ? coverHeight + 2 : 0))
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
@@ -2108,6 +2118,8 @@ private struct EarlyAlertsOffer: ViewModifier {
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel("Alerts offer")
                     .accessibilityIdentifier("alertsOffer")
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
+                    .onDisappear { model.earlyOfferHeight = 0 }
             }
         }
     }

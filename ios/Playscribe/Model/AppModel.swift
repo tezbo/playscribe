@@ -1300,6 +1300,9 @@ final class AppModel {
         // QA (INTERNAL, qa-route-add-game-3-updates): add a game that has three PS5 updates from the last 72 hours, through the
         // real add path, so #480 shows: one "New update" mark on its tile and a badge of 1. `add-game-3-updates/<game>` picks it.
         case "add-game-3-updates": resetToAddGameDemo(gameID: parts.first)
+        // QA (INTERNAL): as add-game-3-updates with the "Added ... Undo" toast already gone, so a still shows the pinned alerts offer
+        // (and the front cover under it in Closed portrait) instead of the toast holding it back. `add-game-offer/<game>`.
+        case "add-game-offer": resetToAddGameDemo(gameID: parts.first); toastClear()
         // QA (INTERNAL, #436): "tile-states" is the one-update demo plus a "Plays on PS5" tile, a "Not on PS5" tile, and the
         // unread game turned into a Wishlist tile, so every tile pill kind shows in the Library.
         case "tile-states":
@@ -2002,6 +2005,8 @@ final class AppModel {
 
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
     var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
+    /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
+    var earlyOfferHeight: CGFloat = 0
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
