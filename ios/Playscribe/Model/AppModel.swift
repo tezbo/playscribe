@@ -865,12 +865,13 @@ final class AppModel {
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
     /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
-    /// browser sheet when that is on and the pose allows it. True when the app handled it; false hands it to the system.
+    /// browser when the pose allows it (full screen in Closed, a form sheet in Open). True when the app handled it; false hands
+    /// it to the system.
     @discardableResult
-    func openLink(_ url: URL, inAppBrowser on: Bool = InAppBrowser.isOn) -> Bool {
+    func openLink(_ url: URL) -> Bool {
         if playVideoLink(url) { return true }
-        guard InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
-        browserPage = BrowserPage(url: url)
+        guard InAppBrowser.opens(url, pose: livePose) else { return false }
+        browserPage = BrowserPage(url: url, fullScreen: livePose == .closed)
         return true
     }
 
@@ -1381,10 +1382,9 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
-        // QA (INTERNAL, s-07-in-app-browser): "browser" turns the in-app browser on and opens a page in it.
+        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page in the in-app browser, as a link row would.
         case "browser":
-            UserDefaults.standard.set(true, forKey: InAppBrowser.key)
-            if let url = URL(string: "https://example.com/") { openLink(url, inAppBrowser: true) }
+            if let url = URL(string: "https://example.com/") { openLink(url) }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
