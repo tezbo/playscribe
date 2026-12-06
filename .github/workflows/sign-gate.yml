@@ -10,11 +10,16 @@ name: Sign gate
 # Only comments from the repo owner, members and collaborators count. All agents act as Terry's GitHub account,
 # so this proves "a sign was posted for this exact SHA by someone with write access", not which agent typed it;
 # the signer's name and what they opened belong in the same comment (docs: review-merge-handoff skill).
-# Runs from main (pull_request_target / issue_comment), never from the PR's own code, and checks nothing out.
+# Runs from main (pull_request_target / workflow_run / issue_comment), never from the PR's own code, and checks nothing out.
+# workflow_run (ci-sign-gate-startup-failure): pull_request_target runs have ended in startup_failure since 2 Dec 2026, so a
+# PR push also reaches this gate through sign-gate-trigger.yml's completion. Either path sets the same status.
 # A ruleset on main requires the status "signs" (see docs/ci.md "Sign gate").
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: ['Sign gate trigger']
+    types: [completed]
   issue_comment:
     types: [created, edited, deleted]
 
@@ -24,12 +29,12 @@ permissions:
   issues: read
 
 concurrency:
-  group: sign-gate-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: sign-gate-${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.head_sha }}
   cancel-in-progress: true
 
 jobs:
   signs:
-    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    if: github.event_name == 'pull_request_target' || github.event_name == 'workflow_run' || github.event.issue.pull_request
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -38,8 +43,16 @@ jobs:
           script: |
             const DESIGN_PATHS = [/^ios\/Playscribe\//, /^ios\/Shared\//, /^ios\/PlayscribeWidget\//, /^site\//, /^brand\//];
             const OK_ASSOC = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
-            const number = context.payload.pull_request?.number ?? context.payload.issue.number;
             const {owner, repo} = context.repo;
+            // workflow_run: the PR the trigger ran for. pull_requests is filled for a branch in this repository; otherwise
+            // look the head commit up. The gate still reads the PR's current head below, never the run's.
+            const run = context.payload.workflow_run;
+            let number = context.payload.pull_request?.number ?? context.payload.issue?.number ?? run?.pull_requests?.[0]?.number;
+            if (!number && run) {
+              const prs = (await github.rest.repos.listPullRequestsAssociatedWithCommit({owner, repo, commit_sha: run.head_sha})).data;
+              number = prs.find(p => p.state === 'open' && p.base.ref === 'main')?.number;
+            }
+            if (!number) { core.info('No open PR into main for this run; nothing to gate.'); return; }
             const pr = (await github.rest.pulls.get({owner, repo, pull_number: number})).data;
             if (pr.base.ref !== 'main') { core.info('Not a PR into main; nothing to gate.'); return; }
             const sha = pr.head.sha;
