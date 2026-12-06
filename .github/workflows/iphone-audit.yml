@@ -9,6 +9,7 @@ on:
       devices: { description: 'Simulator names, comma separated', default: 'iPhone 16,iPhone 16 Pro Max' }
       routes: { description: 'qaRoute values, space separated (blank: the script default)', default: '' }
       app_ref: { description: 'Optional branch, tag or sha whose app source is built', default: '' }
+      scrolled: { description: 'Also save a -scrolled still after one swipe up (blank: no)', default: '' }
   push:
     branches: ['claude/**']
     paths: ['.github/workflows/iphone-audit.yml', 'ios/tools/qa/iphone-audit.sh']
@@ -98,6 +99,7 @@ jobs:
       - name: Shoot each phone
         env:
           ROUTES: ${{ inputs.routes }}
+          SCROLLED: ${{ inputs.scrolled }}
         run: |
           [ -n "$ROUTES" ] || unset ROUTES
           set -o pipefail
