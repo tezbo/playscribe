@@ -137,7 +137,7 @@ struct NoUpdatesLine: View {
     /// The "checked, nothing yet" line. Only a game in the library promises to tell the reader (Tabletop's lower half, Iris): a game
     /// that is only being browsed has no alert to promise, so it says the plain fact.
     static func checkedCopy(tabletop: Bool, inLibrary: Bool) -> String {
-        tabletop && inLibrary ? "No updates yet. We’ll tell you when the first one lands." : "No updates yet."
+        tabletop && inLibrary ? "No updates yet." : "No updates yet."
     }
     var body: some View {
         if model.sourceSearchShown(gameID) {

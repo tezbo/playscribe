@@ -526,7 +526,7 @@ struct GameBasicsView: View {
         return Array(unique.prefix(3))
     }
 
-    static let noDetailsLine = "More about this game soon."
+    static let noDetailsLine = "More about this game isn’t available yet."
     /// True when nothing about the game can be shown: no About, no Story, no genres, no trailer, no links.
     static func hasNoDetails(info: GameBasics?, summary: String?, trailers: Int) -> Bool {
         summary == nil && info?.storyline == nil && (info?.genres ?? []).isEmpty && trailers == 0
