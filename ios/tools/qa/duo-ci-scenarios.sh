@@ -496,6 +496,8 @@ browser) # s-07-in-app-browser: Companion's Map row opens the in-app browser (fu
     fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
     scroll_end 233,560 233,160 browser-$tag; tapRow; snap browser 1-closed-sheet-$tag
+    sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sleep 4; snap browser 1b-closed-landscape-$tag
+    sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sleep 3
     # Inner poses: fold first, then open the sheet with the route (the row tap found nothing on the inner display, 16a3791).
     fold 180 landscape-left; sleep 3; launch -qaRoute browser; sleep 6; snap browser 2-flat-sheet-$tag
     fold 90 landscape-left; sleep 3; launch -qaRoute browser; sleep 6; snap browser 3-book-handoff-$tag
