@@ -19,6 +19,8 @@ export interface SourceDef {
   patchOnly?: boolean
   /** With patchOnly: a regex the post's title must also match (Remedy's feed has "update notes" posts and feature posts alike). */
   titleMatch?: string
+  /** riotNews: posts dated before this day are not read (the game's console launch; the site's listing goes back years). */
+  notBefore?: string
   /** codPatchNotes: a regex on a patch-notes page's path that picks this game's pages from the shared index ("black-ops-7-season"). */
   slugMatch?: string
 }

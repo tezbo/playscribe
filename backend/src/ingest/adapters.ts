@@ -594,6 +594,50 @@ export const parseRiotNews = (sourceId: string, siteOrigin: string, html: string
 }
 
 /**
+ * The body of a Riot news article (playvalorant.com): the page's rich-text blades in order, as the HTML the notes parser reads.
+ * The listing only carries a one-line blurb, so a patch post's notes come from its own page.
+ */
+export const riotArticleHtml = (html: string): string => {
+  const raw = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1]
+  if (!raw) return ''
+  const parts: string[] = []
+  const walk = (o: unknown): void => {
+    if (Array.isArray(o)) return o.forEach(walk)
+    if (!o || typeof o !== 'object') return
+    const r = o as Record<string, any>
+    if (typeof r.richText?.body === 'string') parts.push(r.richText.body)
+    for (const [k, v] of Object.entries(r)) if (k !== 'richText') walk(v)
+  }
+  walk(JSON.parse(raw))
+  return parts.join('\n')
+}
+
+/** Riot's game-updates listing, then the page of each patch post: a poll opens the newest few, a backfill those since its date. */
+const riotNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
+  const listed = parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })).filter((p) => !s.notBefore || p.publishedAt.slice(0, 10) >= s.notBefore)
+  const asked = (p: Post) => looksLikePatch(p.title) && (!s.titleMatch || new RegExp(s.titleMatch, 'i').test(p.title))
+  const limit = opts.until ? 20 : 4
+  let opened = 0
+  const out: Post[] = []
+  for (const p of [...listed].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))) {
+    if (!asked(p)) {
+      out.push(p)
+      continue
+    }
+    if (opened >= limit || (opts.until && p.publishedAt < opts.until)) continue
+    opened++
+    try {
+      const body = riotArticleHtml(await getText(fetchFn, p.url, { accept: 'text/html' }))
+      // A page that gave no notes is left for a later run rather than filed as an empty release.
+      if (body) out.push({ ...p, body })
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
+/**
  * Call of Duty's official patch notes (callofduty.com/patchnotes): an index of season pages, each a living page that
  * gains one dated update after another. The pages mark an update's start in several ways: a heading that is a date
  * ("November 23, 2026", "WEDNESDAY OCTOBER 14", "November 5th, 2026"), or an element whose id is a month and day
@@ -733,7 +777,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
   if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
-  if (s.kind === 'riotNews') return forGame(s, parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })))
+  if (s.kind === 'riotNews') return forGame(s, await riotNews(fetchFn, s, opts))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))
   const body = await getText(fetchFn, s.url, { accept: s.kind === 'rss' ? 'application/rss+xml, application/atom+xml, application/xml' : 'text/html' })
   return s.kind === 'rss' ? forGame(s, parseFeed(s.id, body)) : parseLinks(s.id, s.url, body)
