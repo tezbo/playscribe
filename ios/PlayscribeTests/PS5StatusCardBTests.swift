@@ -109,7 +109,7 @@ struct PS5StatusCardBTests {
 
     @Test("A game with no details gets one line, never blank")
     func noDetails() {
-        #expect(GameBasicsView.noDetailsLine == "More about this game soon.")
+        #expect(GameBasicsView.noDetailsLine == "More about this game isn’t available yet.")
         #expect(GameBasicsView.hasNoDetails(info: nil, summary: nil, trailers: 0))
         #expect(!GameBasicsView.hasNoDetails(info: nil, summary: "About text", trailers: 0))
         #expect(!GameBasicsView.hasNoDetails(info: nil, summary: nil, trailers: 1))

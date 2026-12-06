@@ -114,7 +114,7 @@ struct NewsChapter: View {
                 } else {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("No news yet").font(PlayscribeFont.headline)
-                        Text("Headlines about this game will appear here.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        Text("No headlines about this game yet.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                     .padding(.vertical, 20)
                 }
@@ -188,7 +188,7 @@ struct NewsView: View {
         Group {
             if ids.isEmpty {
                 ContentUnavailableView {
-                    Label("News for your games will appear here", systemImage: "newspaper")
+                    Label("No news for your games yet", systemImage: "newspaper")
                 } actions: {
                     Button("Add a game") { model.nav.tab = .library }.buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction)
                 }
@@ -206,7 +206,7 @@ struct NewsView: View {
                             .accessibilityHidden(duo.pose == .tabletop)
                     } else {
                         Text("No news yet").font(PlayscribeFont.headline)
-                        Text("Headlines about your games will appear here.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
+                        Text("No headlines about your games yet.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
                     }
                 }
                 .padding(24)

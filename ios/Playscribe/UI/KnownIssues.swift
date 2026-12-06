@@ -73,7 +73,7 @@ extension AppModel {
             lines.append("Fixes an issue you follow: \(LinkedText.clean(issue.text))")
             if lines.count == 2 { break }
         }
-        if r.ps5State == .announced { lines.append("Announced for PS5. Playscribe will tell you when it is live.") }
+        if r.ps5State == .announced { lines.append("Announced for PS5. Not out yet.") }
         return lines
     }
 }

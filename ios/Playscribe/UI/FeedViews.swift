@@ -14,7 +14,7 @@ struct UpdatesView: View {
         Group {
             if ids.isEmpty {
                 ContentUnavailableView {
-                    Label("Updates for your games will appear here", systemImage: "book.closed")
+                    Label("Updates for your games show here", systemImage: "book.closed")
                 } actions: {
                     Button("Add a game") { model.nav.tab = .library }.buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction)
                 }

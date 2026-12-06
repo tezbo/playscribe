@@ -20,7 +20,7 @@ extension Verification {
         switch self {
         case .official: "This comes from the people who make the game or the console, in their own announcement."
         case .reported: "Independent outlets reported this. It did not come from the game’s makers."
-        case .pending, .assumed: "Not confirmed yet. Playscribe will update this when it is."
+        case .pending, .assumed: "Not confirmed yet. This changes when it is confirmed."
         }
     }
 }
