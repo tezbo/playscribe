@@ -22,6 +22,14 @@ struct LibraryView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
 
+    /// Closed landscape: the Checked line is the bar's subtitle under the inline title (system place for status text, Iris on #803).
+    /// A failed check keeps its line on the page, because it carries the Retry button.
+    private var libraryStatusSubtitle: String {
+        guard duo.pose == .closed && duo.isLandscape, model.libraryTab == .playing else { return "" }
+        if case .failed = model.feedStatus { return "" }
+        return model.feedStatusLine ?? ""
+    }
+
     var body: some View {
         Group {
             if model.data.collection.isEmpty || model.firstRunHold {
@@ -32,11 +40,11 @@ struct LibraryView: View {
                 ArrangementView {
                     LibraryStage()
                 } secondary: {
-                    LibraryShelf()
+                    LibraryShelf().earlyAlertsOffer()
                 }
                 .arrangementViewStyle(.split)
             } else {
-                LibraryShelf()
+                LibraryShelf().earlyAlertsOffer()
             }
         }
         .background(PlayscribeRole.bg)
@@ -47,7 +55,10 @@ struct LibraryView: View {
         }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
-        .navigationTitle(duo.pose == .tabletop ? "Library" : "")
+        // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
+        // tiles shows without a scroll; a plain inline title carries no large-title state to leave behind.
+        .navigationTitle(duo.pose == .tabletop || (duo.pose == .closed && duo.isLandscape) ? "Library" : "")
+        .navigationSubtitle(libraryStatusSubtitle)
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             // Add trails, Settings leads: the system collapsed a second trailing item away in Closed and
@@ -132,6 +143,8 @@ enum LibraryLayout: String, CaseIterable, Identifiable {
 struct LibraryShelf: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.verticalSizeClass) private var vSize
     @Environment(\.railWidth) private var railWidth
     @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage(LibraryLayout.key) private var layout: LibraryLayout = .tiles
@@ -234,8 +247,47 @@ struct LibraryShelf: View {
         return out
     }
 
+    /// s-07-cover-go-live (Iris layout A): in Closed, with updates in the deck, the cover is the Library's first page. It replaces the
+    /// Latest updates deck there, because its pages are the deck's cards. No deck, no cover: the caught-up card stays.
+    /// By size class, never by pose name or device (Iris, cover-wrap spec 1): compact width with regular height only, which is Closed
+    /// portrait and a plain iPhone in portrait. Compact height keeps the deck as signed on #803.
+    private var coverShown: Bool {
+        hSize == .compact && vSize == .regular && duo.pose != .tabletop && !heroOnRightPage
+            && model.libraryTab == .playing && !model.latestDeck.isEmpty
+            && !(typeSize.isAccessibilitySize && model.showsEarlyAlertsOffer)
+    }
+    /// The window's top safe area (status bar and camera), which the cover runs under. `duo.safeArea` can read zero here (the Duo
+    /// container sits inside it), which left a cream band above the art (cover stills, 5 Dec).
+    static func windowTopInset(fallback: CGFloat) -> CGFloat {
+        let live = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first(where: \.isKeyWindow)?.safeAreaInsets.top ?? 0
+        return max(live, fallback)
+    }
+    /// The cover's own safe area: the window's top inset (the scroll view runs under the status bar), the page's sides.
+    private var coverSafeArea: EdgeInsets {
+        var e = duo.safeArea
+        e.top = Self.windowTopInset(fallback: duo.safeArea.top)
+        return e
+    }
+    /// What stays under the cover's bottom edge: the Library peeking above the floating tab bar.
+    static let coverPeek: CGFloat = 40
+    /// The cover's height: the screen less the Library peek and the tab bar, and less the pinned alerts offer while it shows, so the
+    /// peek (the way into the Library) stays above the offer instead of under it (Quinn, cover + offer still, 6 Dec).
+    private var coverHeight: CGFloat {
+        let room = duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14
+        // At accessibility sizes the offer is tall (3 title lines, two stacked buttons): there the cover gives way to the deck while the
+        // offer is pinned (coverShown, Iris on #817), so no cover is sliced. Without the offer the cover keeps all its room.
+        if typeSize.isAccessibilitySize { return max(240, room) }
+        return max(max(240, room * 0.6), room - (model.showsEarlyAlertsOffer ? model.earlyOfferHeight : 0))
+    }
+    static let coverTabBarRoom: CGFloat = 84
+
     /// Closed landscape (container wider than tall): the compact first screen.
     private var closedWide: Bool { duo.pose == .closed && duo.isLandscape }
+    /// Closed landscape below accessibility sizes: chips, Sort and Genre on one row (Iris on #803, by size class).
+    private var filterRowMerged: Bool {
+        closedWide && !typeSize.isAccessibilitySize && model.libraryTab == .playing
+    }
 
     /// The one exception to one order in every pose (docs/ux-acceptance.md B-12, Nadia 24 Nov): at accessibility sizes in Closed
     /// (portrait and landscape) and Tabletop the filter chips follow the tiles, so a game is on the first screen. Nothing else moves.
@@ -262,7 +314,7 @@ struct LibraryShelf: View {
     private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
-            if model.showsNotificationCard, !all.isEmpty {
+            if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
@@ -432,14 +484,34 @@ struct LibraryShelf: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if coverShown {
+                    // Full bleed under the status bar and across both page margins; its bottom edge leaves the peek and the tab bar's room.
+                    FrontCover(cards: model.latestDeck, railWidth: 56, safeAreaOverride: coverSafeArea)
+                        .frame(height: coverHeight)
+                        .namedFrame("frontCover")
+                        .padding(.leading, -(16 + duo.safeArea.leading))
+                        .padding(.trailing, -(16 + duo.safeArea.trailing))
+                        .padding(.top, -12)   // the page's own 12 pt top padding
+                        .statusBarArt()
+                        .id("library-cover")
+                }
                 // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's
                 // title is the navigation bar's, so there the line leads the lower half.
                 if duo.pose == .tabletop && model.libraryTab == .playing { FeedStatusLine() }
                 if duo.pose != .tabletop && !heroOnRightPage {
-                    Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .id("library-title")
-                    if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                    if closedWide {
+                        // The title is the bar's (see navigationTitle); the Checked line leads the page.
+                        Color.clear.frame(height: 0).id("library-title")
+                        if model.libraryTab == .playing, case .failed = model.feedStatus { FeedStatusLine() }
+                    } else {
+                        Text("Library").font(PlayscribeFont.largeTitle).accessibilityAddTraits(.isHeader)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .id("library-title")
+                            // The 40 pt peek under the cover: a tap scrolls to the Library (Iris, cover-wrap spec 4).
+                            .onTapGesture { if coverShown { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("library-title", anchor: .top) } } }
+                            .accessibilityAddTraits(coverShown ? .isButton : [])
+                        if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
+                    }
                 }
                 // Book: the control stays on the left page; it never crosses the fold (Iris, hero-wide-layouts).
                 if closedWide {
@@ -471,6 +543,7 @@ struct LibraryShelf: View {
                     if !cardFirst && model.libraryTab == .playing { keepCurrentAsk }
                 }
                 if model.libraryTab == .upcoming {
+                    UpcomingSortLabel()
                     UpcomingView()
                 } else {
                 // Tabletop: the search button and A to Z strip come after the tiles (see below), so a first view shows games.
@@ -488,8 +561,14 @@ struct LibraryShelf: View {
                 }
                 if rows.isEmpty {
                     VStack(spacing: 12) {
+                        if let g = model.activeGenre {
+                            // s-08: "No Racing games in Owned" and the way back, never a blank list.
+                            Text("No \(g) games in \(model.nav.filter.label)").font(PlayscribeFont.headline).multilineTextAlignment(.center)
+                            Button("Show all genres") { model.nav.genre = nil }.hitTarget()
+                        } else {
                         Text("No \(model.nav.filter == .all ? "" : model.nav.filter.label.lowercased() + " ")games").font(PlayscribeFont.headline)
                         Button("Show all") { model.nav.filter = .all; model.libraryQuery = "" }.hitTarget()
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 40)
@@ -527,6 +606,7 @@ struct LibraryShelf: View {
                             if all.count >= 2 && layout == .tiles {
                                 FilterBar().frame(maxWidth: .infinity, alignment: .leading).clipped().contentShape(Rectangle())
                             }
+                            if all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
                             if layout == .tiles { pageGrid(Array(rows.prefix(leftCount)), fit: left).namedFrame("libraryGames") }
                             // One order in every pose (Terry, 19 Nov: PS Plus moved above or below other sections between poses):
                             // the alerts, catch-up and PS Plus cards always follow the games. Here, under the left page's tiles.
@@ -564,7 +644,7 @@ struct LibraryShelf: View {
                                                      (duo.size.height * (typeSize.isAccessibilitySize ? 0.46 : 0.42)).rounded()),
                                       moreCount: model.latestDeckOverflow)
                         .id(poseKey)
-                } else if duo.pose != .tabletop && !heroOnRightPage && !closedWide {
+                } else if duo.pose != .tabletop && !heroOnRightPage && !closedWide && !coverShown {
                     // Closed, field focused or holding text: the deck stays MOUNTED but takes no room, no taps and no VoiceOver. Removing it
                     // changed the tree under the focused field and dropped the keyboard after the third key (Mac dd82a22, 3 of 3).
                     let deck = model.latestDeck
@@ -587,6 +667,24 @@ struct LibraryShelf: View {
                         if duo.pose == .book, let fold = duo.division {
                             FilterBar().frame(width: max(0, fold.minX - 24 - 16), alignment: .leading)
                                 .clipped().contentShape(Rectangle())
+                        } else if filterRowMerged {
+                            // Closed landscape at standard size (Iris on #803): the chips and the Sort and Genre buttons share one
+                            // row, so the first row of tiles shows.
+                            // The chips scroll sideways when the width is short (Iris: never dropped); Sort and Genre keep their size.
+                            // Only where the chips keep most of their row beside the two buttons (364 pt; they scroll sideways for the rest): a narrower page stacks
+                            // the two rows as before. Decided from the container's width, never the device.
+                            if duo.size.width - railWidth - 32 >= 640 {
+                                HStack(spacing: 8) {
+                                    FilterBar(trailingRoom: 0).frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls(spacing: 8, shortSort: true).fixedSize(horizontal: true, vertical: false)
+                                }
+                                .frame(minHeight: 44)
+                            } else {
+                                VStack(alignment: .leading, spacing: 14) {
+                                    FilterBar().frame(maxWidth: .infinity, alignment: .leading)
+                                    LibraryListControls()
+                                }
+                            }
                         } else {
                             FilterBar().frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -599,6 +697,8 @@ struct LibraryShelf: View {
                 if duo.pose == .tabletop && all.count >= 2 && layout == .tiles && !typeSize.isAccessibilitySize {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
+                // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles) { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -670,7 +770,8 @@ struct LibraryShelf: View {
             }
             .scrollTargetLayout()
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.top, closedWide ? -14 : 12)   // closed landscape: a tighter gap under the bar (Iris on #803); more clips the fold harness's picker frame
+            .padding(.bottom, 12)
             .padding(.trailing, railWidth)
             .coordinateSpace(name: LibraryScroll.contentSpace)
             if duo.pose != .tabletop { EdgeFadeClearance() }
@@ -686,6 +787,14 @@ struct LibraryShelf: View {
                 proxy.scrollTo("plusCard", anchor: .top)
             }
             model.plusCardFocus = false
+        }
+        // s-08: an inline Sort or Genre list opened (Tabletop): bring the buttons and their list to the top of the page, so the list is
+        // on screen and the page's edge fade is not the only hint that it goes on (Quinn, AX5 Tabletop).
+        .onChange(of: model.libraryListOpenTick) { _, _ in
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(200))
+                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("libraryListControls", anchor: .top) }
+            }
         }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
         .task(id: poseKey) {
@@ -718,6 +827,12 @@ struct LibraryShelf: View {
             else if old == .interacting || old == .decelerating { model.libraryPlace = nil }
         }
         .environment(\.readingMarks, marks)
+        // The cover runs under the status bar: the scroll view starts at the safe area, so its clip cut the art there (cream band, 5 Dec stills).
+        .scrollClipDisabled(coverShown)
+        // The scroll view itself runs under the status bar while the cover leads, so the art starts at the screen's top edge.
+        .ignoresSafeArea(.container, edges: coverShown ? .top : [])
+        // Iris, cover-wrap spec 4: a release inside the cover's range settles on the cover or on the Library; nothing pulls the reader back up.
+        .scrollTargetBehavior(CoverSettle(coverEnd: coverShown ? coverHeight + 2 : 0))
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         // Focused search: the field must always show above the keyboard. Where it is the last block (tiles-first portrait) it is
         // aligned to the bottom of the visible area, with as many tiles above it as fit; elsewhere it sits above the results, top.
@@ -783,40 +898,211 @@ extension AppModel {
     }
 }
 
-/// D-12: the View menu under Add: Tiles or List, Sort and Filter. Every choice persists (D-13).
+/// D-12: the View menu under Add: Tiles or List. Sort lives in the list-controls row above the tiles (s-07-library-sorts) and the
+/// status filter in the chips, so each choice is in one place.
 struct LibraryViewMenu: View {
-    @Environment(AppModel.self) private var model
     @AppStorage(LibraryLayout.key) private var layout: LibraryLayout = .tiles
 
     var body: some View {
-        @Bindable var model = model
-        let rows = model.libraryRows
         Menu {
             Picker("Show as", selection: $layout) {
                 ForEach(LibraryLayout.allCases) { Label($0.label, systemImage: $0.symbol).tag($0) }
             }
             .pickerStyle(.inline)
-            Picker("Sort by", selection: $model.data.nav.sort) {
-                ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
-            }
-            .pickerStyle(.menu)
-            Picker("Show", selection: $model.data.nav.filter) {
-                ForEach(LibraryFilter.allCases) { f in
-                    let n = f.status.map { st in rows.filter { $0.status == st }.count } ?? rows.count
-                    Text("\(f.label) (\(n))").tag(f)
-                }
-            }
-            .pickerStyle(.menu)
         } label: {
-            Label("View", systemImage: model.nav.filter == .all ? layout.symbol : "line.3.horizontal.decrease.circle.fill")
+            Label("View", systemImage: layout.symbol)
         }
         .accessibilityShowsLargeContentViewer()
+    }
+}
+
+/// Upcoming has one order (J-11), so no menu: the same words as the Library's button, as plain text that cannot be tapped.
+struct UpcomingSortLabel: View {
+    static let words = "Sorted by: Release date, soonest first"
+    var body: some View {
+        Text(Self.words)
+            .font(PlayscribeFont.subheadline)
+            .foregroundStyle(PlayscribeRole.textSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .accessibilityIdentifier("upcomingSortLabel")
+    }
+}
+
+/// s-07-library-sorts: the tiles' own header. One pull-down button that always says the active sort in words, never only an icon.
+/// Not a chip (a chip picks with one tap): the label in secondary ink, the value semibold in the action colour, the chevron in the
+/// action colour, on the chip fill in a capsule, at least 44 pt tall. No menu title (HIG pull-down buttons: the button says it).
+struct LibraryListControls: View {
+    /// Gap between the Sort and Genre buttons when they share a line.
+    var spacing: CGFloat = 12
+    /// The merged Closed landscape row drops the "Sorted by: " lead so the four chips keep their whole row (Iris on #803); the VoiceOver label stays "Sorted by".
+    var shortSort = false
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.duo) private var duo
+
+    private enum Kind { case sort, genre }
+    /// Tabletop only: which list is open under the buttons (one at a time).
+    @State private var openList: Kind?
+
+    /// Tabletop, every size (Iris, genre pass): the lower half is about 537 pt and the sort items need more than that as a system menu at
+    /// AX5 (Name started at y 944 of 951, bug-096), so one way to open in this pose: the choices as a list in the page, below the buttons.
+    static func opensInline(pose: Pose, size: DynamicTypeSize) -> Bool { pose == .tabletop }
+    private var inline: Bool { Self.opensInline(pose: duo.pose, size: typeSize) }
+
+    private func label(_ lead: String, _ value: String, selected: Bool = false, oneLine: Bool) -> some View {
+        // Whole words at every size: wraps, never truncates.
+        Text("\(Text(lead).foregroundStyle(PlayscribeRole.textSecondary))\(Text(value).fontWeight(.semibold).foregroundStyle(PlayscribeRole.action)) \(Image(systemName: "chevron.up.chevron.down"))")
+            .font(PlayscribeFont.subheadline)
+            .foregroundStyle(PlayscribeRole.action)
+            .multilineTextAlignment(.leading)
+            // `oneLine`: the side-by-side try, which asks for the whole line so ViewThatFits can tell when it does not fit.
+            .fixedSize(horizontal: oneLine, vertical: true)
+            .padding(.horizontal, 14)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
+            .frame(maxWidth: oneLine ? nil : .infinity, minHeight: 44, alignment: .leading)
+            .modifier(SelectableChipGround(on: selected))
+    }
+
+    private var genres: [(genre: String, count: Int)] { model.genreCountsInView() }
+    /// The Genre button shows when there are genres to choose, or one is chosen (so a filtered Library always says so).
+    private var showsGenre: Bool { model.activeGenre != nil || !genres.isEmpty }
+
+    @ViewBuilder private func sortButton(oneLine: Bool) -> some View {
+        @Bindable var model = model
+        Group {
+            if inline {
+                Button { toggle(.sort) } label: { label(shortSort ? "" : "Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(openList == .sort ? "Closes the list" : "Opens the list")
+            } else {
+                Menu {
+                    Picker("", selection: $model.data.nav.sort) {
+                        ForEach(LibrarySort.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } label: { label(shortSort ? "" : "Sorted by: ", model.nav.sort.value, oneLine: oneLine) }
+            }
+        }
+        .accessibilityLabel("Sorted by")
+        .accessibilityValue(model.nav.sort.label)
+        .accessibilityIdentifier("librarySortMenu")
+        .tappableFrame()
+    }
+
+    @ViewBuilder private func genreButton(oneLine: Bool) -> some View {
+        let active = model.activeGenre
+        Group {
+            if inline {
+                Button { toggle(.genre) } label: { label("Genre: ", active ?? "All", selected: active != nil, oneLine: oneLine) }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(openList == .genre ? "Closes the list" : "Opens the list")
+            } else {
+                Menu {
+                    Button { model.nav.genre = nil } label: {
+                        if active == nil { Label("All genres", systemImage: "checkmark") } else { Text("All genres") }
+                    }
+                    ForEach(genres, id: \.genre) { g in
+                        Button { model.nav.genre = g.genre } label: {
+                            if active == g.genre { Label(g.genre, systemImage: "checkmark") } else { Text(g.genre) }
+                            Text(Self.gamesWord(g.count))
+                        }
+                    }
+                } label: { label("Genre: ", active ?? "All", selected: active != nil, oneLine: oneLine) }
+            }
+        }
+        .accessibilityLabel("Genre")
+        .accessibilityValue(active ?? "All genres")
+        .accessibilityIdentifier("libraryGenreMenu")
+        .tappableFrame()
+    }
+
+    /// "3 games", "1 game": the menu's subtitle under each genre (never in brackets after the title).
+    static func gamesWord(_ n: Int) -> String { n == 1 ? "1 game" : "\(n) games" }
+
+    private func toggle(_ k: Kind) {
+        let opening = openList != k
+        withAnimation(.easeOut(duration: 0.15)) { openList = opening ? k : nil }
+        if opening { model.libraryListOpenTick += 1 }
+    }
+
+    private func choiceRow(_ title: String, subtitle: String? = nil, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            withAnimation(.easeOut(duration: 0.15)) { openList = nil }
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Image(systemName: "checkmark").opacity(selected ? 1 : 0).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).fixedSize(horizontal: false, vertical: true).multilineTextAlignment(.leading)
+                    if let subtitle { Text(subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary) }
+                }
+                Spacer(minLength: 0)
+            }
+            .font(PlayscribeFont.subheadline.weight(selected ? .semibold : .regular))
+            .foregroundStyle(selected ? PlayscribeRole.action : PlayscribeRole.textPrimary)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityLabel(subtitle.map { "\(title), \($0)" } ?? title)
+        .accessibilityIdentifier(id)
+        .tappableFrame()
+    }
+
+    @ViewBuilder private var inlineList: some View {
+        if inline, let open = openList {
+            VStack(alignment: .leading, spacing: 0) {
+                switch open {
+                case .sort:
+                    ForEach(LibrarySort.allCases) { sort in
+                        choiceRow(sort.label, selected: model.nav.sort == sort, id: "librarySortItem-\(sort.rawValue)") { model.data.nav.sort = sort }
+                    }
+                case .genre:
+                    choiceRow("All genres", selected: model.activeGenre == nil, id: "libraryGenreItem-all") { model.nav.genre = nil }
+                    ForEach(genres, id: \.genre) { g in
+                        choiceRow(g.genre, subtitle: Self.gamesWord(g.count), selected: model.activeGenre == g.genre, id: "libraryGenreItem-\(g.genre)") { model.nav.genre = g.genre }
+                    }
+                }
+            }
+            .padding(.horizontal, 14)
+            .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            // One line when both fit whole; stacked, each full width, Sort first, when they do not (AX sizes: never truncated,
+            // never a sideways scroller).
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: spacing) {
+                    sortButton(oneLine: true)
+                    if showsGenre { genreButton(oneLine: true) }
+                    Spacer(minLength: 0)
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    sortButton(oneLine: false)
+                    if showsGenre { genreButton(oneLine: false) }
+                }
+            }
+            inlineList
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .namedFrame("libraryListControls")
+        .id("libraryListControls")
+        // The genres of every library game, so the menu has its list (and a saved genre nobody has any more resets).
+        .task { await model.loadLibraryGenres() }
     }
 }
 
 
 /// Filter pills on one line; Sort lives in the View menu (D-12).
 struct FilterBar: View {
+    /// Room kept after the last chip in the scrolling row; the merged Closed landscape row asks for none.
+    var trailingRoom: CGFloat = 24
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -872,7 +1158,7 @@ struct FilterBar: View {
                 HStack(spacing: 8) {
                     ForEach(LibraryFilter.allCases) { f in chip(f, rows: rows) }
                 }
-                .padding(.trailing, 24)
+                .padding(.trailing, trailingRoom)
             }
             .edgeFade(40)
         }
@@ -1220,11 +1506,12 @@ struct TileCaption: View {
             if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else {
-            Text(state.text)
+            Text(typeSize.isAccessibilitySize ? AppModel.sortLineForWrapping(state.text) : state.text)
                 .padding(.top, typeSize.isAccessibilitySize ? 4 : 0)
                 // Never scaled and never truncated: a date that does not fit one line wraps (the column is 84 pt or more, the
                 // caption is capped at AX3, so "22 Oct" fits one line at every size in practice).
-                .lineLimit(2)
+                // The Date added and Release date lines are longer ("Added 1 May 2027"), so at accessibility sizes they get four.
+                .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             }
@@ -1297,6 +1584,10 @@ extension AppModel {
     func tileDate(_ row: LibraryRow) -> (kind: TileDateKind, text: String) {
         // Source on add: one secondary line under the title while the feed is being read (found, nothing found and failed show the date).
         if sourceSearches[row.id]?.isSearching == true { return (.none, SourceCopy.searching) }
+        // The date follows the sort, so the order explains itself (library-sorts spec): the day added or the release day, with the year.
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+            return (row.latest.map { isUnread($0) ? .unread : .none } ?? .none, line)
+        }
         if let r = row.latest {
             let d = r.ps5Date
             if isUnread(r) { return (.unread, Self.tileDay(d)) }
@@ -1306,6 +1597,28 @@ extension AppModel {
         if row.game.notOnPS5Line != nil { return (.notOnPS5, "Not on PS5") }
         if row.game.playsOnPS5AsPS4 { return (.playsOnPS5, "Plays on PS5") }
         return (.none, "TBA")
+    }
+
+    /// "Added 3 Nov 2026" or "Released 14 Jan 2027" under the Date added and Release date sorts; nil for the other two (the update date
+    /// shows as always) and for a release date that is not known. No-break spaces keep a date whole across a wrap.
+    static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?) -> String? {
+        func full(_ d: Date) -> String { d.shortDay.replacingOccurrences(of: " ", with: "\u{00A0}") }
+        switch sort {
+        case .added: return "Added " + full(addedAt)
+        case .released: return releaseDate.map { "Released " + full($0) }
+        case .updated, .name: return nil
+        }
+    }
+
+    /// Accessibility sizes: the tile shows the date alone ("1 May 2027") under the Date added and Release date sorts. A tile column
+    /// is too narrow for the word "Released" at these sizes (Quinn, #793: it broke as "Releas" and "ed"), and the sort button above
+    /// already says which date this is; VoiceOver still reads the whole line. The day and month stay together, the year may drop to
+    /// the next line, nothing is cut.
+    static func sortLineForWrapping(_ text: String) -> String {
+        guard text.hasPrefix("Added") || text.hasPrefix("Released") else { return text }
+        let words = text.replacingOccurrences(of: "\u{00A0}", with: " ").split(separator: " ").map(String.init)
+        guard words.count == 4 else { return text }
+        return "\(words[1])\u{00A0}\(words[2]) \(words[3])"
     }
 
     /// "12 Oct" this year, "Jul 2025" before, joined by a no-break space so a caption never splits a date across lines at large
@@ -1331,6 +1644,11 @@ extension AppModel {
     func tileAccessibilityLabel(_ row: LibraryRow) -> String {
         let state = tileDate(row)
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
+        // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+            let words = line.prefix(1).lowercased() + line.dropFirst()
+            return "\(row.game.name), \(words), \(row.status.label.lowercased())" + (state.kind == .unread ? ", new update" : "")
+        }
         let when: String
         switch state.kind {
         case .unread, .recent, .older: when = Self.tileUpdateWords(state.kind, state.text)
@@ -1400,6 +1718,8 @@ struct SquareCover: View {
 struct NotificationInviteCard: View {
     @Environment(AppModel.self) private var model
     var gameName: String?
+    /// The early offer's bottom inset: title and both buttons, no body line (Iris, alerts-offer spec).
+    var compact = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -1417,13 +1737,41 @@ struct NotificationInviteCard: View {
     }
 
     var body: some View {
+        if compact && !typeSize.isAccessibilitySize { compactBody } else { fullBody }
+    }
+
+    /// The early offer at standard text: the title on one line, both buttons in a row beside it where they fit, else under it.
+    private var compactBody: some View {
+        let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                Text(headline).font(PlayscribeFont.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+                buttons
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                // Two lines, whole words: in Tabletop the rail narrows the card and one line cut it to "…patch d…" (#816).
+                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 12) { buttons }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .gesture(SideSwipe { snooze() })
+        .accessibilityAction(named: "Not now") { snooze() }
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+    }
+
+    private var fullBody: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action)
+            if !compact { Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action) }
             VStack(alignment: .leading, spacing: 8) {
                 // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
                 Group {
                     let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
-                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: 4, color: nil) }
+                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 4, color: nil) }
                     else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
                 }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
@@ -1432,7 +1780,7 @@ struct NotificationInviteCard: View {
                     .accessibilityLabel((denied ? "Alerts are off. " : "Be first to know when a patch drops. ") + bodyText)
                     .accessibilityAddTraits(.isHeader)
                 // At the largest sizes the ask card keeps its title and buttons only; denied keeps one short line.
-                if !typeSize.isAccessibilitySize {
+                if !typeSize.isAccessibilitySize && !compact {
                     Text(bodyText)
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1456,6 +1804,10 @@ struct NotificationInviteCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
+        // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
+        // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
+        .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
         .gesture(SideSwipe { snooze() })
@@ -1473,14 +1825,16 @@ struct NotificationInviteCard: View {
                 Task { if !(await NotificationService.shared.requestAuthorization()) { snooze() } }
             }
         } label: {
-            Text(denied ? "Open Settings" : "Turn on alerts").frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+            Text(denied ? "Open Settings" : "Turn on alerts").multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
         .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
         .foregroundStyle(PlayscribeRole.onAction)
         .hitTarget()
         .tappableFrame()
         Button { snooze() } label: {
-            Text("Not now").frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+            Text("Not now").multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
             .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
             .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
@@ -1735,4 +2089,56 @@ struct SelectableChipGround: ViewModifier {
 /// Names the Library's scroll content so a view in it can read where it sits from the content's top, which a scroll does not change.
 enum LibraryScroll {
     static let contentSpace = "libraryContent"
+}
+
+
+/// The first alerts offer (s-notes-offer-alerts-early, Iris): the N-1 card as a bottom inset of the Library, in view at any scroll
+/// position and in every pose. Closed and Open: full width above the bar. Book: under the Library page only, 24 pt clear of the hinge band.
+/// Tabletop: it rides the lower half's bottom, below the fold (G-4).
+private struct EarlyAlertsOffer: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    @Environment(\.railWidth) private var railWidth
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            if model.showsEarlyAlertsOffer {
+                let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
+                NotificationInviteCard(gameName: nil, compact: true)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 16).padding(.trailing, 16 + railWidth).padding(.top, 8).padding(.bottom, 8)
+                    .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
+                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
+                    // A line the card cuts off above it fades out instead of being sliced (Iris, Closed AX5).
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 20).offset(y: -20).allowsHitTesting(false)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Alerts offer")
+                    .accessibilityIdentifier("alertsOffer")
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
+                    .onDisappear { model.earlyOfferHeight = 0 }
+            }
+        }
+    }
+}
+
+extension View {
+    func earlyAlertsOffer() -> some View { modifier(EarlyAlertsOffer()) }
+}
+
+/// Where a scroll that ends inside the cover's range comes to rest: the cover (0) or the Library (`coverEnd`), whichever is nearer.
+/// A target past the cover is left alone, and a target that was never inside it never moves. `coverEnd` 0 turns it off.
+struct CoverSettle: ScrollTargetBehavior {
+    var coverEnd: CGFloat
+    /// The offset a scroll aimed at `y` comes to rest at.
+    static func rest(_ y: CGFloat, coverEnd: CGFloat) -> CGFloat {
+        guard coverEnd > 0, y > 0, y < coverEnd else { return y }
+        return y < coverEnd / 2 ? 0 : coverEnd
+    }
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        target.rect.origin.y = Self.rest(target.rect.minY, coverEnd: coverEnd)
+    }
 }

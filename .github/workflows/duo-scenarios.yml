@@ -12,7 +12,7 @@ on:
       lane_routes: { description: 'lane scenario: -qaRoute values, space separated', default: 'library/playing' }
       lane_scroll: { description: 'lane scenario: yes to also shoot scrolled to the end', default: 'no' }
       lane_ax: { description: 'lane scenario: AX5 or std', default: 'AX5' }
-      app_ref: { description: 'Optional branch whose app source is built; the scripts stay from the dispatched ref', default: '' }
+      app_ref: { description: 'Optional branch, tag or sha whose app source is built; the scripts stay from the dispatched ref', default: '' }
   push:
     branches: ['claude/**']
     paths: ['.github/workflows/duo-scenarios.yml', 'ios/tools/qa/duo-ci-scenarios.sh']
@@ -30,7 +30,8 @@ jobs:
           if [ -n "$APP_REF" ]; then
             cp ios/tools/qa/duo-ci-scenarios.sh /tmp/duo-ci-scenarios.sh
             cp ios/tools/qa/check-no-youtube-buttons.sh /tmp/check-no-youtube-buttons.sh
-            git fetch --depth=1 origin "refs/heads/$APP_REF" && git checkout -q FETCH_HEAD
+            git fetch --depth=1 origin "$APP_REF" && git checkout -q FETCH_HEAD || { echo "app_ref $APP_REF could not be fetched"; exit 1; }
+            git log -1 --format="app built from %H"
             cp /tmp/duo-ci-scenarios.sh ios/tools/qa/duo-ci-scenarios.sh
             cp /tmp/check-no-youtube-buttons.sh ios/tools/qa/check-no-youtube-buttons.sh
           fi
@@ -64,6 +65,12 @@ jobs:
           mkdir -p out
           set -o pipefail   # a scenario check that fails (exit 1) fails the job, not just tee
           ios/tools/qa/duo-ci-scenarios.sh "$UDID" out $SCENARIOS 2>&1 | tee out/scenarios.log
+      - name: Elements off screen (bug-095)
+        # Lists every element in the UI dumps that starts left of the screen or runs past its right edge. Shown, not gating:
+        # a scenario that scrolls on purpose can leave things off screen; Quinn reads it with each sign.
+        if: always()
+        continue-on-error: true
+        run: python3 ios/tools/qa/check_onscreen.py out
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: duo-scenarios, path: out }

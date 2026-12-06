@@ -243,7 +243,7 @@ struct ReleaseBody: View {
                 Text(HonestMiss.pcOnlyBand(for: r)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("pcOnlyBand")
             }
-            let keys = ps5Page ? r.ps5KeyChanges : (r.keyChanges ?? [])
+            let keys = r.whatsNew(ps5Page: ps5Page)
             if !keys.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("What’s new").font(PlayscribeFont.headline).accessibilityAddTraits(.isHeader)
@@ -277,12 +277,12 @@ struct ReleaseBody: View {
             if HonestMiss.hasNoNotes(r) {
                 // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(HonestMiss.pageNoNotes)
+                    Text(HonestMiss.pageLine(r))
                     Text(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(HonestMiss.pageNoNotes) \(model.timeLineSpoken(r.gameID))")
+                .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
                 .accessibilityIdentifier("noPatchNotes")
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).

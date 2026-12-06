@@ -8,7 +8,7 @@ import type { Apns } from '../src/push/apns.ts'
 import * as store from '../src/store.ts'
 import { getRelease, newsOf, promoteAnnounced } from '../src/store.ts'
 import { clearRobotsCache } from '../src/http.ts'
-import { hotGameIds } from '../src/hot.ts'
+import { hotGameIds, HOT_MAX } from '../src/hot.ts'
 import { fakeFetch, pressArticle, pressIndexPage, rss, steamNews } from './helpers.ts'
 
 const recent = (h: number) => new Date(Date.now() - h * 3600_000).toISOString()
@@ -75,6 +75,21 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.2', { maxAgeHours: 72 })).sent, 1)
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.2', { maxAgeHours: 72 })).skipped, 'alreadyPushed')
   assert.equal(sent.length, 1)
+  // s-notes-build-seen-alert: the payload says whether notes are still to come, so the app can pair it with notes-arrived.
+  const p0 = sent[0] as { aps: { alert: { body: string } }; notesPending?: boolean }
+  const hasNotes = getRelease(db, 'dawnwalker@1.2')!.notes.some((s) => s.items.length > 0)
+  assert.equal(p0.notesPending, hasNotes ? undefined : true)
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = 'dawnwalker@1.1.1'").run()
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run(t)
+  assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
+  const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
+  assert.deepEqual([bare.aps.alert.body, bare.notesPending], [`${getRelease(db, 'dawnwalker@1.1.1')!.displayName} is out on PS5. No patch notes yet.`, true])
+  // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
+  db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
+  await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
+  const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
+  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes yet.'), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -241,7 +256,7 @@ test('roadmap 11: the hot set is the games with a patch in the last 14 days plus
   const hot = hotGameIds(db, new Date(), ['yotei'])
   assert.ok(hot.has('yotei') && hot.has('dawnwalker'))
   assert.ok(hotGameIds(db, new Date(Date.now() + 40 * 86400e3), []).size === 0)
-  assert.equal(hotGameIds(db, new Date(), ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']).size, 12)
+  assert.equal(hotGameIds(db, new Date(), Array.from({ length: HOT_MAX + 1 }, (_, i) => `p${i}`)).size, HOT_MAX)
   // 30 minutes later a hot game's sources are due again; a cold game's and the shared press sources are not.
   db.prepare("UPDATE source_state SET last_fetched_at = ?").run(new Date(Date.now() - 30 * 60_000).toISOString())
   const r = await runIngest(deps, { hot: true })
@@ -441,6 +456,23 @@ test('a press-only duplicate stored before this rule is folded into the real rel
   assert.equal(store.mergeSilentDuplicates(db), 0)
 })
 
+// Cyberpunk 2.5 (bug-100 follow-up): the studio's post made Update 2.5 with its notes; Push Square reported the PS5 build 02.500.200 a week
+// later as a date-named "PS5 update" with no notes, which then led the page and the coverage measure. Same console build = same patch.
+test('a press-only row with the same PS5 build as an earlier release (up to 21 days before) folds into it; a different build does not', () => {
+  const db = openDb(':memory:')
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO games (id, name, igdb_id, created_at) VALUES ('cyberpunk-2077', 'Cyberpunk 2077', 1877, ?)").run(t)
+  const ins = (id: string, key: string, kind: string, at: string, build: string | null) => {
+    db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES (?, 'cyberpunk-2077', ?, ?, ?, 'inferred', ?, '[]', '["x"]', ?, ?, ?)`).run(id, key, key, kind, at, id, t, t)
+    db.prepare(`INSERT INTO platform_releases (release_id, platform, status, version, size_bytes, live_at, bundles, verification, updated_at) VALUES (?, 'ps5', 'live', ?, NULL, NULL, '[]', 'reported', ?)`).run(id, build ? JSON.stringify({ value: build, verification: 'reported', sourceId: 'ps5-builds', checkedAt: t }) : null, t)
+  }
+  ins('cyberpunk-2077@2.5', '2.5', 'major', '2026-10-20T10:00:00.000Z', '02.500.200')
+  ins('cyberpunk-2077@major-2026-10-27', 'major-2026-10-27', 'silent', '2026-10-27T17:15:00.000Z', '02.500.200')
+  ins('cyberpunk-2077@major-2026-12-01', 'major-2026-12-01', 'silent', '2026-12-01T10:00:00.000Z', '02.600.000')
+  assert.equal(store.mergeSilentDuplicates(db), 1)
+  assert.deepEqual((db.prepare("SELECT id FROM releases ORDER BY id").all() as { id: string }[]).map((r) => r.id), ['cyberpunk-2077@2.5', 'cyberpunk-2077@major-2026-12-01'])
+})
+
 test('"Patch 10.2" and "Patch 10.2.0" months apart are different patches; "2.0" is not "2"', async () => {
   const { versionIdentity, equivalentRelease } = store
   assert.equal(versionIdentity('1.4.0'), versionIdentity('1.4'))
@@ -475,6 +507,9 @@ test('richer alerts (r050): counts in the title, headline body, counts fallback'
   assert.equal(alertCopy('Dawnwalker', 'Update 1.1', d).body, '3 new, 12 fixed, 2 PS5-only.')
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 1, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker: 1 new', body: '1 new.' })
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 0, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker', body: 'A new update is out' })
+  // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
+  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.3', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false), { title: 'Dawnwalker', body: 'Update 1.3 is out on PS5. No patch notes yet.' })
+  assert.equal(alertCopy('Dawnwalker', ' ', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false).body, 'A new update is out on PS5. No patch notes yet.')
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {
@@ -855,4 +890,40 @@ test('backfill: a shorter re-read with other words never replaces the stored not
   await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
   const notes = JSON.parse((db.prepare('SELECT notes FROM releases WHERE id = ?').get(old.id) as { notes: string }).notes)
   assert.equal(notes.flatMap((s: { items: unknown[] }) => s.items).length, 3)
+})
+
+// s-notes-arrived-alert (api.md "Notes arrived push"): a release that alerted with no notes gets one more full alert when they arrive.
+test('notes arrived: one more alert when notes first appear after a no-notes alert; never twice, never after an alert with notes', async () => {
+  const { prepareNotesArrived, preparePs5Push, notesCollapseId, queueNewPs5 } = await import('../src/push/notify.ts')
+  const { db } = await setup()
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO devices (id, key_hash, apns_token, environment, created_at, updated_at, quiet_from, quiet_until, quiet_tz) VALUES ('n', 'hn', ?, 'production', ?, ?, 0, 1439, 'UTC')").run('n'.repeat(64), t, t)
+  db.prepare("INSERT INTO follows (device_id, game_id, notify) VALUES ('n', 'dawnwalker', 'all')").run()
+  const id = 'dawnwalker@1.1.1'
+  const stored = db.prepare('SELECT notes FROM releases WHERE id = ?').get(id) as { notes: string }
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = ?").run(id)
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = ? AND platform = 'ps5'").run(t, id)
+  const first = preparePs5Push(db, id, { maxAgeHours: 72 })
+  assert.equal((first.job!.payload as { notesPending?: boolean }).notesPending, true)
+  // No notes yet: nothing to send, and nothing claimed.
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive')
+  db.prepare('UPDATE releases SET notes = ? WHERE id = ?').run(stored.notes, id)
+  const q = queueNewPs5(db, { maxAgeHours: 72 })
+  const job = q.jobs.find((j) => j.job.releaseId === id && j.outcome.kind === 'notes-arrived')!.job
+  const p = job.payload as { aps: { alert: { title: string; body: string }; sound?: string; 'interruption-level': string }; kind: string; digest?: unknown }
+  const r = getRelease(db, id)!
+  assert.equal(p.aps.alert.title, `${db.prepare("SELECT name FROM games WHERE id = 'dawnwalker'").get()!.name}: patch notes added`)
+  assert.ok(p.aps.alert.body.startsWith(`${r.displayName}`))
+  assert.deepEqual([p.kind, p.digest, p.aps.sound, p.aps['interruption-level']], ['notes-arrived', undefined, 'default', 'active'])
+  assert.equal(job.collapseId, `${id}#notes`)
+  assert.equal(job.targets[0]!.quiet?.from, 0, 'quiet hours travel with the job, so delivery sends it passive inside them')
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'alreadyPushed')
+  assert.equal(queueNewPs5(db, { maxAgeHours: 72 }).jobs.filter((j) => j.job.releaseId === id).length, 0)
+  // A release whose alert carried notes never gets a second one.
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, notes_pending = 0, notes_pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
+  preparePs5Push(db, id, { maxAgeHours: 72 })
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive')
+  // The collapse id keeps its suffix under APNs' 64-byte cap.
+  const long = notesCollapseId('x'.repeat(80))
+  assert.ok(long.endsWith('#notes') && Buffer.byteLength(long) === 64)
 })

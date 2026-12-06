@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
 #   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+# Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
@@ -15,6 +16,15 @@ fold() {
     { [ "$1" = 0 ] && [ "$d" = 1 ]; } || { [ "$1" != 0 ] && [ "$d" = 3 ] && [ "$o" = "${2:-portrait}" ]; } && return 0
     echo "fold $1 ${2:-portrait}: display $d orientation $o is wrong, retry $try"
   done
+  # One recovery before giving up (beta 8 gate: after a launch the simulator's fold stayed on the cover display for every try, and
+  # only a fresh app start brought it back). Close the fold, start the app again with the same arguments, and try three more times.
+  if [ "${FOLD_RECOVER:-1}" = 1 ] && [ -n "${LAUNCHED:-}" ] && [ "${IN_RECOVERY:-0}" = 0 ]; then
+    echo "fold $1 ${2:-portrait}: no pose after 3 tries; restarting the app once"
+    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sim-use ios fold 0 --device "$UDID" >/dev/null 2>&1; sleep 5
+    # shellcheck disable=SC2086
+    xcrun simctl launch "$UDID" $B $LAUNCHED >/dev/null 2>&1; sleep 10
+    IN_RECOVERY=1; fold "$@"; local rc=$?; IN_RECOVERY=0; return $rc
+  fi
   echo "FOLD FAILED: $1 ${2:-portrait} could not be produced after 3 tries; no shot of this pose is valid" >&2; exit 1; }
 did() { sim-use ios fold --json --device "$UDID" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["data"]["posture"]["activeDisplay"]["id"])' 2>/dev/null || echo 1; }
 # Swipe until two consecutive outlines are identical (page cannot scroll further), up to 20 swipes; logs the final qa offset.
@@ -39,9 +49,20 @@ snap() { # scenario step
     xcrun simctl io "$UDID" screenshot --display=$d "$f-shot.png" >/dev/null 2>&1
     local cur; cur=$(md5sum < "$f-shot.png" 2>/dev/null); [ -n "$prev" ] && [ "$cur" = "$prev" ] && break; prev=$cur; [ "$i" -lt "$tries" ] && sleep 1
   done
+  # A black frame (the display was not producing pixels) is shot again, up to 3 more times 3 s apart; a frame still black fails the run
+  # with its name, so no gate ever rests on one. A real still is hundreds of KB: under 20 KB is black or empty.
+  local k; for k in 1 2 3; do
+    [ "$(wc -c < "$f-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] && break
+    echo "$f: frame is black or empty ($(wc -c < "$f-shot.png" 2>/dev/null || echo 0) bytes), shooting again ($k)"; sleep 3
+    xcrun simctl io "$UDID" screenshot --display=$d "$f-shot.png" >/dev/null 2>&1
+  done
+  [ "$(wc -c < "$f-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f"; FAILED="$FAILED black:$1-$2"; }
   sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1; echo "$f: $(head -1 "$f-ui.txt" | cut -c1-80) | $(grep -o 'pose: [a-z]*[^"]*' "$f-ui.txt" | head -1)"; }
 launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
-  xcrun simctl launch "$UDID" $B "$@" >/dev/null; sleep 8; }
+  xcrun simctl launch "$UDID" $B "$@" >/dev/null; LAUNCHED="$*"; sleep 8
+  # Beta 8 gate: a still could catch the launch splash, because slower launches (AX5) are not drawn after 8 s. Wait up to 12 s more
+  # until the outline lists a control, so the first still is of the app.
+  local w; for w in 1 2 3 4 5 6; do [ "$(sim-use ui --device "$UDID" 2>/dev/null | grep -c ' Button ')" -ge 1 ] && break; sleep 2; done; }
 # R-7 rails (Terry 26 Nov): shoot a sideways rail at rest, then swiped sideways. $1 = step name, $2 = egrep on the outline line that names the rail's first
 # element (its #id or label); the rail's frame comes from that line, "(x,y WxH)". Left-swipe starts near the right edge of the element's row.
 rail() {
@@ -483,10 +504,75 @@ browser) # s-07-in-app-browser plumbing (off by default; -inAppBrowser YES): Com
   xcrun simctl ui "$UDID" content_size large
   launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; scroll_end 233,560 233,160 browser-off; tapRow; snap browser 4-closed-off
   fold 0 portrait ;;
+tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
+  tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
+  drag7() { local f x y w h cx; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep 'Tour, step' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 0
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}; cx=$(( ${x%.*} + ${w%.*} / 2 ))
+    sim-use swipe --from "$cx,$((${y%.*} + ${h%.*} + 150))" --to "$cx,$((${y%.*} + ${h%.*} + 10))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate "$1"; }
+  gate2() { local name=$1; shift
+    launch -qaRoute settings $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    for i in $(seq 1 24); do
+      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
+      hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
+      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
+      hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
+      sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done
+    # the replay may open the welcome first: shoot it, then Take the tour
+    if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then
+      sleep 2; snap tourgate "$name-0-welcome"
+      sim-use tap --label "Take the tour" --device "$UDID" >/dev/null 2>&1; sleep 4
+    fi
+    sleep 3; snap tourgate "$name-1"
+    drag7 "$name-1drag"
+    sim-use tap --label "Next" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-2"
+    drag7 "$name-2drag"
+    sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"; }
+  skipgate() { local name=$1; shift
+    launch -qaRoute settings $TOURARGS
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    for i in $(seq 1 24); do
+      tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
+      ui=$(sim-use ui --device "$UDID" 2>/dev/null)
+      pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
+      hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
+      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
+      hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
+      sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+    done
+    sleep 3
+    if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-welcome"
+    else sim-use tap --label "Skip tour" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-tour"; fi; }
+  if [ "$s" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
+  gate2 "$z-book" 90 landscape-left
+  gate2 "$z-open-landscape" 180 landscape-left
+  gate2 "$z-tabletop" 120 portrait
+  gate2 "$z-open-portrait" 180 portrait
+  TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  gate2 "$z-closed-portrait"
+  skipgate "$z-tabletop" 120 portrait
+  skipgate "$z-closed-portrait" ;;
+welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/welcome) in six poses, then Skip. Fold poses first, with a settle before each fold.
+  if [ "$s" = welcomegate-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
+  launch -qaRoute tour/welcome $ex; fold 90 landscape-left; sleep 4; snap welcomegate $z-book
+  launch -qaRoute tour/welcome $ex; fold 180 landscape-left; sleep 4; snap welcomegate $z-open-landscape
+  launch -qaRoute tour/welcome $ex; fold 120 portrait; sleep 4; snap welcomegate $z-tabletop
+  launch -qaRoute tour/welcome $ex; fold 180 portrait; sleep 4; snap welcomegate $z-open-portrait
+  sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap welcomegate $z-open-portrait-after-skip
+  launch -qaRoute tour/welcome $ex -qaOrientation landscape; sleep 4; snap welcomegate $z-closed-landscape
+  launch -qaRoute tour/welcome $ex; sleep 4; snap welcomegate $z-closed-portrait ;;
 foldfails) # oia-0130-04 self-test: a pose the harness cannot produce must fail the run, never carry on in the wrong pose.
   # "not-a-real-orientation" can never be the orientation the inner display reports, so fold must give up after 3 tries and exit 1.
   # The check passes only if it did; if fold ever returns 0 here the scenario fails.
-  fold_out=$( ( fold 90 not-a-real-orientation ) 2>&1 ); fold_rc=$?
+  fold_out=$( ( FOLD_RECOVER=0; fold 90 not-a-real-orientation ) 2>&1 ); fold_rc=$?
   echo "$fold_out" | tail -5
   if [ "$fold_rc" -ne 0 ] && echo "$fold_out" | grep -q "FOLD FAILED"; then echo "PASS foldfails: an unreachable pose failed (exit $fold_rc)"
   else echo "FAIL foldfails: fold returned $fold_rc for an unreachable pose"; FAILED="$FAILED foldfails"; fi
@@ -651,5 +737,7 @@ video) # row 9: hinge sweep recording with frame timing
   sleep 2; kill -INT $rp 2>/dev/null; wait $rp 2>/dev/null
   if command -v ffprobe >/dev/null; then ffprobe -v error -select_streams v -show_entries frame=pts_time -of csv=p=0 "$OUT/$SHA-video-sweep.mp4" \
     | python3 -c 'import sys;t=[float(x) for x in sys.stdin if x.strip()];g=[(b-a)*1000 for a,b in zip(t,t[1:])];print("frames",len(t),"(frames are emitted only when the screen changes: gaps are NOT hitches; row 9 needs the app frame log) max gap ms",round(max(g),1) if g else 0,"gaps>100ms",sum(x>100 for x in g))' | tee "$OUT/$SHA-video-frame-gaps.txt"; fi ;;
+  *) # qa-shoot-wrong-ref-fails-closed: a scenario this ref does not have used to match nothing and the run still passed, with no output.
+    echo "FAIL unknown scenario '$s' on this ref: nothing was shot (dispatch from, or with the scripts of, the branch that has it)"; FAILED="$FAILED unknown:$s" ;;
 esac; done
 [ -z "${FAILED:-}" ] || { echo "FAILED:$FAILED"; exit 1; }

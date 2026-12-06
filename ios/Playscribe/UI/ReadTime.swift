@@ -16,8 +16,12 @@ extension Release {
     nonisolated(unsafe) private static let readCache = NSCache<NSString, NSNumber>()
 
     private func computeReadMinutes() -> Int? {
+        // bug-099 (Jun, beta 1): a line the page shows twice (the What's new bullet and its group) is read once.
+        var seen = Set<String>()
         let words = notes.flatMap(\.items).filter { !$0.isPCOnly }
-            .reduce(0) { $0 + LinkedText.clean($1.text).split(whereSeparator: \.isWhitespace).count }
+            .map { LinkedText.clean($0.text) }
+            .filter { seen.insert($0.lowercased()).inserted }
+            .reduce(0) { $0 + $1.split(whereSeparator: \.isWhitespace).count }
         return words == 0 ? nil : max(1, Int((Double(words) / 220).rounded(.up)))
     }
 

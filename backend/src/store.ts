@@ -6,7 +6,8 @@ import { artworkUrl, squareCoverUrl } from './artwork.ts'
 import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { cleanText, hasWordGap, mergeAdjacentGroups, tagNotes } from './ingest/notes.ts'
+import { registry } from './registry.ts'
+import { cleanText, hasWordGap, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -130,13 +131,17 @@ const withoutGaps = (h: { headline?: string; keyChanges?: string[] }) => {
   return { ...(h.headline && !hasWordGap(h.headline) ? { headline: h.headline } : {}), ...(keyChanges?.length ? { keyChanges } : {}) }
 }
 
+// Sources that say when an update went live but never what changed (a status page): a release fed only by them has no notes, however it was stored (bug-100).
+const STATUS_SOURCES = new Set(Object.values(registry.games).flatMap((g) => g.sources.filter((x) => x.kind === 'statuspage').map((x) => x.id)))
+
 export const releaseFromRow = (db: DB, r: Row): Release => {
   // Tagged on read, so stored notes follow the current platform rules.
   const sourceIds = json<string[]>(r.source_ids, [])
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
-  const { notes: adjacent, merged } = mergeAdjacentGroups(tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
-  const { notes, folded } = foldCreatorGroups(adjacent)
+  const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
+  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
   const displayName = cleanText(r.display_name) || r.display_name
   return {
@@ -212,6 +217,20 @@ const bracketCount = (notes: NoteSection[]) => notes.reduce((n, s) => n + (s.tit
 export const onlyRestoresBrackets = (oldNotes: NoteSection[], newNotes: NoteSection[]) =>
   countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes, false, true)) === plainWords(tagNotes(oldNotes, false, true))
 
+const WEB_ADDRESS = /https?:\/\/|\bwww\.[a-z0-9-]+\./i
+/**
+ * A re-read that only drops items holding a web address (a sign-off's social links, "[X](https://x.com/…)" read as text), every
+ * other item kept word for word: fewer items, yet the better notes, since an address is never a note (V-3).
+ */
+export const onlyDropsAddresses = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
+  const texts = (n: NoteSection[]) => n.flatMap((sec) => sec.items.map((i) => i.text))
+  const kept = new Set(texts(newNotes))
+  const dropped = texts(oldNotes).filter((t) => !kept.has(t))
+  const old = new Set(texts(oldNotes))
+  // A kept item may be the start of a dropped one: Wildlands' last item had the sign-off and its links glued on.
+  return kept.size > 0 && dropped.length > 0 && dropped.every((t) => WEB_ADDRESS.test(t)) && [...kept].every((t) => old.has(t) || dropped.some((d) => d.startsWith(t)))
+}
+
 /** Creates or merges a release. Returns the id and what changed. */
 export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; created: boolean; revised: boolean } => {
   const id = `${input.gameId}@${input.versionKey}`
@@ -232,7 +251,7 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const oldNotes = json<NoteSection[]>(existing.notes, [])
   const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
   const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
-  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) ? input.notes : oldNotes
+  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis
@@ -577,6 +596,21 @@ export const equivalentRelease = (db: DB, gameId: string, versionKey: string, an
 }
 
 /**
+ * A press row that reports a PS5 build number (Cyberpunk's "02.500.200") is the same patch as the earlier release of that game
+ * which carries the same PS5 build (registry ps5Builds names it), when the press came up to 21 days after the studio's post
+ * (bug-100 follow-up: Cyberpunk showed "PS5 update, no notes" above Update 2.5 with its notes).
+ */
+const sameConsoleBuild = (db: DB, s: Row): { id: string } | undefined => {
+  const build = json<{ value?: string } | null>(getPlatformRow(db, s.id, 'ps5')?.version, null)?.value
+  if (!build) return undefined
+  return (
+    db
+      .prepare(`SELECT id FROM releases WHERE game_id = ? AND id != ? AND kind != 'silent' AND announced_at <= ? AND julianday(?) - julianday(announced_at) <= 21 ORDER BY announced_at DESC`)
+      .all(s.game_id, s.id, s.announced_at, s.announced_at) as { id: string }[]
+  ).find((r) => json<{ value?: string } | null>(getPlatformRow(db, r.id, 'ps5')?.version, null)?.value === build)
+}
+
+/**
  * Repair for duplicates stored before equivalentRelease existed: a press-only (silent) release that is the same patch as a
  * real one is folded into it (its reported PS5 version and size, its source) and removed. Safe to run every ingest.
  */
@@ -584,7 +618,7 @@ export const mergeSilentDuplicates = (db: DB) => {
   let merged = 0
   const silent = db.prepare(`SELECT * FROM releases WHERE kind = 'silent'`).all() as Row[]
   for (const s of silent) {
-    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at)
+    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s)
     const t = target && (db.prepare('SELECT * FROM releases WHERE id = ?').get(target.id) as Row)
     if (!t || t.kind === 'silent') continue
     const ps5 = getPlatformRow(db, s.id, 'ps5')

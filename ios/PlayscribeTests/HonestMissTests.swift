@@ -50,8 +50,22 @@ struct HonestMissTests {
         #expect(HonestMiss.pcOnlyLine([]) == nil)
     }
 
+    /// s-notes-alert-app-copy: inside the 72 hour window of a live PS5 update the page says what the app does; after it, today's line.
+    @Test func theNotesOnTheWayLineIsOnlyForTheFirst72Hours() {
+        let fresh = release("a", "Update 1.2", .ps5, daysAgo: 1, notes: false)
+        let aged = release("a", "Update 1.2", .ps5, daysAgo: 4, notes: false)
+        let withNotes = release("a", "Update 1.2", .ps5, daysAgo: 1, notes: true)
+        #expect(HonestMiss.pageLine(fresh) == "No patch notes yet. Playscribe looks for them every time it checks for updates.")
+        #expect(HonestMiss.pageLine(aged) == HonestMiss.pageNoNotes)
+        #expect(!HonestMiss.notesOnTheWay(withNotes))
+        #expect(!HonestMiss.notesOnTheWay(release("p", "Patch 9", .pc, daysAgo: 1, notes: false)))
+        let edge = fresh.ps5Date
+        #expect(HonestMiss.notesOnTheWay(fresh, now: edge.addingTimeInterval(72 * 3600 - 60)))
+        #expect(!HonestMiss.notesOnTheWay(fresh, now: edge.addingTimeInterval(72 * 3600 + 60)))
+    }
+
     @Test func copyHasNoPromisesAndCurlyApostrophes() {
-        for t in [HonestMiss.pageNoNotes, HonestMiss.pcOnlyBand, HonestMiss.rowNoNotes] {
+        for t in [HonestMiss.pageNoNotes, HonestMiss.pageNotesOnTheWay, HonestMiss.pcOnlyBand, HonestMiss.rowNoNotes] {
             for w in ["soon", "will", "we’ll", "'"] { #expect(!t.lowercased().contains(w)) }
         }
         #expect(HonestMiss.pcOnlyBand == "PC only. This update isn’t on PS5.")

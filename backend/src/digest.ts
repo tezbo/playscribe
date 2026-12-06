@@ -46,12 +46,21 @@ export const digestOf = (notes: NoteSection[]): Digest => {
 // Nothing is written by us: a line is cut at a word boundary, with an ellipsis only when cut.
 const HEADLINE_MAX = 100
 const KEY_MAX = 3
-const LEAD = /^(this|these|the following|below|please|we |we'|today|the game has been|hi\b|hello|hey\b|greetings|welcome|thank|thanks|dear|note\b|notes?:|patch notes?\b|known issues?\b|read more|see |click|for more|full (patch )?notes|\[?update\b|version\b|v?\d+(\.\d+)+\b)/i
-const SHOP = /\b(bundle|skin|outfit|costume|cosmetic|emote|spray|nameplate|store|shop|price|\$\d)\b/i
+const LEAD = /^(this|these|the following|below|please|we |we'|we’|today|the game has been|hi\b|hello|hey\b|greetings|welcome|thank|thanks|dear|note\b|notes?:|patch notes?\b|known issues?\b|read more|see |click|for more|full (patch )?notes|\[?update\b|version\b|v?\d+(\.\d+)+\b)/i
+const SHOP = /\b(bundle|skin|outfit|costume|cosmetic|emote|spray|nameplate|store|shop|price|purchase|\$\d)\b/i
 const noteWords = (t: string) => t.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length
 
+// bug-102: lines that describe the post, not a change ("EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below", a
+// question asking for feedback, "Stay tuned…"), and a bare group label ("General, Audio, and Visual") never lead or list.
+const NOT_A_CHANGE = /\?(\s|$)|^an? (huge|big|massive|special) thanks?\b|\bis (now )?(live|available|out)\b.*\b(includes?|below|following)\b|\bincludes? the (updates?|changes|following|fixes)\b|^stay tuned\b|^here (are|is)\b|^that[’']?s (all|it)\b|\bplease check in-game\b|^pre-?(download|load)\b|\blet us know\b|\bit only takes\b|\b(survey|feedback form)\b|^[\u00b9\u00b2\u00b3\u2070-\u2079*†‡]|\b\d+(\.\d+)?\s?[GM]B\b/i
+const LABEL = /^[A-Z0-9][\w'’&/-]*(?:,?\s+(?:and|&|[A-Z0-9][\w'’&/-]*))*$/
 /** A line fit to lead a page: a real sentence of a few words, not a greeting, a pointer to other text or a bare version. */
-const usable = (t: string) => t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t)
+const usable = (t: string) => t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
+// bug-102: a line about menus, tabs, columns or other interface housekeeping is rarely what changed for a player ("Added the wage column
+// to the Contract Renewal tab" led FC 27's Update 1.3.0 over its dribbling and shooting changes), so it leads only when nothing else fits.
+// A code identifier (onNeighborChanged, minecraft:swing_sounds) marks a line for creators, not players (bug-102, Minecraft 26.60).
+const CODE = /\b[a-z]+[A-Z][A-Za-z]*\b|\b[a-z]+:[a-z_]+\b|\b[a-z]+_[a-z_]+\b/
+const INTERFACE = /\b(tabs?|columns?|menus?|pop-?ups?|buttons?|icons?|tooltips?|UI|user interface|typos?|text strings?|labels?|fonts?|localis\w*|localiz\w*|translations?|scrollbars?)\b/i
 
 export const cutAtWord = (text: string, max = HEADLINE_MAX) => {
   const t = text.replace(/\s+/g, ' ').trim().replace(/[.:;,\s]+$/, '')
@@ -84,7 +93,8 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
       // A "new" line under a heading that says new content is the strongest; fixes lead only when nothing else is usable.
       // A line that fits whole beats one that would be cut mid-sentence.
       // A shop item (a bundle, a skin) is rarely what changed for a player, so it leads only when nothing else is usable.
-      const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0)
+      // An interface line leads only after every gameplay line of any kind (bug-102).
+      const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0) + (INTERFACE.test(t) || CODE.test(t) ? 4 : 0)
       picks.push({ text: t, r, order })
     }
   }
@@ -92,15 +102,19 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
   const seen = new Set<string>()
   const keys: string[] = []
   for (const p of picks) {
-    const k = p.text.toLowerCase().slice(0, 40)
+    // bug-097: a closing full stop or spacing doesn't make a different line (Towerborne Update 9 led with "…all attacks" twice).
+    const k = p.text.toLowerCase().replace(/[\s.!…;:,]+$/, '').slice(0, 40)
     if (seen.has(k)) continue
     seen.add(k)
     keys.push(cutAtWord(p.text, 140))
-    if (keys.length === KEY_MAX) break
+    if (keys.length === KEY_MAX + 1) break
   }
   const subtitle = titleSubtitle(displayName)
   const headline = subtitle ? cutAtWord(subtitle) : keys[0] ? cutAtWord(keys[0]) : undefined
-  return { ...(headline ? { headline } : {}), ...(keys.length ? { keyChanges: keys } : {}) }
+  // bug-097: a headline quoted from the first key change is not repeated as What's new bullet 1 (Minecraft 26.60 showed "Added
+  // custom sounds for Ice block" as the subtitle and again as the first bullet); the key changes start at the next line.
+  const shown = subtitle ? keys.slice(0, KEY_MAX) : keys.slice(1, KEY_MAX + 1)
+  return { ...(headline ? { headline } : {}), ...(shown.length ? { keyChanges: shown } : {}) }
 }
 
 // Releases the app bundles with a hand-written headline (the demo games): the feed leaves them alone, because the app lets the feed's value win.

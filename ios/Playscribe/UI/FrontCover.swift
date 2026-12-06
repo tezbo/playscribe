@@ -387,8 +387,11 @@ struct CoverLockup: View {
     var body: some View {
         HStack(spacing: 6) {
             BrandMark(size: glyph, lit: BrandMark.isLit(totalUnread: model.totalUnread))
+            // One word never breaks mid-letter ("Playscrib / e" at AX5): one line, whole.
             Text(Brand.name).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.onDarkText)
+                .lineLimit(1).fixedSize(horizontal: true, vertical: false)
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Brand.name)
     }
@@ -402,6 +405,9 @@ struct FrontCover: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var cards: [DeckCard]
     var railWidth: CGFloat = 0
+    /// The container's safe area, when the cover is drawn under it as the Library's first block (the geometry here then reads
+    /// no inset where the cover runs under the bars).
+    var safeAreaOverride: EdgeInsets?
     @State private var current: String?
 
     var body: some View {
@@ -413,7 +419,7 @@ struct FrontCover: View {
                 LazyHStack(spacing: 0) {
                     ForEach(shown) { card in
                         FrontCoverPage(card: card, leadingInset: shown.count > 1 ? 28 : 0, railInset: railWidth,
-                                       safeArea: g.safeAreaInsets, lead: card.id == shown.first?.id)
+                                       safeArea: safeAreaOverride ?? g.safeAreaInsets, lead: card.id == shown.first?.id)
                             .frame(width: g.size.width, height: g.size.height)
                             .id(card.id)
                     }
@@ -560,36 +566,43 @@ struct FrontCoverPreviewScreen: View {
     }
 }
 
-/// Settings: the cover's motion mode with the CM-1 footnote. Internal builds only until 0.7 (see the top of this file).
+/// Settings: the cover's motion mode. Live from 0.7.0 (s-07-cover-go-live); only the "Show the front cover" preview button stays
+/// internal. Words are Ezra's (5 Dec): Trailer loop is not offered until a game has a loop (TrailerLoopRule), and the footer
+/// never mentions it.
 struct CoverMotionSection: View {
     @Environment(\.duo) private var duo
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
     @AppStorage(CoverMotion.key) private var stored: CoverMotion = CoverMotion.defaultMode
 
     var body: some View {
-        if FrontCoverPreview.available {
-            Section {
-                // Trailer loop is offered only once a game has a loop to play (Iris, #584); a stored Trailer loop with none
-                // shows as Key-art motion, which is what the cover does then.
-                let loops = TrailerLoopRule.available(in: model.games.values)
-                let modes = CoverMotion.allCases.filter { $0.isBuilt && ($0 != .trailer || loops) }
-                Picker("Cover motion", selection: Binding(get: { modes.contains(stored) ? stored : .keyArt }, set: { stored = $0 })) {
-                    ForEach(modes) { Text($0.label).tag($0) }
-                }
-                .frame(minHeight: 52)
-                .accessibilityIdentifier("coverMotion")
-                // Closed only (Iris, #467): the cover is the closed device's front.
-                if FrontCoverPreview.shows(pose: duo.pose) {
-                    Button("Show the front cover") { FrontCoverPreview.shared.open = true }
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("showFrontCover")
-                }
-            } header: {
-                Text("Front cover (internal preview)")
-            } footer: {
-                // Placeholder wording; Ezra writes the shipping line.
-                Text("When the Duo is closed, the Library opens on a cover of your latest updates. Reduce Motion keeps the cover still. With Autoplay videos off, a trailer loop shows key-art motion instead.")
+        Section {
+            // Trailer loop is offered only once a game has a loop to play (Iris, #584); a stored Trailer loop with none
+            // shows as Key-art motion, which is what the cover does then.
+            let loops = TrailerLoopRule.available(in: model.games.values)
+            let modes = CoverMotion.allCases.filter { $0.isBuilt && ($0 != .trailer || loops) }
+            // Reduce Motion forces Still (CM-1): the row says so and cannot be changed meanwhile.
+            Picker("Cover motion", selection: Binding(
+                get: { reduceMotion ? .still : (modes.contains(stored) ? stored : .keyArt) }, set: { stored = $0 })) {
+                ForEach(modes) { Text($0.label).tag($0) }
             }
+            .frame(minHeight: 52)
+            .disabled(reduceMotion)
+            .accessibilityHint("Changes how the front cover moves")
+            .accessibilityValue(reduceMotion ? "Still. Reduce Motion is on" : (modes.contains(stored) ? stored : .keyArt).label)
+            .accessibilityIdentifier("coverMotion")
+            #if INTERNAL
+            // Closed only (Iris, #467): the cover is the closed device's front.
+            if FrontCoverPreview.available && FrontCoverPreview.shows(pose: duo.pose) {
+                Button("Show the front cover") { FrontCoverPreview.shared.open = true }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("showFrontCover")
+            }
+            #endif
+        } header: {
+            Text("Front cover")
+        } footer: {
+            Text("When the Duo is closed, the Library opens on a cover of your latest updates. Key-art motion pauses in Low Power Mode. Reduce Motion keeps the cover still.")
         }
     }
 }

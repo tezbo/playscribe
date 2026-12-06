@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
+import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -98,6 +98,14 @@ test('Fortnite: Epic\'s status page makes a release when the downtime is Complet
   const f = ps5Of(db, 'fortnite@43.10')!
   assert.deepEqual([f.status, f.verification, f.liveAt?.value.slice(0, 10)], ['live', 'official', '2026-11-12'])
   assert.equal(f.liveAt?.value, '2026-11-12T10:49:20.000Z', 'dated at the Completed time (the real v43.10 item), not the 09:00 start or the 22:49 scheduling')
+  // bug-100: the maintenance sentence says the update went live, not what changed, so the update has no notes and no headline built from it.
+  const rel = store.getRelease(db, 'fortnite@43.10')!
+  assert.deepEqual(rel.notes, [])
+  assert.equal(rel.headline, undefined)
+  assert.equal(rel.keyChanges, undefined)
+  // A release stored with that sentence before this rule is served without it.
+  db.prepare("UPDATE releases SET notes = ? WHERE id = 'fortnite@43.10'").run(JSON.stringify([{ title: 'Changes', items: [{ text: 'Fortnite: Downtime for v43.10 Update. Completed - The scheduled maintenance has been completed.', ps5ProOnly: false, pcOnly: false, category: 'other' }] }]))
+  assert.deepEqual(store.getRelease(db, 'fortnite@43.10')!.notes, [])
 })
 
 test('the PC number in a studio title is dropped only when the post lists it as PC; no other official RSS name changes', async () => {
@@ -153,7 +161,7 @@ test('Minecraft: Mojang\'s Bedrock patch-notes file makes one dated update per e
   const sections = extractNotes(posts[0]!.body)
   assert.deepEqual(sections.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['Added drops', 'Fixed a crash']]])
   const big = parseMojangNotes('m', [{ title: 'x', version: '26.50', date: '2026-09-15' }], { '26.50': '<p>Wilderness Bound is out now!<h1>Game Drop 3</h1><h2>Camp</h2><ul><li>New structure in:<ul><li>Meadow<li>Forest</ul><li>Chests hold loot</ul><h2>Blocks</h2><ul><li>Wool Stairs added</ul>' })
-  assert.deepEqual(extractNotes(big[0]!.body).map((s) => [s.title, s.items.length]), [['Changes', 1], ['Camp', 4], ['Blocks', 1]])
+  assert.deepEqual(extractNotes(big[0]!.body).map((s) => [s.title, s.items.length]), [['Camp', 4], ['Blocks', 1]])  // the intro line ("Wilderness Bound is out now!") before the first heading is not a change (bug-099)
 })
 
 test('Minecraft: the Bedrock notes are about every Bedrock platform, so a post that says "PlayStation" and not "PS5" still counts (bug-074)', () => {
@@ -167,6 +175,46 @@ test('Valorant: the game-updates page lists patch notes with Riot\'s own publish
   const posts = parseRiotNews('v', 'https://playvalorant.com', html)
   assert.deepEqual(posts.map((p) => [p.title, p.url, p.publishedAt]), [['VALORANT Patch Notes 13.10', 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-10', '2026-11-10T14:00:00.000Z']])
   assert.deepEqual(parseRiotNews('v', 'https://playvalorant.com', '<html></html>'), [])
+})
+
+// core-valorant-riot-notes (gap-queue rank 21): Valorant showed "No updates yet" although Riot posts real notes every week. Two causes: the
+// post's own text never names PS5 (the notes are shared across platforms), and the listing carries only a one-line blurb.
+// The fixture is the rich text of the live 13.11 page (1 Dec 2026), trimmed to its text blades.
+test('Valorant: each patch page is read for its notes, the update is a PS5 update from the console launch on, and older posts make nothing', async () => {
+  const art = JSON.parse(readFileSync(new URL('./fixtures/valorant-patch-13-11.json', import.meta.url), 'utf8')) as { richText: string[] }
+  const page = (blades: object[]) => `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { page: { blades } } } })}</script></html>`
+  const item = (title: string, cat: string, url: string, at: string) => ({ title, action: { type: 'weblink', payload: { url } }, category: { machineName: cat }, description: { type: 'html', body: 'Warden buffs' }, publishedAt: at, analytics: { contentId: url } })
+  const listing = page([{ items: [
+    item('VALORANT Patch Notes 13.11', 'game_updates', '/en-us/news/game-updates/valorant-patch-notes-13-11/', '2026-12-01T14:00:00.000Z'),
+    item('VALORANT Patch Notes 7.09', 'game_updates', '/en-us/news/game-updates/valorant-patch-notes-7-09/', '2023-05-16T14:00:00.000Z'),
+    item('Esports news', 'esports', '/en-us/news/esports/x', '2026-12-02T14:00:00.000Z'),
+  ] }])
+  assert.match(riotArticleHtml(page(art.richText.map((body) => ({ richText: { type: 'html', body } })))), /BUG FIXES/)
+  const { db } = await ingest({
+    'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11': page(art.richText.map((body) => ({ richText: { type: 'html', body } }))),
+    'https://playvalorant.com/en-us/news/game-updates/': listing,
+  })
+  assert.deepEqual(releasesOf(db, 'valorant'), ['valorant@13.11'], 'the 2023 patch is before the console launch and the esports post is not a patch')
+  const r = store.getRelease(db, 'valorant@13.11')!
+  assert.ok(r.notes.some((n) => /bug fixes/i.test(n.title) && n.items.length > 5), 'the notes come from the article, not the blurb')
+  assert.equal(ps5Of(db, 'valorant@13.11')?.verification, 'pending', 'Riot never names PS5 in its notes, so the row waits for a person')
+})
+
+// Quinn, #821: pending must hold in code, not by luck of the wording. A patch that says "now available" and has no future word would
+// otherwise make the PS5 row official and live (the liveHere rule for official always-PS5 sources) with no person checking.
+test('Valorant: a patch whose text says "now available" still waits for a person (alwaysPending), and a stated time does not make it official', async () => {
+  const body = '<h2>AGENTS</h2><ul><li>The new Agent is now available. Fixed an issue where abilities cast twice.</li></ul>'
+  const page = (blades: object[]) => `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { page: { blades } } } })}</script></html>`
+  const at = new Date(Date.now() - 36 * 3600e3).toISOString()
+  const listing = page([{ items: [{ title: 'VALORANT Patch Notes 99.01', action: { type: 'weblink', payload: { url: '/en-us/news/game-updates/valorant-patch-notes-99-01/' } }, category: { machineName: 'game_updates' }, description: { type: 'html', body: 'x' }, publishedAt: at, analytics: { contentId: 'v9901' } }] }])
+  const { db } = await ingest({
+    'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-99-01': page([{ richText: { type: 'html', body } }]),
+    'https://playvalorant.com/en-us/news/game-updates/': listing,
+  })
+  const row = ps5Of(db, 'valorant@99.01')
+  assert.ok(row, 'the patch is a PS5 update row')
+  assert.equal(row!.verification, 'pending')
+  assert.equal(registry.games.valorant!.sources[0]!.alwaysPending, true)
 })
 
 // Quinn, #601: a Steam patch is taken as out on PS5 unless the game is marked steamIsPcPort, so the older Ubisoft games (no PS5 build
@@ -615,6 +663,26 @@ test('Ubisoft article: the notes start at its Patch Notes heading, with Markdown
   assert.ok(notes.flatMap((n) => n.items).some((i) => i.text === 'Added graphical options for playing in 4K/60FPS on current gen.'))
   // A nested item is an item of its own, not lost ("Added the ability to choose the number of AI teammates in your squad.").
   assert.ok(notes.flatMap((n) => n.items).some((i) => /number of AI teammates/.test(i.text)))
+  // The real tail: "## See you again in Wildlands, Ghosts!", then "[X](https://x.com/GhostRecon)\\" and three more social links.
+  // It is a sign-off, not notes, and no address may reach the notes (V-3).
+  assert.ok(!/See you again|x\.com|https?:|\]\(/.test(md), md.slice(-300))
+  assert.ok(!notes.some((n) => /See you again/.test(n.title)))
+  assert.ok(!notes.flatMap((n) => n.items).some((i) => /https?:|\(\s*\)|\\/.test(i.text)))
+})
+
+test('Ubisoft article: a link keeps its words, and only a closing sign-off section is cut', () => {
+  const page = (md: string) => `<script>self.__next_f.push([1,${JSON.stringify(`2c:T${Buffer.byteLength(md, 'utf8').toString(16)},${md}`)}])</script>`
+  const body = '# Patch Notes\n\n## Fixes\n\n* Fixed a crash in the [Shooting Range](https://www.ubisoft.com/en-us/game/range).\n\n'
+  const md = ubisoftArticleMarkdown(page(`${body}## Thanks for playing, Operators!\n\n[Discord](https://discord.gg/x)\\\n[X](https://x.com/y)\n`))
+  assert.equal(md, '## Patch Notes\n\n## Fixes\n\n- Fixed a crash in the Shooting Range.')
+  // A last section that is notes stays, even when an earlier heading is friendly.
+  const kept = ubisoftArticleMarkdown(page(`${body}## Known Issues\n\n* Thanks to everyone who reported the lobby bug; a fix is coming.\n`))
+  assert.ok(kept.endsWith('- Thanks to everyone who reported the lobby bug; a fix is coming.'))
+  // Siege's real footer (ignt.64720): a rule, then two lines that are not notes.
+  const siege = ubisoftArticleMarkdown(page(`${body}FIXED - Text Chat is still active after selecting Find Another Match.    \n\n<br>\n\n---\n\nJoin the discussion on [X](https://twitter.com/Rainbow6Game/) and [Discord](https://discord.gg/rainbow6).\n\nEncountering a bug? Report your experience with [Bug Reporter](https://www.ubisoft.com/en-us/game/rainbow-six/siege/bug-reporter).`))
+  assert.ok(siege.endsWith('FIXED - Text Chat is still active after selecting Find Another Match.'), siege)
+  // A rule between sections of notes is not a footer.
+  assert.ok(ubisoftArticleMarkdown(page(`${body}---\n\n## Known Issues\n\n* Lobby can stall.\n`)).endsWith('- Lobby can stall.'))
 })
 
 test('Ubisoft news: an article with patch notes is a patch post, a teaser is a news headline, and only patch candidates are opened', async () => {
@@ -649,6 +717,16 @@ test('Ubisoft shared news page: only items tagged with the game are taken, and o
   assert.deepEqual(wildlands.map((p) => p.postId), ['ignt.62412'])
   assert.equal(division.length, 0)
   assert.equal(reads, 1, 'the shared page is read once')
+})
+
+test('Ubisoft shared news page: an article tagged with the wrong game is left to the game its title names', async () => {
+  // Real case, 3 Dec: "Riders Republic Winter Season 21" was tagged RAINBOW SIX SIEGE. Here Last Rites is tagged Siege, while
+  // the page tags another article GHOST RECON WILDLANDS.
+  let n = 0
+  const page = ubiFx('ubisoft-wildlands-game.html').replace(/GHOST RECON WILDLANDS/g, (m) => (++n === 2 ? 'RAINBOW SIX SIEGE' : m))
+  const fetchFn = fakeFetch({ 'https://www.ubisoft.com/en-us/news/ignt.62412': ubiFx('ubisoft-wildlands-last-rites.html'), 'https://www.ubisoft.com/en-us/news/ignt.62457': ubiTeaser(), 'https://www.ubisoft.com/en-us/news': page })
+  const posts = await fetchPosts(fetchFn, { id: 'r6', kind: 'ubisoftNews', url: 'https://www.ubisoft.com/en-us/news', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always', mentions: ['RAINBOW SIX SIEGE'] })
+  assert.deepEqual(posts.map((p) => p.postId), [])
 })
 
 test('Ubisoft news: an article page that fails to load is left for the next run, not filed as news', async () => {
@@ -697,4 +775,46 @@ test('Ubisoft news: a Twitch Drops post filed as patch notes and a season recap 
   )
   assert.deepEqual(posts.map((p) => [p.postId, !!p.news]), [['ignt.3', false], ['ignt.1', true], ['ignt.2', true]])
   assert.ok(isTestBuildPost('Spearfall PTS Patch Notes'))
+})
+
+// bug-100: Jun's Takashi session listed trailers, anti-cheat notices, dev blogs and plans as updates for the live-service games.
+test('trailers, teasers and studio news are never updates, even tagged patchnotes; real patch titles that use the same words stay', async () => {
+  const { isNewsOnlyTitle } = await import('../src/ingest/claims.ts')
+  for (const t of ['Destiny 2: Ash & Iron Major Update Trailer', '"Spectre 35" Update Trailer!', 'Tower of Power | Free Update Trailer', 'Competitive Integrity Update: Modified PlayStation 4 Consoles',
+    'An Update from the Anti-Cheat Team - 11/19/2026', 'Dev Blog | Custom Servers: December Update Preview', 'Update Preview & Server Maintenance on Nov 26',
+    '[Important Notice] Details on Client Update & Launcher Replacement on Steam', 'December patch plans and last livestream of the year', 'Sifu | Final Title Update Reveal Teaser'])
+    assert.equal(isNewsOnlyTitle(t, { patchnotesTag: true }), true, t)
+  for (const t of ['Apex Legends: Latest Update 11/25/2026', 'Update 17.0.1', 'Patch Notes 1.4 - Character Reveal', 'Update 2.3 is out now! Watch the trailer', 'Hotfix 1.0.4 (trailer crash fixed)',
+    'Destiny 2: Monument of Triumph Update', 'October 29: Patch Notes', 'Patch 1.3: Anti-Cheat improvements'])
+    assert.equal(isNewsOnlyTitle(t, { patchnotesTag: true }), false, t)
+})
+
+// bug-099: Terry's Cyberpunk 2.5 page showed the REDstreams announcement, three times over. The studio's patch notes were in an earlier post headed
+// "Check out what's coming ...", tagged patchnotes; the release is the "out now" post. Fixture is trimmed from the live Steam news.
+test('Cyberpunk 2.5: the release is the "out now" post but its notes are the earlier patchnotes-tagged post; stream, credit and intro lines are not notes', async () => {
+  const items = JSON.parse(readFileSync(new URL('./fixtures/cyberpunk-2-5-steam-posts.json', import.meta.url), 'utf8'))
+  const db = openDb(':memory:')
+  const deps = { db, fetchFn: fakeFetch({ 'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1091500': steamNews(items) }), igdb: null }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['cyberpunk-2077'], named: true })
+  const rel = store.getRelease(db, 'cyberpunk-2077@2.5')!
+  assert.equal(rel.announcedAt, '2026-10-22T10:06:54.000Z')
+  const titles = rel.notes.map((sec) => sec.title)
+  assert.ok(titles.includes('Edgerunners Content') && titles.includes('Technology') && titles.includes('Fixes'), titles.join(', '))
+  const all = rel.notes.flatMap((sec) => sec.items.map((i) => i.text))
+  for (const bad of [/REDstreams/i, /Join us/i, /Tune in/i, /thank you to/i, /read through the list/i, /Patch notes for Cyberpunk/i]) assert.ok(!all.some((t) => bad.test(t)), String(bad))
+  assert.equal(new Set(all.map((t) => t.toLowerCase())).size, all.length, 'a line appears once')
+})
+
+test('stream, live-event and credit lines are promo; real change lines that mention the same words are kept', async () => {
+  const { isPromoLine } = await import('../src/ingest/notes.ts')
+  for (const t of [
+    "Join us this Wednesday, October 21st at 5 PM CEST for a closer look at Edgerunners 2 Update (2.5) and some of its new features. We're talking cyberware customization.",
+    'Tune in on Twitch, YouTube or Steam:',
+    'A huge thank you to Taisei Uchida (Original Art), Yukiko Kakita (Ink & Paint Check), and Yuichiro Tozawa (Special Effects) for their contributions to the official illustration.',
+    'Chrome up, chooms! Watch live on Twitch at 5 PM CEST.',
+    "Patch notes for Cyberpunk 2077's Edgerunners 2 Update (2.5) are now available for your early perusal.",
+  ]) assert.equal(isPromoLine(t), true, t)
+  for (const t of ['Fixed an issue where the live stream audio cut out in Photo Mode', 'Added a tune in option to the radio', 'Fixed the Twitch Drops reward not appearing'])
+    assert.equal(isPromoLine(t), false, t)
 })

@@ -127,6 +127,11 @@ struct AddGameSheet: View {
             // bar is hidden and Close sits in the search row instead; three rows then fit.
             .toolbar(duo.pose == .tabletop && !custom ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    if !picked.isEmpty && !custom { addPickedButton(height: 44).frame(maxWidth: .infinity) }
+                }
+            }
+            .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if duo.pose == .tabletop {
                         Button { dismiss() } label: { Text("Done").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }.accessibilityIdentifier("close")
@@ -144,22 +149,9 @@ struct AddGameSheet: View {
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {
-                if !picked.isEmpty && !custom {
-                    Button(action: addPicked) {
-                        Text("Add \(picked.count) game\(picked.count == 1 ? "" : "s")")
-                            .font(PlayscribeFont.headline)
-                            .foregroundStyle(PlayscribeRole.onAction)
-                            .frame(maxWidth: .infinity, minHeight: 56)
-                            .background(PlayscribeRole.action, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("addPicked")
-                    .padding(.horizontal, 16)
-                    // Tabletop (Iris): 56 pt button in a 72 pt strip pinned to the bottom of the panel.
-                    .frame(minHeight: 72)
-                    .background(.bar)
-                    .tappableFrame()
-                }
+                // While the keyboard is up the same button rides the keyboard's toolbar instead (Iris, J-6c): the system lays the list out
+                // above it, so no result can sit under it. When the keyboard goes it returns to this pinned bar.
+                if !picked.isEmpty && !custom && keyboardHeight == 0 { addPickedBar }
             }
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
@@ -169,6 +161,27 @@ struct AddGameSheet: View {
             try? await Task.sleep(for: .milliseconds(250))
             if !Task.isCancelled { debounced = query }
         }
+    }
+
+    private func addPickedButton(height: CGFloat) -> some View {
+        Button(action: addPicked) {
+            Text("Add \(picked.count) game\(picked.count == 1 ? "" : "s")")
+                .font(PlayscribeFont.headline)
+                .foregroundStyle(PlayscribeRole.onAction)
+                .frame(maxWidth: .infinity, minHeight: height)
+                .background(PlayscribeRole.action, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("addPicked")
+    }
+
+    /// The pinned confirm bar: a 56 pt button in a 72 pt strip (Tabletop, Iris).
+    private var addPickedBar: some View {
+        addPickedButton(height: 56)
+            .padding(.horizontal, 16)
+            .frame(minHeight: 72)
+            .background(.bar)
+            .tappableFrame()
     }
 
     private var sheetTitle: String {
@@ -398,7 +411,18 @@ struct AddGameSheet: View {
     }
 
     /// A person's own tick (not the pre-ticked sure matches).
-    private func tap(_ g: CatalogGame) { Haptics.selection(); toggle(g) }
+    private func tap(_ g: CatalogGame) {
+        Haptics.selection()
+        let first = picked.isEmpty
+        toggle(g)
+        // bug-103 (Jun, beta 1): the first pick brings up the "Add n game" bar. With the keyboard up the list is a few rows tall, and
+        // the bar sat over the only result, so the next tap on it added the game and closed the sheet. The keyboard goes away with
+        // the first pick (the person is done typing), which gives the list its height back; the field takes it again on a tap.
+        if first, !picked.isEmpty, keyboardHeight > 0 || searchFocused {
+            model.addKeyboardWanted = false
+            searchFocused = false
+        }
+    }
 
     private func toggle(_ g: CatalogGame) {
         if picked[g.id] != nil { picked[g.id] = nil; pickOrder.removeAll { $0 == g.id } } else { picked[g.id] = g; pickOrder.append(g.id) }

@@ -44,13 +44,27 @@ export const sourceCheckOf = (db: DB, gameId: string): { lastSuccessfulCheck: st
   return { lastSuccessfulCheck: states.length === ids.length && ok.every((t): t is string => !!t) ? (ok as string[]).reduce((m, t) => (t < m ? t : m)) : null }
 }
 
+/**
+ * True when nothing the feed reads can bring this registry game a PS5 patch, so the index marks it `patchSource: false` and the
+ * app says it doesn't track the game's updates, never "No updates yet" (copy-untracked-no-updates-yet). Two cases: no source at
+ * all (`sourceGap`), or every source that carries PS5 patches is `fetch: manual` and nothing was ever served (bug-101: the Call of
+ * Duty patch pages refuse our reader, so Modern Warfare 4 read "No updates yet" six weeks after launch). A served release wins.
+ */
+export const hasNoReadablePatchSource = (gameId: string, releaseCount: number): boolean => {
+  const sources = registry.games[gameId]?.sources
+  if (!sources) return false
+  if (sources.length === 0) return true
+  const ps5 = sources.filter((s) => s.platforms.includes('ps5'))
+  return releaseCount === 0 && ps5.length > 0 && ps5.every((s) => s.fetch === 'manual')
+}
+
 const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0)) return null
   const updatedAt = releases.reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), '')
   // A registry game with no patch source (registry `sourceGap`) is listed for its basics, but nothing fetches its patches: the
   // app must say it doesn't track its updates, not "No updates yet" (copy-untracked-no-updates-yet). Only that case carries the key.
-  const noSource = registry.games[g.id]?.sources.length === 0
+  const noSource = hasNoReadablePatchSource(g.id, releases.length)
   if (!autoIds.has(g.id)) write(join(root, 'news', `${g.id}.json`), { items: newsOf(db, g.id) })
   const check = sourceCheckOf(db, g.id)
   write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(check ?? {}) })

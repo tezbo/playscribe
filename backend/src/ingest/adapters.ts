@@ -25,7 +25,13 @@ export const bodyAnnouncesPatch = (body: string) => {
     /\b(?:a|our|the|this|today['\u2019]s)\s+(?:new|latest)\s+(?:update|patch|hot\s*-?fix)\b[^.!?]{0,60}?\b(?:is\s+)?(?:out(?:\s+now)?|now\s+live|live\s+now|is\s+live|(?:has\s+been\s+)?released|now\s+available)\b/i.test(text.slice(0, 300)) ||
     // "This update is now available on PC, Consoles & Mobile" (Balatro, Friends of Jimbo 4).
     /\b(?:this|the)\s+(?:free\s+)?(?:update|patch)\s+is\s+(?:now\s+)?(?:available|live|out)\b/i.test(text.slice(0, 400)) ||
-    /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text)
+    /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text) ||
+    // An expansion's launch post that ships a numbered update with its patch notes ("DayZ Badlands is bringing exciting things to
+    // the base game with Update 1.30 … you can find the patch notes here (Steam, Xbox, PlayStation)", 15 Oct 2026).
+    // Only once it is out ("has arrived"), never a preview of what an update will bring.
+    (/\b(?:with|in|brings?|bringing|includ(?:es|ing)|ships?)\s+(?:the\s+)?update\s+v?\d+(?:\.\d+)+\b/i.test(text.slice(0, 1500)) &&
+      /\bpatch\s+notes\b/i.test(text.slice(0, 2000)) &&
+      /\b(?:has\s+(?:now\s+)?(?:arrived|launched|landed)|is\s+(?:now\s+)?(?:out|live|available)|out\s+now|now\s+(?:live|available))\b/i.test(text.slice(0, 600)))
   )
 }
 // "Season 5: A Grim Doctrine Now Live!": a season that is live is that season's patch on every platform it ships on.
@@ -79,6 +85,7 @@ const steam = async (fetchFn: FetchFn, s: SourceDef, count: number, until?: stri
       title: n.title,
       publishedAt: new Date(n.date * 1000).toISOString(),
       body: n.contents,
+      ...(n.tags?.length ? { tags: n.tags } : {}),
       ...(steamPostIsPatch(n.title, n.contents, n.tags) ? {} : { news: true }),
     }))
 }
@@ -460,14 +467,27 @@ export const ubisoftArticleMarkdown = (html: string): string => {
   }
   const notesAt = best.search(NOTES_HEADING)
   // The notes parser reads "## " as a heading and "- " as an item: Ubisoft's "#" and "###" levels and "*" items become those,
-  // and images (alt text can hold brackets: "![[ACV] Article - Patch Notes 1.8.0]") and embedded videos go.
-  return (notesAt > 0 ? best.slice(notesAt) : best)
+  // and images (alt text can hold brackets: "![[ACV] Article - Patch Notes 1.8.0]") and embedded videos go. A link keeps only
+  // its words: "[X](https://x.com/GhostRecon)" would otherwise read as a BBCode tag and leave its address in the notes (V-3),
+  // and a backslash line break goes with it.
+  const md = (notesAt > 0 ? best.slice(notesAt) : best)
     .replace(/^#{1,6}[ \t]+/gm, '## ')
     .replace(/^[ \t]*[*+][ \t]+/gm, '- ')
     .replace(/!\[(?:[^[\]]|\[[^\]]*\])*\]\([^)\s]*\)/g, '')
     .replace(/<div class="article-video">[\s\S]*?<\/div>/g, '')
-    .trim()
+    .replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)\s]*(?:\s+"[^"]*")?\)/g, '$1')
+    .replace(/\\$/gm, '')
+  // An article that ends with a sign-off ("## See you again in Wildlands, Ghosts!" and social links, or Siege's "---" rule and
+  // then "Join the discussion on X…" and "Encountering a bug? Report your experience with Bug Reporter.") ends at it, as one
+  // that opens with marketing copy starts at its notes. A footer after a rule has no heading and no items of its own.
+  const outro = [...md.matchAll(/^## .*$/gm)].at(-1)
+  let notes = outro?.index && UBISOFT_OUTRO.test(outro[0]) ? md.slice(0, outro.index) : md
+  const rule = [...notes.matchAll(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm)].at(-1)
+  const footer = rule?.index ? notes.slice(rule.index + rule[0].length) : ''
+  if (rule?.index && footer.length < 600 && !/^(?:## |- )/m.test(footer)) notes = notes.slice(0, rule.index)
+  return notes.replace(/(?:<br\s*\/?>\s*)+$/i, '').trim()
 }
+const UBISOFT_OUTRO = /^## .*\b(?:see you|stay tuned|thank you|thanks|follow us|join us|until next time|happy hunting|good luck|have fun)\b/i
 /**
  * An article that is a patch: it has a patch notes heading, or Ubisoft files it as patch notes and its title names a patch. Neither
  * signal alone is enough: Ubisoft files Twitch Drops posts as patch notes ("The Division 2: Echoes of Central Park Launch Twitch
@@ -499,7 +519,12 @@ const ubisoftNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}):
     throw e
   }
   const wanted = s.mentions?.map(tagKey)
-  const items = ubisoftNewsItems(listing).filter((i) => !wanted || i.tags.some((t) => wanted.includes(tagKey(t))))
+  const all = ubisoftNewsItems(listing)
+  // Ubisoft sometimes tags an article with the wrong game ("Riders Republic Winter Season 21" tagged RAINBOW SIX SIEGE): one
+  // whose title names another game tagged on the page, and not this one, is that game's.
+  const others = new Set(all.flatMap((i) => i.tags.map(tagKey)).filter((t) => t.length > 4 && !wanted?.includes(t)))
+  const namesOther = (title: string) => [...others].some((t) => tagKey(title).includes(t)) && !wanted?.some((w) => tagKey(title).includes(w))
+  const items = all.filter((i) => !wanted || (i.tags.some((t) => wanted.includes(tagKey(t))) && !namesOther(i.title)))
   const origin = new URL(s.url).origin
   const out: Post[] = []
   // A poll opens only the newest few that can be patches, the rate of a normal run; a backfill opens those since its date.
@@ -565,6 +590,50 @@ export const parseRiotNews = (sourceId: string, siteOrigin: string, html: string
     Object.values(r).forEach(walk)
   }
   walk(JSON.parse(raw))
+  return out
+}
+
+/**
+ * The body of a Riot news article (playvalorant.com): the page's rich-text blades in order, as the HTML the notes parser reads.
+ * The listing only carries a one-line blurb, so a patch post's notes come from its own page.
+ */
+export const riotArticleHtml = (html: string): string => {
+  const raw = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1]
+  if (!raw) return ''
+  const parts: string[] = []
+  const walk = (o: unknown): void => {
+    if (Array.isArray(o)) return o.forEach(walk)
+    if (!o || typeof o !== 'object') return
+    const r = o as Record<string, any>
+    if (typeof r.richText?.body === 'string') parts.push(r.richText.body)
+    for (const [k, v] of Object.entries(r)) if (k !== 'richText') walk(v)
+  }
+  walk(JSON.parse(raw))
+  return parts.join('\n')
+}
+
+/** Riot's game-updates listing, then the page of each patch post: a poll opens the newest few, a backfill those since its date. */
+const riotNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
+  const listed = parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })).filter((p) => !s.notBefore || p.publishedAt.slice(0, 10) >= s.notBefore)
+  const asked = (p: Post) => looksLikePatch(p.title) && (!s.titleMatch || new RegExp(s.titleMatch, 'i').test(p.title))
+  const limit = opts.until ? 20 : 4
+  let opened = 0
+  const out: Post[] = []
+  for (const p of [...listed].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))) {
+    if (!asked(p)) {
+      out.push(p)
+      continue
+    }
+    if (opened >= limit || (opts.until && p.publishedAt < opts.until)) continue
+    opened++
+    try {
+      const body = riotArticleHtml(await getText(fetchFn, p.url, { accept: 'text/html' }))
+      // A page that gave no notes is left for a later run rather than filed as an empty release.
+      if (body) out.push({ ...p, body })
+    } catch {
+      // the next poll tries it again
+    }
+  }
   return out
 }
 
@@ -708,7 +777,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
   if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
-  if (s.kind === 'riotNews') return forGame(s, parseRiotNews(s.id, new URL(s.url).origin, await getText(fetchFn, s.url, { accept: 'text/html' })))
+  if (s.kind === 'riotNews') return forGame(s, await riotNews(fetchFn, s, opts))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))
   const body = await getText(fetchFn, s.url, { accept: s.kind === 'rss' ? 'application/rss+xml, application/atom+xml, application/xml' : 'text/html' })
   return s.kind === 'rss' ? forGame(s, parseFeed(s.id, body)) : parseLinks(s.id, s.url, body)

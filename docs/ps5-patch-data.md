@@ -188,6 +188,13 @@ The PS5 version is the console's `XX.YYY.ZZZ` string. A studio's "Ver. 1.005.000
 - A second Actions schedule at :47 runs `npm run ingest -- --hot`: it polls only the hot games' sources (25 minute minimum interval, instead of 55) and skips the shared press sources. The hourly :17 run does everything as before and also uses the 25 minute interval for hot games. Hot games are therefore checked about every 30 minutes; the rest hourly.
 - Budget: each hot run takes about 1 to 2 minutes (cached install, up to 12 games), so roughly 1,000 to 1,500 extra Actions minutes a month. The repository is public, so this is free. GitHub may delay scheduled runs, so these are targets, not guarantees.
 
+## 0.7 faster checks for Library games (s-notes-faster-checks-library)
+
+- The hot set now also holds every game any device follows (the relay's follow lists, loaded at the start of each run), most followed first, after the pinned list and ahead of launching and recent games. The cap is 40 (`HOT_MAX`).
+- The relay Worker starts a hot run every 10 minutes (:02, :12, :32, :42, :52) and the full poll at :22 (docs/push-relay.md "Feed cron"). In a hot run a hot game's feed-type sources (Steam news, RSS, status pages) are due after 9 minutes (`FAST_POLL_MS`), so every hot run reads them; page sources (studio, publisher and Ubisoft pages) keep the 25-minute interval.
+- Budget: about 2 to 3 minutes a hot run, 6 an hour (5 from the Worker plus GitHub's :47): roughly 9,000 extra Actions minutes a month, about 300 a day, free on a public repository. The Feed workflow's guard job writes the day's Feed minutes to the job summary and skips hot runs past the `FEED_DAILY_MINUTES` repository variable (900 if unset); full polls always run.
+- Success measure: the median and p90 of notes lag (notes posted to notes in the feed) in `state/notes-lag.json`, before and after.
+
 ## 0.5.0 known issues (roadmap 16)
 
 - `src/issues.ts` derives issues from stored notes at export time (no new table): a "Known issues" section or a "Known issue:" line, PC-only lines excluded. Id = hash of game and normalised text.
@@ -224,7 +231,7 @@ job reads the `hourly` flag, and the data rules above are unchanged (an auto gam
 
 ## Link-only games and feed health (0.5.0)
 
-Minecraft, Rocket League, Valorant, Fortnite, Astro Bot, Gran Turismo 7, Ghost of Yotei, Wolverine, Alan Wake 2 and Genshin Impact have no readable official patch feed, so they stay link-only: registry `links` give the official site and patch-notes page. Six PS5 games with no history yet pin the official site only; their patch-notes link stays Steam news. See docs/api.md for the run checks.
+Minecraft, Rocket League, Fortnite, Astro Bot, Gran Turismo 7, Ghost of Yotei, Wolverine, Alan Wake 2 and Genshin Impact have no readable official patch feed, so they stay link-only: registry `links` give the official site and patch-notes page. Six PS5 games with no history yet pin the official site only; their patch-notes link stays Steam news. See docs/api.md for the run checks.
 
 ## Note categories and pcOnly accuracy (0.5.0 item 4)
 
@@ -322,3 +329,7 @@ Two posts of one source on one day share a release. A later plain post (a hotfix
 `backend/scripts/ps5-coverage.ts` measures the product's one job: of the 300 most popular released games in the app's index, the share whose newest PS5 update is within 365 days and lists notes. The Feed run logs it and annotates every breach (it never fails the run). A game with the publisher's own evidence that no patch is expected goes in `backend/scripts/ps5-coverage-allow.json` with that reason and the date it was checked; nothing is allowed by guess. An entry checked more than 90 days ago counts as "allow expired", not covered, until the publisher's page is read again.
 
 **Sony studio help centers are not used.** Santa Monica Studio, Naughty Dog, Insomniac and Bend Studio publish PS5 patch notes in Zendesk help centers with a public JSON API, but PlayStation's website terms of use (read 2026-11-30) apply to "all official sites for games published or operated by" SIE and every site that links to them, and bar any "robot, bot, spider, scraper or other automated" tool (see the PlayStation Blog check above). Those studios' own sites link to those terms, so the help centers are covered. Without Sony's written permission (held for Terry, no email sent), the Sony first-party games whose notes live there stay gaps: God of War Ragnarök, The Last of Us Part I and II, Spider-Man 2 and Remastered, Days Gone. A generic `zendeskHelp` adapter is parked on branch `claude/sony-zendesk-sources` for non-Sony help centers and for the day permission is given. What is allowed: a studio's own Bluesky account, read through Bluesky's public API (Guerrilla for Horizon Forbidden West and Horizon Zero Dawn Remastered, Sucker Punch for Ghost of Yōtei).
+
+**Valorant (6 Dec 2026).** Riot's game-updates page is readable (robots allow it). Its listing carries a one-line blurb, so the feed opens each patch-notes page (the newest four a poll, those since the date in a backfill) and reads the notes from it. The notes never name PS5 (one set of notes for PC and console), so the source is `ps5Signal: always`, dated from the console launch (`notBefore`), and `alwaysPending: true`: the pipeline never makes a Valorant PS5 row official or live on its own, whatever the text says ("now available", a stated time); every row waits for a person.
+
+**Same console build, one release (6 Dec 2026).** A date-named press row ("PS5 update") that reports a PS5 build number folds into an earlier release of the same game that carries the same build, up to 21 days before it. The registry's `ps5Builds` gives the studio's release its build (Cyberpunk 2077: 2.5 is 02.500.200), so the notes page is the one players see, not a noteless duplicate on top.

@@ -57,7 +57,7 @@ final class UpcomingStore {
             }
         }
         failed = !anyFresh && all.isEmpty
-        extras = Dictionary(all.map { ($0.igdbId, Extras(summary: $0.summary, genres: $0.genres ?? [], trailerId: $0.trailerId, move: $0.move)) },
+        extras = Dictionary(all.map { ($0.igdbId, Extras(summary: $0.summary, genres: ($0.genres ?? []).map(GameBasics.displayGenre), trailerId: $0.trailerId, move: $0.move)) },
                             uniquingKeysWith: { a, _ in a })
         let mapped = all.filter { $0.status != "released" }.map { e -> CatalogGame in
             let precision = e.datePrecision.flatMap(DatePrecision.init(rawValue:)) ?? (e.date == nil ? .tbd : .day)

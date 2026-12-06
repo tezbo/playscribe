@@ -1,6 +1,6 @@
 {
   "title": "For creators and modders",
-  "note": "Group titles that speak to people who make add-ons, mods or maps, not to players. Matched on the lower-cased title with edge punctuation removed. To fold another group, add one line to patterns (a regular expression, matched against the whole title).",
+  "note": "Group titles that speak to people who make add-ons, mods or maps, not to players. Matched on the lower-cased title with edge punctuation removed. To fold another group, add one line to patterns (a regular expression, matched against the whole title). perGame lists extra patterns for one game whose group names are technical only there (an in-game 'Commands' group in another game is a player feature). A title shaped like a code identifier (WidgetComponentGizmo, minecraft:use_modifiers, .mcstructure Files) is folded for every game.",
   "patterns": [
     "apis?( \\d.*)?",
     ".*\\bapi\\b.*",
@@ -26,5 +26,19 @@
     "mod (tools?|editor|manager)",
     "pack (settings|format).*",
     "(world|level|map|scenario) editor"
-  ]
+  ],
+  "perGame": {
+    "minecraft": [
+      "commands?",
+      "logging",
+      "editor",
+      "debugger",
+      "dedicated server",
+      "block picker",
+      "coordinate system.*",
+      "manual conversion",
+      "structure blocks?( and .*)?",
+      "sound ?instance"
+    ]
+  }
 }

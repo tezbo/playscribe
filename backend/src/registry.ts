@@ -19,6 +19,11 @@ export interface SourceDef {
   patchOnly?: boolean
   /** With patchOnly: a regex the post's title must also match (Remedy's feed has "update notes" posts and feature posts alike). */
   titleMatch?: string
+  /** The post's notes are shared across platforms and never name PS5: its PS5 row is always pending a person's check, whatever the text says
+   * ("now available", a stated time), and is never made official by the pipeline. */
+  alwaysPending?: boolean
+  /** riotNews: posts dated before this day are not read (the game's console launch; the site's listing goes back years). */
+  notBefore?: string
   /** codPatchNotes: a regex on a patch-notes page's path that picks this game's pages from the shared index ("black-ops-7-season"). */
   slugMatch?: string
 }

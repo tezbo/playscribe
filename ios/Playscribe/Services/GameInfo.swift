@@ -4,6 +4,11 @@ import Observation
 /// Every game's basics (docs/api.md `info/<n>.json`): description, storyline, genres, first
 /// release and YouTube videos with the launch trailer first, so no game page is ever blank.
 struct GameBasics: Codable, Hashable {
+    /// A genre as shown: curly apostrophes, like every other word in the app ("Hack and slash/Beat ’em up").
+    static func displayGenre(_ g: String) -> String { g.replacingOccurrences(of: "'", with: "\u{2019}") }
+    /// The same basics with curly genre names, so the Library menu, the capsules, the filter and a saved choice all agree.
+    func curlyGenres() -> GameBasics { var c = self; c.genres = genres?.map(Self.displayGenre); return c }
+
     struct Video: Codable, Hashable { var youtubeId: String; var name: String }
     var summary: String?
     var storyline: String?
@@ -50,7 +55,7 @@ final class GameInfoStore {
 
     private func merge(_ raw: Data) {
         guard let shard = try? JSONDecoder().decode(Shard.self, from: raw) else { return }
-        for (key, value) in shard.games { if let id = Int(key) { basics[id] = Self.qaLinks(value) } }
+        for (key, value) in shard.games { if let id = Int(key) { basics[id] = Self.qaLinks(value.curlyGenres()) } }
     }
 
     /// QA (INTERNAL): `-qaCompanionLinks YES` gives every game a Trophies and a Maps link (the two sites' home pages, not a

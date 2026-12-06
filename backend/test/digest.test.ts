@@ -34,7 +34,8 @@ test('headlinesOf: quotes the most significant official item, never a greeting; 
     { title: 'Changes', items: [item('Hello everyone, thanks for playing this update!', 'other'), item('Fixed a crash when opening the map', 'fixed'), item('Added Idus Knight and Heavy Knight as new starting classes', 'new'), item('Added a PC-only DLSS toggle for the menu', 'new', true)] },
   ])
   assert.equal(out.headline, 'Added Idus Knight and Heavy Knight as new starting classes')
-  assert.deepEqual(out.keyChanges, ['Added Idus Knight and Heavy Knight as new starting classes', 'Fixed a crash when opening the map'])
+  // bug-097: key changes never repeat the line the headline quotes.
+  assert.deepEqual(out.keyChanges, ['Fixed a crash when opening the map'])
   const shop = headlinesOf([{ title: 'Changes', items: [item('- Lady Loki - Envious Emerald Bundle', 'new'), item('\u2022 Added a new ranked mode for solo players', 'new')] }])
   assert.equal(shop.headline, 'Added a new ranked mode for solo players')
   assert.equal(titleSubtitle('Update 7.2: The Decimation'), 'The Decimation')
@@ -47,7 +48,38 @@ test('headlinesOf drops a trailing tracker id from the headline and key changes'
   const notes = [{ title: 'Fixes', items: [{ text: 'Fixed an issue that caused a black background in the menu (MCPE-240020)', category: 'fixed' as const }] }]
   const r = headlinesOf(notes as never, '')
   assert.equal(r.headline, 'Fixed an issue that caused a black background in the menu')
-  assert.deepEqual(r.keyChanges, ['Fixed an issue that caused a black background in the menu'])
+  assert.equal(r.keyChanges, undefined)
+})
+
+// bug-097: the same note line showed twice, as the headline and again as the first key change, or twice in a row in a group.
+test('bug-097: the headline never repeats as a key change; a subtitle headline keeps every key change', () => {
+  const it = (text: string, category: 'new' | 'fixed' | 'other' = 'fixed') => ({ text, category, pcOnly: false, ps5ProOnly: false })
+  const notes = [{ title: 'Fixes', items: [it('Fixed a crash when loading a world'), it('Fixed the map not opening'), it('Fixed villagers getting stuck in doors'), it('Fixed a sound bug with rain'), it('Fixed creepers despawning early')] }]
+  const plain = headlinesOf(notes, 'Update 1.21.50')
+  assert.ok(plain.keyChanges && !plain.keyChanges.includes(plain.headline!), 'headline repeated in keyChanges')
+  assert.equal(new Set(plain.keyChanges).size, plain.keyChanges!.length)
+  assert.equal(plain.keyChanges!.length, 3)
+  const named = headlinesOf(notes, 'Update 7.2: The Decimation')
+  assert.equal(named.headline, 'The Decimation')
+  assert.equal(named.keyChanges![0], 'Fixed a crash when loading a world')
+})
+
+test('bug-097: back-to-back identical lines in a group collapse to one; short repeats and repeats with a line between stay', async () => {
+  const { withoutAdjacentRepeats } = await import('../src/ingest/notes.ts')
+  const t = (...xs: string[]) => withoutAdjacentRepeats(xs.map((text) => ({ text }))).map((i) => i.text)
+  assert.deepEqual(t('Fixed a crash on load', 'Fixed a crash on load ', 'Fixed rain'), ['Fixed a crash on load', 'Fixed rain'])
+  assert.deepEqual(t('Fixed a crash on load', 'Fixed rain', 'Fixed a crash on load'), ['Fixed a crash on load', 'Fixed rain', 'Fixed a crash on load'])
+  assert.deepEqual(t('Yes', 'Yes'), ['Yes', 'Yes'])
+  assert.deepEqual(t('Can use Drizzle Water.', 'Can use  Drizzle Water'), ['Can use Drizzle Water.'])
+  const { mergeSameTitledGroups } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'fixed' as const })
+  const merged = mergeSameTitledGroups([{ title: 'Fixed', items: [it('Fix more double doors having gaps')] }, { title: 'Fixed', items: [it('Fix more double doors having gaps'), it('Fix rain')] }])
+  assert.deepEqual(merged.notes[0]!.items.map((i) => i.text), ['Fix more double doors having gaps', 'Fix rain'])
+  const stop = headlinesOf([{ title: 'Changes', items: [it('Improved gameplay feel of all attacks.'), it('Improved gameplay feel of all attacks'), it('Improved gameplay feel of all attacks;'), it('Fix rain falling indoors')] }], 'Update 9')
+  assert.deepEqual([stop.headline, stop.keyChanges], ['Improved gameplay feel of all attacks', ['Fix rain falling indoors']])
+  const tagged = tagNotes(extractNotes('[h3]Fixes[/h3][list][*]Fixed a crash when loading a world[*]Fixed a crash when loading a world[*]Fixed rain[/list]'))
+  const lines = tagged.flatMap((s) => s.items.map((i) => i.text))
+  assert.equal(lines.filter((l) => l === 'Fixed a crash when loading a world').length, 1)
 })
 
 test('creator and modder groups fold into one last group, with a log, and never lead a headline', async () => {
@@ -74,10 +106,10 @@ test('mods and packs stay visible groups: they are for players', async () => {
   for (const t of ['Mods', 'Resource packs', 'Behaviour packs', 'Behavior Packs']) assert.equal(isCreatorGroup(t), false, t)
 })
 
-test('same-titled groups that sit back to back merge; repeats with another group between stay', async () => {
-  const { mergeAdjacentGroups } = await import('../src/ingest/notes.ts')
+test('same-titled groups merge wherever they sit; the first keeps its title and place (bug-098: Minecraft 26.60 Gameplay twice)', async () => {
+  const { mergeSameTitledGroups } = await import('../src/ingest/notes.ts')
   const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
-  const { notes, merged } = mergeAdjacentGroups([
+  const { notes, merged } = mergeSameTitledGroups([
     { title: 'Changes', items: [it('One')] },
     { title: 'changes:', items: [it('Two')] },
     { title: 'Fixes', items: [it('Three')] },
@@ -85,6 +117,34 @@ test('same-titled groups that sit back to back merge; repeats with another group
     { title: '', items: [it('Five')] },
     { title: '', items: [it('Six')] },
   ])
-  assert.deepEqual(notes.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['One', 'Two']], ['Fixes', ['Three']], ['Changes', ['Four']], ['', ['Five']], ['', ['Six']]])
-  assert.deepEqual(merged, ['Changes'])
+  assert.deepEqual(notes.map((s) => [s.title, s.items.map((i) => i.text)]), [['Changes', ['One', 'Two', 'Four']], ['Fixes', ['Three']], ['', ['Five']], ['', ['Six']]])
+  assert.deepEqual(merged, ['Changes', 'Changes'])
+})
+
+test('developer-only group names fold into the creators group: code identifiers for every game, Minecraft\'s technical names for Minecraft only (bug-098)', async () => {
+  const { isCreatorGroup } = await import('../src/ingest/creator-groups.ts')
+  for (const t of ['WidgetComponentGizmo', 'WorldSoundOptions', 'minecraft:use_modifiers', '.mcstructure Files']) assert.equal(isCreatorGroup(t), true, t)
+  for (const t of ['Commands', 'Logging', 'Editor', 'Debugger', 'Dedicated Server', 'SoundInstance']) { assert.equal(isCreatorGroup(t, 'minecraft'), true, t); assert.equal(isCreatorGroup(t, 'some-other-game'), false, t) }
+  // Words players use, and brand names written in CamelCase with two humps, stay.
+  for (const t of ['Realms Hub', 'Gameplay', 'Character Creator', 'DualSense', 'GeForce', 'DirectX', 'Stability and Performance']) assert.equal(isCreatorGroup(t, 'minecraft'), false, t)
+})
+
+// bug-102: FC 27 Update 1.3.0 led with "Added the wage column to the Contract Renewal tab" while its gameplay changes sat lower down.
+test('bug-102: an interface line never leads while a gameplay line fits; post blurbs, labels, footnotes and sizes never lead or list', () => {
+  const it = (text: string, category: 'new' | 'fixed' | 'balance' | 'other' = 'other') => ({ text, category, pcOnly: false, ps5ProOnly: false })
+  const fc = headlinesOf([
+    { title: 'Made the following changes', items: [it('Shorter players are not able to bump much taller opponents off the ball'), it('Adjusted left-stick dribbling responsiveness for taller players', 'balance')] },
+    { title: 'Made the following changes', items: [it('Added the wage column to the Contract Renewal tab under Active Negotiations', 'new')] },
+  ], 'Update 1.3.0')
+  assert.equal(fc.headline, 'Adjusted left-stick dribbling responsiveness for taller players')
+  assert.ok(!fc.keyChanges?.[0]?.includes('wage column'), 'the interface line comes after every gameplay line')
+  // Only interface lines: one still leads, never none.
+  assert.equal(headlinesOf([{ title: 'Changes', items: [it('Added the wage column to the Contract Renewal tab', 'new')] }], 'Update 1.3.1').headline, 'Added the wage column to the Contract Renewal tab')
+  const blurb = headlinesOf([{ title: 'Changes', items: [
+    it('EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below'), it('General, Audio, and Visual'),
+    it('Want to provide us direct feedback about EA SPORTS FC 27?'), it('²Addressed with the help of player feedback or notification'),
+    it('Xbox Series X|S: 11.25 GB'), it('Here are your top 3!'), it('A huge thank you to everyone around the world who voted in the poll'), it('Did your favorite Pal make the top spots? You can check out the full list'),
+    it('Added the beta onNeighborChanged event for custom block components', 'new'), it('That’s all for this one - thank you for playing!'), it('Addressed various stability issues that could have occurred', 'fixed'),
+  ] }], 'Update 1.2.1')
+  assert.deepEqual([blurb.headline, blurb.keyChanges], ['Addressed various stability issues that could have occurred', ['Added the beta onNeighborChanged event for custom block components']])
 })

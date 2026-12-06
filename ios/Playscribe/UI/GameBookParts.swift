@@ -463,15 +463,15 @@ struct GameLinks: View {
     }
 }
 
-/// Tabletop: the genres line under the title (Iris, bug-tabletop-game-details-missing). Whole words, wraps, hidden with no genres.
+/// Tabletop: the genres under the title in the lower half (Iris, bug-tabletop-game-details-missing), as capsules that open the Library on that genre. Hidden with no genres.
 struct GameGenresLine: View {
     var game: CatalogGame
     var body: some View {
         let info = game.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
         let genres = info?.genres ?? game.igdbID.flatMap { UpcomingStore.shared.extras[$0] }?.genres ?? []
         if !genres.isEmpty {
-            Text(genres.joined(separator: ", ")).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            // s-08: the lower half is where controls live, so each genre is a tappable capsule here (the stage stays view only).
+            FlowLayout(spacing: 8) { ForEach(genres, id: \.self) { g in GenreLink(genre: g) } }
         }
     }
 }
@@ -552,9 +552,11 @@ struct GameBasicsView: View {
                 Text(move).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
             }
             if !genres.isEmpty {
-                Text(genres.joined(separator: ", ")).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    // Wraps, never a silent cut (Iris: Tabletop AX5 showed only "Role-playing").
-                    .fixedSize(horizontal: false, vertical: true)
+                // s-08: each genre is a link to the Library filtered to it (status chip on All). Bordered, not filled: only "New update"
+                // is filled. Wraps on whole words (Iris: Tabletop AX5 showed only "Role-playing"). The upper stage's line stays plain text.
+                FlowLayout(spacing: 8) {
+                    ForEach(genres, id: \.self) { g in GenreLink(genre: g) }
+                }
             }
             if !videos.isEmpty {
                 ForEach(videos, id: \.youtubeId) { v in
@@ -924,12 +926,12 @@ struct TabletopUpdateState: View {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(HonestMiss.pageNoNotes)
+                Text(HonestMiss.pageLine(r))
                 Text(model.timeLine(gameID))
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(HonestMiss.pageNoNotes) \(model.timeLineSpoken(gameID))")
+            .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
             .accessibilityIdentifier("noPatchNotes")
         } else if !model.ps5Releases(gameID).isEmpty {
             // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
@@ -1592,5 +1594,33 @@ struct WordFlow: Layout {
             x += s.width + hSpacing; row = max(row, s.height); maxX = max(maxX, x - hSpacing)
         }
         return (points, CGSize(width: maxX, height: y + row))
+    }
+}
+
+
+/// s-08-library-genre-filter: a genre on a game page, as a capsule that opens the Library on Playing with that genre set and the status
+/// chip on All. Outlined in the action colour, never filled; at least 44 pt tall; the name wraps on whole words.
+struct GenreLink: View {
+    @Environment(AppModel.self) private var model
+    var genre: String
+
+    var body: some View {
+        Button { model.showLibrary(genre: genre) } label: {
+            Text(genre)
+                .font(PlayscribeFont.subheadline)
+                .foregroundStyle(PlayscribeRole.action)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .frame(minHeight: 44)
+                .overlay { Capsule().strokeBorder(PlayscribeRole.action, lineWidth: 1) }
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(genre). Shows your \(genre) games")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("genreLink-\(genre)")
+        .tappableFrame()
     }
 }

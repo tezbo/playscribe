@@ -48,10 +48,22 @@ enum LibraryFilter: String, Codable, CaseIterable, Hashable, Identifiable {
     var status: OwnershipStatus? { OwnershipStatus(rawValue: rawValue) }
 }
 
+/// s-07-library-sorts (design/library-sorts/spec.md): the Library's four sorts. Raw values of the first and last stay as they were
+/// saved, so an older state decodes unchanged.
 enum LibrarySort: String, Codable, CaseIterable, Hashable, Identifiable {
-    case updated, name
+    case updated, added, released, name
     var id: String { rawValue }
-    var label: String { self == .updated ? "Recently updated on PS5" : "Name" }
+    /// The menu item: the full words.
+    var label: String {
+        switch self {
+        case .updated: "Recently updated on PS5"
+        case .added: "Date added"
+        case .released: "Release date"
+        case .name: "Name"
+        }
+    }
+    /// The words the always-visible button shows after "Sorted by:".
+    var value: String { self == .updated ? "Recently updated" : label }
 }
 
 struct Bookmark: Codable, Hashable {
@@ -95,6 +107,8 @@ struct NavState: Codable, Hashable {
     var anchors: [String: String] = [:]
     var filter: LibraryFilter = .all
     var sort: LibrarySort = .updated
+    /// s-08-library-genre-filter: the one genre narrowing the Library (nil: All genres). Optional so older saved state decodes.
+    var genre: String?
     var lastGameID: String?
     var noteDraft: [String: String] = [:]
     /// D-2: the release the Page shows, per game. Optional so older saved state still decodes.
@@ -256,6 +270,8 @@ final class AppModel {
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
     var pill: (gameID: String, releaseID: String)?
+    /// s-notes-arrived: the pill says "Patch notes added" instead of "New on PS5".
+    var pillIsNotesArrived = false
     var addSheetOpen = false {
         didSet {
             if addSheetOpen && !oldValue { addIsSystemSheet = livePose != .tabletop && !liveRightPage }
@@ -375,6 +391,9 @@ final class AppModel {
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
     var sourceSearches: [String: SourceSearch] = [:]
     @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
+    /// bug-094: the quick-actions tip is offered once per launch. A pose change (an unfold) rebuilds the Library and re-runs its
+    /// task, which showed the tip again over the content the player was reading. Not persisted.
+    @ObservationIgnored var pressTipOffered = false
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -684,14 +703,97 @@ final class AppModel {
 
     func shownRows() -> [LibraryRow] {
         let q = libraryQuery.trimmingCharacters(in: .whitespaces).lowercased()
+        let genre = activeGenre
         let rows = libraryRows.filter { r in
             (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || r.game.name.lowercased().contains(q))
+                && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
-        switch nav.sort {
+        return Self.sortedRows(rows, by: nav.sort)
+    }
+
+    // MARK: - Genre filter (s-08-library-genre-filter, design/library-sorts/spec.md)
+
+    /// A game's genres: its info page's, else the Upcoming feed's. Empty until that data has loaded.
+    static func genres(of game: CatalogGame) -> [String] {
+        guard let n = game.igdbID else { return [] }
+        return GameInfoStore.shared.basics[n]?.genres ?? UpcomingStore.shared.extras[n]?.genres ?? []
+    }
+
+    /// The genres in the current view (the status chip applied, the search text not), A to Z, each with its game count.
+    /// "All genres" is the menu's own first item and is not in this list.
+    static func genreCounts(_ rows: [LibraryRow], genresOf: (CatalogGame) -> [String] = { genres(of: $0) }) -> [(genre: String, count: Int)] {
+        var counts: [String: Int] = [:]
+        for r in rows { for g in Set(genresOf(r.game)) { counts[g, default: 0] += 1 } }
+        return counts.map { (genre: $0.key, count: $0.value) }
+            .sorted { $0.genre.localizedStandardCompare($1.genre) == .orderedAscending }
+    }
+
+    func genreCountsInView() -> [(genre: String, count: Int)] {
+        Self.genreCounts(libraryRows.filter { nav.filter.status == nil || $0.status == nav.filter.status })
+    }
+
+    /// True once every library game's genre data is here, so "no game has this genre" can be told from "not loaded yet".
+    var genreDataReady: Bool {
+        libraryRows.allSatisfy { r in
+            guard let n = r.game.igdbID else { return true }
+            return GameInfoStore.shared.basics[n] != nil || UpcomingStore.shared.extras[n] != nil
+        }
+    }
+
+    /// The genre in force: the chosen one, unless the data has loaded and no game in the library has it any more (it then
+    /// reads as All genres, and `resetGenreIfGone` clears the saved choice).
+    var activeGenre: String? {
+        guard let g = nav.genre else { return nil }
+        if genreDataReady && !libraryRows.contains(where: { Self.genres(of: $0.game).contains(g) }) { return nil }
+        return g
+    }
+
+    func resetGenreIfGone() { if nav.genre != nil && activeGenre == nil { nav.genre = nil } }
+
+    /// Library tab ready: loads the info shard of every library game, so the genre menu has its genres.
+    func loadLibraryGenres() async {
+        for n in Set(libraryRows.compactMap(\.game.igdbID)) where GameInfoStore.shared.basics[n] == nil {
+            await GameInfoStore.shared.load(igdbID: n)
+        }
+        resetGenreIfGone()
+    }
+
+    /// A game page's genre link: the Library on Playing with this genre and the status chip on All (spec).
+    func showLibrary(genre: String) {
+        nav.filter = .all
+        nav.genre = genre
+        libraryQuery = ""
+        libraryTab = .playing
+        showLibrary()
+    }
+
+    /// The four orders. Every tie falls back to Name (then id, so equal names keep one order from launch to launch).
+    static func sortedRows(_ rows: [LibraryRow], by sort: LibrarySort, now: Date = .now) -> [LibraryRow] {
+        func byName(_ a: LibraryRow, _ b: LibraryRow) -> Bool {
+            switch a.game.name.localizedStandardCompare(b.game.name) {
+            case .orderedAscending: true
+            case .orderedDescending: false
+            case .orderedSame: a.id < b.id
+            }
+        }
+        switch sort {
         case .name:
-            return rows.sorted { $0.game.name.localizedCaseInsensitiveCompare($1.game.name) == .orderedAscending }
+            return rows.sorted(by: byName)
         case .updated:
-            return rows.sorted { Self.updatedFirst($0.updatedKey, $1.updatedKey) }
+            // Unchanged from r053 (three groups); its last tie-break is the name.
+            return rows.sorted { Self.updatedFirst($0.updatedKey, $1.updatedKey, now: now) }
+        case .added:
+            return rows.sorted { $0.addedAt != $1.addedAt ? $0.addedAt > $1.addedAt : byName($0, $1) }
+        case .released:
+            // Newest first; a game with no date goes last.
+            return rows.sorted { a, b in
+                switch (a.game.releaseDate?.isoDay, b.game.releaseDate?.isoDay) {
+                case let (x?, y?) where x != y: return x > y
+                case (_?, nil): return true
+                case (nil, _?): return false
+                default: return byName(a, b)
+                }
+            }
         }
     }
 
@@ -946,8 +1048,20 @@ final class AppModel {
             nav.anchors[pageKey] = nav.anchors[ReleaseDetailView.anchorKey(id)]
             nav.anchors[ReadingPlace.offsetKey(pageKey)] = nil
             select(gameID, releaseID: id)
+            // Tabletop pages through sections instead of scrolling: the reader lands on the section that holds the place (bug-099).
+            if let r = release(gameID, id) {
+                readerIndex[gameID] = Self.readerSectionIndex(forAnchor: nav.anchors[pageKey], sections: readerSections(r).map(\.id))
+            }
         }
         nav.detailReleaseID = nil
+    }
+
+    /// bug-099: where a reading place in the scrolling update page falls in Tabletop's sections. The grouped notes are the
+    /// "fixes" section, the game basics are "facts"; above the first group (or with no place) it stays on the overview.
+    static func readerSectionIndex(forAnchor anchor: String?, sections: [String]) -> Int {
+        guard let mark = ReadingPlace.mark(anchor) else { return 0 }
+        let id = mark == "mark-about" ? "facts" : "fixes"
+        return sections.firstIndex(of: id) ?? 0
     }
 
     /// An Updates-tab push waiting for the tab to be on screen (`enterOneColumn`); not persisted.
@@ -1082,6 +1196,9 @@ final class AppModel {
     var plusCardForced = false
     /// bug-079: set by a PS Plus notification tap; the Library scrolls the PS Plus card to its top, then clears it.
     var plusCardFocus = false
+    /// Tabletop's Sort and Genre lists open inline; each opening bumps this and the Library scrolls the controls to the top so the
+    /// list shows whole (AX5: the lower half is shorter than the controls and the list together).
+    var libraryListOpenTick = 0
 
     /// N-6 (0.5.6, Card D): a notification or link opens the update page itself. Back goes to the game's What's new, then
     /// the Library, whatever tab was showing.
@@ -1183,6 +1300,9 @@ final class AppModel {
         // QA (INTERNAL, qa-route-add-game-3-updates): add a game that has three PS5 updates from the last 72 hours, through the
         // real add path, so #480 shows: one "New update" mark on its tile and a badge of 1. `add-game-3-updates/<game>` picks it.
         case "add-game-3-updates": resetToAddGameDemo(gameID: parts.first)
+        // QA (INTERNAL): as add-game-3-updates with the "Added ... Undo" toast already gone, so a still shows the pinned alerts offer
+        // (and the front cover under it in Closed portrait) instead of the toast holding it back. `add-game-offer/<game>`.
+        case "add-game-offer": resetToAddGameDemo(gameID: parts.first); toastClear()
         // QA (INTERNAL, #436): "tile-states" is the one-update demo plus a "Plays on PS5" tile, a "Not on PS5" tile, and the
         // unread game turned into a Wishlist tile, so every tile pill kind shows in the Library.
         case "tile-states":
@@ -1230,7 +1350,20 @@ final class AppModel {
             qaLaunchOnly = true
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         case "plus-demo": resetDemo(); PlusStore.shared.qaShowDemoMonth()
-        case "pill": holdQAPill()
+        // QA (INTERNAL, s-07-library-sorts): "sort/<updated|added|released|name>" is the demo Library with that sort active.
+        case "sort" where parts.count == 1:
+            resetDemo()
+            if let sort = LibrarySort(rawValue: parts[0]) { nav.sort = sort }
+            showLibrary()
+        // QA (INTERNAL, s-08-library-genre-filter): "genre/<genre>[/<sort>]" is the demo Library with that genre chosen ("+" stands
+        // for a space: Role-playing+(RPG)) and optionally a sort. With no genre data loaded (no network) the list is empty, which is
+        // the empty state: "No <genre> games in All" and Show all genres.
+        case "genre" where !parts.isEmpty:
+            resetDemo()
+            nav.genre = parts[0].replacingOccurrences(of: "+", with: " ")
+            if parts.count > 1, let sort = LibrarySort(rawValue: parts[1]) { nav.sort = sort }
+            showLibrary()
+        case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the
         // 6 s Undo toast shows. The long-press menu and the yellow Wishlist disc show on the demo library as is.
         case "quick" where parts.first == "tip": resetDemo(); nav.anchors["library"] = "lib-kcd2"; showPressTipIfNeeded(force: true)
@@ -1369,11 +1502,14 @@ final class AppModel {
         // QA (INTERNAL, honest-miss): "pc-only/<game>[/page]" adds a PC-only patch newer than everything the game has, so the game
         // page says its newest patch is PC only; without `/page` it opens that patch's update page (the PC-only band).
         // "no-notes-update/<game>[/page]" adds a live PS5 update with no notes (state 1), likewise.
+        // "/old" (s-notes-alert-app-copy): the update went live four days ago, outside the 72 hour window, so the page shows the plain
+        // "No patch notes found" line instead of the "on the way" one.
         case "pc-only" where parts.count == 1 || parts.count == 2, "no-notes-update" where parts.count == 1 || parts.count == 2:
             let gameID = parts[0]
             let pc = url.host() == "pc-only"
             let now = Date.now
-            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            let old = parts.contains("old")
+            let live = Field(value: old ? now.addingTimeInterval(-4 * 86_400) : now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
             // A PC-only patch: live on PC, and the PS5 row says not planned (a release with no PS5 row at all is hidden from the
             // game's history; ps5State). A PS5 patch: live and official on PS5.
             let platforms = pc
@@ -1388,7 +1524,7 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             tick()   // releases() hides anything arriving after the model's clock
-            if parts.count == 2 { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
+            if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
@@ -1500,6 +1636,17 @@ final class AppModel {
             nav.anchors["library"] = nil
         // QA (INTERNAL, 0.5.6): "index-game/<igdbID>" opens a PS5-index game that the catalogue lacks, browsed, as a search hit or
         // an Upcoming tile would: no catalogue details, so its page shows "More about this game soon." (igdb 335660 is My Little Puppy).
+        // QA (INTERNAL, bug-093): "add-via-search/<igdbID>[/library]" empties the Library, then adds that PS5-index game through the
+        // real addGames path (the live feed, no forced state), as a search tap does. The hero reads "Looking for PS5 updates…" while
+        // the history loads, then the newest PS5 update. 135400 is Minecraft. Without /library the game's page opens.
+        case "add-via-search" where parts.count >= 1:
+            resetDemo()
+            data = PersistedState(collection: [])
+            if let id = Int(parts[0]), let e = PS5Index.shared.entry(igdb: id) {
+                let g = PS5Index.shared.game(e)
+                addGames([g], status: .owned)
+                if !parts.contains("library") { openGame(g.id, chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
+            }
         case "index-game" where parts.count == 1:
             if let id = Int(parts[0]), let e = PS5Index.shared.entry(igdb: id) { browseGame(PS5Index.shared.game(e)) }
         // QA (INTERNAL): a PS5 update whose headline holds one word wider than the AX5 column, shown in the Updates tab
@@ -1673,6 +1820,7 @@ final class AppModel {
         defer { Logger(subsystem: "co.codeconnectors.playscribe", category: "add").info("addGames \(laps.joined(separator: "; "), privacy: .public)") }
         #endif
         for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status) }
+        if showsNotificationCard && !tourActive { alertsOfferPending = true }
         #if INTERNAL
         lap("insert")
         #endif
@@ -1688,6 +1836,7 @@ final class AppModel {
         addedOrder = ids
         nav.anchors["library"] = "lib-\(ids[0])"
         for g in new { startSourceSearch(g) }
+        for g in new where sourceSearches[g.id] == nil { startHistoryLoad(g) }
         let text = new.count == 1 ? "Added \(new[0].name)" : "Added \(new.count) games"
         show(Toast(text: text, undo: { [weak self] in ids.forEach { self?.removeGame($0, toast: false) } }))
         #if INTERNAL
@@ -1759,9 +1908,23 @@ final class AppModel {
     }
 
     /// Quick actions tip (Iris): one line the first two times the Library shows, then never again.
+    /// QA (INTERNAL, bug-094): `-qaTips YES` lets the tip run in a `-qaRoute` launch, which otherwise turns it off with the fold audit.
+    static var qaTipsOn: Bool {
+        #if INTERNAL
+        UserDefaults.standard.bool(forKey: "qaTips")
+        #else
+        false
+        #endif
+    }
+
+    /// Whether the tip is due: fewer than two shows ever, and not yet offered this launch (bug-094).
+    static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
+
     func showPressTipIfNeeded(force: Bool = false) {
-        guard !data.collection.isEmpty, force || (data.pressTipShows ?? 0) < 2, toast == nil || force, pill == nil,
-              force || (!FoldAuditSwitch.enabled && !UIAccessibility.isVoiceOverRunning) else { return }
+        guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
+              toast == nil || force, pill == nil, force || nav.gameID == nil,
+              force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
+        pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
         show(Toast(text: "Press and hold a game to change or remove it"))
     }
@@ -1831,6 +1994,20 @@ final class AppModel {
     /// The alerts card has had an answer: Not now at least once, or the system prompt decided (authorized, denied or provisional).
     private var alertsAnswered: Bool { (data.notificationAsks ?? 0) > 0 || NotificationService.shared.authorization != .notDetermined }
 
+    /// s-notes-offer-alerts-early (Iris, 5 Dec): set when games are added with the alerts card due, so the first offer rides a bottom
+    /// inset the player sees at once, in any pose, instead of waiting after the tiles. Not stored: a later launch uses the list card.
+    var alertsOfferPending = false
+
+    /// The early offer shows once the tour is over and the Add sheet is shut, until the card is answered. Never with N-9 (one ask).
+    var earlyAlertsOfferDue: Bool {
+        alertsOfferPending && showsNotificationCard && !alertsAnsweredThisSession && !tourActive && !addSheetOpen
+    }
+
+    /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
+    /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
+    var earlyOfferHeight: CGFloat = 0
+
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
 
@@ -1887,7 +2064,7 @@ final class AppModel {
 
     /// QA (INTERNAL, `-qaRoute pill`): hold the "New on PS5" pill on screen (no 4 s timeout) so a swipe-dismiss
     /// can be tested. Uses the newest On PS5 release in the collection. Nothing user-facing changes.
-    func holdQAPill() {
+    func holdQAPill(notesArrived: Bool = false) {
         var newest: Release?
         var gameID = ""
         for entry in data.collection {
@@ -1898,7 +2075,7 @@ final class AppModel {
             }
         }
         guard let r = newest else { return }
-        showPill(gameID: gameID, releaseID: r.id, after: 3600)
+        showPill(gameID: gameID, releaseID: r.id, after: 3600, notesArrived: notesArrived)
     }
 
     /// QA and tests: the full demo library with exactly one fresh, unread On PS5 update (so the Library
@@ -2101,10 +2278,27 @@ final class AppModel {
         NotificationService.shared.updateBadge(badgeCount)
     }
 
+    /// s-notes-arrived (N-7): the notes of a release that is already out arrived while the app is open. No banner; the history is
+    /// fetched so the page has them, and a pill says so unless that update is on screen. It never changes read state or the badge.
+    func notesArrivedInForeground(gameID: String, releaseID: String) {
+        tick()
+        Task { [weak self] in
+            await self?.refreshHistories([gameID])
+            guard let self else { return }
+            if !self.isViewing(gameID, releaseID) { self.showPill(gameID: gameID, releaseID: releaseID, notesArrived: true) }
+        }
+    }
+
+    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    static func pillText(game: String, release: String, notesArrived: Bool) -> String {
+        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
+    }
+
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
     /// Under VoiceOver it stays until dismissed.
-    func showPill(gameID: String, releaseID: String, after seconds: Double = 4) {
+    func showPill(gameID: String, releaseID: String, after seconds: Double = 4, notesArrived: Bool = false) {
         pill = (gameID, releaseID)
+        pillIsNotesArrived = notesArrived
         guard !UIAccessibility.isVoiceOverRunning else { return }
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))

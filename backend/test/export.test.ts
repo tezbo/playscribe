@@ -56,8 +56,14 @@ test('static feed: a game with no patch source is marked patchSource false in th
   const out = mkdtempSync(join(tmpdir(), 'feed-'))
   exportStatic(db, out)
   const index = JSON.parse(readFileSync(join(out, 'v1', 'index.json'), 'utf8'))
-  const sourceless = Object.entries(registry.games).filter(([, g]) => g.sources.length === 0).map(([id]) => id)
+  // bug-101: a game whose PS5 patch sources are all manual (the Call of Duty pages refuse our reader) has nothing the feed reads either.
+  const manualOnly = (g: (typeof registry.games)[string]) => g.sources.some((s) => s.platforms.includes('ps5')) && g.sources.filter((s) => s.platforms.includes('ps5')).every((s) => s.fetch === 'manual')
+  const sourceless = Object.entries(registry.games).filter(([, g]) => g.sources.length === 0 || manualOnly(g)).map(([id]) => id)
   assert.ok(sourceless.includes('astro-bot'), 'astro-bot has no patch source in the registry')
+  for (const id of ['cod-mw4', 'cod-bo7', 'cod-bo6', 'cod-mw3', 'cod-warzone']) assert.ok(sourceless.includes(id), `${id} has only manual PS5 sources`)
+  const { hasNoReadablePatchSource } = await import('../src/export.ts')
+  assert.equal(hasNoReadablePatchSource('cod-mw4', 1), false, 'a served release wins')
+  assert.equal(hasNoReadablePatchSource('wukong', 0), false, 'a readable source is a source, even before its first patch')
   for (const g of index.games) {
     if (sourceless.includes(g.id)) assert.equal(g.patchSource, false, `${g.id} is marked`)
     else assert.equal('patchSource' in g, false, `${g.id} has a source and carries no key`)

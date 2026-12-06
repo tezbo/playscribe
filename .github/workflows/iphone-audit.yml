@@ -1,0 +1,117 @@
+name: iPhone audit
+
+# s-07-iphone-audit (no app changes): (1) what the SDK says about reservedRegions on a phone with no fold, with a run that reads the
+# pose the app derives; (2) stills and frame dumps of the main screens on plain iPhones, standard and AX5 text, portrait and landscape.
+# The iOS 27.1 runtime offers only the iPhone Duo, but the iOS 27.2 runtime has plain iPhones and runs the 27.1 build. Free hosted runner.
+on:
+  workflow_dispatch:
+    inputs:
+      devices: { description: 'Simulator names, comma separated', default: 'iPhone 16,iPhone 16 Pro Max' }
+      routes: { description: 'qaRoute values, space separated (blank: the script default)', default: '' }
+      app_ref: { description: 'Optional branch, tag or sha whose app source is built', default: '' }
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/iphone-audit.yml', 'ios/tools/qa/iphone-audit.sh']
+
+jobs:
+  audit:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app from another branch, keeping this ref's scripts
+        env:
+          APP_REF: ${{ inputs.app_ref }}
+        run: |
+          if [ -n "$APP_REF" ]; then
+            cp ios/tools/qa/iphone-audit.sh /tmp/iphone-audit.sh
+            git fetch --depth=1 origin "$APP_REF" && git checkout -q FETCH_HEAD || { echo "app_ref $APP_REF could not be fetched"; exit 1; }
+            cp /tmp/iphone-audit.sh ios/tools/qa/iphone-audit.sh
+          fi
+      - run: sudo xcode-select -s /Applications/Xcode_27.1.app && brew install xcodegen && (cd ios && xcodegen generate)
+      - name: SDK check, reservedRegions
+        run: |
+          mkdir -p out
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path); echo "SDK $SDK" | tee out/sdk-check.txt
+          echo "== SwiftUI module files" | tee -a out/sdk-check.txt
+          find "$SDK/System/Library/Frameworks/SwiftUI.framework" -maxdepth 3 | head -40 | tee -a out/sdk-check.txt
+          echo "== any swiftinterface that mentions reservedRegion" | tee -a out/sdk-check.txt
+          grep -rl 'reservedRegion' "$SDK/System/Library" --include='*.swiftinterface' 2>/dev/null | head -5 | tee -a out/sdk-check.txt
+          for f in $(grep -rl 'reservedRegion' "$SDK/System/Library" --include='*.swiftinterface' 2>/dev/null | head -2); do
+            echo "== $f" >> out/sdk-check.txt
+            grep -n -B4 -A8 'reservedRegion' "$f" | head -160 >> out/sdk-check.txt
+          done
+          echo "== symbol graph" | tee -a out/sdk-check.txt
+          mkdir -p sg && xcrun swift-symbolgraph-extract -module-name SwiftUI -target arm64-apple-ios27.1-simulator -sdk "$SDK" \
+            -minimum-access-level public -output-dir sg > sg.log 2>&1 || tail -5 sg.log | tee -a out/sdk-check.txt
+          python3 - >> out/sdk-check.txt <<'PY'
+          import glob,json
+          for f in glob.glob('sg/SwiftUI*.symbols.json'):
+              g=json.load(open(f))
+              for s in g.get('symbols',[]):
+                  n=' '.join(s.get('pathComponents',[]))
+                  if 'eservedRegion' in n or 'eservedRegion' in json.dumps(s.get('names',{})):
+                      print('--',n,'|',s.get('declarationFragments') and ''.join(x['spelling'] for x in s['declarationFragments']))
+                      print('   availability:',json.dumps(s.get('availability')))
+                      print('   docs:',' / '.join(l['text'] for l in s.get('docComment',{}).get('lines',[])))
+          PY
+          head -120 out/sdk-check.txt
+      - name: Install sim-use
+        run: |
+          brew tap lycorp-jp/tap
+          brew trust lycorp-jp/tap || true
+          brew install lycorp-jp/tap/sim-use
+      - name: Pick or create the phones
+        env:
+          DEVICES: ${{ inputs.devices || 'iPhone 16,iPhone 16 Pro Max' }}
+        run: |
+          RT=$(xcrun simctl list runtimes -j | python3 -c "
+          import json,sys
+          print(next(r['identifier'] for r in json.load(sys.stdin)['runtimes'] if 'iOS-27-2'==r['identifier'].split('SimRuntime.')[-1] and r.get('isAvailable',True)))")
+          echo "runtime $RT" | tee out/devices.txt
+          xcrun simctl list runtimes -j | python3 -c "
+          import json,sys
+          for r in json.load(sys.stdin)['runtimes']:
+              print(r['identifier'], r.get('isAvailable'), [t['name'] for t in r.get('supportedDeviceTypes',[]) if 'iPhone' in t['name']][:6])" | tee -a out/devices.txt
+          : > phones.txt
+          IFS=',' read -ra NAMES <<< "$DEVICES"
+          for n in "${NAMES[@]}"; do
+            n=$(echo "$n" | sed 's/^ *//;s/ *$//')
+            U=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']; n=sys.argv[1]
+          print(next((x['udid'] for k in d if k.endswith('iOS-27-2') for x in d[k] if x['name']==n),''))" "$n")
+            if [ -z "$U" ]; then
+              T="com.apple.CoreSimulator.SimDeviceType.$(echo "$n" | sed 's/ /-/g')"
+              U=$(xcrun simctl create "Audit $n" "$T" "$RT" 2>&1) || { echo "cannot create $n ($T): $U" | tee -a out/devices.txt; continue; }
+            fi
+            echo "$U|$(echo "$n" | tr ' ' '_')" >> phones.txt
+            echo "$n -> $U" | tee -a out/devices.txt
+          done
+          [ -s phones.txt ] || { echo "no phones"; exit 1; }
+      - name: Build the app
+        run: |
+          U=$(head -1 phones.txt | cut -d'|' -f1)
+          xcrun simctl boot "$U" || true
+          xcodebuild build -project ios/Playscribe.xcodeproj -scheme Playscribe -destination "id=$U" \
+            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep error: build.log | head; exit 1; }
+      - name: Shoot each phone
+        env:
+          ROUTES: ${{ inputs.routes }}
+        run: |
+          [ -n "$ROUTES" ] || unset ROUTES
+          set -o pipefail
+          while IFS='|' read -r U L; do
+            xcrun simctl boot "$U" || true
+            xcrun simctl bootstatus "$U" -b >/dev/null 2>&1 || true
+            xcrun simctl install "$U" "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+            ios/tools/qa/iphone-audit.sh "$U" out "$L" 2>&1 | tee -a out/audit.log
+            xcrun simctl shutdown "$U" || true
+          done < phones.txt
+      - name: Elements off screen
+        if: always()
+        continue-on-error: true
+        run: python3 ios/tools/qa/check_onscreen.py out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iphone-audit, path: out }

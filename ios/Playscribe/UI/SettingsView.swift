@@ -120,7 +120,7 @@ struct SettingsView: View {
                         // Said once (Quinn, Iris): the footer carries the denied message.
                         Text(NotificationService.shared.authorization == .denied
                              ? "Notifications are off for \(Brand.name) in iOS Settings."
-                             : "Change a single game from the bell on its page.")
+                             : "For games you follow, you get one alert when a PS5 update is out and another when its patch notes are added. Change a single game from the bell on its page.")
                     }
                     Section {
                         Toggle("Pause all", isOn: $model.data.pauseAll).frame(minHeight: 52)
@@ -246,7 +246,7 @@ struct SettingsView: View {
                     }
                     #endif
 
-                    // 0.7 front cover (duo-closed-cover): internal preview only until the Library wraps it.
+                    // 0.7 front cover (s-07-cover-go-live): the Library wraps it in Closed; the motion choice is live.
                     CoverMotionSection()
 
                     #if INTERNAL

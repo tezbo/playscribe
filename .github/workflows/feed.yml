@@ -5,11 +5,13 @@ name: Feed
 # The SQLite state travels with it (state/playscribe.db.gz, gzipped since 12 Nov 2026 because the raw file passed GitHub's 100 MB limit). The branch holds one commit, replaced on
 # every run, so it never grows. Free on a public repository.
 # GitHub's schedule fires late or skips for hours when its queue is busy (11 Nov 2026: one full poll in 4.5 h), so the relay
-# Worker's cron (relay/worker.js, :22 and :52) starts this workflow by workflow_dispatch whenever no run began in the last
-# 10 minutes; `hot: true` is its :52 run. Decision: docs/decisions/feed-cron-worker.md.
-# At :47 a short hot run polls only the hot set (backend/src/hot.ts: games with a patch in the last 14
-# days plus backend/src/sources/hot-pinned.json), so followed games get faster alerts. About 1 to 2
-# minutes a run, so roughly 1,000 to 1,500 extra Actions minutes a month, free on a public repository.
+# Worker's cron (relay/worker.js) starts this workflow by workflow_dispatch: a full poll at :22 unless GitHub's :17 run started
+# in the last 10 minutes, and a hot run (`hot: true`) at :02, :12, :32, :42 and :52 unless any run started in the last 5 minutes.
+# Decision: docs/decisions/feed-cron-worker.md.
+# A hot run polls only the hot set (backend/src/hot.ts: pinned games, games any device follows, games launching this week and games
+# with a patch in the last 14 days, up to 40), so Library games get alerts and notes within about 10 minutes (s-notes-faster-checks-library).
+# About 2 to 3 minutes a run, 6 hot runs an hour: roughly 9,000 extra Actions minutes a month, free on a public repository. The guard job reports the
+# Feed's minutes each day and skips hot runs past the FEED_DAILY_MINUTES repository variable (default 900); full polls always run.
 on:
   schedule:
     - cron: '17 * * * *'
@@ -22,7 +24,7 @@ on:
         options: [poll, backfill, confirm, dismiss, info, check]
         default: poll
       hot:
-        description: 'poll: hot set only (the :47 run), as the relay Worker cron sends it'
+        description: 'poll: hot set only (the :47 run, and the relay Worker cron''s 10-minute hot ticks)'
         type: boolean
         default: false
       release:
@@ -63,9 +65,37 @@ concurrency: feed
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
+  # Cost guard (s-notes-faster-checks-library): adds up today's (UTC) Feed run minutes for the job summary, and skips a hot poll
+  # once they pass FEED_DAILY_MINUTES. A full poll, a backfill or a check is never skipped.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      skip: ${{ steps.minutes.outputs.skip }}
+    steps:
+      - id: minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOT: ${{ (github.event.schedule == '47 * * * *' || inputs.hot) && '1' || '' }}
+          CAP: ${{ vars.FEED_DAILY_MINUTES || '900' }}
+        run: |
+          today=$(date -u +%F)
+          used=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/feed.yml/runs?created=%3E%3D$today&per_page=100" \
+            --jq '.workflow_runs[] | select(.run_started_at != null) | ((.updated_at | fromdateiso8601) - (.run_started_at | fromdateiso8601))' \
+            | awk '{s += $1} END {printf "%d", s / 60}') || used=0
+          echo "Feed Actions minutes today (UTC $today): ${used:-0} of a ${CAP}-minute cap for hot runs" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$HOT" ] && [ "${used:-0}" -ge "$CAP" ]; then
+            echo "::warning::Hot poll skipped: the Feed used ${used} minutes today, past FEED_DAILY_MINUTES (${CAP}). Full polls still run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
   feed:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # The Twitch keys for IGDB (covers, PS5 dates and their precision) live in this environment.
     environment: development
@@ -217,6 +247,13 @@ jobs:
         continue-on-error: true
         working-directory: backend
         run: npx tsx scripts/ps5-coverage.ts "$GITHUB_WORKSPACE/out" --top 300 --floor 55 --strip 18 --list
+      # Launch gaps (bug-101): a top-300 game more than 14 days past its PS5 launch with no update needs a reason (patchSource false, or an
+      # entry in backend/scripts/launch-gap-notes.json, rechecked every 30 days). An error annotation per game without one. Never fails the run.
+      - name: Launch gaps
+        if: (github.event_name == 'schedule' && github.event.schedule != '47 * * * *') || (inputs.action == 'poll' && !inputs.hot)
+        continue-on-error: true
+        working-directory: backend
+        run: npx tsx scripts/launch-gaps.ts "$GITHUB_WORKSPACE/out"
       - name: Scrub devices
         if: always()
         working-directory: backend

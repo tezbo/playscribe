@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { classify, consoleVersionOf, nameRelease, ps5LiveStated, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
 import type { NoteSection } from '../src/types.ts'
-import { cleanText, extractNotes, isPromoLine, isPromoTitle, platformsFor, ps5PageOf, tagNotes } from '../src/ingest/notes.ts'
+import { cleanText, extractNotes, isPromoLine, isPromoTitle, isSocialLine, platformsFor, ps5PageOf, tagNotes, withoutSocialCalls } from '../src/ingest/notes.ts'
 
 test('only a post that says the update is out on PS5 counts as official PS5 evidence', () => {
   assert.ok(ps5LiveStated('Patch 1.04 is now live on PC, PS5 and Xbox Series X|S.'))
@@ -378,4 +378,90 @@ test('isPromoTitle hides sale and merch headlines and keeps announcements and ch
                    'Final Fantasy 7 Rebirth and other JRPGs help Square Enix to sales boost amid multi-platform pivot',
                    'Borderlands 4 Free Play Weekend and anniversary sales happening now!', 'This week Play for free & Sales'])
     assert.equal(isPromoTitle(t), false, t)
+})
+
+test('a re-read that only drops items holding a web address replaces the stored notes, though it has fewer items (V-3)', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const store = await import('../src/store.ts')
+  const db = openDb(':memory:')
+  store.upsertGame(db, { id: 'gw', name: 'GW' })
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const add = (notes: NoteSection[]) =>
+    store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-06', displayName: 'Last Rites', kind: 'major', kindBasis: 'inferred', announcedAt: '2026-08-06T16:42:00Z', notes, sourceId: 'gw-ubisoft-news' })
+  const fixes = { title: 'Missions', items: [item('Added graphical options for playing in 4K/60FPS on current gen.')] }
+  // Feed 6b8dad8: Wildlands' sign-off read its social links as text.
+  const outro = { title: 'See you again in Wildlands, Ghosts!', items: [item('Join our Discord to find teammates and get engaged!: (https://x.com/GhostRecon)\\: (https://discord.com/invite/ghostrecon)')] }
+  add([fixes, outro])
+  assert.equal(add([fixes]).revised, true)
+  assert.deepEqual(store.getRelease(db, 'gw@post-2026-08-06')!.notes.map((n) => n.title), ['Missions'])
+  // A shorter re-read that loses a real item (a page that failed half way) does not replace the notes.
+  add([{ title: 'Missions', items: [item('Added graphical options for playing in 4K/60FPS on current gen.'), item('Added the ability to choose the number of AI teammates in your squad.')] }, outro])
+  assert.equal(add([fixes]).revised, false)
+  // The real shape: the sign-off and its links glued onto the last item, which the re-read gives back on its own.
+  const last = 'Twitch Drops and platform exclusive items will all be available for free to all players at a later date.'
+  store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-07', displayName: 'Glued', kind: 'patch', kindBasis: 'inferred', announcedAt: '2026-08-07T00:00:00Z', notes: [{ title: 'Items', items: [item(last + ': See you again in Wildlands, Ghosts!: (https://x.com/GhostRecon)')] }], sourceId: 'gw-ubisoft-news' })
+  assert.equal(store.upsertRelease(db, { gameId: 'gw', versionKey: 'post-2026-08-07', displayName: 'Glued', kind: 'patch', kindBasis: 'inferred', announcedAt: '2026-08-07T00:00:00Z', notes: [{ title: 'Items', items: [item(last)] }], sourceId: 'gw-ubisoft-news' }).revised, true)
+})
+
+// V-3: feed 38079626 had 8,158 note lines with a web address, a handle or a call to the studio's channels. Real lines.
+test('no web address, handle credit or social call is shown in the notes; the change a line describes keeps its words (V-3)', () => {
+  const gone = [
+    'My Twitter: https://twitter.com/SuperSixStudios',
+    '➡️ Changelog: https://kswh.link/warfare3',
+    'Links: Official Website: https://lordsofthefallen.com/',
+    'Summer by @falco_luna',
+    '@nagurama_',
+    'Join the discussion on (https://twitter.com/Rainbow6Game/), (https://www.instagram.com/rainbow6game/) and (https://www.tiktok.com/@rainbow6game).',
+    'Encountering a bug? Report your experience with (https://www.ubisoft.com/en-us/game/rainbow-six/siege/bug-reporter).',
+  ]
+  for (const line of gone) assert.equal(cleanText(line), '', line)
+  const social = [
+    'Please fly as much as you can and share your opinion in discord: https://discord.com/invite/XSR5pKF',
+    'Follow us on Reddit and @Battlefield to stay informed on the latest news, and @BattlefieldComm for the rollout of updates',
+    'Keep an eye on our socials to get the codes, then show us how you make them your own!',
+    'Remember to follow us on our official social channels for the latest updates and join our community discussions:',
+  ]
+  for (const line of social) assert.equal(isSocialLine(cleanText(line)), true, line)
+  assert.equal(cleanText('-NVIDIA users: To alleviate some of these issues, please update to the newest driver, here: https://www.nvidia.com/en-us/drivers/details/272'), '-NVIDIA users: To alleviate some of these issues, please update to the newest driver')
+  assert.equal(cleanText('New: The max Player count is now registered for the highscore-server ( https://unrailed.com/x )'), 'New: The max Player count is now registered for the highscore-server')
+  // Kept as they are: a change that names a channel, a package name, a resolution.
+  for (const line of ['Fixed a crash when linking your Discord account.', 'API: Released @minecraft/server version 2.11.0', 'Improved 4K@120FPS mode']) {
+    assert.equal(cleanText(line), line)
+    assert.equal(isSocialLine(line), false, line)
+  }
+  // A call is dropped a sentence at a time, so the news beside it stays (Dreamlight Valley, 16 Nov; Astroneer 0.9.0).
+  assert.equal(withoutSocialCalls("Important Note: We're aware of an issue in this update that might impact Nintendo Switch players. Our team is already working on a fix, please stay tuned to our social channels for updates."), "Important Note: We're aware of an issue in this update that might impact Nintendo Switch players. Our team is already working on a fix.")
+  assert.equal(withoutSocialCalls('Harvestables now appear on Radiated and Arid! Please visit the forums, or other social channels, and let us know what you think!'), 'Harvestables now appear on Radiated and Arid!')
+  for (const line of [
+    'If you are thinking of streaming One Military Camp in your Twitch channel, now you’ll find Twitch integration options in the Settings menu.',
+    'Re-added Helicopter levels to the Heist map rotation (we see you discord!)',
+    '● Players will now receive a notification encouraging them to join the regiment’s Discord upon enlisting with a regiment.',
+  ]) assert.equal(withoutSocialCalls(line), line)
+  assert.equal(cleanText('Replaced broken Twitch streaming authentication with a dedicated authentication service on www.riftbreaker.com'), 'Replaced broken Twitch streaming authentication with a dedicated authentication service.')
+  assert.equal(cleanText('🔗 http://discord.gg/nba2k'), '')
+  for (const line of ['X/Twitter: @KILLKNIGHTGame', '@Praeyforthegods on Twitter', '@donna_macaroni, @wandrew17286, @oooooo_li and more.']) assert.equal(cleanText(line), '', line)
+  // Siege's sign-off as stored before the link went (Quinn, feed 78ea36f): the question goes with its call.
+  assert.equal(withoutSocialCalls('Encountering a bug? Report your experience with Bug Reporter.'), '')
+  assert.equal(withoutSocialCalls('Encountering a bug? Report your experience at R6Fix.'), '')
+  assert.equal(withoutSocialCalls('Fixed a crash when opening the Bug Reporter from the pause menu.'), 'Fixed a crash when opening the Bug Reporter from the pause menu.')
+  const notes = tagNotes([{ title: 'Changes', items: ['Fixed the lobby timer.', 'My Twitter: https://twitter.com/SuperSixStudios', 'Keep an eye on our socials to get the codes!'].map((text) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })) }])
+  assert.deepEqual(notes.flatMap((n) => n.items.map((i) => i.text)), ['Fixed the lobby timer.'])
+})
+
+// Quinn on #788: only the pointer goes, a sentence at a time; a line goes whole only when no change is left. Real lines.
+test('a line keeps every sentence that is not a pointer, and a change that names a channel is kept (V-3, Quinn on #788)', () => {
+  const shown = (text: string) => tagNotes([{ title: 'C', items: [{ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const }] }])[0]?.items[0]?.text ?? ''
+  assert.equal(shown("We have re-designed and remade each class that is in the game from the ground up. All 19 of our classes have some refined and new unique talents that serve the new face of the game well, along with the synergies between talents. HS2.0 is going to see a shift from chance on hit passives, DOT builds and APS monsters to a more refined skill system, where active talents are the main focus and passive talents support that. For a more in depth look at some of the classes, take a look at our Devlog posts at https://panicartstudios.com/herosiege/?page=devlog!"), "We have re-designed and remade each class that is in the game from the ground up. All 19 of our classes have some refined and new unique talents that serve the new face of the game well, along with the synergies between talents. HS2.0 is going to see a shift from chance on hit passives, DOT builds and APS monsters to a more refined skill system, where active talents are the main focus and passive talents support that.")
+  assert.equal(shown("There's a new *Referral* tab in the Profile page of the watch. You should *only use this page when we announce a referral event is going on!* Then you can refer players to Rec Room using your @username and earn rewards. Look out for the first event in the in game announcements or on our social channels: recroom.com/community"), "There's a new *Referral* tab in the Profile page of the watch. You should *only use this page when we announce a referral event is going on!* Then you can refer players to Rec Room using your @username and earn rewards. Look out for the first event in the in game announcements or on our social channels")
+  assert.equal(shown("Missing Term for \"use connectors to link parts\" added, translated to german and simplified chinese (thanks @deee on discord), rest of languages orderered at loc agency(e.t.a. this week)"), "Missing Term for \"use connectors to link parts\" added, translated to german and simplified chinese, rest of languages orderered at loc agency(e.t.a. this week)")
+  assert.equal(shown('New vehicle: Bruckell LeGran: https://www.youtube.com/watch?v=z8Ir9icop_M'), 'New vehicle: Bruckell LeGran')
+  assert.equal(shown("A big thank you to everyone who reported these issues directly to us! Reports through our Discord support inbox or @ScrappyMail allow us to act on these issues much more effectively without spreading the method publicly. You’re helping keep the game fair and fun for everyone."), 'A big thank you to everyone who reported these issues directly to us! You’re helping keep the game fair and fun for everyone.')
+  assert.equal(shown("We hope you enjoy these new customization options! Don’t hesitate to share your new Photo Mode shots online using #ACPhotoMode for a chance to be featured on our social media channels (@AssassinsCreed)."), 'We hope you enjoy these new customization options!')
+  for (const line of [
+    'For users who have Discord linked, you can also now invite Discord friends to play, or have Discord friends join you straight if you have open party enabled.',
+    'We added a link to our Discord channel that is now available from the main menu screen to help players share their feedback.',
+  ]) assert.equal(shown(line), line)
+  // Trailmakers: a Markdown-escaped bracket before the address.
+  assert.equal(shown('Added various quaternion operations such as normalize, addition, subtraction, multiply with scalar \\(https://discord.com/channels/296562030624899072/1441204155137130648/1441204155137130648)'), 'Added various quaternion operations such as normalize, addition, subtraction, multiply with scalar')
+  assert.equal(shown('Enabled dynamic weather in multiplayer server configuration, see updates in https://www.assettocorsa.net/forum/server-configuration.54830/'), 'Enabled dynamic weather in multiplayer server configuration.')
 })
