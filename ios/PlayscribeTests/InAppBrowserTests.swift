@@ -51,11 +51,25 @@ struct InAppBrowserTests {
     @Test(arguments: [Pose.book, .tabletop])
     func unfoldingToAPoseThatDisallowsItClosesTheBrowser(pose: Pose) async {
         let m = model()
+        m.browserHandOffSettle = .milliseconds(10)
         m.livePose = .closed
         #expect(m.openLink(page))
         m.livePose = pose
-        for _ in 0..<20 where m.browserPage != nil { await Task.yield() }
+        for _ in 0..<100 where m.browserPage != nil { try? await Task.sleep(for: .milliseconds(10)) }
         #expect(m.browserPage == nil, "the page goes to the default browser instead")
+    }
+
+    /// Unfolding Closed to Open passes the hinge through Tabletop and Book; those passing poses keep the page.
+    @Test func passingThroughTabletopAndBookOnTheWayToOpenKeepsTheBrowser() async {
+        let m = model()
+        m.browserHandOffSettle = .milliseconds(200)
+        m.livePose = .closed
+        #expect(m.openLink(page))
+        m.livePose = .tabletop
+        m.livePose = .book
+        m.livePose = .flat
+        try? await Task.sleep(for: .milliseconds(400))
+        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
     }
 
     @Test func closedToOpenKeepsTheBrowser() async {

@@ -423,10 +423,15 @@ final class AppModel {
     var browserPage: BrowserPage?
     /// A page opened in Closed or Open stays in the app only while the pose allows it (V-3a). Unfolding to Book or Tabletop with
     /// it open closes it and hands the same page to the default browser: in Book its top bar would cross the hinge, and in
-    /// Tabletop its controls would sit above the fold. RootView writes livePose while rendering, so this runs on the next turn.
+    /// Tabletop its controls would sit above the fold. RootView writes livePose while rendering, so this runs later, and only
+    /// once the pose has settled: unfolding Closed to Open passes the hinge through Tabletop and Book angles, and those passing
+    /// poses must not take the page away (ef7fff5 stills). Tests shorten the settle time.
+    @ObservationIgnored var browserHandOffSettle: Duration = .milliseconds(800)
     private func handBrowserOffIfPoseDisallows() {
         guard let page = browserPage, !InAppBrowser.opens(page.url, pose: livePose) else { return }
+        let settle = browserHandOffSettle
         Task { @MainActor [weak self] in
+            try? await Task.sleep(for: settle)
             guard let self, self.browserPage == page, !InAppBrowser.opens(page.url, pose: self.livePose) else { return }
             self.browserPage = nil
             await UIApplication.shared.open(page.url)

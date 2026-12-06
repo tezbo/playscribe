@@ -513,12 +513,16 @@ browser-unfold) # s-07-in-app-browser, V-3a: unfold with a page open. Closed to 
     local x y w h; read -r x y w h <<<"$f"; [ -n "${x:-}" ] || { echo "browser-unfold: Map row not found"; return; }
     sim-use tap -x $(python3 -c "print(int($x+$w/2))") -y $(python3 -c "print(int($y+$h/2))") --device "$UDID" >/dev/null 2>&1; sleep 6; }
   xcrun simctl ui "$UDID" content_size large
-  launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
-  scroll_end 233,560 233,160 browser-unfold; tapRow; snap browser-unfold 1-closed-before-unfold
-  sim-use ios fold 90 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser-unfold 2-tabletop-handoff
-  launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
-  scroll_end 233,560 233,160 browser-unfold2; tapRow
-  sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sim-use ios fold 180 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser-unfold 3-open-keeps
+  # Each step starts with Safari closed, so a still of Safari is this step's handoff, not the last one's. The simulator's hinge
+  # jumps to the angle, so the app sees no passing poses here; the unit tests cover the Closed to Open pass through Book.
+  for to in "90 portrait tabletop" "90 landscape-left book" "180 landscape-left open"; do
+    read -r angle orient name <<<"$to"
+    xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
+    scroll_end 233,560 233,160 browser-unfold-$name; tapRow; snap browser-unfold 1-closed-before-$name
+    sim-use ios rotate $orient --device "$UDID" >/dev/null 2>&1; sim-use ios fold $angle --device "$UDID" >/dev/null 2>&1; sleep 8
+    snap browser-unfold 2-unfolded-to-$name
+  done
   fold 0 portrait ;;
 tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
