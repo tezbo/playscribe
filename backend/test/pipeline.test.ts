@@ -84,6 +84,12 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
   const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
   assert.deepEqual([bare.aps.alert.body, bare.notesPending], [`${getRelease(db, 'dawnwalker@1.1.1')!.displayName} is out on PS5. No patch notes yet.`, true])
+  // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
+  db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
+  await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
+  const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
+  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes yet.'), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })

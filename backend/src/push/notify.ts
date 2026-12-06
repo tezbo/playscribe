@@ -99,7 +99,8 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     )
     .all(release.gameId, release.kind) as { id: string; apns_token: string; environment: ApnsEnvironment; quiet_from: number | null; quiet_until: number | null; quiet_tz: string | null }[]
 
-  const hasNotes = release.notes.some((sec) => sec.items.length > 0)
+  // PC-only lines never count as PS5 notes (V-2): a release whose notes are all PC-only alerts as having none yet.
+  const hasNotes = release.notes.some((sec) => sec.items.some((i) => !i.pcOnly))
   const payload = {
     aps: {
       alert: alertCopy(game.name, release.displayName, release.digest, hasNotes),
