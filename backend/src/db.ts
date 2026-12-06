@@ -180,6 +180,9 @@ export const openDb = (path: string): DB => {
   if (!has('releases', 'ps4')) db.exec('ALTER TABLE releases ADD COLUMN ps4 INTEGER NOT NULL DEFAULT 0')
   if (!has('releases', 'links')) db.exec("ALTER TABLE releases ADD COLUMN links TEXT NOT NULL DEFAULT '{}'")
   if (!has('platform_releases', 'alert_from')) db.exec('ALTER TABLE platform_releases ADD COLUMN alert_from TEXT')
+  // s-notes-arrived-alert: the release push went out with no notes (notes_pending), and the one notes-arrived push is claimed once (notes_pushed_at).
+  if (!has('platform_releases', 'notes_pending')) db.exec('ALTER TABLE platform_releases ADD COLUMN notes_pending INTEGER NOT NULL DEFAULT 0')
+  if (!has('platform_releases', 'notes_pushed_at')) db.exec('ALTER TABLE platform_releases ADD COLUMN notes_pushed_at TEXT')
   if (!has('devices', 'quiet_from')) db.exec('ALTER TABLE devices ADD COLUMN quiet_from INTEGER')
   if (!has('devices', 'quiet_until')) db.exec('ALTER TABLE devices ADD COLUMN quiet_until INTEGER')
   if (!has('devices', 'quiet_tz')) db.exec('ALTER TABLE devices ADD COLUMN quiet_tz TEXT')

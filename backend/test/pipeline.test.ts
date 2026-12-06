@@ -874,3 +874,39 @@ test('backfill: a shorter re-read with other words never replaces the stored not
   const notes = JSON.parse((db.prepare('SELECT notes FROM releases WHERE id = ?').get(old.id) as { notes: string }).notes)
   assert.equal(notes.flatMap((s: { items: unknown[] }) => s.items).length, 3)
 })
+
+// s-notes-arrived-alert (api.md "Notes arrived push"): a release that alerted with no notes gets one more full alert when they arrive.
+test('notes arrived: one more alert when notes first appear after a no-notes alert; never twice, never after an alert with notes', async () => {
+  const { prepareNotesArrived, preparePs5Push, notesCollapseId, queueNewPs5 } = await import('../src/push/notify.ts')
+  const { db } = await setup()
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO devices (id, key_hash, apns_token, environment, created_at, updated_at, quiet_from, quiet_until, quiet_tz) VALUES ('n', 'hn', ?, 'production', ?, ?, 0, 1439, 'UTC')").run('n'.repeat(64), t, t)
+  db.prepare("INSERT INTO follows (device_id, game_id, notify) VALUES ('n', 'dawnwalker', 'all')").run()
+  const id = 'dawnwalker@1.1.1'
+  const stored = db.prepare('SELECT notes FROM releases WHERE id = ?').get(id) as { notes: string }
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = ?").run(id)
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = ? AND platform = 'ps5'").run(t, id)
+  const first = preparePs5Push(db, id, { maxAgeHours: 72 })
+  assert.equal((first.job!.payload as { notesPending?: boolean }).notesPending, true)
+  // No notes yet: nothing to send, and nothing claimed.
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive')
+  db.prepare('UPDATE releases SET notes = ? WHERE id = ?').run(stored.notes, id)
+  const q = queueNewPs5(db, { maxAgeHours: 72 })
+  const job = q.jobs.find((j) => j.job.releaseId === id && j.outcome.kind === 'notes-arrived')!.job
+  const p = job.payload as { aps: { alert: { title: string; body: string }; sound?: string; 'interruption-level': string }; kind: string; digest?: unknown }
+  const r = getRelease(db, id)!
+  assert.equal(p.aps.alert.title, `${db.prepare("SELECT name FROM games WHERE id = 'dawnwalker'").get()!.name}: patch notes added`)
+  assert.ok(p.aps.alert.body.startsWith(`${r.displayName}`))
+  assert.deepEqual([p.kind, p.digest, p.aps.sound, p.aps['interruption-level']], ['notes-arrived', undefined, 'default', 'active'])
+  assert.equal(job.collapseId, `${id}#notes`)
+  assert.equal(job.targets[0]!.quiet?.from, 0, 'quiet hours travel with the job, so delivery sends it passive inside them')
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'alreadyPushed')
+  assert.equal(queueNewPs5(db, { maxAgeHours: 72 }).jobs.filter((j) => j.job.releaseId === id).length, 0)
+  // A release whose alert carried notes never gets a second one.
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, notes_pending = 0, notes_pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
+  preparePs5Push(db, id, { maxAgeHours: 72 })
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive')
+  // The collapse id keeps its suffix under APNs' 64-byte cap.
+  const long = notesCollapseId('x'.repeat(80))
+  assert.ok(long.endsWith('#notes') && Buffer.byteLength(long) === 64)
+})
