@@ -519,11 +519,12 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
   for to in "90 landscape-left book" "180 landscape-left open" "90 portrait tabletop"; do
     read -r angle orient name <<<"$to"
     xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
-    # -qaHandOffSettle 25: fold() can rest 5 s per retry in a wrong orientation (0172091 handed off in Book through a passing
-    # Tabletop), so the settle outlasts its retries and only the pose it lands in counts. The app ships with 0.8 s.
-    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -qaHandOffSettle 25; sleep 4
+    # -qaHandOffSettle 90: on hosted runners fold() can leave the inner display in Tabletop for 27 s before a retry turns it
+    # to Book (763115c browser log: "tabletop ... settled in tabletop" in the Book step). The settle outlasts fold()'s retries,
+    # so only the pose it lands in counts, as on a real hinge. The app ships with 0.8 s.
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -qaHandOffSettle 90; sleep 4
     scroll_end 233,560 233,160 browser-unfold-$name; tapRow; snap browser-unfold 1-closed-before-$name
-    fold $angle $orient; sleep 30   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
+    fold $angle $orient; sleep 100   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
     snap browser-unfold 2-unfolded-to-$name
     xcrun simctl spawn "$UDID" log show --last 8m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "browser"' 2>/dev/null | grep 'browser:' | sed "s/^/browser-unfold $name: /" | tail -8
   done
