@@ -132,14 +132,16 @@ struct FrontCoverPage: View {
                     keyArt(moving: moving)
                 }
                 if !solid { fade }
-                VStack(alignment: .leading, spacing: 18) {
-                    FrontCoverPlate(card: card)
-                    CoverLockup()
+                // Cover content starts below the bottom edge of the top controls at every size (Iris on #817): at accessibility sizes the
+                // caption steps down a size until it fits the room under them, instead of running up beneath Settings.
+                ViewThatFits(in: .vertical) {
+                    plateStack(cap: .accessibility3)
+                    plateStack(cap: .accessibility2)
+                    plateStack(cap: .accessibility1)
+                    plateStack(cap: .xxxLarge)
+                    plateStack(cap: .large)
                 }
-                // Where the plate starts (the eyebrow's top edge), for the scrim at accessibility sizes.
-                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("coverPage")).minY } action: { y in
-                    if abs(y - plateTop) > 0.5 { plateTop = y }
-                }
+                .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
                 .padding(.leading, 20 + leadingInset + safeArea.leading)
                 .padding(.trailing, (typeSize.isAccessibilitySize ? 20 + railInset : 20) + safeArea.trailing)
                 .padding(.top, solid ? 20 : 0)
@@ -163,6 +165,26 @@ struct FrontCoverPage: View {
         .accessibilityValue(card.unread ? card.chipText : "")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("frontCover")
+    }
+
+    /// The page's height under the top controls (the window's top inset, the 44 pt buttons and a 16 pt gap) and above the foot's padding.
+    private var plateRoom: CGFloat? {
+        guard pageHeight > 0 else { return nil }
+        let top = safeArea.top + 60 + 16
+        let bottom = 28 + safeArea.bottom
+        return max(120, pageHeight - top - bottom)
+    }
+
+    private func plateStack(cap: DynamicTypeSize) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            FrontCoverPlate(card: card)
+            CoverLockup()
+        }
+        .dynamicTypeSize(...cap)
+        // Where the plate starts (the eyebrow's top edge), for the scrim at accessibility sizes.
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("coverPage")).minY } action: { y in
+            if abs(y - plateTop) > 0.5 { plateTop = y }
+        }
     }
 
     private var solid: Bool { contrast == .increased || reduceTransparency || qaSolid }
