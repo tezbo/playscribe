@@ -40,11 +40,11 @@ struct LibraryView: View {
                 ArrangementView {
                     LibraryStage()
                 } secondary: {
-                    LibraryShelf()
+                    LibraryShelf().earlyAlertsOffer()
                 }
                 .arrangementViewStyle(.split)
             } else {
-                LibraryShelf()
+                LibraryShelf().earlyAlertsOffer()
             }
         }
         .background(PlayscribeRole.bg)
@@ -304,7 +304,7 @@ struct LibraryShelf: View {
     private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
-            if model.showsNotificationCard, !all.isEmpty {
+            if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
@@ -1708,6 +1708,8 @@ struct SquareCover: View {
 struct NotificationInviteCard: View {
     @Environment(AppModel.self) private var model
     var gameName: String?
+    /// The early offer's bottom inset: title and both buttons, no body line (Iris, alerts-offer spec).
+    var compact = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -1725,13 +1727,41 @@ struct NotificationInviteCard: View {
     }
 
     var body: some View {
+        if compact && !typeSize.isAccessibilitySize { compactBody } else { fullBody }
+    }
+
+    /// The early offer at standard text: the title on one line, both buttons in a row beside it where they fit, else under it.
+    private var compactBody: some View {
+        let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                Text(headline).font(PlayscribeFont.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+                buttons
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                // Two lines, whole words: in Tabletop the rail narrows the card and one line cut it to "…patch d…" (#816).
+                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 12) { buttons }
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .gesture(SideSwipe { snooze() })
+        .accessibilityAction(named: "Not now") { snooze() }
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+    }
+
+    private var fullBody: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action)
+            if !compact { Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action) }
             VStack(alignment: .leading, spacing: 8) {
                 // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
                 Group {
                     let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
-                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: 4, color: nil) }
+                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 4, color: nil) }
                     else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
                 }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
@@ -1740,7 +1770,7 @@ struct NotificationInviteCard: View {
                     .accessibilityLabel((denied ? "Alerts are off. " : "Be first to know when a patch drops. ") + bodyText)
                     .accessibilityAddTraits(.isHeader)
                 // At the largest sizes the ask card keeps its title and buttons only; denied keeps one short line.
-                if !typeSize.isAccessibilitySize {
+                if !typeSize.isAccessibilitySize && !compact {
                     Text(bodyText)
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1764,6 +1794,10 @@ struct NotificationInviteCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
+        // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
+        // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
+        .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
         .gesture(SideSwipe { snooze() })
@@ -1781,14 +1815,16 @@ struct NotificationInviteCard: View {
                 Task { if !(await NotificationService.shared.requestAuthorization()) { snooze() } }
             }
         } label: {
-            Text(denied ? "Open Settings" : "Turn on alerts").frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+            Text(denied ? "Open Settings" : "Turn on alerts").multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
         .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
         .foregroundStyle(PlayscribeRole.onAction)
         .hitTarget()
         .tappableFrame()
         Button { snooze() } label: {
-            Text("Not now").frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+            Text("Not now").multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
             .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
             .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
@@ -2045,6 +2081,41 @@ enum LibraryScroll {
     static let contentSpace = "libraryContent"
 }
 
+
+/// The first alerts offer (s-notes-offer-alerts-early, Iris): the N-1 card as a bottom inset of the Library, in view at any scroll
+/// position and in every pose. Closed and Open: full width above the bar. Book: under the Library page only, 24 pt clear of the hinge band.
+/// Tabletop: it rides the lower half's bottom, below the fold (G-4).
+private struct EarlyAlertsOffer: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    @Environment(\.railWidth) private var railWidth
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            if model.showsEarlyAlertsOffer {
+                let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
+                NotificationInviteCard(gameName: nil, compact: true)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 16).padding(.trailing, 16 + railWidth).padding(.top, 8).padding(.bottom, 8)
+                    .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
+                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
+                    // A line the card cuts off above it fades out instead of being sliced (Iris, Closed AX5).
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 20).offset(y: -20).allowsHitTesting(false)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Alerts offer")
+                    .accessibilityIdentifier("alertsOffer")
+            }
+        }
+    }
+}
+
+extension View {
+    func earlyAlertsOffer() -> some View { modifier(EarlyAlertsOffer()) }
+}
 
 /// Where a scroll that ends inside the cover's range comes to rest: the cover (0) or the Library (`coverEnd`), whichever is nearer.
 /// A target past the cover is left alone, and a target that was never inside it never moves. `coverEnd` 0 turns it off.
