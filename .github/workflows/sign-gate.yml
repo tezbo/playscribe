@@ -17,13 +17,12 @@ name: Sign gate
 # Only comments from the repo owner, members and collaborators count. All agents act as Terry's GitHub account,
 # so this proves "a sign was posted for this exact SHA by someone with write access", not which agent typed it;
 # the signer's name and what they opened belong in the same comment (docs: review-merge-handoff skill).
-# Runs from main (pull_request_target / workflow_run / issue_comment), never from the PR's own code, and checks nothing out.
-# workflow_run (ci-sign-gate-startup-failure): pull_request_target runs have ended in startup_failure since 2 Dec 2026, so a
-# PR push also reaches this gate through sign-gate-trigger.yml's completion. Either path sets the same status.
+# Runs from main (workflow_run / issue_comment), never from the PR's own code, and checks nothing out.
+# A PR push, reopen, ready-for-review or label change reaches this gate through sign-gate-trigger.yml's completion (workflow_run).
+# The pull_request_target trigger was removed (oia-0207-05): every one of its runs ended in startup_failure from the start (an
+# invalid-workflow rejection on that event whose text the API does not give), and workflow_run does its job.
 # A ruleset on main requires the status "signs" (see docs/ci.md "Sign gate").
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
   workflow_run:
     workflows: ['Sign gate trigger']
     types: [completed]
@@ -41,7 +40,7 @@ concurrency:
 
 jobs:
   signs:
-    if: github.event_name == 'pull_request_target' || github.event_name == 'workflow_run' || github.event.issue.pull_request
+    if: github.event_name == 'workflow_run' || github.event.issue.pull_request
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
