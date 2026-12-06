@@ -1706,12 +1706,12 @@ struct NotificationInviteCard: View {
 
     private var fullBody: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action)
+            if !compact { Image(systemName: "bell.badge").font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.action) }
             VStack(alignment: .leading, spacing: 8) {
                 // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
                 Group {
                     let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
-                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: 4, color: nil) }
+                    if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 4, color: nil) }
                     else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
                 }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
@@ -2039,6 +2039,7 @@ private struct EarlyAlertsOffer: ViewModifier {
                 let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
                 NotificationInviteCard(gameName: nil, compact: true)
                     .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
+                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
                     .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .contain)
