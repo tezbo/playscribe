@@ -1,0 +1,3119 @@
+{
+ "game": {
+  "id": "last-epoch-95118",
+  "igdbId": 95118,
+  "name": "Last Epoch",
+  "cover": {
+   "imageId": "co7p46",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7p46.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2qs3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2qs3.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "last-epoch-95118@1.5.5",
+   "gameId": "last-epoch-95118",
+   "displayName": "Patch 1.5.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-23T17:01:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This patch has been reverted. We are working on fixing issues we identified after the update was released.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Increased the brightness of critical damage numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the brightness of player and minion damage numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where the titles for retired non-Solo Character Found Stash Names were character names.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where scene transition loading screens would occasionally display an erroneous brief dimming of the display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Open Portal button sometimes remaining on screen after leaving a completed Echo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Fixed the game sometimes freezing on the loading screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Primalist footstep sounds and footprint cosmetics disappearing at movement speeds of 91% or higher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Pestilence Hound minion cosmetic's head and mouth not animating and its feet floating above the ground. Zombie Hound enemies received the same animation fix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Skills & Passives",
+     "items": [
+      {
+       "text": "Fixed an issue where some skills could aim past nearby enemies when targeting the upper part of their model.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed controller aiming speed for channeled abilities varying with frame rate. The cursor now moves at the same speed regardless of FPS.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Disintegrate",
+     "items": [
+      {
+       "text": "Fixed an issue where Disintegrate could fail to damage enemies on stairs despite its beam visually reaching them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Entangling Roots",
+     "items": [
+      {
+       "text": "Fixed an issue where Entangling Roots sometimes displayed a broken visual on the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Falconry",
+     "items": [
+      {
+       "text": "Fixed an issue where Falcon Strikes had broken visual trails behind the falcons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Holy Aura",
+     "items": [
+      {
+       "text": "Fixed an issue with Holy Aura not working in offline mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Maelstrom",
+     "items": [
+      {
+       "text": "Fixed an issue where Maelstrom's Arctic Chill node could only apply one stack of Chill per enemy per Maelstrom instance. This also affected Slow when converted through Cyclone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Net",
+     "items": [
+      {
+       "text": "Fixed foot sliding when backflipping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Shatter Strike",
+     "items": [
+      {
+       "text": "Fixed an issue where the spike would visually pass through enemies and disappear midair behind them in online play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Shurikens",
+     "items": [
+      {
+       "text": "Fixed foot sliding when using the Acrobatics node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Smoke Bomb",
+     "items": [
+      {
+       "text": "Fixed foot sliding when using the Escape Tactics node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Spirit Plague",
+     "items": [
+      {
+       "text": "Fixed an animation issue when using the skill with the Conductor of Plague node allocated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Campaign",
+     "items": [
+      {
+       "text": "Council Chambers: Updated the visual effect of the barrier blocking the Sheltered Wood.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Crystal Cave: Fixed an issue where the VFX for the rock falling on top of the bridge was active before the rock fell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monolith Hub: Fixed its transition sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Outcast Camp: Fixed an issue where players leaving the game in this town would respawn far from amenities. They now spawn closer to them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Ruined Temple: Fixed a voice line in it where the subtitle didn't match the spoken line.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Shrouded Ridge: Fixed the minimap around the entrance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Enemies",
+     "items": [
+      {
+       "text": "Blood Spire: Fixed an issue where its blood pools were not cleaned up after it died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Idol of Ruin: Fixed an issue where one of its attack indicators would spawn underground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lagon: Fixed an issue where its lightning blast attacks would persist after the fight was over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loom Walker: Fixed an issue where the damage of its slam attack would trigger during its windup animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Majasa: Fixed a visual issue where the channeling VFX disappeared before the cast animation finished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quill Hogs: Fixed a visual issue with Quill Hogs when they emerged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rahyeh: Fixed an issue where the Void version of Rahyeh did not have a hover outline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skalnir Mercenaries: Fixed a visual issue when they were frozen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thuluraan: Increased brightness to improve visibility in dark scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wengari: Fixed an issue where roar attacks would not clean up their visual effects after Wengari died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Factions",
+     "items": [
+      {
+       "text": "Merchant's Guild: Fixed an ice decal on one of the stalls in the Bazaar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weaver Tree: Fixed an issue where the Woven Masque node was not working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monolith",
+     "items": [
+      {
+       "text": "The Altar of Flesh: Fixed an issue where minions would have difficulty pathing to the Soul Generators.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blood of Farwood: Fixed an issue where the blocker roots in the Yrun fight did not animate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Frozen Harbor: Fixed a quest bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Ransacked Camp: Fixed an issue where bone pillars near the Necromancers spawned as allies instead of enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Titan’s Plateau: Fixed terrain popping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "UI"
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 18,
+    "balance": 2,
+    "other": 24,
+    "ps5": 0
+   },
+   "headline": "Increased the brightness of critical damage numbers",
+   "keyChanges": [
+    "Increased the brightness of player and minion damage numbers",
+    "Fixed the game sometimes freezing on the loading screen",
+    "Fixed an issue where Entangling Roots sometimes displayed a broken visual on the ground"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1849827110442382"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-23T17:01:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.508Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-23T17:01:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.508Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-23T17:01:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.508Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.4",
+   "gameId": "last-epoch-95118",
+   "displayName": "Patch 1.5.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-05T17:01:17.000Z",
+   "notes": [
+    {
+     "title": "Omen Windows",
+     "items": [
+      {
+       "text": "Removed Giant Weathered Statues from the pool of potential enemies in Omen Windows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a light emitter for Omen Windows that helps them blend into the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Rage of Morditas",
+     "items": [
+      {
+       "text": "Fixed an issue where Morditas’ teleport SFX was missing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added support for quick claiming items from the Ritual window, similar to quick move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shift + Right-click or holding X while focusing an item will quick claim it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quick claim will",
+     "items": [
+      {
+       "text": "Transfer the item to storage if it is a material.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Move the item to your inventory if there is space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drop the item on the ground otherwise.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Weaver tree node Portents of Blood will still drop a corrupted copy on the ground if it procs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skills",
+     "items": [
+      {
+       "text": "Adjusted the audio for Squirrel minions from the Herald of the Scurry unique.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated the Primalist staff spell cast animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rip Blood: Adjusted the VFX glow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Transplant: Adjusted the VFX glow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chaos Bolts: Updated VFX for projectiles and impact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Environment",
+     "items": [
+      {
+       "text": "Added a ladder climbing transition sound in Maj'elka.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Detonating Arrow",
+     "items": [
+      {
+       "text": "Fixed a bug where, while the Pinpoint node was allocated, indirect uses of Detonating Arrow could cause the damage of the next created arrow to increase continuously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Flay",
+     "items": [
+      {
+       "text": "Fixed an issue where, after using the skill, a Flay weapon distortion persisted in the Acolyte's hands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ground decals would display over its visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Heartseeker",
+     "items": [
+      {
+       "text": "Fixed the Straight Through node not properly spawning Puncture when killing a frozen enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Holy Aura",
+     "items": [
+      {
+       "text": "Fixed an issue where Holy Aura would not provide its buffs in offline mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Ice Barrage",
+     "items": [
+      {
+       "text": "Fixed an issue where the ice projectiles could have decals layered over them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Shattering Bulwark didn't have a sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Marksman Passive Tree",
+     "items": [
+      {
+       "text": "Fixed a bug where the \"Glancing Blow chance per 5 Dexterity\" threshold bonus of the Careful Footing passive node would cause Glancing Blow chance to increase indefinitely over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Ring Of Shields",
+     "items": [
+      {
+       "text": "Fixed a bug where the Displacement node would cause shields to be consumed without effect when there are no valid targets. The shields will now only be consumed if Shield Throw was successfully cast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Rip Blood",
+     "items": [
+      {
+       "text": "Fixed visual clipping and tuned radial screen distortion intensity and falloff for better visual clarity during casts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Runic Invocation",
+     "items": [
+      {
+       "text": "Fixed an issue where Runic Invocation's Trinity of Elements did not stay attached to the player after leaping with Stride to Safety or evading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Shield Bash",
+     "items": [
+      {
+       "text": "Fixed an issue with the SFX of Power Rush (Shield Bash at the end of Lunge and Shield Rush). Previously, you could not hear the Shield Bash audio when triggered after Lunge or Shield Bash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Summon Skeletal Mage",
+     "items": [
+      {
+       "text": "Reduced the audio of some of its attacks that were quite loud.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where the Skeletal Mage’s impact sound was not heard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Enemies",
+     "items": [
+      {
+       "text": "Increased baseline emission on death VFX for insect / swarm enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Argolos the Blessed: Fixed an issue where he could not be damaged for the first few moments after spawning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aberroth and Uber Aberroth: Fixed an issue where they could be Rooted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Crab enemies would fail to leave their emerging state and thus never attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "God Hunter Argentus: Fixed an issue where it would animate improperly when frozen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heorot: Fixed an issue that allowed the player to pass through Heorot’s icy barrier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Crescendoing Rage now properly applies 50% more damage instead of 150%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crescendoing Rage no longer applies to channeled skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the sound of Wandering Spirits while using the unique Unearthed Memories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Shield Throw staying on cooldown for a few seconds after Death Dance used it on a dodge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where corrupting a unique with variant modifiers and granting it an affix would display the variant modifier in the item’s sealed corrupted slot, instead of the added affix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Campaign",
+     "items": [
+      {
+       "text": "Fixed an issue with Heorot's Blessing where the VFX smoke was blurry.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Monolith",
+     "items": [
+      {
+       "text": "Shrines and other random encounters can no longer spawn in the Heorot boss fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed quest echoes and timeline bosses sometimes giving less experience than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gauntlet of Strife: Fixed a bug where legendary items with variant modifiers could not be rerolled with an item whose Legendary Potential matched the item's legendary affix count.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Dungeons",
+     "items": [
+      {
+       "text": "Lightless Arbor: Fixed an issue where the light level granted by the dungeon ability would not properly change based on its amber amount.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soulfire Bastion: Fixed an issue where the dungeon ability shield would not show a notification when the player had insufficient shards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Arena",
+     "items": [
+      {
+       "text": "Added measures to prevent Endless Arena from stalling when waves stop progressing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed an issue where, when navigating the in-game store with a controller, the audio of cosmetic previews would not end when closing them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that broke the Choose Blessing panel when leaving the boss scene too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Fallen Ronin Chestpiece: Fixed an issue where it was visually stretching on the upper arms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where cosmetic items could not be newly equipped when playing in offline mode without an internet connection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where, when playing in offline mode without an internet connection, the Primal Hunt Evolution selection menu could be inaccessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hailborne Greathelm: Fixed an issue where it would display incorrect colors in character select.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance for very large stashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 24,
+    "balance": 3,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "Added a light emitter for Omen Windows that helps them blend into the environment",
+   "keyChanges": [
+    "Added support for quick claiming items from the Ritual window, similar to quick move",
+    "Added a ladder climbing transition sound in Maj'elka",
+    "Added measures to prevent Endless Arena from stalling when waves stop progressing"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1848664643342253"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T17:01:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.506Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-05T17:01:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.506Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-05T17:01:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.506Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.3",
+   "gameId": "last-epoch-95118",
+   "displayName": "Patch 1.5.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-21T16:01:55.000Z",
+   "notes": [
+    {
+     "title": "Radiant Lance",
+     "items": [
+      {
+       "text": "Indirect casts caused by reliquaries are now able to echo if Radiant Lance is converted to void.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When a direct cast of Radiant Lance creates a reliquary, echoes of that direct cast will cast Radiant Lance instead of creating another reliquary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Void Knight Passive Tree",
+     "items": [
+      {
+       "text": "The mastery bonus and other nodes which modify echo chance have been clarified to state that only direct uses of skills can inherently trigger echoes. This is only a description change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Campaign",
+     "items": [
+      {
+       "text": "Fixed an issue with Rage of Morditas not spawning in some Campaign scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented Apophis side quest progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing visuals on Dreadnought’s Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual issue with grass in the Jagged Outskirts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Crystal Cove: Fixed an issue with the scene transition object where it could not be interacted with using a keyboard bound button instead requiring a mouse click.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Enemies",
+     "items": [
+      {
+       "text": "Fixed an issue with Vinecrawlers in Chapter 10 where they would animate improperly when killed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolved an issue where the Dusk Spiders were appearing underneath the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Monoliths",
+     "items": [
+      {
+       "text": "Fixed an issue where different players in the same party could load the same zone with different visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Fall of Ledria quest marker not being disabled after interacting with it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with incorrect Echo Chain info on the portal within Traveler’s Rest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in some scenes where the camera would be obstructed by environmental objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that allowed rewards to be obtained by repeating the same Woven Echo after the boss has been defeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Dungeons",
+     "items": [
+      {
+       "text": "Fixed an issue with the “Spend Keys to Retry” button being active before it was intended to be while in a party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Circle of Fortune",
+     "items": [
+      {
+       "text": "Fixed a bug where prophecy rewards were not giftable to players in your party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed idol altar prophecies always dropping without corrupted mods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Merchant's Guild",
+     "items": [
+      {
+       "text": "Fixed the affix picker search in the Bazaar not applying when changing tabs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Bazaar sometimes defaulting to sorting by newest first instead of by cheapest first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Resonances should now properly resonate to a party member when looted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously Resonances could sometimes fail to resonate with another player, leading it to state “User Not Found.” Unfortunately, these prior affected resonances could not be recovered, as the gift player wasn’t correctly recorded by the game. We apologize for the error.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items earned from the Rage of Morditas Ritual window can now be gifted to party members.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Fixed a bug where attempting to craft an item with a T8 primordial affix in the Thaumaturgy Device in Rune Prison Complex would prevent the crafting device from functioning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies spawned from Omen Windows would not provide Weaver’s Will progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed returning projectiles disappearing too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where some particularly fast projectiles, like the bow version of Puncture, could pass through enemies without hitting them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Death Dance",
+     "items": [
+      {
+       "text": "Fixed a bug where Death Dance could not trigger an ability that had been previously specialized, locked by loss of passive points, then unlocked again by spending passive points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Death Dance would not update equipped combo abilities when the ability was originally not a combo ability, and had been turned into one by an effect such as a skill tree node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Death Dance could trigger abilities that were specialized, but otherwise unavailable to the player, such as mastery-locked abilities after switching to a new mastery.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where abilities that were not originally combo abilities, then changed into a combo ability by an acquired effect, would still be able to be triggered by Death Dance without being equipped on the action bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Combo abilities that are made to no longer have a combo by effects such as skill trees and unique items will no longer be required to be on the action bar to be triggered by Death Dance while those effects are active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Non-combo abilities which are made to be combo abilities by effects such as skill trees and unique items will now be required to be on the action bar to be triggered by Death Dance while those effects are active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The following abilities will no longer be considered as a combo ability for the purpose of being triggered by Death Dance:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Swipe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gathering Storm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Runebolt, when all bolts would otherwise be converted to the same element, such as when allocating both the Lightning Spear and Jolting Spark nodes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Harbinger of Stars",
+     "items": [
+      {
+       "text": "Fixed a bug where the Meteor cast of Harbinger of Stars could be triggered by Meteor and the shrapnel from its Shattering Star node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Unsated Rage",
+     "items": [
+      {
+       "text": "Fixed a bug where the Shattering Rage effect was not tracking hits against individual enemies, instead triggering its explosion after any 5 minion hits, regardless of target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The explosion from Shattering Rage no longer counts as a hit for the number of hits needed to trigger the next explosion from Shattering Rage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Wranglers Keepsake",
+     "items": [
+      {
+       "text": "Fixed a bug where the Aspect of the Panther node from the Swipe tree would not count as a Unique Aspect for lowering the cooldown of companion abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Aspect of the Storm node from the Tornado tree would not count as a Unique Aspect for lowering the cooldown of companion abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Yrun’s Penance",
+     "items": [
+      {
+       "text": "Fixed Fury Leap and Mana Strike's Mana Arc not counting as cold when converted to cold by Yrun's Penance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Acolyte",
+     "items": [
+      {
+       "text": "Aura of Decay: Fixed a bug where the increased health regeneration of the Respite node would not always apply when the aura is deactivated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bone Curse: Fixed an issue where the visual effects did not match the effective area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bone Curse: Fixed an issue where Bone Curse Aura Mode wasn't moving smoothly with the player in online mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wandering Spirits: Fixed an issue where cosmetics would not affect the projectiles from the Spectral Putrescence node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lich Passive Tree: Corrected the text of Lich Passive tree nodes Dance with Death and Corrupted Form to say \"low health\" instead of \"low life\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Mage",
+     "items": [
+      {
+       "text": "Lightning Blast: Fixed a bug where the Final Spark node, while the Convergence node was also allocated, could only immediately detonate Spark Charges on the first hit of the chain, and only if those charges were applied by Lightning Blast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enchant Weapon: Fixed an issue where enchant visuals would persist between usages after changing levels and causing perf and visual issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Primalist",
+     "items": [
+      {
+       "text": "Summon Tide Elemental: Fixed an issue where the totem version of the skill could block other visuals including enemy attack indicators.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rogue",
+     "items": [
+      {
+       "text": "Detonating Arrow: Fixed an issue where the explosion would appear away from where the arrow struck an object.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shuriken: Fixed an issue where Shuriken Chakrams don't display correctly in online mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shuriken: Fixed an issue where Cherry Blossom Shurikens didn't display correctly when they Ricochet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shuriken: Fixed an issue where the Shuriken Ricochet didn't display correctly when using the Chakrams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sentinel",
+     "items": [
+      {
+       "text": "Multistrike: Fixed an issue where it was hard to see in darker scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ring of Shields: Fixed an issue where Ring of Shields could end up far away from the player after an era change in Temporal Sanctum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Radiant Lance: Radiant Lance echoes caused by reliquaries no longer consume Volatile Reversal's guaranteed echo and are no longer repeated by its repeat echo nodes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield Bash: Fixed an issue where Shield Bash with Wall of Shields and Power Rush could place the shields in the air above the target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield Bash: Fixed an issue where Shield Bash’s Kindling bonuses could incorrectly apply to Warpath’s hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "User Interface",
+     "items": [
+      {
+       "text": "Fixed player-defined stash tab order not always being preserved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a controller navigation edge case in the loot filter rule editor where focus could sometimes be lost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some set bonuses not showing alt text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the online play unavailable error popup not being dismissible with controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved controller navigation in the loot filter rule editor options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the loot filter UI becoming unresponsive when saving a loot filter rule with both an affix condition and an empty class condition.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player healthbar would be removed upon death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Fixed an issue where, when playing in offline mode without an internet connection, Monolith echo portals could fail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where, when playing in offline mode without an internet connection, Rage of Morditas rewards could be inaccessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Crimson Lance not rendering correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several instances of hideable props appearing pink.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "General"
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 39,
+    "balance": 0,
+    "other": 30,
+    "ps5": 0
+   },
+   "headline": "Improved controller navigation in the loot filter rule editor options",
+   "keyChanges": [
+    "Fixed an issue with Rage of Morditas not spawning in some Campaign scenes",
+    "Fixed an issue that prevented Apophis side quest progression",
+    "Fixed missing visuals on Dreadnought’s Deck"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1847286114029421"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-21T16:01:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.504Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-21T16:01:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.504Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-21T16:01:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.504Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.2.1",
+   "gameId": "last-epoch-95118",
+   "displayName": "Hotfix 1.5.2.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-09T16:01:51.000Z",
+   "notes": [
+    {
+     "title": "Arena",
+     "items": [
+      {
+       "text": "Fixed an issue where players could not navigate up the stairs in Champions Gate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Summon Tide Elemental",
+     "items": [
+      {
+       "text": "Fixed an issue where visual effects from the minion could hide the other visual effects including enemy attack indicators.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Dreamslash",
+     "items": [
+      {
+       "text": "Fixed a bug where triggering Dreamslash from the Portentous Rage buff would still allow players to be moved by Dreamslash. This and similar effects will now instead create a Dreamslash that independently moves its maximum range, similar to those created by the Nightmare Steel node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "While the Nightmare Steel node is allocated, Dreamslash will no longer attempt to prioritize targeting enemies near the player when they are not hovering directly over an enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Fixed a bug where corrupting Unsated Rage could sometimes result in the item losing its variant modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where corrupting Frostbound Solitude could sometimes result in the item losing its variant modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where corrupting Withstand the Elements could sometimes result in the item losing its variant modifiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where players could not navigate up the stairs in Champions Gate",
+   "keyChanges": [
+    "Fixed an issue where visual effects from the minion could hide the other visual effects including enemy attack indicators",
+    "Fixed a bug where corrupting Unsated Rage could sometimes result in the item losing its variant modifier",
+    "Fixed a bug where corrupting Frostbound Solitude could sometimes result in the item losing its variant modifier"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1846018067933840"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T16:01:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.502Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T16:01:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.502Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-09T16:01:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.502Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.2",
+   "gameId": "last-epoch-95118",
+   "displayName": "Patch 1.5.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-07T16:02:48.000Z",
+   "notes": [
+    {
+     "title": "Rage of Morditas",
+     "items": [
+      {
+       "text": "The Bloodrage buff, Revitalizing Rage, will no longer be applied to characters that have effects that grant ward per missing health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skills",
+     "items": [
+      {
+       "text": "Lightning Blast will no longer chain to breakable objects, unless the total number of chains exceeds the number of non-breakable targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Merchant’s Guild",
+     "items": [
+      {
+       "text": "The minimum amount for automatic price lowering in the Bazaar is now 1g, down from 500g.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed swapping stall type via the dropdown when there was also an item in the listing container.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the mouse scroll wheel inconsistently scrolling the filter UI.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Updated success and error notification icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Rage of Morditas button sprites.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added harbinger available icon in Nexus UI for each timeline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the Passives menu would always default to the base class tree when opening instead of remembering the last tree you had open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Duplicate notifications are no longer displayed (e.g. if you proc the same prophecy back to back rapidly).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed prophecy charge gained notification (the HUD tracker handles this better with less visual noise).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the \"Side Panels Offset (Widescreen Only)\" setting missing icons in its buttons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Merchant’s Guild: Fixed price lowering summary not formatting as currency (missing commas).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Merchant’s Guild: Added tax and price lowering summaries to the list item confirmation modal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Merchant's Guild: Fixed an issue where \"Clear All\" didn't clear text field input in the Bazaar Affix Picker UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Circle of Fortune: Fixed prophecy rewards displaying a shadow where the item drop count text is displayed even when the text isn't displayed (i.e. for reward types that drop a single item).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller: Fixed an issue where pressing and releasing the interaction button too quickly could trigger a double interaction in the Stash or Echo Web.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix party overview background color to match party minimap arrow icon color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where you couldn't pick a reason to report a player using gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Nexus panel could've been opened accidentally using gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed incorrect tooltip on the weaver tree point icon in the Nexus panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed empty boxes appearing in the German Weaver Idol Enchanter help text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed shard and blessing tooltips sometimes showing the corrupted or ruined border of a previously hovered item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rage of Morditas: Controller: Fixed an issue where opening the Radial Menu did not close the Ritual Rewards interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stopped item labels movement being delayed slightly, giving the appearance of them wiggling as you move around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the controller B / Circle cancel flow to reuse the existing logic, allowing players to return to the Harbinger roster instead of exiting to gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where affix shard quantities were no longer visible in the crafting materials window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Rage of Morditas notification that had text overflowing its borders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an incorrect size for the information modal for the Passives Panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect size scaling for Rage of Morditas bloodrage charges progress HUD.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Rage of Morditas item tooltips not appearing immediately after performing Bloodrage actions on gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Updated SFX for Nexus UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Fixed some movement skills not being castable when you target Lagon tentacles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gathering Storm Shrine: Fixed an issue where the cold conversion spikes would spawn in the air.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bone Curse",
+     "items": [
+      {
+       "text": "Clarified the Bone Curse skill tree descriptions for Defile Defenses and Crippling Anguish so they say when their effects apply.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Summon Wraiths",
+     "items": [
+      {
+       "text": "Fixed an issue where Summon Wraith minions spawned at the cursor location by default instead of near the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Chthonic Fissure",
+     "items": [
+      {
+       "text": "Fixed an issue with the Chthonic Passage node where the Acolyte looked like she animates in place and then moves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Harvest",
+     "items": [
+      {
+       "text": "Fixed a bug where rapid casts of Harvest via high attack speeds or in party play would occasionally cause its scythe visuals to increase over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Drain Life",
+     "items": [
+      {
+       "text": "Fixed a bug where the Malignant Discharge node would have no effect unless the Virulence node was also allocated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Dreamslash",
+     "items": [
+      {
+       "text": "While using the Nightmare Steel node, shadows that copy Dreamslash will now aim towards the player's cursor, rather than the end point of the player's Dreamslash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Dive Bomb",
+     "items": [
+      {
+       "text": "Fixed a bug where the visuals for Dive Bomb would occur faster than intended after multiple casts with the Rushing Wings node allocated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Detonating Arrow",
+     "items": [
+      {
+       "text": "Fixed an issue where Detonating Arrow wasn't updating correctly when Jelkhor's Blast Knife was being equipped / unequipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Entangling Roots",
+     "items": [
+      {
+       "text": "Fixed a bug where the visuals for the Rooted condition would persist longer than intended after multiple casts with the Entrapped node allocated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Summon Tide Elemental",
+     "items": [
+      {
+       "text": "Fixed an issue with the description of the Lightning conversion node where it didn't mention that it would not take effect if the wind conversion node had already been taken.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Upheaval",
+     "items": [
+      {
+       "text": "Fixed a bug in offline mode at certain frame rates where casting Upheaval would cause it to be stuck in place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Shield Bash",
+     "items": [
+      {
+       "text": "Fixed an issue where Kindling effects were not applied to indirectly triggered Shield Bash casts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Shield Rush",
+     "items": [
+      {
+       "text": "Fixed an issue where Shield Rush could fail to restore mana when used repeatedly with Mana Memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Void Cleave",
+     "items": [
+      {
+       "text": "Fixed Void Cleave showing a physical damage icon in the skills panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Radiant Lance",
+     "items": [
+      {
+       "text": "Radiant Lance reliquaries now share a single minion icon with a counter instead of each showing a separate icon with a health bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Smelter’s Wrath",
+     "items": [
+      {
+       "text": "Fixed an issue where the Circle conversion node would allow you to move the decal when spinning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Runic Invocation",
+     "items": [
+      {
+       "text": "Fixed a bug with Runic Invocation's Plasma Orb (Fire, Lightning, Fire) where visuals weren't matching the damage location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Flame Rush",
+     "items": [
+      {
+       "text": "Breath of Fire now requires a point in Guidance of Flames before it can be allocated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Fixed a bug where the \"chance to apply Marked for Death on block\" corruption affix could trigger on hits that were not blocked, and could in some cases apply Marked for Death to the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chorus of the Anurok: Fixed an issue where in offline Anuroks would fail to spawn until you summoned another minion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Harbinger Needles would continue filling the slot they were in after consumed until the player moved to a new scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Increased Mana and Mana Regen affix showing a number instead of its name in the forge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the \"1% more damage with Entangling Roots per 2% increased area for area skills\" modifier on Caretaker's Regrowth was not affected by sources of increased area within Entangling Roots's tree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a recently introduced bug where Stygian Coal did not display a value for its \"increased Stygian Beam frequency per point of intelligence\" effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unsated Rage: Fixed an issue where Bloodrage buffs displayed a tier listing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Campaign",
+     "items": [
+      {
+       "text": "Fixed freeze effect while riding the chain elevator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed transition in Liath's Tower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Monolith",
+     "items": [
+      {
+       "text": "Fixed Demigod's Ascendance showing a leaver penalty in the echo tooltip (this is just a UI change, it was never applying a penalty).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a minor rendering issue with the void egg props in Forsaken Hamlet when at low screen space reflection settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that would cause portal visuals to be duplicated after entering an Echo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Dungeons",
+     "items": [
+      {
+       "text": "Fixed an issue where using a dungeon ability while having a cooldown skill in the left-most skill slot would trigger its cooldown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Random Encounters",
+     "items": [
+      {
+       "text": "Fixed an issue where the Bloodrage ability Ice Shards wasn't displaying correctly in online mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potions spawned by Revitalizing Rage and mines spawned by Coalescing Rage are now properly spawning within reach.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Weavers Will items would not gain progress by killing enemies in the gauntlet phase of Rage of Morditas events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix cases where Rage of Morditas encounters could spawn far from the player spawn in offline mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Enemies",
+     "items": [
+      {
+       "text": "Fixed issue with Baroness Boss where she would T Pose during death or when attacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Lightning Elemental bug where his body would not disappear after dying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some of Rahyeh, the Black Sun's attacks would linger after death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed numerous bugs where boss enemies had summons and damaging abilities unintentionally persist after their death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Swollen Corpse Champion to display its rightful name: Lord of Entrails.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lightning Elemental: Fixed a visual issue with their death animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Omens: Fixed an issue where they would move while lasering if you walked away from them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scalebane Swarmkeeper: Fixed a visual issue with its circle swarm attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gorilla Enemies: Fixed an issue where the timing of their ground pound attacks was not lined up with their animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Made a variety of adjustments to text in non-english languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Acolytes would hold staffs and spears incorrectly on the character select screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where pressing Start/Options on a gamepad during loading screens could trigger the menu’s focus highlight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue causing some stereo assets to playback as mono.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased projectile smoothness in offline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Merchant’s Guild",
+    "UI"
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 50,
+    "balance": 1,
+    "other": 30,
+    "ps5": 0
+   },
+   "headline": "Increased projectile smoothness in offline",
+   "keyChanges": [
+    "Fixed swapping stall type via the dropdown when there was also an item in the listing container",
+    "Fixed a bug where you couldn't pick a reason to report a player using gamepad",
+    "Fixed an issue where Nexus panel could've been opened accidentally using gamepad"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1846018067926672"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-07T16:02:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.500Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-07T16:02:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.501Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-07T16:02:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.501Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.1.2",
+   "gameId": "last-epoch-95118",
+   "displayName": "Hotfix 1.5.1.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-05T00:57:53.000Z",
+   "notes": [
+    {
+     "title": "Monolith",
+     "items": [
+      {
+       "text": "Removed Yrun from spawning in Monoliths and in the Gauntlet of Strife.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Dungeons",
+     "items": [
+      {
+       "text": "Fixed players getting stuck after using a key to retry boss fights in dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Weaver Tree",
+     "items": [
+      {
+       "text": "Fixed corrupted copies from the Portents of Blood weaver node sometimes being impossible to list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "IMPORTANT: If you have an item generated before this was fixed, it can never be listed on the Bazaar and we cannot fix them to allow this. Any items created from this node going forward can be listed without issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skills",
+     "items": [
+      {
+       "text": "Cinder Strike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where the Flame Engineer node could still cause Explosive Traps to be created if you had negative mana.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Explosive Lash node would not consume mana if flasks are replaced by Explosive Traps via the Flame Engineer node",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Encounters",
+     "items": [
+      {
+       "text": "The Ascendant Firstborn at the end of the Cenotaph of Worlds now properly summons Fateweaver Atropos at the beginning of its encounter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This also fixes cases where the Ascendant Firstborn would unexpectedly become invincible forever at the beginning of its encounter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed players getting stuck after using a key to retry boss fights in dungeons",
+   "keyChanges": [
+    "Fixed corrupted copies from the Portents of Blood weaver node sometimes being impossible to list",
+    "Fixed a bug where the Flame Engineer node could still cause Explosive Traps to be created if you had negative mana",
+    "Fixed a bug where the Explosive Lash node would not consume mana if flasks are replaced by Explosive Traps via the Flame Engineer node"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1845383656392345"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-05T00:57:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.498Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-05T00:57:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.498Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-05T00:57:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.498Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.1.1",
+   "gameId": "last-epoch-95118",
+   "displayName": "Hotfix 1.5.1.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-03T04:41:07.000Z",
+   "notes": [
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "Fixed issue where players would experience brief freezes when loading into Caves, Tombs, and Cemeteries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Rage of Morditas",
+     "items": [
+      {
+       "text": "Fixed Rage of Morditas gauntlets sometimes not having enough monsters to complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed Wolven Cocoons and Dusk Spiders from respawning during gauntlet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rage of Morditas rewards and corrupted items created by the \"Portents of Blood\" Weaver Tree node can't appear as already ruined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monolith",
+     "items": [
+      {
+       "text": "Fixed Monolith’s boss Yrun spawning invisible damaging zones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed endgame version of Yrun spawning outside Empowered Monoliths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Encounters",
+     "items": [
+      {
+       "text": "Fixed black textures appearing in Caves, Tombs, and Cemeteries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed an issue where the Stash Dropdown and Merge button could be missing in Legacy for characters from a season that just ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Eternal Font, Death Dance, and Gift of the Eidolon now only drop in zones that are level 80 or higher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed Rage of Morditas gauntlets sometimes not having enough monsters to complete",
+   "keyChanges": [
+    "Fixed Monolith’s boss Yrun spawning invisible damaging zones",
+    "Fixed endgame version of Yrun spawning outside Empowered Monoliths",
+    "Fixed black textures appearing in Caves, Tombs, and Cemeteries"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1845383656388361"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-03T04:41:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.497Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-03T04:41:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.497Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-03T04:41:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.497Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.1",
+   "gameId": "last-epoch-95118",
+   "displayName": "Patch 1.5.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-02T17:08:46.000Z",
+   "notes": [
+    {
+     "title": "Skills & Passives",
+     "items": [
+      {
+       "text": "Dreamslash: Fixed an issue where it was possible for the player to end up within the hitbox of Yrun, Champion of Morditas using Dreamslash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where casting cooldown abilities while too close to 0 mana could lead to them going in cooldown without being casted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Campaign",
+     "items": [
+      {
+       "text": "Fixed an issue where in the time rift campaign scenes you could miss the waypoint of the previous region and would need to walk back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Monolith",
+     "items": [
+      {
+       "text": "Pinnacle Morditas can now be challenged by Legacy and Offline characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Demigod's Ascendance: Fixed an issue with a flickering light when first entering the scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Circle of Fortune",
+     "items": [
+      {
+       "text": "Fixed and adjusted the Lens of Tyranny. Previously it gave around 1.5x base charge rate if you had no banked favor, but the exact amount was inconsistent, and if you had favor banked it would consume it at 100% of the rate of favor gained to result in 2x base charge rate. Now it gives 2x base charge rate if you have no banked favor, and if you have favor banked it will consume it at 10% of the rate of favor gained to result in 2.1x base charge rate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The description has also been fixed to accurately reflect its functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the Circle of Fortune Rank 3 bonus creating regular idols instead of omen idols when it procced on an omen idol drop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Merchant's Guild",
+     "items": [
+      {
+       "text": "Fixed the price suggestion info button missing an icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the price lowering inputs being difficult to type in with gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed an issue where hitting the escape key no longer closed all open panels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with Bonus Stability appearing wrong when a player exited and",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "then re-entered an echo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where clicking on a quest would not change the map's focus to the target location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Fixed an issue with the Monstrous Rage bloodrage buff where the minion explosion wasn't always occuring when it should.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rage of Morditas rewards and corrupted items created by the \"Portents of Blood\" weaver tree node can no longer appear as already ruined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new age rating screen for Korean audience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Updated the Icons for",
+     "items": [
+      {
+       "text": "Moltenplume Veneer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frostborn Vengeance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updated the preview videos for",
+     "items": [
+      {
+       "text": "Ashheart Summon Sabertooth",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cosmic Ballista",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frostborn Swipe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frostborn Vengeance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 10,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Added a new age rating screen for Korean audience",
+   "keyChanges": [
+    "Fixed an issue where hitting the escape key no longer closed all open panels",
+    "Fixed an issue with Bonus Stability appearing wrong when a player exited and",
+    "Fixed an issue where clicking on a quest would not change the map's focus to the target location"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1845383656387121"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T17:08:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.496Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T17:08:46.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.496Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-02T17:08:46.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.496Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5.0.1",
+   "gameId": "last-epoch-95118",
+   "displayName": "Hotfix 1.5.0.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-02T02:46:12.000Z",
+   "notes": [
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue preventing players with Turkish language settings sometimes being unable to login.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Rage of Morditas/Blood Crystal Rewards menu to disappear unexpectedly, sometimes before the player selects a reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue preventing players with Turkish language settings sometimes being unable to login",
+   "keyChanges": [
+    "Fixed an issue causing the Rage of Morditas/Blood Crystal Rewards menu to disappear unexpectedly, sometimes before the player selects a…"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1845383656384715"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T02:46:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.495Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-02T02:46:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.495Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-02T02:46:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.495Z"
+  },
+  {
+   "id": "last-epoch-95118@1.5",
+   "gameId": "last-epoch-95118",
+   "displayName": "Patch 1.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-25T16:00:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Join Game Director Mike Weicker for our Patch Notes Overview for Season 5 - Rage of the Frostborn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the Patch Notes on their all-new home here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The fight for Eterra continues on October 1st @ 11 am CDT.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Join Game Director Mike Weicker for our Patch Notes Overview for Season 5 - Rage of the Frostborn",
+   "keyChanges": [
+    "Check out the Patch Notes on their all-new home here!",
+    "The fight for Eterra continues on October 1st @ 11 am CDT"
+   ],
+   "sourceIds": [
+    "steam-899770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/899770/view/1844751498225075"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-25T16:00:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.494Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-25T16:00:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-899770",
+      "checkedAt": "2026-12-02T16:24:38.494Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-25T16:00:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:38.494Z"
+  }
+ ],
+ "issues": []
+}

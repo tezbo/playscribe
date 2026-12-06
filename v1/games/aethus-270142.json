@@ -1,0 +1,2602 @@
+{
+ "game": {
+  "id": "aethus-270142",
+  "igdbId": 270142,
+  "name": "Aethus",
+  "cover": {
+   "imageId": "cobhd5",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobhd5.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5lo4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5lo4.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "aethus-270142@1.036",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.036",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-23T15:37:47.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed some comically large drill bits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disabled the ability to queue up Stub Memories to avoid them double playing accidentally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a fail-safe check for the Reactor Fuel Rod pickup dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased size of the trigger for the Core Containment scan and disabled the need to be inside a habitat to scan.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed some comically large drill bits",
+   "keyChanges": [
+    "Disabled the ability to queue up Stub Memories to avoid them double playing accidentally",
+    "Added a fail-safe check for the Reactor Fuel Rod pickup dialogue",
+    "Increased size of the trigger for the Core Containment scan and disabled the need to be inside a habitat to scan"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1835871199315921"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T15:37:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.176Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T15:37:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.176Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-23T15:37:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.176Z"
+  },
+  {
+   "id": "aethus-270142@1.035",
+   "gameId": "aethus-270142",
+   "displayName": "Patch 1.035",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-02T13:27:58.000Z",
+   "notes": [
+    {
+     "title": "Hello, Pioneers!",
+     "items": [
+      {
+       "text": "Patch 1.035 is live now, bringing official gamepad support to AETHUS!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For clarity, this also includes full Steam Deck control support. I am working on getting the game verified (there's more work to do around performance mainly) but it should be totally playable if you adjust the settings!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Remember, you can always try out the free demo (which has also been updated with support) and see if the game is for you, risk-free!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added official Gamepad Support for any standard gamepad/controller including Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I've been hard at work getting this working as I know how many of you love to kick back and play with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "I've added a brand new interaction scheme specifically for gamepad, which simplifies the most common game actions like interactions, gathering resources and using facilities!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The UI cursor (and 3D cursor) is still available for precise control and interaction, handily attached to holding the left trigger and moving the right stick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added additional facility signage to the Lost World, Magma Rifts and the internals of Scarpa Climber facilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed not being able to place items in build mode if colliding with destructible resources and collision checks are off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed build menu checkboxes potentially being non-interactable when global UI scaling is increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I am keen to make the gamepad support the best it can possibly be, so please feel free to leave constructive feedback - it's always welcome!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You can do this in the Steam Discussions or on the Official Discord (now at over 2,500 members!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Next week I'll be taking a couple of weeks off for my first holiday in a long time, so please help each other out on the discussion forums while I'm away!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Finally, if you are enjoying the game the biggest thing you can do to help me out and get the game shown to more players is to leave a positive review! 💖 Thank you so much!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See you next time, folks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Alex and Apollo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 8,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "I've been hard at work getting this working as I know how many of you love to kick back and play…",
+   "keyChanges": [
+    "I've added a brand new interaction scheme specifically for gamepad, which simplifies the most common game actions like interactions…",
+    "Added additional facility signage to the Lost World, Magma Rifts and the internals of Scarpa Climber facilities",
+    "You can do this in the Steam Discussions or on the Official Discord (now at over 2,500 members!)"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1833968530900492"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-02T13:27:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.175Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-02T13:27:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.175Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-02T13:27:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.175Z"
+  },
+  {
+   "id": "aethus-270142@1.029",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.029",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-05-08T13:50:37.000Z",
+   "notes": [
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added a new 'Resources' Game Modifier to the New Game screen and the Settings menu, which allows for adjusting resource drop rates higher or lower than standard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Dialogues that trigger when the player returns to the surface now also play if the player has died, to reduce potential confusion or a need to quit to menu and resume game or go underground again to trigger them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improvements to the grammar of the Module Authenticator item flavour text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the possibility of the player losing items when using a level transition as they died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed placeable items retaining a link to habitats when moved outside of them which could cause issues with habitat deletion and/or containers temporarily keeping a bonus from the storage hab when moved outside.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bad collision on the natural rock bridge near Facility Rho which could cause the player to slide off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the formatting of the Passing Out tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed NVIDIA Image Scaling not working correctly in the settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the cutaway for the Manufacturing Hab triggering when on the roof.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed roof glass visuals on Manufacturing Hab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player potentially being able to die and not get back to Omega.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 7,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Improvements to the grammar of the Module Authenticator item flavour text",
+   "keyChanges": [
+    "Fixed the possibility of the player losing items when using a level transition as they died",
+    "Fixed the formatting of the Passing Out tutorial",
+    "Fixed the cutaway for the Manufacturing Hab triggering when on the roof"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1832065502815241"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-08T13:50:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.173Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-08T13:50:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.174Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-08T13:50:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.174Z"
+  },
+  {
+   "id": "aethus-270142@1.028",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.028",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-05-01T14:01:25.000Z",
+   "notes": [
+    {
+     "title": "Version 1.028 - 01/05/26 - 15:00 BST",
+     "items": [
+      {
+       "text": "I had a nasty hardware failure last weekend so a lot of this week was lost to getting that sorted... I think we're all good now, though!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Objects in the world that are colliding with what you're constructing in Build Mode will now be highlighted. Structures like Habitats will only be highlighted when constructing other Structures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the 'Shock Absorbers' Upgrade to the Trade Node which increases the distance you can fall before taking damage by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Improved the backup save system to not save on the main menu which reduces potential for 'identical' backups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased maximum backup saves to 12 from 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Bladestone, Vitaglass, Depthane's Heart and Miner's Bane descriptions to reflect their use in lens crafting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the Consuming Items tutorial to make it very clear you need to eat the Cactus Fruit to finish the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "A dialogue that plays after returning with a certain character that provides a new facility type should now play reliably.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Ancient Bones not being placeable into the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the potential for the player to be stuck mesmerized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player being able to die during mesmerization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 4,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Improved the backup save system to not save on the main menu which reduces potential for 'identical' backups.",
+     "Increased maximum backup saves to 12 from 10.",
+     "Updated Bladestone, Vitaglass, Depthane's Heart and Miner's Bane descriptions to reflect their use in lens crafting."
+    ]
+   },
+   "headline": "Increased maximum backup saves to 12 from 10",
+   "keyChanges": [
+    "Objects in the world that are colliding with what you're constructing in Build Mode will now be highlighted. Structures like Habitats will…",
+    "Added the 'Shock Absorbers' Upgrade to the Trade Node which increases the distance you can fall before taking damage by 50%",
+    "Updated Bladestone, Vitaglass, Depthane's Heart and Miner's Bane descriptions to reflect their use in lens crafting"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1831432155571459"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-01T14:01:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.172Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-01T14:01:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.173Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-01T14:01:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.173Z"
+  },
+  {
+   "id": "aethus-270142@1.027",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.027",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-24T14:45:52.000Z",
+   "notes": [
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added a new panel to the Settings menu to enable/disable seasonal events and reset their progress. The Spring Event can now be enabled at any time (once the player has progressed sufficiently in the story) and repeated if desired!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Added a photosensitivity warning to the splash screen of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a rare potential blocker issue with the Epsilon external power breaker button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the 'Drop Items on Death' setting sometimes not correctly applying when starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a dialogue playing in Epsilon Secure Storage when not appropriate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Trudy dialogue playing when she had not yet been reintroduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added extra safeguards to make sure the player isn't teleported to an unreachable point if dead/dying when teleporting or using an elevator, potentially making their dropped items inaccessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added a photosensitivity warning to the splash screen of the game",
+   "keyChanges": [
+    "Fixed the 'Drop Items on Death' setting sometimes not correctly applying when starting a new game",
+    "Fixed a dialogue playing in Epsilon Secure Storage when not appropriate",
+    "Fixed a Trudy dialogue playing when she had not yet been reintroduced"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1830797770236382"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-24T14:45:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.171Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-24T14:45:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.172Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-24T14:45:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.172Z"
+  },
+  {
+   "id": "aethus-270142@1.026",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.026",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-22T10:58:26.000Z",
+   "notes": [
+    {
+     "title": "Version 1.026 - 22/04/26 - 11:55 BST",
+     "items": [
+      {
+       "text": "More building improvements! Storage snapping has been requested for a while, so I'm very pleased to get it to you! Keep the suggestions and feedback coming :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Storage facilities now snap together so you can easily stack and line up your crates and containers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The 'Deposit All' button/keybind on a facility UI no longer deposits items that are present in the Hotbar.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a new Lockbox storage option to the Trade Node.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "'Snap boxes' on constructions have been reworked so they should only ever apply to actually valid snaps, so no more placing items hovering in mid-air around habitat doorways, the crater, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the default keybind for Disable Snapping (Hold) to SHIFT to remove conflict with Rotate Construction.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Adjusted the Customization Station to RAPP level I from II and from 1250 credits to 1000 to make it accessible a bit earlier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed dialogues persisting between save game slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the 'Hide HUD' keybind not being set to (H) by default as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the alternate-snap-point variant of the Cargo Habitat not correctly providing the storage bonus to storage facilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Storage facilities now snap together so you can easily stack and line up your crates and containers!",
+   "keyChanges": [
+    "Added a new Lockbox storage option to the Trade Node",
+    "'Snap boxes' on constructions have been reworked so they should only ever apply to actually valid snaps, so no more placing items hovering…",
+    "Adjusted the Customization Station to RAPP level I from II and from 1250 credits to 1000 to make it accessible a bit earlier"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1830797770230341"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-22T10:58:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.171Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-22T10:58:26.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.171Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-22T10:58:26.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.171Z"
+  },
+  {
+   "id": "aethus-270142@1.022",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.022",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-11T17:01:39.000Z",
+   "notes": [
+    {
+     "title": "Version 1.022 - 11/04/26 - 18:00 GMT",
+     "items": [
+      {
+       "text": "I hope you all had a nice Easter break!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some nice fixes in this one alongside a much-requested new QOL option and a significant balancing-related feature that should help anyone who's feeling a bit 'grindy' in the midgame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I'll be moving to once-a-week patches now going forward! Still some more QOL stuff to come and then it's onto gamepad support and Deck verification!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added Drone Pods to the outlying Lost World facilities, which can deliver resources directly to a new central resource silo outside Facility Epsilon.: This should alleviate feelings of grindiness in the Lost World by allowing you to collect several 'loads' of resources into one place and quickly transfer them to Epsilon, minimizing running backwards and forwards when farming resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Setting - 'Log File Oxygen Drain' - which controls whether Maeve uses oxygen while viewing log files in the world. Turning this off will make for a more laid back experience when exploring.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Re-encoded the video files in the game so that they work without any issue on Proton by default.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the Lambda Welfare Hab door potentially being stuck shut.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player being able to find the first easter egg before they reach the right point in the story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an edge case where the second easter egg was not obtainable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the completion time being cut off the final credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Epsilon's east gate opening when a servomotor was installed even if power was not restored.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an edge case in Omega where the test chamber door could be stuck shut.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 6,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added new Setting - 'Log File Oxygen Drain' - which controls whether Maeve uses oxygen while…",
+   "keyChanges": [
+    "Fixed the Lambda Welfare Hab door potentially being stuck shut",
+    "Fixed player being able to find the first easter egg before they reach the right point in the story",
+    "Fixed an edge case where the second easter egg was not obtainable"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1829528821312515"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-11T17:01:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.169Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-11T17:01:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.169Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-11T17:01:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.169Z"
+  },
+  {
+   "id": "aethus-270142@1.021",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.021",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-31T14:15:23.000Z",
+   "notes": [
+    {
+     "title": "Version 1.021 - 31/03/26 - 15:15 GMT",
+     "items": [
+      {
+       "text": "Final wee set of fixes and improvements before I head off for some downtime!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As mentioned, from tomorrow I'll be travelling to spend some time with family and rest a bit for the first time post-launch - I'll be back to more improvements about halfway through the following week (8th/9th).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Quakemaker-induced earthquakes now happen much more quickly to stop issues where the player leaves the surface before they're triggered and therefore does not get the earthquake effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the Harvest button in the Hydroponics and Aquaculture panels to be 'Harvest All' and harvest all finished slots with one action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed Omicron level transition causing a keycard failsafe behaviour to trigger incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed emergency floor light placeable becoming a standard floor light if moved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed inability to move Data Drives to storage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Quakemaker-induced earthquakes now happen much more quickly to stop issues where the player leaves…",
+   "keyChanges": [
+    "Fixed Omicron level transition causing a keycard failsafe behaviour to trigger incorrectly",
+    "Fixed emergency floor light placeable becoming a standard floor light if moved",
+    "Fixed inability to move Data Drives to storage"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1828441623112327"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-31T14:15:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.168Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-31T14:15:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.168Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-31T14:15:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.168Z"
+  },
+  {
+   "id": "aethus-270142@patch-2026-03-27",
+   "gameId": "aethus-270142",
+   "displayName": "Spring Patch & Event now live!",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-27T16:08:27.000Z",
+   "notes": [
+    {
+     "title": "Hello, Pioneers!",
+     "items": [
+      {
+       "text": "Spring is here, the weather is improving, and we're now three weeks from launch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Spring Fling Event",
+     "items": [
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I wanted to do a little something fun to celebrate the arrival of the spring season (finally!), so I've added a new tiny little questline... a three-task Easter Egg Hunt featuring new voice lines from Roland!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Completing each stage of the task line will unlock new easter egg decorations for your Outpost, and a cute wee basket to keep them in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This event is live now with the new patch and will run until April 27th at 18:00 UTC, so there's a full month to participate if you'd like to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You'll need to have finished Facility Iota to get the first task, which will automatically trigger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note: Once you unlock the decorations, you'll be able to use them on that save game slot in perpetuity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life, Three Weeks On",
+     "items": [
+      {
+       "text": "Here are some of the headline Quality of Life improvements added since launch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Options",
+     "items": [
+      {
+       "text": "New Settings option - 'Drop Items on Death' to allow for disabling dropping items on death. Can be set at any point, and is called out specially at game start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Settings option to auto-open the crafting UI when interacting with a crafting/cooking facility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Settings option to auto-grab items crafted at a crafting/cooking facility when complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Settings option to control scaling of the Compass UI element.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Some Key QOL Improvements",
+     "items": [
+      {
+       "text": "Added a count of how many of an item the player has in storage within their Outpost, in the item's tooltip when hovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Constructions will no longer snap onto others that they are not designed to work with, e.g. Door Seals onto Airlocks, which should improve the clarity of what constructions can be attached to others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a DX12 launch option to Steam when the game is launched, which should provide much higher framerates and better stability for DX12 capable hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a keybind to turn off/on Roland's Chassis Lights upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Coming Soon",
+     "items": [
+      {
+       "text": "Option to disable oxygen drain when reading logs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Option/modifier key to disable snapping when building.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements to the Hydroponic Farming UI to make replanting seeds quicker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These are obviously alongside the hundreds of smaller fixes, improvements, balancing tweaks and other changes I've been doing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is the twentieth patch in the three weeks since launch - I hope you feel like your feedback has been heard, and will continue to be!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I am continuing to add more improvements, and we're still following the roadmap set out in the last update post which you can see below for a reminder!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added three new SPRING FLING tasks and seven new placeable Outpost decorations tied to them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new keybinding (default 'L') to toggle Roland's Chassis Lights, if player has purchased the upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "The velocity required to trigger fall damage has been increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Jump Tethers upgrade now lessens fall damage taken by the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the text of the 'Toggle Critical Items' button in the inventory to change based on the current setting to improve clarity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an extra fall-death trigger to the underside of the bridge outside Rho to stop player being able to hit the ground there and die from fall damage, making their items largely inaccessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The player can now immediately construct AtmoDomes (RadProtect Edition) if they come across them before finding the Buildkit plans.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "items": [
+      {
+       "text": "Set dialogues at the Dams to not play until the player has discovered Kappa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stopped player entering the Drainage Dam until the player has discovered Kappa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed being able to transfer items into locked containers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed fall death triggers not working correctly in the lake around Facility Kappa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential edge case softlock in BURIED MEMORIES.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed item tooltip referencing Energy rather than Stamina when hovering consumables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Airlocks potentially being unremovable due to being linked to their own doorways(!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the potential to have a critical dialogue not trigger immediately when returning to the surface, if other non-critical dialogues were also available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain Outpost ambient SFX becoming too loud over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "A Small Rest",
+     "items": [
+      {
+       "text": "Next week I'll be travelling to spend some time with my family and rest a bit for the first time post-launch - I'll be back to more improvements about halfway through the following week (8th).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I won't be able to respond to posts or discussions while I'm away, but will endeavour to catch up with everything upon my return.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "By the way, as a reminder - if you haven't had a chance yet but are enjoying the game, the biggest thing you can do to help out is to leave a positive review! 💖 Thank you so much!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Speak soon, folks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Alex and Apollo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 7,
+    "balance": 0,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "New Settings option to auto-grab items crafted at a crafting/cooking facility when complete",
+   "keyChanges": [
+    "Added three new SPRING FLING tasks and seven new placeable Outpost decorations tied to them",
+    "The velocity required to trigger fall damage has been increased",
+    "The Jump Tethers upgrade now lessens fall damage taken by the player"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1828441623104966"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-27T16:08:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.167Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-27T16:08:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.167Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-27T16:08:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.167Z"
+  },
+  {
+   "id": "aethus-270142@1.019",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.019",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-24T09:24:33.000Z",
+   "notes": [
+    {
+     "title": "Version 1.019 - 24/03/26 - 09:20 GMT",
+     "items": [
+      {
+       "text": "I'm a bit under the weather so I'm pushing the latest bugfixes and will be back to more significant changes tomorrow for later in the week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Added the ability to move the Cliffside Ramp after placing, in case you misplaced it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added failsafe handling for the drills in CRYSTAL CLEAR.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added failsafe handling for losing the Omicron keycard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the Auto-Open Crafting Window setting opening the crafting window even if the facility was unpowered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a broken crafting window opening if Auto-Open Crafting Window setting was enabled and player switched from interacting with a crafting facility to a non crafting facility, and changed its power state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the ghost of the Cliffside Ramp being scaled 2x larger than normal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stub memory follow-up dialogues not triggering on replays of stub memories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player being immune to mycelial spores if their antigen buff ran out while within an infected area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 5,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Added the ability to move the Cliffside Ramp after placing, in case you misplaced it.",
+     "Added failsafe handling for the drills in CRYSTAL CLEAR.",
+     "Added failsafe handling for losing the Omicron keycard."
+    ]
+   },
+   "headline": "Added the ability to move the Cliffside Ramp after placing, in case you misplaced it",
+   "keyChanges": [
+    "Added failsafe handling for the drills in CRYSTAL CLEAR",
+    "Added failsafe handling for losing the Omicron keycard",
+    "Fixed the ghost of the Cliffside Ramp being scaled 2x larger than normal"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1827626365765213"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T09:24:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.163Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-24T09:24:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.163Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-24T09:24:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.163Z"
+  },
+  {
+   "id": "aethus-270142@1.018",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.018",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-20T16:13:47.000Z",
+   "notes": [
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added a count of how many of an item the player has in storage within their Outpost, in the item's tooltip when hovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new Settings option to auto-open the crafting UI when interacting with a crafting/cooking facility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new Settings option to control scaling of the Compass UI element.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Added failsafe handling for item boxes spawned at world origin to be placed at the level spawn point instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability to transfer zero-weight items to full inventories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Restricted the facility inventory UI to a maximum height and added a scroll bar, so that facilities containing many types of items do not span beyond the height of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the potential for the crafting window to rarely become stuck on screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed potential for player's item box to spawn at world origin if passing out while 'flying'.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the ability to queue up several dialogue replays all at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the possibility of getting the 'Suffocating' status effect stuck active even when in a safe area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one fire SFX not obeying audio slider settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a couple of rocks on the surface incorrectly being tagged as destructible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player ability to hardlock themselves by picking up a placeable object while interacting with the editable name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Herbicide Charge placeable item having the wrong visuals while placing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock issue where player could pass out from Negative Vitality Effects while using the Customization Station or Prospecting Bench.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added a count of how many of an item the player has in storage within their Outpost, in the item's tooltip when hovered.",
+     "Added a new Settings option to auto-open the crafting UI when interacting with a crafting/cooking facility.",
+     "Added a new Settings option to control scaling of the Compass UI element."
+    ]
+   },
+   "headline": "Added the ability to transfer zero-weight items to full inventories",
+   "keyChanges": [
+    "Added failsafe handling for item boxes spawned at world origin to be placed at the level spawn point instead",
+    "Fixed the potential for the crafting window to rarely become stuck on screen",
+    "Fixed potential for player's item box to spawn at world origin if passing out while 'flying'"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1827626365758255"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-20T16:13:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.162Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-20T16:13:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.162Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-20T16:13:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.162Z"
+  },
+  {
+   "id": "aethus-270142@1.017",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.017",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-17T16:45:46.000Z",
+   "notes": [
+    {
+     "title": "Version 1.017 - 17/03/26 - 16:45 GMT",
+     "items": [
+      {
+       "text": "Ok, sorry, I lied... Another patch for you. But it has some good stuff! The next one really should be on Thursday or Friday now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Constructions will no longer snap onto others that they are not designed to work with, e.g. Door Seals onto Airlocks, which should improve the clarity of what constructions can be attached to others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the visual clarity of what part of constructions will snap to snap points.: I'm keen to hear more feedback on snapping!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "The 3D Cursor no longer changes to red when at a distance from the character where things are not interactable, unless specifically hovering an interactable object or a node. This should make the cursor much more readable by keeping it blue most of the time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Clarified description of Platform (S) and (L) to make it clearer that they are built on the ground and not attached to habitats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Adjusted the Matter Folder to be zero weight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "items": [
+      {
+       "text": "Fixed dialogue triggers relating to EXISTENCE IN FLUX potentially playing before they should.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a failsafe for the Module Decoder upgrade dialogue not triggering when the upgrade is unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed refining recipes sometimes appearing disabled but still highlighting relevant resources in inventory and allowing use of Deposite Refinables button/keybind.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the Micro Connector appearing to be the Small Connector when moved after placement in build mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed airlocks potentially being unremovable due to thinking they're linked to things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the potential for habitat-related constructions to become linked to non-habitat-related constructions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Tether Gondola ambient SFX not being affected by volume sliders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Constructions will no longer snap onto others that they are not designed to work with, e.g. Door…",
+   "keyChanges": [
+    "Improved the visual clarity of what part of constructions will snap to snap points.: I'm keen to hear more feedback on snapping!",
+    "Clarified description of Platform (S) and (L) to make it clearer that they are built on the ground and not attached to habitats",
+    "Added a failsafe for the Module Decoder upgrade dialogue not triggering when the upgrade is unlocked"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1826992588604470"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-17T16:45:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.159Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-17T16:45:46.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.159Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-17T16:45:46.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.159Z"
+  },
+  {
+   "id": "aethus-270142@1.016",
+   "gameId": "aethus-270142",
+   "displayName": "Update 1.016",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-16T17:44:51.000Z",
+   "notes": [
+    {
+     "title": "Version 1.016 - 16/03/26 - 17:40 GMT",
+     "items": [
+      {
+       "text": "This is the first of the new-cadence patches! Expect the next one on Wednesday, and then probably another on Friday!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added a DX12 launch option to Steam when the game is launched, which should provide much higher framerates and better stability for DX12 capable hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a new Settings option - 'Drop Items on Death' to allow for disabling dropping items on death. Can be set at any point, and is called out specially at game start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Disabled dropping items on death within Seam X-5 while I investigate issues with finding safe spawn locations for dropped items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a line to the top of the Settings menu clarifying that most settings are saved per-slot rather than globally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Credits visuals/structure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the reliability of scanning objectives/tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the lighting of destructible outcrops, particularly where they meet the terrain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Developer Message will no longer appear again after it's been closed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Added Camberflex to the Depthane Automated Mining Drill's possible products.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "items": [
+      {
+       "text": "Fixed ROAD TO RICHES using an incorrect upgrade name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Added a failsafe for players who don't have a required keycard for proceeding through Kryptos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed 'Must remove linked items before removing' message when attempting to deconstruct an item or habitat which previously had other constructions placed on top of it then moved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed constructions built outside not correctly linking together (e.g. stacked containers).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the potential for the Negative Vitality Effects setting option to reset if player had other difficulty modifers set.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare edge case where the player could lose critical items if using the Unstuck feature while dying or falling out of bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing fall-death trigger between Rho and Sigma.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 7,
+    "balance": 1,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Added a line to the top of the Settings menu clarifying that most settings are saved per-slot rather than globally.",
+     "Updated Credits visuals/structure.",
+     "Improved the reliability of scanning objectives/tasks."
+    ]
+   },
+   "headline": "Improved the reliability of scanning objectives/tasks",
+   "keyChanges": [
+    "Improved the lighting of destructible outcrops, particularly where they meet the terrain",
+    "The Developer Message will no longer appear again after it's been closed",
+    "Added a new Settings option - 'Drop Items on Death' to allow for disabling dropping items on death. Can be set at any point, and is called…"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1826992588602132"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-16T17:44:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.158Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-16T17:44:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.158Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-16T17:44:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.158Z"
+  },
+  {
+   "id": "aethus-270142@15",
+   "gameId": "aethus-270142",
+   "displayName": "Hotfix 15",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-12T17:44:19.000Z",
+   "notes": [
+    {
+     "title": "Hotfix #15 - 12/03/26 - 17:40 GMT",
+     "items": [
+      {
+       "text": "Bit of a smaller one today, the backup save system rework took a fair time, but you will see a much smaller saves folder going forward so I wanted to prioritise this one!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Reworked backup save system. The ten latest backup saves are now correctly kept, and older backup saves are deleted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the description of various foods to clarify their meat-containing status.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All scroll boxes on UIs now correctly consume input at all times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Reduced cost of Electrostatic Field upgrade from 5000 to 2000.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "items": [
+      {
+       "text": "Increased clarity of GREAT GREEN GLOW in relation to Buildkits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Character and physics tweaks to attempt to stop Spire Nodes launching the player into outer space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a non-interactable optional log file in Omicron.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an area where the player could get stuck in the Outer Caverns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cooked Cactus Fruit dialogue tweaked so that it's not strange if played later into the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 2,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Reworked backup save system. The ten latest backup saves are now correctly kept, and older backup saves are deleted.",
+     "Adjusted the description of various foods to clarify their meat-containing status.",
+     "All scroll boxes on UIs now correctly consume input at all times."
+    ]
+   },
+   "headline": "Adjusted the description of various foods to clarify their meat-containing status",
+   "keyChanges": [
+    "All scroll boxes on UIs now correctly consume input at all times",
+    "Reworked backup save system. The ten latest backup saves are now correctly kept, and older backup saves are deleted",
+    "Reduced cost of Electrostatic Field upgrade from 5000 to 2000"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1826992588593355"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-12T17:44:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.156Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-12T17:44:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.156Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-12T17:44:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.156Z"
+  },
+  {
+   "id": "aethus-270142@14",
+   "gameId": "aethus-270142",
+   "displayName": "Hotfix 14",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-11T17:46:42.000Z",
+   "notes": [
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Alt and Tab keys no longer trigger skip cutscene behaviour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed extra debug logging in save game files required to fix earlier issues (now resolved) in order to lower their size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a reference to the prologue skip functionality in the very first prologue tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a reference to requiring a constructed Cargo Bay to have Cargo Drones deliver resources, to the description of Automated Mining Drills and Lasers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a thank-you message for users who have purchased the Supporter's Pack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Fall Death Trigger behaviour to place player's death box at the level spawn location if no correct location can be found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balancing",
+     "items": [
+      {
+       "text": "Very slightly reduced some of the resource costs of the Crater Climber.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Very slightly increased the chance of Meteorite being generated by the Meteorite Automated Drill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the Kaloxite Automated Drill producing Sky Sapphires instead of Pangimonies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Tasks",
+     "items": [
+      {
+       "text": "Fixed the 'Construct a Biology Lab' objective of one of the stages of THE INNER GLOW not ticking off correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Further improvements to stop player jumping into Epsilon Secure Storage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a small typo in a log file in Kappa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the possibility of getting stuck behind a crate in Facility Rho.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ability to disable collisions of the Epsilon Secure Storage door with Mining Explosives and walk through.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the fall death trigger around Kappa not working correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Jaspite Refining not correctly having a chance to spawn Archaeology Geodes when conducted in the Hub Habitat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an incorrect upgrade name reference in UNDER THE TABLE.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a typo in Mycelia Research Log IV.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the inability to sell the Ancient Skeleton.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 10,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added a reference to the prologue skip functionality in the very first prologue tutorial",
+   "keyChanges": [
+    "Added a thank-you message for users who have purchased the Supporter's Pack",
+    "Removed extra debug logging in save game files required to fix earlier issues (now resolved) in order to lower their size",
+    "Added a reference to requiring a constructed Cargo Bay to have Cargo Drones deliver resources, to the description of Automated Mining…"
+   ],
+   "sourceIds": [
+    "steam-2541530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2541530/view/1826992588590704"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-11T17:46:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.155Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-11T17:46:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2541530",
+      "checkedAt": "2026-12-02T16:23:46.155Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-11T17:46:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:46.155Z"
+  }
+ ],
+ "issues": []
+}

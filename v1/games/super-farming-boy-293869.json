@@ -1,0 +1,593 @@
+{
+ "game": {
+  "id": "super-farming-boy-293869",
+  "igdbId": 293869,
+  "name": "Super Farming Boy",
+  "cover": {
+   "imageId": "co8bsv",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8bsv.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2uqb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2uqb.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "super-farming-boy-293869@post-2026-07-28",
+   "gameId": "super-farming-boy-293869",
+   "displayName": "New version of Super Farming Boy!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-07-28T17:57:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "* Bug fixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-659300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/659300/view/1839041357038967"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-28T17:57:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-659300",
+      "checkedAt": "2026-12-02T16:25:21.901Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-28T17:57:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-659300",
+      "checkedAt": "2026-12-02T16:25:21.901Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-28T17:57:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.901Z"
+  },
+  {
+   "id": "super-farming-boy-293869@major-2025-07-17",
+   "gameId": "super-farming-boy-293869",
+   "displayName": "🌾 Super Farming Boy – Massive Update Before Launch! 🌾",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-17T14:09:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Super Farmers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve got a ton of juicy updates coming your way ahead of Super Farming Boy’s Early Access launch on August 12th! 🚜💥",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First of all—thank you SO MUCH to all the beta testers and content creators who’ve been playing the game and sending amazing feedback. You've helped us level up in so many ways!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎁 Secret Codes Galore!",
+     "items": [
+      {
+       "text": "Influencer gift codes are now working!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you're a content creator and signed up for this feature, you’ll be hearing from us very soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🏊 Pool Exit Button",
+     "items": [
+      {
+       "text": "We’ve added an on-screen hint to show how to exit the stamina pool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "📖 Encyclopedia & Shop Cards",
+     "items": [
+      {
+       "text": "Veggie combo hits now display correctly in the Encyclopedia and shop!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All crop cards now state whether they grow once or regrow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎮 Steam Deck Tweaks",
+     "items": [
+      {
+       "text": "Camera is now closer (no more squinting!)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Various Steam Deck-specific improvements",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🌳 Apple Tree Fixes",
+     "items": [
+      {
+       "text": "Apple trees no longer disappear during storms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Apples won’t destroy specialty seeds anymore (e.g., Daylight Seeds)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "🌋 Volcanic Zone Rebalance",
+     "items": [
+      {
+       "text": "More coin rewards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simplified combo pattern for Cauliflower",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Watering Seed pattern also more predictable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🏠 Entering Buildings Bug",
+     "items": [
+      {
+       "text": "Fixed the issue where entering a building would sometimes throw you right back out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "👻 Ghoul Behavior",
+     "items": [
+      {
+       "text": "Ghouls no longer \"wait\" for you when transitioning between areas—no more unfair fainting!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "📚 Encyclopedia \"NEW\" Tag",
+     "items": [
+      {
+       "text": "No more false alarms—the “NEW” tag only appears when something is truly new.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🧾 Korpo Bill Sprites",
+     "items": [
+      {
+       "text": "Shell icons and other assets on bill were incorrect—now fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛰️ Space Gazette Missions",
+     "items": [
+      {
+       "text": "Most missions now yield more reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🏆 Steam Achievements",
+     "items": [
+      {
+       "text": "Steam Achievements are now active and working!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "🌦️ Season Change Improvements",
+     "items": [
+      {
+       "text": "Some crops no longer wither immediately when seasons change",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Withered crops now have a 50% chance to spawn diamonds when picked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🐶 Toto at Night",
+     "items": [
+      {
+       "text": "Toto's nighttime visual glitches are now, finally, resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⭐ Fever Stars Bug",
+     "items": [
+      {
+       "text": "Fever Stars now fly properly to your Fever Gauge—no more getting stuck! (used to happen a lot with apple trees)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "🗣️ NPC Interactions",
+     "items": [
+      {
+       "text": "You can now talk to NPCs by clicking/interacting anywhere on their body, not just their feet. Way smoother!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🌿 Repliplants & Apple Trees",
+     "items": [
+      {
+       "text": "These now correctly survive through season changes, as originally intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔊 Sound Settings",
+     "items": [
+      {
+       "text": "Volume settings are now saved between sessions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tons of sound design improvements by our sound wizard, Toni Leys!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🌟 More Fixes",
+     "items": [
+      {
+       "text": "Special crops no longer get destroyed by falling apples",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missing combo info on inspecting some seeds & Big Crops now displays correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Millions of tiny tweaks to balance and economics!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "🐞 Known Issues",
+     "items": [
+      {
+       "text": "Apples falling directly from the tree don’t damage crop eaters—but bounced ones do",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Occasionally no SkullRocks spawn from overkilling crop eaters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rare collider glitches let you walk anywhere—usually self-corrects quickly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some Specialty Seeds are missing from the Encyclopedia",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few Space Gazette missions are not working or described correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We're hard at work on some BIG new features",
+     "items": [
+      {
+       "text": "🪰 More pests! (FLIES and SPIDERS incoming!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "👹 A Boss Fight!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🌊 New Seasons: Underwater & Timewarp",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🍄 Magic Mushrooms! (Wild effects based on how you eat & combine them—think Binding of Isaac)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "📋 More To-Do Lists to keep you busy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🚀 More missions in The Space Gazette",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🕵️ ...and a bunch of secret stuff!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Thank you for being with us since day one. Your feedback is shaping Super Farming Boy into something truly special, and we can’t wait to keep growing it with you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "💚",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "— The LemonChili Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 7,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0,
+    "topNew": [
+     "No more false alarms—the “NEW” tag only appears when something is truly new.",
+     "Some crops no longer wither immediately when seasons change",
+     "Withered crops now have a 50% chance to spawn diamonds when picked"
+    ]
+   },
+   "headline": "No more false alarms—the “NEW” tag only appears when something is truly new",
+   "keyChanges": [
+    "Some crops no longer wither immediately when seasons change",
+    "Withered crops now have a 50% chance to spawn diamonds when picked",
+    "🪰 More pests! (FLIES and SPIDERS incoming!)"
+   ],
+   "sourceIds": [
+    "steam-659300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/659300/view/1805431065337946"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-17T14:09:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-659300",
+      "checkedAt": "2026-12-02T16:25:21.899Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-17T14:09:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-659300",
+      "checkedAt": "2026-12-02T16:25:21.900Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-17T14:09:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.900Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "7a3329991efe",
+   "text": "Apples falling directly from the tree don’t damage crop eaters—but bounced ones do",
+   "status": "open",
+   "firstReleaseId": "super-farming-boy-293869@major-2025-07-17"
+  },
+  {
+   "id": "d7266798e390",
+   "text": "Occasionally no SkullRocks spawn from overkilling crop eaters",
+   "status": "open",
+   "firstReleaseId": "super-farming-boy-293869@major-2025-07-17"
+  },
+  {
+   "id": "2ad56fd056a1",
+   "text": "Rare collider glitches let you walk anywhere—usually self-corrects quickly",
+   "status": "open",
+   "firstReleaseId": "super-farming-boy-293869@major-2025-07-17"
+  },
+  {
+   "id": "33773a6899fc",
+   "text": "Some Specialty Seeds are missing from the Encyclopedia",
+   "status": "open",
+   "firstReleaseId": "super-farming-boy-293869@major-2025-07-17"
+  },
+  {
+   "id": "f008e1b94d73",
+   "text": "A few Space Gazette missions are not working or described correctly",
+   "status": "open",
+   "firstReleaseId": "super-farming-boy-293869@major-2025-07-17"
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "game": {
+  "id": "rawmen-106056",
+  "igdbId": 106056,
+  "name": "Rawmen",
+  "cover": {
+   "imageId": "co8kqw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8kqw.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1scm",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1scm.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "rawmen-106056@0.5.2.13",
+   "gameId": "rawmen-106056",
+   "displayName": "Patch 0.5.2.13",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2021-04-30T07:24:08.000Z",
+   "notes": [
+    {
+     "title": "Hey hey!",
+     "items": [
+      {
+       "text": "Keeping in mind the inevitable carnage that is going to happen tomorrow during the next playtest, we decided that we should roll out an update with some new stuff and fixes. Here's the list of changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Reworked post-match experience;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added “Victory” and “Defeat” messaging events to end of match;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new post-match MVP animations;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various team balancing adjustments made;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added ball bumpers and bouncers to the Coliseum map;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Speed Boosters to El Pueblito and Coliseum;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the Boba Blaster weapon model and textures;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Boba Ball",
+     "items": [
+      {
+       "text": "Increased the ball size by 2.5x;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the ball gravity 2.5x to prevent indefinite ball airtime with consecutive shots;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed kill scoring and restricted points to goal scores;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added team color tracers to Boba Blaster weapon;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased ball suction around Boba Ball goals;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Twitch integration re-enabled in Private matches;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player spawning tweaked to prevent spawn camping in various team game modes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a hard squad cap to 4 players (woops);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lobby team balancing revisions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See y'all tomorrow!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 5,
+    "balance": 4,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Added “Victory” and “Defeat” messaging events to end of match",
+   "keyChanges": [
+    "Added new post-match MVP animations",
+    "Added ball bumpers and bouncers to the Coliseum map",
+    "Added Speed Boosters to El Pueblito and Coliseum"
+   ],
+   "sourceIds": [
+    "steam-782940"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/782940/view/4074045878075273373"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-04-30T07:24:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-782940",
+      "checkedAt": "2026-12-02T16:25:03.331Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.331Z"
+  },
+  {
+   "id": "rawmen-106056@0.4.3.8",
+   "gameId": "rawmen-106056",
+   "displayName": "Update 0.4.3.8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2020-10-09T18:16:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We pushed some lil fixes/changes to the ol' alpha - take a gander!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed teammate highlights bug that increased visual distance of highlight, and prevents enemy highlights.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed twitch integration from quick-play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a few UI bugs that persisted during game-play",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where consecutive private/quickplay matches wouldn't start if a player left or disconnected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated pots and ladles with new geometry for better soup holding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed teammate highlights bug that increased visual distance of highlight, and prevents enemy…",
+   "keyChanges": [
+    "Fixed an issue where consecutive private/quickplay matches wouldn't start if a player left or disconnected",
+    "Removed twitch integration from quick-play",
+    "Updated pots and ladles with new geometry for better soup holding"
+   ],
+   "sourceIds": [
+    "steam-782940"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/782940/view/3853351107553711216"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2020-10-09T18:16:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-782940",
+      "checkedAt": "2026-12-02T16:25:03.328Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:03.329Z"
+  }
+ ],
+ "issues": []
+}

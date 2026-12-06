@@ -1,0 +1,273 @@
+{
+ "game": {
+  "id": "kitsune-tails-142469",
+  "igdbId": 142469,
+  "name": "Kitsune Tails",
+  "cover": {
+   "imageId": "co8m0x",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8m0x.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arj0i",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arj0i.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "kitsune-tails-142469@1.0.2.0",
+   "gameId": "kitsune-tails-142469",
+   "displayName": "Patch 1.0.2.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-12T11:19:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Add low-flashing version of eel tileset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Haunted Heist minigame should no longer churn through RAM on systems with misbehaving GPU drivers.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Make live Haunted Heist decoy fade into darkness properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix triggerable tutorial textboxes being always visible on repeat visits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moved rolling skulls just before outside section in 2-4 slightly to the right.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Second room in 2-4 no longer requires jump speed to get up the moving block with the apple power up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made the jump to the treasure boxes at the very top of the 2nd room of 4-4 easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed 4-6 so moving platforms are always on the same cycle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Add 5-1 glide tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The groups of three oncoming moving platforms in the 2nd room of 5-3 now consistently activate together.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nerfed the heck out of 5-4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Made the first spikes in 5-6 lower, added an air power up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Platform flanked by tanuki ninjas in 5-7 no longer requires run speed to jump up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6-3 no longer has a slope into lava.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made moving platform at end of 6-3 slightly slower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made 2nd moving platform in the 2nd room of 6-7 slightly slower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix lava at very end of 6-7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 1,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Nerfed the heck out of 5-4",
+   "keyChanges": [
+    "Fix triggerable tutorial textboxes being always visible on repeat visits",
+    "Fix lava at very end of 6-7",
+    "Add low-flashing version of eel tileset"
+   ],
+   "sourceIds": [
+    "steam-1325260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1325260/view/5963414363404766746"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-12T11:19:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1325260",
+      "checkedAt": "2026-12-02T16:24:37.224Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-12T11:19:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1325260",
+      "checkedAt": "2026-12-02T16:24:37.224Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-12T11:19:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:37.224Z"
+  },
+  {
+   "id": "kitsune-tails-142469@1.0.1.0",
+   "gameId": "kitsune-tails-142469",
+   "displayName": "Patch 1.0.1.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-03T13:57:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Analog stick double press bug in menus fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix 5-1 circular platforms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Analog stick double press bug in menus fixed",
+   "sourceIds": [
+    "steam-1325260"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1325260/view/5963413728342545197"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-03T13:57:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-1325260",
+      "checkedAt": "2026-12-02T16:24:37.223Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-03T13:57:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1325260",
+      "checkedAt": "2026-12-02T16:24:37.223Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-03T13:57:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:37.223Z"
+  }
+ ],
+ "issues": []
+}

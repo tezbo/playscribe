@@ -1,0 +1,2647 @@
+{
+ "game": {
+  "id": "mask-of-the-rose-178073",
+  "igdbId": 178073,
+  "name": "Mask of the Rose",
+  "cover": {
+   "imageId": "co415z",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co415z.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1iay",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1iay.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "mask-of-the-rose-178073@patch-2025-10-20",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Unity Security Vulnerability Patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-20T12:13:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows / MacOS)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.7.1065-win, 1.7.147-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "GOG: 1.7.1066-win, 1.7.150-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic: 1.7.1067-win, 1.7.149-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 20/10/2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update addresses a security vulnerability recently found in some versions of Unity. You can read more about it here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note that the Linux version has not been updated, as the lower risk profile does not necessitate remediation.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There are no other fixes or changes. If you encounter any bugs, please let us know by using the in-game reporting tool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Platform: PC (Windows / MacOS)",
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/1813674389066561"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-20T12:13:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.751Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-20T12:13:46.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.751Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-20T12:13:46.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.751Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@patch-2024-01-30",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Daffodil bugfix patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-30T12:34:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows/OSX/Linux)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.6.1031-win, 1.6.135-OSX, 1.6.1034-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.6.1032-win, 1.6.136-OSX, 1.6.1043-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic: 1.6.1033-win, 1.6.137-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 30/01/2024",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tech bug fixes",
+     "items": [
+      {
+       "text": "When running the game through the Steam client achievements pop-ups will be seen at the time they are triggered, rather than when the game is relaunched.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Setting preferences are now saved on closing the pause menu when using gamepads and keyboard controls as well as a mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "When running the game through the Steam client achievements pop-ups will be seen at the time they…",
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5519792046266434608"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-30T12:34:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.750Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-30T12:34:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.750Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-01-30T12:34:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.750Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@major-2024-01-22",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Update: Daffodil",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-22T16:41:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.6.1021-win, 1.6.134-OSX, 1.6.1022-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.6.1023-win, 1.6.132-OSX, 1.6.1024-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic: 1.6.1025-win, 1.6.133-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 22/01/2024",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Platform: Switch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build version: 1.6.0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 26/01/2024",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Narrative bug fixes",
+     "items": [
+      {
+       "text": "Extended Harjit's memory so he can no longer forget something immediately after sharing it with you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Taught Griz to use the correct pronouns for Mr Fires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an option that was misleading about which witness you wished to interrogate on a particular topic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleared up grammatical infelicities from the otherwise very literary self-insert fictions written for Rachel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discouraged Harjit from visiting Ferret's shop twice in one afternoon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Convinced David to stop playing gooseberry during other people's sentimental conversations at the Feast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Revised what it means when the player selects that they dislike a person, so that it now means \"I don't like them\" and also \"I'm not attracted\": an improvement to clarity, if perhaps a disappointment to enemies-to-lovers tropers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented the player from introducing themselves as a census-taker after Pages has already confiscated their badge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Allowed the player to tell Barqujin about Batachikhan's success in a particular quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discouraged Harjit from bolting immediately after the player's confession of feelings, no matter how overwhelmed Harjit might be.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped Horatia from thanking the player for fulfilling her request when she never made such a request in the first place; gratitude can be carried to excess.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Griz from relenting and doing a favour she had already said she wasn't going to do.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleared up a confusion whereby an appointment with Pages about one topic resulted in a scene about something quite different.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved the text written concerning Virginia's history when the player selects certain motives for her.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Deprived Virginia of the mindreading ability to know things about the player that she had never been told.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Expanded the number of conversational gambits available to characters when speaking about themselves at the end of a scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Clarified some text surrounding situations where the player is both Griz' lover and her best friend.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discouraged the murderer glossing over past misdeeds after they have in fact admitted to the murder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed misleading epilogue line about encountering David only occasionally after the feast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed spurious reference to Moss in situations where he should not be familiar to the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed Rachel's ability to guess the player's name without being told.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Archie from reacting to the player's banter about past cities as though the player were expressing deep fear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed situation in which Hogslain Market did not become permanently available to the player when it arguably should do so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected Archie's sense of personal space so that he will no longer stand right in front of Griz at the Feast in certain character groupings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Reginald from teleporting into the player's bedchamber during a personal conversation with Moss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Encouraged Harjit not to engage in displays of excessive affection in the courtyard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped Harjit from growling too many times in a row, no matter how fetching he finds the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Virginia (very) slightly more patient with the player, rather than expecting a certain quest to be performed instantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted farewells on departing from Pages' chambers to avoid certain faux pas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discouraged Griz from asking the player for the same favour twice in one afternoon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted order of events around providing Archie with certain supplies, in order to make it less likely that the player might accidentally waste a visit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented the interface from speaking of a lover as though they were only a friend in circumstances where the romantic relationship has reached its full development but some friendly conversation scenes remain to explore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected missing information about what has happened to the player's badge when it has been taken away by someone other than Mr Pages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Archie from initiating a second seduction immediately after the first, though it pained us to correct this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed case where the term PlayerStandin could appear in the codex; there was nothing to see here, no, definitely not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented David reiterating some dialogue in response to certain love scene patterns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected inaccurate reference to the player not having been to Parliament when in fact they have.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Griz from insensitively asking why the player hasn't been to work lately after Mr Pages has fired them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Phoebe from popping up in the midst of a scene between David and Rachel when she had no good reason to be there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Phoebe drop the topic of the player's family if she has already asked once and been given no answer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made it possible to interview Ivy for the census when Phoebe is also present at the market as a possible census-filler.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected repetition of intervening text when changing the subject from Milton to Virginia while taking the census with them both.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Mr Pages from referring to relationship interference when none has really been clearly called out by the text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved codex instructions for a certain quest involving Harjit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made it possible to confirm Ivy's intent to assist at the trial in advance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Harjit from interjecting into a private greeting with Archie merely to share his opinion of the news.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Once unlocked the synagogue will always be available on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many typos and grammatical errors have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tech bug fixes",
+     "items": [
+      {
+       "text": "Sigils are now unlocked correctly when playing offline on Epic builds, allowing players to access additional backgrounds after completing the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When loading the game, cloud syncing will no longer stop sigil data from registering and prevent players accessing additional backgrounds during character creation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The intermittent crash experienced when closing the game on Epic has been resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The question mark icons on the stroycrafting interface will no longer obscure the token text when text size is set to the largest setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The suited and booted achievement will now unlock when acquiring hats and torso items from NPCs as well as from shops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 53,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Extended Harjit's memory so he can no longer forget something immediately after sharing it with you",
+   "keyChanges": [
+    "Taught Griz to use the correct pronouns for Mr Fires",
+    "Allowed the player to tell Barqujin about Batachikhan's success in a particular quest",
+    "Prevented Griz from relenting and doing a favour she had already said she wasn't going to do"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5510784213113012631"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-22T16:41:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.749Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-22T16:41:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.749Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-01-22T16:41:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.749Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@hotfix-2023-11-08",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Laburnum hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-08T17:21:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows/OSX/Linux)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.5.940-win, 1.5.124-OSX, 1.5.941-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.5.942-win, 1.5.125-OSX, 1.5.943-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Release Date: 08/11/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ink commands will no longer be seen in dialogue when Phoebe's Storycrafting token is unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Ink commands will no longer be seen in dialogue when Phoebe's Storycrafting token is unlocked",
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5302486387995069237"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-08T17:21:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.747Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-08T17:21:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.747Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-11-08T17:21:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.747Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@major-2023-11-08",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Laburnum update: Murdercrafting!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-08T13:14:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Welcome to Laburnum, also known as the wholesome-sounding murdercrafting update. (To see the changes you’ll need to start a new save game, so please don’t worry if you’re continuing a save and don’t see anything different.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our overall aim with this update is to reduce the cognitive overhead involved in crafting murder-related stories. We’re making changes to help clarify what murderboard choices actually matter, and you should feel like you have more understanding of and agency over the trial itself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've made the initial Ministerial Exposé assignment that Archie gives you after the tutorial more linear. The idea is that it guides you, step by step, through the process of first forming a question (a hypothesis) on the board and how this opens up new options to explore on the map, which lets you unlock new tokens before being able to form solutions (a theory) which can be handed in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve made the murderboard smaller (every slot on it now potentially really affects the trial outcome). This will only impact murder-related stories; stories about rats, revolution, romance, etc will have the same number of slots as they currently have.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also made both the generated text and Harjit's response much clearer about what you've generated, whether it's a hypothesis or a final theory, and what it's likely to achieve.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harjit will now expressly warn you if you've formed an \"incorrect\" murder theory, something that's plausible but hard to prove, and which will therefore mean the trial is likely to go sideways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You now can't invent explanations that are too fundamentally incoherent (like that Griz took the candles in to David, because everyone knows she didn't).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It'll be harder to get into a bad situation in the trial unless you do it on purpose, but also easier to get out of said situation using One Weird Trick (can’t wait for you to discover this one, hahahah).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope this makes the whole experience simpler, the categories of murderboard outcome easier to understand, and the generated text more consistently satisfying (because it's less likely to be full-on bonkers).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Laburnum also introduces more autosave points, and all the bugfixes we can squeeze in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy. Barring any hotfixes, this is the last Mask of the Rose update you’ll get from us until the new year! So until then, perhaps you’d like to join us in Fallen London, where the Christmas festivities will begin with our advent calendar on the 1st of December.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Laburnum also introduces more autosave points, and all the bugfixes we can squeeze in",
+   "keyChanges": [
+    "Harjit will now expressly warn you if you've formed an \"incorrect\" murder theory, something that's plausible but hard to prove, and which…",
+    "You now can't invent explanations that are too fundamentally incoherent (like that Griz took the candles in to David, because everyone…",
+    "It'll be harder to get into a bad situation in the trial unless you do it on purpose, but also easier to get out of said situation using…"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5302486387994442423"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-08T13:14:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.746Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-08T13:14:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.746Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-11-08T13:14:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.747Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@major-2023-11-07",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Update: Laburnum",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-07T20:02:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows/OSX/Linux)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.5.933-win, 1.5.121-OSX, 1.5.934-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.5.935-win, 1.5.122-OSX, 1.5.936-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Release Date: 07/11/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Epic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build versions: TBC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: To follow ASAP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Platform: Switch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build version: 1.5.0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 15/11/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Clear UI signalling for forming hypotheses (questions) and theories (solutions).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The initial Ministerial Exposé that Archie gives you is more linear to act as an extended tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve made the Mystery Solutions murderboard smaller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve made both the generated text and Harjit's response much clearer about the hypothesis or final theory, and what it's likely to achieve.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve added more save points (including immediately after character creation and each evening before supper)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new game intro message can now be dismissed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Narrative bug fixes",
+     "items": [
+      {
+       "text": "Ivy's name will not be revealed before she has introduced herself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’ve prevented David from making an appearance when visiting Rachel to discuss motives for murder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The option to visit the thing in the basement will no longer lock out after performing the Hallowmas ritual with Horatia.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It will no longer be snowing when recalling the past.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Misalliance novel plots can now be handed into Rachel if the heroine is a non-Neath character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Milton will no longer mention potential murder methods that the player has not yet discovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The academic gown is now removed immediately if caught stealing a forbidden text from the Masters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ferret will no longer mention the use of firearms as a form of pest control after they have befriended Algernon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We've fixed a rare circumstance where you could solve the murder during Confessions, skipping the season of Yule entirely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You will no longer lie to Ferret about having met the Rat Prophet-King if you have not done so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rat Hagiographies are now removed from the Storycrafting interface once they've been handed in to Theo or Ferret.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The correct murder method is now referred to in the generated text at all times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "References to eating mushrooms have been removed during supper scenes when you are eating suspicious fish stews.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All tokens for the Haunted novel plot can now be unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Batachikhan's name now appears correctly in the journal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "During Hallowmas the fox mask is now correctly linked to desire rather than fear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Griz will now refer to Theo by name if you are acquainted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Griz will no longer ask you to take her to Parliament after you've already shown her the way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Horatia will no longer mention Moss at the Feast if you turned him away from Chapman's.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When talking to Horatia during supper the player will no longer mention tentacles in the basement if they have not yet discovered them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moss will no longer be confused as to whether or not he has met May.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ivy will now refer correctly to the people you have implicated as a culprit when interviewing her about the murder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "After confessing to a crime, inhabitants of the Neath will no longer supply you with clues to implicate other people.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You will no longer respond bluntly to Ferret when you have chosen to be polite to them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Milton no longer confuses Rachel and Phoebe when interviewing him about possible murder methods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We've tweaked the sub-goals for the 'higher power' quest to make it clear when you are able to speak to Virginia about the debt she owes you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When kissing Ferret you will no longer hear cheering rats before it has been revealed that they now have the power of speech.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When speaking to Milton, soul acquisition will no longer presented as a mystery if the player has already learned about it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ferret's dialogue at the Feast has been fixed to correctly reference their baptism.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dialogue will no longer be repeated when saying goodbye to Mr Pages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As always, a few more typos have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tech bug fixes",
+     "items": [
+      {
+       "text": "The pause menu can once again be accessed on the character creation summary screen via the HUD.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All sound effects can now be muted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPC expressions once again change on the Storycrafting interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The placement of the mouse cursor will no longer interfere with keyboard controls on the summary screen of character creation.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "It is once again possible to navigate the wardrobe with a gamepad or Joy-Con following the removal of the academic gown when stealing a forbidden text from the Masters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 35,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Ivy's name will not be revealed before she has introduced herself",
+   "keyChanges": [
+    "It will no longer be snowing when recalling the past",
+    "Misalliance novel plots can now be handed into Rachel if the heroine is a non-Neath character",
+    "Milton will no longer mention potential murder methods that the player has not yet discovered"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5288974951225787376"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-07T20:02:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.745Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-07T20:02:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.745Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-11-07T20:02:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.745Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@major-2023-10-19",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Laburnum Update Beta",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-10-19T09:56:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hope you had a lovely summer. We're back with a preview of the next Mask of the Rose update, just for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Laburnum is going to focus on the Storycrafting element of Mask of the Rose. It will also introduce more autosave points, and all the bugfixes we can squeeze in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our overall aim with this update is to reduce the cognitive overhead involved in crafting murder-related stories. We’re making changes to help clarify what murderboard choices actually matter, and you should feel like you have more understanding of and agency over the trial itself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've made the initial Ministerial Exposé assignment that Archie gives you after the tutorial more linear. The idea is that it guides you, step by step, through the process of first forming a question (a hypothesis) on the board and how this opens up new options to explore on the map, which lets you unlock new tokens before being able to form solutions (a theory) which can be handed in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve made the murderboard smaller (every slot on it now potentially really affects the trial outcome). This will only impact murder-related stories; stories about rats, revolution, romance, etc will have the same number of slots as they currently have.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also made both the generated text and Harjit's response much clearer about what you've generated, whether it's a hypothesis or a final theory, and what it's likely to achieve.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harjit will now expressly warn you if you've formed an \"incorrect\" murder theory, something that's plausible but hard to prove, and which will therefore mean the trial is likely to go sideways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You now can't invent explanations that are too fundamentally incoherent (like that Griz took the candles in to David, because everyone knows she didn't).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It'll be harder to get into a bad situation in the trial unless you do it on purpose, but also easier to get out of said situation using One Weird Trick (can’t wait for you to discover this one, hahahah).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope this makes the whole experience simpler, the categories of murderboard outcome easier to understand, and the generated text more consistently satisfying (because it's less likely to be full-on bonkers).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Opting in to the Laburnum beta",
+     "items": [
+      {
+       "text": "If you'd be kind enough to opt in to the Laburnum beta and send us your thoughts, we'd be so grateful. We'll be taking feedback until the end of October.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Instructions for accessing the beta",
+     "items": [
+      {
+       "text": "From Steam, install Mask of the Rose and open the menu on Mask of the Rose from your games library.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select “Properties”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select “Betas”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enter the access code “DarkdropCoffee” under “Private Betas”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From Beta Participation, select “laburnum_beta” from the drop down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s it - Steam will automatically update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Beta test is only accessible on Steam, but the patch will be available on all platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For avoidance of doubt, the build numbers you're looking for are as follows:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Windows 1.4.903",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Linux 1.4.904",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "OSX 1.4.119",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Starting a New Save",
+     "items": [
+      {
+       "text": "While existing save files will work with this patch, we’d like to request that you start a new save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "How to send feedback",
+     "items": [
+      {
+       "text": "Please use the in-game bug reporter to submit all feedback. Select the category that closest matches your feedback. Normally this would just be used for bugs, but please use this method for everything to do with the beta.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What feedback are we looking for?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are two elements of Storycrafting that we'd like your thoughts on:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The “Ministerial Exposés” assignment from Archie has been streamlined. We’re interested in learning if this is a clearer and more comprehensible way of introducing the storycrafting mechanic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do you feel like you understand what to do and where to go next?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do you feel concepts like the difference between hypotheticals (questions) and conclusions (solutions) are clear?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The “Mystery Solutions” (murder case) assignment that Harjit gives you has been simplified.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Is it easier to form questions and theories?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do you feel like you know what to do and where to go for answers?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Do you feel able to form solutions and present them to Harjit?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And we'd like to hear about any bugs, of course.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "How long should you play?",
+     "items": [
+      {
+       "text": "Any amount of time is appreciated, but to test the major changes introduced here, we ask you to play up to Yule and experiment with the revised “Mystery Solutions” storycrafting assignment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Saving",
+     "items": [
+      {
+       "text": "If you’ve already got three saves in progress already, we suggest you rename one of the existing save files temporarily, and start a new save file. You can then delete the new save file when you are done, and set the name of the save you wished to retain back to the previous name. Where to find your saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New saves created in the beta branch will not be backwards compatible - if you switch to the standard branch they will not work. They will carry forward, however, and be compatible with the release version of the patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Note: The final version of this patch will increase the frequency of autosaving, but this is not in the beta version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 36,
+    "ps5": 0
+   },
+   "headline": "While existing save files will work with this patch, we’d like to request that you start a new save",
+   "keyChanges": [
+    "New saves created in the beta branch will not be backwards compatible - if you switch to the standard branch they will not work. They will…",
+    "Enter the access code “DarkdropCoffee” under “Private Betas”",
+    "The Beta test is only accessible on Steam, but the patch will be available on all platforms"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5218041989042455809"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-10-19T09:56:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.743Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.744Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@major-2023-07-31",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Update: Foxglove",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-07-31T13:45:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows/OSX/Linux)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.4.832-win, 1.4.113-OSX, 1.4.833-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.4.834-win, 1.4.111-OSX, 1.4.835-linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic: 1.4.835-win, 1.4.112-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 31/07/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Platform: Switch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build version: 1.4.0",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 31/07/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Narrative bug fixes",
+     "items": [
+      {
+       "text": "Increased Rachel's repertoire so that she no longer runs out of things to say on being seduced more than twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Formerly, the whole world could screech to a halt when the player asked Griz certain pointed questions about her relationship with Rachel Landau. Now her discomfiture takes a less dramatic form.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Clarified a conversation with Batachikhan to make more evident that the player is suggesting they look for Barqujin instead of going directly to Mr Pages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Ferret from holding grudges: previously they could become uncooperative in circumstances where they asked the player's help with a baptismal matter; the player refused; and the player later chose to take up the task after all.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Calmed Ferret's fear of spiders so that they will no longer drag the conversation back to that subject rather than letting the player get on with the business of their visit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gave Mr Pages the moral courage to meet the player at the Feast even after it has done something quite regrettable to London. Previously unseen emotional confrontations may ensue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Harjit more observant in his constabulary duties, such that if one visits him with books to hand over in evidence, he will now receive them from the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Harjit more receptive to certain trial arrangements involving the intervention of May; previously it was possible for him to refuse to cooperate under seemingly arbitrary circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Eliminated a temporal distortion whereby a particular visit to Rachel would consume a full day rather than only the morning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Further diminished David's precognitive abilities by preventing him from talking about culprits in his murder before he has died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected a misunderstanding of Phoebe's, whereby she could misinterpret what the player said about commitment levels in their relationship.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed Rachel's arbitrary distaste for storylines about characters becoming infamous; it is no longer impossible to turn such stories in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disallowed the player from asking Theophilus the same trial-related favour more than once: he will remember his commitments, even without nagging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved the behaviour of the storycrafting board in several contexts where a story is generated about the player character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected David's deja vu so that he no longer treats his first seductive encounter with the player as though it were his second.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Taught Griz not to narrate her own actions in the third person, as it puts people off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made an option to kiss Reginald respect the player's preferences about romantic involvement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stopped Ferret from recommending rodent-based cuisine once they are on speaking terms with rats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discouraged Griz from acts of ventriloquism whereby she spoke at the supper table despite not being visibly present.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made the player's memory more accurate about the number of encounters they have had with Milton.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discouraged Rachel Landau from referring to certain persons as murderers as a point in the story where no one has even died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made Ivy finish her thought in a context where she previously broke off mid-sentence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected several instances in which the code sigils that control the working of the universe inadvertently became visible to the mortal eye.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Taught the player not to feign misunderstanding at inappropriate moments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Phoebe from acquiring false traumatic memories, as in one case she could refer to a very bad experience that had not befallen her in this timeline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented the player from asking May the same question twice, so he will not be put to the trouble of repeating himself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cured case of mistaken identity whereby option text could refer to Ivy as \"Rachel\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Revoked David's precognition so that he can no longer refer to his own death before it happens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved David's understanding of graveyard etiquette so that he will no longer pay calls on Horatia whilst deceased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced Harjit's expressions of grief so that he now only shows the player a certain photograph once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Repaired the storycrafting board so that crafted novels are no longer so prone to confusing the protagonist and side character when generating stories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many typos and grammatical errors have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tech bug fixes",
+     "items": [
+      {
+       "text": "Addressed an issue such that holding the ESC key too long could open and then rapidly close the pause menu again on some systems, making it difficult to operate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a crack in the player's wardrobe through which falling snow could occasionally be seen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Icons on the journal's status page are now aligned correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Go Back button on the setting menu no longer appears greyed out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Inputs on the bug reporter should no longer affect interfaces open underneath it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Switch specific bug fixes",
+     "items": [
+      {
+       "text": "The game will no longer crash when spamming the X button as the Storycrafting tutorial closes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game will no longer crash when spamming X as the character background interface loads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 39,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Taught Griz not to narrate her own actions in the third person, as it puts people off",
+   "keyChanges": [
+    "Made an option to kiss Reginald respect the player's preferences about romantic involvement",
+    "Stopped Ferret from recommending rodent-based cuisine once they are on speaking terms with rats",
+    "Made the player's memory more accurate about the number of encounters they have had with Milton"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5124584686260734205"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-31T13:45:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.740Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-07-31T13:45:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.742Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-07-31T13:45:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.740Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@patch-2023-06-21",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Constance bugfix patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-21T14:56:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows/OSX/Linux)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.3.762-win, 1.3.105-OSX, 1.3.763-Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.3.764-win, 1.3.106-OSX, 1.3.765-Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic 1.3.766-win, 1.3.107-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 21/06/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Narrative bug fixes",
+     "items": [
+      {
+       "text": "Improved Ferret's haggling skills when bargaining down a high price on medicinal goods.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented Mr Pages from becoming completely speechless on receiving an overwhelming number of romantic declarations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected a case where in rare circumstances it could become impossible to ask Harjit for guidance to Parliament.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected a situation where Harjit could be ignorant of cooperation from a man in a bright-buttoned coat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Several typos and grammatical issues have been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tech bug fixes",
+     "items": [
+      {
+       "text": "The HUD is now present on screen when recalling the Fall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spam clicking the Journal icon on the HUD will no longer cause:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "the dialogue to freeze",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "choices to become unselectable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "the map icons to disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "an inability to close the destination choice interface on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "a perpetual loading icon on the attic hub interface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "The HUD is now present on screen when recalling the Fall",
+   "keyChanges": [
+    "the dialogue to freeze",
+    "choices to become unselectable",
+    "an inability to close the destination choice interface on the map"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5124581515251355598"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-21T14:56:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.739Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-21T14:56:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.739Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-06-21T14:56:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.739Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@hotfix-2023-06-15",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Constance hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-15T16:43:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Platform: PC (Windows/OSX/Linux/",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Build Versions",
+     "items": [
+      {
+       "text": "Steam: 1.3.741-win, 1.3.98-OSX, 1.3.742-Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "GOG: 1.3.743-win, 1.3.99-OSX, 1.3.744-Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic: 1.3.745-win, Epic 1.3.100-OSX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Release Date: 15/06/2023",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tokens now unlock correctly when skipping Archie’s Storycrafting tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Epic: 1.3.745-win, Epic 1.3.100-OSX",
+   "keyChanges": [
+    "Tokens now unlock correctly when skipping Archie’s Storycrafting tutorial"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5896948309839961097"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-15T16:43:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.738Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-15T16:43:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.738Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-06-15T16:43:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:43.738Z"
+  },
+  {
+   "id": "mask-of-the-rose-178073@major-2023-06-15",
+   "gameId": "mask-of-the-rose-178073",
+   "displayName": "Constance update: patch notes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-15T13:40:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First of all, thank you to everyone who has picked up Mask of the Rose. We had a bit of a rough start, with a lot of feedback about the difficulty of adequately completing goals in the time available in particular, but we’re hopeful that we can make some changes that will improve the play experience significantly for you straight away, and follow those up with some that will require a bit more time to get right.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We really appreciate the show of faith in your comments and reviews, and hope with a little time we can bring Mask of the Rose to a delightful state for your enjoyment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What’s new?",
+     "items": [
+      {
+       "text": "Extended Seasons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In the Constance update, the seasons of Confessions and Yule are both twice as long: fourteen days instead of seven. This is in response to hearing that you felt that you couldn’t get your teeth into enough of the stories in the game. We’ve now let you loose, as it were, and look forward to hearing about everything you get up to with your newfound freedom!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hand in hand with this, there are pacing changes to the opening of the game which will help new players focus on the elements that it’s essential to take on board before proceeding with the second act: census taking and storycrafting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lastly, as you now have more time, you will no longer be invited to dismiss what you might call ‘economy quests’ at the end of the season of Confessions (for example, closing yourself off to census taking, which is one of the income sources that you might want to keep hold of).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We don't expect the update to cause any mischief with your save games, but you might want to consider starting a fresh run to best enjoy the longer play time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Detective Signposting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We have also had much heart-rending feedback around being unable to save Archie, so we’re making some tweaks to Investigation:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Talking to characters about murder theories which include unknown elements is useful for progressing your investigation, but we’ve heard people were finding it counterintuitive. Now, during the storycrafting tutorial, Archie will ask you to demonstrate using unknowns in your stories in order to highlight that it’s the right thing to try.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "After Archie’s arrest, it is now much clearer that there are multiple ways to save him, and that some are more challenging to achieve than others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All characters will now be up for helping you with the investigation as a matter of course, but with slightly different dialogue about why.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can also now take your murder theories to Harjit as a free action, and he’ll remind you to try using unknowns if relevant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Full patch notes are also available, though there isn’t too much more to add; by necessity most of this week has been focused on the above and less on bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Forthcoming Patch Possibilities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’d like to see how you get to grips with the longer playtime before making more adjustments, but these are some of the things that we’ve heard this week which we’re thinking about.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’re hearing that initial flirtations are happening too early, and you’re being asked to form an impression about someone romantically before you know them well enough. We’d like to address this in tandem with potential changes to how much you can change your wardrobe/presentation to give the impression you want in a scene. Now there’s less time pressure on going shopping for outfit items, you might be able to put yourself across in more precise ways from the get go, and we want to see how all of that interacts before we decide whether to make changes to any of it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The last piece of significant feedback we’ve had has been around saving. At the moment the game autosaves whenever you return to your attic activities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "People feel the first autosave is too late in the game; we’ll look into this!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There are some points in the game where it goes some while without an autosave; we will investigate where we can add a natural break to include additional saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "However, we aren't likely to introduce manual saving at this juncture. This is because we need to maintain some amount of predictability of save files to ensure that the updates we release are compatible with playthroughs in progress. Perhaps in the future, when other substantive changes that would risk save compatibility are complete, we may be able to consider this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A note on fast forwarding and replays",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Some players have asked if there could be a \"skip scene\" option, or if the fast forward mode could automatically stop when you get to text you have read before in another playthrough. Unfortunately, this isn't really possible for Mask of the Rose. The way Mask generates text is a bit too complex for this to work; rather than set speeches, it uses a combination of pre-written lines and lines that are generated programmatically from written components. Many lines will appear in different orders, or only trigger if your current character has a certain background, costume, personality type, knowledge in the game, relationship with NPCs and so-on. Aside from the technical complexity of achieving this, it wouldn't be a great play experience; imagine the fast forward stopping every couple of lines because you'd never encountered a particular aside or reflection in that conversation before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’re cognisant that, once your pacing concerns are addressed, other new reflections will bubble up as you experience the game in a new light! So all of the roadmap plans above are subject to influence from incoming feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You’ve been fantastically honest and supportive thus far and I hope that you’ll continue to send in your thoughts and bug reports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This Friday at 8pm BST (UTC +1) we’ll be live streaming the new update! Perhaps to coincide with something else very exciting that’s also happening on Friday, who knows. I hope to see you there!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 24,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "People feel the first autosave is too late in the game; we’ll look into this!",
+   "keyChanges": [
+    "A note on fast forwarding and replays",
+    "After Archie’s arrest, it is now much clearer that there are multiple ways to save him, and that some are more challenging to achieve than…",
+    "All characters will now be up for helping you with the investigation as a matter of course, but with slightly different dialogue about why"
+   ],
+   "sourceIds": [
+    "steam-1769980"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1769980/view/5896948309839499637"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-15T13:40:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.735Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-15T13:40:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1769980",
+      "checkedAt": "2026-12-02T16:24:43.737Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-06-15T13:40:44.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:24:43.736Z"
+  }
+ ],
+ "issues": []
+}

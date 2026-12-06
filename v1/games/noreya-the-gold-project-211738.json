@@ -1,0 +1,5729 @@
+{
+ "game": {
+  "id": "noreya-the-gold-project-211738",
+  "igdbId": 211738,
+  "name": "Noreya: The Gold Project",
+  "cover": {
+   "imageId": "co6x2z",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6x2z.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1rlm",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1rlm.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "noreya-the-gold-project-211738@1.3.41",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Update 1.3.41",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-26T13:21:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I wanted to let all players know that due to the last patch (1.3.38) which fix quite a few things, there are also some downgrades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is because I work on the console port and the code is heavily changed to improve and fix some technical stuff that is not compatible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So the last 3 days I worked on finding those minor difference and making them works as expected again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Chinese and Japanese support improved",
+     "items": [
+      {
+       "text": "In the process of fixing this code, I rechecked the languages font support and discovered that a piece of code we've made was not used !",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So I worked on it and make it works. Now Chinese and Japanese should be properly displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note that there are still some translation mistakes and this is because most of the translation is done by AI. If you want to help translating the game, the zip files are available on the Discord !",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Next patches and bugs",
+     "items": [
+      {
+       "text": "There is still one bug with the Worm chase when you die your life bar is not correctly setup, but changing room fix it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I'm working on it !",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Don't be surprised if, in the coming days/weeks, I do a lot of small updates like this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I want the code of the game to be the same accross all platforms, and while working on the console ports and making the game better, I also upgrade the Steam/GOG versions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "I'm working on it !",
+   "keyChanges": [
+    "Don't be surprised if, in the coming days/weeks, I do a lot of small updates like this",
+    "There is still one bug with the Worm chase when you die your life bar is not correctly setup, but changing room fix it",
+    "I want the code of the game to be the same accross all platforms, and while working on the console ports and making the game better, I also…"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/1786573930846968"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-26T13:21:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.231Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-26T13:21:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.231Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-26T13:21:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.231Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.3.37",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 1.3.37",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-17T09:41:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s been a while since I’ve written anything, either here or on Kickstarter, and I apologize for that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The last few months have been a mental hell, and it’s been very difficult not to fall into depression. I owe you an explanation before getting into this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The studio is almost dead; I am now officially “alone.” The legal battles are finally over (at last), and I’ll talk about them when I have the courage. Slowly, I’m climbing back up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Regarding the studio and “upcoming games,” none of our public-fund requests have succeeded, and Noreya’s sales are not doing great, which doesn’t help.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The few remaining members of the studio have now left, leaving me alone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fortunately, Lune (pixel artist/animations) and Sarys (audio/music) are still working with me on our next games under a different type of contract. The important thing is that we will continue making things together, on a smaller scale!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, I never introduced him, even though he’s been active on the forums for a while. You might come across Thelvaën, who is my partner in my other company and has helped a lot with the Linux/Steamdeck version. He’s also working with me on the console port (an article is coming!). There’s also Zeksa, my other partner, who is working on UpRunner and occasionally helps me with specific points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, as you can tell, it’s a challenging period, and it doesn’t make creating new patches or finishing Kickstarter rewards any easier. But as I’ve promised many times, no one will be forgotten!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s it for the “studio updates”; now you know the essentials. Let’s move on to the fun part of this post!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Sausage Hunt",
+     "items": [
+      {
+       "text": "I’ve wanted to release a patch to fix some lingering bugs for a while.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While working on that, one morning during a discussion with Lune, we came up with a funny idea (and we both needed a laugh): to create a small Christmas event featuring our favorite pet: the saussage (our nickname for the “Dark Frogs”).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here’s the result, with this incredible video she made last week (it took her three hours, even though it doesn’t seem like it!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Noreya now has its first “event” achievement, which will be active throughout December and January: The Saussig Hunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objective: kill 100 Frogs wearing Christmas hats!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you enjoy this event, we’ll consider adding more in the future ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A New Performance Boost for the Game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is what I love about programming—there are always more improvements to be made, even when you think you’ve reached the end!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This time, I found two optimizations for the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first one involved not loading certain types of data (that was never visible) into the graphics card… A simple solution that no one had noticed until now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The second improvement is a bit trickier to explain, but essentially, I managed to “cheat” graphically to reduce the number of instances generated for the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The impact is unnoticeable in smaller rooms, but in the larger ones, I’ve managed to save between 300 and 500 instances (an instance is a kind of object duplicated in memory) per room!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s no small thing ^-^ (and the console port will appreciate it).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s hard to explain and simplify with just a few images, but at least you know that I’ve optimized performance again. I hope players with modest machines will benefit from it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Sharing this image again because it makes me laugh)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s it for the updates! I wish you all happy holidays—take care of yourselves; it’s important!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The article about the console port will be published in early 2025 to kick off the new year on a positive note!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now, let’s move on to the patch notes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 1.3.37",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Add",
+     "items": [
+      {
+       "text": "christmas saussig",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improve general performances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improve a bit performance in big rooms (b2_05, b2_23_1/2, giant worm)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "remove “G” key which open a menu but is not configurable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "fix room b_3_16_L bad configuration in the wave, error that block the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "if the boss die at the same time than you, you survive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "rework the exit for giant worm so player cannot skip the loot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "some monsters spawn in walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 37,
+    "ps5": 0
+   },
+   "headline": "fix room b_3_16_L bad configuration in the wave, error that block the game",
+   "keyChanges": [
+    "The few remaining members of the studio have now left, leaving me alone",
+    "I’ve wanted to release a patch to fix some lingering bugs for a while",
+    "Objective: kill 100 Frogs wearing Christmas hats!"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/1785774543681964"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-17T09:41:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.229Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-17T09:41:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.230Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-17T09:41:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.230Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.3.33",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 1.3.33",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-26T16:20:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we have a new patch that fixes the final bugs and adds a few small improvements. This is part of the ongoing work to port the game to consoles and my desire to have a game with as few bugs as possible!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this patch, we've mostly fixed things that weren't working properly or were a bit confusing. For example, the steles displayed on the world map are now lit when known, and greyed out when unknown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Another important point is the Steam achievements—there were 3 achievements that could remain stuck: max life, max attack, and all steles.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Thanks to a player who was stuck with these achievements, I was able to conduct some tests and use a bit of \"brute force\" coding, which should now allow these achievements to be unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you still have trouble unlocking them, feel free to open a ticket on the forum or discuss it with us on Discord, and I’ll explain the procedure to fix the problem.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Important: If you hadn’t unlocked the “teleportation” spell but were still able to use it, that was due to a bug. It’s now fixed, and you will need to unlock the spell in order to teleport from one statue to another.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "items": [
+      {
+       "text": "input binding screen for the keyboard was showing Inputs button",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "fix achievement steles (memorials) count",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix skeleton hands grabbing side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix items misplaced on map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix steles (memorials) not displayed correctly on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix some holes/mistakes in the worldmap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix OOB in b1_08 now linking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix falling pots in b2_05: -fix possible soft lock if no dash when going to b1_24",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix some achievements cannot be obtained (or can be stuck) => max-attack / max-health",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix typo french",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix missing ceil in b3_08_L",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix teleport statue bug (can teleport without the skill)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix ghost fusion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix boss 6 errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix b2_20 giant worm chase does not trigger sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix swordmaster skill with ghost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix save completion percent is not working correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix hemenis was taking double damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 17,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "fix achievement steles (memorials) count",
+   "keyChanges": [
+    "fix skeleton hands grabbing side",
+    "fix items misplaced on map",
+    "fix steles (memorials) not displayed correctly on the map"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/6339469370182477719"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-26T16:20:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.223Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-26T16:20:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.224Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-26T16:20:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.224Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.3.2",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 1.3.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-13T15:31:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today I’ve uploaded patch 1.3.2, which brings a few changes and fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Know that the console port is progressing; I’ve written an article that I need to finalize before publishing. I hope to be able to show you the game running on the Switch soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Addition of a second \"Knockback\" skill",
+     "items": [
+      {
+       "text": "I’ve added a new Knockback skill to the neutral skill tree, which is relatively quick to unlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you obtain both Knockback skills, the effects will be combined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "I hope this little addition will please the players who requested it as a \"default,\" since it can be unlocked very quickly (after Crawler, it’s quite achievable).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It’s not my intention to have a character with \"a lot of default stuff,\" and I want to keep a game that can be completed without needing a huge arsenal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In my opinion, that’s one of Noreya’s great strengths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Changes to the first zone / start of the game",
+     "items": [
+      {
+       "text": "Once again, I’ve made changes to the first zone to satisfy/reduce the frustration of new players after watching many live streams and reading articles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It turns out that in the very first areas, there are the backers’ tombstones, which apparently tended to confuse players who didn’t participate in the campaign.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a result, I’ve removed all the tombstones from this area and placed them in a dedicated map that contains all the tombstones in one place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This map can still be easily found early in the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The second change to the first zone is that the underground section of the forest used to be one-way, which frustrated many people who couldn’t collect the heart tier on their first attempt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’ve added platforms that allow movement in both directions, which should reduce the number of players getting lost at the beginning of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Adjustment to healing time based on difficulty",
+     "items": [
+      {
+       "text": "Similarly, I noticed that many players complained about not being able to heal during a boss fight, which is quite common in metroidvanias. In Noreya, there are moments to heal, but they are specific and only allow for one heal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Therefore, I’ve decided to adjust the healing time based on the difficulty level, reducing the first heal by 0.5 seconds in normal mode!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Addition of various gold loot / rewards",
+     "items": [
+      {
+       "text": "I also took advantage of this update to add some gold nuggets in a few areas that were a bit too empty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "I’ve also increased the amount of gold given by certain rare monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "And that’s it for the key changes, here’s the full patch log!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Add/Improvements",
+     "items": [
+      {
+       "text": "change first area to remove tombs and allow both way in the underground forest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "add a dedicated map for the backers tombs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "change first heal speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "add a new knockback skill in the skilltree",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "items": [
+      {
+       "text": "fix a critical error on boss 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix markers reset after defeating a boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix the teleportation to the statue can be used even if you don’t have the skill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix bug with the gamepad binding when playing with a PS5 controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "fix missing “no respawn zone” in the first area, to avoid falling in loop into the spikes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix the default values for the outline setting which was not applied",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 6,
+    "balance": 2,
+    "other": 9,
+    "ps5": 1,
+    "topNew": [
+     "I’ve added a new Knockback skill to the neutral skill tree, which is relatively quick to unlock.",
+     "If you obtain both Knockback skills, the effects will be combined.",
+     "In my opinion, that’s one of Noreya’s great strengths."
+    ]
+   },
+   "headline": "I’ve added a new Knockback skill to the neutral skill tree, which is relatively quick to unlock",
+   "keyChanges": [
+    "If you obtain both Knockback skills, the effects will be combined",
+    "In my opinion, that’s one of Noreya’s great strengths",
+    "I’ve also increased the amount of gold given by certain rare monsters"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/6250522009517141139"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-13T15:31:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.222Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-13T15:31:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.222Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-13T15:31:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.222Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.3",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 1.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-21T12:38:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I hope you're having a great vacation and enjoying your summer (hang in there if you're working like me ^^).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today, we're delivering the new (and last?) major update of the game before fully focusing on the console versions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's quite difficult to stay motivated to improve a game that hasn’t found its audience, but I want to finish things properly, so I'll keep updating it as necessary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Addition of the gamepad binding",
+     "items": [
+      {
+       "text": "It is now possible to configure the controller buttons. We've also restored the \"B\" button for \"Back,\" but you'll need to go to the respective menu and hit \"reset\" as it's not set by default. :(",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Teleportation to another statue now requires holding down X (which frees up the B button).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "General Boss Fight Improvements",
+     "items": [
+      {
+       "text": "We've adjusted several attacks and hitboxes to make some bosses less unfair.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "With the console version, I'll likely revisit the attack timings (especially for the Sword Master), and a PC update will follow at that time. But nothing is certain yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We've also modified the behavior of several enemies so they don't stay \"on the edge of a platform,\" which made navigation difficult and sometimes forced you to take unfair damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Sound Additions and Adjustments",
+     "items": [
+      {
+       "text": "We've added new sounds to the game, enhancing the feel of combat and actions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Here’s a non-exhaustive list",
+     "items": [
+      {
+       "text": "Specific sound when swinging in the air",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scream for the crazy zombie",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound when obtaining a hammer piece",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Forge completion sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charging sound for statue destruction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Teleportation sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound when the Golden Guardian hits a wall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sound when the Golden Guardian is scared",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crawley’s scream at the start of the fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll continue adding sounds as we identify any missing elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PS: We're also working on the final versions of the music tracks and their mixing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Removal of “debug” modes by default (now optional)",
+     "items": [
+      {
+       "text": "The O and P options used for debugging are now disabled by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To reactivate them, you need to add the “debug-mode” option (without quotes) to the game’s launch parameters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This prevents newcomers from accidentally stumbling upon these keys or trying to use them, ending up in debug mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In general, games don't offer this option, but I want to keep it because it’s useful for speedrunners and for identifying certain bugs more easily.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Addition of a mode for translators",
+     "items": [
+      {
+       "text": "We’ve added a mode for those who wish to help improve the translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You first need to add the \"translator-mode\" option (without quotes) to the game’s launch parameters (Manage -> Properties -> General -> Launch options).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Then, you can access the following shortcuts",
+     "items": [
+      {
+       "text": "U to unlock all monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I to unlock all steles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "K to display the next dialogue (as if interacting with a stele or statue)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "J to go back and display the previous one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note that when this mode is active, achievements won’t be recorded. This mode is solely for verifying whether the texts display correctly, spotting errors, and speeding up the verification process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General Performance Improvements (again)",
+     "items": [
+      {
+       "text": "We've once again improved the game's performance by tweaking some algorithms here and there and removing unnecessary elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’ll release another patch to further enhance performance once the console version is completed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "I've received a lot of responses to the Kickstarter form since the last email (about a month ago), so I'll be processing the data again and sending out keys either at the end of this week or next week. If you haven't responded yet or if you'd like to switch to the PC version, don't delay! I often receive responses the day after sending out an email, which of course, makes you wait longer…",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Next week, I'll post an article detailing how we’re handling the game's console porting. It will be quite technical and only in English, as there’s a lot of “technical jargon.”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Thank you all for your support and feedback ^-^ If you haven't done so yet, I encourage you to leave a rating on the Steam store! (And if you encounter an issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Adds/Improvements",
+     "items": [
+      {
+       "text": "Gamepad mapping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "General boss improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New SFX and SFX changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add Crawley SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add Gold Guardian SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Change enemies behavior to not stay on the edge of a platform",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gamepad B = back (but you have to go in the gamepad mapping menu and reset it)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Animation when looting the soul of a Boss",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add the input name in the SkillTree to summons the chakrams (R2)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improve performances specifically on the maps with the Giant Worm (specifically after the chase)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "translator mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "debug mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "slow down the sounds when the animation is also slower",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs fixed",
+     "items": [
+      {
+       "text": "save completion value was wrong",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "save data was corrupted on death leading to incorrect states between the success and the data in the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix a critical error when dying right after the boss death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix collisions with the giant worm (specifically around the tail) leading to incorrect collisions and damages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "attack damage was not correctly resets when starting a new game after loading a previous one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "make the ghost stop attacking when the fade animation is played (when attacking as in a physical form)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix Boss 3 Ghost particles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix hidden zone fades was not working as expected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "health was not correctly displayed after loading many saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "missing sounds on the Dark Lady",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix Bat flap sounds (and reduce the volume)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix a very specific case when the blocks in a chase-room was not saved and restored so it was not possible to get the power-up behind the walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 24,
+    "fixed": 12,
+    "balance": 1,
+    "other": 24,
+    "ps5": 0,
+    "topNew": [
+     "Teleportation to another statue now requires holding down X (which frees up the B button).",
+     "We've adjusted several attacks and hitboxes to make some bosses less unfair.",
+     "We’ve added a mode for those who wish to help improve the translations."
+    ]
+   },
+   "headline": "New SFX and SFX changes",
+   "keyChanges": [
+    "Change enemies behavior to not stay on the edge of a platform",
+    "Animation when looting the soul of a Boss",
+    "Add the input name in the SkillTree to summons the chakrams (R2)"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5875595438684457639"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-21T12:38:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.220Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-21T12:38:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:25:49.315Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-21T12:38:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:49.315Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.2",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 1.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-02T16:41:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A week after deploying patch 1.1, here we are already with patch 1.2! Indeed, a lot of things have been done since the release of the game, and not everything was ready for patch 1.1, which explains the short time between these two patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have added a visual accessibility option in this patch, some visual and sound improvements, performance improvements on some problematic rooms in the \"Catacombs\" biome (I'm still trying to do better), an improved save system, and finally some bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let's dive right into these new features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Visual Accessibility Option",
+     "items": [
+      {
+       "text": "I personally have no problem seeing a small character with low contrast. But I absolutely understand feedback from players who would have liked a bigger, more visible character, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Unfortunately, the graphical aspect of the game is entirely out of my control, as it is not my field of expertise. I am entirely dependent on what the team create.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This is also part of what you learn while making the game. AAA games offer a ton of accessibility options, small indies, not nearly as many. And it's for a good reason: It’s very time-consuming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Anyway, we had an idea that should please many people. This option has several parameters to allow you to make the game fits what you want it to be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This \"outline\" option can be found in the accessibility menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Feel free to let us know if it’s good, if you’d like it bigger, or if you want other specific parameters (color, size of the outline, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Visual Improvements for Combat",
+     "items": [
+      {
+       "text": "If there’s one thing the game was missing, in my opinion, it’s visual effects when hitting monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Unfortunately, even with a team of about ten people over three years, no one had a precise idea, and it was often a subject of disagreement, leading to a deadlock where the technical and art teams passed the subject back and forth, ultimately neglecting it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The second issue with feedback stuff related, is that you quickly get used to what you have, and even if it’s minimal, you no longer notice it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "With the calm of summer and a bit of time to think and not rush, I had some ideas that we applied, and they are paying off. See for yourself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Here’s what it looks like on normal monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "And, the biggest improvement in my opinion, which will also provide much more understanding of \"what’s happening,\" here’s what it looks like against ghosts when you try to attack them in physical form:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Additionally, the few monsters and bosses that have an invulnerable phase will now be much easier to read.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All monsters and bosses benefit from this improvement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Moreover, we have also added dedicated sound effects when trying to hit a ghost without success, and another specific effect for attacking an armored monster in an untouchable phase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Performance Improvements in the Catacombs Biome",
+     "items": [
+      {
+       "text": "This is a painful subject for me, but it must be admitted that the catacombs suffered from slowdowns, especially on certain specific rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "First of all, it’s important to know that this part of the game was perfectly smooth before the official release. What caused the slowdown was fixing some bugs and better controlling memory leaks, combined with the fact that some rooms are really, really large, pushing the limits and saturating the game both technically and graphically.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "So, I’ll be honest. It’s not perfect yet. I say this because I know what I can do to further improve this area (and I will), but I wanted to have some improvements in this patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "To explain a bit, Noreya uses a \"tile\" system, so a map is defined in terms of size by a height/width ratio, multiplied to get the total tiles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Multiply that by the number of layers, and you realize there are a lot of objects to generate (and in some cases to manage).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The rooms b2_02, b2_05 were way too large, with more than 6000 tiles for b2_05. I reduced this room (and its level design) to fall under 4000.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Same for b2_02, I cut it a bit and reduced the number of things in it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "I took a lot of notes while performing that analyzing task, and I’ll make sure to apply as many optimizations as possible to the console port (this will also come to PC!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improved Save System",
+     "items": [
+      {
+       "text": "Although I had already spent time developing a more robust system than what was in place, there were still issues. Either because the system locks access to the file (without knowing why), or because the game crash, or due to steam cloud conflicts.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Anyway, it needed improvement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I have therefore improved the save system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It will now automatically create a copy of the save each time it is written.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If it doesn’t succeed, it will try to name it differently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, when you launch the game, if the save is corrupted, it will try to read the copy, and if it still can’t, it will try to read the cache, alerting you that the save was corrupted and it is attempting to recover it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you still lose your save due to corruption, the game will save the content of a broken save in clear text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Open a ticket on the forum or on Discord, and I will do my best to repair your save!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But honestly, I’ve stress-tested it for several hours doing all sorts of things, and the game has always managed to recover the save!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I would like to thank everyone who provides me feedback, whether positive or negative. I don’t plan to abandon the game like this, especially when small details spoil the overall picture.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And a big thank you to the testers and other players who help me test the beta versions!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It doesn’t seem like it, but that’s really what takes the most time in this phase of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I think this was the last big patch of the summer, and now I will focus on the remaining bugs and the console port.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I will write specific dev blogs, but I have no idea when or what it will be about yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "healing speed reduced and reviewed, getting faster the more you chain heal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "new accessibility option to add an outline to the player and the monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "new sounds and visual feedback while attacking monsters, with a specific case for Ghosts and Armored monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "achievements sync with Steam has been reworked and should now work correctly even if it’s a new save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "save system has been improved to create and load automatically a backup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "improvement of the performances in the big big rooms of the catacombs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "add a sound when you destroy a statue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "play again the sound when offering gold to a statue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "reduced the ratio required to fully discover a room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs fixed",
+     "items": [
+      {
+       "text": "fix some achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "progress of the save is now correct",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix the button “next statue” for old saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "don’t show the hammer button while under ghost form",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "reset spider attack on enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "world map controls was not localized",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "markers where shared between save",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "stop vibration while changing a room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "healing in front of the forge instead of interacting with it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "various level art fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "various level design fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix many bugs related to the giant worm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix sounds bug with bats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix sounds bug with paramites",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix many Salluste bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 32,
+    "fixed": 15,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "If there’s one thing the game was missing, in my opinion, it’s visual effects when hitting monsters",
+   "keyChanges": [
+    "Here’s what it looks like on normal monsters",
+    "All monsters and bosses benefit from this improvement",
+    "Same for b2_02, I cut it a bit and reduced the number of things in it"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5963413728339314454"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-02T16:41:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.218Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-02T16:41:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.219Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-02T16:41:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.219Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.1.0",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Update 1.1.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-24T17:29:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As the summer is gently coming around in the south France, the heat is not stopping us and we",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "keep improving the game and fixing bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today, we bring you the first major update since the official release of the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It has been difficult for me to read all the reviews and decide what I wanted to change. I aspire for Noreya to remain a “simple to pick up” game, and I understand that some people would like to have “everything from the start,” but that’s not my vision of a good video game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In any case, this update should please many people!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Revamp of the Giant Worm",
+     "items": [
+      {
+       "text": "In my opinion, this is the biggest failure of Noreya, as this boss was supposed to have a very “puzzle” aspect. In the end, it became a hit point sponge mixed with a platforming marathon. Despite this, I didn’t think it would be judged as so hard and unfair, since there are many torches that allow you to rest and explore the area in ghost form to prepare your path.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, we have reworked it to offer several options to defeat it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "there is now only one layer of destructible blocks, reducing the random aspect and allowing better memorization of the locations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "there are ghost tiles to create a “reminder” that this functionality exists, and that exploring in ghost form prevents you from being chased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "if you complete all the lights, the Worm will take a certain amount of damage relative to the difficulty level (30% on easy)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "touching the Worm will remove 6 hearts, allowing you to survive more than once (unless you arrive here with less than 6 hearts, but it’s not easy so the Worm shouldn’t be a problem)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the Boss’s health bar indicates that you can deal damage to it, thus avoiding running in circles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All these modifications should allow you to better understand what is happening and to overcome it, either by attacking it, by lighting all the lights, or a mix of both (the most interesting in my opinion). This will also make the “perfection” achievement more accessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also worked on performance improvements specific to this fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Map Markers",
+     "items": [
+      {
+       "text": "This is something we wanted to do from the start, but due to time constraints and bugs, it was somewhat forgotten.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now place 50 markers on the map as you wish!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Add a \"next statue\" button on the Map",
+     "items": [
+      {
+       "text": "Thanks to a player idea, we added this small but nice feature in the \"World Map\" menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just press a button and it will select automatically the next statue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can still move around and select by hand the statue you want, but in case you are lost or just prefer to use a simple button, you now have the choice! ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changes regarding the time to heal and immune, and other minor things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's the kind of changes which are quite risky and that's why we do not change it right after the first review, we take the time to analyze, test and look at player's videos and streams.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So we decided to reduce a little bit the time to heal. And to increase a little bit the immune duration after being hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, the contrast setting value is now by default at 50 (not for the old saves).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, we adjusted some platforms tones in the assets, to make it more visible/readable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Boss Health Bars",
+     "items": [
+      {
+       "text": "This was something that was discussed within the team and wasn’t implemented initially. No one knew if it was “good or not,” as many games we draw inspiration from do not use this feature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But the Giant Worm is one of the bosses for which having a visible health bar allows players to know that they need to deal damage to it. It also allows players to “hold on” when there’s little health left, providing a visible sense of progress on the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I believe that nowadays, a health bar on bosses is something all games should have, as many players get frustrated and don’t retry even though they were almost successful.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I admit I was badly influenced as a designer by many titles that inspired me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can also note that the health bars of each boss in the game indicate the different phases if there are any.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope this new addition will be welcome and help you hold on against the terrible worm from hell ^-^!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change to the True Ending - More Teleportation Statues",
+     "items": [
+      {
+       "text": "Obtaining the true ending is intentionally tedious in Noreya. If it were enough to teleport to all the statues, it would be too easy; we might as well offer it directly when acquiring the items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, once acquired, we are limited in terms of teleportation choices, and I agree that it is tedious for no reason.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have therefore decided to transform all destroyed statues into Aleph statues, but only once the true ending is unlocked!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Controller Vibration",
+     "items": [
+      {
+       "text": "This is something I felt was really missing in the game. We have now added vibration to the controller. It’s the kind of little thing you underestimate as a designer, and you realize how much it enhances the game once it’s integrated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Next Stream Date!",
+     "items": [
+      {
+       "text": "It’s not easy to find a date when you have children and many passions, ahah, but I’ve decided. It will be Thursday, July 25th, starting at 6 PM!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will meet on the Studio’s channel, talk a bit about development, Kickstarter rewards, console porting, and then I will start a new game ^-^ This will be an opportunity for a Q&A session in a relaxed atmosphere.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dreamirl Channel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s all for the major changes in this patch. We still need to add the ability to configure controller buttons, which isn’t simple, but it will be available in the next patch, I hope!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is the detailed list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements/Changes",
+     "items": [
+      {
+       "text": "Boss life bar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Giant worm rework + performance optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add markers on the world map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gamepad vibrations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You now must hold the button to destroy a statue and forge the hammer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Retake on many rooms in the Ruins of Lemia to add some dark background behind the spikes (lack of readability)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A few level-art fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add a specific sound to the running zombie",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gamepad disconnect trigger the pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Aleph statues will replace the destroyed ones after the true ending is unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shortcut button to select automatically the next statue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add a \"save lost\" warning when quitting the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add a \"die\" option on the menu to force our character death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs",
+     "items": [
+      {
+       "text": "attack damage up to 18000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Golden Widow camera lock if it dies to quickly and in some other situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hit Flash reveals secret zones",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sword Master can go through the walls while dashing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Destroyed statue sound replay when entering the room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Game crash if opening the world map while changing a room at a specific timing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ghost monsters do not display as a Ghost if they spawn while we are already in a Ghost form",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Giant Worm going through Halo / stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Final Boss projectiles sounds bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "optimization in menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix some maps with a wrong layer contrast",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix many small spiders wrong offset/direction on init",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fix player being able to open map and skillTree during a cutscene",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 13,
+    "balance": 0,
+    "other": 40,
+    "ps5": 0,
+    "topNew": [
+     "Boss life bar",
+     "Giant worm rework + performance optimizations",
+     "Add markers on the world map"
+    ]
+   },
+   "headline": "Giant worm rework + performance optimizations",
+   "keyChanges": [
+    "Add markers on the world map",
+    "A few level-art fix",
+    "Add a specific sound to the running zombie"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5963413094345261456"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-24T17:29:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.216Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-24T17:29:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.217Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-24T17:29:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.217Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@1.0.2",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 1.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-06T18:07:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "While some people do not appreciate the simplicity and mobility offered by the game, many players have achieved 100% completion and overall enjoy the experience, with speedruns starting rules the game and post new records.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Although I am convinced that each game is different and cannot please everyone, Noreya was designed to be accessible in terms of difficulty and navigation within the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The comparison to the two major titles that everyone uses as a reference is enough to objectively compare the relevant points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this sense, I will not make hasty changes to please a few peoples, in the first 30 minutes of gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Noreya will offer you a unique experience (which I believe is very good) but not in such a short time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, with the game's release, many interesting suggestions have been made! ANd if you've been reading the dev blogs, you know I like to include player's ideas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some are already implemented in this new patch, and others are coming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let's talk about it, you know the format (and if you are new here, welcome! I invite you to read the previous ones).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improving Game Readability",
+     "items": [
+      {
+       "text": "This is the kind of thing that makes the art team cry of pain, but many of you have asked for something to be done. So we have added two things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You now have access to a contrast adjustment from the “accessibility” menu, which will affect the background layers.: Here’s a small sample in 3 images.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All foreground layers are now slightly transparent, which greatly improves readability when certain decor elements pass in front.: Why did we choose opacity instead of redoing all the foregrounds? Because it’s faster, it maintains a sense of “things passing in front” while preserving readability.: In my opinion, it was the best choice to make.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improving the Beginning of the Game",
+     "items": [
+      {
+       "text": "We have read that the beginning of the game was judged too hard and unfair, and that it didn’t showcase what the game offers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From what I understand, the quantity of monsters, but especially the presence of ghostly monsters, was problematic because encountering monsters that cannot be defeated is unusual, and many of you were forcing against them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, I decided to reduce their number and add “cages” around them to reduce the punitive aspect of the levels concerned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, I even added small rewards for those who venture into that area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The addition of cages should help new players understand that the game contains new mechanics for later, but also that these monsters cannot pass through.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Initially, this was something reserved for the Ruins of Lemia, but the impatience of new players didn’t allow them the time to get there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I don’t know if this will be enough; it’s complicated to offer more without destroying the way the world is designed. I remain vigilant to feedback and continue to think about it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Addition of “atk+” pickups in the world",
+     "items": [
+      {
+       "text": "Just below the hearts and fragments, we have added swords for each boost you have collected in the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Note, this does not take into account skills or boss souls collected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "What we will add (in progress)",
+     "items": [
+      {
+       "text": "Without going into full detail, here is a non-exhaustive list of what will be added:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Health gauge on bosses",
+     "items": [
+      {
+       "text": "When the team was working on the project, no one knew if we should add it or not. Based on some Metroidvanias, the team voted no.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With the hindsight of the game's release, and especially because of the “Giant Worm,” I thought it was worth adding a health gauge that will provide a reference point during this misunderstood marathon and an indicator of what needs to be done.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a player, I have experience with games that offer a health bar and those that do not (without any visual degradation), and I don’t think it’s an addition that will denature the game, so let’s go for it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Map markers",
+     "items": [
+      {
+       "text": "This was something I wanted to do, but we were already struggling to meet deadlines and release the game without it being a bug party (and there are still bugs).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So this feature will be released very soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It will make map exploration easier with the aids that already exist ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Automatic statue selector",
+     "items": [
+      {
+       "text": "This is a feature that has been suggested on reddit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And no one in the team had thought of: “the ability to automatically select the next available statue to teleport to.”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The only complexity is choosing which button to use because there are already quite a few things ^^’ but aside that, it’s not very complicated to implement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Controller button binding (and mouse?)",
+     "items": [
+      {
+       "text": "A recurring topic, and it’s not that easy.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Several weeks have already been lost on this subject. I’ll see if it’s possible to try again, this time successfully o/",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Why everything requested is not added / “QoL” at the beginning",
+     "items": [
+      {
+       "text": "I have seen too many games become “bad” because the development team followed a few complaints about frustration and difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Don't get me wrong, it's not an easy topic. And it is important, as a designer, to put things into perspective and be objective.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "As you know, I like to share with you the experience of creating a game in all its facets, and a few people have asked us to have several skills “by default” in the game, without spending 1 hour, so let's take a quick tour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Knockback at the beginning of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The obvious comparison with this one is “Hollow Knight”. Indeed in HK you have it from the beginning, but you also suffer from it, which causes your character to gradually move back, putting you in trouble on platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Also, the HK character is much slower and less responsive than Kali.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adding this skill at the beginning of the game would make it thoughtless, creating a \"run and gun\" attack button would be enough to get out of all situations, rather than moving, thinking about the movement to make, and understanding the enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Therefore, it will not be unlocked at the beginning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Step back, attack again, this is enough to beat the game trust me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Dash at the beginning",
+     "items": [
+      {
+       "text": "I don’t know if this request comes from the fact that it’s the first skill obtained in Hollow Knight or that some games offer a roll/dodge from the start (with a strong Souls-like presence).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But in Noreya, it will take you about 2 hours to unlock the dash (unless you explore each area as soon as possible), and having it will open many passages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The dash in Noreya is a movement ability rather than a combat one because the character’s natural mobility doesn’t need a dash against any enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Most of the time moving from left to right is enough to dodge, or a well-placed small jump.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Anyway, offering such a combat-oriented skill at the beginning of the game would ruin almost all the monster patterns, as they were designed around the game as it is right now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In a game like Blasphemous, for example, monsters were designed with the player’s ability to parry and dodge in mind. If you miss this feature, take a break and analyze the monsters giving you troubles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You’ll quickly find a solution! (rushing in doesn’t work very well at the beginning of the game btw!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change the name of the “normal” mode to hard",
+     "items": [
+      {
+       "text": "In my opinion, it’s the “hard” mode that should be renamed to normal because reappearing at the beginning of the level is clearly not the norm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You should know that the difficulty modes in Noreya do not affect the monsters or exploration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only the bosses’ health, health recovery (via loot in pots), and the purchase of skill points are affected. Everything else is the same.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you struggle on normal, try the game on easy; you’ll see that there’s no big difference, but you can recover up to 3 hearts at each map transition for free, allowing you to rush more at the beginning of the game without being punished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After a few hours of play and obtaining automatic regeneration and life steal, no matter the difficulty mode, it’s no longer a big issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’m rather bad as a player, so I designed an easy mode “for myself,” and I rush the game without thinking on easy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The normal mode requires me to concentrate more, and the hard mode, in my opinion, is the equivalent of Hollow Knight (for my skill at least).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Untouchable monsters at the beginning of the game",
+     "items": [
+      {
+       "text": "The famous ghosts that cannot be killed until you find “the holy skill”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I understand that this is frustrating, especially in an era where games give you everything from the start, and in my opinion, it would be a total waste of pleasure to give the ghost skill at the beginning of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sure, it might highlight this original feature more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But what a loss of flavor, after struggling through so many maps, you get the power to get revenge, and the game reveals itself from another angle (puzzling).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "At the beginning of the development, the path to reach the Dark Lady was much longer and without indication! That was really tough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Over the years, we have always wondered whether we should put this feature at the beginning of the game or not, and although people who test the game for 1 hour (via the demo or purchase before refunding) will never see this feature, it would be, in my opinion, a pure waste to unlock it earlier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Noreya doesn’t want to play the “wow” card that everyone is playing those days; we want it to take its time, like savoring a good meal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, the rework that I've done to the first area in the Forest should help understanding this kind of monsters, and reduce the frustration hopefully.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From what I remember, these are the main points that come to my mind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And I know that some people will not agree with what I write here! No problem, we are free to have opinions and respect them ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a designer we have to take decisions and many time the team was unsure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I absolutely made sure not to create a Souls-like, as it is trendy, because it’s too hard (for me) and requires too much investment for many people (like parents, yes I am also one of them) who don’t have 200 hours to spend in a game to beat a boss (no the Giant Worm do not requires so much time, yes it is long, bug you can breath in the light as much as you want).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are frustrating things, but they have a reason to be.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you don’t enjoy your experience with the game and you chose normal mode, then switch to easy. In this mode, run and gun is much more forgiving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Some Boss Adjustments",
+     "items": [
+      {
+       "text": "We made a few adjustments to the bosses, beyond fixing bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Salluste now projects shockwaves on the ground, which reduces mindless brute force attacks!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Giant Worm has had its health reduced by almost 20% again!: The other bosses have not undergone changes except for bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Improvement of Save and Memory Leaks (again)",
+     "items": [
+      {
+       "text": "Although this topic was addressed before the official release, during very long game sessions and \"100%\" playthroughs, there are still some issues that we are resolving little by little (thanks to the players who lend us their saves for testing!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "First, the world map exploration has been modified to mark a map as \"fully explored\" once you have seen a certain percentage of its area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This will clear all fog history and help lighten the save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We have also revised the fog code to make fewer memory footprints, which should help as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "On the memory leaks side, there were still a few that had little impact in small quantities, but after going through a hundred maps, they became problematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "And it was mainly the particles that were causing issues! Although there are still and always will be possible improvements, the game will stabilize over time. This only concerns a small number of players who push the game to its extreme corners! But I would like it to be possible to complete the entire game in one go, without a break. So we will continue tracking in this direction!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming Stream",
+     "items": [
+      {
+       "text": "It's been a long time since I launched a stream, I don't have a specific date in mind yet, but I think I'll launch one sometime in July!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll talk about development, Q&A, Kickstarter, and I'll play a bit of Noreya, probably on hard mode, to get my butt kicked (or not), go for a no-death run on hard? Let’s go!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "The eternal bug fixing! New people report small issues here and there, even though the game is quite stable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We haven't been idle despite my vacation huhu, here is the patch log that concludes this post!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Improvements/Changes",
+     "items": [
+      {
+       "text": "The Start button on the controller now removes the Pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the Giant Worm's health (again)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bats now bounce on trampolines to avoid getting stuck in them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to skip the animation for karma and world change",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a contrast option in the accessibility menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a sliding sound on slopes (it was forgotten D: )",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dash attack now requires an attack to be activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Salluste now projects shockwaves on the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The knockback force was too strong on flying enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A map will be fully revealed after a certain completion percentage to validate that you have seen everything and reduce the save file size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More enemies are affected by the Golden Widow’s skill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Modified the entrance/exit of the soul devourer’s map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added “atk+” in the interface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs",
+     "items": [
+      {
+       "text": "Items on the map are correctly displayed when you have the respective skill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The value for the number of attack points was “undefined” and not “3” (that’s what happens when you make fixes right before going on vacation… -_- ).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Strange bug when dying at the same time a door is opened by a Garzul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "No damage taken after defeating the true ending",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Problem with multiple interactions with the forge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many sound issues with the Soul Cleaver and the Golden Widow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Golden Widow getting stuck in some cases / the camera not locking properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a specific FPS problem with Boss 6 in a certain case",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several bugs with the Giant Worm, notably the Halo not resetting properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved mouse/keyboard sync for navigating menus when switching between the two",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The final boss door would lock if you quit the game on a specific frame",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Golden Guardian Boss music not stopping when you die during the fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chakrams could hit bosses from very far away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The camera not repositioning correctly if you pause at a precise moment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Basic attack damage should no longer exceed 100 (for new saves)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Particles still visible after destroying a statue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 30,
+    "fixed": 17,
+    "balance": 3,
+    "other": 58,
+    "ps5": 0,
+    "topNew": [
+     "Just below the hearts and fragments, we have added swords for each boost you have collected in the world.",
+     "Note, this does not take into account skills or boss souls collected.",
+     "Knockback at the beginning of the game."
+    ]
+   },
+   "headline": "Knockback at the beginning of the game",
+   "keyChanges": [
+    "Also, the HK character is much slower and less responsive than Kali",
+    "Therefore, it will not be unlocked at the beginning",
+    "Step back, attack again, this is enough to beat the game trust me"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5842939267343101614"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-06T18:07:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.213Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-06T18:07:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.214Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-06T18:07:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.214Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@post-2024-06-22",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Save crash fix + change default launch option for Steamdeck",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-06-22T18:53:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello there,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is a small update after the launch, it was required so I did it rather than sleeping XD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rework of the Save system",
+     "items": [
+      {
+       "text": "After spending almost all the night and the day, I finished the new save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update will migrate your old save to a new ones with files localized aside the executable file of the game (in a save folder).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can backup it if you want.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So now the game got this save being updated between each map, so if a crash happens, at least the save is preserved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Launch option for the Steamdeck and default configuration",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "While I am still having a hard time with the Linux (native) build, I checked some others option to help the game running through Proton.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "First, there is now a new settings at launch which makes the game much more faster to boot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Then, about the controller I spent time to create a community layout, you will be able to find it easily.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It works like a charm and let you plays the full game, but does not display the good buttons (once you know them it's fine).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other small fix and balance",
+     "items": [
+      {
+       "text": "I've seen a lot of new players playing the game which allowed me to adjust the game, because so far our beta-tester are so good, we've made the game a bit harder than it should have been on certain specific points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Specifically talking about the Giant Worm which has now a little less of HP than before (it still has less HP than others bosses of the cathedral).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "And I increased a bit the amount of gold you will receive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Aside that, very few minor fix on some levels, like spikes positions and so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thanks you all, I don't stop fixing the game. You know it now ahah.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I will be back very soon with a new update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "And I increased a bit the amount of gold you will receive",
+   "keyChanges": [
+    "Aside that, very few minor fix on some levels, like spikes positions and so",
+    "I will be back very soon with a new update",
+    "I've seen a lot of new players playing the game which allowed me to adjust the game, because so far our beta-tester are so good, we've made…"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5759622039984348496"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-22T18:53:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.210Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-22T18:53:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.211Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-22T18:53:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.211Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@0.9.99",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Update 0.9.99",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-20T16:10:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today is a day filled with excitement and stress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With just 24 hours until release, we still have some fixes to make despite our hard work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside that, the final additions are made, some new tweaks here and there, all in all, lots of exciting and stressful things.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have deployed version 0.9.99 on the “testing” branch, and we will make a few more versions by tomorrow, still on this “testing” branch until we reach version 0.9.99999 and finally, the ultimate 1.0.0!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let's take a look at what’s changing in this final version that I hope will meet your expectations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Final Kickstarter Key Distribution",
+     "items": [
+      {
+       "text": "This section is for our Kickstarter backers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As I have explained several times in almost every article.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you don’t respond to the survey, I can’t send you your keys.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I send emails from my professional email “@dreamirl.com,” so please check your spam!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As you read this message, the final key distribution has already taken place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you didn’t respond to the survey before, I apologize a thousand times, but you will have to wait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is a long process to sort the Kickstarter data and send the emails, and I am going on vacation (finally) Monday evening (leaving me the weekend to ensure the game’s release goes smoothly).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I will do another distribution when I return, in early July.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, feel free to contact me directly via the Kickstarter messaging system!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As for the physical rewards, I will work on them starting in July alongside completing the console port ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Final Optimization and Asset Packing",
+     "items": [
+      {
+       "text": "This is a bit technical, so I don’t blame you if you don’t read it all :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If there was one thing I wanted to do to optimize the game, it was this, and it’s done!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It required changing a lot of things and it wasn’t guaranteed I would finish it before the game’s release. Some flaws are noticeable (but they are minor).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’ll explain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before, in the game, each object (or almost) was in a single image.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For level decorations, we had several files, each containing multiple images organized by types of objects or layers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Basically, for Biome 1, there were 14 files (12 on the screen as I moved 2).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The principle of “packing” is to put as many images together as possible, removing transparency as much as possible, to have the fewest images at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This greatly optimizes the speed of the graphical rendering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today, Biome 1 fits into 3 files!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is a capture of all the game’s decorations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And hold on tight, almost all the game’s content now fits into a single image, with all the enemies, visual effects, player animations, switches, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All this represented over 100 different images! And now it all fits into a single image.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So on one hand, the game loads faster, level loading, FPS should increase if you didn’t already have 60, and it also reduces the impact on the graphics RAM used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, the last positive point of “packing” is that we now have a dynamic loading/unloading system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So when you are in Biome 1 for example, the other biomes are not loaded unless necessary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The downside will be a slight loading time in transition zones, but overall it makes the game much lighter and faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General Increase in Text Size (and Steam Deck)",
+     "items": [
+      {
+       "text": "If you have already played the game on PC, this change might surprise you.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We decided to increase text size almost everywhere, to make the game easier to read for people who don’t have perfect vision (like my girlfriend) and for the Steam Deck and the future Switch port!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "In short, it doesn’t negatively impact anything, so we might as well do it!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Regarding native Steam Deck compatibility, we found a way to have perfect control allowing you to play without any additional configuration.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "A screenshot of the “buttons that do things”",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Well, it's not very telling ahah.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "As I write this, it’s not finished yet, but I hope it will be for the final release! We believe and we don’t give up ^-^ (strength to David 💪).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Adding Sounds for All Bosses",
+     "items": [
+      {
+       "text": "Now every boss has its respective sounds effects! And yes, it greatly enhances the pleasure of combat and its epic feeling!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There might be 2-3 sounds missing, and if we don’t finish them before 1.0, they will come later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No need to dwell on the subject, you will discover them all in-game ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Opening the Last Hidden Zone of Biome 1",
+     "items": [
+      {
+       "text": "Several had already noticed that a certain area of the first biome was not accessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is now open, enough to satisfy those wanting one last challenge at their level, essential to finish the game 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Happy exploring!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I’m off to rush the final tweaks and fixes, one last time, thank you all for your unwavering support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH LOG",
+     "items": [
+      {
+       "text": "Adds/improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "bigger font size everywhere",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sounds effects for all the bosses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "the attack damage is now displayed on the screen when it changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "last hidden area of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "final optimization and assets packing, resulting in a huge gain of FPS and loading times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "assets pool loading/unloading system (which helps smaller configs)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "can now skip text dialog with the mouse",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "add a category \"unknown\" for the other memorials in the logbook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "add scroll bars in the bestiary and logbook to make it more easy to understand (not compatible with mouse tho)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "more quality settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bugs",
+     "items": [
+      {
+       "text": "fix a few achievements (we still need to test all of them to make sure it's okay)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "many bosses bugs fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Golden Widow camera fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spells Master first frame fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "heart misplaced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "many small fix on level-art and level-design",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "a lot of sounds fix, specifically for smaller configs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "crawley can now aime at the ghost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "frogs and affiliated monsters \"wall walkers\" should not go outside of the map anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "fallen king fix fight and now deals 2 damages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "initial language on screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "can now fight the final boss again (maybe not for the old save :'( )",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "boss 7 \"stuck\" bug is now solved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "if you get one more HP while being attacked, it makes the UI bug, fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "and many other smaller fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 15,
+    "balance": 0,
+    "other": 48,
+    "ps5": 0
+   },
+   "headline": "fix a few achievements (we still need to test all of them to make sure it's okay)",
+   "keyChanges": [
+    "many bosses bugs fixed",
+    "Golden Widow camera fix",
+    "Spells Master first frame fixed"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5759622039976643277"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-20T16:10:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.209Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-20T16:10:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.209Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-20T16:10:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.209Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@0.9.4",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 0.9.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-30T16:33:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s been almost a month since we released patch 0.9, and we haven’t been idle since.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Before we dive into the content, a quick message for our backers. We haven't forgotten anyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The physical rewards take time (we're prioritizing finishing the game first), and I promised to write an article on the subject, it will be done.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I'm just very tired and can’t work late at night anymore, but I will write a post dedicated to the backers :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I also need to send the keys to the people who responded recently (~the last 2 months). Again, I apologize, but I have a ton of things to manage simultaneously. It will be done, don't worry.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now, let’s move on to this new patch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As I explained before, content-wise, the game is complete. However, there are still plenty of small things to do here and there, and we’re tackling them head-on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Release date.",
+     "items": [
+      {
+       "text": "I was hoping to announce the day of the final release today.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But as we have (maybe) some exciting news to share, for now I can’t confirm any release date.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Maybe June, maybe a bit later. As we say in French, waiting more will make the cheese even better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Give us a little bit of time to confirm everything and make the announcement you are all waiting for.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the meantime, we are just making the game even better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The artistic overhaul of Biome 3 “The Ruins of Lemia” is complete!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enjoy the new look of this zone, the largest in the game, starting from patch 0.9.4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Biome 4 is the next one on the list (and it’s in progress).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimization, Memory Usage Improvement / Memory Leak Fix",
+     "items": [
+      {
+       "text": "During the month of May, I almost exclusively worked on optimizing the game and reducing memory leak issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In this new version, you should experience a much more stable and less resource-intensive game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "There are still a few culprits here and there, and we will chasing them down for the next update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Also, the game will be way more optimized in the future. I have a big card in my pocket, which will take time and will arrive in a future patch! I hope to double the game’s performance!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New Sounds in the World of Noreya",
+     "items": [
+      {
+       "text": "Over time, you’ve come to know us, and you know we pay attention to detail in every corner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Starting with this patch, you will have the pleasure to hear a new variety of footstep sounds; in fact, some passages will have water or leaf sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It’s a small detail, but I think it adds a significant charm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Additionally, some monsters, objects, and Boss 3 now have sounds!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now, let’s move on to the bug list!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements / rework",
+     "items": [
+      {
+       "text": "Rework art Biome 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "General optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Memory leak fix (>90%)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New VFX on some Boss 6 attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "not respawning at a destroyed statue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now teleport between “true ending” statue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now choose the world of Gold or Light in the true ending",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You don’t need to spam the arrow key to scroll in the menus now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Berserker monster will react to distant attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fallen King will start running even facing your Ghost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fallen King has been reworked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fallen King, Spell Master, Sword Master bosses now have a cinematic cut-scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Doors are now 20px wide, so it should fix the possibility to be stuck against a door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "the map b2_14 is now visually complete",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs",
+     "items": [
+      {
+       "text": "Soul Slicer / Ghost Soldier not throwing the projectile on the good position when facing left",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Life bar was showing grey hearts in some conditions (taking damage / removing skills)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Distant Attack stopped by destroyed blocks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Distant Attack stopped in the ground when landing and shooting at the same time (frame perfect)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Distant Attack Impact was not displayed at the good position",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Icy physics going down a slope",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Soft lock possible in b2_19_2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Selecting entries in the menu with the mouse is not consistent (width of the hitbox)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Backer tomb trigger an error and slow down the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We can still see items in the map without the skill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the skilltree menu the golden left bar is not disable by default",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dialog “work in progres” on statue is fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dark lady ghost has no hitbox when attacking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dark Frogs success does not work",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We can suicide with the skill “rage”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "b2_17 player is killed by the door at the end of the challenge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crawley bug at spawn in some maps (side initialization)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We can see the second line of heart during cinematic events",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Credits crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss 4 Sword Master - various bugs fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss 3 Spells Master - various bugs fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss 1 special attack breaks the Pogo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "if dying while doing the Boss 1 special attack, you can’t jump anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fallen King can be stuck in many places if there is a frame-perfect slow-motion/hit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many Boss 7 bugs fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Crawley infinite spin (gg Sialte for that one)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with the life of the boss in easy/normal/hard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 19,
+    "fixed": 30,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0,
+    "topNew": [
+     "Over time, you’ve come to know us, and you know we pay attention to detail in every corner.",
+     "It’s a small detail, but I think it adds a significant charm.",
+     "Additionally, some monsters, objects, and Boss 3 now have sounds!"
+    ]
+   },
+   "headline": "Over time, you’ve come to know us, and you know we pay attention to detail in every corner",
+   "keyChanges": [
+    "It’s a small detail, but I think it adds a significant charm",
+    "Additionally, some monsters, objects, and Boss 3 now have sounds!",
+    "Now, let’s move on to the bug list!"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5742731639330578590"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-30T16:33:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.206Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-30T16:33:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.207Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-30T16:33:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.207Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@0.9",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 0.9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-07T17:59:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today, we are pleased to announce the release of patch 0.9.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This patch is probably one of the largest in terms of content that we have been able to make along with patch 0.8, so grab some popcorn, we're going to explain everything to you in detail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Backers' Tombs",
+     "items": [
+      {
+       "text": "First novelty in this Patch, we have added the backers' tombs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There were 3 types of tombs, so we integrated 3 different messages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See the ticket about the tombs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also added a very large commemorative stele to thank all the people who contributed to the Kickstarter!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Bestiary",
+     "items": [
+      {
+       "text": "In this update, we added a Bestiary that updates as you progress through your battles!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bit of additional LORE through your victories ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Steam Achievements",
+     "items": [
+      {
+       "text": "This has been requested quite a bit, and it's finally available!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note, you'll need to start a new game from the beginning.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We still have some bugs and inconsistencies with the Achievements, so don't be surprised if changes occur in that area.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Biome 6 The Forgotten Fortress",
+     "items": [
+      {
+       "text": "The Forgotten Fortress is the last area of the game that was missing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Initially, we wanted to make it accessible in patch 0.8 but the graphical overhaul of the biomes took us much longer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This area, completely optional to finish the game, is also the most difficult.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The secret of the ancient king is partly hidden here, it's up to you to decipher the messages we have left throughout the game world to understand the extent of your quest!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The True Ending",
+     "items": [
+      {
+       "text": "Version 0.9 also adds the \"true ending\". We won't say much about it to avoid spoilers, just know that this true ending will require a lot of additional gameplay time and research.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you're lost, take the time to read the content of the steles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And if it becomes too difficult for you, don't hesitate to accumulate a lot of gold to be able to buy all the skill points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good luck!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Artistic Rework Biome 3 and 4 \"in progress\"",
+     "items": [
+      {
+       "text": "In line with the graphical overhauls and the remaining work, we have begun the graphical overhaul of Biome 3 \"The Ruins of Lemia\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This overhaul will be completed by the final release of the game, but no content will change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Likewise, we still need to do the final overhaul of Biome 4 \"The Cathedral\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Monster Balancing",
+     "items": [
+      {
+       "text": "Noreya is a quite particular metroidvania since it has a bit of this \"RPG\" aspect that allows you to farm monsters to acquire new skill points and become stronger, all while searching throughout the world for what increases your attack damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Some combos are very powerful.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Rather than nerfing all these nice options, we decided to increase the difficulty of big monsters / end-game monsters, mainly by increasing their HP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "So it will be wiser to avoid certain monsters at the beginning, even if the confrontation is possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "What's left to do",
+     "items": [
+      {
+       "text": "Starting from 0.9, we consider the game as \"complete\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This means that future updates will focus on balancing, technical optimization, and visual improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are still two places in the game that may suggest that something is missing, an area in Biome 1 and a door behind the statue of Aleph.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We had planned to do additional content, but with the problems encountered, this must be canceled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perhaps in a later update after the game is released?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Kickstarter Physical Rewards Status",
+     "items": [
+      {
+       "text": "We receive a lot of requests for Kickstarter rewards!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will develop this topic in a dedicated ticket! (it will be simpler).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But we can already show you a preview of the Tarot card games that will soon go into production!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The rest of the rewards will arrive gradually, and the physical versions (console) as well as the audio CDs/vinyls, will take the longest to arrive!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On behalf of the entire team, I personally apologize for this, but we are facing production delays that can only be launched when the game is fully finished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "When is the final release?",
+     "items": [
+      {
+       "text": "Big news!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We can finally announce that the game will be released in its final version in June!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just one more month to wait ^-^",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will make a special announcement soon to reveal the exact day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Adds/improvements",
+     "items": [
+      {
+       "text": "True ending Quest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "One more boss to fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Biome 6 The Forgotten Fortress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Biome 3 Art Rework (still WIP)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bestiary",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Steam Achievements",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Backers tombs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Change the Heal drop visual to make a difference with the HP+",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add the difficulty mode and progression on the save slot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Visual difference between the Dark Frog and the Dark Toad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Add a progression circle when purchasing a Skill Point",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fix",
+     "items": [
+      {
+       "text": "Black blink between cinematics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ghost Zombie no SFX on attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "b4_18 remove useless door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "No music on cinematics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "LogBook translation issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "LORE/Writing fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missing steles in the LogBook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ghost switch bug on the minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Entity play a SFX before the screen is visible (during the loading)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss 3 possible to go out of the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "JumpingSkull freeze if knockback on a specific frame",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "World map fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss 6 many fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Resolve save/faith issues when praying on a statue and leaving the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many Skilltree fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Detect items on the map should now works properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Camera stuck on Boss 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various Level Design/Arts fixs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "many elevator lead to death/OOB",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Camera stuck against Golden Widow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Dash Gold",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve Skill Boss 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Limit faith gauge length",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 23,
+    "balance": 4,
+    "other": 34,
+    "ps5": 0,
+    "topNew": [
+     "True ending Quest",
+     "One more boss to fight",
+     "Biome 6 The Forgotten Fortress"
+    ]
+   },
+   "headline": "One more boss to fight",
+   "keyChanges": [
+    "Biome 3 Art Rework (still WIP)",
+    "Change the Heal drop visual to make a difference with the HP+",
+    "Add the difficulty mode and progression on the save slot"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5766372999962557702"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-07T17:59:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.204Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-07T17:59:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.205Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-07T17:59:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.205Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@0.8.5",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 0.8.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-04-11T13:28:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 0.8 version was released almost a month ago, and as we finalize the last adjustments and content, we're also paying close attention to bug fixes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There aren't many additions in this patch, and that's normal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, here's a little progress update to pique your interest:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Artistic rework of Biome 3 \"Ruins of Lemia\" is currently in progress and advancing well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Biome 6 \"The Forgotten Fortress\" is now gameplay-complete, and we're starting the painting process (known as \"Level Art\").",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"True Ending\" is also progressing well (top secret, no spoilers).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements are almost all ready (some have already spotted our test achievements).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new menu screen will make its debut in version 0.9 😎.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll soon have news about the final release date, so stay tuned for more updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's all for today! A little more patience for more fresh news.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additions/Improvements",
+     "items": [
+      {
+       "text": "World Map: now display the items you took in “gray”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "World Map: now display the memorials/steles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Icons to know which God you are praying for",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "To save on the last statue now you just have to stay in front rather than switching pray (can skip with jump / dash, you must be fast)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs Fix",
+     "items": [
+      {
+       "text": "Fix Improve readability of texts in low resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many bug fix with the BOSS 5 - Giant Worm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix some maps do not appear on the world map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix cannot teleport to b3_36_statue with fast travel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Art rework Biome 2 catacombs and dark catacombs is now 100% complete",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 6 - Salluste, many many bug fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix hitbox on the body is not disabled fast enough when switching back to the body",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix can fight Boss 6 without defeating Boss 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix on the map the icon “boss defeated” is not updated when it should be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix The Soul Slicer do not detect the Ghost player before taking a damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Will o the wisp was invincible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Ghost Player projectiles self destroy in the air when facing Boss 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix double death when crushed + grab by hands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix poison drop now have a max speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix we can be invincible against boss 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 5 tiles visual art (red instead of blue)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Butterfly blind attack off position",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Biome/Boss names can appear when continuing the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix b5_07 death in elevator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix b5_08 death in elevator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 4 invincible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix taking a hit after a heart piece misplace the new partial heart",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Zombie groan during stage transition",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix death count and time can decrease when returning to the screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 1 wave cannot touch you in the corner",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 25,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0,
+    "topNew": [
+     "World Map: now display the items you took in “gray”",
+     "World Map: now display the memorials/steles",
+     "Icons to know which God you are praying for"
+    ]
+   },
+   "headline": "World Map: now display the items you took in “gray”",
+   "keyChanges": [
+    "World Map: now display the memorials/steles",
+    "To save on the last statue now you just have to stay in front rather than switching pray (can skip with jump / dash, you must be fast)",
+    "Fix Improve readability of texts in low resolution"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5762993398272954831"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-11T13:28:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.203Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-11T13:28:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.203Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-04-11T13:28:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.203Z"
+  },
+  {
+   "id": "noreya-the-gold-project-211738@0.8.1",
+   "gameId": "noreya-the-gold-project-211738",
+   "displayName": "Patch 0.8.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-21T09:27:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only one week has passed and we already have a good patch to deploy, fixing various bugs !",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nothing major to say today, so let's get straight to the point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch log 0.8.1",
+     "items": [
+      {
+       "text": "Fix Paramite going through the ceils and walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Enemies spawned by the Boss 6 \"Salluste\" does not despawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Slow-motion with the skeleton/ghost hands in various situations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 2 \"Golden Widow\" stay stuck on the floor above us",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 6 \"Salluste\" jumping out of the area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 1 \"Golden Guardian\" music starting after diying in the room when he is already dead",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix using keys in the paus menu prevent to cast the spell after closing the menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Worms end chase trigger to early in b2_04",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix we can still move/jump/attack while cinematic is active againt Boss 6 \"Salluste\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Lights map are offseted compared to standard/gold maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Kali's sprite is off by 1 pixel when Jumping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Giant Worm is now visible in the darkness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix cinematic when Giant Worm Boss goes in the middle of the room to change the phase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Boss 6 \"Salluste\" Switch is activated by default when facing him again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix We can start the fight against the Giant Worm and run away with a frame-perfect jump",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Player Chakram still active after death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Dash Attack Gold doesn't active when dashing from a slope",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We are now entering the final stage of the development of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only one area and the true ending is missing, we also have a few more surprises for you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More very soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 17,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fix Paramite going through the ceils and walls",
+   "keyChanges": [
+    "Fix Enemies spawned by the Boss 6 \"Salluste\" does not despawn",
+    "Fix Slow-motion with the skeleton/ghost hands in various situations",
+    "Fix Boss 2 \"Golden Widow\" stay stuck on the floor above us"
+   ],
+   "sourceIds": [
+    "steam-1760330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1760330/view/5686430301717394532"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-21T09:27:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.201Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-21T09:27:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1760330",
+      "checkedAt": "2026-12-02T16:24:54.201Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-03-21T09:27:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.201Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,3263 @@
+{
+ "game": {
+  "id": "arkheron-368311",
+  "igdbId": 368311,
+  "name": "Arkheron",
+  "cover": {
+   "imageId": "cod9ru",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod9ru.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6xi9",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6xi9.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "arkheron-368311@1.0.0a",
+   "gameId": "arkheron-368311",
+   "displayName": "Hotfix 1.0.0a",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-01T01:04:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have deployed a hotfix to our Early Access 1.0 build to address some of the issues we saw during launch. Thank you for all your bug submissions and communication. We are working swiftly to smooth out the rough edges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spires",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy bots in Spires bot games now get a shuffled mix of loadouts on the standard setup, so encounters vary instead of following a fixed enemy order.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Social",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Joining a party now always offers the option to spectate, instead of only in some cases, so spectating is more consistent for friends joining in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI & Display",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The login reward notification now reads \"Reward\" instead of \"Beta Login Reward,\" now that the beta has ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "UI & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the announcement dialog losing UI focus, which could leave players unable to interact with it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect or incomplete loadouts appearing in Customization before data had finished loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed movement keys not responding after typing with an IME (Input Method Editor), such as Korean input in chat, on Windows.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the progression reset warning appearing when it wasn't supposed to.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visuals & Environment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stuttering and tearing during in-game videos on PS5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed stuttery or unresponsive movement for players with unstable connections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 7,
+    "ps5": 1
+   },
+   "headline": "Fixed incorrect or incomplete loadouts appearing in Customization before data had finished loading",
+   "keyChanges": [
+    "Fixed the progression reset warning appearing when it wasn't supposed to",
+    "Fixed stuttering and tearing during in-game videos on PS5",
+    "Fixed stuttery or unresponsive movement for players with unstable connections"
+   ],
+   "sourceIds": [
+    "steam-3333850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3333850/view/1850460853001331"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-01T01:04:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.752Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-01T01:04:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.752Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-01T01:04:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.752Z"
+  },
+  {
+   "id": "arkheron-368311@1.0",
+   "gameId": "arkheron-368311",
+   "displayName": "Patch 1.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-25T19:33:11.000Z",
+   "notes": [
+    {
+     "title": "ETERNAL ROTATION",
+     "items": [
+      {
+       "text": "With Early Access 1.0, we're moving to the final Eternal lineup for both Ascension and Spires. These Eternals are available in rotation:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Active: Shasur, Dahla, Irenna, Hollow, Ravah, Vaton, Leodin, Penelope, Karriv, Edani",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inactive: Rynshi, Grimwold, Tsu'bo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW ETERNAL: SHASUR",
+     "items": [
+      {
+       "text": "Shasur is an instrument of death. This nimble assassin locks down opponents and cripples their ability to fight back. Her set bonus, Child of War, makes her a terrifying self-sustaining threat. A life consumed by violence taught Shasur one thing: no one is coming to save you. You must save yourself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shasur's Assassin Crown – Flutter Step: Teleport to target in range and deal damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shasur's Trap Amulet – Tanglefoot Trap: Set a trap that damages and roots an enemy in place for 2 seconds. Setting a new trap destroys the old one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shasur's Twin Daggers – Slash the River / Crack the Mountain: A highly mobile 4-hit melee combo. The Weapon Ability leaps into the air and over obstacles; landing on an enemy triggers a flurry of damaging strikes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shasur's Fan of Blades – Subtle Breeze / Gust: A 3-hit melee combo. Hold the Weapon Ability to create a blast of air that damages and pushes enemies away with displacement, up to three gusts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shasur's Eternal Ability – Silence: Silence the abilities of nearby enemies for 4 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shasur’s 2pc Set Bonus – Child of War: Equip any two pieces of Shasur’s set and your attacks and abilities heal you for 25% of the damage they deal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "MEMORIES & QUESTS",
+     "items": [
+      {
+       "text": "Each time you play Arkheron, you may discover a fragment of memory. Memories are tiny glimpses of the past, and offer brief glimpses of the complicated, unfinished business that traps each character inside the Tower. Unlock and collect these memories to gain a fuller understanding of the heroes and villains that populate the world of Arkheron.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "How it works",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Books are the major story arcs of Arkheron. Book of Preludes is the first Book of our story, focusing on Builders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chapters are the seasonal content within a Book. Each Chapter brings new Memories to discover and its own collection to complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Memories are collectible moments of Arkheron’s lore. You unlock them by completing key rooms, then view and collect them in the Memories screen in the front end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PLAYER PROFILE",
+     "items": [
+      {
+       "text": "Player Profiles give you a home for your match history and a way to see how other players have done in theirs. Open any profile from Match History or the Social Panel. This is the first step for Player Profiles. We have more planned for future updates, and we’d love your feedback on what to add next.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What you'll find",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lifetime stats: damage dealt, eliminations, executions, and healing given.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mode stats: Ascension floors reached, Spires climbs, and hours played in Ascension and Spires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recent matches: every player's stats for that match, plus their final loadouts with item tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prefer to keep your history to yourself? Turn on the Hide My Profile setting under Social in your Gameplay settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "DISCORD INTEGRATIONS AND PARTY UPDATES",
+     "items": [
+      {
+       "text": "Getting the squad together just got a whole lot easier. You can now share what you’re up to, join friends straight from Discord, and post invites right in your channels. Available now on PC.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "How it works",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Share your activity: Your Discord profile now shows what you’re up to in Arkheron, including your game mode, party size, and whether you’re queueing, in a match, or spectating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Join from Discord: Click Join on a friend’s Discord activity to go straight to their party or custom lobby. Game closed? Join launches Arkheron and takes you there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Post invites in channels: Share party and custom game invites directly in Discord channels. No more pasting custom lobby codes! Anyone who can see an invite can use it, so pick your channel with care.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Join from your friends list: Choose Join Party on a friend to hop in without waiting for an invite.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay in control: Prefer invite-only? Turn off Open Party in Settings > Gameplay > Social. It’s off by default, and the party leader’s setting applies to the whole party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Good to know",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Requirements: The Discord desktop app must be running, with activity sharing turned on in Discord’s Activity Privacy settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Joining a party: You need to be in the main menu and not already in a party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When Join is unavailable: Parties can’t be joined while queueing or when full. Friends can still join during your match, and you’ll regroup afterward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Invite permissions: If only the party leader can invite, only the leader’s activity shows Join.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW PLAYER EXPERIENCE",
+     "items": [
+      {
+       "text": "Dev note: We've rebuilt the new player experience to set the mood of Arkheron and give players a clear, guided path to getting ready for PvP. The centerpiece is the new onboarding Challenge system. It walks you step by step toward full battles in Spires and Ascension, and rewards you along the way with special cosmetics and plenty of Pages to start unlocking your Collection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Supporting that path, we've updated the opening flow, added a monster combat room to the Training Grounds, put bot teammates into Spires and Ascension Training so practice feels closer to a real match, added loading screen tooltips for the under-the-hood systems, and refreshed the Learn section, which you can open anytime in any mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Onboarding Challenge",
+     "items": [
+      {
+       "text": "The onboarding Challenge has two parts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adapt",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Start with the tutorial, then jump into PvP in Spires to learn the combat, items, and mechanics at the core of Arkheron. Next, take what you’ve learned into an Ascension Training match with bots. Find loot, kill monsters, and take out other teams to be the last team standing in the Tower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ascend",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now it’s for real. Go head to head against 9 other teams of 3 in Ascension. Then complete a full Spires run by clearing all 10 floors before you run out of attempts and fall back to the bottom. Finally, head to the Books tab and spend the Pages you’ve earned to unlock your favorite cosmetics in the Collection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Complete every objective to earn a bundle of cosmetic rewards!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tutorial",
+     "items": [
+      {
+       "text": "New players now see a short intro video before the Tutorial begins, setting the scene for the world of Arkheron before you pick up a weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the end of the Tutorial so the handoff into the rest of the game feels smoother.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated the Tutorial's text and voice-over throughout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added reminder voice-over that nudges you toward your next objective if you seem stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new voice-over for the onboarding Spires that follow the Tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the loadouts your teammates and enemies use in the Learning Spires, so early matches better reflect how the game is actually played.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finished the lighting pass on the Tutorial area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The intro video now has captions, and you can rewatch it anytime from Settings under Miscellaneous.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Learning Spires are now three floors, all 3v3, with tuned-up fights and far less downtime between floors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New tips in the Tutorial and Learning Spires cover upgrades, executions, and buying consumables and anchor abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Training While Queuing",
+     "items": [
+      {
+       "text": "A training while queuing feature has been added, allowing you to jump into the training room while you wait for a match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Selecting \"Play\" will launch you into the training room and start matchmaking for the selected mode/queue as soon as a match is found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When in training, you can see your matchmaking status at the top of the HUD, as well as in the ESC menu, where you can cancel if needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Selecting \"Just Queue\" will keep you in the usual flow, where you start matchmaking and stay on the main queue screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Training Grounds",
+     "items": [
+      {
+       "text": "Dev note: We know there are a lot of requested features for this area and we are actively trying to get some added functionality for our community. We hope you enjoy the most recent updates and hopefully more to come soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monstrous Echo Chamber has been added to the Training Grounds so you can practice against monsters. Teleport down with gear or use the provided chests below for your run.. Each quadrant is currently broken up into Tormentor types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Well of Regrets has been added to Training grounds. This interactive well hurts everyone in the AOE (opposite of Healing well) but doesn't kill you. This is so you can try out consumables, lifesteal abilities and healing abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reset Randy (affectionately dubbed by our community) is back in the Training Grounds, ready to reset your gear whenever you need a fresh start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Layout adjustments have been made to the brawling arena to allow for better spectating of fights below. Go look upon all the murder!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Learn Tab",
+     "items": [
+      {
+       "text": "Refreshed the Learn Tab with new content and an updated layout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the welcome tab and welcome screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Homing is now listed as an attack type, so you can see which attacks track their targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Relic Info item cards now scroll when the text overflows instead of shrinking, and right-clicking a card toggles it to a mechanics view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item descriptions for Primary Attacks have been added or updated across all Eternals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item cards now list crowns, amulets, and weapons in a consistent order everywhere, and weapon cards show attack strings in an easier-to-read format.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Glossary now scrolls properly on controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "SPIRES",
+     "items": [
+      {
+       "text": "Spires now uses a \"win by two\" rule for close games, capped at 7 rounds. When a match is tight, players get to fight it out longer, with more room for strategy changes and real comebacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also made the economy more forgiving on floors 1-10, so you can play what you want. If you opt into an Endless run, though, the economy never resets, so the higher you climb, the more your fragments and versatility matter. Saving your favorites, holding off on upgrades, and taking the occasional eco round will get you further.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After the final match of a run, there is now a tab so you can view both the final match’s stats and also the run total stats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects created by abilities, like turrets and walls, are now cleared at the start of each round.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spires victory dialogue now plays in full instead of being cut off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Spires music for all available Eternals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If the opposing team never connects, the Spires fight is now cancelled cleanly instead of hanging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI sounds are now muted between Spires rounds to cut down on noise.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new Spires tile, the Ancient Tree, for more variety in your runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spires store loadout slot tabs now open only when you click the slot, preventing accidental tab switches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Shrine & Economy",
+     "items": [
+      {
+       "text": "Reworked the Spires shrine UI and cleaned up the shrine layout, making it easier to see what's on offer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A new Random Loadout button in the Spires store picks gear you can afford. It tries to fill your consumables and prefers Eternal items over echo items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item price escalation in Spires is now 25 (down from 50), so you can go much farther with the same loadout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Endless Spires no longer resets your economy between runs. The higher you climb, the more you’ll feel it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An alternate look (purple!) has been created for the Spires Shrine to highlight its gameplay differences to the Ascension Shrine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "ASCENSION",
+     "items": [
+      {
+       "text": "We developed a 30-player version of the Ascension map that will be used adaptively to negate long queue times. The map is identical to the usual Ascension map, except we have featured the abyss as an immediate environmental hazard in some areas, effectively shrinking the play space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now drop anywhere on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The heat spots on the map reveal the moment you hold to commit, so you can more accurately get a live representation of where players are dropping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paid teleporters and doors on the map with high value loot have been highlighted in purple.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players revived at the same spot are now spread out instead of stacking on top of each other.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dead players can no longer ascend loot, closing an exploit around looting after death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new toast shows how many teams remain, so you always know where the match stands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ascension stats and progression are now hidden while spectating, to avoid confusing the spectator view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monsters can now detect players from behind, so flanking carries more risk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Oracle no longer is confused if you are holding a shield.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rejuvenate now costs 100 (down from 150). Channel time is unchanged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chest spawning and small chest placement have been tuned for better balance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the minimum number of beacons that spawn on Floor 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "PARTY SPECTATOR",
+     "items": [
+      {
+       "text": "Parties can now include Spectators, so friends can watch a match in progress and jump in when they're ready.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "How it works",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spectators have an explicit role in the party and can be invited to watch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spectators get a prompt to join matches already in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A spectator who joins a match keeps team voice chat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A spectator who leaves mid-match now also leaves the party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In Spires, a watching party member now joins the team at the next checkpoint on the team's current floor, instead of waiting until the run ends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BOTS",
+     "items": [
+      {
+       "text": "Previous Bot Modes have been renamed Training Ascension and Training Spires respectively. Each mode has been given a difficulty selection to help customize your bot game experience. Each mode will also now pair you with two friendly bots to fight alongside you and better simulate a real player experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Training Ascension",
+     "items": [
+      {
+       "text": "Bots now check for nearby monsters before reviving a teammate, so they're less likely to get you both eliminated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots keep their cooldown abilities ready when only minions are nearby, instead of wasting them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now prefer shorter-range abilities and are spread more evenly across beacons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots with a human teammate now follow you to beacons instead of exploring on their own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now pick up loot politely and respond to your pings during the beacon phase, and will drop Fragments when you ping for them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now buy anchor abilities and their personality's preferred consumable at shrines, and pick a random Anchor on the final floor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bot-only teams are now protected from elite NPCs when no human is nearby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots no longer get stuck trying to reach chests or NPCs behind locked doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Training Spires",
+     "items": [
+      {
+       "text": "Training Spires now includes every Eternal as a possible teammate or enemy, complete with consumables and Anchors, plus 10 new \"shattered\" bot builds for more variety.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bot teammates are now refilled after a Spires Retry, so you're never left short-handed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now use Anchor abilities, equip Spires ally gear without duplicating Eternals, and choose item pickups based on the loadout they'd end up with, making them more realistic opponents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now stay inside the beacon area in Training Spires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bots General",
+     "items": [
+      {
+       "text": "Bots have more varied playstyles and personalities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now call out enemy players when they first spot them, like a human teammate would.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots no longer flicker rapidly between directions when avoiding each other, so their movement looks much smoother.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bots now wait until they’re actually crawling before trying to self-revive, and stop once they’re revived",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "CUSTOM GAMES",
+     "items": [
+      {
+       "text": "Improved lobby selection highlighting, with team removal and controller support, making lobbies easier to manage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Custom lobbies now support team spectators.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Custom Spires games can now be set to win by a margin of 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BOOSTED DODGE",
+     "items": [
+      {
+       "text": "Dev Note: Over the past months we have experimented with our evade system a fair bit. It’s something players use all the time, both for combat and for traversing the tower. We wanted this to feel great as well as inject some skill expression into the experience. There is now a timing aspect to chained dodges that rewards player timing with boosted (distance).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dodging now rewards timing. Every dodge travels 3m, but pressing dodge again inside the timing window turns your next dodge into a Boosted Dodge that travels 4.5m, and hitting the window a third time sends you 6m.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chain all three and you cover 13.5m, versus 9m if you just spam dodge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New animations, visual effects, and audio for the chain of boosted dodges, so a well-timed chain looks and sounds the part.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dodge charges regenerate every 1.5s (updated from previous 2)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved input buffering around dodges, so a dodge pressed slightly early still comes out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dodges now transition back into movement faster, with no sticky feeling at the end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Inputs",
+     "items": [
+      {
+       "text": "Dev Note: We have reworked the core input systems that drive player actions. This means less dropped inputs and a more consistent experience casting abilities and attacking with weapons. We’ve also added some quality of life options to configure how inputs work in game. We will continue to make improvements to input handling in future patches - please continue to give us feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Normalized the existing input queueing system to work consistently across all abilities and attacks, instead of only working for some item combos and not for others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All weapon and ability items for echoes and eternals have had input tuning passes, targeting consistency and combo behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eternal Ability no longer hard-interrupts abilities or weapon attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon Swap no longer hard-interrupts abilities. It still hard-interrupts weapon attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a Hold to Attack setting that enables holding down the attack button to continuously attack with the equipped weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an Input Buffering setting that adjusts the length of the input queue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a \"Single Input Per Scroll\" option, so each mouse-wheel scroll registers only one input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Empowered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once activated/triggered, Empowered now lasts a guaranteed 7s (down from 10s) and decays at 15 points per second (up from 10). Getting Empowered works the same way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Attacks, Hits and Other various changes",
+     "items": [
+      {
+       "text": "Animation addressed multiple root motion issues across combos, but particularly in the first hits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item upgrades now share a single cooldown across all upgrade levels, instead of each level having its own cooldown. This will prevent item-sharing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buffs now apply before damage is calculated and stay active through their final tick, so a buff is never a split second too late or ends too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When you take damage from multiple sources at once, it's now totaled before damage caps apply instead of being capped per hit, making damage totals more predictable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield block durability no longer factors in the blocker's own damage reduction, making block strength consistent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Being rooted no longer stops you from using movement abilities. Abilities like the Greatsword's charge, Irenna's Sword \"Caretaker\"'s Krurian Handshake, and Rynshi's Wrath Cleaver's Savage Leap now still go off while you're rooted; but you won't travel any distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Breakout abilities now also free you from roots and slows, not just stuns. Abilities with breakout include Penelope's Porcelain Parasol, Edani's Outburst Crown, Grimwold's Oscillating Crown, Tsu'bo's Run Free Amulet, Leodin's Sanctuary Amulet, and the Steadfast echo crown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Speed boosts are now unified. Every ability that grants a speed boost now sets your movement speed to +40%, rather than stacking or multiplying with other boosts. This matches how slows already work: every slow is 50%, and only the duration varies. Abilities with a speed boost:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rynshi’s Eternal Ability, Rampage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Steadfast Echo Crown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Grimwold’s Eternal Ability, Magnetic Field",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ravah’s Stalking Amulet, Stalking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Invulnerable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage immunity abilities have been reduced overall, they still enable clutch plays without being oppressive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The invulnerability echo amulet now lasts 1s (from 1.5s),",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage mitigation echo crown now reduces damage by 50% (down from 70%) for 3s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upgrades that added 1s of invulnerability, including Edani's Lunging Hook and Dahla's Vanish Crown at Level 3, are now 0.5s.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eternal Transform",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Channeling an Eternal Transform is no longer immune to crowd control, so a transform can now be interrupted. Transforming was too easy to use as an escape from stuns, and it was confusing for newer players who couldn't counter it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There's a 0.25s delay before an Eternal transformation can be canceled, preventing players from accidentally cancelling a transformation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Eternals now show their real cooldown before transforming, instead of a misleading one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Polished the Eternal Transform visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Healing",
+     "items": [
+      {
+       "text": "Healing in game now has its own distinct visuals, sounds, and \"healing numbers,\" so you can tell what healed you and from where.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Self heals will visually update on the nameplate position, while allied healing will show by their nameplate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Healing previews will be viewable before enemies heal using consumables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Healing previews will be viewable when using a healing well or purchasing rejuvenate from the shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The heal preview no longer gets out of sync.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Healing over time now shows in even batches, making it easier to read how much you're being healed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Status Effects & Feedback",
+     "items": [
+      {
+       "text": "Added buff icons and an active timer bar for ongoing effects to complement existing debuff icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Buff timers now start full, even when the buff reaches you slightly late due to network delay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buff visuals and audio now clear properly when a buff expires or a character dies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When you're Blinded, enemy projectiles outside your sight radius are now hidden too, so Blind works the way you'd expect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burning effects on health bars now stay visible even after an enemy has stealthed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a cast time indicator for Transform.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The reticle now shows attack and ability range, so you can tell at a glance whether a target is in reach.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Polished damage number display and timing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enabled HP bars on the Hollow Wall and other targets that were missing them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Renamed various statuses for clarity",
+     "items": [
+      {
+       "text": "For Vaton's Payback Crown, Damage Return has been updated to Payback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Movement Increase has been updated to Speed Boost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage Reduction has been updated to Resilience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Polished the Scimitar's swipe visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Summon Shrine consumables cost more: healing potions and Healing Wards are now 200 Fragments, and Fortitude shards are 150 Fragments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Copies of the same item on the ground now share a cooldown. Previously, swapping to a second copy of an item let you use its ability again while the first was still on cooldown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Fortitude echo crown's heal over time now applies over 2.5s (down from 3s), and its description now shows the correct duration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Cluster echo amulet no longer snaps your facing direction when cast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Dual Axes echo item's Weapon Ability no longer pushes enemies.(displacement removed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Anchors",
+     "items": [
+      {
+       "text": "The Mending Hands and Last Wish anchor abilities can now be used at any time. Its treated as a buff overlay no matter the state you are in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the description of Refill Anchor to make what it does clearer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Last Wish now brings you back at full health (up from 50%), still without Fortitude, and can be cast while moving without snapping to your camera direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full Heal now takes 2s to cast (down from 2.5s)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Consumables",
+     "items": [
+      {
+       "text": "Consumables now \"lock in\" towards the end of a hold by 5 frames, preventing a player from accidentally cancelling out channeling a consumable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Consumables are now properly limited by stock and are no longer re-granted on the last charge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the consumable cast timer to display the keybinding and the consumable being used.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added visual feedback to indicate when a consumable cast is interrupted or unsuccessful.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Healing Wards now have 50 HP (up from 30) and always show their health bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dahla",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dahla's Eternal Ability, Curtain Call, has been reworked slightly:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the size of the cone’s angle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced hitstun recovery from the pull from 1.5s to 1s, giving pulled enemies a quicker chance to respond.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted recovery timing on the first hit of Dahla's Dancing Blade's Slashing Variation combo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the swipe visual effects on Dahla's Dancing Blade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Curtain Call's cooldown now starts when the ability ends, making it a true 25s cooldown, and its damage is reduced to 30 (from 35).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vanish Crown’s Vanish cooldown increased to 16s at Level 1 (from 15s) and 13s at Levels 2 and 3 (from 12s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Edani",
+     "items": [
+      {
+       "text": "Stopping Edani's Pulling Claws' Irresistible Pull early no longer puts it on cooldown, so cancelling a pull doesn't cost you the ability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the animations on Edani's Lunging Hook and Pulling Claws.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Banish is now blocked by ANTI CC abilities, however Breakout does not work on Banish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hollow",
+     "items": [
+      {
+       "text": "Hollow's Darkling Staff's Wall now has 125 HP (down from 150).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Karriv",
+     "items": [
+      {
+       "text": "The burn applied by Karriv's Searing abilities now has its own status icon, label, and color, so you can tell it apart from other damage over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Karriv's Searing Shovel's Searing Blast cooldown increased to 16s at Level 1 (from 15s) and 13s at Levels 2 and 3 (from 12s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Karriv's Eternal Ability, Fire Cage, cooldown increased to 25s (from 23s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Karriv's Searing burn is now 30%. It used to do 50% more damage to health and 50% less to Fortitude.That number is now reduced both ways. 30% more to health and 30% less to Fortitude. (1.3 and .7)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Leodin",
+     "items": [
+      {
+       "text": "Leodin’s Radiant Crown’s Radiant Shield cooldown now starts when the ability ends, instead of when it’s cast. The 20s cooldown is unchanged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leodin’s Glint Spear’s Reflect cooldown increased to 16s at Level 1 (from 14s) and 14s at Levels 2 and 3 (from 12s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leodin’s Glint Spear’s Divine Thrust now travels 3m when fully charged (down from 4m).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leodin’s Eclipse Hammer’s Righteous Swing cooldown increased to 15s at Level 1 (from 12s) and 12s at Levels 2 and 3 (from 10s), bringing it more in line with other Weapon Abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leodin’s Sanctuary Amulet cooldown increased to 16s at Level 1 (from 14s) and 14s at Levels 2 and 3 (from 12s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the impact timing for animation/vfx hit. This included a small vfx tweak to match the hit radius and the hit was pushed back a few frames.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Leodin’s minimap arrow is now hidden from enemies while he’s in the air during his Eternal Ability, Sky Strike, so opponents can’t use it to track where he’ll land.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the reticle on Leodin's Glint Spear for clearer, more accurate aiming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Penelope",
+     "items": [
+      {
+       "text": "Reduced channel time on Penelope's Eternal Ability, Look How I Shine to 1.6s from 2s. Also polished its visual effects and voice-over timing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Penelope's Looking Glass' Light Up the Sky now detonates at each Flying Shard's exact location, including shards still in flight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Penelope's Porcelain Parasol now deals 4 damage per shot (down from 5), so a full 10-shot burst deals 40 instead of 50.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Penelope's Porcelain Parasol's Under the Weather dodge travels 1m farther if you're holding a direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sliding no longer breaks the tether from Penelope's Correction Amulet's Lock the Door. Only airborne attacks, teleports, and phase abilities break it instantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Ravah",
+     "items": [
+      {
+       "text": "Updated visual effects on Ravah's Talonflight Crossbow for clearer feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New audio for Ravah's Ascension.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The cooldown for Level 2 and 3 for Ravah's Talonflight Crossbow's Unload is now 12 (increased from 10).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ravahs Stalking Amulet maintains the speedboost the entire time you are in stealth (up from 3 seconds) but is a flat 40%, down from 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Vaton",
+     "items": [
+      {
+       "text": "New crystal model and visual effects for Vaton's Serpent Staff's The Pillars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The slow from Vaton's Seeing Eye's Ruinous Downfall now lines up with its visual effect",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rynshi (Inactive)",
+     "items": [
+      {
+       "text": "Rynshi's Eternal Ability, Rampage, has been streamlined. It no longer grants Steadfast or a cooldown-reduction buff (your cooldowns still reset when it starts), and its movement speed buff now lasts 5s (down from 6s).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tuned the combo on Rynshi's Fury Bracers' Fury Punches: targeting is stickier, and every hit now carries you the same distance forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated visual effects on Rynshi's Wrath Cleaver.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rynshi's set bonus now grants 35% damage mitigation (down from 40%).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rynshi's Wrath Cleaver's Savage Leap now deals 40 damage (down from 45).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rynshi’s Wrath Cleaver Savage Leap CD for level 2 and 3 is now 12 from 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tsu'bo (Inactive)",
+     "items": [
+      {
+       "text": "Tsu'bo's Run Free Amulet no longer slows at Level 3, and its lifesteal is back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first two hits of Tsu'bo's Ripper Blades' Slash and Smash combo now deal 12 damage (up from 10).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Grimwold (Inactive)",
+     "items": [
+      {
+       "text": "The charge-up and elimination sounds on Grimwold's Charged Rings' Particle Shot are louder, making a charged shot easier to hear coming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "CONTROLS",
+     "items": [
+      {
+       "text": "The default map keybind on keyboard and mouse is now Alt, to avoid conflicts with the Steam overlay.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Controller players can now bind Transform to a single button instead of being locked to a two-button chord.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Comms wheel: D-pad Right now opens it, and recentering the stick makes your selection. All comms wheel pings are now available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cursor confinement is now off by default, and can be turned on in Options if you want the cursor locked to the game window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aim confirm and cancel now follow your bound attack and ability inputs, instead of separate fixed buttons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When navigating into your loadout from the map screen with a controller, focus now starts on the side you pressed toward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Controls screen follows whichever gamepad you used last, and switching controllers no longer wipes your other controllers' bindings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Analog stick input is ignored when rebinding buttons, preventing accidental stick binds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The binding conflict prompt now shows controller buttons when you're using a controller, instead of keyboard keys.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Keyboard glyphs now match your Windows keyboard layout.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a setting to disable controller cursor attraction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added hold-to-interact support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved controller navigation in the Social Menu, and made controller button prompts more reliable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed the Walk/Crouch/Sneak option/keybind.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Crouch walking (which hides footsteps) didn’t serve a major impact to gameplay so we have removed it from the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "SOCIAL",
+     "items": [
+      {
+       "text": "Communities is live, connecting Discord party finding directly to the game client.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Find Party now lists your existing solo reservation instead of creating a new party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Region select now shows population data, so you can choose a server with an active player base.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player tags now appear as badges on nameplates and the HUD.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added profile privacy controls in the Social Panel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Party invites now appear on any front-end screen, not just the one you're on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party join codes now update automatically when the party changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party members' cosmetics now refresh in real time as soon as they change gear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Parties can no longer queue while a member is still in a match, preventing broken party states.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Party team spectators now get face-off lists and results screens, can leave with their party, and can only spectate their own team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new spectator count shows who's watching your team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your text chat channel selection now persists when you requeue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chat text is slightly larger for legibility on TVs, and social panels on console use larger fonts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Discord integration now keeps retrying after a failed sign-in refresh, instead of giving up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Streamlined the player report flow by removing an extra step.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PS5: The Friend Code field is no longer editable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Added a noise cancellation setting for voice chat (PC only).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "You can now join a friend's open party directly from your friends list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A setting has been added to allow you to control whether or not your parties are open to join.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now manage your party while in a match, with updated flows for leaving a match as a party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Invites, friend requests, and block options are now hidden until your social lists finish loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Offline players now see right away why login failed, with a Try Again option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI & DISPLAY",
+     "items": [
+      {
+       "text": "Redesigned the loading screen and item info cards, and added new loading screen content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Xbox Achievements are now supported on Xbox PC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Polished the Match Stats screen, end-of-game screens, and end-of-match presentation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New frame rate limit options for gameplay, menus, and when the game is out of focus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New motion blur slider (PC only).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The revive card now shows the player's portrait, including their Eternal portrait if they were transformed, so you can see at a glance who you're reviving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map hub teleporters are now linked by a faint line that fills in when you hover, making it clearer where each one leads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The map inventory hint now stays visible after it fades in, instead of disappearing too soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased text size across the UI, along with a general legibility pass.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ability descriptions now support longer, multi-line text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a bar for Dahla's Throwing Knives' Blade Barrier and a tooltip for Dahla's Petal Dance Amulet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The death recap is clearer: status text stays readable when several statuses apply, \"Stunned\" shows on the hit that caused it, damage over time rows are labeled, and more damage sources are credited correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Setting descriptions now stay visible while you toggle a setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Queue status no longer shows blank, and you're now told when the next wave is about to form so you know when to get ready.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an error screen when you disconnect while joining a game, instead of leaving you stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Corrupted or damaged installs now show a clear error message instead of crashing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now open the account site directly from the game by scanning a QR code.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Date of birth entry now uses drop-downs instead of free text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The return button is now hidden between Spires match screens to prevent accidental exits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the PlayStation icon and the Eternal input glyph.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Added a common settings screen on first launch, so you can set the essentials before you play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Loading tips have been expanded with Eternal-specific tips, Spires and challenge tips, and item lore. Tips now show ability names with the right input glyphs, and you can step back to the previous tip.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item pings in the ping feed now show the Eternal's icon and the full \"Eternal's Item\" name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the map legend for 1.0, with new icons for High Value Loot areas, teleporters, and doors. Lower-level map rooms now show their map group and neighboring rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The age gate and terms of service now appear before an account is created automatically.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Polished the F1 screen and game mode select.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ground items that would upgrade your equipment now show a sharp yellow beam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item tooltips now appear when you hold Show Ground Items while standing over an item (Left Alt on keyboard, D-pad Left on controller).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Your equipment always shows its Eternal set icons, and they glow when a set bonus is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Random skin now keeps its roll into your match, can be rerolled manually from the Customization screen, and picks from all of your owned skins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HUD ability slots now show a gold frame when equipped, a visible cooldown drain, and clear feedback when an ability use is denied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ability descriptions now show arrows for buffed values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller button prompts in Settings now match the current controller art.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Colorblind sub-options are now hidden in first-launch settings when the colorblind filter is set to None, since they don't apply.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Leave button is now hidden after voting or while matchmaking is in progress, preventing accidental exits mid-vote or mid-queue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the end-of-match \"Team N won the match\" banner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "ART & VISUAL UPDATES",
+     "items": [
+      {
+       "text": "Lighting updates have been deployed for Mahara, Archivist, Spires and Training. Ancient and Bloom will be updated in a future patch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the look of volumetric fog across the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various environmental art polish for Ascension and Spires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player Line-of-Sight now utilizes volumetric fog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Healing Well and Well of Regrets now have distinct visual effects, and the Healing Well has an updated light.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a display configuration flow upon first launch to calibrate HDR and SDR displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you switch in or out of HDR between monitors, or switch monitors entirely, you will automatically be taken through the flow again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Calibration settings have been added to the settings menu to fine-tune at any time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Calibration now has finer sliders and separate steps for HDR White Point and Black Point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the intro cinematic to its final version, with a refreshed audio mix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replaced outdated Smart Tip and Loading Screen images with updated artwork.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Arkheron app icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mahara: added Abyss blockers to keep players from falling or seeing out of bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spires: updated lighting on some tiles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "AUDIO",
+     "items": [
+      {
+       "text": "New sound for movement speed buffs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Training Grounds music now changes based on the Eternal items you have equipped, just like the Spires checkpoint room, and fades as you move away from the shrine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New sound for the Rift Arena wall drop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New UI sound when one of your abilities is Silenced, so you know why it isn't working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Eternal Ability mix polish, with louder Eternal cast voice-over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Voice-over balancing passes for banter, callouts, and combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ambient Abyss audio is now muffled while you're inside a Challenge Rift.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy footsteps are quieter during beacon fights so combat cues are easier to hear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The cooldown UI sound is louder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New audio for the Teams Remaining banner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Mahara bells ambience in the front end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Anchor abilities are louder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All Commswheel options now have associated SFX pings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Low health heartbeat audio added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a volume setting for the heartbeat audio effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added subtitle markers to the intro cinematic voice lines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "PERFORMANCE",
+     "items": [
+      {
+       "text": "Dev Note: Performance has been a major focus for our team heading into Early Access. Over the past few months we've worked across nearly every part of the game, including visual effects, lighting, UI, audio, and the systems that run every frame for all platforms. A lot of this work was guided by your bug reports and what we learned during the Crossplay Beta. We hope you'll notice higher and steadier frame rates with fewer hitches, particularly on consoles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All platforms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the CPU cost of UI/HUD, particularly in combat, including health bars, ability cooldowns, reticles, nameplates, status effects and timers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the CPU cost of UI animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the CPU cost of preparing each frame for rendering, including lighting, shadows and decals, improving frame rate in combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the CPU cost of character, ability and animation updates in combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the CPU cost of visual effects simulation, improving frame rate in heavy combat, particularly on lower core count machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the CPU cost of map rendering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the GPU cost of post-processing, including bloom, anti-aliasing, and status effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the GPU cost of lighting and decals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the GPU cost of rendering visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the GPU cost of volumetric fog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the GPU cost of UI visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the hitch the first time you open the map in a match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced memory and storage space used by UI art and lighting data.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced memory used by character models.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "STP upscaling: Dynamic resolution can now adjust continuously instead of in fixed steps, and uses less memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized many ability and environment visual effects to reduce their cost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved level of detail for distant scenery, reducing rendering cost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the hitch the first time you open a shrine or chest in a match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the hitch the first time you open the Spires store in a match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced audio memory use and audio-related hitches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced hitches when switching tabs in Custom Games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved prediction of other players and bots to reduce stop-motion-style stepping in their movement and animation, especially on high-ping or unstable connections and at high frame rates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced memory leaks and fragmentation that increased memory use with each match played in a session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved dynamic resolution with more accurate performance measurements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "PS5 and Xbox Series X|S",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Moved some rendering work to async compute, improving GPU performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Xbox Series X|S: Fixed audio processing interrupting game and rendering work, which caused stutters in combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "PS5: The game now spreads its work across more CPU cores, giving a steadier frame rate in combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "PC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a CPU-GPU synchronization stall when sending data to the GPU, which lowered frame rate on some systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added frame rate limit options for gameplay, menus and when the game is in the background (Graphics > Advanced). Menus and the background are limited by default. This may help reduce power use, heat and fan noise.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved dynamic resolution when VSync is on, particularly with a frame rate limit, reducing unnecessary drops in resolution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed misc shader compilation hitches by pre-warming all shaders (some map shaders and volumetric shaders were missing from warmup).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Reduced the GPU cost of STP upscaling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Graphics > Upscale Quality->Ultra renamed to Native.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Add Graphics > Advanced > Motion Blur option. Disabled by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 47,
+    "fixed": 1,
+    "balance": 31,
+    "other": 289,
+    "ps5": 4
+   },
+   "headline": "Shasur's Assassin Crown – Flutter Step: Teleport to target in range and deal damage",
+   "keyChanges": [
+    "Shasur's Eternal Ability – Silence: Silence the abilities of nearby enemies for 4 seconds",
+    "Added reminder voice-over that nudges you toward your next objective if you seem stuck",
+    "Added new voice-over for the onboarding Spires that follow the Tutorial"
+   ],
+   "sourceIds": [
+    "steam-3333850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3333850/view/1850460852982684"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-25T19:33:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.748Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-25T19:33:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.749Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-25T19:33:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.749Z"
+  },
+  {
+   "id": "arkheron-368311@0.23.0c",
+   "gameId": "arkheron-368311",
+   "displayName": "Hotfix 0.23.0c",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-16T21:13:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’ve deployed a hotfix for Patch 0.23.0. Check out the updates below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where swapping weapons mid-action would cause the player to unintentionally slide across the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced the forward acceleration of Dual Axe's primary combo attack, preventing a weapon swap traversal exploit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Bashing Shield's primary combo attack travel distance to bring it in line with other traversal attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Item cooldowns are now shared across all copies of the same item that a player holds, preventing players from stacking duplicates to bypass cooldown restrictions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Reduced the forward acceleration of Dual Axe's primary combo attack, preventing a weapon swap…",
+   "keyChanges": [
+    "Reduced Bashing Shield's primary combo attack travel distance to bring it in line with other traversal attacks",
+    "Fixed an issue where swapping weapons mid-action would cause the player to unintentionally slide across the ground",
+    "Item cooldowns are now shared across all copies of the same item that a player holds, preventing players from stacking duplicates to bypass…"
+   ],
+   "sourceIds": [
+    "steam-3333850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3333850/view/1846651706683120"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T21:13:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.741Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T21:13:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.741Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-16T21:13:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.741Z"
+  },
+  {
+   "id": "arkheron-368311@0.23.0b",
+   "gameId": "arkheron-368311",
+   "displayName": "Hotfix 0.23.0b",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-05T18:18:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’ve deployed a quick hotfix for Patch 0.23.0. Check out the updates below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the game could freeze and show \"Not Responding\" if you were revived while alt-tabbed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the launcher could close the game during a slow first launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved how we detect and report game hangs, so we can separate brief stalls from true freezes and fix them faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a crash on launch on some older processors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several memory leaks that caused memory use to grow the more matches you played in one session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Console",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some players on PlayStation showed as Offline and couldn't use party actions, such as leaving a party or joining a custom lobby, if their friends list failed to load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Fixed an issue where your friends or blocked players list could fail to load or load only partly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that could happen during the loading screen when entering a floor in the Spires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 7,
+    "balance": 0,
+    "other": 3,
+    "ps5": 1
+   },
+   "headline": "Improved how we detect and report game hangs, so we can separate brief stalls from true freezes and…",
+   "keyChanges": [
+    "Fixed an issue where the launcher could close the game during a slow first launch",
+    "Fixed a crash on launch on some older processors",
+    "Fixed an issue where your friends or blocked players list could fail to load or load only partly"
+   ],
+   "sourceIds": [
+    "steam-3333850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3333850/view/1845383656394327"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-05T18:18:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.740Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-05T18:18:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.740Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-05T18:18:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.740Z"
+  },
+  {
+   "id": "arkheron-368311@0.23.0a",
+   "gameId": "arkheron-368311",
+   "displayName": "Hotfix 0.23.0a",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-22T00:14:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’ve deployed a quick hotfix for Patch 0.23.0 as we head into the Crossplay Beta this upcoming weekend. Check out the updates below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steadfast and cooldown reduction are removed from Rynshi’s Eternal ability, Rampage. Movement speed is reduced (from 6 seconds to 5 seconds).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stun from Dahla’s Eternal ability, Curtain Call, stun reduced (from 1.5 seconds to 1 second).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arrival banner from the frame collection has been removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bashing Shield’s secondary attack (Block & Bash) durability ignores the blocker’s damage reduction, and no longer benefits from damage reduction from Set Bonuses or becoming Empowered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bashing Shield’s secondary attack (Block & Bash) now only blocks from the front",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where text chat was disappearing between matches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where text chat would break when you requeue for a game mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where players could use teleport abilities between Spires rounds to jump over the arena wall during the countdown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug where text chat was disappearing between matches",
+   "keyChanges": [
+    "Fixed a bug where text chat would break when you requeue for a game mode",
+    "Fixed a bug where players could use teleport abilities between Spires rounds to jump over the arena wall during the countdown",
+    "Stun from Dahla’s Eternal ability, Curtain Call, stun reduced (from 1.5 seconds to 1 second)"
+   ],
+   "sourceIds": [
+    "steam-3333850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3333850/view/1844115010502772"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-22T00:14:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.738Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-22T00:14:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.738Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-22T00:14:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.738Z"
+  },
+  {
+   "id": "arkheron-368311@0.23.0",
+   "gameId": "arkheron-368311",
+   "displayName": "Patch 0.23.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-15T22:33:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "It’s time for the 0.23 Patch Notes – everything you see here will be playable during the upcoming Crossplay Beta!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since the last time we checked in, we’ve made a ton of fixes and improvements based on what so many of you shared with us. We’re grateful for all your feedback so far (yes, we read it all!) and we hope you’ll see a lot of that reflected in the updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the patch notes and bug fixes on our website.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Check out the patch notes and bug fixes on our website",
+   "keyChanges": [
+    "It’s time for the 0.23 Patch Notes – everything you see here will be playable during the upcoming Crossplay Beta!"
+   ],
+   "sourceIds": [
+    "steam-3333850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3333850/view/1844115010487636"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-15T22:33:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.737Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-15T22:33:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3333850",
+      "checkedAt": "2026-12-02T16:23:51.737Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-15T22:33:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.737Z"
+  }
+ ],
+ "issues": []
+}

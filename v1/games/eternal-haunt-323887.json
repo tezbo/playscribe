@@ -1,0 +1,588 @@
+{
+ "game": {
+  "id": "eternal-haunt-323887",
+  "igdbId": 323887,
+  "name": "Eternal Haunt",
+  "cover": {
+   "imageId": "co93nz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co93nz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3e80",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3e80.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "eternal-haunt-323887@0.0.6",
+   "gameId": "eternal-haunt-323887",
+   "displayName": "Update 0.0.6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-05T14:22:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Version 0.0.6 Patch Notes - Performance improvements and new graphics options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Graphics Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new Environment Details graphics setting with Low, Medium, High, and Ultra presets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The new setting adjusts foliage, terrain, and environment rendering distance to help players balance visual quality and performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance & Optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced shadow cost across foliage and environment assets, including bamboo, trees, bushes, grass, and select pickup objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Tuned bamboo LOD transitions to improve performance when viewing foliage at a distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "UI & Menu Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the Environment Details option to the graphics settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added localization support for the new Environment Details setting across supported languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues with the shadow quality controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "General backend cleanup and stability improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 1,
+    "balance": 2,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added a new Environment Details graphics setting with Low, Medium, High, and Ultra presets",
+   "keyChanges": [
+    "Tuned bamboo LOD transitions to improve performance when viewing foliage at a distance",
+    "Reduced shadow cost across foliage and environment assets, including bamboo, trees, bushes, grass, and select pickup objects",
+    "Fixed issues with the shadow quality controller"
+   ],
+   "sourceIds": [
+    "steam-2900990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2900990/view/1836506165574050"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-05T14:22:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2900990",
+      "checkedAt": "2026-12-02T16:24:21.688Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-05T14:22:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2900990",
+      "checkedAt": "2026-12-02T16:24:21.689Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-05T14:22:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:21.689Z"
+  },
+  {
+   "id": "eternal-haunt-323887@0.0.5",
+   "gameId": "eternal-haunt-323887",
+   "displayName": "Update 0.0.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-04T19:26:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Version 0.0.5 Patch Notes - Bug fixes and quality of life changes based on user feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Content",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new scare events and horror encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an in-game tutorial for the Ofuda Gacha mechanic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new audio feedback when ice blocks melt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved environmental lighting and atmosphere.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Refined several animations and visual sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated gameplay feedback based on player testing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lowered the default mouse sensitivity for new players.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Updated localization across supported languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Controller Support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed controller navigation issues within inventory menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Inventory menus now automatically select the first available option when using a gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved controller detection and input handling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed audio continuing to play during scene transitions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved sound fade-outs when loading new scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Performance & Optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added additional lighting optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Performed scene and asset cleanup to improve overall performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issues with inventory interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various door and interaction bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several puzzle and gameplay issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "General stability improvements and miscellaneous bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 5,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Added new scare events and horror encounters",
+   "keyChanges": [
+    "Added an in-game tutorial for the Ofuda Gacha mechanic",
+    "Added new audio feedback when ice blocks melt",
+    "Improved environmental lighting and atmosphere"
+   ],
+   "sourceIds": [
+    "steam-2900990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2900990/view/1834602721188560"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-04T19:26:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2900990",
+      "checkedAt": "2026-12-02T16:24:21.687Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-04T19:26:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2900990",
+      "checkedAt": "2026-12-02T16:24:21.688Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-04T19:26:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:21.688Z"
+  },
+  {
+   "id": "eternal-haunt-323887@0.0.4",
+   "gameId": "eternal-haunt-323887",
+   "displayName": "Update 0.0.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-07T21:14:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Version 0.0.4 Patch Notes - Bug fixes and quality of life changes based on user feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "UI & Menu Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Refreshed the main menu layout for a cleaner and more consistent experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved settings menu alignment and scaling across different resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated button visuals, hover states, and interaction feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enhanced popup and confirmation dialog presentation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controls & Input",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved control rebinding and duplicate input detection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issues with cancel/back actions during menu and puzzle interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Puzzle Interaction Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved puzzle camera interaction flow and exit behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed several edge cases where player controls could remain locked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved input restoration timing after exiting puzzles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Visual & Text Updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved font rendering and readability throughout menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated various UI elements for a more polished appearance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes & Stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several missing UI references that could cause menu issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved menu interaction stability and responsiveness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "General cleanup and backend improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 4,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Improved control rebinding and duplicate input detection",
+   "keyChanges": [
+    "Improved puzzle camera interaction flow and exit behavior",
+    "Improved input restoration timing after exiting puzzles",
+    "Fixed several edge cases where player controls could remain locked"
+   ],
+   "sourceIds": [
+    "steam-2900990"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2900990/view/1832065502813409"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-07T21:14:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-2900990",
+      "checkedAt": "2026-12-02T16:24:21.686Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-07T21:14:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2900990",
+      "checkedAt": "2026-12-02T16:24:21.686Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-07T21:14:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:21.686Z"
+  }
+ ],
+ "issues": []
+}

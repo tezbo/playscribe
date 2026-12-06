@@ -1,0 +1,207 @@
+{
+ "game": {
+  "id": "neon-chrome-18954",
+  "igdbId": 18954,
+  "name": "Neon Chrome",
+  "cover": {
+   "imageId": "co4z6k",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4z6k.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ardb6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ardb6.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "neon-chrome-18954@1.2.1",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.2.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-02-03T12:52:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed rendering issues on macOS Big Sur",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed launch crash on older macOS versions: The older macOS build can be found in macos_old branch, in case the newer build doesn't work on older macOS versions. To change the branch for a game:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Right click the game, and select Properties....",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select Betas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select the branch from Select the beta you would like to opt into drop-down list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Close the window. The game should update to reflect the selected branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Right click the game, and select Properties",
+   "keyChanges": [
+    "Select the branch from Select the beta you would like to opt into drop-down list",
+    "Close the window. The game should update to reflect the selected branch",
+    "Fixed rendering issues on macOS Big Sur"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4051520269922055991"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-02-03T12:52:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-02T16:24:51.752Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-02-03T12:52:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-02T16:24:51.752Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-02-03T12:52:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:51.752Z"
+  },
+  {
+   "id": "neon-chrome-18954@1.2.0.0",
+   "gameId": "neon-chrome-18954",
+   "displayName": "Update 1.2.0.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-01-28T09:27:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed rendering issues on macOS Big Sur",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The older macOS build can be found in macos_old branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed rendering issues on macOS Big Sur",
+   "keyChanges": [
+    "The older macOS build can be found in macos_old branch"
+   ],
+   "sourceIds": [
+    "steam-428750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/428750/view/4050393736337621939"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-28T09:27:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-02T16:24:51.751Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-28T09:27:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-428750",
+      "checkedAt": "2026-12-02T16:24:51.751Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-01-28T09:27:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:51.751Z"
+  }
+ ],
+ "issues": []
+}

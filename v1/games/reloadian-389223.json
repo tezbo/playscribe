@@ -1,0 +1,1774 @@
+{
+ "game": {
+  "id": "reloadian-389223",
+  "igdbId": 389223,
+  "name": "Reloadian",
+  "cover": {
+   "imageId": "cobhro",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobhro.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar59j2",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar59j2.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "reloadian-389223@major-2026-06-23",
+   "gameId": "reloadian-389223",
+   "displayName": "Balance Update: Enemy Damage Reduced & More Potions Added",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-23T01:34:52.000Z",
+   "notes": [
+    {
+     "title": "Patch Notes - Balance Update",
+     "items": [
+      {
+       "text": "Hello Reloadians,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We have released a new balance update focused on improving the early run experience, reducing sudden difficulty spikes, and making melee weapon builds feel more consistent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Enemy Adjustments",
+     "items": [
+      {
+       "text": "Reduced the attack damage of all NPC enemies by 20%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the HP of Shield Soldiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Further reduced the damage of the Elite Spearman's aerial spinning attack by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Recovery Item Changes",
+     "items": [
+      {
+       "text": "Added more potion pickup locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Upper area: Potions can now be found in 2 locations. Added 1 new potion location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lower area: Potions can now be found in 2 locations. Added 2 new potion locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Module & Weapon Balance",
+     "items": [
+      {
+       "text": "Increased the appearance rate of melee weapon modules.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the damage of Electric Grenades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We will continue to monitor player feedback and keep adjusting the balance throughout Early Access.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 8,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added more potion pickup locations",
+   "keyChanges": [
+    "Reduced the attack damage of all NPC enemies by 20%",
+    "Reduced the HP of Shield Soldiers",
+    "Further reduced the damage of the Elite Spearman's aerial spinning attack by 50%"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1835871199314402"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T01:34:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.259Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T01:34:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.259Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-23T01:34:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.259Z"
+  },
+  {
+   "id": "reloadian-389223@hotfix-2026-06-19",
+   "gameId": "reloadian-389223",
+   "displayName": "Hotfix Update - Save Data Issue Fixed",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-19T08:52:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Reloadians,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have released a small hotfix update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update fixes an issue where, in some cases, corrupted save data could prevent the game from saving properly or starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Note",
+     "items": [
+      {
+       "text": "Fixed an issue where corrupted save data could block new save data from being created.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved save data handling when abnormal or damaged save files are detected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We apologize for the inconvenience and will continue monitoring player feedback and improving the game during Early Access.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Improved save data handling when abnormal or damaged save files are detected",
+   "keyChanges": [
+    "Fixed an issue where corrupted save data could block new save data from being created"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1835871199306497"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-19T08:52:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.258Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-19T08:52:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.258Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-19T08:52:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.258Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-04-17",
+   "gameId": "reloadian-389223",
+   "displayName": "Demo Update – Combat Expansion & Build Improvements",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-17T10:55:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, this is the Reloadian team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This demo update introduces new systems aimed at expanding combat depth and build variety.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Key Updates",
+     "items": [
+      {
+       "text": "Start with Weapon Selection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now choose both your melee and ranged weapons at the start of each run",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Module System",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "During a run, you can level up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "your character, melee weapon, and ranged weapon through Modules",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Core System Added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Acquire and use special abilities (Cores) during a run",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cores allow you to expand and customize your combat style",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elite Rewards Updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elite enemies now drop Cores",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Provides clearer and more meaningful progression rewards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shop System Changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now level up Cores and Codex in the shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Expands build upgrade options during a run",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Other Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overall balance adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will continue improving the demo based on your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your support helps us a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "Start with Weapon Selection",
+   "keyChanges": [
+    "You can now choose both your melee and ranged weapons at the start of each run",
+    "During a run, you can level up",
+    "your character, melee weapon, and ranged weapon through Modules"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1830163047259718"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-17T10:55:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.257Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-17T10:55:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.257Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-17T10:55:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.257Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-03-31",
+   "gameId": "reloadian-389223",
+   "displayName": "Reloadian Demo Update – Codex Rework & Bug Fixes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-31T08:53:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, this is the Reloadian team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The demo has been updated with a major system overhaul and several improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update focuses on a full Codex system rework, new Codex additions, improved responsiveness, and important bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The biggest change is the direction of the Codex system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Going forward, Codex will be developed as a trigger-based buff system, activating based on player actions and combat situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will enable more distinct builds and deeper gameplay variety.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Key Updates",
+     "items": [
+      {
+       "text": "Full Codex system rework",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Codex added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Codex evolving into a trigger-based buff system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved jump and wall-jump responsiveness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the game would not launch on some D3D12-supported GPUs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the Laser Carbine would occasionally not register hits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed infinite dash bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We focused on improving both game feel and stability in this demo update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Codex will continue to expand as a core system driving build diversity in Reloadian.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll keep improving the game with your input.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🚀 Co-op Playtest is happening this weekend!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Don’t miss it — click “Request Access” now and join the test.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Improved jump and wall-jump responsiveness",
+   "keyChanges": [
+    "Fixed an issue where the game would not launch on some D3D12-supported GPUs",
+    "Fixed a bug where the Laser Carbine would occasionally not register hits",
+    "Fixed infinite dash bug"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1828441623111578"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-31T08:53:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.255Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-31T08:53:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.256Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-31T08:53:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.256Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-03-20",
+   "gameId": "reloadian-389223",
+   "displayName": "Combat Improvements & Room Key Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-20T07:27:30.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Update Patch Notes",
+     "items": [
+      {
+       "text": "We’ve made several improvements to combat responsiveness, multiplayer features, and overall UI clarity. This update also introduces new Codex options and prepares for upcoming playtests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎮 New Features",
+     "items": [
+      {
+       "text": "Room Key Invite System Added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now invite friends using a room key in both Co-op and PvP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚔️ Combat Improvements",
+     "items": [
+      {
+       "text": "Faster Cancel Timing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dash and Shield cancels are now more responsive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🧪 Difficulty & Life Adjustments",
+     "items": [
+      {
+       "text": "Easy: 3 Lives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Normal: 2 Lives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hard: 1 Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Improved readability for",
+     "items": [
+      {
+       "text": "Weapons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Codex",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Core",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🆕 New Codex Added",
+     "items": [
+      {
+       "text": "-50% Max HP / +100% Attack Power",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "-30% Max HP / Increased Critical Chance / Increased Critical Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "📢 Playtest Announcement",
+     "items": [
+      {
+       "text": "We will begin running regular playtests starting next week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "These sessions will focus on",
+     "items": [
+      {
+       "text": "Co-op gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PvP balance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combat tuning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your feedback will directly help shape the game — we hope to see you there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "👉 Make sure to request access to the Steam Playtest and join us!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 3,
+    "other": 10,
+    "ps5": 0,
+    "topNew": [
+     "Room Key Invite System Added",
+     "You can now invite friends using a room key in both Co-op and PvP",
+     "Faster Cancel Timing"
+    ]
+   },
+   "headline": "You can now invite friends using a room key in both Co-op and PvP",
+   "keyChanges": [
+    "Dash and Shield cancels are now more responsive",
+    "50% Max HP / +100% Attack Power",
+    "30% Max HP / Increased Critical Chance / Increased Critical Damage"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1827626365756686"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-20T07:27:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.254Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-20T07:27:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.254Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-20T07:27:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.254Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-03-07",
+   "gameId": "reloadian-389223",
+   "displayName": "Demo Update – D-Pad Support, Combat Improvements & Weapon Balance",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-07T09:40:08.000Z",
+   "notes": [
+    {
+     "title": "Reloadian Demo Update – Controls & Combat Improvements",
+     "items": [
+      {
+       "text": "We've released a new demo update focused on controller usability, combat responsiveness, and weapon balance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🎮 Controller Improvements",
+     "items": [
+      {
+       "text": "D-Pad Movement Support Added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now use the D-Pad for character movement, giving players more flexibility with controller input.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Because of this change, some controller inputs have been updated:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Melee Weapon Swap → RB + X",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ranged Weapon Swap → RB + Y",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Inventory → RB + A",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚔️ Combat Improvements",
+     "items": [
+      {
+       "text": "Earlier Defensive Cancels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now activate Dash and Shield slightly earlier during attack animations, allowing quicker defensive reactions and smoother combat flow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Attack Input Fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where attacks could occasionally fail to trigger during the final frame of an attack animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🧗 Movement Improvements",
+     "items": [
+      {
+       "text": "Wall Jump Adjustment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Wall jumps are now faster and stronger, improving responsiveness and making traversal feel more dynamic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🗡 Weapon Balance",
+     "items": [
+      {
+       "text": "Weapon Range Adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Weapon attack ranges have been refined so the difference between weapons—from daggers to spears—is more noticeable and distinct.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We’ll continue improving the demo based on your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 0,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "We've released a new demo update focused on controller usability, combat responsiveness, and weapon balance.",
+     "D-Pad Movement Support Added",
+     "You can now use the D-Pad for character movement, giving players more flexibility with controller input."
+    ]
+   },
+   "headline": "Because of this change, some controller inputs have been updated",
+   "keyChanges": [
+    "Melee Weapon Swap → RB + X",
+    "Ranged Weapon Swap → RB + Y",
+    "You can now use the D-Pad for character movement, giving players more flexibility with controller input"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1826362059926336"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-07T09:40:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.253Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-07T09:40:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.253Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-07T09:40:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.253Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-02-24",
+   "gameId": "reloadian-389223",
+   "displayName": "Demo Update — PvP & Combat Improvements",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-24T10:23:06.000Z",
+   "notes": [
+    {
+     "title": "⚔️ 1. Tutorial & Content Improvements",
+     "items": [
+      {
+       "text": "Tutorial completion is now automatically saved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved tutorial dialogue and mission brief UI/animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated tutorial boss outro cutscene and Game Over UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed potion count inconsistency at the start of the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The overall tutorial flow and clarity have been refined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🎨 2. UI & Visual Improvements",
+     "items": [
+      {
+       "text": "Reworked weapon selection screen presentation and UI layout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted Match End and Warning UI animation timing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed legacy UI elements and cleaned up prefab structures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Nintendo Pro Controller button icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These changes improve readability and overall presentation, especially in PvP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ 3. Combat & System Improvements",
+     "items": [
+      {
+       "text": "Improved command input responsiveness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted one-handed sword aerial balance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Refined character turning and control feel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated aerial combat tuning per weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Simplified hotkey input conditions and improved stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Expanded Quantum player editor functionality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Combat pacing and overall gameplay feel have been further polished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We’ll continue monitoring gameplay during Steam Next Fest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you notice changes in feel or balance, please share your feedback through the Steam feedback link.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Your input helps us refine and strengthen Reloadian’s combat experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 20,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Tutorial completion is now automatically saved",
+     "Improved tutorial dialogue and mission brief UI/animations",
+     "Updated tutorial boss outro cutscene and Game Over UI"
+    ]
+   },
+   "headline": "Tutorial completion is now automatically saved",
+   "keyChanges": [
+    "Fixed potion count inconsistency at the start of the tutorial",
+    "The overall tutorial flow and clarity have been refined",
+    "Improved command input responsiveness"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1825093633197159"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-24T10:23:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.252Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-24T10:23:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.252Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-24T10:23:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.252Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-02-21",
+   "gameId": "reloadian-389223",
+   "displayName": "PVP Duel Mode Now Live! - Demo Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-21T11:06:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Prove your skill. Outbuild your opponent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The PVP Duel (1vs1) mode is now available in the demo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This isn’t just another versus mode — it’s a roguelike-style PvP experience where your build evolves every round.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Every match is different.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Every choice can change the outcome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚔️ How Duel Mode Works",
+     "items": [
+      {
+       "text": "1️⃣ Choose your Melee Weapon and Ranged Weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2️⃣ Start the round",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3️⃣ After each round, select a Codex upgrade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4️⃣ Shape your build round by round.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each round adds new layers to your build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even when you're behind, the right Codex choice can turn the tide.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🏆 Victory Condition",
+     "items": [
+      {
+       "text": "Earn points each round",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first player to reach 100 points wins the match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quick reactions matter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Long-term strategy matters even more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "👥 1vs1 with Friends",
+     "items": [
+      {
+       "text": "Invite your friends and settle it in a true skill-based duel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Duel Mode is currently being actively balanced and refined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your gameplay and feedback will directly shape its future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "📢 Try the Duel Mode now and share your thoughts through our Steam feedback link.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With your feedback, Reloadian’s PvP will evolve into a sharper, deeper, and more refined combat experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "Prove your skill. Outbuild your opponent",
+   "keyChanges": [
+    "The PVP Duel (1vs1) mode is now available in the demo",
+    "Every match is different",
+    "Every choice can change the outcome"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1825093633189837"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-21T11:06:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.250Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-21T11:06:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.251Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-21T11:06:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.251Z"
+  },
+  {
+   "id": "reloadian-389223@major-2026-02-06",
+   "gameId": "reloadian-389223",
+   "displayName": "Demo Update: Party System & Hard Mode Now Live!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-06T08:35:24.000Z",
+   "notes": [
+    {
+     "title": "Demo Update – Party System & Hard Mode",
+     "items": [
+      {
+       "text": "This demo update introduces party play, Hard Mode, and balance & shop economy adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Party System (Steam Friend Invite)",
+     "items": [
+      {
+       "text": "Steam friend–based party invites are now supported.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Play together in 2–3 player co-op.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies become slightly stronger with more players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "but cooperating with friends is generally easier than playing solo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "During party play, you can use mini chat for quick communication",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(e.g. OK / NO / Wait).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Co-op Revival Rules & Life System",
+     "items": [
+      {
+       "text": "During boss fights, a fallen player can be revived once by a surviving teammate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even if you die, you will be revived automatically if your teammates defeat the boss,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "with no life penalty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a party member loses all 3 lives, they will be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "automatically returned to the Link Room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A spectator mode is planned for a future update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hard Mode",
+     "items": [
+      {
+       "text": "Hard Mode is available to everyone immediately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, due to its difficulty, we recommend clearing Easy Mode first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Playing Easy Mode with friends to learn patterns before attempting Hard Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "is highly recommended (for your mental health).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance & Shop Economy Updates",
+     "items": [
+      {
+       "text": "Character and weapon balance has been adjusted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shop prices have been rebalanced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base character prices have been adjusted so that",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "all players can unlock the remaining two characters with reasonable playtime.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Steam Deck Support",
+     "items": [
+      {
+       "text": "Steam Deck support has been added in this update.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The demo is now optimized for comfortable play in handheld environments.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Coming Next",
+     "items": [
+      {
+       "text": "A Friends PVP Mode is planned for the next update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Until then, enjoy the newly updated co-op and Hard Mode experience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Feedback & Bug Reports",
+     "items": [
+      {
+       "text": "Please share balance feedback and bug reports",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "through the Steam Community Discussions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Wishlist & Follow",
+     "items": [
+      {
+       "text": "Wishlist and follow the game to receive updates about the upcoming PVP release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 4,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "Character and weapon balance has been adjusted",
+   "keyChanges": [
+    "Base character prices have been adjusted so that",
+    "all players can unlock the remaining two characters with reasonable playtime",
+    "through the Steam Community Discussions"
+   ],
+   "sourceIds": [
+    "steam-3125690"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3125690/view/1823825466498875"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-06T08:35:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.249Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-06T08:35:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3125690",
+      "checkedAt": "2026-12-02T16:25:04.249Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-06T08:35:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:04.249Z"
+  }
+ ],
+ "issues": []
+}

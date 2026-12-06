@@ -1,0 +1,1427 @@
+{
+ "game": {
+  "id": "unchained-178075",
+  "igdbId": 178075,
+  "name": "Unchained",
+  "cover": {
+   "imageId": "co419t",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co419t.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3h8n",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3h8n.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "unchained-178075@1.5.5",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.5.5",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-07-19T14:30:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "As part of this update, bots' rotation speed depends on the difficulty set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "As part of this update, bots' rotation speed depends on the difficulty set",
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1838407329263736"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-19T14:30:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.905Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-19T14:30:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.905Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-19T14:30:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.905Z"
+  },
+  {
+   "id": "unchained-178075@1.5.4",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.5.4",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-07-19T05:11:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A new version of Unchained is here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New features",
+     "items": [
+      {
+       "text": "Bots can now use secondary weapon modes to attack other players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bots can now sink when underwater and drown. They cannot swim yet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bots' bodies now rotate according to where they are aiming at, seeming more natural",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Bot difficulty was not properly saved in split screen mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minigun fire sound effect endless loop bug when bots fired it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bots no longer get stuck in AI decision tree loop, causing them to \"tremble\" in place",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Bots can now use secondary weapon modes to attack other players",
+     "Bots can now sink when underwater and drown. They cannot swim yet",
+     "Bots' bodies now rotate according to where they are aiming at, seeming more natural"
+    ]
+   },
+   "headline": "Bots can now use secondary weapon modes to attack other players",
+   "keyChanges": [
+    "Bots can now sink when underwater and drown. They cannot swim yet",
+    "Bots' bodies now rotate according to where they are aiming at, seeming more natural",
+    "Bot difficulty was not properly saved in split screen mode"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1838407329263078"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-19T05:11:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.904Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-19T05:11:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.904Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-19T05:11:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.904Z"
+  },
+  {
+   "id": "unchained-178075@1.5.3",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.5.3",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-05-25T19:22:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bots' AI has been improved significantly, and now bots can be added in split screen mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Bots' AI has been improved significantly, and now bots can be added in split screen mode",
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1833334318577907"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-25T19:22:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.903Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-25T19:22:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.903Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-25T19:22:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.903Z"
+  },
+  {
+   "id": "unchained-178075@1.5.2",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.5.2",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-25T13:25:14.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Bots movement improved in Zenith map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bots don't try to kill their own team mates anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New features",
+     "items": [
+      {
+       "text": "Bots can be played in every map from host menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Bots can be played in every map from host menu"
+    ]
+   },
+   "headline": "Bots movement improved in Zenith map",
+   "keyChanges": [
+    "Bots don't try to kill their own team mates anymore",
+    "Bots can be played in every map from host menu"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1830797770238565"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-25T13:25:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.902Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-25T13:25:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.902Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-25T13:25:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.902Z"
+  },
+  {
+   "id": "unchained-178075@1.5.1",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.5.1",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-23T21:05:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This version fixes an issue in which games were not being displayed in the server browser",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1830797770234272"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-23T21:05:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.901Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-23T21:05:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.901Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-23T21:05:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.901Z"
+  },
+  {
+   "id": "unchained-178075@1.5.0",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.5.0",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-04-21T21:53:50.000Z",
+   "notes": [
+    {
+     "title": "New features!",
+     "items": [
+      {
+       "text": "Bots can be spawned in Mayhem map: This is the first version for the bots enemy AI, which can only be played in Mayhem map at the moment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes and adjustments",
+     "items": [
+      {
+       "text": "Camera rotation bug in spectator mode has been resolved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Bots can be spawned in Mayhem map: This is the first version for the bots enemy AI, which can only…",
+   "keyChanges": [
+    "Camera rotation bug in spectator mode has been resolved"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1830163047269535"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-21T21:53:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.900Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-21T21:53:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.901Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-21T21:53:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.901Z"
+  },
+  {
+   "id": "unchained-178075@1.4",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.4",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-10-03T21:23:35.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes and adjustments",
+     "items": [
+      {
+       "text": "Players can now chat while in the game lobby and while spectating other players!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Teleport and jump pads get activated on local machine, to improve game performance on high latencies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We fixed an issue in which players were able to see the first person arms and weapons of other players when getting too close to their faces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Players can now chat while in the game lobby and while spectating other players!",
+   "keyChanges": [
+    "Teleport and jump pads get activated on local machine, to improve game performance on high latencies"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1811772772521069"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-03T21:23:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.900Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-03T21:23:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.900Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-03T21:23:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.900Z"
+  },
+  {
+   "id": "unchained-178075@1.3",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.3",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-19T02:39:24.000Z",
+   "notes": [
+    {
+     "title": "New features!",
+     "items": [
+      {
+       "text": "New map: Void - Fight your enemies on a floating asteroid in space!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Void includes a new stationary weapon: a dual rocket launcher with CRT monitor to track other players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes & adjustments",
+     "items": [
+      {
+       "text": "Players can crouch instantly when facing lag",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lag doesn't affect jump pad activation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Performance improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "New map: Void - Fight your enemies on a floating asteroid in space!",
+     "Void includes a new stationary weapon: a dual rocket launcher with CRT monitor to track other players."
+    ]
+   },
+   "headline": "New map: Void - Fight your enemies on a floating asteroid in space!",
+   "keyChanges": [
+    "Void includes a new stationary weapon: a dual rocket launcher with CRT monitor to track other players",
+    "Players can crouch instantly when facing lag",
+    "Lag doesn't affect jump pad activation"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1811138915411054"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-19T02:39:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.899Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-19T02:39:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.899Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-19T02:39:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.899Z"
+  },
+  {
+   "id": "unchained-178075@post-2025-09-11",
+   "gameId": "unchained-178075",
+   "displayName": "Fixed player spectator camera",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-11T04:18:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "As part of this fix, we've improved the camera position when spectating other players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "As part of this fix, we've improved the camera position when spectating other players",
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1810503566404696"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T04:18:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.898Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T04:18:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.898Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-11T04:18:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.898Z"
+  },
+  {
+   "id": "unchained-178075@1.2",
+   "gameId": "unchained-178075",
+   "displayName": "Update 1.2",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-11T03:44:04.000Z",
+   "notes": [
+    {
+     "title": "Bug fixes & adjustments",
+     "items": [
+      {
+       "text": "Server browser has been improved to connect faster to a game, and hide \"idle\" servers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug in which the players hands were not being displayed after using a stationary weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Server browser has been improved to connect faster to a game, and hide \"idle\" servers",
+   "keyChanges": [
+    "Fixed bug in which the players hands were not being displayed after using a stationary weapon"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1810503566403824"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T03:44:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.897Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-11T03:44:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.897Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-11T03:44:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.897Z"
+  },
+  {
+   "id": "unchained-178075@post-2025-09-04",
+   "gameId": "unchained-178075",
+   "displayName": "Fixed chat!",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-09-04T05:02:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Chat input has been fixed back again! :D",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Chat input has been fixed back again! :D",
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1809869180022163"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T05:02:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.896Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T05:02:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.897Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-04T05:02:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.896Z"
+  },
+  {
+   "id": "unchained-178075@patch-2025-09-04",
+   "gameId": "unchained-178075",
+   "displayName": "Reverted last patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-04T04:41:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Last patch introduced a breaking change in chat. We had to revert it :(",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Last patch introduced a breaking change in chat. We had to revert it :(",
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1809869180021724"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T04:41:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.895Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T04:41:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.895Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-04T04:41:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.895Z"
+  },
+  {
+   "id": "unchained-178075@1.1",
+   "gameId": "unchained-178075",
+   "displayName": "Patch 1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-04T03:50:55.000Z",
+   "notes": [
+    {
+     "title": "In this version we're introducing the following updates",
+     "items": [
+      {
+       "text": "Implemented Steam achievements!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Make 10 headshots using the Railgun",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Kill 20 players with the chainsaw",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Telefrag 10 players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New features!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Using the chainsaw gives the player a 10% speed boost",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Menus can be navigated using gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "When players pick up the agility power up, they will leave a particle system trail behind them while sprinting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug fixes & adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Server browser games display ping information",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Explosive barrels cannot be moved anymore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "During boot up, if the system requirements are not met, only a warning message is displayed in the console, instead of preventing the player from playing the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Invisibility power up has been nerfed, rendering the player more visible now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Make 10 headshots using the Railgun",
+     "Kill 20 players with the chainsaw",
+     "Telefrag 10 players"
+    ]
+   },
+   "headline": "Make 10 headshots using the Railgun",
+   "keyChanges": [
+    "Kill 20 players with the chainsaw",
+    "Using the chainsaw gives the player a 10% speed boost",
+    "Server browser games display ping information"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1809869180020808"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T03:50:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.894Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-04T03:50:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.895Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-04T03:50:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.894Z"
+  },
+  {
+   "id": "unchained-178075@post-2025-08-29",
+   "gameId": "unchained-178075",
+   "displayName": "Bugfixes, bugfixes everywhere...",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-29T14:06:37.000Z",
+   "notes": [
+    {
+     "title": "This version includes the following fixes",
+     "items": [
+      {
+       "text": "* Explosive barrels cannot be moved anymore, which prevents players from clipping the level sometimes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Server browser menu navigations has been fixed, to allow the user to choose from any game present in the list of available matches",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Explosive barrels cannot be moved anymore, which prevents players from clipping the level sometimes",
+   "keyChanges": [
+    "Server browser menu navigations has been fixed, to allow the user to choose from any game present in the list of available matches"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1809235871620786"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-29T14:06:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.891Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-29T14:06:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.893Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-29T14:06:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.892Z"
+  },
+  {
+   "id": "unchained-178075@post-2025-08-27",
+   "gameId": "unchained-178075",
+   "displayName": "Minor bug fixes and console command improvements",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-27T23:42:08.000Z",
+   "notes": [
+    {
+     "title": "Minor fixes and adjustments have been made, such as",
+     "items": [
+      {
+       "text": "* Improved console command input reading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Stop displaying \"Player has changed their name to...\" message",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "* Bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Also, we've nerfed the Plasma gun secondary fire action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Improved console command input reading",
+   "keyChanges": [
+    "Stop displaying \"Player has changed their name to...\" message",
+    "Also, we've nerfed the Plasma gun secondary fire action"
+   ],
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1809235871568425"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-27T23:42:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.891Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-27T23:42:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.891Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-27T23:42:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.891Z"
+  },
+  {
+   "id": "unchained-178075@post-2025-08-26",
+   "gameId": "unchained-178075",
+   "displayName": "Use Steam username as player name",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-26T19:27:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We're now reading the Steam user name and setting it as the player's name. It is not possible to edit the player name from the game anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-921490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/921490/view/1808601382617672"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-26T19:27:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.890Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-26T19:27:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-921490",
+      "checkedAt": "2026-12-02T16:25:36.890Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-26T19:27:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:36.890Z"
+  }
+ ],
+ "issues": []
+}

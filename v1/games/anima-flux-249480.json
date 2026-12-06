@@ -1,0 +1,125 @@
+{
+ "game": {
+  "id": "anima-flux-249480",
+  "igdbId": 249480,
+  "name": "Anima Flux",
+  "cover": {
+   "imageId": "co87tl",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co87tl.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2xn8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2xn8.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "anima-flux-249480@1.0.9",
+   "gameId": "anima-flux-249480",
+   "displayName": "Hotfix 1.0.9",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-09T14:52:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Please see below the details of this hotfix",
+     "items": [
+      {
+       "text": "Fixed the issue with Kamikaze Overlord getting stuck after bouncing off the ceiling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed the incorrect values for the biomaterial-related achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the softlocking scenario when playing in Co-Op mode in Presses location (when players unlock the second power cell for the presses control panel).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We appreciate your continued support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed the issue with Kamikaze Overlord getting stuck after bouncing off the ceiling",
+   "keyChanges": [
+    "Fixed the softlocking scenario when playing in Co-Op mode in Presses location (when players unlock the second power cell for the presses…",
+    "Changed the incorrect values for the biomaterial-related achievements"
+   ],
+   "sourceIds": [
+    "steam-763180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/763180/view/6360862737592391650"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-09T14:52:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-763180",
+      "checkedAt": "2026-12-02T16:23:50.557Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-09T14:52:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-763180",
+      "checkedAt": "2026-12-02T16:23:50.558Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-09T14:52:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:50.558Z"
+  }
+ ],
+ "issues": []
+}

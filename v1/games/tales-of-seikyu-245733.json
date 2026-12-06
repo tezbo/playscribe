@@ -1,0 +1,2546 @@
+{
+ "game": {
+  "id": "tales-of-seikyu-245733",
+  "igdbId": 245733,
+  "name": "Tales of Seikyu",
+  "cover": {
+   "imageId": "cod85c",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod85c.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar29r8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar29r8.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "tales-of-seikyu-245733@1.1.35",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.1.35",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-18T06:44:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bugfix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Alin, Hephaestus, Oda, Leon, Liliana, and Yoni would wear yukata while walking around town.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the schedule and destination in Nyotengu's first romance quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Dark Fox’s model would not disappear after the story sequence ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where sleeping in the marital bedroom after marrying Anna would not correctly trigger the spouse sleep sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a story progression conflict that occurred when Sasaki's Heart Event 3 was triggered during Kon’s party.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several incorrect character expressions in Anji's ninth Heart Event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multilingual translations for the nine-lives Black Market and several related story and quest texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed the schedule and destination in Nyotengu's first romance quest",
+   "keyChanges": [
+    "Fixed an issue where Dark Fox’s model would not disappear after the story sequence ended",
+    "Fixed several incorrect character expressions in Anji's ninth Heart Event",
+    "Fixed an issue where Alin, Hephaestus, Oda, Leon, Liliana, and Yoni would wear yukata while walking around town"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1840944183787985"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-18T06:44:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.810Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-18T06:44:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.810Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-18T06:44:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.810Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.1.13",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.1.13",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-24T11:40:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Torleone's head was incorrectly offset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Kincho spoke from the wrong location.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the ranch compensation mail could not be claimed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where rocks and rivers disappeared in certain save files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Hephaestus did not appear in the Matchmaking Shrine UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where invalid items in the player’s backpack or the alley prevented the crafting menu from opening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where Torleone's head was incorrectly offset",
+   "keyChanges": [
+    "Fixed an issue where Kincho spoke from the wrong location",
+    "Fixed an issue where the ranch compensation mail could not be claimed",
+    "Fixed an issue where rocks and rivers disappeared in certain save files"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1839041357029301"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-24T11:40:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.809Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-24T11:40:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.809Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-24T11:40:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.809Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@major-2026-07-16",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Tales of Seikyu's Shrine of Love Update Is Live!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-16T12:02:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "It’s time for our very first update after 1.0!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re excited to announce the arrival of Tales of Seikyu’s “Shrine of Love” – a content update with some fun new features and quality-of-life improvements based on your feedback. Here’s a little look at some (but by no means all) of what you can expect from this update. 🌸",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "❤️Manage Your Relationships",
+     "items": [
+      {
+       "text": "Visit the Inari Shrine to weave the threads of fate and adjust your relationships with Seikyu’s romanceable villagers. You’ll now be able to use the Inari Shrine to break up with a partner you’ve romantically committed to, get divorced, and even pursue romance with villagers you’ve previously rejected. Just make sure you’ve got the right offerings to hand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛏️ Spend the Night With Your Spouse",
+     "items": [
+      {
+       "text": "Yokai like their own space, but we appreciate that some of you were a little confused when your spouses moved into their own rooms in your farmhouse. Well, you’re now able to spend the night with your spouse whenever you want by interacting with the marital bed. Whether you want to cuddle up every night or only when you feel like it, it’s your relationship and you get to decide what that looks like 💘",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🧑🏻‍🌾Yokai Scarecrow Improvements",
+     "items": [
+      {
+       "text": "We’ve been working on some adjustments to the Yokai Scarecrow to make farming even easier! Yokai Scarecrows will now tend to their duties (including planting crops) the moment they are placed, and we’ve given them the ability to fertilize crops. You can also now place Yokai Scarecrows in the farming area outside Yiki-Onna’s house for even more efficiency!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🐄Ranching Improvements",
+     "items": [
+      {
+       "text": "Ranch buildings can now be placed within farming areas, giving you more freedom over your farm’s layout. Who says you have to fill your farm with fields, after all? You’ll also now be able to upgrade ranch facilities using the Livestock Bell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🔨Crafting From Chests & Quick Transfer Items",
+     "items": [
+      {
+       "text": "This was a big one for community feedback and we were happy to oblige. We’ve improved the crafting system so that materials stored in storage chests can now be used directly when crafting – no more ferrying items back and forth! We’ve also added a quick-transfer function to storage chests, allowing players to quickly transfer matching items from their inventories into existing stacks within chests at the push of a button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "✍🏻Change Your Name & Rename Your Farmhouse",
+     "items": [
+      {
+       "text": "William Shakespeare once wrote “What’s in a name? That which we call a rose by any other word would smell as sweet…” and we think he was on to something there! Names can hold a lot of meaning, but they don’t have to be forever because you can now change your character name and the name of your farmhouse via the Statistics section in the in-game menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🪞Change Your Body Type",
+     "items": [
+      {
+       "text": "You can change your character’s appearance at any time by entering the character customization menu via any in-game mirror, but our wonderful community pointed out to us that not all of the customisation options were present when doing so. We’ve since updated this feature to allow you to change your character’s body type from masculine presenting to feminine presenting for total freedom of customization. You’re a member of the shapeshifting fox clan after all, you should be able to change your appearance as you please!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll be sharing a more detailed list of patch notes alongside this announcement post, so keep an eye out for that if you want a closer look at everything 1.1. For now, we hope you enjoy these updates and we want you to know that your feedback is just as important and appreciated now as it was during Early Access ( っ˶´ ˘ `)っ♡",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Follow us on any of these platforms for regular Tales of Seikyu news, giveaways, updates and so much more:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "X, Bluesky",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Instagram",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "TikTo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reddit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With love, 💌 Tales of Seikyu Development Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "It’s time for our very first update after 1.0!",
+   "keyChanges": [
+    "With love, 💌 Tales of Seikyu Development Team",
+    "Follow us on any of these platforms for regular Tales of Seikyu news, giveaways, updates and so much more"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1838407329256455"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T12:02:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.808Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T12:02:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.808Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-16T12:02:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.808Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.1.5",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.1.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-16T11:07:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "New Features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a relationship management feature to the shrine. Players can now interact with the shrine to manage their relationships with NPCs, including breaking up, getting divorced, and reopening romance routes with NPCs they previously rejected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Materials stored in storage chests can now be used directly when crafting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a quick-storage feature for storage chests, allowing players to transfer matching item categories from their inventory into a chest with a single action.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a fertilizing function to scarecrows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added warnings in the scarecrow UI for seeds that cannot be planted during the current season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "After getting married, players can now interact with the marital bed and spend the night with their spouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now change their character name and farmhouse name from the Stats screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now change their character’s gender from the character customization screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ranch buildings can now be placed within farmland areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ranch facilities can now be upgraded through the Livestock Bell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved livestock mood calculations, reducing the likelihood of animals becoming unhappy too easily.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removing rotten items now only requires a short press of F.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scarecrows now begin planting seeds immediately instead of waiting until the following day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster Scarecrows can now be placed in the farming area outside Yuki-onna’s house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-pickup is now enabled by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the map icon for the fox den remained visible after the den was opened.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could not enter Yoni’s house during the Bamboo Vine quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where affection points did not refresh immediately after interacting with an NPC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with third-person camera FOV initialization in Photo Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the cooldown for horn production.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where scarecrow watering consumed the player’s stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the first farmhouse upgrade did not take effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the lower half of the wedding kimono could not be crafted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a new tutorial could start while another tutorial was already active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed animation issues during ending cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where bulletin board quests could feature NPCs who had not yet been unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Arrow Statue’s idle configuration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Yuki-onna did not appear in the affection list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where crafting materials could be incorrectly cleared when the recipe index remained unchanged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where triggering a cutscene while fishing could cause the game to freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the collision of the Tuser pet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where animals could continue to be born overnight even when the animal house was full.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the ranch tutorial did not detect an already placed chicken coop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where item icons could display incorrectly when the crafting screen was initialized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with carpet navigation settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where repeatedly pressing the harvest button while transformed could grant experience multiple times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various environment issues, including floating grass on the mountain, terrain clipping on Kappa Island, sitting underwater at the hot spring, flying outside the boundaries of the ruins, and becoming stuck while dashing on the stairs near Theo’s house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Yoni clipped through a tree during a story sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could obtain Fox Form before unlocking Slime Form.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed unstable sorting on the quest screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the NPC house interface remained open after selecting a teleport icon on the world map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could remain seated after leaving the restricted area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where monsters housed in the Monster Hut could incorrectly trigger birth events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 28,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Added a fertilizing function to scarecrows",
+   "keyChanges": [
+    "Added a quick-storage feature for storage chests, allowing players to transfer matching item categories from their inventory into a chest…",
+    "Improved livestock mood calculations, reducing the likelihood of animals becoming unhappy too easily",
+    "Fixed an issue where players could not enter Yoni’s house during the Bamboo Vine quest"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1838407329256348"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T11:07:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.806Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T11:07:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.807Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-16T11:07:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.807Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.59",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.59",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-09T09:50:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the game could become stuck when opening books.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where fishing spots in water areas could be generated incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where romance events could still trigger during the Carp Festival.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Golden Egg game quest from the previous Carp Festival was not properly cleared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Arrow Statues could not be raised inside Monster Huts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the Mill model by reducing the number of particles generated during operation to prevent performance issues and lag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the game could become stuck when opening books",
+   "keyChanges": [
+    "Fixed an issue where fishing spots in water areas could be generated incorrectly",
+    "Fixed an issue where romance events could still trigger during the Carp Festival",
+    "Fixed an issue where Arrow Statues could not be raised inside Monster Huts"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1836506165582872"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-09T09:50:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.805Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-09T09:50:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.805Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-09T09:50:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.805Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.55",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.55",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-06T10:55:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bugfix",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the Hot Springs opening quest could become stuck, preventing players from progressing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented the Scarecrow Yokai from being placed. (Any affected Scarecrow Yokai have been returned to players via in-game mail.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the Hot Springs opening quest could become stuck, preventing players from…",
+   "keyChanges": [
+    "Fixed an issue that prevented the Scarecrow Yokai from being placed. (Any affected Scarecrow Yokai have been returned to players via…"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1836506165575720"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-06T10:55:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.804Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-06T10:55:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.804Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-06T10:55:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.805Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.50",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.50",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-30T09:26:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Shop & Economy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed abnormal business hours for the ranch shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect maximum purchase quantity calculations, abnormal purchase failure reason displays, and several display issues on shop pages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted fish prices, bait configurations, pearl refresh timing, and monster values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "UI & Display",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed incorrect button prompt displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal scrolling in the quest interface, abnormal quest details, and abnormal expired quest displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed UI issues in the collection interface, abnormal horizontal scrolling for locations, and an error when opening a chapter that does not belong to any book.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect relationship level and couple/lover status displays in the friend popup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal value display on the third-person camera zoom slider in photo mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal save prompt positioning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the shortcut menu could not be closed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect crafting category names used in the furnace and charcoal kiln UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Credits font and animation display issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized bulletin board quest countdown text color and bulletin board item name display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map, Navigation & Interaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed abnormal map NPC icon positions, NPC tracking, and indoor map point displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the “Worship” action at the shrine could not be triggered or interacted with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized interaction disabling logic to reduce the risk of lingering interaction options, interacting through walls, and abnormal repeated interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the player would move backward when picking up a mirror.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where auto-pickup still occurred after the player died.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where harvesting was still possible while switching masks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player would stand on the chair when leaving a chair in the dango shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player would stand on the mailbox after opening it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player would sit underwater in the hot spring.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the changing interaction could still be triggered during the Mika03 hot spring story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the sea surface disappeared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Characters, NPCs & Pets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where cats could easily get stuck on stairs during daily routes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Torleone would look at the sky for an extended period.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where cat head accessories did not move together with the head.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential exception when non-humanoid units entered the independent dialogue gaze system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where some NPCs did not play talking animations, bubble dialogue interrupted singing, and multiple NPC bubbles caused abnormal turning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Shuten would get stuck at the edge near Miss Ama’s shop at the end of the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where pets could not move on the second farm, adoptable pets did not avoid obstacles, and the stone golem lacked collision.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal movement when possessing NPCs or animals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could get stuck after turning into a slime upon touching water while possessed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated NPC hot spring schedules.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated NPC animations, NPC skins, some expression assets, and head IK offsets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added monster reaction configurations and optimized NPC talking animation blending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Transformation, Movement & Combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the Tengu form had an overly large collision range near laser puzzles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed combat issues related to projectiles, blocked missile damage checks, attack hit layers, and invalid attack displays from non-player sources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal default states for character gathering idle animations and the WholeBody animation layer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Story, Quests & Festivals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed main story flow and dialogue configuration issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the follow-up story did not trigger immediately after the chicks hatched in Kincho 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dialogue node rollback/residue issues after the shrine trial began.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock during book page collection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the protagonist would repeatedly play the staggering animation after leaving the designated area during Yui’s visit sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal model display during Yui’s overnight timeline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues during the Moon Viewing Festival where everyone wore fox masks in the opening/closing scenes, Yui’s mask displayed abnormally, and festival masks could be dyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized Musashi’s positioning in the farming tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items & Configuration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where sweet potatoes were not categorized as root vegetables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed configuration issues with item tags, item descriptions, item model paths, item prices, monster prices, and more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where fish species probabilities were not recalculated based on the current bait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Scenes & Art Presentation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several scene issues, including missing water in ruins, terrain clipping on Kappa Island, Z-fighting on Fox Ruins walls, wooden fences clipping into the ground, floating oak trees near the mountain god tree, missing collision on ruin pillars, floating black textures in the shrine fox cave, and Bell/Manure models turning black.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed snow/weather and winter presentation issues, including an incorrect winter background in Musashi HE7 and snow appearing inside the farmhouse after Liliana HE2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized the bonfire party scene so the player can more easily talk to Torleone and Seabert.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance & Visual Optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the risk of memory leaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized leaf shadows, startup scene performance, winter day/night presentation, and snow surface performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enabled Depth Priming to reduce the cost of calculating invisible pixels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Terrain detail density now adjusts based on graphics quality settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 45,
+    "balance": 2,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "Added monster reaction configurations and optimized NPC talking animation blending",
+   "keyChanges": [
+    "Adjusted fish prices, bait configurations, pearl refresh timing, and monster values",
+    "Reduced the risk of memory leaks",
+    "Fixed abnormal value display on the third-person camera zoom slider in photo mode"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1836506165561954"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-30T09:26:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.803Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-30T09:26:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.804Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-30T09:26:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.804Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.43",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.43",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-25T08:35:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the money box interaction only increased favor with Musashi and Yohji.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing area limit configuration in the ranch tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Anji_01 could not be started correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where animals in the ranch shop remained completely still.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an incorrect potato model during the cooking animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the sea/water could disappear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a possible WaitForCompletion exception during stall food spawn callbacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could get stuck after petting an animal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where all UI could become hidden in certain cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect label-switching audio in the custom character screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the attack and fish animation behaved abnormally when wearing the “Cool Sea Breeze” outfit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the money box interaction only increased favor with Musashi and Yohji",
+   "keyChanges": [
+    "Fixed a missing area limit configuration in the ranch tutorial",
+    "Fixed an issue where Anji_01 could not be started correctly",
+    "Fixed an incorrect potato model during the cooking animation"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1836506165548416"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T08:35:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.802Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T08:35:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.802Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-25T08:35:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.802Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.40",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.40",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-23T07:26:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where Anji 1 could not be triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where Anji 7 process would skip an extra day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing “No item” output branch in item delivery dialogue in Tatalion 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue in Mika 5 where Fox-tail bubble only played once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where saving was not possible during the map tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where a new unlock UI would still pop up during fatigue dialogue playback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed possible null reference or early interruption in the inventory slot cleanup process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several bugs that could cause crashes, improving overall game stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed exception risk caused by invalid entity references in the Golden Egg Festival event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where inventory expansion items did not correctly consume the full stack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where old save files could retain inventory slot items, and adjusted remaining purchase count calculation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where non-initial NPCs did not receive spring bulletin board quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where fishing at sea could become stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where partner/lover relationship status affected by affection level caused inaccurate relationship display or popups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where shop item remaining quantity did not refresh during initialization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the quick switch UI could not be closed when pressing and releasing a key in the same frame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where follow state was not cleared when switching masks in possession state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where after wedding completion, it was not possible to spend the night with Anna.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where the shrine offering achievement was completed too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved some problematic text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved dialogue camera focus, reducing camera shake or offset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved Tengu flight acceleration mechanics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved teleport point furniture placement experience by adjusting placement boundaries and landing logic to make placement easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved hit animation performance for stone statue monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shortened NPC interaction prompt delay for more responsive feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon shop now sells level 4 weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the number of wild hardwood trees near the farmhouse entrance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cleared an open area in the farmhouse region for ranch facility placement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Report optimization: upload timeout adjusted to 30 seconds; description input now supports better line breaks and multi-line display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Credits now hide other UI when opened, reducing interface overlap issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 19,
+    "balance": 1,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Improved some problematic text",
+   "keyChanges": [
+    "Improved dialogue camera focus, reducing camera shake or offset",
+    "Improved Tengu flight acceleration mechanics",
+    "Improved hit animation performance for stone statue monsters"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1835871199314796"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T07:26:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.801Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-23T07:26:33.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.801Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-23T07:26:33.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.801Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.29",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.29",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-17T14:00:07.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed abnormal trigger conditions for Anna’s story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the “Best of the Best” achievement could not be unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where images were displayed too high when viewing them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal character scaling during the Torleone 3 performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the tavern did not remain open during Kon’s Transformation Party quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential freeze during NPC initialization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential freeze when inviting an NPC to stay overnight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where abnormal quest conditions in Nyotengu 4 could cause the quest to become stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal teleport restrictions during the Koi Festival. Teleportation will now be disabled during the quest and restored after it ends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where teleportation became unavailable after repeatedly petting a pet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the confession timing for some NPCs to prevent them from confessing to the player too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized some text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Credits list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 10,
+    "balance": 1,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Adjusted the confession timing for some NPCs to prevent them from confessing to the player too early",
+   "keyChanges": [
+    "Fixed abnormal trigger conditions for Anna’s story",
+    "Fixed an issue where the “Best of the Best” achievement could not be unlocked",
+    "Fixed an issue where images were displayed too high when viewing them"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1835871199300776"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-17T14:00:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.799Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-17T14:00:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.800Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-17T14:00:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.800Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.22",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Update 1.0.22",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-15T13:10:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several issues that could potentially cause crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the password input screen on Steam Deck could not be closed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where players could not enter Oda’s house at the start of Oda’s questline",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal shop opening time configuration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect display of “inventory full” prompt in shop pop-ups",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pricing configuration issues where some items could be sold for more than their purchase price",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect icon configuration for fishing cage and shrimp/crab cage items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed NPC pathfinding issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added logging for abnormal money disappearance; if it happens again, please submit a report via F1. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved controller input compatibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hidden outdated images in the abilities UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced frequency of jealousy dialogue triggers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 7,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Improved controller input compatibility",
+   "keyChanges": [
+    "Added logging for abnormal money disappearance; if it happens again, please submit a report via F1. Thank you!",
+    "Reduced frequency of jealousy dialogue triggers",
+    "Fixed several issues that could potentially cause crashes"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1835236783570207"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-15T13:10:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.798Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-15T13:10:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.799Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-15T13:10:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.799Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@1.0.17",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 1.0.17",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-12T15:12:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your enthusiasm and support for Tales of Seikyu Version 1.0!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have received reports from some players experiencing game freezes or crashes. After investigating, we found that certain resource files may not have been loaded correctly. If you have previously played an older version of the game, please verify the integrity of your game files through Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you are still unable to launch the game after verifying your files, please submit a report using the in-game bug reporting feature or contact our team through Discord or the QQ community.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimizations & Adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Sasaki's portrait expressions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Lucky Shop now sells Red Bean Seeds, Cucumber Seeds, Green Tea Seeds, and Lily of the Valley Seeds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dyes is now available for purchase at the General Store, and its price has been adjusted accordingly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significantly reduced the crafting time required for the Seed Separator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Bulletin Board request item pool to make commission requirements more reasonable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted trash can loot drops: trash cans now drop 1–2 items each time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved trigger conditions for daily dialogue and location-based conversations for multiple NPCs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new resource file integrity warning. If incomplete or corrupted game files are detected, the game will prompt players to verify the integrity of their game files through Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Female Tengu Heart Event 8 could become stuck and block progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in Yohji Heart Event 6 where players could not enter Yohji's house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in Oda Heart Event 2 where Oda's reaction dialogue could trigger incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with guidance and progression related to the Fox Seal questline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the training dummy at Female Tengu's house could be permanently destroyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Sasaki's Furniture Store would not sell ranch facilities after the ranch became available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ingredient quantities were not correctly calculated when matching cooking recipes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player's original hairstyle was not properly restored after removing headwear.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 8,
+    "balance": 2,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Improved Sasaki's portrait expressions",
+   "keyChanges": [
+    "Improved trigger conditions for daily dialogue and location-based conversations for multiple NPCs",
+    "Added a new resource file integrity warning. If incomplete or corrupted game files are detected, the game will prompt players to verify the…",
+    "Adjusted the Bulletin Board request item pool to make commission requirements more reasonable"
+   ],
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1835236783563813"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-12T15:12:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.797Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-12T15:12:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.798Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-12T15:12:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.798Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@0.4.308",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 0.4.308",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-03T09:59:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where the controller could become unresponsive or go out of control.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the controller could become unresponsive or go out of control",
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1834602721184373"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-03T09:59:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.796Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-03T09:59:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.796Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-03T09:59:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.796Z"
+  },
+  {
+   "id": "tales-of-seikyu-245733@0.4.270",
+   "gameId": "tales-of-seikyu-245733",
+   "displayName": "Patch 0.4.270",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-19T08:56:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Optimized SteamDeck FPS",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Version 1.0 is coming soon. Stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2340520"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2340520/view/1832700592800402"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-19T08:56:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.795Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-19T08:56:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2340520",
+      "checkedAt": "2026-12-02T16:25:23.795Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-19T08:56:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:23.795Z"
+  }
+ ],
+ "issues": []
+}

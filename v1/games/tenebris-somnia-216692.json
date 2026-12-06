@@ -1,0 +1,1094 @@
+{
+ "game": {
+  "id": "tenebris-somnia-216692",
+  "igdbId": 216692,
+  "name": "Tenebris Somnia",
+  "cover": {
+   "imageId": "cod754",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod754.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5k82",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5k82.jpg"
+  },
+  "ps5Release": "2026-10-16",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "tenebris-somnia-216692@1.0.2",
+   "gameId": "tenebris-somnia-216692",
+   "displayName": "Update 1.0.2",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-17T13:14:43.000Z",
+   "notes": [
+    {
+     "title": "A month already?",
+     "items": [
+      {
+       "text": "It's been truly amazing watching people experience Tenebris Somnia each and every day since the game launched.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But we've been watching you. Reading your reviews. Backseating your streams...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We know now what needed to be done - and so we've come to you today with our first big update featuring a large list of changes, fixes and improvements for Tenebris Somnia!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[SPOILERS BELOW]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Julia must have been working on her weapon handling this last month because now she has a dedicated reload button! Plus you can now RELOAD in your inventory without having to COMBINE weapons and ammo every time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bosses with shield phases now have a new visual effect so you know when you've hit a shield:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Speaking of enemies and bosses, we realized many of you didn't know you could escape from the grasp of certain enemies - and thought you would always die when grabbed?! Not if you fight, Julia!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Did you know you could escape these attacks by mashing buttons? Well now you do!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Of course all of these new tutorials will show only once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And we will have options to disable all tutorials in the future for experienced players!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also added some new autosave locations as well! Such as at Ivan's statue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also improved many of the game's puzzles and combat sequences after seeing where players had the most difficulty. You can find the full list of 50+ changes below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But remember: Story Mode and Hard Mode are coming in a future update. As well as some fun things like visual effects. Everyone loves a good CRT filter, right?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And let's not forget the soundtrack! Your ears, give them to us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll see you again soon, Julia...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Full Changelog",
+     "items": [
+      {
+       "text": "PUZZLE IMPROVEMENTS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The hourglass, fly and photograph puzzles now randomize their pattern from the beginning of the game instead of at the moment you enter the room, so you will get the same puzzle during each playthrough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Camera puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Script on the floor is more noticeable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added transition frames for the ghost after breaking her free so you know you need to click a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Less channel changes needed to start moving the bird",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the volume of the sfx made by the bird when flying",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changed the color of the shape and flower place to put Julia and the item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kept the flower spot and bird with seed in all three channels of the TV.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the music playing in the wrong class rooms when you need to use the flower pot so you know if you're in the right place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fly sculpture puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made the first tile of the sequence the one that shows you that the fly changes when following the path.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the enemy when you return from the left side so the players can focus on the puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a little time to break the wings after finishing the puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Photo poem puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Edited the text to be more clear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the most difficult one for now. Will be re-added for hard mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now you can't leave the kitchen during Act 3 if you didn't pick up the circular plate here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "COMBAT AND CONTROL IMPROVEMENTS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New key to reload, including a tutorial popup and updated menu configurations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New RELOAD option for weapons inside the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed the COMBINE option from weapons and consumables. Stop trying to combine the wrench with things!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can attack right after holding aim now without needing to wait for the stance animation to finish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can run right after finishing an attack animation, you don't need to wait for the next animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now the pipe can hit without limits (it was clamped to 3).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made the Aurifer's attack hit range a little big longer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapons sorted in inventory: melee first and fire last.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy shields",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new vfx and sfx to the shields of Obscuratus, Fumus and Vitria when they get hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The shield of Obscuratus now shows constantly during the disapparition so you know he's invulnerable during that period.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Escaping enemy grab",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a blinking tutorial while getting grabbed both by Shiva (Vitria's monster) and relicta ghosts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a little gamepad vibration every time you progress the escape (matching the buttons)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The relicta ghosts in the street of phase 2 are all aggressive now (will always get you so you can't get to the exit when you don't have the Aurifer) but they give you one chance to escape.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sanguis monster chase sequence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the cooldown for his attacks (more time to run away)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the damage detection area for the forks and knife",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the noisy SFX when getting hit by the forks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made the knife come out if Sanguis overlaps it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sulfur statue defense",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first wave of Edax enemies now appear from the roof like the other rooms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The doors in the first room don't open now during the battle, it was confusing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One reflector light explodes by itself in the first room now if you don't hit them (did you know those were bombs?)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Edax enemies can't die by the reflector light explosions when they're above the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Effingos moving without direction and getting stuck in the third statue defense",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "GENERAL IMPROVEMENTS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added autosaves in the study room of the third floor after adding both batteries to the remote control and after checking the cellphone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added another Lavendoleum at the beginning of the Sanguis chase sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a Lavendoleum in the developing class room of the second phase of the game and you can only pick it up when the lights are on (inverted).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the size of the interaction area to talk with Sanguis after the Vitria fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "New animations of Julia angry during the second ending dialogue with Hermes and Lacuna.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Decreased the golden cross attack flashes for photosensitivity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Set all the game SFX to pause when you open the inventory and to resume after you close it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clamped the inventory carousel selection when moving fast by holding and increased its speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new autosave after checking Ivan's statue at the end of the game in the living room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new SFX to Lacuna's head before she does the big fly attack from a corner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hermes hands can now be damaged when they do the apparition animation, also fixed their insta-kill noisy SFX.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed multiple text typos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated extras in the credits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "GENERAL FIXES",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed various collisions where you could get stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Lavendoleum and Start Key pickups from archive and filming stairs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed relicta ghosts re-appearing after you return to the Obscuratus room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the multiple achievements not unlocking at once bug (ending plus wrench only)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased the size of the area to interact with the light of the reflector lights",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Relicta's dying SFX not playing has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the Aurifer being removed bug in the good ending",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug with camera shake continuing after Lacuna's head flies attack being interrupted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Equipped the Aurifer in the second ending to match the cinematics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed invincible Julia's ghost (enemy) during Lacuna's fight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the noisy SFX made by the Carnitos when they get sucked together by Hermes' head",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug with Amy's spectre from the bottom appearing behind the rest of the characters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Amy not changing states or spawning Cultists after she attacks with the four spectres",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed the date display sort depending on the language: MM/DD/YYYY for English, DD/MM/YYYY otherwise",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "VISUAL TWEAKS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed reflections getting out of bounds in many different rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Background of Julia's profile picture in the inventory updated to show her current health better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pickup pop ups now mirrored during the Vitria fight inside the reflection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added soul VFX to all the characters when they die by the golden cross.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a lock to the candle box in the cinema of the cultural center from Act 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made the batteries more noticeable inside the washing machine of the dark kitchen and in the bathroom's shower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the game's icon with new art.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed graffiti textures in the street levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed black squared props that were overlapping Lacuna's monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the floor path to return from the producer's office to the producer's corridor and the floor in the waiting room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 15,
+    "fixed": 17,
+    "balance": 6,
+    "other": 62,
+    "ps5": 0
+   },
+   "headline": "Added transition frames for the ghost after breaking her free so you know you need to click a lot",
+   "keyChanges": [
+    "Added a little time to break the wings after finishing the puzzle",
+    "New RELOAD option for weapons inside the inventory",
+    "Added new vfx and sfx to the shields of Obscuratus, Fumus and Vitria when they get hit"
+   ],
+   "sourceIds": [
+    "steam-2121510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2121510/view/1849458702693647"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-17T13:14:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-2121510",
+      "checkedAt": "2026-12-03T12:16:37.699Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-17T13:14:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2121510",
+      "checkedAt": "2026-12-03T12:16:37.700Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-17T13:14:43.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:18:35.576Z"
+  },
+  {
+   "id": "tenebris-somnia-216692@1.0.1",
+   "gameId": "tenebris-somnia-216692",
+   "displayName": "Hotfix 1.0.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-18T03:58:22.000Z",
+   "notes": [
+    {
+     "title": "Version 1.0.1 Changelog",
+     "items": [
+      {
+       "text": "Thank you to everyone who provided feedback and bug reports! Keep them coming!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievement unlocks will retry to prevent issues if two achievements are unlocked at once",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bloody slimes during the finale encounter take longer to spawn and move about the arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain boss encounters will now dynamically drop resources based on player health/inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where the Hourglass in the bottle liquid puzzle could be moved by the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the ability to get infinite cardboard pieces during the poster puzzle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed inventory bug related to dying during the second phase of the finale",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We appreciate all the kind comments, streams, reviews, fan art, cosplays, and support so far! We're very proud to have exceeded your expectations and made a game that so many are enjoying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed issue where the Hourglass in the bottle liquid puzzle could be moved by the player",
+   "keyChanges": [
+    "Fixed the ability to get infinite cardboard pieces during the poster puzzle",
+    "Fixed inventory bug related to dying during the second phase of the finale",
+    "Achievement unlocks will retry to prevent issues if two achievements are unlocked at once"
+   ],
+   "sourceIds": [
+    "steam-2121510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2121510/view/1846651706686082"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-18T03:58:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-2121510",
+      "checkedAt": "2026-12-03T12:16:37.697Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-18T03:58:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2121510",
+      "checkedAt": "2026-12-03T12:16:37.697Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-18T03:58:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T15:40:21.888Z"
+  },
+  {
+   "id": "tenebris-somnia-216692@major-2025-02-24",
+   "gameId": "tenebris-somnia-216692",
+   "displayName": "DEMO Update + New Screens",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-24T19:15:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Just in time for Steam Next Fest 2025 we've once again updated the demo for Tenebris Somnia based on YOUR feedback! ¡Vamos!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But first surely you want to see some NEW screenshots from the game and photos from the film, yes?!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Of course!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Looking good, hmm?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now back to business...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tenebris Somnia Demo v0.4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "Faster wrench attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revolver does more damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revolver attacks faster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added random knockback to the revolver and based on distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ranged attack slowed down, now only occurs after being knocked back",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New close range attack with less damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added quick close range attack with less damage when Julia moves around too much",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Removed impact sound when Julia is blinking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy noises pause when the game pauses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cinematics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new cinematic showing the character Iván",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "All cinematics have had visuals and audio improved, some of them have new shots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can interact only if you're facing the object",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General areas improved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item Labendoleum now gives you less sanity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interface",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added names of characters when they talk, also colored the frames",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Lot of adjustments to the text, both in English and Spanish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Little fixes and and improvements to the menus and inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interface health portrait with more sanity states",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Language option removed from the in-game menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Environments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed Ivan picture on the second floor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some new interactions to the environments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Visual improvements to some of the rooms",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The TV from the second floor now has constant noise to be clear you need to do something there",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the camera so you can see more of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We look forward to getting the full game into your hands SOON™",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Oh and Andres wanted you to have this live action poster! (You can make it your Steam Library art :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 1,
+    "other": 30,
+    "ps5": 0
+   },
+   "headline": "Added random knockback to the revolver and based on distance",
+   "keyChanges": [
+    "New close range attack with less damage",
+    "Added quick close range attack with less damage when Julia moves around too much",
+    "Added new cinematic showing the character Iván"
+   ],
+   "sourceIds": [
+    "steam-2121510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2121510/view/1792116353332259"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-24T19:15:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-2121510",
+      "checkedAt": "2026-12-03T12:16:37.696Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T09:13:28.079Z"
+  }
+ ],
+ "issues": []
+}

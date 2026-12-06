@@ -1,0 +1,434 @@
+{
+ "game": {
+  "id": "the-settlers-new-allies-107233",
+  "igdbId": 107233,
+  "name": "The Settlers: New Allies",
+  "cover": {
+   "imageId": "co5ux0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5ux0.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar26uq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar26uq.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-settlers-new-allies-107233@major-2024-05-07",
+   "gameId": "the-settlers-new-allies-107233",
+   "displayName": "Technical Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-05-07T14:25:27.000Z",
+   "notes": [
+    {
+     "title": "Balancing changes",
+     "items": [
+      {
+       "text": "Increased cooldown of Smoke Screen from 1 minute to 5minutes, 10 seconds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced a parameter that allowed Berserkers to Jump across obstacles further than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted some trade prices in the Harbour: Potions: 100 → 91 coins: Gears: 140 → 170 coins",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Stability improvements",
+     "items": [
+      {
+       "text": "Fixed issue that could cause players getting stuck in Exit Game popup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various desync triggers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed rare crash when hexes get claimed during emergency drop of carrier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay, UI & misc. fixes",
+     "items": [
+      {
+       "text": "Removed DX12 option from PC settings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a bug that reduced Bastions' attack damage after researching \"Target Practice\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the “Last Breath” research passive effect not triggering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed “Shift+F3” not selecting Engineers as expected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues that could cause the UI to disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed health bars exceeding maximum length in a rare case",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed decorative building info “does not function” when enemy is nearby",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing Jorn Workshop buildup animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a wrong task description in the Logistics tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed misleading error message when placing tower/decoy next to decoration building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Increased cooldown of Smoke Screen from 1 minute to 5minutes, 10 seconds",
+   "keyChanges": [
+    "Reduced a parameter that allowed Berserkers to Jump across obstacles further than intended",
+    "Adjusted some trade prices in the Harbour: Potions: 100 → 91 coins: Gears: 140 → 170 coins",
+    "Fixed various desync triggers"
+   ],
+   "sourceIds": [
+    "steam-2750080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2750080/view/5766372999962016478"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-07T14:25:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-2750080",
+      "checkedAt": "2026-12-02T16:25:30.992Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-05-07T14:25:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2750080",
+      "checkedAt": "2026-12-02T16:25:30.992Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-05-07T14:25:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.992Z"
+  },
+  {
+   "id": "the-settlers-new-allies-107233@major-2024-03-28",
+   "gameId": "the-settlers-new-allies-107233",
+   "displayName": "The Settlers: New Allies Gears of Prosperity Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-28T19:48:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Gears of Prosperity, the new free content update for The Settlers: New Allies, is out. The update adds new buildings, gameplay features, and balancing updates to the real-time settlement building strategy game. Read on for a full list of all the new features:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Gameplay Feature - Gadgets",
+     "items": [
+      {
+       "text": "Gadgets are limited items that grant players consumable powers. Four gadgets have been added:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Boom Drill: Accelerates the extraction of underground deposits by unearthing multiple ores.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Smokescreen: Provides temporary invisibility to stationary military units. Effect stops once they move or attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Emergency Alarm: Provides 18 temporary citizen guards that are very weak outside of their own territory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mechanized Training Dummies: Instantly finishes the recruitment process or spawning timer for all recruitment buildings or residences in range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Buildings",
+     "items": [
+      {
+       "text": "Water Well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Water is used in all classic recipes and has new uses in research. Farm, Bakery, and Ranch now all take an additional input of water to produce.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Finesmith",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Finesmith produces Gears from Iron Bars, Coal, and Gold Ore. Gears replace gold as the recruitment cost for Faction Units.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Decorative Buildings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These ornamental buildings brighten up the look of any settlement. They are cheap to build, have low health, and offer no competitive advantage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Workshop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Workshops are used create different Gadgets, including the ones mentioned above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gadget costs vary by type.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gears are always part of the cost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gadgets have a maximum storage of charges, regardless of the number of Workshops or Warehouses built.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gadgets have a long production time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Balancing Highlights",
+     "items": [
+      {
+       "text": "Population limit for all 1v1 casual and PvP maps is increased to 999.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Farms can no longer be placed near the coast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Replaced Advanced Alchemy with Defense Draughts, a new research option for Alchemists/Shamans/Mystics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a second rank to Focus Crystals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Engineer vision range increased from 3 to 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Recall cooldown increased from 15 minutes to 20 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 17,
+    "fixed": 0,
+    "balance": 6,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Gadgets are limited items that grant players consumable powers. Four gadgets have been added:",
+     "Boom Drill: Accelerates the extraction of underground deposits by unearthing multiple ores.",
+     "Smokescreen: Provides temporary invisibility to stationary military units. Effect stops once they move or attack."
+    ]
+   },
+   "headline": "Gadgets are limited items that grant players consumable powers. Four gadgets have been added",
+   "keyChanges": [
+    "Boom Drill: Accelerates the extraction of underground deposits by unearthing multiple ores",
+    "Workshops are used create different Gadgets, including the ones mentioned above",
+    "Gadget costs vary by type"
+   ],
+   "sourceIds": [
+    "steam-2750080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2750080/view/5749481331437962309"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-28T19:48:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2750080",
+      "checkedAt": "2026-12-02T16:25:30.990Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-28T19:48:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2750080",
+      "checkedAt": "2026-12-02T16:25:30.991Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-03-28T19:48:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.991Z"
+  }
+ ],
+ "issues": []
+}

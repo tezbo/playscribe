@@ -1,0 +1,2716 @@
+{
+ "game": {
+  "id": "monster-lab-simulator-368377",
+  "igdbId": 368377,
+  "name": "Monster Lab Simulator",
+  "cover": {
+   "imageId": "cobcl1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobcl1.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar48mb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar48mb.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "monster-lab-simulator-368377@0.7.1",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "Update 0.7.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-04T17:53:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thanks for all your reports since 0.7! This update lets you sell spare machines back to Fuluzon, helps reduce stutters in the lab, and fixes several issues with orbing and missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New: Machine Sell-Back",
+     "items": [
+      {
+       "text": "Need to make some room? You can now sell purchased machines back to Fuluzon for 50% of their shop price.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "While moving a machine, press X on keyboard or the left face button on a controller to open the sell confirmation.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Machines cannot be sold while running, while holding items, or if they are the last machine of their kind in your lab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Fewer first-use stutters. More graphics preparation now happens behind the loading screen to reduce hitches when you first encounter effects in the lab, such as a cargo delivery. The first load after an update may take a few seconds longer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Uninterrupted reveals. Info cards for contents revealed from eggs, amber and gift boxes now wait until the reveal animation finishes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Consistent key prompts. Centre-screen prompts for picking up, moving and sleeping now use the same rounded key frames as the bottom-left hints.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Orbing Machine: Releasing a Fulu from an orb now preserves its rarity and personality, instead of resetting its rarity to Common and changing its personality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Daily and weekly missions: Fixed the mission list and how-to cards staying hidden after a mission reset.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Story missions: Money provided for a story purchase is now granted once per mission, rather than again each time you load your save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tutorial incubation: Loading a save during the \"Discover new Fulu recipes\" tutorial no longer changes the duration of an incubation already in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mission progress display: Reversing a completed step, such as taking an egg back out, now updates the mission list correctly. Essence counters also stay up to date when a step completes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A note on the Orbing Machine fix: Unfortunately, this update cannot restore the original rarity or personality of Fulus already affected by the bug. We're sorry to everyone who ran into this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 6,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Machines cannot be sold while running, while holding items, or if they are the last machine of…",
+   "keyChanges": [
+    "Uninterrupted reveals. Info cards for contents revealed from eggs, amber and gift boxes now wait until the reveal animation finishes",
+    "Consistent key prompts. Centre-screen prompts for picking up, moving and sleeping now use the same rounded key frames as the bottom-left…",
+    "Orbing Machine: Releasing a Fulu from an orb now preserves its rarity and personality, instead of resetting its rarity to Common and…"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1848557880480232"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-04T17:53:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.828Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-04T17:53:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.828Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-04T17:53:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.828Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@0.6.2",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "Hotfix 0.6.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-10T15:47:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hotfix 0.6.2 is now live with fixes for battles, Fulu stats, personalities, player movement and the Windows intro sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battles:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fulus now keep their own personality when entering battle. Bond Level bonuses and food buffs now also apply correctly in the arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Florhorn's Thorn Shot no longer fires almost continuously. Its cooldown now decreases much less as its Attack Speed increases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Florhorn's Ivy Trap now only affects Fulus within 5 meters instead of reaching across the entire arena.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fulu Stats: Bonded Fulus no longer gain extra Health after taking damage and being healed. Health and Hunger values also no longer display above their maximum.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Personality: Rerolling a Fulu's personality no longer leaves the previous personality's stat bonus active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player View: Fixed the player's hands stuttering while walking with VSync enabled, including on Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Intro: Fixed the opening logo animation showing a black screen on Windows instead of playing correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Found a bug, have feedback, or just want to hang out with the community?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Hotfix 0.6.2 is now live with fixes for battles, Fulu stats, personalities, player movement and the…",
+   "keyChanges": [
+    "Fulus now keep their own personality when entering battle. Bond Level bonuses and food buffs now also apply correctly in the arena",
+    "Florhorn's Thorn Shot no longer fires almost continuously. Its cooldown now decreases much less as its Attack Speed increases",
+    "Florhorn's Ivy Trap now only affects Fulus within 5 meters instead of reaching across the entire arena"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1846018067936560"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-10T15:47:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.826Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-10T15:47:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.826Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-10T15:47:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.826Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@0.6.1",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "Hotfix 0.6.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-09T09:25:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A small hotfix is now live with fixes for Bond behavior, battles, the Cleaning Robot, item outlines and a few UI issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Habitats & Bond: Fulus resting inside an orb placed in a habitat no longer lose Bond XP for being orbed. Habitats now apply only their own Bond bonus, while orbs left elsewhere still reduce Bond XP as before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battles: Fixed Fulus remaining permanently stunned after being taunted. This could prevent them from taking damage or receiving healing, leaving the battle unable to finish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cleaning Robot: Fixed the robot taking newly delivered cargo boxes to the furnace and destroying the items inside.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item Outlines:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Essences, eggs, food and other items are now outlined reliably when looked at, regardless of distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sold orbs and items removed from machines no longer remain outlined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Main Menu: The Continue button now correctly appears unavailable when no save file exists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tutorial: Mouse inputs now display proper button icons instead of internal input names such as FPS_Mouse_LeftClick.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Found a bug, have feedback, or just want to hang out with the community?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Sold orbs and items removed from machines no longer remain outlined",
+   "keyChanges": [
+    "Habitats & Bond: Fulus resting inside an orb placed in a habitat no longer lose Bond XP for being orbed. Habitats now apply only their own…",
+    "Battles: Fixed Fulus remaining permanently stunned after being taunted. This could prevent them from taking damage or receiving healing…",
+    "Cleaning Robot: Fixed the robot taking newly delivered cargo boxes to the furnace and destroying the items inside"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1846018067932677"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T09:25:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.825Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-09T09:25:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.825Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-09T09:25:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.825Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@0.6",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "Update 0.6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-06T15:12:12.000Z",
+   "notes": [
+    {
+     "title": "Hello Scientists! 🧪",
+     "items": [
+      {
+       "text": "The My Best Friend Update is now live for everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Version 0.6 brings new ways to care for, customize and battle with your Fulus, alongside a major rework of their behavior, new Tablet apps, and full controller support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your existing saves will continue to work. No extra steps are needed to keep playing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who joined the Public Beta and shared feedback and bug reports. We're happy to bring this update to the main branch!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Get to know your Fulus",
+     "items": [
+      {
+       "text": "Fulus now have needs and personalities. They can wander around the lab, sleep, play, socialize and react to what's happening around them. Each Fulu has one of 12 personalities, with its own advantages and disadvantages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new Bond system lets you grow closer through petting, feeding, playing fetch and winning battles. Progress through Familiar, Friend and Bestie to earn stat bonuses and unlock more commands. Once you become Besties, you can give your Fulu a nickname!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Familiar: +5% Attack Power and Health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Friend: +10% Attack Power and Health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bestie: +20% Attack Power and Health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keeping Fulus active in the lab or habitats also earns Bond XP. Orbing them, leaving them inside orbs and losing battles can reduce it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 12 personalities are Energetic, Lazy, Social, Lonely, Playful, Shy, Brave, Skeptic, Leader, Craven, Clever and Lunatic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Use the new Command Wheel to interact directly with your Fulus, with commands such as Follow Me, Stay Here and Go to Sleep unlocking through Bond progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Give them their own look",
+     "items": [
+      {
+       "text": "Make your Fulus your own with 22 accessories across Hat, Mouth and Bag slots, and 180 color styles across Fulus and evolution stages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Accessory slots unlock as your Bond grows, and color customization becomes available at Friend level. Find accessories through Fulubag purchases, Deathmatch packs and hidden missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also added four beds and two toys. Tired Fulus can find an available bed themselves, and Besties can fetch the toys you throw.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Enter the Deathmatch arena",
+     "items": [
+      {
+       "text": "Send one Fulu into an 8-way free-for-all in the Cannon Battle Arena!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Packs are fired into the arena during battles, bringing healing and combat boosts:including a chance to revive after defeat. Compete for placement-based rewards and collect gift packs that can contain money, tickets, items and exclusive accessories.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heal Pack: Restores 30% Health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Damage Boost: Increases Attack Power and can stack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Silence Boost: Silences all opponents for 5 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reborn Boost: Revives your Fulu at 50% Health when defeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pack counts appear above Fulus during the battle, and a ranked results screen shows the final placements. Common and Uncommon gift packs can be brought back to the lab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New and improved Tablet apps",
+     "items": [
+      {
+       "text": "Fulubag: See every Fulu you own, including those inside orbs. Check stats, skills, personality, Bond progress and location; call Fulus over and access customization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fulupedia replaces and improves the old MyFulus app: Browse discovered Fulus, their crafting formulas, stats, skills and lore. Look up foods, machines, personalities, habitats and more as you explore the lab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "ArenaLog: Review your last 10 battles, including results, teams and rewards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fulubag also shows unlocked commands and the rarity needed for locked skill slots, and lets you edit nicknames. Fulupedia includes a Fulus Discovered tracker, with undiscovered Fulus shown as silhouettes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Full controller support",
+     "items": [
+      {
+       "text": "Play across gameplay, menus, the Tablet, Shop, save/load and settings with controller support. Button prompts adapt to Xbox, PlayStation and Switch Pro controllers, and update when you switch between controller and keyboard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "pc",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Keyboard players also get customizable keybinds, automatic swapping of conflicting keybinds and a Restore Defaults option.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "More ways to arrange your lab",
+     "items": [
+      {
+       "text": "The Helper Robot can now be picked up and moved around the lab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New consumables and hidden missions",
+     "items": [
+      {
+       "text": "Version 0.6 also adds 11 consumables, including the new permanent Shapers, and five hidden missions for you to uncover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Foods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cheeseburger: +40 Max Health for 60 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gruyere: +1 Defense and +5 Armor for 60 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Slice of Pizza: Increased elemental damage for 60 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sweet Roll: +8 Accuracy and +0.16 Attack Speed for 60 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "T-bone Steak: +40 Armor for 60 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Elixirs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Elixir of Dorgy's Agility: +0.12 Attack Speed for 30 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flask of Elemental Power: +16 Attack Power, +0.16 Attack Speed and increased elemental damage for 30 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flask of the Titanic Fulu: +80 Max Health, +32 Attack Power and +80 Armor for 30 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Steroid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fulu-Rex: +64 Attack Power and −0.32 Attack Speed for 600 minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Shapers are a new permanent consumable type",
+     "items": [
+      {
+       "text": "Soul Transformer: Permanently rerolls a Fulu's personality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Eraser: Permanently removes all customization from a Fulu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hidden missions stay secret until you complete their requirements. Completing one triggers a special notification. We'll leave their rewards for you to discover!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fulu Behavior & Navigation",
+     "items": [
+      {
+       "text": "We've completely overhauled Fulu navigation. Fulus now move through the lab more naturally, finding their way through open doors, around obstacles and between placed surfaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Together with their new behaviors and animations, this makes the lab feel more alive than ever. Fulus wander, chase their friends, find somewhere to rest and react to what's happening around them, bringing more personality to everyday life in your lab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Helper Robot Improvements",
+     "items": [
+      {
+       "text": "Increased the Helper Robot's carry capacity to 5 items and improved the formation of carried items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved trash collection efficiency with smarter target selection, priority for reachable trash and direct furnace disposal for unreachable items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Helper Robot now unloads carried items when doing so avoids unnecessary trips and recovers more reliably when items become stuck or get dropped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Base stats and calculations",
+     "items": [
+      {
+       "text": "Reworked the calculations used to determine Fulu stats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the base stat values of selected Fulus alongside the skill rebalance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Battle behavior and skills",
+     "items": [
+      {
+       "text": "Fear and Charm now physically affect Fulu movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced skills across the game, including cooldowns, values and effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hard Skin now grants Constitution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Savage now provides a temporary Attack Speed increase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Misdirection now reduces the target's Accuracy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rewritten skill names and descriptions for clarity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Notable skill balance changes and reworks",
+     "items": [
+      {
+       "text": "Alongside the broader skill update, these skills received specific balance adjustments or reworks:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Vurnet, Vurnax, Vurnagon: Blast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dorgon, Dorgy, Duar: Antler Hit, Alpha's Duel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Doxagar, Doxago, Doxi: Fire Bolts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Griffon, Griffy, Griffin: Wing Beat, Eagle's Bite, Whirlwind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hoo, Howlat, Howly: Aquatic Prison.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Oksar, Oxaron, Oxi: Hard Skin, Reborn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Pargo, Pargonax, Poro: Misdirection, Hero's Strength.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Raen, Ruffin, Ruffy: My Buddy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Woophy, Wophago, Wuf: Savage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Philsky, Phix, Phoxien: Fog of War.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Personalities and Bonds",
+     "items": [
+      {
+       "text": "Personality modifiers now affect consumable effectiveness and skill power where applicable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stat bonuses update when a Fulu drops to a lower Bond level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feeding and petting cooldowns use real time, and repeating an interaction during its cooldown does not restart the timer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Merging and customization",
+     "items": [
+      {
+       "text": "Bond XP carries into the resulting Fulu when merging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Merged Fulus receive a new random personality and no longer retain their previous nickname.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Customization stays attached to a Fulu when it is orbed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Visuals and interface",
+     "items": [
+      {
+       "text": "Improved visual highlights throughout the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added customization items to the Fulus featured in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Simplified display modes to Fullscreen and Windowed; Fullscreen uses borderless mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Combat and Fulus",
+     "items": [
+      {
+       "text": "Corrected skill effects that used the wrong stat or had missing buff references.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed temporary skill effects leaving modifiers behind after they expired.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed shared skill conditions interfering with other Fulus' effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Fulu eyes not fully closing during blinking or sleep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Lab and interactions",
+     "items": [
+      {
+       "text": "Fixed an issue where delivered items could fall through the floor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Plunger Gun projectile and prevented it from pulling the Helper Robot or trash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed carrying and dropping issues, including incorrect drop force.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Helper Robot wandering endlessly instead of resting and a missing component affecting its movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual issue with the Orb Machine lattice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Creature Machine not returning to its correct position when turned off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Menus, controls and saving",
+     "items": [
+      {
+       "text": "Fixed the overwrite-save confirmation staying open after confirmation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed conflicts and duplicate assignments in keyboard rebinding, including older saved bindings.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed unintended menu actions from controller input.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved interaction handling when opening or closing menus and cancelling actions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Audio and stability",
+     "items": [
+      {
+       "text": "Fixed audio memory leaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed long sounds being cut off early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed errors that could occur when quitting the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Updated all 19 supported languages for version 0.6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Corrected consumable descriptions to reflect their effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rewritten skill names and descriptions across supported languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed inconsistent terminology throughout the game and refined the wording to sound more natural in each language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Join us in the lab",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster Lab Simulator is 25% off during the Steam Autumn Sale until October 8. If you've been waiting to start your own lab, you can jump in at the sale price and explore the new update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'd love to hear about your new Besties:and how they fare in Deathmatch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Have fun with your Fulus! ❤️",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 26,
+    "fixed": 17,
+    "balance": 14,
+    "other": 43,
+    "ps5": 1,
+    "topNew": [
+     "ArenaLog: Review your last 10 battles, including results, teams and rewards.",
+     "Version 0.6 also adds 11 consumables, including the new permanent Shapers, and five hidden missions for you to uncover.",
+     "Foods"
+    ]
+   },
+   "headline": "ArenaLog: Review your last 10 battles, including results, teams and rewards",
+   "keyChanges": [
+    "Cheeseburger: +40 Max Health for 60 minutes",
+    "Gruyere: +1 Defense and +5 Armor for 60 minutes",
+    "Slice of Pizza: Increased elemental damage for 60 minutes"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1845383656396779"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-06T15:12:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.824Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-06T15:12:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.824Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-06T15:12:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.824Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@0.2.3.3",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "Patch 0.2.3.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-13T17:17:49.000Z",
+   "notes": [
+    {
+     "title": "🛠️ You can find the fixes made in version 0.2.3.3 below",
+     "items": [
+      {
+       "text": "Fixed an issue where the Hatch a Rare Fulu from a Common Egg mission would not complete properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Battle Room Chamber Feeders not correctly triggering feed missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Weekly Protocol missions for Create Fulus not saving progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Daily Experiment missions for Win a battle with a team of only Fulus changing element whenever the game was loaded or after returning from battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed interaction issues between the Easter Special Reward: Floralis Figurine and the Plumber Gun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug causing the Easter Event Mission to exceed its intended mission range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple naming inconsistencies, such as Oxar being shown instead of Oksar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tutorial softlocks related to opening a room and the tutorial becoming stuck. Existing softlocks should now be resolved after loading your save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the Hatch a Rare Fulu from a Common Egg mission would not complete properly",
+   "keyChanges": [
+    "Fixed Battle Room Chamber Feeders not correctly triggering feed missions",
+    "Fixed Weekly Protocol missions for Create Fulus not saving progress",
+    "Fixed interaction issues between the Easter Special Reward: Floralis Figurine and the Plumber Gun"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1829528821316053"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-13T17:17:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.821Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-13T17:17:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.821Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-13T17:17:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.821Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@hotfix-2026-04-01",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "🛠️ HOTFIX 🛠️",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-01T16:27:15.000Z",
+   "notes": [
+    {
+     "title": "🛠️ You can find the fixes made in version 0.2.3.2 below",
+     "items": [
+      {
+       "text": "Fixed an issue where the Hatch prompt was showing V instead of X in the UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game getting stuck after taking a nap on the couch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Egg Hunt Special Eggs can now be stored in the Refrigerator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the game getting stuck after taking a nap on the couch",
+   "keyChanges": [
+    "Egg Hunt Special Eggs can now be stored in the Refrigerator",
+    "Fixed an issue where the Hatch prompt was showing V instead of X in the UI"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1828894815555355"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-01T16:27:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.820Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-01T16:27:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.820Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-01T16:27:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.820Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@hotfix-2026-03-18",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "🛠️ HOTFIX 🛠️",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-18T18:51:14.000Z",
+   "notes": [
+    {
+     "title": "Hello Scientists 🙋‍♂️",
+     "items": [
+      {
+       "text": "🛠️ You can find the fixes and improvements made in version 0.2.2 below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements;",
+     "items": [
+      {
+       "text": "Battle Room Healing Chambers now show your Fulus current health while healing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes;",
+     "items": [
+      {
+       "text": "Steam Cloud Save sync issues have been resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "“Unlucky One” achievement has been removed, since it’s no longer possible to complete after the latest balancing updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "“Extract a Legendary Fulu” achievement was only triggering for Adult Fulus. Now it triggers correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Weekly Protocol: “Complete all Daily Experiments” wasn’t completing properly. This is now resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Powder notification visual issue has been resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "EYF quest chain: buying the Empowering Machine and Extraction Machine together was soft locking game until reload. This is now resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Weekly Protocol: “Win 5 Battles in a Row” wasn’t progressing as it should and wasn't completing properly. This is now resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missions “Hatch a Rare Fulu from a Common Egg” and “Find an Epic Egg from Amber” weren’t completing properly. This is now resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 7,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Battle Room Healing Chambers now show your Fulus current health while healing."
+    ]
+   },
+   "headline": "Battle Room Healing Chambers now show your Fulus current health while healing",
+   "keyChanges": [
+    "Weekly Protocol: “Complete all Daily Experiments” wasn’t completing properly. This is now resolved",
+    "Powder notification visual issue has been resolved",
+    "“Unlucky One” achievement has been removed, since it’s no longer possible to complete after the latest balancing updates"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1827626365751177"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-18T18:51:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.818Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-18T18:51:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.818Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-18T18:51:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.818Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@hotfix-2026-03-03",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "🛠️ HOTFIX 🛠️",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-03T16:46:16.000Z",
+   "notes": [
+    {
+     "title": "Hello Scientists 🙋‍♂️",
+     "items": [
+      {
+       "text": "🛠️ We’re constantly improving Monster Lab Simulator, and a new content update is on its way. We’re planning to share a devlog in the next days. You can find the changes in this hotfix below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements;",
+     "items": [
+      {
+       "text": "Extraction Machine has been balanced. It now drops fixed amounts instead of using RNG.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Extraction Machine has been balanced. It now drops fixed amounts instead of using RNG."
+    ]
+   },
+   "headline": "Extraction Machine has been balanced. It now drops fixed amounts instead of using RNG",
+   "keyChanges": [
+    "🛠️ We’re constantly improving Monster Lab Simulator, and a new content update is on its way. We’re planning to share a devlog in the next…"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1825727806720839"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-03T16:46:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.817Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-03T16:46:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.817Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-03T16:46:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.817Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@major-2026-03-02",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "Major Update: Empower Your Fulus is HERE!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-02T20:59:26.000Z",
+   "notes": [
+    {
+     "title": "Major Update: Empower Your Fulus",
+     "items": [
+      {
+       "text": "Hello fellow scientists! This update focuses on smoothing the core loop of Monster Lab Simulator. It introduces a clearer path to rarer Fulus, aligns the economy around that path, and removes some of the most annoying friction in battles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quick Summary",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Experience gain has been significantly increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New quest chain starting at Level 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new rarity progression loop is here: Elemental Powders, Extraction Machine, and the Empowering Machine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After battles, Fulus stay inside their Orbs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle Room flow is smoother, orbed Fulus can heal and can be fed using the chambers in the room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matchmaking has been adjusted to reduce unfair enemy rolls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle money and EXP rewards have been increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Merge Machine RNG rules are now clearer and less frustrating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "At the end, a small teaser for future updates: My Best Friend and Ancient Power Awakens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "1) Empower Your Fulus",
+     "items": [
+      {
+       "text": "This update introduces Elemental Powders to your lab and builds a full loop around them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New additions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Elemental Powders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Powder Storage (auto feeds machines, no manual labor needed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extraction Machine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Empowering Machine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extraction Machine extracts Elemental Powder from a Fulu. Yes, the Fulu is consumed in the process but they are fine with it. Trust us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Empowering Machine uses those powders to push the rarity of a Fulu up. You can use more powder within the machine limits to improve your odds of reaching the upgrade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extraction Machine and the Empowering Machine essentially give you the option to recycle your \"lesser\" Fulus to upgrade another one... Some call it cruel, we say it was about time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Why this exists",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We wanted a more direct and more satisfying way to chase rarer Fulus, without everything relying on pure luck. This also sets the stage for the Merge Machine changes below, so the overall progression has a better balance between effort and RNG.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, even if Elemental Powders look like they only do one thing right now, they are meant to be a building block for upcoming updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "2) Battle Room changes and matchmaking",
+     "items": [
+      {
+       "text": "Okay. You were right. We heard you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fulus no longer pop out of their Orbs after battles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We did it before because we thought it would help visibility and make potion usage clearer. In reality, it created extra steps after every fight and it felt annoying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So we rebuilt the post battle flow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle Room flow updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fulus stay in their Orbs after battles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle Room chambers have a new role",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Place an Orb into a chamber and your Fulu appears and starts healing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From that same spot, you can give a potion or food to the Fulu inside the Orb",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are aware that habitats and Battle Room chambers both heal Fulus and serve the same purpose right now. But since the start of the development we had different plans with the habitats, and we will apply a new logic to them in the next updates so they won't step in each other’s toes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matchmaking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We adjusted matchmaking to reduce moments where you roll enemies you simply cannot beat and feel stuck. We want fights to feel challenging, not unfair.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rewards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We increased money and EXP rewards from battles to make them more worth doing in the current format.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are also still working on making combat feel more tactical and look better. Some improvements are in progress but not ready to show in this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "3) Economy and RNG balancing",
+     "items": [
+      {
+       "text": "Yes, we were too strict with money. Sorry.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The original plan was to reward players who aim for rarer Fulus, not players who spam common sales forever. Before the Elemental Powder loop existed, players had too little control over reaching rarer Fulus, so common baby Fulus selling at a loss felt confusing and punishing. That is why we shipped a hotfix that makes common Fulus profitable again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "And with this update, Fulus are in demand more than ever! So we are giving a boost to overall Fulu prices again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Merge Machine changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Merge Machine can sometimes create higher rarity results from lower rarity inputs. But the reverse was also possible, and that was the part that drove people insane.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "So we changed the rules to be easier to understand and less brutal. The result rarity can no longer go outside the rarity range of the Fulus you put in. So if you are wondering how you will push toward bigger rare results now, that is exactly where the Empowering Machine comes in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "4) Some updates for the upcoming content",
+     "items": [
+      {
+       "text": "As you can guess, we're working on multiple updates and fixes at the same time. And sometimes we just get really excited to show stuff we're working on, here are some snippets:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "My Best Friend",
+     "items": [
+      {
+       "text": "We are working on an update that will let you enhance your relationship with your Fulus! You will be able to name them, play with them, pet them, call them to your side, change their colors (with some respect to original so no neon green Vurnets...) and accessorize them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Ancient Power Awakens",
+     "items": [
+      {
+       "text": "This is REALLY early, but we want to share it anyway. Below are a few colored concept sketches FOR THE new area and Fulus we are considering for a future update called Ancient Power Awakens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These are early concepts and they can change. If you love them, tell us. If you hate them, also tell us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch notes and bug fixes",
+     "items": [
+      {
+       "text": "We are listing everything here for clarity. If you spot anything we missed, please report it with steps to reproduce.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New content",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Max level increased to 12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hit Level 10 to unlock a new quest chain: Empower Your Fulus!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "10 new Daily Experiments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "14 new Weekly Protocols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Balance and economy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Merge Machine rarity chances have been balanced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Amber drop chances have been balanced, and Amber prices have been increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hatch rarity chances have been balanced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Order prices have been balanced (existing orders won’t be affected).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rewards for some Daily Experiments and Weekly Protocols have been balanced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some Daily Experiments and Weekly Protocols are meant to be harder. But when the system rolled too many hard missions at once, it could slow down your progress. Now hard missions won’t take over your mission list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Experience gain has been significantly increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Battle Room and matchmaking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’ve fully revised the battle matchmaking logic. From now on, enemy teams should be generated more fairly based on your current Fulus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI and quality of life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Machine and item UIs are now properly aligned, should feel much less annoying to use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Daily Experiments and Weekly Protocols can now be shown/hidden optionally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Leaderboard can now be shown/hidden optionally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Save/Load panels weren’t clearly separated. We’ve added visual feedback and made a few design tweaks so they’re easier to tell apart.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Other improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Outline indicators are now more visible, with a brighter and shinier look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the pads under the Orbing Machine and Merge Machines, since they made them feel like they weren’t movable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Orb and Essence Tube colliders were fun to roll around, but not fun to manage. We replaced them with slightly more angular colliders for better control.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Object replacement speed is greatly increased, so you can move machines around faster than ever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Selling Orbs now feels more satisfying than ever. We tweaked the sound effects and added a shiny blinking light as the Orb leaves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some lab stickers didn’t feel fully in harmony, so we removed a few. Sorry if we removed your favorite one, we’ll make it up to you in future updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some players were getting stuck between colliders in the starter area, so we realigned the affected colliders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A few other visual glitches around the lab have been polished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "One last thing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If anything in this update improves your experience, updating your Steam review helps us a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Round 3 Studios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 33,
+    "balance": 6,
+    "other": 40,
+    "ps5": 0
+   },
+   "headline": "New quest chain starting at Level 10",
+   "keyChanges": [
+    "As you can guess, we're working on multiple updates and fixes at the same time. And sometimes we just get really excited to show stuff…",
+    "Yes, we were too strict with money. Sorry",
+    "And with this update, Fulus are in demand more than ever! So we are giving a boost to overall Fulu prices again"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1825727806718654"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-02T20:59:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.816Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-02T20:59:26.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.816Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-02T20:59:26.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.816Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@hotfix-2026-02-20",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "🛠️ HOTFIX 🛠️",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-20T01:48:04.000Z",
+   "notes": [
+    {
+     "title": "Hello Scientists 🙋‍♂️",
+     "items": [
+      {
+       "text": "🛠️ We’re constantly improving Monster Lab Simulator, and a new content update is on its way. We’re planning to share a devlog in the next days. You can find the changes in this hotfix below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements;",
+     "items": [
+      {
+       "text": "Robot Helper keeps up the hard work! It can now carry three objects at the same time, helping you organize your lab better than ever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Orb Vending machine is now freely moveable!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new sound effect for order tube.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Daily Experiments and Weekly Protocols are now being generated right after the tutorial completed. New players will no longer wait for a Day or a Week (in game) to pass.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minor adjustments were made to the Furnace in the Starting Area: its depth was increased, the step in front was lowered, and the hatch was raised.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The orientations in the Refrigerator UNC-2000 for the Iron Skin Potion and Defensive Potion now match the rest of the potions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Requested order rarities are now clearly being written in the order screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes;",
+     "items": [
+      {
+       "text": "Fixed a bug that prevented Bour, Bourat and Bournex from being defeated in battle. Naughty Bour is now properly tamed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the player’s team always started battles at full health. Health values are now correctly carried over into battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the following achievements were not being completed properly: Nerimpossible, Gardener, Pure Elements, and Fulus on Fire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where radio wasn’t being effected by music volume.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where an empty quest titled “To pick up an item, press LMB” could spawn. This has been resolved and will no longer occur.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monster Lab Simulator is still in development and players have found some hidden panels that are still under construction. These panels are now properly hidden until they’re ready!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 6,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Orb Vending machine is now freely moveable!",
+   "keyChanges": [
+    "Added a new sound effect for order tube",
+    "Requested order rarities are now clearly being written in the order screens",
+    "Robot Helper keeps up the hard work! It can now carry three objects at the same time, helping you organize your lab better than ever"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1825093633186722"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-20T01:48:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.814Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-20T01:48:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.814Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-20T01:48:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.814Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@hotfix-2026-02-18",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "🛠️ HOTFIX 🛠️",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-18T02:10:04.000Z",
+   "notes": [
+    {
+     "title": "Hello Scientists 🙋‍♂️",
+     "items": [
+      {
+       "text": "🛠️ You can find the fixes and improvements made in version 0.1.8 below:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Egg drop rates for Amber is slightly increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Not being completed issue with Daily Experiments and Weekly Protocols with Rarity targets are now fixed. Those missions now will be properly completed and rewarded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bug that allows players to complete same Daily Experiment or Weekly Protocol multiple times is now fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Daily Experiment; Heal a Fulu in it’s own Elemental Habitat’s description was misleading. Description is updated to: Completely heal a Fulu in its own Elemental Habitat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle Duration title in Battle Completion Panel was wrongly translated in some languages. It’s now properly translated in all languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue preventing completions for Daily Experiments or Weekly Protocols related to Battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a backend issue where AutoSave tries to save in Battle which wasn’t intentional.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where camera locks into a specific direction and blocks the gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Attempted to fix: Collision issues with; Biscuit, Energy Bar and Turkish Delight. They shouldn’t pass through ground collider anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue preventing completions for Daily Experiments or Weekly Protocols related to Battle",
+   "keyChanges": [
+    "Fixed a backend issue where AutoSave tries to save in Battle which wasn’t intentional",
+    "Fixed an issue where camera locks into a specific direction and blocks the gameplay",
+    "🛠️ You can find the fixes and improvements made in version 0.1.8 below"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1825093633181396"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-18T02:10:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.812Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-18T02:10:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.813Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-18T02:10:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.813Z"
+  },
+  {
+   "id": "monster-lab-simulator-368377@hotfix-2026-02-16",
+   "gameId": "monster-lab-simulator-368377",
+   "displayName": "🛠️ HOTFIX 🛠️",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-16T01:49:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Fulu creators, 🙋‍♂️",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠️ We are continuing to work on the bugs and suggestions you’ve reported. Here are some of the bugs we’ve fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a rare but critical issue where the tablet could get stuck open and block gameplay. We’ve added safeguards and believe the error should no longer occur. If you encounter the described issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visual Settings now correctly caches resolution options and won’t cause any stutters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some leaderboard entries could display placeholder text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error that could occur when an object currently in view gets destroyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where some leaderboard entries could display placeholder text",
+   "keyChanges": [
+    "Fixed an error that could occur when an object currently in view gets destroyed",
+    "Fixed a rare but critical issue where the tablet could get stuck open and block gameplay. We’ve added safeguards and believe the error…",
+    "Visual Settings now correctly caches resolution options and won’t cause any stutters"
+   ],
+   "sourceIds": [
+    "steam-3994610"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3994610/view/1824644522844401"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-16T01:49:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.811Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-16T01:49:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3994610",
+      "checkedAt": "2026-12-02T16:24:48.811Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-16T01:49:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:48.811Z"
+  }
+ ],
+ "issues": []
+}

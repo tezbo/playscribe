@@ -1,0 +1,1609 @@
+{
+ "game": {
+  "id": "warhounds-385698",
+  "igdbId": 385698,
+  "name": "Warhounds",
+  "cover": {
+   "imageId": "cobake",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobake.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar53w0",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar53w0.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "warhounds-385698@8",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 8",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-08T08:03:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, mercenaries!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While we are still working on a permanent system solution for the shader compilation issue, we have introduced a method to bypass compilation for players whose game fails to launch at this stage.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you are experiencing this problem, please follow these steps:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Open the game in your Steam Library.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Select Properties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the General tab, locate Launch Options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enter the following parameter: --skipShaderWarmUp",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Launch the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Note: If you have not encountered any compilation issues, we do not recommend using this method, as it may cause in-game stutters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, a huge thank you to our community for finding an alternative workaround! If you are an experienced PC user, you can check it out here:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "If you are experiencing this problem, please follow these steps",
+   "keyChanges": [
+    "Open the game in your Steam Library",
+    "Additionally, a huge thank you to our community for finding an alternative workaround! If you are an experienced PC user, you can check it…",
+    "In the General tab, locate Launch Options"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1846018067928765"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-08T08:03:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.683Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-08T08:03:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.684Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-08T08:03:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.684Z"
+  },
+  {
+   "id": "warhounds-385698@7",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 7",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-30T16:43:00.000Z",
+   "notes": [
+    {
+     "title": "A small hotfix is now live",
+     "items": [
+      {
+       "text": "Fix for civilian turn freezing when a mine explodes simultaneously",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added automatic downloading of the Microsoft Visual C++ Redistributable package",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Thanks for your feedback and bug reports!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added automatic downloading of the Microsoft Visual C++ Redistributable package",
+   "keyChanges": [
+    "Fix for civilian turn freezing when a mine explodes simultaneously"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1845383656378348"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-30T16:43:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.683Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-30T16:43:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.683Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-30T16:43:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.683Z"
+  },
+  {
+   "id": "warhounds-385698@1.0.2",
+   "gameId": "warhounds-385698",
+   "displayName": "Update 1.0.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-24T16:01:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Mercenaries,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Major Update 1.0.2 is now live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is one of our biggest updates since launch, bringing a major campaign progression rebalance, the new Exoskeleton armor type, rookie class selection, new character customization options, four additional localizations, numerous quality-of-life improvements, and a large set of fixes based on your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here’s everything included in the update",
+     "items": [
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Major Update 1.0.2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Meta-economy improvements: Rebalanced the campaign progression for a smoother and more balanced experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New armor type – Exoskeleton: This late-game armor can be found in loot or purchased on the Black Market.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rookie class selection: Added the ability to choose a class for your rookies—by popular community request.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New localization support: Added 4 new languages: Portuguese (Brazil), Korean, Japanese, and Turkish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New character editor items: Added various patches, armor kits, and a new headgear option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI & Quality of Life",
+     "items": [
+      {
+       "text": "Improved the shot accuracy calculation window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a countdown timer until the Black Market closes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a marker to loot-containing grid cells.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added progress bars for recon operations and covert missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Injured and Tired status duration display in the hangar post-mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Refined the strategic counter at the end of the campaign.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the option to skip the tutorial on subsequent playthroughs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added pop-ups explaining how to find the Character Editor and how the Da’amat Power counter works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Layout fixes for the Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added audio cues for successful mission completion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fix for Rescue mission rewards not being issued.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a bug with the spawning of Joint Operation missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for several issues affecting random events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for various script, object, and grid cell errors on regular and story missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific bugs related to city recon operations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a number of interface layout and display errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific issues with the scanning mechanics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a bug causing tutorials to re-trigger across multiple missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the character ability reset button functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for an error leading to instant death after losing a knife fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the functionality of the following abilities: Bullet in the knee, Health Check, Medical Practice, Double shot, and I’m covering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for pop-up overlapping issues and bugs causing them to appear on incorrect screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for inverted colors in the Character Editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the behavior of certain abilities inside smoke.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a global map cursor issue on Ultrawide monitors.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for incorrect drone ability displays in the meta-mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific issues with Julia's incorrect voice lines during missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for accuracy calculation discrepancies on lines of sight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific bugs with saving statuses during save and load operations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for manual extraction being allowed on story missions (now disabled).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for VFX on the drone's self-destruction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for missing taser weapon for the player-controlled Cai Shen squad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for UAV filtering issues in the cargo hold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific issues with zone highlights.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific enemy behavior bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific animation errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific SFX errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific localization issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you to everyone who has been playing Warhounds and sharing feedback with us. A number of changes in Update 1.0.2 came directly from community requests, and we’ll continue improving the game based on your reports and suggestions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See you on the battlefield!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 29,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "New character editor items: Added various patches, armor kits, and a new headgear option",
+   "keyChanges": [
+    "Improved the shot accuracy calculation window",
+    "Added a countdown timer until the Black Market closes",
+    "Added a marker to loot-containing grid cells"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1844751498222006"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-24T16:01:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.682Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-24T16:01:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.682Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-24T16:01:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.682Z"
+  },
+  {
+   "id": "warhounds-385698@6",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-31T12:30:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We’ve released Hotfix #6",
+     "items": [
+      {
+       "text": "Fix for specific cases of game freezes and loss of input",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug where the achievement for recruiting all veterans would not unlock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the issue where the payout was not received for protecting the object",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for action point calculation when combining Sniper abilities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug with missing HP bonuses when wearing the used Achilles armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug where story missions could occasionally fail to appear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the issue where the explosive objective could be accidentally destroyed during Subversion missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug that blocked the Ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a few specific localization errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fix for specific cases of game freezes and loss of input",
+   "keyChanges": [
+    "Fix for the bug where the achievement for recruiting all veterans would not unlock",
+    "Fix for the issue where the payout was not received for protecting the object",
+    "Fix for action point calculation when combining Sniper abilities"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1842212951310068"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-31T12:30:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.680Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-31T12:30:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.680Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-31T12:30:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.680Z"
+  },
+  {
+   "id": "warhounds-385698@1.0.1",
+   "gameId": "warhounds-385698",
+   "displayName": "Patch 1.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-24T18:00:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 1.0.1 is now live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update brings localization improvements, a new gamepad control layout, updated loading screens, performance improvements, and a number of fixes across missions, UI, controls, visuals, and more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for all your feedback and bug reports - they continue to help us improve Warhounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch 1.0.1",
+     "items": [
+      {
+       "text": "Localization edits and improvements for German, French, Spanish, and Polish languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added gamepad control layout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated loading screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recon Drone contract removed - it is now available immediately after building the Workshop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lighting improvements for the final mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for the bug where rescuing a VIP resulted in a mission failure if all soldiers died",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the FPS drops caused by smoke particles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the issue where discounts were not displayed in the Hangar item list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for certain statuses failing to persist across save and load cycles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the fire VFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for errors occurring during squad rotation between double missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for character silhouette highlights getting stuck on missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the long camera delay after taking a shot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for player control failing to return promptly after cutscenes and dialogue scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for incorrect damage display for the Hunter Drone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug caused by rapidly switching between meta screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for incorrect soldier portraits appearing in random events",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for gamepad control issues on Ultrawide monitors",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for Julia’s incorrect voice lines triggering during missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific issues and edge cases in mission scripts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific issues with objects on missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific SFX errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for specific animation glitches",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for a few specific errors in item and ability descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 18,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added gamepad control layout",
+   "keyChanges": [
+    "Fix for the bug where rescuing a VIP resulted in a mission failure if all soldiers died",
+    "Fix for the FPS drops caused by smoke particles",
+    "Fix for the issue where discounts were not displayed in the Hangar item list"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1841579228676244"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-24T18:00:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.659Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-24T18:00:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.659Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-24T18:00:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.659Z"
+  },
+  {
+   "id": "warhounds-385698@5",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-19T17:27:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, mercenaries!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We’ve released Hotfix #5",
+     "items": [
+      {
+       "text": "Fix for further issues with missing cities",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fix for further issues with missing cities",
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1841579228663358"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-19T17:27:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.657Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-19T17:27:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.658Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-19T17:27:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.658Z"
+  },
+  {
+   "id": "warhounds-385698@4",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-17T17:31:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We’ve released Hotfix #4 for Warhounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for the probable cause of game crashes when loading into or exiting a mission (we REALLY hope this works)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the freeze issue during a double Overwatch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug with missing cities and soldiers getting stuck on recon missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fix for the freeze issue during a double Overwatch",
+   "keyChanges": [
+    "Fix for the bug with missing cities and soldiers getting stuck on recon missions",
+    "Fix for the probable cause of game crashes when loading into or exiting a mission (we REALLY hope this works)"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1840944183786837"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-17T17:31:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.657Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-17T17:31:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.657Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-17T17:31:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.657Z"
+  },
+  {
+   "id": "warhounds-385698@3",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-16T19:32:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have released Hotfix #3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since release, crashes when entering and leaving missions have been our #1 issue. We have been working nonstop to find the cause, including throughout the entire weekend. Today, on Sunday, we are releasing the first major part of the fix so you can enjoy a much more stable Warhounds experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "This hotfix",
+     "items": [
+      {
+       "text": "Partially fixes crashes when entering and leaving missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Speeds up location loading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Look Behind the Scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We first encountered this crash after releasing the initial demo. The logs showed that memory was being corrupted, but the game only crashed later, when the engine cleared objects while entering or leaving a mission. Since the issue also depended on the framerate and the computer’s current memory state, it was extremely difficult to reproduce and trace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After extensive testing, we finally connected the corrupted memory to the shader used by our water plugin — which is present throughout most of the game. On Friday, we successfully tested a build with the water removed, confirming that we had found the source of the crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What This Hotfix Changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Instead of removing water from the entire game, Hotfix #3 replaces it in the locations where it is used most heavily, including the base menu, the second location, and several story locations. This should already significantly reduce the number of crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is not yet the complete fix. Now that we know the exact cause, we can address it properly. In the next hotfix, we will replace the water on all remaining locations, after which the crash issue should disappear completely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your patience, your reports, and your support. We are a small indie team, and we will keep working hard to make Warhounds as stable and enjoyable as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Partially fixes crashes when entering and leaving missions",
+   "keyChanges": [
+    "Speeds up location loading",
+    "A Look Behind the Scenes"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1840944183784498"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-16T19:32:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.656Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-16T19:32:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.656Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-16T19:32:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.656Z"
+  },
+  {
+   "id": "warhounds-385698@2",
+   "gameId": "warhounds-385698",
+   "displayName": "Hotfix 2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-14T18:52:34.000Z",
+   "notes": [
+    {
+     "title": "We’ve just released our second hotfix. It includes",
+     "items": [
+      {
+       "text": "Temporarily disabled VSync due to camera issues experienced by some players. We’re working on a fix and will bring this option back soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several localization errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Our team is working hard on further fixes and improvements. Stay tuned for more updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your feedback and bug reports!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Our team is working hard on further fixes and improvements. Stay tuned for more updates!",
+   "keyChanges": [
+    "Temporarily disabled VSync due to camera issues experienced by some players. We’re working on a fix and will bring this option back soon",
+    "Fixed several localization errors"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1840944183780563"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-14T18:52:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.655Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-14T18:52:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.681Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-14T18:52:34.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T17:23:29.680Z"
+  },
+  {
+   "id": "warhounds-385698@hotfix-2026-08-13",
+   "gameId": "warhounds-385698",
+   "displayName": "Warhounds: First Hotfix & Two New Bundles",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-13T17:33:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Our first Warhounds hotfix is now live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for all the reports and feedback. We’ve rolled out another batch of fixes today.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hotfix 13.08.26",
+     "items": [
+      {
+       "text": "Fix for the bug where a barracks couldn’t be built due to a crew shortage caused by using saves from the playtest version",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the issue where the mission script would freeze if the last soldier died inside the evacuation zone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the bug with the barrel explosion radius",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for Julia’s incorrect voice line triggering when soldiers are evacuated individually",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the issue with exiting a mission when soldiers get promoted and the player has low funds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the movement debuff stacking repeatedly when carrying a prisoner",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for the lip sync issue in the tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Two new Warhounds bundles are now available",
+     "items": [
+      {
+       "text": "We’ve also launched two new bundles on Steam today.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Turn-Based Tactics Bundle",
+     "items": [
+      {
+       "text": "Warhounds joins forces with Future War Tactics: SOF vs Alien Invasion in a bundle built for fans of turn-based tactical combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Two battlefields, two campaigns, and two different takes on squad-based strategy — with an additional 10% bundle discount.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Warhounds x Diplomacy is Not an Option",
+     "items": [
+      {
+       "text": "For strategy fans looking for something on a larger scale, Warhounds is also now available together with Diplomacy is Not an Option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build and defend against overwhelming armies in Diplomacy is Not an Option, then take command of an elite mercenary squad in the turn-based battles of Warhounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bundle also includes an additional 10% discount.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks again for all your feedback and support. We’re continuing to work on stability and other reported issues - stay tuned for more updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Fix for the bug with the barrel explosion radius",
+   "keyChanges": [
+    "Fix for Julia’s incorrect voice line triggering when soldiers are evacuated individually",
+    "Fix for the issue with exiting a mission when soldiers get promoted and the player has low funds",
+    "Fix for the movement debuff stacking repeatedly when carrying a prisoner"
+   ],
+   "sourceIds": [
+    "steam-3929470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3929470/view/1840944183777497"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-13T17:33:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.654Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-13T17:33:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3929470",
+      "checkedAt": "2026-12-02T17:23:29.655Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-13T17:33:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.655Z"
+  }
+ ],
+ "issues": []
+}

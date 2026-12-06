@@ -1,0 +1,1543 @@
+{
+ "game": {
+  "id": "diggergun-204370",
+  "igdbId": 204370,
+  "name": "Diggergun",
+  "cover": {
+   "imageId": "co4ukd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4ukd.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar1ozw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar1ozw.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "diggergun-204370@patch-2026-05-12",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 12th May, 2026",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-12T14:05:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "12th May, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "The Face: After Finishing Questline",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the game to still track interactions with The Face after his questline, causing a soft lock when entering the area where he’s housed.: Steam Achievements",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Reprogrammed the Steam Achievements implementation. Please tell me if it works!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "The Face: After Finishing Questline",
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1832065502823978"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-12T14:05:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.707Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-12T14:05:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.707Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-12T14:05:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.110Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2026-03-12",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 12th March, 2026",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-12T13:41:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "12th March, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Rose Questline Level 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the rest of their questline to not play out if the time changed from 23:00 to the next day during the start of their level 6 cutscene.: Rufus Questline Level 6 Missions: Rufus Level 6-3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that was causing the robots to move incorrectly by getting \"stuck\" between the dirt blocks and the platform they're on, causing them to bounce back and forth.: For Steam achievements, please use the [testing] branch. To access, right-click on DIGGERGUN, go to Properties, Game Versions and Betas and then select testing. The Steam achievements don't currently work in the main install path as the build with achievements in have been known to have issues booting. Please check it out and give feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that caused the rest of their questline to not play out if the time changed from 23:00…",
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1826992588592426"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-12T13:41:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.706Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-12T13:41:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.706Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-12T13:41:29.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:36:15.979Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2026-02-20",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 20th February, 2026",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-20T17:04:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "DIGGERGUN Patch - 20th February, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the main DIGGERGUN branch with the patch from 13th February, 2026.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please note, I am still testing Steam achievements in the build. So do check out that build if Steam Achievements don't work in the default build. More information can be found here.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Updated the Italian translation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The security guard in town will now disappear after 16:00.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The security guard will no longer appear in the mines if players use the map to get around him.: These changes are to give players more options to get around the security guard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "DIGGERGUN Patch - 20th February, 2026",
+   "keyChanges": [
+    "Updated the main DIGGERGUN branch with the patch from 13th February, 2026",
+    "The security guard in town will now disappear after 16:00",
+    "The security guard will no longer appear in the mines if players use the map to get around him.: These changes are to give players more…"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1825093633188494"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-20T17:04:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.705Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-20T17:04:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.705Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-20T17:04:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.109Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2026-02-13",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 13th February, 2026 [testing]",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-13T18:14:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "DIGGERGUN Patch - 13th February, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please note: This patch has been uploaded to \"testing\". Please check it out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To access, right-click on DIGGERGUN, go to Properties, Game Versions and Betas and then select testing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Updates",
+     "items": [
+      {
+       "text": "Updated the Italian translation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The security guard in town will now disappear after 16:00.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The security guard will no longer appear in the mines if players use the map to get around him.: These changes are to give players more options to get around the security guard.: Steam achievements should now work on the [testing branch]! Steam Cloud still needs testing.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "DIGGERGUN Patch - 13th February, 2026",
+   "keyChanges": [
+    "The security guard in town will now disappear after 16:00",
+    "To access, right-click on DIGGERGUN, go to Properties, Game Versions and Betas and then select testing",
+    "Updated the Italian translation"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1824644522840186"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-13T18:14:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.704Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-13T18:14:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.704Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-13T18:14:20.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:36:15.977Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2026-01-06",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 6th January, 2026",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-06T16:16:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "6th January, 2026",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug that allowed the player to jump into bed straight after eating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Related to the above fix: fixed a bug that caused the player not to be able to wake up after eating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that allowed the player to open the main menu after jumping into bed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In non-English versions of DIGGERGUN, Olivia's questline was bugged at Rank 2. This has been fixed for the following languages: -> French: -> German: -> Thai: -> Japanese: -> Portuguese: -> Spanish: -> Turkish: -> Ukrainian: -> Italian: -> Polish: -> Russian: -> Czech: -> Chinese: Olivia's questline is really cool, so I do recommend checking it out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Polish Language: The Trader's missing text has now been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Korean has been removed from the language selection as this language will not be added to DIGGERGUN",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Minor fixes to French translation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted player position at the start of mine levels, decreasing the chance of the player being killed whilst still on the \"Mine Level\" screen: Balancing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased starting money from 205->215.: Known Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Steam achievements and Steam Cloud aren’t currently working.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that allowed the player to jump into bed straight after eating",
+   "keyChanges": [
+    "Related to the above fix: fixed a bug that caused the player not to be able to wake up after eating",
+    "Polish Language: The Trader's missing text has now been added",
+    "Korean has been removed from the language selection as this language will not be added to DIGGERGUN"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1819386365126032"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-06T16:16:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.703Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-06T16:16:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.703Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-01-06T16:16:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.107Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2025-12-11",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 10th December, 2025",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-11T15:57:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "10th December, 2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changes To Hugh's Storyline",
+     "items": [
+      {
+       "text": "A little animation showing Hugh entering the restaurant will occur after Hugh's first interaction with the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the social panel, whilst Hugh's level is affection level 1, the player will be directed to the Restaurant.: These changes aim to highlight Hugh’s storyline and the location Hugh can be found.: Balancing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Very minor adjustments to the banding for the lithium buyer, increasing the average payouts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the minimum amount of money offered when in the lithium sellers higher payment thresholds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Minor adjustments to the banding for the monster, increasing the average payouts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the minimum and maximum amount of money offered when in the monsters' higher payment thresholds.: These changes aim to give the player a bit more wiggle room to \"come back\" financially, especially in the latter half of the game, where money becomes an even tighter resource.: Known Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Polish Language: The Trader is missing some text in his storyline.: This has been added in as English and will be replaced with Polish soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 2,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Increased the minimum amount of money offered when in the lithium sellers higher payment thresholds",
+   "keyChanges": [
+    "Very minor adjustments to the banding for the lithium buyer, increasing the average payouts",
+    "Minor adjustments to the banding for the monster, increasing the average payouts",
+    "A little animation showing Hugh entering the restaurant will occur after Hugh's first interaction with the player"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1818752592124192"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-11T15:57:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.701Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-11T15:57:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.701Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-11T15:57:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.106Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2025-12-08",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 8th December, 2025",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-08T12:18:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "8th December Patch, 2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that allowed the player to immediately leave the mines on entering (causing a minor visual bug).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the player to be unable to move on respawn when hit by an enemy while eating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that was causing players to sometimes get stuck after the illness cutscene.: Known Bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Polish Language: The Trader is missing some text in his storyline.: This text has been added in English and will be replaced with Polish soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that allowed the player to immediately leave the mines on entering (causing a minor…",
+   "keyChanges": [
+    "Fixed a bug that caused the player to be unable to move on respawn when hit by an enemy while eating",
+    "Fixed an issue that was causing players to sometimes get stuck after the illness cutscene.: Known Bugs",
+    "Polish Language: The Trader is missing some text in his storyline.: This text has been added in English and will be replaced with Polish…"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1818118366182405"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-08T12:18:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.700Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-08T12:18:40.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.700Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-08T12:18:40.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.105Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2025-12-07",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 7th December, 2025",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-07T13:38:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "7th December, 2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DIGGERGUN",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug that caused the game to hang after viewing a cutscene with the Manager and then going into another building. This may require more fixes in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that caused the game to hang after viewing a cutscene with the Manager and then going…",
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1818118366180392"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-07T13:38:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.699Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-07T13:38:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.699Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-07T13:38:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.104Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2025-11-27",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 27th November, 2025",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-27T16:28:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "November 27th, 2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DIGGERGUN",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Added Linux/SteamOS/Mac version to the main install path (please note, this build has also been added to the Linux/SteamOS/Mac beta build discussed here). I will be monitoring the situation to see if there are any issues.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug that enabled players to jump out of bounds of one of the tutorial levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that occasionally teleported players into the mines when doing a mission for Lily, Rufus or one of the main questlines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few additional small bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that enabled players to jump out of bounds of one of the tutorial levels",
+   "keyChanges": [
+    "Fixed a few additional small bugs",
+    "Fixed a bug that occasionally teleported players into the mines when doing a mission for Lily, Rufus or one of the main questlines"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1817483467037188"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-27T16:28:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.698Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-27T16:28:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.698Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-27T16:28:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.103Z"
+  },
+  {
+   "id": "diggergun-204370@patch-2025-11-10",
+   "gameId": "diggergun-204370",
+   "displayName": "DIGGERGUN Patch - 10th November, 2025",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-10T15:00:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "November 10th, 2025",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DIGGERGUN",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Added an update for the Linux/Steam OS/Mac version, check it out!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug whereby if a Manager event was queued in the player's room after sleeping, the player would be able to use their map to teleport out of their room, stopping them from interacting with other elements of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug whereby in certain levels, the player would spawn not in the correct position.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Working on the Steam Achievement bug.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug whereby in certain levels, the player would spawn not in the correct position",
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/1815580768393419"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-10T15:00:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.697Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-10T15:00:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.697Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-10T15:00:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.102Z"
+  },
+  {
+   "id": "diggergun-204370@major-2024-01-12",
+   "gameId": "diggergun-204370",
+   "displayName": "2024: A New Year, A New Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-12T17:20:10.000Z",
+   "notes": [
+    {
+     "title": "Hello everyone, Kabloop here!",
+     "items": [
+      {
+       "text": "I know it’s been a year since my last update on DIGGERGUN, but what a year it’s been! I wanted to write this blog to give an update on the game’s progress and what’s been happening behind the scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Firstly, on a slightly sour note, 2023 was a rocky year for me. Unfortunately, a few months in, I had some serious issues with my eyes and, on doctor's orders, I wasn’t able to work for two months. I was exceptionally fortunate that the issues didn't get worse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After recovering, my development speed slowed down a bit as I tried to be careful and look after myself more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In an attempt to catch up, for the remainder of 2023, I focused on completing as much work on DIGGERGUN as possible. Unfortunately, this meant that things like community outreach fell by the wayside. This is something I am hoping to fix in 2024.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Despite all this, I did manage to end 2023 on a high!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "At the end of 2023, I finished programming the “critical path”, meaning that DIGGERGUN can be played from start to end credits! This is a huge moment for the game and brings it much closer to launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now my focus is on finishing the remainder of the side quests and tying up any loose ends. This is no small feat, as some of the side content is just as expressive as the main storyline, but considering I’ve already done quite a lot of work on the game’s side content, I’m confident progress will be swift and smooth.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Whilst I will be concentrating on finalising DIGGERGUN, especially in the first half of the year, I will be making more of an effort to keep fans up-to-date. Expect more Steam blogs sharing characters, enemies, development information and more! There are a ton of cool things in DIGGERGUN which I can’t wait to share.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This all leads to my last point, DIGGERGUN will be released in 2024!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I know I said that last year too… but, providing there are no surprise health issues, I’m fully expecting to release DIGGERGUN this year.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re still working out the release date, and I suspect it won’t be finalised until the game is completed in the first half of the year but I’m super excited that players will be able to get their hands on DIGGERGUN soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, there are still plans for a demo to be launched before then, but more about that a bit later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, I want to take this opportunity to thank everyone who has supported DIGGERGUN and me over the last year or so. I’m exceedingly thankful for all of the love, care and assistance I’ve received, and I hope that DIGGERGUN will prove to be worth the wait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here's to 2024! I hope everyone has an amazing year!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kabloop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "A New Year, A New Update!",
+   "keyChanges": [
+    "Despite all this, I did manage to end 2023 on a high!",
+    "Here's to 2024! I hope everyone has an amazing year!",
+    "I know it’s been a year since my last update on DIGGERGUN, but what a year it’s been! I wanted to write this blog to give an update on the…"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/6300039510123995074"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-12T17:20:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.695Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-12T17:20:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.695Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-01-12T17:20:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:15.966Z"
+  },
+  {
+   "id": "diggergun-204370@major-2023-01-10",
+   "gameId": "diggergun-204370",
+   "displayName": "2023: New Year Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-01-10T15:47:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Eagle-eyed fans might have noticed this already, but for those who haven’t: DIGGERGUN will be published by Grab The Games on Steam!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Not only that but thanks to Grab The Games support, DIGGERGUN will be coming to PS4/5, Xbox Series X|S and Nintendo Switch in various languages! This is massive news for the game and we couldn’t be more excited to bring DIGGERGUN to a wider audience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Thanks to Grab The Games support, I’ve been working on DIGGERGUN full-time. Recently I hit a major game development milestone by finishing the game’s Alpha build and I want to share some of the changes and new features that were introduced for the Alpha.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The focus for the Alpha build was on finishing up the remaining systems for DIGGERGUN, before adding more story content during the Beta. I also wanted to apply changes to some of the core elements of the gameplay loop. All of these adjustments are based on the feedback I received from the demo that was released in 2022. So thank you to everyone for playing it and giving me your thoughts!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The biggest of these changes was to how players get paid. In the Pre-Alpha/Demo, players would get paid every Sunday. Now, you get paid at the end of the everyday. If you work through the night, then you’ll get paid the next time you go to sleep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players still get taxed to the UK taxation rates, including the National Insurance tax, as well as have money taken from their paycheck for rent and bills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The main aim of this change was to get to the “point” of DIGGERGUN’s key hook as quickly as possible (the payment and taxation system) as well as giving the player more immediate feedback on how they’re performing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Talking about performance, another big change is that there is now a minimum amount of lithium the player has to collect and deposit every working day. This is clearly shown when depositing lithium at the entrance to the mines. If you don’t deposit the minimum, then you won’t get paid. It’s that simple!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The hope is that this change will make the gameplay less obtuse as well as ensure the player has clear, short-term goals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There’s also an additional element to this system. The game now tracks how much lithium you deposit, whether it’s over, under, or the exact amount required. How you perform will affect your relationship with your Manager. As with all NPCs in the game, your bond with your manager will have a profound effect on the rest of your game… for better or for worse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Those are two of the biggest changes that have been made to DIGGERGUN. It’s my hope that they will address some key issues with the game, as well as enhance its pacing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But what about other gameplay additions? Well, here are just a few:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now earn a money bank, and a lithium bank from NPCs to store their resources,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It rains from time to time in Town, find an umbrella to stop yourself from getting wet,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loans - you can take out a loan, but beware of the interest rates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More mine levels have been added to the mine randomiser,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More enemies and objectives have been added,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More environments to explore and interact with,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Plants - if you want to water them you’ll need to find a watering can…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new stat, Luck, has been added! Increasing it will increase how often lithium and other resources will spawn whilst in the mines,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can sell their lithium to an ever-so-slightly dodgy buyer,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More weapons have been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And much more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So what’s next? Well as mentioned above, I’m now working on adding more NPCs to the game, as well as programming their various storylines. A large part of my time over the last month or so has been spent on designing each NPCs story, so I’m incredibly excited to start implementing them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There will also be more enemies, more mines and more polishing as development continues on the Beta. It’s all leading up to another demo/prologue which will release sometime in Spring!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There’s still quite a lot of work to be done until the final version of DIGGERGUN ends up in players' hands. I must admit, it does feel quite daunting! But all of the feedback I’ve received over the last few months has really encouraged me to deliver the best game I can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I wish everyone the best for 2023! May the next year be full of good luck for all! As always, Wishlist DIGGERGUN on Steam to get the latest updates!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 25,
+    "ps5": 0
+   },
+   "headline": "New Year Update!",
+   "keyChanges": [
+    "It rains from time to time in Town, find an umbrella to stop yourself from getting wet",
+    "Loans - you can take out a loan, but beware of the interest rates",
+    "More mine levels have been added to the mine randomiser"
+   ],
+   "sourceIds": [
+    "steam-1968180"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1968180/view/5035620387706426733"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-10T15:47:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.693Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-10T15:47:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1968180",
+      "checkedAt": "2026-12-03T12:33:27.693Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-01-10T15:47:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:15.964Z"
+  }
+ ],
+ "issues": []
+}
