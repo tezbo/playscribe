@@ -56,4 +56,31 @@ struct GameOpensOnNewestTests {
         #expect(m.nav.gameID == game)
         #expect(m.nav.chapter == .gallery)
     }
+
+    /// bug-106 (Jun as Takashi, 6 Dec; Iris: "each opening lands at the top of that update, so the game page doesn't keep its old
+    /// scroll; only the Library keeps its place"): a game opened afresh leaves no reading place from the earlier visit, in the one
+    /// column page, the Book and Tabletop page, the update list or a pushed update, so a tap lands on the newest update at the top.
+    @Test func reopeningAGameDropsItsOldReadingPlace() {
+        let m = seeded(url())
+        let other = "other-game"
+        m.openGame(game)
+        let kept = [
+            "column-\(game)-updates", "list-\(game)", "page-\(game)-updates", "page-\(game)-updates#y",
+            AppModel.bookKey(game, .updates), "detail-\(game)@1.0", "detail-restore-\(game)@1.0",
+        ]
+        let elsewhere = ["library", "column-\(other)-updates", "list-\(other)"]
+        for k in kept + elsewhere { m.nav.anchors[k] = "120" }
+        m.closeGame()
+        m.openGame(game)
+        for k in kept { #expect(m.nav.anchors[k] == nil, "\(k) from the earlier visit is gone") }
+        for k in elsewhere { #expect(m.nav.anchors[k] == "120", "\(k) is not this game's and stays") }
+    }
+
+    @Test func backInsideAVisitKeepsTheReadingPlace() {
+        let m = seeded(url())
+        m.openGame(game)
+        m.nav.anchors["column-\(game)-updates"] = "120"
+        m.openGame(game)
+        #expect(m.nav.anchors["column-\(game)-updates"] == "120", "the same open game keeps its place")
+    }
 }
