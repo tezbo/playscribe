@@ -486,6 +486,7 @@ test('richer alerts (r050): counts in the title, headline body, counts fallback'
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 0, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker', body: 'A new update is out' })
   // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.3', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false), { title: 'Dawnwalker', body: 'Update 1.3 is out on PS5. No patch notes yet.' })
+  assert.equal(alertCopy('Dawnwalker', ' ', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false).body, 'A new update is out on PS5. No patch notes yet.')
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {

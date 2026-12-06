@@ -49,7 +49,7 @@ export const headlineOf = (line: string | undefined): string | null => {
 export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true): { title: string; body: string } => {
   // s-notes-build-seen-alert: the PS5 often has an update before any notes are posted. The alert goes out as soon as the PS5 row
   // is live and says plainly that there are no notes yet: present tense, no promise of when (N-12). The notes-arrived push follows.
-  if (!hasNotes) return { title: gameName, body: `${label} is out on PS5. No patch notes yet.` }
+  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes yet.` }
   const counts = digestCounts(d)
   const headline = headlineOf(d.topNew?.[0])
   return {
