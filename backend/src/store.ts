@@ -596,6 +596,21 @@ export const equivalentRelease = (db: DB, gameId: string, versionKey: string, an
 }
 
 /**
+ * A press row that reports a PS5 build number (Cyberpunk's "02.500.200") is the same patch as the earlier release of that game
+ * which carries the same PS5 build (registry ps5Builds names it), when the press came up to 21 days after the studio's post
+ * (bug-100 follow-up: Cyberpunk showed "PS5 update, no notes" above Update 2.5 with its notes).
+ */
+const sameConsoleBuild = (db: DB, s: Row): { id: string } | undefined => {
+  const build = json<{ value?: string } | null>(getPlatformRow(db, s.id, 'ps5')?.version, null)?.value
+  if (!build) return undefined
+  return (
+    db
+      .prepare(`SELECT id FROM releases WHERE game_id = ? AND id != ? AND kind != 'silent' AND announced_at <= ? AND julianday(?) - julianday(announced_at) <= 21 ORDER BY announced_at DESC`)
+      .all(s.game_id, s.id, s.announced_at, s.announced_at) as { id: string }[]
+  ).find((r) => json<{ value?: string } | null>(getPlatformRow(db, r.id, 'ps5')?.version, null)?.value === build)
+}
+
+/**
  * Repair for duplicates stored before equivalentRelease existed: a press-only (silent) release that is the same patch as a
  * real one is folded into it (its reported PS5 version and size, its source) and removed. Safe to run every ingest.
  */
@@ -603,7 +618,7 @@ export const mergeSilentDuplicates = (db: DB) => {
   let merged = 0
   const silent = db.prepare(`SELECT * FROM releases WHERE kind = 'silent'`).all() as Row[]
   for (const s of silent) {
-    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at)
+    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s)
     const t = target && (db.prepare('SELECT * FROM releases WHERE id = ?').get(target.id) as Row)
     if (!t || t.kind === 'silent') continue
     const ps5 = getPlatformRow(db, s.id, 'ps5')
