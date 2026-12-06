@@ -416,9 +416,22 @@ final class AppModel {
     }
     /// The pose being laid out right now, written by RootView as it renders. Lets navigation
     /// bindings tell a user's Back from a container being torn down by a pose change. Not observed.
-    @ObservationIgnored var livePose: Pose = .closed
+    @ObservationIgnored var livePose: Pose = .closed {
+        didSet { if livePose != oldValue { handBrowserOffIfPoseDisallows() } }
+    }
     /// s-07-in-app-browser: the web page in the in-app browser sheet, nil when none is shown.
     var browserPage: BrowserPage?
+    /// A page opened in Closed or Open stays in the app only while the pose allows it (V-3a). Unfolding to Book or Tabletop with
+    /// it open closes it and hands the same page to the default browser: in Book its top bar would cross the hinge, and in
+    /// Tabletop its controls would sit above the fold. RootView writes livePose while rendering, so this runs on the next turn.
+    private func handBrowserOffIfPoseDisallows() {
+        guard let page = browserPage, !InAppBrowser.opens(page.url, pose: livePose) else { return }
+        Task { @MainActor [weak self] in
+            guard let self, self.browserPage == page, !InAppBrowser.opens(page.url, pose: self.livePose) else { return }
+            self.browserPage = nil
+            await UIApplication.shared.open(page.url)
+        }
+    }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
     /// Tabletop Reader: the section shown per game (TT-2). Transient.

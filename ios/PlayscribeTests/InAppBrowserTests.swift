@@ -47,4 +47,23 @@ struct InAppBrowserTests {
         #expect(m.openLink(URL(string: "https://www.youtube.com/watch?v=dQw4w9WgXcQ")!))
         #expect(m.trailer != nil && m.browserPage == nil, "R-11 comes first")
     }
+
+    @Test(arguments: [Pose.book, .tabletop])
+    func unfoldingToAPoseThatDisallowsItClosesTheBrowser(pose: Pose) async {
+        let m = model()
+        m.livePose = .closed
+        #expect(m.openLink(page))
+        m.livePose = pose
+        for _ in 0..<20 where m.browserPage != nil { await Task.yield() }
+        #expect(m.browserPage == nil, "the page goes to the default browser instead")
+    }
+
+    @Test func closedToOpenKeepsTheBrowser() async {
+        let m = model()
+        m.livePose = .closed
+        #expect(m.openLink(page))
+        m.livePose = .flat
+        for _ in 0..<5 { await Task.yield() }
+        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
+    }
 }
