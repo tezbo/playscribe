@@ -520,7 +520,7 @@ browser-unfold) # s-07-in-app-browser, V-3a: unfold with a page open. Closed to 
     xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
     scroll_end 233,560 233,160 browser-unfold-$name; tapRow; snap browser-unfold 1-closed-before-$name
-    sim-use ios rotate $orient --device "$UDID" >/dev/null 2>&1; sim-use ios fold $angle --device "$UDID" >/dev/null 2>&1; sleep 8
+    fold $angle $orient; sleep 6   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
     snap browser-unfold 2-unfolded-to-$name
   done
   fold 0 portrait ;;
