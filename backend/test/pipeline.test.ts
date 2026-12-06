@@ -456,6 +456,23 @@ test('a press-only duplicate stored before this rule is folded into the real rel
   assert.equal(store.mergeSilentDuplicates(db), 0)
 })
 
+// Cyberpunk 2.5 (bug-100 follow-up): the studio's post made Update 2.5 with its notes; Push Square reported the PS5 build 02.500.200 a week
+// later as a date-named "PS5 update" with no notes, which then led the page and the coverage measure. Same console build = same patch.
+test('a press-only row with the same PS5 build as an earlier release (up to 21 days before) folds into it; a different build does not', () => {
+  const db = openDb(':memory:')
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO games (id, name, igdb_id, created_at) VALUES ('cyberpunk-2077', 'Cyberpunk 2077', 1877, ?)").run(t)
+  const ins = (id: string, key: string, kind: string, at: string, build: string | null) => {
+    db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES (?, 'cyberpunk-2077', ?, ?, ?, 'inferred', ?, '[]', '["x"]', ?, ?, ?)`).run(id, key, key, kind, at, id, t, t)
+    db.prepare(`INSERT INTO platform_releases (release_id, platform, status, version, size_bytes, live_at, bundles, verification, updated_at) VALUES (?, 'ps5', 'live', ?, NULL, NULL, '[]', 'reported', ?)`).run(id, build ? JSON.stringify({ value: build, verification: 'reported', sourceId: 'ps5-builds', checkedAt: t }) : null, t)
+  }
+  ins('cyberpunk-2077@2.5', '2.5', 'major', '2026-10-20T10:00:00.000Z', '02.500.200')
+  ins('cyberpunk-2077@major-2026-10-27', 'major-2026-10-27', 'silent', '2026-10-27T17:15:00.000Z', '02.500.200')
+  ins('cyberpunk-2077@major-2026-12-01', 'major-2026-12-01', 'silent', '2026-12-01T10:00:00.000Z', '02.600.000')
+  assert.equal(store.mergeSilentDuplicates(db), 1)
+  assert.deepEqual((db.prepare("SELECT id FROM releases ORDER BY id").all() as { id: string }[]).map((r) => r.id), ['cyberpunk-2077@2.5', 'cyberpunk-2077@major-2026-12-01'])
+})
+
 test('"Patch 10.2" and "Patch 10.2.0" months apart are different patches; "2.0" is not "2"', async () => {
   const { versionIdentity, equivalentRelease } = store
   assert.equal(versionIdentity('1.4.0'), versionIdentity('1.4'))
