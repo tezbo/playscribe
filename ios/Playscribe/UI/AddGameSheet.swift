@@ -144,7 +144,9 @@ struct AddGameSheet: View {
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {
-                if !picked.isEmpty && !custom {
+                // While the keyboard is up the bar steps aside: above the keyboard it leaves one row of room, and a second search
+                // ("fortnite" after a pick) put a result under it (bug-103, Iris). It returns when the keyboard goes: a pick, Search, a scroll.
+                if !picked.isEmpty && !custom && keyboardHeight == 0 {
                     Button(action: addPicked) {
                         Text("Add \(picked.count) game\(picked.count == 1 ? "" : "s")")
                             .font(PlayscribeFont.headline)

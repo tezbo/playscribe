@@ -18,10 +18,24 @@ final class AddConfirmBarTests: XCTestCase {
         row.tap()
         let bar = app.buttons["addPicked"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5), "Add bar missing after a pick", file: file, line: line)
-        let rows = app.buttons.matching(identifier: "addRow").allElementsBoundByIndex
-        // A row may run under the bar when it is taller than the room above it (AX5: one result is 340 pt tall on a short sheet), as it
-        // does in any scroll view. What the bug broke is reaching it: the part above the bar must be a full tap target (44 pt).
-        for r in rows where r.exists && r.frame.height > 0 {
+        assertBarClear(app, file: file, line: line)
+        // Jun's next step: the field again, a second search. The keyboard is back; the bar may step aside but never sit over a result.
+        field.tap()
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6) + "fortnite")   // replaces "wukong"
+        XCTAssertTrue(app.buttons["addRow"].firstMatch.waitForExistence(timeout: 10), "no second result row", file: file, line: line)
+        assertBarClear(app, file: file, line: line)
+        app.buttons["addRow"].firstMatch.tap()
+        XCTAssertTrue(bar.waitForExistence(timeout: 5), "Add bar missing after the second pick", file: file, line: line)
+        assertBarClear(app, file: file, line: line)
+    }
+
+
+    /// A row may run under the bar when it is taller than the room above it (AX5: one result is 340 pt tall on a short sheet), as it
+    /// does in any scroll view. What the bug broke is reaching it: the part above the bar must be a full tap target (44 pt).
+    private func assertBarClear(_ app: XCUIApplication, file: StaticString, line: UInt) {
+        let bar = app.buttons["addPicked"]
+        guard bar.exists else { return }   // stepped aside for the keyboard
+        for r in app.buttons.matching(identifier: "addRow").allElementsBoundByIndex where r.exists && r.frame.height > 0 {
             guard r.frame.intersects(bar.frame) else { continue }
             let reachable = min(r.frame.maxY, bar.frame.minY) - r.frame.minY
             XCTAssertGreaterThanOrEqual(reachable, 44,
