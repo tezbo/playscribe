@@ -57,10 +57,10 @@ The sign gate sorts each PR into a lane by what it touches (Terry, 3 Dec 2026: l
 
 | Lane | What qualifies | Signs needed |
 |---|---|---|
-| L0 | Only `docs/`, `CHANGELOG.md`, top-level `*.md`, or `backend/src/sources/*.json` | None; `signs` goes green by itself |
+| L0 | Only `docs/`, `CHANGELOG.md` or `README.md` | None; `signs` goes green by itself |
 | lane:copy | Label `lane:copy`, at most 5 files and 40 changed lines, all `ios/Playscribe/**/*.swift`, `.strings` or `.stringsdict` | `QA-SIGN` only; design sign waived |
 | Default | Everything else | `QA-SIGN`, plus `DESIGN-SIGN` if app UI changes |
 
-Lanes only waive signs. Precheck and every other rule still apply, and a PR that mixes lanes follows the strictest file.
+Source data JSON (`backend/src/sources/*.json`) is not in L0: it keeps a QA-SIGN, so auto-merge cannot land it before Backend CI passes. `CLAUDE.md`, `AGENTS.md` and `SKILLS.md` steer every agent, so they keep signs too. Lanes only waive signs. Precheck and every other rule still apply, and a PR that mixes lanes follows the strictest file.
 
 GitHub's merge queue is not available on a personal repository, so it is not set up. Auto-merge is the stand-in: once the repo setting "Allow auto-merge" is on, enable it after opening a PR with `gh api -X PUT repos/tezbo/playscribe/pulls/<n>/ccr/auto_merge -f merge_method=squash`, and park the thread. Terry turned the setting on (3 Dec 2026), so after opening a PR run `tools/merge-pr.sh --auto <PR> <head sha>` and park the thread; it squash-merges when `signs` goes green. Once signs are already in, `tools/merge-pr.sh <PR> <signed sha>` merges at once, as before.

@@ -8,7 +8,7 @@ name: Sign gate
 #   DESIGN-SIGN <sha>    Iris (needed only when the PR touches the paths listed in DESIGN_PATHS)
 # Backend-only PRs (backend/, relay/, tools/, docs/, workflows) need only QA-SIGN.
 # Risk lanes (Terry, 3 Dec 2026, "yes to all"):
-#   L0  every changed file is docs/, CHANGELOG.md, a root *.md or a backend/src/sources/*.json data file: no sign needed.
+#   L0  every changed file is under docs/, or is CHANGELOG.md or README.md: no sign needed. (Source data JSON keeps a QA-SIGN so Backend CI is waited for; CLAUDE.md, AGENTS.md and SKILLS.md steer agents, so they keep signs.)
 #       CI (Backend) is the check, and the PR can auto-merge as soon as it is green.
 #   copy  label `lane:copy` on a small UI PR (at most 5 files and 40 changed lines, all under ios/Playscribe/ and only
 #       .swift, .strings or .stringsdict): QA-SIGN only, no DESIGN-SIGN. Any bigger or wider PR ignores the label.
@@ -59,10 +59,10 @@ jobs:
                 const m = line.trim().match(new RegExp('^' + kind + '\\s+([0-9a-f]{7,40})\\b', 'i'));
                 return m && sha.toLowerCase().startsWith(m[1].toLowerCase());
               }));
-            const L0 = [/^docs\//, /^CHANGELOG\.md$/, /^[^/]+\.md$/, /^backend\/src\/sources\/[^/]+\.json$/];
+            const L0 = [/^docs\//, /^CHANGELOG\.md$/, /^README\.md$/];
             const names = f => [f.filename, f.previous_filename].filter(Boolean);
             if (files.length && files.every(f => names(f).every(n => L0.some(re => re.test(n))))) {
-              const d = `Lane L0: docs and source data only, no sign needed (${sha.slice(0, 7)})`;
+              const d = `Lane L0: docs only, no sign needed (${sha.slice(0, 7)})`;
               await github.rest.repos.createCommitStatus({owner, repo, sha, state: 'success', description: d, context: 'signs'});
               core.info(d); return;
             }

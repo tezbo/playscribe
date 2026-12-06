@@ -20,5 +20,5 @@ The author posts the CI verdict every time they ask for a review, because review
 Then move the board card (`qa` -> `done`) and end with `Next:`.
 
 ## Lanes
-Docs and source-data PRs (L0) need no sign. A PR labelled `lane:copy` (copy-only, at most 5 files and 40 lines) needs QA-SIGN only. See docs/ci.md. After opening a PR, enable auto-merge if the repo allows it and park the thread.
+Docs-only PRs (L0: docs/, CHANGELOG.md, README.md) need no sign; source-data JSON keeps a QA-SIGN. A PR labelled `lane:copy` (copy-only, at most 5 files and 40 lines) needs QA-SIGN only. See docs/ci.md. After opening a PR, enable auto-merge if the repo allows it and park the thread.
 
