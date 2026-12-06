@@ -427,6 +427,8 @@ final class AppModel {
     /// livePose while rendering, so this runs later, and only once the pose has settled: unfolding Closed to Open passes the
     /// hinge through Tabletop angles, and a passing pose must not take the page away. Tests shorten the settle time.
     @ObservationIgnored var browserHandOffSettle: Duration = AppModel.defaultHandOffSettle
+    /// One line per open, handoff check and handoff, so a QA run can tell which pose sent a page to the system.
+    static let browserLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "browser")
     /// 0.8 s. QA (internal builds, `-qaHandOffSettle <seconds>`): a longer settle, because the simulator's fold helper can rest
     /// in a wrong orientation for 5 s before it corrects it, and that passing pose must not count in a still.
     static var defaultHandOffSettle: Duration {
@@ -439,9 +441,15 @@ final class AppModel {
     private func handBrowserOffIfPoseDisallows() {
         guard let page = browserPage, !InAppBrowser.keepsOpenPage(in: livePose) else { return }
         let settle = browserHandOffSettle
+        Self.browserLog.info("browser: \(self.livePose.rawValue, privacy: .public) with a page open, checking again in \(settle.description, privacy: .public)")
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: settle)
-            guard let self, self.browserPage == page, !InAppBrowser.keepsOpenPage(in: self.livePose) else { return }
+            guard let self, self.browserPage == page else { return }
+            guard !InAppBrowser.keepsOpenPage(in: self.livePose) else {
+                Self.browserLog.info("browser: settled in \(self.livePose.rawValue, privacy: .public), page kept")
+                return
+            }
+            Self.browserLog.info("browser: settled in \(self.livePose.rawValue, privacy: .public), handing the page to the system")
             self.browserPage = nil
             await UIApplication.shared.open(page.url)
         }
@@ -897,8 +905,12 @@ final class AppModel {
     @discardableResult
     func openLink(_ url: URL) -> Bool {
         if playVideoLink(url) { return true }
-        guard InAppBrowser.opens(url, pose: livePose) else { return false }
+        guard InAppBrowser.opens(url, pose: livePose) else {
+            Self.browserLog.info("browser: \(self.livePose.rawValue, privacy: .public) sends the page to the system")
+            return false
+        }
         browserPage = BrowserPage(url: url, fullScreen: livePose == .closed)
+        Self.browserLog.info("browser: opened in the app in \(self.livePose.rawValue, privacy: .public)")
         return true
     }
 
