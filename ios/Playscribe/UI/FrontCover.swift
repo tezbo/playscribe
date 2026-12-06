@@ -132,21 +132,7 @@ struct FrontCoverPage: View {
                     keyArt(moving: moving)
                 }
                 if !solid { fade }
-                // Cover content starts below the bottom edge of the top controls at every size (Iris on #817): at accessibility sizes the
-                // caption steps down a size until it fits the room under them, instead of running up beneath Settings.
-                // AX3 and below stay as signed (the caption is already capped at AX3); AX4 and AX5 are where it ran under the controls.
-                if typeSize > .accessibility3 {
-                    ViewThatFits(in: .vertical) {
-                        plateStack(cap: .accessibility3)
-                        plateStack(cap: .accessibility2)
-                        plateStack(cap: .accessibility1)
-                        plateStack(cap: .xxxLarge)
-                        plateStack(cap: .large)
-                    }
-                    .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
-                } else {
-                    plateStack(cap: .accessibility3)
-                }
+                captionBlock
                 .padding(.leading, 20 + leadingInset + safeArea.leading)
                 .padding(.trailing, (typeSize.isAccessibilitySize ? 20 + railInset : 20) + safeArea.trailing)
                 .padding(.top, solid ? 20 : 0)
@@ -170,6 +156,24 @@ struct FrontCoverPage: View {
         .accessibilityValue(card.unread ? card.chipText : "")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("frontCover")
+    }
+
+    @ViewBuilder private var captionBlock: some View {
+        // Cover content starts below the bottom edge of the top controls at every size (Iris on #817): at accessibility sizes the
+        // caption steps down a size until it fits the room under them, instead of running up beneath Settings.
+        // AX3 and below stay as signed (the caption is already capped at AX3); AX4 and AX5 are where it ran under the controls.
+        if typeSize > .accessibility3 {
+            ViewThatFits(in: .vertical) {
+                plateStack(cap: .accessibility3)
+                plateStack(cap: .accessibility2)
+                plateStack(cap: .accessibility1)
+                plateStack(cap: .xxxLarge)
+                plateStack(cap: .large)
+            }
+            .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
+        } else {
+            plateStack(cap: .accessibility3)
+        }
     }
 
     /// The page's height under the top controls (the window's top inset, the 44 pt buttons and a 16 pt gap) and above the foot's padding.
