@@ -525,7 +525,7 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
     scroll_end 233,560 233,160 browser-unfold-$name; tapRow; snap browser-unfold 1-closed-before-$name
     fold $angle $orient; sleep 30   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
     snap browser-unfold 2-unfolded-to-$name
-    xcrun simctl spawn "$UDID" log show --last 2m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "browser"' 2>/dev/null | grep 'browser:' | sed "s/^/browser-unfold $name: /" | tail -8
+    xcrun simctl spawn "$UDID" log show --last 8m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "browser"' 2>/dev/null | grep 'browser:' | sed "s/^/browser-unfold $name: /" | tail -8
   done
   # An Open form sheet folded back to Closed (Quinn, #839): the route opens it 30 s after launch, once the fold has landed.
   xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
