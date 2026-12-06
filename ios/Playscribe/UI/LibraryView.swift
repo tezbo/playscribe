@@ -274,10 +274,10 @@ struct LibraryShelf: View {
     /// peek (the way into the Library) stays above the offer instead of under it (Quinn, cover + offer still, 6 Dec).
     private var coverHeight: CGFloat {
         let room = duo.size.height - Self.coverPeek - Self.coverTabBarRoom - 14
-        // At accessibility sizes the offer is tall (3 title lines, two stacked buttons): the cover keeps 60% of its room so its
-        // title and chips are not squeezed, and the offer covers the peek there (it is dismissible, and the page scrolls).
-        let floor = max(240, room * 0.6)
-        return max(floor, room - (model.showsEarlyAlertsOffer ? model.earlyOfferHeight : 0))
+        // At accessibility sizes the offer is tall (3 title lines, two stacked buttons) and the cover's own content needs its room: the
+        // cover keeps all of it and the offer covers the peek there (it is dismissible, and the page scrolls). 60% squeezed its chips.
+        if typeSize.isAccessibilitySize { return max(240, room) }
+        return max(max(240, room * 0.6), room - (model.showsEarlyAlertsOffer ? model.earlyOfferHeight : 0))
     }
     static let coverTabBarRoom: CGFloat = 84
 
