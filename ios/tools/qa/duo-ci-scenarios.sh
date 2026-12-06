@@ -498,13 +498,13 @@ browser) # s-07-in-app-browser: Companion's Map row opens the in-app browser (fu
     scroll_end 233,560 233,160 browser-$tag; tapRow; snap browser 1-closed-sheet-$tag
     sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sleep 4; snap browser 1b-closed-landscape-$tag
     sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sleep 3
-    # Inner poses: fold first, then open the sheet with the route (the row tap found nothing on the inner display, 16a3791).
-    fold 180 landscape-left; sleep 3; launch -qaRoute browser; sleep 6; snap browser 2-flat-sheet-$tag
-    fold 90 landscape-left; sleep 3; launch -qaRoute browser; sleep 6; snap browser 3-book-handoff-$tag
+    # Inner poses: the route opens the page 15 s after launch, so fold first (the row tap found nothing on the inner display, 16a3791).
+    launch -qaRoute browser; fold 180 landscape-left; sleep 15; snap browser 2-flat-sheet-$tag
+    launch -qaRoute browser; fold 90 landscape-left; sleep 15; snap browser 3-book-handoff-$tag
   done
   # Tabletop: the same route hands the page to the default browser (nothing tappable above the fold).
   xcrun simctl ui "$UDID" content_size large
-  fold 90 landscape-left; sleep 2; fold 90 portrait; sleep 3; launch -qaRoute browser; sleep 6; snap browser 4-tabletop-handoff
+  launch -qaRoute browser; fold 90 portrait; sleep 15; snap browser 4-tabletop-handoff
   fold 0 portrait ;;
 tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1

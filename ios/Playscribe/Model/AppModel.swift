@@ -1382,9 +1382,14 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
-        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page in the in-app browser, as a link row would.
+        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page 15 s after launch, as a link row would, so a script can fold
+        // the device first and see that pose's route (full screen, form sheet, or the default browser).
         case "browser":
-            if let url = URL(string: "https://example.com/") { openLink(url) }
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(15))
+                // Book and Tabletop: openLink declines, so hand the page to the system, as a row's OpenURLAction does.
+                if let url = URL(string: "https://example.com/"), self?.openLink(url) == false { await UIApplication.shared.open(url) }
+            }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
