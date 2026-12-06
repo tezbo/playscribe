@@ -19,10 +19,11 @@ final class AddConfirmBarTests: XCTestCase {
         let bar = app.buttons["addPicked"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5), "Add bar missing after a pick", file: file, line: line)
         assertBarClear(app, file: file, line: line)
-        // Jun's next step: the field again, a second search. The keyboard is back; the bar may step aside but never sit over a result.
+        // Jun's next step: the field again, a second search. The keyboard is back; the button rides the keyboard's toolbar and never sits over a result.
         field.tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6) + "fortnite")   // replaces "wukong"
         XCTAssertTrue(app.buttons["addRow"].firstMatch.waitForExistence(timeout: 10), "no second result row", file: file, line: line)
+        XCTAssertTrue(bar.waitForExistence(timeout: 5), "Add button missing while the keyboard is up", file: file, line: line)
         assertBarClear(app, file: file, line: line)
         app.buttons["addRow"].firstMatch.tap()
         XCTAssertTrue(bar.waitForExistence(timeout: 5), "Add bar missing after the second pick", file: file, line: line)
@@ -34,7 +35,7 @@ final class AddConfirmBarTests: XCTestCase {
     /// does in any scroll view. What the bug broke is reaching it: the part above the bar must be a full tap target (44 pt).
     private func assertBarClear(_ app: XCUIApplication, file: StaticString, line: UInt) {
         let bar = app.buttons["addPicked"]
-        guard bar.exists else { return }   // stepped aside for the keyboard
+        guard bar.exists else { return }
         for r in app.buttons.matching(identifier: "addRow").allElementsBoundByIndex where r.exists && r.frame.height > 0 {
             guard r.frame.intersects(bar.frame) else { continue }
             let reachable = min(r.frame.maxY, bar.frame.minY) - r.frame.minY
