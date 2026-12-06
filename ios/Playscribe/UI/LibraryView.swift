@@ -1693,7 +1693,9 @@ struct NotificationInviteCard: View {
                 buttons
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text(headline).font(PlayscribeFont.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
+                // Two lines, whole words: in Tabletop the rail narrows the card and one line cut it to "…patch d…" (#816).
+                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
                 HStack(spacing: 12) { buttons }
             }
         }
