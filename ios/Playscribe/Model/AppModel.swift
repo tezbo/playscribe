@@ -1395,11 +1395,11 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
-        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page 15 s after launch, as a link row would, so a script can fold
+        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page 30 s after launch, as a link row would, so a script can fold
         // the device first and see that pose's route (full screen, form sheet, or the default browser).
         case "browser":
             Task { @MainActor [weak self] in
-                try? await Task.sleep(for: .seconds(15))
+                try? await Task.sleep(for: .seconds(30))
                 // Book and Tabletop: openLink declines, so hand the page to the system, as a row's OpenURLAction does.
                 if let url = URL(string: "https://example.com/"), self?.openLink(url) == false { await UIApplication.shared.open(url) }
             }

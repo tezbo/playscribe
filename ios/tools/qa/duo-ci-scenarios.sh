@@ -498,13 +498,21 @@ browser) # s-07-in-app-browser: Companion's Map row opens the in-app browser (fu
     scroll_end 233,560 233,160 browser-$tag; tapRow; snap browser 1-closed-sheet-$tag
     sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sleep 4; snap browser 1b-closed-landscape-$tag
     sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sleep 3
-    # Inner poses: the route opens the page 15 s after launch, so fold first (the row tap found nothing on the inner display, 16a3791).
-    launch -qaRoute browser; fold 180 landscape-left; sleep 15; snap browser 2-flat-sheet-$tag
-    launch -qaRoute browser; fold 90 landscape-left; sleep 15; snap browser 3-book-handoff-$tag
+    # Inner poses: the route opens the page 30 s after launch, so fold first (launch plus a fold with retries can take 20 s; at 15 s
+    # the page opened on the cover display, a5c01c8).
+    launch -qaRoute browser; fold 180 landscape-left; sleep 25; snap browser 2-flat-sheet-$tag
+    launch -qaRoute browser; fold 90 landscape-left; sleep 25; snap browser 3-book-handoff-$tag
   done
   # Tabletop: the same route hands the page to the default browser (nothing tappable above the fold).
   xcrun simctl ui "$UDID" content_size large
-  launch -qaRoute browser; fold 90 portrait; sleep 15; snap browser 4-tabletop-handoff
+  launch -qaRoute browser; fold 90 portrait; sleep 25; snap browser 4-tabletop-handoff
+  # Unfold with a page open (V-3a): Closed to Tabletop closes it and opens it in the default browser; Closed to Open keeps it.
+  launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
+  scroll_end 233,560 233,160 browser-unfold; tapRow; snap browser 5-closed-before-unfold
+  sim-use ios fold 90 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser 6-unfold-tabletop-handoff
+  launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
+  scroll_end 233,560 233,160 browser-unfold2; tapRow
+  sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sim-use ios fold 180 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser 7-unfold-open-keeps
   fold 0 portrait ;;
 tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
