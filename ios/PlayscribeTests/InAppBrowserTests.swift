@@ -48,15 +48,28 @@ struct InAppBrowserTests {
         #expect(m.trailer != nil && m.browserPage == nil, "R-11 comes first")
     }
 
-    @Test(arguments: [Pose.book, .tabletop])
-    func unfoldingToAPoseThatDisallowsItClosesTheBrowser(pose: Pose) async {
+    @Test(arguments: [Pose.closed, .flat])
+    func settlingInTabletopClosesTheBrowser(from start: Pose) async {
         let m = model()
         m.browserHandOffSettle = .milliseconds(10)
-        m.livePose = .closed
+        m.livePose = start
         #expect(m.openLink(page))
-        m.livePose = pose
+        m.livePose = .tabletop
         for _ in 0..<100 where m.browserPage != nil { try? await Task.sleep(for: .milliseconds(10)) }
         #expect(m.browserPage == nil, "the page goes to the default browser instead")
+    }
+
+    /// Book keeps an open page full screen: a handoff could only send the first URL, so the reader would lose their place.
+    @Test(arguments: [Pose.closed, .flat])
+    func settlingInBookKeepsTheBrowser(from start: Pose) async {
+        let m = model()
+        m.browserHandOffSettle = .milliseconds(10)
+        m.livePose = start
+        #expect(m.openLink(page))
+        let kept = m.browserPage
+        m.livePose = .book
+        try? await Task.sleep(for: .milliseconds(200))
+        #expect(m.browserPage == kept)
     }
 
     /// Unfolding Closed to Open passes the hinge through Tabletop and Book; those passing poses keep the page.
