@@ -15,7 +15,23 @@ struct EarlyAlertsOfferTests {
         let g = try #require(m.game("dawnwalker"))
         m.addGames([g], status: .owned)
         #expect(m.alertsOfferPending == m.showsNotificationCard, "armed exactly when the alerts card is due")
-        if m.showsNotificationCard { #expect(m.showsEarlyAlertsOffer) }
+        if m.showsNotificationCard {
+            #expect(m.earlyAlertsOfferDue)
+            m.toast = nil
+            #expect(m.showsEarlyAlertsOffer)
+        }
+    }
+
+    /// Iris on #816: the "Added … Undo" toast sat on the card's buttons, so the offer waits for it and the list card stays away meanwhile.
+    @Test func itWaitsForTheUndoToastToGo() throws {
+        let m = model()
+        let g = try #require(m.game("dawnwalker"))
+        m.addGames([g], status: .owned)
+        guard m.showsNotificationCard else { return }
+        m.toast = Toast(text: "Added")
+        #expect(m.earlyAlertsOfferDue && !m.showsEarlyAlertsOffer)
+        m.toast = nil
+        #expect(m.showsEarlyAlertsOffer)
     }
 
     @Test func itNeverShowsDuringTheTourOrWithTheSheetOpenOrAfterAnAnswer() throws {
@@ -24,6 +40,7 @@ struct EarlyAlertsOfferTests {
         m.data.collection = []
         let g = try #require(m.game("dawnwalker"))
         m.addGames([g], status: .owned)
+        m.toast = nil
         guard m.showsEarlyAlertsOffer else { return }   // authorization already decided on this machine
         m.addSheetOpen = true
         #expect(!m.showsEarlyAlertsOffer)

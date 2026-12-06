@@ -1984,9 +1984,12 @@ final class AppModel {
     var alertsOfferPending = false
 
     /// The early offer shows once the tour is over and the Add sheet is shut, until the card is answered. Never with N-9 (one ask).
-    var showsEarlyAlertsOffer: Bool {
+    var earlyAlertsOfferDue: Bool {
         alertsOfferPending && showsNotificationCard && !alertsAnsweredThisSession && !tourActive && !addSheetOpen
     }
+
+    /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
+    var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false

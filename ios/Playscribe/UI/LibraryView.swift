@@ -277,7 +277,7 @@ struct LibraryShelf: View {
     private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
-            if model.showsNotificationCard, !all.isEmpty, !model.showsEarlyAlertsOffer {
+            if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
@@ -1761,14 +1761,16 @@ struct NotificationInviteCard: View {
                 Task { if !(await NotificationService.shared.requestAuthorization()) { snooze() } }
             }
         } label: {
-            Text(denied ? "Open Settings" : "Turn on alerts").frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+            Text(denied ? "Open Settings" : "Turn on alerts").multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
         .buttonStyle(.borderedProminent).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
         .foregroundStyle(PlayscribeRole.onAction)
         .hitTarget()
         .tappableFrame()
         Button { snooze() } label: {
-            Text("Not now").frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
+            Text("Not now").multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true).frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
             .buttonStyle(.bordered).buttonBorderShape(typeSize.isAccessibilitySize ? .roundedRectangle(radius: 14) : .capsule)
             .controlBorder(.outlinedButton, in: RoundedRectangle(cornerRadius: typeSize.isAccessibilitySize ? 14 : 999, style: .continuous))
@@ -2032,15 +2034,22 @@ enum LibraryScroll {
 private struct EarlyAlertsOffer: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.railWidth) private var railWidth
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
             if model.showsEarlyAlertsOffer {
                 let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
                 NotificationInviteCard(gameName: nil, compact: true)
-                    .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 16).padding(.trailing, 16 + railWidth).padding(.top, 8).padding(.bottom, 8)
                     .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
                     .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
+                    // A line the card cuts off above it fades out instead of being sliced (Iris, Closed AX5).
+                    .overlay(alignment: .top) {
+                        LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 20).offset(y: -20).allowsHitTesting(false)
+                    }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel("Alerts offer")
