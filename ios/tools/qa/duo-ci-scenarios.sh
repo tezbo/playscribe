@@ -737,5 +737,7 @@ video) # row 9: hinge sweep recording with frame timing
   sleep 2; kill -INT $rp 2>/dev/null; wait $rp 2>/dev/null
   if command -v ffprobe >/dev/null; then ffprobe -v error -select_streams v -show_entries frame=pts_time -of csv=p=0 "$OUT/$SHA-video-sweep.mp4" \
     | python3 -c 'import sys;t=[float(x) for x in sys.stdin if x.strip()];g=[(b-a)*1000 for a,b in zip(t,t[1:])];print("frames",len(t),"(frames are emitted only when the screen changes: gaps are NOT hitches; row 9 needs the app frame log) max gap ms",round(max(g),1) if g else 0,"gaps>100ms",sum(x>100 for x in g))' | tee "$OUT/$SHA-video-frame-gaps.txt"; fi ;;
+  *) # qa-shoot-wrong-ref-fails-closed: a scenario this ref does not have used to match nothing and the run still passed, with no output.
+    echo "FAIL unknown scenario '$s' on this ref: nothing was shot (dispatch from, or with the scripts of, the branch that has it)"; FAILED="$FAILED unknown:$s" ;;
 esac; done
 [ -z "${FAILED:-}" ] || { echo "FAILED:$FAILED"; exit 1; }
