@@ -392,7 +392,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // The same account giving a later time for the update ("An update will be implemented starting from September 4, 2026 8:00 (UTC)",
   // Dragon Ball: Sparking! ZERO's notices) is official too: held announced until that time, then live (store.promoteStated).
   const statedHere = s.ps5Signal === 'always' && s.trust === 'official' && !!stated && ps5StatusOf(text) !== 'notPlanned'
-  if (ps5LiveStated(text) || liveHere || statedHere) {
+  if (!s.alwaysPending && (ps5LiveStated(text) || liveHere || statedHere)) {
     officialPs5(releaseId, s.ps5Signal !== 'always')
     return releaseId
   }

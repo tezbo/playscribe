@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
+import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -175,6 +175,46 @@ test('Valorant: the game-updates page lists patch notes with Riot\'s own publish
   const posts = parseRiotNews('v', 'https://playvalorant.com', html)
   assert.deepEqual(posts.map((p) => [p.title, p.url, p.publishedAt]), [['VALORANT Patch Notes 13.10', 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-10', '2026-11-10T14:00:00.000Z']])
   assert.deepEqual(parseRiotNews('v', 'https://playvalorant.com', '<html></html>'), [])
+})
+
+// core-valorant-riot-notes (gap-queue rank 21): Valorant showed "No updates yet" although Riot posts real notes every week. Two causes: the
+// post's own text never names PS5 (the notes are shared across platforms), and the listing carries only a one-line blurb.
+// The fixture is the rich text of the live 13.11 page (1 Dec 2026), trimmed to its text blades.
+test('Valorant: each patch page is read for its notes, the update is a PS5 update from the console launch on, and older posts make nothing', async () => {
+  const art = JSON.parse(readFileSync(new URL('./fixtures/valorant-patch-13-11.json', import.meta.url), 'utf8')) as { richText: string[] }
+  const page = (blades: object[]) => `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { page: { blades } } } })}</script></html>`
+  const item = (title: string, cat: string, url: string, at: string) => ({ title, action: { type: 'weblink', payload: { url } }, category: { machineName: cat }, description: { type: 'html', body: 'Warden buffs' }, publishedAt: at, analytics: { contentId: url } })
+  const listing = page([{ items: [
+    item('VALORANT Patch Notes 13.11', 'game_updates', '/en-us/news/game-updates/valorant-patch-notes-13-11/', '2026-12-01T14:00:00.000Z'),
+    item('VALORANT Patch Notes 7.09', 'game_updates', '/en-us/news/game-updates/valorant-patch-notes-7-09/', '2023-05-16T14:00:00.000Z'),
+    item('Esports news', 'esports', '/en-us/news/esports/x', '2026-12-02T14:00:00.000Z'),
+  ] }])
+  assert.match(riotArticleHtml(page(art.richText.map((body) => ({ richText: { type: 'html', body } })))), /BUG FIXES/)
+  const { db } = await ingest({
+    'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11': page(art.richText.map((body) => ({ richText: { type: 'html', body } }))),
+    'https://playvalorant.com/en-us/news/game-updates/': listing,
+  })
+  assert.deepEqual(releasesOf(db, 'valorant'), ['valorant@13.11'], 'the 2023 patch is before the console launch and the esports post is not a patch')
+  const r = store.getRelease(db, 'valorant@13.11')!
+  assert.ok(r.notes.some((n) => /bug fixes/i.test(n.title) && n.items.length > 5), 'the notes come from the article, not the blurb')
+  assert.equal(ps5Of(db, 'valorant@13.11')?.verification, 'pending', 'Riot never names PS5 in its notes, so the row waits for a person')
+})
+
+// Quinn, #821: pending must hold in code, not by luck of the wording. A patch that says "now available" and has no future word would
+// otherwise make the PS5 row official and live (the liveHere rule for official always-PS5 sources) with no person checking.
+test('Valorant: a patch whose text says "now available" still waits for a person (alwaysPending), and a stated time does not make it official', async () => {
+  const body = '<h2>AGENTS</h2><ul><li>The new Agent is now available. Fixed an issue where abilities cast twice.</li></ul>'
+  const page = (blades: object[]) => `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { page: { blades } } } })}</script></html>`
+  const at = new Date(Date.now() - 36 * 3600e3).toISOString()
+  const listing = page([{ items: [{ title: 'VALORANT Patch Notes 99.01', action: { type: 'weblink', payload: { url: '/en-us/news/game-updates/valorant-patch-notes-99-01/' } }, category: { machineName: 'game_updates' }, description: { type: 'html', body: 'x' }, publishedAt: at, analytics: { contentId: 'v9901' } }] }])
+  const { db } = await ingest({
+    'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-99-01': page([{ richText: { type: 'html', body } }]),
+    'https://playvalorant.com/en-us/news/game-updates/': listing,
+  })
+  const row = ps5Of(db, 'valorant@99.01')
+  assert.ok(row, 'the patch is a PS5 update row')
+  assert.equal(row!.verification, 'pending')
+  assert.equal(registry.games.valorant!.sources[0]!.alwaysPending, true)
 })
 
 // Quinn, #601: a Steam patch is taken as out on PS5 unless the game is marked steamIsPcPort, so the older Ubisoft games (no PS5 build
