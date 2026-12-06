@@ -2039,8 +2039,8 @@ private struct EarlyAlertsOffer: ViewModifier {
                 let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
                 NotificationInviteCard(gameName: nil, compact: true)
                     .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
-                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
                     .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
+                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel("Alerts offer")
