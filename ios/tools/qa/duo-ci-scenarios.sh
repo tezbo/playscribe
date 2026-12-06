@@ -506,13 +506,19 @@ browser) # s-07-in-app-browser: Companion's Map row opens the in-app browser (fu
   # Tabletop: the same route hands the page to the default browser (nothing tappable above the fold).
   xcrun simctl ui "$UDID" content_size large
   launch -qaRoute browser; fold 90 portrait; sleep 25; snap browser 4-tabletop-handoff
-  # Unfold with a page open (V-3a): Closed to Tabletop closes it and opens it in the default browser; Closed to Open keeps it.
+  fold 0 portrait ;;
+browser-unfold) # s-07-in-app-browser, V-3a: unfold with a page open. Closed to Tabletop closes it and opens it in the default browser; Closed to Open
+  # keeps it. Its own scenario so each browser run fits the 60-minute job (a runner with slow outline reads cancelled 1f23c53's single run).
+  tapRow() { local f; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Map on MapGenie' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')
+    local x y w h; read -r x y w h <<<"$f"; [ -n "${x:-}" ] || { echo "browser-unfold: Map row not found"; return; }
+    sim-use tap -x $(python3 -c "print(int($x+$w/2))") -y $(python3 -c "print(int($y+$h/2))") --device "$UDID" >/dev/null 2>&1; sleep 6; }
+  xcrun simctl ui "$UDID" content_size large
   launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
-  scroll_end 233,560 233,160 browser-unfold; tapRow; snap browser 5-closed-before-unfold
-  sim-use ios fold 90 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser 6-unfold-tabletop-handoff
+  scroll_end 233,560 233,160 browser-unfold; tapRow; snap browser-unfold 1-closed-before-unfold
+  sim-use ios fold 90 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser-unfold 2-tabletop-handoff
   launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
   scroll_end 233,560 233,160 browser-unfold2; tapRow
-  sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sim-use ios fold 180 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser 7-unfold-open-keeps
+  sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sim-use ios fold 180 --device "$UDID" >/dev/null 2>&1; sleep 8; snap browser-unfold 3-open-keeps
   fold 0 portrait ;;
 tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
