@@ -1698,6 +1698,7 @@ struct NotificationInviteCard: View {
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .gesture(SideSwipe { snooze() })
         .accessibilityAction(named: "Not now") { snooze() }
@@ -1744,6 +1745,10 @@ struct NotificationInviteCard: View {
             Spacer(minLength: 0)
         }
         .padding(16)
+        // The early offer is a pinned inset, so it keeps to AX3 text: at AX5 the title and two stacked buttons were taller than
+        // Tabletop's lower half and ran off the bottom (#816). The in-list card scrolls and keeps AX5.
+        .dynamicTypeSize(...(compact ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         // A sideways swipe dismisses it; a vertical drag that starts on the card scrolls the page (SideSwipe, #635).
         .gesture(SideSwipe { snooze() })
