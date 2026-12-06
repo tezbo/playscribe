@@ -7,6 +7,9 @@ import XCTest
 /// example a permission already decided or a feed shard that is not cached.
 @MainActor
 final class ReleaseFeatureTests: XCTestCase {
+    // ci-ui-tests-hidden-failures red probe: never merged; proves a failing UI test turns iOS UI red.
+    func testZZRedProbe() { XCTFail("deliberate red probe (ci-ui-tests-hidden-failures)") }
+
     let app = XCUIApplication()
 
     override func setUp() async throws {
