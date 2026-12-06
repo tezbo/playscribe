@@ -638,6 +638,46 @@ const riotNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Pr
 }
 
 /**
+ * PUBG: BATTLEGROUNDS' news page (pubg.com/en/news). The list is script state in the page (`postId:11419, ... displayStartTime:"2026-12-01
+ * 06:00:00" ... title:"Patch Notes - Update 44.2"`); each patch-notes post is /en/news/<postId>, labelled PC and CONSOLE, and its
+ * page holds the notes in `#contentElement`.
+ */
+export const pubgPosts = (sourceId: string, html: string): Post[] => {
+  const out: Post[] = []
+  for (const m of html.matchAll(/postId:(\d+),[^]{0,1500}?displayStartTime:"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})"[^]{0,600}?title:"((?:[^"\\]|\\.)*)"/g)) {
+    const title = m[4]!.replace(/\\u002F/g, '/').replace(/\\"/g, '"').trim()
+    if (!/^Patch Notes\b.*\bUpdate\s+\d/i.test(title) || out.some((p) => p.postId === m[1])) continue
+    out.push({ sourceId, postId: m[1]!, url: `https://pubg.com/en/news/${m[1]}`, title, publishedAt: `${m[2]}T${m[3]}.000Z`, body: title })
+  }
+  return out
+}
+
+/** A PUBG news page's notes: the `#contentElement` block, its inline styles and classes dropped (they run to 90 KB for one patch). */
+export const pubgArticleHtml = (html: string): string => {
+  const from = html.indexOf('<div id="contentElement"')
+  if (from < 0) return ''
+  const to = html.indexOf('</article>', from)
+  return html.slice(from, to < 0 ? undefined : to).replace(/ style="[^"]*"/g, '').replace(/ (?:data-v-[0-9a-f]+|id="isPasted"|class="[^"]*")/g, '')
+}
+
+const pubgNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
+  const out: Post[] = []
+  const limit = opts.until ? 10 : 2
+  let opened = 0
+  for (const p of pubgPosts(s.id, await getText(fetchFn, s.url, { accept: 'text/html' }))) {
+    if (opened >= limit || (opts.until && p.publishedAt < opts.until)) continue
+    opened++
+    try {
+      const body = pubgArticleHtml(await getText(fetchFn, p.url, { accept: 'text/html' }))
+      if (body) out.push({ ...p, body })
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
+/**
  * No Man's Sky's release log (nomanssky.com/release-log, robots allow all): one card per patch, each with the platforms
  * the patch is out on as badges ("PC", "PS4", "PS5"; Hello Games adds one when that build ships), then the patch's own
  * page with its date and notes. A patch whose badges include PS5 is stated as available on PS5 in the body line this
@@ -825,6 +865,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'nmsLog') return nmsLog(fetchFn, s, opts)
   if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
+  if (s.kind === 'pubgNews') return pubgNews(fetchFn, s, opts)
   if (s.kind === 'riotNews') return forGame(s, await riotNews(fetchFn, s, opts))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))
   const body = await getText(fetchFn, s.url, { accept: s.kind === 'rss' ? 'application/rss+xml, application/atom+xml, application/xml' : 'text/html' })

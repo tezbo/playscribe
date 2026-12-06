@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
+import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -175,6 +175,33 @@ test('Valorant: the game-updates page lists patch notes with Riot\'s own publish
   const posts = parseRiotNews('v', 'https://playvalorant.com', html)
   assert.deepEqual(posts.map((p) => [p.title, p.url, p.publishedAt]), [['VALORANT Patch Notes 13.10', 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-10', '2026-11-10T14:00:00.000Z']])
   assert.deepEqual(parseRiotNews('v', 'https://playvalorant.com', '<html></html>'), [])
+})
+
+// PUBG: its Steam posts made a PS5 release per patch with no notes; pubg.com's own patch-notes pages (labelled PC and CONSOLE) have them.
+// The fixture is the live list state and the first part of the 44.2 page (1 Dec 2026), with the inline styles dropped.
+test('PUBG: pubg.com patch-notes posts join the Steam release of the same version and give it its notes, pending a person', async () => {
+  const f = JSON.parse(readFileSync(new URL('./fixtures/pubg-patch-notes.json', import.meta.url), 'utf8')) as { listing: string; article: string }
+  assert.deepEqual(pubgPosts('p', f.listing).map((p) => [p.postId, p.title, p.publishedAt]), [
+    ['11419', 'Patch Notes - Update 44.2', '2026-12-01T06:00:00.000Z'],
+    ['11338', 'Patch Notes - Update 44.1', '2026-11-03T06:00:00.000Z'],
+    ['11136', 'Patch Notes - Update 43.2', '2026-10-13T06:00:00.000Z'],
+  ])
+  assert.match(pubgArticleHtml(f.article), /Live Maintenance Schedule/)
+  assert.doesNotMatch(pubgArticleHtml(f.article), /style=/)
+  const at = (n: number) => new Date(Date.now() - n * 3600e3).toISOString()
+  const { db } = await ingest({
+    'https://pubg.com/en/news/11419': f.article,
+    'https://pubg.com/en/news/11338': f.article,
+    'https://pubg.com/en/news/11136': f.article,
+    'https://pubg.com/en/news?category=patch_notes': f.listing.replace(/2026-12-01 06:00:00/, at(30).slice(0, 19).replace('T', ' ')),
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=578080&': steamNews([{ gid: 'p1', title: 'Update 44.2', date: at(31), contents: 'Update 44.2 is live.', tags: ['patchnotes'] }]),
+  })
+  const ids = releasesOf(db, 'pubg-battlegrounds-27789')
+  assert.ok(ids.includes('pubg-battlegrounds-27789@44.2'), ids.join())
+  assert.equal(ids.filter((i) => i.includes('44.2')).length, 1, 'one release for 44.2, not one per source')
+  const r = store.getRelease(db, 'pubg-battlegrounds-27789@44.2')!
+  assert.ok(r.notes.reduce((n, g) => n + g.items.length, 0) > 3, 'the notes come from the pubg.com page')
+  assert.notEqual(ps5Of(db, r.id)?.verification, 'official', 'the page says CONSOLE, never PS5: a person confirms')
 })
 
 // core-valorant-riot-notes (gap-queue rank 21): Valorant showed "No updates yet" although Riot posts real notes every week. Two causes: the
