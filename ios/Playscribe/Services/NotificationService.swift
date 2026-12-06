@@ -136,7 +136,7 @@ final class NotificationService: NSObject {
             center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix("plus-leaving-") })
             for i in due {
                 let content = UNMutableNotificationContent()
-                content.title = "PS Plus games leaving soon"
+                content.title = "PS Plus games leaving soon"  // copy-lint: ok, category name for content that is leaving, a fact about the content
                 content.body = i.body
                 content.userInfo = ["kind": "plus-leaving"]
                 if i.passive { content.interruptionLevel = .passive } else { content.sound = .default }
@@ -277,8 +277,10 @@ final class NotificationService: NSObject {
         c.title = game.name
         c.body = body(for: release)
         c.threadIdentifier = game.id
-        c.interruptionLevel = release.kind.countsAsMajor ? .active : .passive
-        c.sound = release.kind.countsAsMajor ? .default : nil
+        // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
+        // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
+        c.interruptionLevel = .active
+        c.sound = .default
         c.badge = NSNumber(value: badge)
         c.userInfo = ["gameId": game.id, "releaseId": release.id]
         c.categoryIdentifier = "release"

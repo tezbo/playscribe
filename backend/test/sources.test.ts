@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, pubgPosts, pubgArticleHtml, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
+import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -242,6 +242,29 @@ test('Valorant: a patch whose text says "now available" still waits for a person
   assert.ok(row, 'the patch is a PS5 update row')
   assert.equal(row!.verification, 'pending')
   assert.equal(registry.games.valorant!.sources[0]!.alwaysPending, true)
+})
+
+// gap-queue (No Man's Sky, 6 Dec): the studio's release log is readable and lists, per patch, the platforms it is out on. The fixtures are
+// the live listing and the 7.16 page (2 Dec 2026), trimmed. A patch badged PS5 makes an official PS5 row; one badged PC only makes none.
+test("No Man's Sky: the release log's PS5 badge makes the PS5 row official, and a PC-only patch makes no PS5 row", async () => {
+  const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+  const items = nmsReleaseLog(fx('nms-release-log.html'))
+  assert.deepEqual(items.map((i) => [i.path, i.platforms.includes('PS5')]), [['/2026/12/holiday-expeditions-2026-7-16/', true], ['/2026/11/holiday-expeditions-2026-7-15-1/', false]])
+  const art = nmsArticle(fx('nms-patch-7-16.html'))
+  assert.equal(art.date, '2026-12-02T00:00:00.000Z')
+  const pc = '<main><div class="post-meta"><span class="date">November 20, 2026</span></div><div class="block"><p>Hello</p><p><strong>Bug Fixes</strong></p><ul><li>Fixed a hang.</li></ul></div></main>'
+  const { db } = await ingest({
+    'https://www.nomanssky.com/release-log/': fx('nms-release-log.html'),
+    'https://www.nomanssky.com/2026/12/holiday-expeditions-2026-7-16/': fx('nms-patch-7-16.html'),
+    'https://www.nomanssky.com/2026/11/holiday-expeditions-2026-7-15-1/': pc,
+  })
+  const ids = releasesOf(db, 'no-mans-sky')
+  assert.ok(ids.some((i) => i.endsWith('7.16')), `7.16 is a release (${ids})`)
+  const r = store.getRelease(db, ids.find((i) => i.endsWith('7.16'))!)!
+  assert.ok(r.notes.some((n) => /bug fixes/i.test(n.title) && n.items.length > 5), 'notes come from the patch page')
+  assert.equal(ps5Of(db, r.id)?.verification, 'official')
+  const old = ids.find((i) => i.endsWith('7.15.1'))
+  if (old) assert.equal(ps5Of(db, old), undefined, 'a PC-only patch has no PS5 row')
 })
 
 // Quinn, #601: a Steam patch is taken as out on PS5 unless the game is marked steamIsPcPort, so the older Ubisoft games (no PS5 build

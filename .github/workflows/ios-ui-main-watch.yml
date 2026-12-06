@@ -1,0 +1,94 @@
+name: iOS UI main watch
+
+# ci-ios-ui-main-watch (Nadia, 6 Dec 2026): iOS UI ran on main only when someone dispatched it, so a red test sat unseen
+# (testHeroDeckCardOpensItsUpdate, red from #805 until 6 Dec; runs 47648158652 and 47648156611).
+#   watch:  every 6 hours, when ios/** changed on main since the last iOS UI run on main, dispatch iOS UI on main. It is
+#           dispatched with this workflow's own token, so the run is the bot's and a red one emails nobody.
+#   report: every hour, the newest finished iOS UI run on main that the tracking issue "iOS UI on main" doesn't name yet gets a
+#           comment: the failing tests and the run link when red, "green again: <run link>" when it turns green after red. Quinn
+#           reads the issue at every sign and before each go; the coordinator's hourly check reads it too. Free minutes: the
+#           repository is public.
+#   Why hourly and not workflow_run: a run dispatched with GITHUB_TOKEN fires no workflow_run when it completes (GitHub's rule
+#   against recursive runs), so the first watched run, 47660561507, went red and nobody was told.
+on:
+  schedule:
+    - cron: '40 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: ios-ui-main-watch-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r last created <<<"$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ios-ui.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0] | "\(.head_sha // "") \(.created_at // "")"')"
+          head=$(git rev-parse HEAD)
+          # At most one run every 6 hours.
+          if [ -n "$created" ] && [ $(( $(date -u +%s) - $(date -u -d "$created" +%s) )) -lt 21600 ]; then
+            echo "The last iOS UI run on main started at $created, under 6 hours ago; nothing to run." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null && git diff --quiet "$last" "$head" -- ios/; then
+            echo "No ios/ change on main since the last iOS UI run (${last:0:7}); nothing to run." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ios-ui.yml/dispatches" -X POST -f ref=main
+          echo "Dispatched iOS UI on main at ${head:0:7} (last run on main: ${last:0:7})." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const TITLE = 'iOS UI on main';
+            const {owner, repo} = context.repo;
+            const runs = (await github.rest.actions.listWorkflowRuns({owner, repo, workflow_id: 'ios-ui.yml', branch: 'main', status: 'completed', per_page: 10})).data.workflow_runs;
+            const run = runs.find(r => r.conclusion === 'success' || r.conclusion === 'failure');
+            if (!run) { core.info('No finished iOS UI run on main yet.'); return; }
+            const issues = await github.paginate(github.rest.issues.listForRepo, {owner, repo, state: 'open', per_page: 100});
+            let issue = issues.find(i => !i.pull_request && i.title === TITLE);
+            if (!issue) {
+              issue = (await github.rest.issues.create({owner, repo, title: TITLE,
+                body: 'The state of the iOS UI tests on main (ci-ios-ui-main-watch). Each red run and each return to green is a comment here. Read it at every sign and before each go.'})).data;
+            }
+            const comments = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: issue.number, per_page: 100});
+            if (comments.some(c => (c.body || '').includes(run.html_url))) {
+              core.info(`Run ${run.id} is already reported.`); return;
+            }
+            const lastState = [...comments].reverse().map(c => c.body || '').find(b => /^(RED|green again)/.test(b)) || '';
+            const wasRed = lastState.startsWith('RED');
+            if (run.conclusion === 'success') {
+              if (wasRed) await github.rest.issues.createComment({owner, repo, issue_number: issue.number,
+                body: `green again: ${run.html_url} (${run.head_sha.slice(0, 7)})`});
+              core.info(wasRed ? 'Back to green; commented.' : 'Green, and it was not red; nothing to say.');
+              return;
+            }
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {owner, repo, run_id: run.id, per_page: 100});
+            const failed = [];
+            for (const j of jobs.filter(j => j.conclusion === 'failure')) {
+              let names = [];
+              try {
+                const log = await github.rest.actions.downloadJobLogsForWorkflowRun({owner, repo, job_id: j.id});
+                const text = typeof log.data === 'string' ? log.data : Buffer.from(log.data).toString('utf8');
+                names = [...new Set([...text.matchAll(/Test Case '-\[(\S+) (\w+)\]' failed/g)].map(m => `${m[1].split('.').pop()}.${m[2]}`))];
+              } catch (e) { core.warning(`no log for ${j.name}: ${e.message}`); }
+              failed.push(`- ${j.name}: ${names.length ? names.join(', ') : 'no test name found (a setup step failed; open the run)'}`);
+            }
+            await github.rest.issues.createComment({owner, repo, issue_number: issue.number,
+              body: `RED at ${run.head_sha.slice(0, 7)}: ${run.html_url}\n${failed.join('\n')}`});
+            core.info('Red; commented.');

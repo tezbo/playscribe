@@ -123,10 +123,11 @@ final class ReleaseFeatureTests: XCTestCase {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.05)).tap()
     }
 
-    /// J-1, J-2: the Latest updates hero. A card opens its update; the leaves are 44 pt targets.
+    /// J-1, J-2: the Latest updates hero. A card opens its update; the leaves are 44 pt targets. In Closed portrait and on a plain iPhone the
+    /// hero is the front cover (identifier frontCover, s-07), and a tap on it opens its update the same way.
     func testHeroDeckCardOpensItsUpdate() throws {
         launch("demo")
-        let card = app.buttons.matching(NSPredicate(format: "identifier == 'deckCard' OR identifier == 'continueHero' OR label BEGINSWITH 'New update,' OR label BEGINSWITH 'Continue,'")).firstMatch
+        let card = app.buttons.matching(NSPredicate(format: "identifier == 'deckCard' OR identifier == 'frontCover' OR identifier == 'continueHero' OR label BEGINSWITH 'New update,' OR label BEGINSWITH 'Continue,'")).firstMatch
         if !card.waitForExistence(timeout: 10), inTabletop { throw XCTSkip("Tabletop's upper half is view only: its deck card is not an accessibility target") }
         XCTAssertTrue(card.exists, "a hero card")
         assertFrames("library")

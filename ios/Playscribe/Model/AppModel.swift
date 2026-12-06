@@ -1635,7 +1635,7 @@ final class AppModel {
             }
             nav.anchors["library"] = nil
         // QA (INTERNAL, 0.5.6): "index-game/<igdbID>" opens a PS5-index game that the catalogue lacks, browsed, as a search hit or
-        // an Upcoming tile would: no catalogue details, so its page shows "More about this game soon." (igdb 335660 is My Little Puppy).
+        // an Upcoming tile would: no catalogue details, so its page shows "More about this game isn’t available yet." (igdb 335660 is My Little Puppy).
         // QA (INTERNAL, bug-093): "add-via-search/<igdbID>[/library]" empties the Library, then adds that PS5-index game through the
         // real addGames path (the live feed, no forced state), as a search tap does. The hero reads "Looking for PS5 updates…" while
         // the history loads, then the newest PS5 update. 135400 is Minecraft. Without /library the game's page opens.

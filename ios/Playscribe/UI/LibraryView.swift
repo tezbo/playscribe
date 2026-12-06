@@ -1732,7 +1732,7 @@ struct NotificationInviteCard: View {
     /// The card's body line, shown under the heading and read by VoiceOver as part of it.
     private var bodyText: String {
         denied
-            ? "Turn notifications on in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."
+            ? "Turn notifications on in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."  // copy-lint: ok, conditional on the person turning notifications on, which is true
             : "Get a note the moment any game in your library gets an update on PS5."
     }
 

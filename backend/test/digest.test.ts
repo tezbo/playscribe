@@ -148,3 +148,14 @@ test('bug-102: an interface line never leads while a gameplay line fits; post bl
   ] }], 'Update 1.2.1')
   assert.deepEqual([blurb.headline, blurb.keyChanges], ['Addressed various stability issues that could have occurred', ['Added the beta onNeighborChanged event for custom block components']])
 })
+
+// Symbol-only headings ("________" in PUBG notes, an emoji in Brain Show) are dividers: no group of their own.
+test('a heading of symbols only does not make a group, when read or when stored earlier', async () => {
+  const { mergeSameTitledGroups } = await import('../src/ingest/notes.ts')
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'fixed' as const })
+  const sections = extractNotes('<h3>Bug fixes</h3><ul><li>Fixed a crash.</li></ul><h3>________</h3><ul><li>Fixed a hang.</li></ul><h3>🎮</h3><ul><li>Fixed a stall.</li></ul>')
+  assert.deepEqual(sections.map((x) => [x.title, x.items.length]), [['Bug fixes', 3]])
+  const stored = mergeSameTitledGroups([{ title: 'Bug fixes', items: [it('Fixed a crash.')] }, { title: '________', items: [it('Fixed a hang.')] }, { title: '🎮', items: [it('Fixed a stall.')] }])
+  assert.deepEqual(stored.notes.map((x) => [x.title, x.items.length]), [['Bug fixes', 3]])
+  assert.deepEqual(mergeSameTitledGroups([{ title: '___', items: [it('Fixed a hang.')] }]).notes.map((x) => x.title), ['Changes'])
+})

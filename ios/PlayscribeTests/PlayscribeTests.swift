@@ -149,6 +149,14 @@ struct ModelTests {
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
         #expect(c.userInfo["releaseId"] as? String == "dawnwalker@1.1")
+        // s-notes-alerts-never-quiet (N-3): a hotfix or patch is a full alert too, never passive by kind.
+        for kind in [ReleaseKind.hotfix, .patch] {
+            var minor = r
+            minor.kind = kind
+            let mc = NotificationService.content(for: minor, game: m.game("dawnwalker")!, badge: 1)
+            #expect(mc.interruptionLevel == .active, "\(kind) is a full alert")
+            #expect(mc.sound != nil, "\(kind) plays a sound")
+        }
     }
 
     @Test("Feed records decode: camelCase ids and fractional-second dates")

@@ -678,6 +678,53 @@ const pubgNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Pr
 }
 
 /**
+ * No Man's Sky's release log (nomanssky.com/release-log, robots allow all): one card per patch, each with the platforms
+ * the patch is out on as badges ("PC", "PS4", "PS5"; Hello Games adds one when that build ships), then the patch's own
+ * page with its date and notes. A patch whose badges include PS5 is stated as available on PS5 in the body line this
+ * adds, so the PS5 row is official; one without it is stated for the platforms it names only.
+ */
+export interface NmsLogItem { path: string; title: string; platforms: string[] }
+export const nmsReleaseLog = (html: string): NmsLogItem[] => {
+  const out: NmsLogItem[] = []
+  for (const m of html.matchAll(/<a class="link link--inherit" href="(\/\d{4}\/\d{2}\/[a-z0-9-]+\/)">([\s\S]*?)<\/a>/g)) {
+    const title = plain(m[2]!.match(/<h2>([\s\S]*?)<\/h2>/)?.[1] ?? '').trim()
+    if (!title) continue
+    const platforms = [...m[2]!.matchAll(/<div class="platform[^"]*">([\s\S]*?)<\/div>/g)].map((x) => plain(x[1]!).trim()).filter(Boolean)
+    out.push({ path: m[1]!, title, platforms })
+  }
+  return out
+}
+export const nmsArticle = (html: string): { date?: string; body: string } => {
+  const d = plain(html.match(/<span class="date">([\s\S]*?)<\/span>/)?.[1] ?? '').trim()
+  const t = Date.parse(`${d} UTC`)
+  const main = html.match(/<div class="post-meta[\s\S]*?<\/div>([\s\S]*?)<\/main>/)?.[1] ?? ''
+  // Bold-only paragraphs are the post's headings; the greeting before the first one is not a change.
+  const heads = main.replace(/<(?:script|style)[\s\S]*?<\/(?:script|style)>/gi, '').replace(/&#xA0;/g, ' ').replace(/<p>\s*<strong>([^<]+)<\/strong>\s*<\/p>/gi, '<h3>$1</h3>')
+  const first = heads.search(/<h3>/)
+  const body = first > 0 ? heads.slice(first) : heads
+  return { date: Number.isNaN(t) ? undefined : new Date(t).toISOString(), body }
+}
+const nmsLog = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
+  const origin = new URL(s.url).origin
+  const items = nmsReleaseLog(await getText(fetchFn, s.url, { accept: 'text/html' }))
+  const limit = opts.until ? 20 : 4
+  const out: Post[] = []
+  for (const it of items.slice(0, limit)) {
+    try {
+      const art = nmsArticle(await getText(fetchFn, new URL(it.path, origin).toString(), { accept: 'text/html' }))
+      if (!art.date || !art.body.trim()) continue
+      if (opts.until && art.date < opts.until) continue
+      const names = it.platforms.map((x) => x.replace(/^Xbox Series X\/S$/, 'Xbox Series X and S'))
+      const line = names.length ? `<h3>Availability</h3><ul><li>Available now on ${names.join(', ')}.</li></ul>` : ''
+      out.push({ sourceId: s.id, postId: it.path, url: new URL(it.path, origin).toString(), title: it.title, publishedAt: art.date, body: line + art.body })
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
+/**
  * Call of Duty's official patch notes (callofduty.com/patchnotes): an index of season pages, each a living page that
  * gains one dated update after another. The pages mark an update's start in several ways: a heading that is a date
  * ("November 23, 2026", "WEDNESDAY OCTOBER 14", "November 5th, 2026"), or an element whose id is a month and day
@@ -815,6 +862,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
   if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
+  if (s.kind === 'nmsLog') return nmsLog(fetchFn, s, opts)
   if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
   if (s.kind === 'pubgNews') return pubgNews(fetchFn, s, opts)

@@ -167,11 +167,11 @@ struct SettingsView: View {
                             Toggle(isOn: Binding(get: { model.data.plusLeavingSoonOff != true }, set: { model.data.plusLeavingSoonOff = $0 ? nil : true })) {
                                 VStack(alignment: .leading, spacing: 6) {
                                     PlusBadge(height: 20)
-                                    Text("Games leaving soon")
+                                    Text("Games leaving soon")  // copy-lint: ok, category name for content that is leaving, a fact about the content
                                 }
                                 .frame(minHeight: 52, alignment: .leading)
                             }
-                                .accessibilityLabel("PS Plus games leaving soon")
+                                .accessibilityLabel("PS Plus games leaving soon")  // copy-lint: ok, category name for content that is leaving, a fact about the content
                                 .accessibilityHint("A reminder in the last three days before this month’s PS Plus games leave")
                                 .accessibilityIdentifier("plusLeavingSoon")
                                 .onChange(of: model.data.plusLeavingSoonOff) { _, _ in NotificationService.shared.syncPlusLeavingSoon() }

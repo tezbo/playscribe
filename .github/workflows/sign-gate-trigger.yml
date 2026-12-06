@@ -1,0 +1,20 @@
+name: Sign gate trigger
+
+# ci-sign-gate-startup-failure: since 2 Dec 2026 22:48Z every pull_request_target run of sign-gate.yml has ended in
+# startup_failure with no job (first: run on 8345aca; issue_comment runs of the same file kept passing), so `signs`
+# appeared only after someone commented. This workflow runs on the PR's own push, does nothing and holds no token
+# permissions; its completion fires sign-gate.yml through workflow_run, which runs from main with main's code, the same
+# trust as pull_request_target. Nothing here is read by the gate except the PR it ran for.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]   # labels: the lane:copy lane
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "PR ${{ github.event.pull_request.number }} at ${{ github.event.pull_request.head.sha }}; sign-gate.yml sets signs"
