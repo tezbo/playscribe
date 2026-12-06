@@ -137,7 +137,7 @@ A later confirmation does not push again.
 
 ### Notes arrived push (s-notes-arrived)
 
-Sent once per release, when notes first appear for a release whose PS5 row already went live and pushed. It is a second, separate alert: the release push says the update is out, this one says its patch notes were added. Same 72-hour guard as the release push, to followers whose `notify` allows it, and never for a release the player has no row for.
+Sent once per release, when notes first appear for a release whose PS5 row already went live and pushed without notes (`notesPending: true`); notes that are all PC-only don't count. A release that alerted with notes never gets it, so a release alerts twice at most. It is a second, separate alert: the release push says the update is out, this one says its patch notes were added. Same 72-hour guard as the release push, to followers whose `notify` allows it, and never for a release the player has no row for.
 
 ```json
 {

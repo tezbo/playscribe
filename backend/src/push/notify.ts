@@ -21,6 +21,7 @@ export interface PushOutcome {
   sent: number
   failed: number
   style?: AlertStyle
+  kind?: 'notes-arrived'
   skipped?: 'notLive' | 'alreadyPushed' | 'tooOld' | 'pushDisabled' | 'noApns'
 }
 
@@ -61,6 +62,8 @@ export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes =
 /** What one release's alert needs to be sent: the payload and the devices, with nothing left to read from the database. */
 export interface PushJob {
   releaseId: string
+  /** apns-collapse-id; the release id when absent. The notes-arrived push uses `<releaseId cut to 58 bytes>#notes` (api.md). */
+  collapseId?: string
   payload: { aps: Record<string, unknown>; [k: string]: unknown }
   targets: { id: string; token: string; environment: ApnsEnvironment; quiet: { from: number; until: number; timeZone: string } | null }[]
 }
@@ -92,15 +95,11 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (opts.hasApns === false) return { outcome: { ...out, skipped: 'noApns' } }
 
   const game = db.prepare('SELECT name FROM games WHERE id = ?').get(release.gameId) as { name: string }
-  const targets = db
-    .prepare(
-      `SELECT d.id, d.apns_token, d.environment, d.quiet_from, d.quiet_until, d.quiet_tz FROM follows f JOIN devices d ON d.id = f.device_id
-       WHERE f.game_id = ? AND d.apns_token IS NOT NULL AND (f.notify = 'all' OR (f.notify = 'major' AND ? = 'major'))`,
-    )
-    .all(release.gameId, release.kind) as { id: string; apns_token: string; environment: ApnsEnvironment; quiet_from: number | null; quiet_until: number | null; quiet_tz: string | null }[]
+  const targets = targetsFor(db, release.gameId, release.kind)
 
   // PC-only lines never count as PS5 notes (V-2): a release whose notes are all PC-only alerts as having none yet.
   const hasNotes = release.notes.some((sec) => sec.items.some((i) => !i.pcOnly))
+  if (!hasNotes) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
       alert: alertCopy(game.name, release.displayName, release.digest, hasNotes),
@@ -122,14 +121,66 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     job: {
       releaseId,
       payload,
-      targets: targets.map((t) => ({
-        id: t.id,
-        token: t.apns_token,
-        environment: t.environment,
-        quiet: t.quiet_from === null || t.quiet_until === null || !t.quiet_tz ? null : { from: t.quiet_from, until: t.quiet_until, timeZone: t.quiet_tz },
-      })),
+      targets,
     },
   }
+}
+
+/** The devices that follow a game at a level that hears about this kind of release, with their quiet hours. */
+const targetsFor = (db: DB, gameId: string, kind: string): PushJob['targets'] =>
+  (
+    db
+      .prepare(
+        `SELECT d.id, d.apns_token, d.environment, d.quiet_from, d.quiet_until, d.quiet_tz FROM follows f JOIN devices d ON d.id = f.device_id
+         WHERE f.game_id = ? AND d.apns_token IS NOT NULL AND (f.notify = 'all' OR (f.notify = 'major' AND ? = 'major'))`,
+      )
+      .all(gameId, kind) as { id: string; apns_token: string; environment: ApnsEnvironment; quiet_from: number | null; quiet_until: number | null; quiet_tz: string | null }[]
+  ).map((t) => ({
+    id: t.id,
+    token: t.apns_token,
+    environment: t.environment,
+    quiet: t.quiet_from === null || t.quiet_until === null || !t.quiet_tz ? null : { from: t.quiet_from, until: t.quiet_until, timeZone: t.quiet_tz },
+  }))
+
+/** `<releaseId>#notes`, the release id cut to 58 bytes first so APNs' 64-byte cap never drops the suffix (api.md). */
+export const notesCollapseId = (releaseId: string) => {
+  let id = releaseId
+  while (Buffer.byteLength(id) > 58) id = id.slice(0, -1)
+  return `${id}#notes`
+}
+
+/**
+ * s-notes-arrived-alert: a release whose push went out with no notes (notes_pending) earns one more full alert when its notes first
+ * appear: "<Game>: patch notes added", body "<display name>: <headline>". Claimed once (notes_pushed_at), the same 72 h guard counted
+ * from the release alert, same followers and quiet-hours path. A release that alerted with notes never gets it, so two alerts at most.
+ */
+export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHours: number; allow?: boolean; hasApns?: boolean }): { outcome: PushOutcome; job?: PushJob } => {
+  const out: PushOutcome = { releaseId, sent: 0, failed: 0, kind: 'notes-arrived' }
+  const row = db.prepare("SELECT * FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(releaseId) as { notes_pending: number; pushed_at: string | null; alert_from: string | null; live_at: string | null; verification: string } | undefined
+  const release = getRelease(db, releaseId)
+  if (!row || !release || !row.notes_pending || !row.pushed_at || !release.notes.some((s) => s.items.some((i) => !i.pcOnly))) return { outcome: { ...out, skipped: 'notLive' } }
+  const claimed = db.prepare("UPDATE platform_releases SET notes_pushed_at = ? WHERE release_id = ? AND platform = 'ps5' AND notes_pushed_at IS NULL").run(now(), releaseId)
+  if (!Number(claimed.changes)) return { outcome: { ...out, skipped: 'alreadyPushed' } }
+  if (opts.allow === false) return { outcome: { ...out, skipped: 'pushDisabled' } }
+  const liveAt = alertFromOf(row) ?? release.announcedAt
+  if (Date.now() - Date.parse(liveAt) > opts.maxAgeHours * 3600_000) return { outcome: { ...out, skipped: 'tooOld' } }
+  if (opts.hasApns === false) return { outcome: { ...out, skipped: 'noApns' } }
+  const game = db.prepare('SELECT name FROM games WHERE id = ?').get(release.gameId) as { name: string }
+  const headline = headlineOf(release.headline ?? release.keyChanges?.[0] ?? release.digest.topNew?.[0])
+  const payload = {
+    aps: {
+      alert: { title: `${game.name}: patch notes added`, body: headline ? `${release.displayName}: ${headline}` : release.displayName },
+      sound: 'default',
+      'thread-id': release.gameId,
+      'interruption-level': 'active',
+      'relevance-score': release.kind === 'major' ? 1 : 0.5,
+    },
+    gameId: release.gameId,
+    releaseId: release.id,
+    kind: 'notes-arrived',
+    verification: row.verification,
+  }
+  return { outcome: out, job: { releaseId, collapseId: notesCollapseId(releaseId), payload, targets: targetsFor(db, release.gameId, release.kind) } }
 }
 
 /** Step two: send a prepared job. Touches no database; the caller records the log and the dead tokens. */
@@ -145,7 +196,7 @@ export const deliverPush = async (apns: Apns, job: PushJob, outcome: PushOutcome
   }
   for (const t of job.targets) {
     try {
-      const r = await apns.send(t.token, t.environment, forDevice(t), { collapseId: job.releaseId })
+      const r = await apns.send(t.token, t.environment, forDevice(t), { collapseId: job.collapseId ?? job.releaseId })
       log.push({ deviceId: t.id, status: r.status, reason: r.reason ?? null })
       if (r.status === 200) out.sent++
       else {
@@ -182,6 +233,13 @@ export const queueNewPs5 = (db: DB, opts: { maxAgeHours: number; allow?: boolean
   const jobs: { job: PushJob; outcome: PushOutcome }[] = []
   for (const { release_id } of ids) {
     const r = preparePs5Push(db, release_id, opts)
+    if (r.outcome.skipped === 'notLive') continue
+    outcomes.push(r.outcome)
+    if (r.job) jobs.push({ job: r.job, outcome: r.outcome })
+  }
+  const pending = db.prepare("SELECT release_id FROM platform_releases WHERE platform = 'ps5' AND notes_pending = 1 AND notes_pushed_at IS NULL AND pushed_at IS NOT NULL").all() as { release_id: string }[]
+  for (const { release_id } of pending) {
+    const r = prepareNotesArrived(db, release_id, opts)
     if (r.outcome.skipped === 'notLive') continue
     outcomes.push(r.outcome)
     if (r.job) jobs.push({ job: r.job, outcome: r.outcome })
