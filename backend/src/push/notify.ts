@@ -46,7 +46,10 @@ export const headlineOf = (line: string | undefined): string | null => {
  * Alert copy (Iris): counts in the title, body "Update <version>: <headline>". The headline is the first clean new line
  * (digest.topNew); when it is missing, or the headings were poor, the body is the counts line, or "A new update is out" when there is nothing to count.
  */
-export const alertCopy = (gameName: string, label: string, d: Digest): { title: string; body: string } => {
+export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true): { title: string; body: string } => {
+  // s-notes-build-seen-alert: the PS5 often has an update before any notes are posted. The alert goes out as soon as the PS5 row
+  // is live and says plainly that there are no notes yet: present tense, no promise of when (N-12). The notes-arrived push follows.
+  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes yet.` }
   const counts = digestCounts(d)
   const headline = headlineOf(d.topNew?.[0])
   return {
@@ -96,9 +99,11 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     )
     .all(release.gameId, release.kind) as { id: string; apns_token: string; environment: ApnsEnvironment; quiet_from: number | null; quiet_until: number | null; quiet_tz: string | null }[]
 
+  // PC-only lines never count as PS5 notes (V-2): a release whose notes are all PC-only alerts as having none yet.
+  const hasNotes = release.notes.some((sec) => sec.items.some((i) => !i.pcOnly))
   const payload = {
     aps: {
-      alert: alertCopy(game.name, release.displayName, release.digest),
+      alert: alertCopy(game.name, release.displayName, release.digest, hasNotes),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
@@ -109,6 +114,8 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     kind: release.kind,
     digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5 },
     verification: row.verification,
+    // The app shows "No patch notes yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).
+    ...(hasNotes ? {} : { notesPending: true }),
   }
   return {
     outcome: out,
