@@ -75,6 +75,15 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.2', { maxAgeHours: 72 })).sent, 1)
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.2', { maxAgeHours: 72 })).skipped, 'alreadyPushed')
   assert.equal(sent.length, 1)
+  // s-notes-build-seen-alert: the payload says whether notes are still to come, so the app can pair it with notes-arrived.
+  const p0 = sent[0] as { aps: { alert: { body: string } }; notesPending?: boolean }
+  const hasNotes = getRelease(db, 'dawnwalker@1.2')!.notes.some((s) => s.items.length > 0)
+  assert.equal(p0.notesPending, hasNotes ? undefined : true)
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = 'dawnwalker@1.1.1'").run()
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run(t)
+  assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
+  const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
+  assert.deepEqual([bare.aps.alert.body, bare.notesPending], [`${getRelease(db, 'dawnwalker@1.1.1')!.displayName} is out on PS5. No patch notes yet.`, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -475,6 +484,8 @@ test('richer alerts (r050): counts in the title, headline body, counts fallback'
   assert.equal(alertCopy('Dawnwalker', 'Update 1.1', d).body, '3 new, 12 fixed, 2 PS5-only.')
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 1, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker: 1 new', body: '1 new.' })
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 0, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker', body: 'A new update is out' })
+  // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
+  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.3', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false), { title: 'Dawnwalker', body: 'Update 1.3 is out on PS5. No patch notes yet.' })
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {

@@ -127,6 +127,8 @@ Sent once per release, when its PS5 row becomes live, to followers whose `notify
 }
 ```
 
+An update that is live on PS5 before any notes exist alerts at once (s-notes-build-seen-alert, N-12): title `<Game>`, body `<display name> is out on PS5. No patch notes yet.`, no counts, and `notesPending: true` in the payload. The notes-arrived push below follows when the notes appear. Payloads with notes leave `notesPending` out.
+
 A release only the press reports (no Steam post, no studio page) gets no push and no `alert`; there is no Unconfirmed state. It alerts, once, if Steam or the studio later has it.
 
 A later confirmation does not push again.
