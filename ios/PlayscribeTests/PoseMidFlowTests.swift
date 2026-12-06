@@ -65,6 +65,48 @@ struct PoseMidFlowTests {
         #expect(m.nav.detailReleaseID == r.id, "back in Closed the pushed update shows again")
     }
 
+    /// bug-075 (Jun): an update read between its title and its first section has no section to return to; its place goes with it as a
+    /// pixel offset, onto the Page in Book and back onto the pushed page (once) in Closed.
+    @Test func aReadingPlaceBetweenTitleAndFirstSectionSurvivesAFoldAndBack() throws {
+        let m = model()
+        let r = try history(m)[1]
+        m.openGame(r.gameID, chapter: .updates)
+        m.listTap(r.gameID, releaseID: r.id, pushes: true)
+        m.nav.anchors[ReleaseDetailView.anchorKey(r.id)] = "420"
+
+        m.livePose = .book
+        m.leaveOneColumn()
+        let pageKey = "page-\(r.gameID)-\(Chapter.updates.rawValue)"
+        #expect(m.nav.anchors[pageKey] == "420", "the Page takes the place the pushed update was read at")
+
+        m.livePose = .closed
+        m.enterOneColumn()
+        #expect(m.nav.detailReleaseID == r.id)
+        #expect(m.nav.anchors[ReleaseDetailView.restoreKey(r.id)] == "420", "and the pushed page is told where to come up")
+    }
+
+    /// bug-099 (Jun, 0.7.0 beta 1, third build running): Tabletop's stage pages through sections, it does not scroll, so a place
+    /// read in the notes has to pick the section. Two-page kept its place; Tabletop opened on the overview.
+    @Test func aPlaceInTheNotesUnfoldsToTabletopsFixesSection() throws {
+        let ids = ["overview", "key-0", "fixes", "facts"]
+        #expect(AppModel.readerSectionIndex(forAnchor: "mark:mark-r1-fixed-2", sections: ids) == 2)
+        #expect(AppModel.readerSectionIndex(forAnchor: "mark:mark-about", sections: ids) == 3)
+        #expect(AppModel.readerSectionIndex(forAnchor: "420", sections: ids) == 0, "a pixel offset above the groups: the overview")
+        #expect(AppModel.readerSectionIndex(forAnchor: nil, sections: ids) == 0)
+        #expect(AppModel.readerSectionIndex(forAnchor: "mark:mark-r1-fixed", sections: ["overview", "facts"]) == 0, "no Fixes section: overview")
+
+        let m = model()
+        let r = try history(m).first { m.readerSections($0).contains { $0.id == "fixes" } }
+        let release = try #require(r, "no bundled update has grouped notes")
+        m.openGame(release.gameID, chapter: .updates)
+        m.listTap(release.gameID, releaseID: release.id, pushes: true)
+        m.nav.anchors[ReleaseDetailView.anchorKey(release.id)] = ReadingPlace.encode("mark-\(release.id)-fixed")
+        m.livePose = .tabletop
+        m.leaveOneColumn()
+        let sections = m.readerSections(release)
+        #expect(sections[m.readerIndex[release.gameID] ?? 0].id == "fixes")
+    }
+
     /// A tab change before the waiting push lands wins: the push is dropped.
     @Test func aWaitingUpdatesPushIsDroppedIfTheReaderLeavesTheTab() throws {
         let m = model()

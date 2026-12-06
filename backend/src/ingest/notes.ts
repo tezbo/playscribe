@@ -14,6 +14,10 @@ export const toLines = (body: string) =>
   decode(
     body
       .replace(/\r/g, '')
+      // An escaped bracket ("the \[Fishing Festival] event") is the studio's own text, never a tag: hold it aside so the tag
+      // stripping below can't take the words with it (bug-092; since #673 "[Fishing Festival]" read as a tag with an attribute).
+      .replace(/\\\[/g, '\uE000')
+      .replace(/\\\]/g, '\uE001')
       // Platform tags look like BBCode; keep them as "PC:" so they survive tag stripping.
       .replace(/\[(PC|PS5|PS4|Xbox|Xbox Series X\|?S)\]/gi, '$1:')
       // A list item that is itself a small heading ("[*] [h3]Animal petting[/h3]") is an item.
@@ -25,9 +29,11 @@ export const toLines = (body: string) =>
       .replace(/<br\s*\/?>|<\/p>|<\/li>|<\/div>|\[\/?p\]|\[\/?list\]|\[\/?olist\]/gi, '\n')
       .replace(/\[img\][\s\S]*?\[\/img\]|\[previewyoutube[^\]]*\][\s\S]*?\[\/previewyoutube\]/gi, '')
       .replace(/\[\/\*\]/g, '')
-      .replace(/\[\/?[a-z0-9]+(=[^\]]*)?\]/gi, '')
+      .replace(/\[\/?[a-z0-9]+(?:[= ][^\]]*)?\]/gi, '')
       .replace(/<[^>]+>/g, ''),
   )
+    .replace(/\uE000/g, '[')
+    .replace(/\uE001/g, ']')
     .split('\n')
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter(Boolean)
@@ -120,7 +126,15 @@ const PROMO_LINE = new RegExp(
     '\\bgiveaway\\b',
     "\\b(?:merry christmas|happy (?:holidays|new year|halloween)|season'?s greetings)\\b",
     '\\bcontinue your (?:adventure|journey)\\b',
+    '^patch notes for\\b.{0,160}\\b(?:are|is) (?:now )?(?:available|live|out)\\b',
+    '\\b(?:read|scroll) (?:through|down)\\b.{0,60}\\b(?:list|notes|changes) (?:of|below)\\b|\\bthe list of (?:most )?(?:important )?changes below\\b',
     '^(?:a big |a huge |many |so much )?thank(?:s| you)\\b[^.!?]{0,80}[.!]?$',
+    // A call to watch a stream or live event ("Join us this Wednesday at 5 PM CEST for a closer look", "Tune in on Twitch, YouTube or Steam"), bug-099.
+    '\\b(?:join us|tune in|watch (?:it |us )?(?:live)?)\\b[^.!?]{0,80}\\b(?:live|streams?|redstreams?|twitch|youtube|\\d{1,2}(?::\\d{2})?\\s?(?:am|pm)\\b|(?:CEST|CET|PST|PDT|UTC|GMT|EST|EDT)\\b)',
+    '\\blive on (?:twitch|youtube)\\b',
+    // Credits for a poster or illustration, and "art by" lines: not a change.
+    '^(?:a (?:big |huge )?|many )?thank(?:s| you)?\\b.{0,300}\\b(?:contributions?|illustrations?|artwork|key art)\\b',
+    '^(?:cover |key |original |promo(?:tional)? )?(?:art|artwork|illustration|image|screenshots?)(?: by\\b|:)',
   ].join('|'),
   'i',
 )
@@ -153,6 +167,8 @@ export const isPromoTitle = (title: string) => {
 
 export const isPromoLine = (text: string) => /^\s*https?:\/\/\S+\s*$/i.test(text) || (PROMO_LINE.test(text) && !CHANGE_WORD.test(text) && !GAME_ECONOMY.test(text))
 
+const HAS_WORD = /[\p{L}\p{N}]/u
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -166,20 +182,29 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   }
   let inList = false
   let lastItem: NoteItem | null = null
+  // Prose before the first heading of a post that goes on to list its changes under headings is the post's intro, not a change (bug-099).
+  let sawHeading = false
+  const intro: NoteItem[] = []
   for (const line of toLines(body)) {
     if (line === '§end') {
       inList = false
       lastItem = null
       continue
     }
-    const heading = line.startsWith('## ') ? line.slice(3).trim() : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
+    // A heading is a short label. A whole sentence in a heading tag ("[h2]The new patch 1.0.5 has been released to fix some issues.[/h2]") is the
+    // post's text, so it is an item: otherwise a post that is only such headings reads as having no notes at all.
+    const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+    const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
+    // A heading of symbols only ("________", an emoji) is a divider line, not a group: its items stay in the group above.
+    if (heading && !HAS_WORD.test(heading)) continue
     if (heading) {
+      sawHeading = true
       lastItem = null
       open(heading.replace(/:$/, ''))
       continue
     }
     const bullet = line.startsWith('- ') || line === '-'
-    const text = line.replace(/^-( |$)/, '').trim()
+    const text = line.replace(/^-( |$)/, '').replace(/^## /, '').trim()
     if (!text) continue
     // A plain line right after an item inside a list describes that item.
     if (!bullet && inList && lastItem) {
@@ -194,15 +219,223 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
     current!.items.push(item)
+    if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null
   }
+  const listed = sections.reduce((n, sec) => n + sec.items.filter((i) => !intro.includes(i)).length, 0)
+  if (sawHeading && listed >= 5) for (const i of intro) if (!/^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i.test(i.text) && !PS5.test(i.text)) for (const sec of sections) sec.items = sec.items.filter((x) => x !== i)
   return sections.filter((s) => s.items.length)
 }
 
-const STRAY_MARKUP = /\[\/(?:\*|[a-z0-9]+)\]|\[\*\]/gi
-/** Stray BBCode left in stored text by an older parser ("[/*]" items): strip it, and drop what it leaves empty. */
-const stripStray = (items: NoteItem[]): NoteItem[] =>
-  items.map((i) => ({ ...i, text: i.text.replace(STRAY_MARKUP, '').replace(/\s+/g, ' ').trim() })).filter((i) => i.text.length > 0)
+const STRAY_MARKUP = /\[\/(?:\*|[a-z0-9]+)\s*\]|\[\*\]|\[(?:p|b|i|u|h\d|list|olist|url|img|quote|code|spoiler|noparse|hr|table|tr|td|th)(?:[= ][^\]]*)?\]/gi
+// Steam's embed tags with attributes ("[dynamiclink href=…]", "[expand type=details]", "[carousel autoadvance=…]", "[video webm=…]"),
+// which the parser before #673 kept, and Steam's image token. Lower case only, as Steam writes them, so a studio's own bracketed
+// label ("[Video Mode]", "\[Strike the Gladiator]") is never touched (bug-091-raw-steam-markup-in-notes).
+const STEAM_EMBED = /\[\/?(?:expand|dynamiclink|carousel|video|previewyoutube)(?:[= ][^\]]*)?\]|\{STEAM_CLAN_IMAGE\}\S*/g
+/**
+ * Stray BBCode left in stored text by an older parser ("[/*]" items, "[expand type=details]"): strip it and keep the words it wraps,
+ * and drop an item it leaves empty. A bare "[]" (an empty checkbox) with nothing after it is dropped too.
+ */
+const stripStray = (items: NoteItem[], keepGapLines = false): NoteItem[] =>
+  items.map((i) => ({ ...i, text: cleanText(i.text) })).filter((i) => i.text.length > 0 && i.text !== '[]' && (keepGapLines || !hasWordGap(i.text)))
+
+// Text that the web turned into mojibake (UTF-8 read as Windows-1252): "Heartâ€™s" is "Heart’s".
+const MOJIBAKE: [RegExp, string][] = [
+  [/â€™/g, '’'],
+  [/â€˜/g, '‘'],
+  [/â€œ/g, '“'],
+  [/â€[\u009d\u201d]/g, '”'],
+  [/â€“/g, '–'],
+  [/â€”/g, '—'],
+  [/â€¦/g, '…'],
+]
+const MORE_ENTITIES: Record<string, string> = { lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', middot: '·', hellip: '…', ndash: '–', mdash: '—', trade: '™', reg: '®', copy: '©' }
+/** Entities, decoded until none is left, so a double-encoded "&amp;amp;" ends as "&". */
+const decodeAll = (s: string) => {
+  for (let n = 0; n < 3 && /&(?:[a-z]{2,8}|#\d{1,6}|#x[0-9a-f]{1,6});/i.test(s); n++) {
+    const next = decode(s).replace(/&([a-z]{2,8});/gi, (m, e) => MORE_ENTITIES[e.toLowerCase()] ?? m)
+    if (next === s) break
+    s = next
+  }
+  return s
+}
+
+/**
+ * One cleanup, run on read, for what posts leave behind in stored text (bug-092-escaped-brackets-and-markup-residue):
+ * - BBCode and Steam embed tags, keeping the words they wrap (bug-091);
+ * - Markdown escapes ("\[Ver. 2.03]" is "[Ver. 2.03]"), bold markers ("**Fixed**") and links ("[support](https://…)" keeps "support");
+ * - HTML entities, including double-encoded ones, and mojibake;
+ * - zero-width spaces, word joiners and byte-order marks, and non-breaking spaces.
+ * It keeps on purpose: a backslash before anything else (Windows paths, "C:\\Users\\(UserName)"), single asterisks ("4K@120FPS*"), a
+ * footnote in brackets ("[* Requires >= 120Hz…]"), text in angle brackets ("List<string>"), and the zero-width joiner inside
+ * emoji ("🚶‍♂️").
+ */
+export const cleanText = (text: string): string => {
+  let t = text.replace(STRAY_MARKUP, '').replace(STEAM_EMBED, ' ')
+  // Links first. A backslash right before a link at the start of the text or after a space is an escape ("\[read the full blog
+  // post here](https://…)"); after other text it is a path's ("C:\Users\Public\[mod.io](http://mod.io/)") and stays.
+  t = t.replace(/(^|\s)\\(?=\[[^\]\n]+\]\(https?:\/\/)/g, '$1')
+  t = t.replace(/\[([^\]\n]+)\]\((?:https?:\/\/)[^)\s]+\)/g, '$1')
+  // Only the escapes Steam's Markdown writes for brackets, emphasis and the backslash itself: "\(" or "\-" in a path stays,
+  // and so does the shrug's arm ("¯\_(ツ)_/¯").
+  t = t.replace(/(?<!¯)\\([\[\]*_#\\])/g, (m, c: string, i: number, all: string) => ((c === '[' || c === ']') && inPath(all, i) ? m : c))
+  t = t.replace(/\*{2,}/g, '')
+  t = decodeAll(t)
+  for (const [from, to] of MOJIBAKE) t = t.replace(from, to)
+  // Zero-width joiners stay only inside emoji ("🚶‍♂️"): one at either end of the text or beside plain text is dropped.
+  t = t.replace(/[\u200b\u2060\ufeff]/g, '').replace(/[\u200c\u200d](?=[\x00-\x7f]|$)|(?<=[\x00-\x7f]|^)[\u200c\u200d]/g, '')
+  // A tag cut off at the very end ("“Battle Pass” pack[/h2").
+  t = t.replace(/\[\/?(?:h\d|b|i|u|p|url|list|olist|quote|spoiler)\s*$/i, '')
+  return tidyGaps(stripAddresses(t.replace(/\s+/g, ' ').trim()))
+}
+
+// V-3: no web address and no social handle is ever shown. Feed 38079626 had 8,158 such lines in 1,285 games ("My Twitter:
+// https://twitter.com/…", "➡️ Changelog: https://kswh.link/…", "Summer by @falco_luna", Siege's "(https://discord.gg/rainbow6)").
+const ADDRESS = /\\?\(\s*(?:https?:\/\/|www\.)[^\s)]*\s*\)|<?(?:https?:\/\/|\bwww\.(?=[a-z0-9-]+\.[a-z]))[^\s<>"]*>?|\b(?:[a-z0-9-]+\.)+(?:com|net|org|gg|io|co|tv|link|ly|me|app|dev)\/[^\s)]*/gi
+// A handle as a credit or a whole line ("by @falco_luna", "@nagurama_"); a package or path ("@minecraft/server") is not one.
+// A handle as a credit or a whole line ("by @falco_luna", "(thanks @deee on discord)", "@nagurama_"); a package or path
+// ("@minecraft/server") is not one.
+const HANDLE_CREDIT = /\s*[(\-–—]?\s*\b(?:art |made |created |design(?:ed)? |submitted )?(?:by|from|credit:?|thanks(?: to)?|courtesy of)\s+@[A-Za-z0-9_]{2,}(?![\w/.])(?:\s+(?:on|via) [A-Za-z]+)?\s*\)?/gi
+const LONE_HANDLE = /^(?:@[A-Za-z0-9_]{2,}(?![\w/])[\s,&]*)+(?:and (?:more|others|many more)[.!]?)?$/i
+const HANDLE = /(?<![\w.@/])@[A-Za-z_][A-Za-z0-9_]{1,}(?![\w/@]|\.[a-z])/
+const HAS_ADDRESS = /https?:\/\/|www\.|\.gg\/|\/invite\/|\.link\/|bit\.ly|\bt\.co\/|@|\.com\//i
+/**
+ * The line without its addresses, a sentence at a time (Quinn on #788): a sentence that only pointed somewhere ("For a more in
+ * depth look, take a look at our Devlog posts at …!", "X/Twitter: @KILLKNIGHTGame") goes, and every other sentence stays.
+ */
+const stripAddresses = (t: string): string => {
+  if (!HAS_ADDRESS.test(t)) return t
+  const pieces = t.split(/((?<=[.!?])\s+(?=\S))/)
+  const kept = pieces.map((p, i) => (i % 2 ? p : stripSentence(p)))
+  // A short question that led into a dropped pointer goes with it ("Encountering a bug? Report your experience with …").
+  if (kept.some((p, i) => i % 2 === 0 && !p))
+    for (let i = 0; i < kept.length; i += 2) if (/\?$/.test(kept[i]!) && kept[i]!.split(/\s+/).length <= 6) kept[i] = ''
+  let out = ''
+  for (let i = 0; i < kept.length; i += 2) if (kept[i]) out += (out ? kept[i - 1] ?? ' ' : '') + kept[i]
+  return out.trim()
+}
+const stripSentence = (t: string): string => {
+  if (!HAS_ADDRESS.test(t)) return t
+  const out = t
+    .replace(ADDRESS, ' ')
+    .replace(HANDLE_CREDIT, '')
+    .replace(LONE_HANDLE, '')
+    // What an address leaves behind: "( )", ": :", a dangling "here:" or a list of empty slots (", , and .").
+    .replace(/\(\s*\)|\[\s*\]/g, '')
+    .replace(/(?:\s*[,:;|&\-–—]\s*(?=[,:;|&\-–—.!?]|$))+/g, '')
+    .replace(/\s+(?:and|or)\s*(?=[.!?]|$)/gi, '')
+    .replace(/[\s,]*\bhere\s*:?\s*$/i, '')
+    .replace(/\s+([.,!?;])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  // A handle beside a channel's name is an address ("X/Twitter: @KILLKNIGHTGame", "@Praeyforthegods on Twitter").
+  if (HANDLE.test(out) && SOCIAL_CHANNEL.test(out) && !CHANGE_WORD.test(out)) return ''
+  if (out === t) return out
+  // Only an icon or punctuation left ("🔗 http://discord.gg/nba2k").
+  if (!/[\p{L}\p{N}]/u.test(out)) return ''
+  // A label the address was all of ("My Twitter:", "Links: Official Website:", "➡️ Changelog:") goes; "New vehicle: Bruckell
+  // LeGran" (a video link after it) stays.
+  if (isBareLabel(out)) return ''
+  // What a handle credit leaves of a credits line ("Summer by @falco_luna", ARK's fan-art credits) is a title, not a note.
+  if (t.search(HANDLE_CREDIT) >= 0 && !CHANGE_WORD.test(out) && out.split(/\s+/).length <= 3) return ''
+  // An address that was the sentence's object ("Join the discussion on …", "Report your experience with …") leaves it hollow.
+  // A change that only named a site keeps its words ("…a dedicated authentication service on www.riftbreaker.com", The Riftbreaker).
+  const hollow = /\s*\b(?:on|with|at|via|to|in|from|here)[\s,.:;!?]*$/i
+  if (hollow.test(out) && HOLLOW_CALL.test(out)) {
+    // A change with a pointer after it keeps the change ("Enabled dynamic weather in multiplayer server configuration, see
+    // updates in …", Assetto Corsa Competizione); a sentence that was only the pointer goes.
+    const head = out.match(/^(.*?\S)\s*[,;–—-]\s+[^,;–—-]*$/)?.[1]
+    if (head && (OPENS_WITH_CHANGE.test(head) || CHANGE_VERB.test(head)) && !HOLLOW_CALL.test(head)) return `${head}.`
+    if (!OPENS_WITH_CHANGE.test(out) && !CHANGE_VERB.test(out)) return ''
+  }
+  return hollow.test(out) ? `${out.replace(hollow, '')}.` : out
+}
+const HOLLOW_CALL = /\b(?:report|visit|check|see|read|look|join|share|contact|discussion|find|learn|info(?:rmation)?|details|download|sign up|vote|watch|tune in|follow|let us know|tell us|feedback|link|go to|head (?:to|over)|available)\b/i
+const LINK_LABEL = /\b(?:twitter|x|discord|facebook|instagram|tiktok|youtube|twitch|reddit|bluesky|threads|website|site|links?|changelog|change ?list|roadmap|trello|wiki|forums?|blog|devlog|support|bug ?report(?:s|ing)?|more info|details|patch notes|full notes|read more|newsletter|community|store|page|here|survey|form)\b/i
+const isBareLabel = (t: string) => LINK_LABEL.test(t) && !CHANGE_WORD.test(t) && !/[.!?]$/.test(t) && t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length <= 5
+/**
+ * A call to come and talk on the studio's channels: "Remember to follow us on our official social channels…", "Keep an eye on our
+ * socials to get the codes", "We look forward to seeing you in our Discord community!". Unlike a promo line it is dropped even
+ * beside a change word ("Follow us on Reddit and @Battlefield … for the rollout of updates"), unless it opens with one.
+ */
+const SOCIAL_CHANNEL = /\b(?:bug reporter|bug report(?:ing)? (?:form|forums?|site|tool|hub|page)|discord|twitter|x \(formerly twitter\)|reddit|facebook|instagram|tiktok|youtube|twitch|bluesky|threads|whatsapp|socials|social (?:media|channels?|networks?)|newsletter|forums?|community (?:hub|server|channels?)|official channels)\b/i
+const SOCIAL_CALL = /\b(?:report (?:your|it|them|any|bugs?|issues?)|follow(?:ing)?|join(?:ing)?|find us|see you|seeing you|chat(?:ting)? with|talk(?:s|ing)? to|hang out|keep an eye on|stay (?:tuned|up to date|informed|connected)|let us know|reach (?:out|us)|share (?:your|it|them)|tell us|feedback|sign up|subscribe|come say)\b/i
+const OPENS_WITH_CHANGE = /^[^\p{L}\p{N}]*(?:re-?)?(?:fix(?:ed|es)?|add(?:ed|s)?|improv(?:ed|es)|remov(?:ed|es)|chang(?:ed|es)|updat(?:ed|es)|resolv(?:ed|es)|adjust(?:ed|s)?|new)\b/iu
+// A change named anywhere in a sentence keeps it (Quinn on #788: "For users who have Discord linked, you can also now invite
+// Discord friends to play", "We added a link to our Discord channel … from the main menu", "we've also unlocked Developer Mode").
+const CHANGE_VERB = /\b(?:(?:re-?)?add(?:ed|s)|fix(?:ed|es)|unlock(?:ed|s)|enabl(?:ed|es)|disabl(?:ed|es)|introduc(?:ed|es)|replac(?:ed|es)|remov(?:ed|es)|rework(?:ed|s)|re-?design(?:ed|s)|improv(?:ed|es)|adjust(?:ed|s)|(?:can|will) (?:also )?now|now (?:be )?(?:able|available|supports?|lets?|allows?|shows?|has|have|includes?))\b/i
+// "Report your experience at R6Fix." names the studio's own tool, not a channel word, but is the same call.
+const REPORT_CALL = /^(?:please\s+)?report your experience (?:at|with|on|via)\b/i
+const socialSentence = (t: string) =>
+  REPORT_CALL.test(t) || (!OPENS_WITH_CHANGE.test(t) && !CHANGE_VERB.test(t) && SOCIAL_CHANNEL.test(t) && SOCIAL_CALL.test(t) && /\b(?:us|our|we|you|your)\b/i.test(t))
+/**
+ * A line without its calls to the studio's channels, judged a sentence at a time, so the news a line carries stays ("We're aware
+ * of an issue … Our team is already working on a fix" keeps that, losing "please stay tuned to our social channels for updates").
+ * Empty when the line was only such calls.
+ */
+export const withoutSocialCalls = (text: string): string => {
+  if (!SOCIAL_CHANNEL.test(text) && !/\breport your experience\b/i.test(text)) return text
+  // Sentences, and lines glued with ": " ("…not visible anymore: We have fixed a lot of issues reported … on our Discord").
+  const pieces = text.split(/((?<=[.!?]):?\s+(?=\S)|:\s+(?=\p{Lu}))/u)
+  let changed = false
+  for (let i = 0; i < pieces.length; i += 2) {
+    const p = pieces[i]!
+    // A call glued to a sentence by a comma ("…working on a fix, please stay tuned to our social channels for updates.").
+    const m = p.match(/^(.*?\S),\s+((?:please|and|so) .*)$/i)
+    if (m && socialSentence(m[2]!) && !socialSentence(m[1]!)) {
+      pieces[i] = `${m[1]}.`
+      changed = true
+    } else if (socialSentence(p)) {
+      pieces[i] = ''
+      changed = true
+    }
+  }
+  if (!changed) return text
+  // A short question that led into a dropped call goes with it ("Encountering a bug? Report your experience with Bug Reporter.").
+  for (let i = 0; i < pieces.length; i += 2) if (/\?$/.test(pieces[i]!) && pieces[i]!.split(/\s+/).length <= 6) pieces[i] = ''
+  let out = ''
+  for (let i = 0; i < pieces.length; i += 2) if (pieces[i]) out += (out ? (pieces[i - 1] ?? ' ') : '') + pieces[i]
+  return out.trim()
+}
+export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
+
+// Where an older parser deleted a studio's bracketed word, a backslash was left in its place (bug-092). Those the backfill
+// couldn't restore are tidied on read:
+// - a gap that isn't inside a sentence (one at the start, "\ FG42 bipod…", or one stuck to the end of a word, "…from the map\")
+//   just loses the backslash;
+// - a gap inside a sentence ("in the \ event", "in \, \, and \ difficulties") has lost the word that carries its meaning, so
+//   the line is dropped (hasWordGap) and the "Read full notes" row has the full text.
+// A drive or path backslash ("C:\ ", "C:\Users\Name") is never a gap.
+/**
+ * Whether the backslash at i sits inside a file path: its run of non-space characters starts with a drive ("C:") or a variable
+ * ("%LocalAppData%"), or has another backslash ("Saved\SaveGames\"). Such a backslash is the path's, never a gap or an escape
+ * (Quinn on #776: "%LocalAppData%\..\LocalLow", "C:\Users\ -your user name here-\AppData", "C:\Users\[username]\AppData").
+ */
+const inPath = (s: string, i: number) => {
+  let a = i
+  while (a > 0 && !/\s/.test(s[a - 1]!)) a--
+  let b = i + 1
+  while (b < s.length && !/\s/.test(s[b]!)) b++
+  const token = s.slice(a, b)
+  // Escaped brackets next to it ("\\[Kharkov]\\[H2]") are labels, not path separators.
+  const slash = (t: string) => t.replace(/\\[[\]]/g, '').includes('\\')
+  if (/^(?:[A-Za-z]:|%[^%\s]+%)/.test(token) || slash(s.slice(a, i) + s.slice(i + 1, b))) return true
+  // A path with spaces in it ("C:\Users\Saved Games\id Software\ DOOMEternal\base"): the word before or after has a backslash.
+  const before = s.slice(0, a).trimEnd().split(/\s+/).pop() ?? ''
+  const after = s.slice(b).trimStart().split(/\s+/)[0] ?? ''
+  return slash(before) || slash(after)
+}
+const LEADING_GAPS = /^(?:\\\s*)+/
+const STUCK_GAP = /(?<![A-Za-z]:)(?<=[^\s\\])\\(?=[\s.,:;!?)]|$)/g
+const WORD_GAP = /(?:^|\s)\\(?=[\s.,:;!?)]|$)/
+// A gap right after a label and before a sentence ("PC: \ Fixed…", "[How to Play] \ Fixed…") sits between them, not inside one.
+const LABEL_GAP = /(?<=[:\]])\s*\\\s+(?=\p{Lu})/gu
+const tidyGaps = (t: string) =>
+  t.replace(LEADING_GAPS, '').replace(LABEL_GAP, ' ').replace(STUCK_GAP, (m, i: number, all: string) => (inPath(all, i) ? m : '')).trim()
+/** A line, title or headline that still has a gap where a word was: it reads as nonsense, so it is not shown. */
+export const hasWordGap = (t: string) => WORD_GAP.test(t)
+/** A group title after the same cleanup. One that was only markup (an image as a heading) reads "Changes". */
+const cleanTitle = (title: string) => cleanText(title) || 'Changes'
 
 /**
  * Re-applies the platform rules to notes stored earlier, so a rule change reaches old releases. Also keeps source
@@ -210,20 +443,68 @@ const stripStray = (items: NoteItem[]): NoteItem[] =>
  * a heading that names one becomes "Changes", and a section left empty goes.
  */
 
-export const tagNotes = (sections: NoteSection[], steamOnly = false): NoteSection[] =>
+export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
   sections.map((s0) => {
-    const s = { ...s0, items: stripStray(s0.items) }
+    const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
       ...s,
       title: SOURCE_NAMES.test(s.title) ? 'Changes' : s.title,
-      items: s.items.filter((i) => !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text)).map(({ platforms: _old, ...i }) => {
+      items: withoutAdjacentRepeats(s.items.map((i) => ({ ...i, text: withoutSocialCalls(i.text) })).filter((i) => i.text && !SOURCE_NAMES.test(i.text) && !isPromoLine(i.text))).map(({ platforms: _old, ...i }) => {
         const platforms = platformsFor(i.text, section, steamOnly)
         const category = itemCategoryOf(i.text, categoryOf(s.title))
         return platforms ? { ...i, platforms, pcOnly: isPcOnly(platforms), category } : { ...i, pcOnly: false, category }
       }),
     }
   }).filter((s) => s.items.length)
+
+/**
+ * bug-097: the same sentence twice in a row in one group is one note ("Fixed an issue where the player could cling to a friendly
+ * NPC while airborne." twice, Crimson Desert 1.06). Only back to back and only a sentence of 3 words or more: a repeat further
+ * down, or in another group, usually carries its heading's meaning ("Armor Damage increased from 1719 to 1733." under Level 04
+ * and Level 05), and a short table cell ("0", "4") is not a sentence.
+ */
+export const withoutAdjacentRepeats = <T extends { text: string }>(items: T[]): T[] => {
+  // Spacing and a closing full stop don't make a different sentence ("Can use Drizzle Water." then "Can use Drizzle Water").
+  const same = (t: string) => t.replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '')
+  return items.filter((i, n) => n === 0 || same(i.text) !== same(items[n - 1]!.text) || same(i.text).split(' ').length < 3)
+}
+
+/**
+ * Same-titled groups are one group, wherever they sit in the notes (bug-098: Minecraft 26.60 listed "Gameplay" twice, two other groups apart,
+ * because the first rule only joined groups that were back to back). The first keeps its title and its place; the later items follow in order.
+ * Returns the titles that were merged, for the feed's log. Groups with no title are never merged with each other.
+ */
+export const mergeSameTitledGroups = (sections: NoteSection[]): { notes: NoteSection[]; merged: string[] } => {
+  const norm = (t: string) => t.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()
+  const notes: NoteSection[] = []
+  const at = new Map<string, number>()
+  const merged: string[] = []
+  for (const s of sections) {
+    const k = norm(s.title)
+    // A group titled with symbols only ("________", an emoji) is a divider: its items join the group above, or are "Changes" when it leads.
+    if (s.title.trim() && !HAS_WORD.test(s.title)) {
+      if (notes.length) {
+        const last = notes.length - 1
+        notes[last] = { ...notes[last]!, items: withoutAdjacentRepeats([...notes[last]!.items, ...s.items]) }
+        merged.push(s.title)
+        continue
+      }
+      notes.push({ ...s, title: 'Changes' })
+      continue
+    }
+    const i = k ? at.get(k) : undefined
+    if (i !== undefined) {
+      // bug-097: the merge can put a repeat back to back (Ready or Not Patch 5 ends one "Fixed" group and starts the next with the same line).
+      notes[i] = { ...notes[i]!, items: withoutAdjacentRepeats([...notes[i]!.items, ...s.items]) }
+      merged.push(notes[i]!.title)
+    } else {
+      if (k) at.set(k, notes.length)
+      notes.push(s)
+    }
+  }
+  return { notes, merged }
+}
 
 export const mentionsPs5 = (text: string) => PS5.test(text)
 export const mentionsPs4 = (text: string) => /\bPS4\b/i.test(text)

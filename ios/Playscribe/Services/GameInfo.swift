@@ -4,13 +4,20 @@ import Observation
 /// Every game's basics (docs/api.md `info/<n>.json`): description, storyline, genres, first
 /// release and YouTube videos with the launch trailer first, so no game page is ever blank.
 struct GameBasics: Codable, Hashable {
+    /// A genre as shown: curly apostrophes, like every other word in the app ("Hack and slash/Beat ’em up").
+    static func displayGenre(_ g: String) -> String { g.replacingOccurrences(of: "'", with: "\u{2019}") }
+    /// The same basics with curly genre names, so the Library menu, the capsules, the filter and a saved choice all agree.
+    func curlyGenres() -> GameBasics { var c = self; c.genres = genres?.map(Self.displayGenre); return c }
+
     struct Video: Codable, Hashable { var youtubeId: String; var name: String }
     var summary: String?
     var storyline: String?
     var genres: [String]?
     var firstRelease: String?
     var videos: [Video]?
-    struct Links: Codable, Hashable { var official: URL?; var patchNotes: URL? }
+    /// `trophies` and `maps`: a trophy list and a map page a person opened and confirmed for this game (registry only, never
+    /// derived), for Companion's link rows. Absent for most games.
+    struct Links: Codable, Hashable { var official: URL?; var patchNotes: URL?; var trophies: URL? = nil; var maps: URL? = nil }
     var links: Links?
     struct Similar: Codable, Hashable { var igdbId: Int; var name: String; var coverId: String? }
     /// Up to 8 related games (feed `similar`); nil on older data.
@@ -48,6 +55,22 @@ final class GameInfoStore {
 
     private func merge(_ raw: Data) {
         guard let shard = try? JSONDecoder().decode(Shard.self, from: raw) else { return }
-        for (key, value) in shard.games { if let id = Int(key) { basics[id] = value } }
+        for (key, value) in shard.games { if let id = Int(key) { basics[id] = Self.qaLinks(value.curlyGenres()) } }
+    }
+
+    /// QA (INTERNAL): `-qaCompanionLinks YES` gives every game a Trophies and a Maps link (the two sites' home pages, not a
+    /// per-game page), so Companion's link rows can be shot. Real rows come only from the registry.
+    private static func qaLinks(_ b: GameBasics) -> GameBasics {
+        #if INTERNAL
+        guard UserDefaults.standard.bool(forKey: "qaCompanionLinks") else { return b }
+        var b = b
+        var links = b.links ?? GameBasics.Links()
+        links.trophies = URL(string: "https://www.playstationtrophies.org/")
+        links.maps = URL(string: "https://mapgenie.io/")
+        b.links = links
+        return b
+        #else
+        return b
+        #endif
     }
 }

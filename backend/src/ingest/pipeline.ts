@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { hotGameIds, launchingGameIds, HOT_POLL_MS } from '../hot.ts'
+import { hotGameIds, hotPollMs, launchingGameIds } from '../hot.ts'
 import { now, tx, type DB } from '../db.ts'
 import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
@@ -8,7 +8,7 @@ import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
 import { isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from './claims.ts'
-import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5StatusOf, sizeBytesOf } from './classify.ts'
+import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5SizeOf, ps5StatusOf, sizeBytesOf } from './classify.ts'
 import { IGDB_REV, type Igdb } from './igdb.ts'
 import { extractNotes, mentionsPs4, mentionsPs5, ps5PageOf, isPromoTitle } from './notes.ts'
 
@@ -140,10 +140,13 @@ export const seedGames = async (deps: IngestDeps) => {
         deps.log?.(`igdb ${id}: ${(e as Error).message}`)
       }
     }
+    const igdbId = g.igdbId ?? info?.igdbId
+    // A game that joins the hand registry after auto-onboarding found it: the auto row hands its IGDB id over.
+    if (igdbId && store.releaseIgdbIdFromAuto(deps.db, igdbId, id)) deps.log?.(`${id}: took IGDB ${igdbId} over from an auto row`)
     store.upsertGame(deps.db, {
       id,
       name: g.name,
-      igdbId: g.igdbId ?? info?.igdbId,
+      igdbId,
       coverImageId: info?.coverImageId,
       artworkImageId: info?.artworkImageId,
       squareCoverImageId: info?.squareCoverImageId,
@@ -154,6 +157,8 @@ export const seedGames = async (deps: IngestDeps) => {
       firstRelease: info?.firstRelease,
       ps5TitleIds: g.ps5TitleIds,
     })
+    // An auto row promoted into the hand registry under its own id would otherwise stay retired (auto = 2) and drop out of the feed.
+    if (store.claimHandRow(deps.db, id)) deps.log?.(`${id}: hand registry took over its auto row`)
   }
 }
 
@@ -174,12 +179,14 @@ const due = (db: DB, s: SourceDef, force: boolean, minMs = MIN_POLL_MS) => {
 const recordState = (db: DB, sourceId: string, status: number, error: string | null, blocked = false) =>
   db
     .prepare(
-      `INSERT INTO source_state (source_id, last_fetched_at, last_status, last_error, blocked, fail_streak) VALUES (?, ?, ?, ?, ?, CASE WHEN ? = 200 THEN 0 ELSE 1 END)
+      `INSERT INTO source_state (source_id, last_fetched_at, last_status, last_error, blocked, fail_streak, last_ok_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, CASE WHEN ?3 = 200 THEN 0 ELSE 1 END, CASE WHEN ?3 = 200 THEN ?2 END)
        ON CONFLICT (source_id) DO UPDATE SET last_fetched_at = excluded.last_fetched_at, last_status = excluded.last_status,
          last_error = excluded.last_error, blocked = excluded.blocked,
-         fail_streak = CASE WHEN excluded.last_status = 200 THEN 0 ELSE fail_streak + 1 END`,
+         fail_streak = CASE WHEN excluded.last_status = 200 THEN 0 ELSE fail_streak + 1 END,
+         last_ok_at = COALESCE(excluded.last_ok_at, last_ok_at)`,
     )
-    .run(sourceId, now(), status, error, blocked ? 1 : 0, status)
+    .run(sourceId, now(), status, error, blocked ? 1 : 0)
 
 /** The name's last word is the number the post itself lists for PC ("update 1.2.11" with "PC (1.2.11)"): only then is it a PC number to drop. */
 export const pcNumberIsTitled = (name: string, body: string) => {
@@ -234,7 +241,8 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // carries the PC number ("update 1.2.11") is just "Update": the PC number is never shown as a PS5 version; the PS5 row keeps its own.
   if (!pcBuildNamed && s.kind === 'rss' && s.trust === 'official' && consoleVersionOf(post.body) && pcNumberIsTitled(naming.displayName, post.body))
     naming = { ...naming, displayName: naming.displayName.replace(/\s+\S+$/, '') || 'Update' }
-  const notes = extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
+  // A status page says when an update went live (the Completed entry), never what changed: its maintenance sentence is not patch notes (bug-100, Fortnite).
+  const notes = s.kind === 'statuspage' ? [] : extractNotes(post.body, 'Changes', s.kind === 'steamNews' && (!game.ps5_release || post.publishedAt.slice(0, 10) < game.ps5_release))
   const kind = () =>
     classify({ title: post.title, notes, announcedAt: post.publishedAt, previousAnnouncedAt: store.previousAnnouncedAt(db, game.id, post.publishedAt), platformReleaseDate: game.ps5_release })
 
@@ -298,7 +306,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   const officialPs5 = (releaseId: string, ps5Only = true) => {
     db.prepare('UPDATE releases SET ps4 = 0 WHERE id = ? AND ps4 = 1').run(releaseId)
     const version = consoleVersionOf(text, { ps5Only })
-    const size = sizeBytesOf(text)
+    const size = ps5SizeOf(text)
     const input = {
       status: stated ? ('announced' as const) : ('live' as const),
       verification: 'official' as const,
@@ -343,7 +351,12 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
 
   const k = kind()
   // A studio or Steam post spelling a version another way ("1.4.0" for "1.4") joins the release already stored.
-  const versionKey = store.equivalentRelease(db, game.id, naming.versionKey, post.publishedAt)?.version_key ?? naming.versionKey
+  // A number reused a year or more later is a new patch (Hades II's Early Access "Patch 2", 2024, and "Post-Launch Patch 2", 2026).
+  const freshKey = store.recycledVersionKey(db, game.id, naming.versionKey, post.publishedAt, PS5_RECYCLED_DAYS)
+  // An empty post with no version (Where Winds Meet's "BABE WAKE UP it's the wwm anniversay update", an image the day after Update
+  // 2.4's notes) is about the release this source posted notes for in the 3 days before: it joins that one, not a new empty release.
+  const joins = !plainPostBody(post.body) && /^[a-z]+-\d{4}-\d{2}-\d{2}$/.test(freshKey) ? store.notedReleaseBefore(db, game.id, s.id, post.publishedAt, 3) : null
+  const versionKey = joins?.version_key ?? store.equivalentRelease(db, game.id, freshKey, post.publishedAt)?.version_key ?? freshKey
   const releaseId = track(store.upsertRelease(db, { gameId: game.id, versionKey, displayName: naming.displayName, kind: k.kind, kindBasis: k.kindBasis, announcedAt: post.publishedAt, notes, sourceId: s.id }))
   if (deps.repairClaims && pcBuildNamed && store.renameRelease(db, releaseId, naming.displayName)) deps.log?.(`backfill: renamed ${releaseId} to "${naming.displayName}", a PC build number`)
 
@@ -376,13 +389,16 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   // An official account or status page that is only about PS5 (or ships to every platform at once) and says the update is live
   // ("Patch 2.09 ... is now live", a completed downtime) does not need to name PS5 to make the PS5 row official.
   const liveHere = s.ps5Signal === 'always' && s.trust === 'official' && !stated && !/\b(coming soon|soon|will be|upcoming|certification|later|next week|expected)\b/i.test(text) && ps5StatusOf(text) !== 'announced' && /\b(now live|is live|live now|out now|now out|available now|now available|rolling out|deployed|is out|has been completed|has been released)\b/i.test(text)
-  if (ps5LiveStated(text) || liveHere) {
+  // The same account giving a later time for the update ("An update will be implemented starting from September 4, 2026 8:00 (UTC)",
+  // Dragon Ball: Sparking! ZERO's notices) is official too: held announced until that time, then live (store.promoteStated).
+  const statedHere = s.ps5Signal === 'always' && s.trust === 'official' && !!stated && ps5StatusOf(text) !== 'notPlanned'
+  if (!s.alwaysPending && (ps5LiveStated(text) || liveHere || statedHere)) {
     officialPs5(releaseId, s.ps5Signal !== 'always')
     return releaseId
   }
   const status = ps5StatusOf(text)
   const version = consoleVersionOf(text, { ps5Only: s.ps5Signal === 'always' })
-  const size = sizeBytesOf(text)
+  const size = ps5SizeOf(text)
   store.upsertPlatform(db, releaseId, 'ps5', {
     status,
     verification: 'pending',
@@ -395,6 +411,29 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
 }
 
 /** A sale or merch headline is not news: hidden and logged for Quinn (r054-news-promo-merch-filter). */
+/**
+ * A studio sometimes posts the full patch notes a day or two before the update is out, headed as news ("Check out what's coming to
+ * Cyberpunk 2077 in the Edgerunners 2 Update!", tagged patchnotes by the studio), then a short "is out now" post with a trailer and a link.
+ * The release is the "out now" post, as it must be, but its notes are the fuller earlier post's (bug-099: Cyberpunk 2.5 showed the
+ * stream announcement). Used only when the earlier post is the studio's own patchnotes-tagged post, is within a week, names the same
+ * update number, and holds clearly more note lines than the release post.
+ */
+export const previewNotesBody = (post: Post, all: Post[]): string | null => {
+  const version = post.title.match(/\b\d+\.\d+(?:\.\d+)*\b/)?.[0]
+  if (!version) return null
+  const own = extractNotes(post.body).reduce((n, sec) => n + sec.items.length, 0)
+  let best: { body: string; n: number } | null = null
+  for (const c of all) {
+    if (c === post || !c.news || !c.tags?.includes('patchnotes')) continue
+    const age = Date.parse(post.publishedAt) - Date.parse(c.publishedAt)
+    if (!(age > 0 && age <= 7 * 86400e3)) continue
+    if (!c.title.includes(version) && !c.body.includes(version)) continue
+    const n = extractNotes(c.body).reduce((k, sec) => k + sec.items.length, 0)
+    if (n >= 5 && n >= own * 3 && (!best || n > best.n)) best = { body: c.body, n }
+  }
+  return best?.body ?? null
+}
+
 const addNewsUnlessPromo = (deps: IngestDeps, summary: IngestSummary, gameId: string, post: Post) => {
   if (isPromoTitle(post.title)) {
     summary.newsHidden = (summary.newsHidden ?? 0) + 1
@@ -414,11 +453,16 @@ export interface IngestOpts {
   games?: string[]
   /** A backfill that only drops and repairs rows that exist: no new release and no new news item is created (bug-060). */
   noNewReleases?: boolean
+  /** With `games`: a derived game that is named is polled like a tracked one (a one-game check through the relay). */
+  named?: boolean
   /** Auto-onboarding: how many auto games (store.nextAutoSlice) to poll after the tracked ones, 0 for none. */
   autoSlice?: number
   /** Auto-onboarding: stop the slice once the whole run has taken this long (the job has a 20 min limit). */
   autoBudgetMs?: number
 }
+
+/** A post's text with Steam's BBCode, HTML and image tokens taken out: empty when the post is only pictures. */
+const plainPostBody = (body: string) => body.replace(/\[\/?[^\]]*\]|<[^>]+>|\{STEAM_CLAN_IMAGE\}\S*/g, ' ').trim()
 
 export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promise<IngestSummary> => {
   if (opts.until) deps = { ...deps, repairClaims: true }
@@ -434,6 +478,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const hot = hotGameIds(deps.db)
   const tracked = trackedGames(deps.db).filter((g) => (!opts.hot || hot.has(g.id)) && (!opts.games || opts.games.includes(g.id)))
   const repairOnly = new Set<string>()
+  if (opts.named && opts.games && !opts.until) tracked.push(...namedAutoGames(deps.db, opts.games, new Set(tracked.map((t) => t.id))))
   if (opts.until && !opts.hot) {
     // A backfill with games named reads a derived game whenever it is named (bug-060: rows of games with no PS5 row were never reached).
     const repair = opts.games ? namedAutoGames(deps.db, opts.games, new Set(tracked.map((t) => t.id))) : autoRepairGames(deps.db, new Set(tracked.map((t) => t.id)))
@@ -446,7 +491,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     // One Steam request each for the derived games a backfill repairs: spaced out, so the whole pass stays polite.
     if (repairOnly.has(game.id)) await new Promise((r) => setTimeout(r, 250))
     for (const s of sourcesFor(game)) {
-      if (!due(deps.db, s, !!opts.force, hot.has(game.id) ? HOT_POLL_MS : MIN_POLL_MS)) {
+      if (!due(deps.db, s, !!opts.force, hot.has(game.id) ? hotPollMs(s.kind) : MIN_POLL_MS)) {
         summary.skipped.push(s.id)
         continue
       }
@@ -476,9 +521,10 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
         if (opts.noNewReleases && !(deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id) continue
         tx(deps.db, () => {
           const before = deps.repairClaims ? (deps.db.prepare('SELECT release_id FROM seen_posts WHERE source_id = ? AND post_id = ?').get(s.id, post.postId) as { release_id: string | null } | undefined)?.release_id : null
-          const releaseId = handlePost(deps, game, s, post, summary)
+          const preview = s.kind === 'steamNews' ? previewNotesBody(post, posts ?? []) : null
+          const releaseId = handlePost(deps, game, s, preview ? { ...post, body: preview } : post, summary)
           store.markSeen(deps.db, s.id, post.postId, releaseId)
-          if (before && releaseId && before !== releaseId && store.dropSupersededRelease(deps.db, before, releaseId, s.id)) {
+          if (before && releaseId && before !== releaseId && (store.dropSupersededRelease(deps.db, before, releaseId, s.id) || store.dropJoinedEmptyRelease(deps.db, before, releaseId, s.id))) {
             deps.log?.(`backfill: dropped ${before}, superseded by ${releaseId}`)
             ;(summary.backfill ??= { dropped: 0, kept: 0 }).dropped++
           }

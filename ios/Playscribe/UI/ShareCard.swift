@@ -62,12 +62,16 @@ extension AppModel {
     func shareChanges(_ r: Release) -> [String] {
         let raw: [String]
         if let top = r.digest?.topNew, !top.isEmpty { raw = top }
-        else if let k = r.keyChanges, !k.isEmpty { raw = k }
+        else if let k = r.keyChanges, !k.isEmpty {
+            // bug-097: the feed leaves out the key change the headline quotes, so the headline leads.
+            raw = [r.headline].compactMap { $0 }.filter { !PCOnly.matches($0) } + k
+        }
         else {
             raw = r.notes.flatMap(\.items).filter { !$0.isPCOnly }.map(\.text)
                 .filter { ShareText.line($0).count <= 120 }
         }
-        return Array(raw.map(ShareText.line).filter { !$0.isEmpty }.prefix(3))
+        var seen = Set<String>()
+        return Array(raw.map(ShareText.line).filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }.prefix(3))
     }
 
     @MainActor func shareCardImage(for r: Release) -> UIImage? {

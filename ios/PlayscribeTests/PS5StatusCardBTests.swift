@@ -42,7 +42,9 @@ struct PS5StatusCardBTests {
         }
         let s = PS5StatusLines(r)
         #expect(s.version?.replacingOccurrences(of: "\u{2060}", with: "") == "Reported as 01.006.000 on PS5")
-        #expect(s.spoken == "Out on PS5. Reported as 01.006.000 on PS5")
+        // Ezra, 2 Dec (#744): the reported number carries "Version number not confirmed by the publisher." on screen and to VoiceOver.
+        #expect(s.note == "Version number not confirmed by the publisher.")
+        #expect(s.spoken == "Out on PS5. Reported as 01.006.000 on PS5. Version number not confirmed by the publisher.")
     }
 
     @Test("Live without a PS5 number: one line, a PC number is never shown")
@@ -107,7 +109,7 @@ struct PS5StatusCardBTests {
 
     @Test("A game with no details gets one line, never blank")
     func noDetails() {
-        #expect(GameBasicsView.noDetailsLine == "More about this game soon.")
+        #expect(GameBasicsView.noDetailsLine == "More about this game isn’t available yet.")
         #expect(GameBasicsView.hasNoDetails(info: nil, summary: nil, trailers: 0))
         #expect(!GameBasicsView.hasNoDetails(info: nil, summary: "About text", trailers: 0))
         #expect(!GameBasicsView.hasNoDetails(info: nil, summary: nil, trailers: 1))

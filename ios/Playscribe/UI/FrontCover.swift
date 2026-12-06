@@ -132,14 +132,7 @@ struct FrontCoverPage: View {
                     keyArt(moving: moving)
                 }
                 if !solid { fade }
-                VStack(alignment: .leading, spacing: 18) {
-                    FrontCoverPlate(card: card)
-                    CoverLockup()
-                }
-                // Where the plate starts (the eyebrow's top edge), for the scrim at accessibility sizes.
-                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("coverPage")).minY } action: { y in
-                    if abs(y - plateTop) > 0.5 { plateTop = y }
-                }
+                captionBlock
                 .padding(.leading, 20 + leadingInset + safeArea.leading)
                 .padding(.trailing, (typeSize.isAccessibilitySize ? 20 + railInset : 20) + safeArea.trailing)
                 .padding(.top, solid ? 20 : 0)
@@ -163,6 +156,44 @@ struct FrontCoverPage: View {
         .accessibilityValue(card.unread ? card.chipText : "")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("frontCover")
+    }
+
+    @ViewBuilder private var captionBlock: some View {
+        // Cover content starts below the bottom edge of the top controls at every size (Iris on #817): at accessibility sizes the
+        // caption steps down a size until it fits the room under them, instead of running up beneath Settings.
+        // AX3 and below stay as signed (the caption is already capped at AX3); AX4 and AX5 are where it ran under the controls.
+        if typeSize > .accessibility3 {
+            ViewThatFits(in: .vertical) {
+                plateStack(cap: .accessibility3)
+                plateStack(cap: .accessibility2)
+                plateStack(cap: .accessibility1)
+                plateStack(cap: .xxxLarge)
+                plateStack(cap: .large)
+            }
+            .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
+        } else {
+            plateStack(cap: .accessibility3)
+        }
+    }
+
+    /// The page's height under the top controls (the window's top inset, the 44 pt buttons and a 16 pt gap) and above the foot's padding.
+    private var plateRoom: CGFloat? {
+        guard pageHeight > 0 else { return nil }
+        let top = safeArea.top + 60 + 16
+        let bottom = 28 + safeArea.bottom
+        return max(120, pageHeight - top - bottom)
+    }
+
+    private func plateStack(cap: DynamicTypeSize) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            FrontCoverPlate(card: card)
+            CoverLockup()
+        }
+        .dynamicTypeSize(...cap)
+        // Where the plate starts (the eyebrow's top edge), for the scrim at accessibility sizes.
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("coverPage")).minY } action: { y in
+            if abs(y - plateTop) > 0.5 { plateTop = y }
+        }
     }
 
     private var solid: Bool { contrast == .increased || reduceTransparency || qaSolid }
@@ -382,12 +413,16 @@ struct FrontCoverPlate: View {
 /// The Playscribe lockup on the cover (placeholder until Terry picks a wordmark): the book glyph scales with the word, so
 /// at accessibility sizes it is not a tiny mark beside a large name (Iris, #467). Capped at AX3 like the plate.
 struct CoverLockup: View {
+    @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .subheadline) private var glyph: CGFloat = 22
     var body: some View {
         HStack(spacing: 6) {
-            BrandMark(size: glyph)
+            BrandMark(size: glyph, lit: BrandMark.isLit(totalUnread: model.totalUnread))
+            // One word never breaks mid-letter ("Playscrib / e" at AX5): one line, whole.
             Text(Brand.name).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.onDarkText)
+                .lineLimit(1).fixedSize(horizontal: true, vertical: false)
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Brand.name)
     }
@@ -401,6 +436,9 @@ struct FrontCover: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var cards: [DeckCard]
     var railWidth: CGFloat = 0
+    /// The container's safe area, when the cover is drawn under it as the Library's first block (the geometry here then reads
+    /// no inset where the cover runs under the bars).
+    var safeAreaOverride: EdgeInsets?
     @State private var current: String?
 
     var body: some View {
@@ -412,7 +450,7 @@ struct FrontCover: View {
                 LazyHStack(spacing: 0) {
                     ForEach(shown) { card in
                         FrontCoverPage(card: card, leadingInset: shown.count > 1 ? 28 : 0, railInset: railWidth,
-                                       safeArea: g.safeAreaInsets, lead: card.id == shown.first?.id)
+                                       safeArea: safeAreaOverride ?? g.safeAreaInsets, lead: card.id == shown.first?.id)
                             .frame(width: g.size.width, height: g.size.height)
                             .id(card.id)
                     }
@@ -476,7 +514,8 @@ struct CoverLeaves: View {
         .animation(.easeInOut(duration: 0.4), value: backed)
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(PageEdge.spoken(lit: lit, count: cards.count))
+        .accessibilityLabel(PageEdge.label)
+        .accessibilityValue(PageEdge.spoken(lit: lit, count: cards.count))
         .accessibilityIdentifier("coverIndicator")
         .accessibilityAdjustableAction { direction in
             let delta = direction == .increment ? 1 : direction == .decrement ? -1 : 0
@@ -558,36 +597,43 @@ struct FrontCoverPreviewScreen: View {
     }
 }
 
-/// Settings: the cover's motion mode with the CM-1 footnote. Internal builds only until 0.7 (see the top of this file).
+/// Settings: the cover's motion mode. Live from 0.7.0 (s-07-cover-go-live); only the "Show the front cover" preview button stays
+/// internal. Words are Ezra's (5 Dec): Trailer loop is not offered until a game has a loop (TrailerLoopRule), and the footer
+/// never mentions it.
 struct CoverMotionSection: View {
     @Environment(\.duo) private var duo
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
     @AppStorage(CoverMotion.key) private var stored: CoverMotion = CoverMotion.defaultMode
 
     var body: some View {
-        if FrontCoverPreview.available {
-            Section {
-                // Trailer loop is offered only once a game has a loop to play (Iris, #584); a stored Trailer loop with none
-                // shows as Key-art motion, which is what the cover does then.
-                let loops = TrailerLoopRule.available(in: model.games.values)
-                let modes = CoverMotion.allCases.filter { $0.isBuilt && ($0 != .trailer || loops) }
-                Picker("Cover motion", selection: Binding(get: { modes.contains(stored) ? stored : .keyArt }, set: { stored = $0 })) {
-                    ForEach(modes) { Text($0.label).tag($0) }
-                }
-                .frame(minHeight: 52)
-                .accessibilityIdentifier("coverMotion")
-                // Closed only (Iris, #467): the cover is the closed device's front.
-                if FrontCoverPreview.shows(pose: duo.pose) {
-                    Button("Show the front cover") { FrontCoverPreview.shared.open = true }
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("showFrontCover")
-                }
-            } header: {
-                Text("Front cover (internal preview)")
-            } footer: {
-                // Placeholder wording; Ezra writes the shipping line.
-                Text("When the Duo is closed, the Library opens on a cover of your latest updates. Reduce Motion keeps the cover still. With Autoplay videos off, a trailer loop shows key-art motion instead.")
+        Section {
+            // Trailer loop is offered only once a game has a loop to play (Iris, #584); a stored Trailer loop with none
+            // shows as Key-art motion, which is what the cover does then.
+            let loops = TrailerLoopRule.available(in: model.games.values)
+            let modes = CoverMotion.allCases.filter { $0.isBuilt && ($0 != .trailer || loops) }
+            // Reduce Motion forces Still (CM-1): the row says so and cannot be changed meanwhile.
+            Picker("Cover motion", selection: Binding(
+                get: { reduceMotion ? .still : (modes.contains(stored) ? stored : .keyArt) }, set: { stored = $0 })) {
+                ForEach(modes) { Text($0.label).tag($0) }
             }
+            .frame(minHeight: 52)
+            .disabled(reduceMotion)
+            .accessibilityHint("Changes how the front cover moves")
+            .accessibilityValue(reduceMotion ? "Still. Reduce Motion is on" : (modes.contains(stored) ? stored : .keyArt).label)
+            .accessibilityIdentifier("coverMotion")
+            #if INTERNAL
+            // Closed only (Iris, #467): the cover is the closed device's front.
+            if FrontCoverPreview.available && FrontCoverPreview.shows(pose: duo.pose) {
+                Button("Show the front cover") { FrontCoverPreview.shared.open = true }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("showFrontCover")
+            }
+            #endif
+        } header: {
+            Text("Front cover")
+        } footer: {
+            Text("When the Duo is closed, the Library opens on a cover of your latest updates. Key-art motion pauses in Low Power Mode. Reduce Motion keeps the cover still.")
         }
     }
 }

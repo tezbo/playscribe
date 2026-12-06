@@ -10,6 +10,9 @@ struct GamePageColumn: View {
     @Environment(\.duo) private var duo
     @State private var position = ScrollPosition(idType: String.self)
     @State private var liveOffset: CGFloat = 0
+    /// polish-pose-change-scroll-anchor: where each update row's top sits, so the place is saved as a row and the distance into it.
+    @State private var marks = ReadingPlace.Marks()
+    @State private var insetTop: CGFloat = 0
     #if INTERNAL
     /// QA (#596, Terry's blank "View game" page): the scroll view's content and visible heights, for the page marker.
     @State private var qaGeometry: [CGFloat] = [0, 0]
@@ -19,6 +22,8 @@ struct GamePageColumn: View {
     /// Where the zero-height anchor above the Section sits in the scroll view; the header compares itself with it.
     @State private var anchorY: CGFloat = 0
     var gameID: String
+    /// bug-076: the title starts 20 pt under the art in Closed, scaled with text size (it was a fixed 4 pt, tight to the art).
+    @ScaledMetric(relativeTo: .body) private var titleGap: CGFloat = 20
 
     /// Spec: "reading width capped at 600 pt" on the open display; Closed is narrower than that anyway.
     static let readingWidth: CGFloat = 600
@@ -33,6 +38,7 @@ struct GamePageColumn: View {
                     titleBlock
                 }
                 .padding(.horizontal, 20)
+                .padding(.top, duo.pose == .closed ? titleGap : 0)
                 .padding(.bottom, 8)
                 .frame(maxWidth: Self.readingWidth + 40, alignment: .leading)
                 .frame(maxWidth: .infinity)
@@ -48,21 +54,12 @@ struct GamePageColumn: View {
                     PinnedSectionHeader(gameID: gameID, ink: PlayscribeRole.bg, maxWidth: Self.readingWidth, anchorY: anchorY, pinned: $barPinned)
                 }
             }
-            .padding(.bottom, 24)
+            EdgeFadeClearance()
         }
-        // The list fades out over its last 24 pt where the scroll view ends above the floating tab bar, instead of cutting a row
-        // at full brightness (Quinn, #526 at feaff25, Open portrait). The page ends 24 pt lower, so its last row rests clear.
-        // An overlay in the page's ink, not a mask, so nothing that extends past the scroll view's frame is clipped.
-        // The scroll view draws its rows on into the bottom safe area, below its own frame, so the fade alone left a dim band with
-        // the rows bright again under it (Quinn, Closed AX5 at 722c752, Open landscape at 7cb8b33). Solid ink hangs below the
-        // fade, outside the frame, to the screen edge; views laid out after the page (rail, tab bar, pill) still draw over it.
-        .overlay(alignment: .bottom) {
-            LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
-                .frame(height: 24)
-                .overlay(alignment: .bottom) { PlayscribeRole.bg.frame(height: 120).offset(y: 120) }
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-        }
+        .environment(\.readingMarks, marks)
+        // The list fades out at the page's bottom edge instead of cutting a row at full brightness where the scroll view ends above
+        // the floating tab bar (Quinn, #526 at feaff25, Open portrait); the page ends one fade lower, so its last row rests clear.
+        .fadesAtBottomEdge()
         .clearsMessages()
         .scrollIndicators(.hidden)
         .scrollPosition($position)
@@ -90,15 +87,17 @@ struct GamePageColumn: View {
             }
         }
         #endif
-        .onScrollPhaseChange { _, phase in
-            if phase == .idle { model.nav.anchors[anchorKey(section)] = String(Int(liveOffset)) }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
+        .onScrollPhaseChange { old, phase in
+            // The list's place is saved only when the reader scrolled: a restore's own scroll may settle before its row is built.
+            if phase == .idle { saveListPlace(section, readerScrolled: old == .interacting || old == .decelerating) }
         }
         .onAppear { restore(section) }
         .onChange(of: duo.pose) { restore(model.section(gameID)) }
         // Card C: switching a section keeps the bar where it is. A section seen before comes back at its own scroll; a new one
         // starts at its top, under the pinned bar, or where it is if the bar has not reached the top.
         .onChange(of: section) { old, new in
-            model.nav.anchors[anchorKey(old)] = String(Int(liveOffset))
+            saveListPlace(old, readerScrolled: true)
             if !restore(new), barPinned { position.scrollTo(id: "sectionTop", anchor: .top) }
         }
         .background(PlayscribeRole.bg)
@@ -112,7 +111,7 @@ struct GamePageColumn: View {
                 // A browsed game (Upcoming, PS Plus) gets its add control with the title.
                 if let g = model.game(gameID), model.entry(gameID) == nil {
                     Button("Add to library") { model.addGame(g, status: .watching) }
-                        .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeColor.onAccent).hitTarget()
+                        .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction).hitTarget()
                         .accessibilityIdentifier("addToLibrary")
                         .padding(.top, 5).padding(.bottom, -5)
                 }
@@ -132,8 +131,27 @@ struct GamePageColumn: View {
 
     private func anchorKey(_ s: Chapter) -> String { "column-\(gameID)-\(s.rawValue)" }
 
-    /// Scrolls to the saved offset for a section, after layout. False when there is none.
+    /// The reading place of a section: the update list keeps a row and the distance into it, shared with Book and Tabletop (the Contents
+    /// list); every other section keeps its pixel offset.
+    private func saveListPlace(_ s: Chapter, readerScrolled: Bool) {
+        model.nav.anchors[anchorKey(s)] = String(Int(liveOffset))
+        guard s == .updates, readerScrolled else { return }
+        model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
+    }
+
+    /// Scrolls to the saved place for a section, after layout. False when there is none.
     @discardableResult private func restore(_ s: Chapter) -> Bool {
+        if s == .updates, let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) {
+            Task { @MainActor in
+                // The row first (it may not be built yet in a lazy list), then the distance into it once it is at the top.
+                position.scrollTo(id: place.id, anchor: .top)
+                try? await Task.sleep(for: .milliseconds(250))
+                // Corrected by where the row actually sits now (a pinned bar or inset moves "top"), not by an assumed zero.
+                let now = marks.tops[place.id] ?? 0
+                position.scrollTo(y: liveOffset + now - (insetTop + 1) + CGFloat(place.within))
+            }
+            return true
+        }
         guard let y = model.nav.anchors[anchorKey(s)].flatMap(Double.init), y > 0 else { return false }
         Task { @MainActor in position.scrollTo(y: y) }
         return true

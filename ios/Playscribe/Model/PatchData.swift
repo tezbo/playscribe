@@ -229,6 +229,10 @@ struct Release: Codable, Hashable, Identifiable {
     var launch: Bool?
     /// The label the app shows on a PS4 patch; nil otherwise. Never a version number.
     var ps4Label: String? { ps4 == true ? "PS4 update" : nil }
+    /// A PS4 patch on a PS5 row (the game plays it through backward compatibility): its PS5 line says so in these words, where
+    /// any other reported row says "Reported on PS5" (Ezra, 27 Nov).
+    static let ps4PlaysOnPS5 = "PS4 update, plays on PS5"
+    var isPS4PlayingOnPS5: Bool { ps4 == true && ps5State == .reported }
 
     // JSON keys follow docs/api.md (camelCase "Id").
     enum CodingKeys: String, CodingKey {
@@ -329,6 +333,15 @@ extension NoteItem {
 extension Release {
     /// Key changes fit for a PS5 page: PC-only lines removed.
     var ps5KeyChanges: [String] { (keyChanges ?? []).filter { !PCOnly.matches($0) } }
+
+    /// bug-097 (Iris): What's new without the line the headline already shows, matched on cleaned text. The groups stay whole.
+    func whatsNew(ps5Page: Bool) -> [String] {
+        let keys = ps5Page ? ps5KeyChanges : (keyChanges ?? [])
+        guard let h = ps5Page ? ps5Headline : headline else { return keys }
+        let norm = { (t: String) in LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased() }
+        let head = norm(h)
+        return keys.filter { norm($0) != head }
+    }
 
     /// The headline for a PS5 page; a PC-only headline gives way to the top PS5 key change.
     var ps5Headline: String? {

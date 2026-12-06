@@ -29,4 +29,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # A registry change must seed into the live Feed state, as Poll does first (Feed runs 46516057479 and after failed
+      # there on a duplicate IGDB id). Pull requests only: main's own state is what the next Feed run checks.
+      - name: Seed the live Feed state with this registry
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 --no-tags origin feed
+          mkdir -p "$RUNNER_TEMP/feed"
+          git show FETCH_HEAD:state/playscribe.db.gz | gunzip > "$RUNNER_TEMP/feed/playscribe.db"
+          git -C .. archive FETCH_HEAD v1/info | tar -x -C "$RUNNER_TEMP/feed"
+          npx tsx scripts/seed-check.ts "$RUNNER_TEMP/feed/playscribe.db" "$RUNNER_TEMP/feed"
 

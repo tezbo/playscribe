@@ -59,7 +59,7 @@ extension AppModel {
     /// The release the Reader shows: the focused one, else the newest On PS5 release.
     func readerRelease(_ gameID: String) -> Release? {
         // QA "no-notes" hides the whole history, so the stage agrees with the lower half (it showed a real release headline over "No updates yet").
-        if qaNoReleases { return nil }
+        if qaNoReleases || isMissingSelection(gameID) { return nil }
         if let id = focusReleaseID, let r = release(gameID, id) { return r }
         // J-1: the release picked in the list, as on every other Page.
         return selectedRelease(gameID) ?? releases(gameID).first
@@ -76,7 +76,7 @@ extension AppModel {
         let title = name.isEmpty ? (headline?.isEmpty == false ? headline! : "Update") : name
         let subtitle = headline.flatMap { $0.isEmpty || $0 == title ? nil : $0 }
         var out = [ReaderSection(id: "overview", title: title, subtitle: subtitle, body: qaLongText ? Self.qaLongBody : (r.summary ?? ""))]
-        for (i, k) in (r.keyChanges ?? []).enumerated() {
+        for (i, k) in r.whatsNew(ps5Page: r.isPS5Listed).enumerated() {
             let parts = k.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
             let parsed = ReaderTitle.parse(k)
             if parsed.group == nil, parts.count == 2 {
@@ -225,6 +225,13 @@ struct TabletopReaderStage: View {
                 // hit area (Tabletop, d194c511). The 1 x 1 release title below passes for the same reason.
                 .accessibilityAddTraits(.isStaticText)
                 .accessibilityIdentifier("ps5Status")
+                // Read with the status above (status.spoken), so hidden here. Capped at AX3 like the status line.
+                if let n = status.note {
+                    Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary.opacity(0.92))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                        .accessibilityHidden(true)
+                }
             }
             // The release name for VoiceOver (and J-4). On the overview the title is the name itself, so this element is
             // the heading and the drawn title is not read twice.

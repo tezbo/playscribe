@@ -28,6 +28,71 @@ test('a headline announcing a not-yet-shipped update is not a release (Palworld 
   assert.ok(!isAnnouncementTitle('10.2.2a Backend Bugfix Patch'))
 })
 
+// core-stale-43: Capcom posts one Resident Evil 4 DLC headline to every Resident Evil game's Steam feed. It promises an update and dates
+// none, so it was the newest "PS5 update" of Resident Evil 2 and Village.
+test('a headline that only promises an update ("A free update is also coming!") is an announcement', () => {
+  for (const t of ['The RE4 DLC "Separate Ways" launches 9/21! A free update is also coming!', 'A new update is on the way!', 'First patch + content update on the way!'])
+    assert.ok(isAnnouncementTitle(t), t)
+  for (const t of ['Coming Home Update 1.2', 'The update that was coming is now live: Patch 1.3'])
+    assert.ok(!isAnnouncementTitle(t), t)
+})
+
+// core-stale-43: teasers that date or announce an update and say nothing is out yet. Measured over all 49,972 stored releases: 64 flip, all teasers.
+test('a teaser headline ("Announcing - ... December Update", "Update Releases November 24th", "Update Release Date Announcement") is an announcement', () => {
+  for (const t of [
+    "Announcing - Phasmophobia's December Update",
+    "Announcing - Phasmophobia's Resonance Update Releases November 24th, 2026",
+    'Announcing: Future Winter Update',
+    'Incursions Update Release Date Announcement',
+    'The Old Peace Update Launches December 10',
+    'Announcing Grim Protocols - Free Update Releasing 3 December',
+  ])
+    assert.ok(isAnnouncementTitle(t), t)
+  for (const t of [
+    'December Update is now available',
+    'FragPunk November 5th Update Announcement',
+    'Strinova November 19, 2026, Update Announcement',
+    "Leena's final major update is here! Release date announced!",
+    'Announcing - Update 1.4 is out now',
+    'Announcing the Manta Update Open Beta',
+  ])
+    assert.ok(!isAnnouncementTitle(t), t)
+})
+
+// core-stale-43: Psychonauts 2's newest "PS5 updates" were a sale post tagged patch notes and "Latest Update Released for Windows".
+// Measured over all 49,972 stored releases: 9 sale headlines and 4 Windows or Mac titles flip, all correctly.
+test('a sale headline naming no update is news; an update "for Windows" or "for MacOS" is PC-only', () => {
+  for (const t of ['Double Fine PsychOdyssey DLC and the best sale yet!', 'Maid of Sker Sale!', 'The Shapeshifting Detective is on sale!'])
+    assert.ok(isNewsOnlyTitle(t, { patchnotesTag: true }), t)
+  for (const t of ['Autumn sales & Compatibility issues resolved', 'Realms Deep 2021 Sale is live! Buff demo has been updated!', 'New languages and sales!', 'Patch 1.2 and a weekend sale'])
+    assert.ok(!isNewsOnlyTitle(t, { patchnotesTag: true }), t)
+  for (const t of ['Latest Update Released for Windows', 'Patch for MacOS', 'The Riftbreaker Hotfix for Windows Update KB5086672, April 2nd, 2026.'])
+    assert.ok(pcTitledPost(t), t)
+  for (const t of ['Update for Windows and PS5', 'Patch 1.3 for Windows, Mac and consoles', 'Neon Patch: Custom content fix and neon works on Mac!'])
+    assert.ok(!pcTitledPost(t), t)
+})
+
+// data-pc-only-titles-as-ps5: 96 live PS5 rows came from posts titled only about a computer platform. Real titles from the feed.
+test('a title about a computer platform and nothing else is PC-only; a full patch that also names the Deck keeps its PS5 row', () => {
+  for (const t of [
+    'Steam Deck Verified', 'Mac Hotfix Live!', 'PC/Mac Hotfix Live', '[MacOS only] 6/18 Hotfix', '[Windows only] 9/28 (Sun) Hotfix',
+    'Linux Stability Update', 'Fix for macOS 11 and 12', 'Steam Deck / Linux hotfix', 'Fixed Steamdeck & Linux versions!',
+    'Community Patch is now available for Steam and Steam Deck!', 'Kona Halloween Update is Out Now (Windows & Linux)!',
+    'Achievements are now available for macOS and Linux players', 'Minimum Requirements Update (Windows 10 Users)',
+    "Assassin's Creed Mirage: Steam Deck Compatibility Update", 'Steam Deck™ Update',
+  ])
+    assert.ok(pcTitledPost(t), t)
+  for (const t of [
+    'Patch Notes – Ray Tracing, DLSS, UI Fixes and Steam Deck Improvements', 'Save crash fix + change default launch option for Steamdeck',
+    'Major Gameplay, Performance & Steam Deck Update', 'BIGGEST UPDATE YET - Steam Deck 60 FPS, Performance Improvements & More',
+    'Steam Deck Support and Japanese Localization', 'We\u2019re now Steam Deck Verified alongside our bug-blasting patch',
+    'EVERSPACE 2 Steam Deck Verification | Final Cross Platform Technical Update', 'Compatibility update for Steam Deck and other OSes',
+    'Hozy: Hideaways is now available on Mac \u2728 Plus a Small Update!', 'Hexologic Linux Update - Infinite Mode Added!',
+    'Steam Deck Ready with a Game-Changing Patch!', 'Update 1.6.5', 'Hotfix now live on Steam', 'Patch for Windows and PS5',
+  ])
+    assert.ok(!pcTitledPost(t), t)
+})
+
 // bug-059: No Man's Sky names its 2018 updates "NEXT Update 1.52". A version number after "next update" makes it a release, not "the next update".
 test('"NEXT Update 1.52" is a release, not an announcement of the next update (No Man\'s Sky 2018)', () => {
   for (const t of ['NEXT Update 1.52', 'NEXT Update 1.53 Patch Notes', 'No Man\'s Sky NEXT Update 1.57', 'NEXT patch v1.54'])
@@ -40,6 +105,8 @@ test('"NEXT Update 1.52" is a release, not an announcement of the next update (N
 test('a post listing platform builds without PlayStation, or rolling out to other platforms later, is PC-scoped', () => {
   assert.ok(pcScopedPost('Hotfix\nWindows: v1.0.6.2132\nMac: v1.0.6.776\n- Fixed a crash'))
   assert.ok(pcScopedPost('We added a new option on PC and are rolling it out soon to other platforms.'))
+  // Dave the Diver writes "Window: v1.0.6.2021 / Mac: v1.0.6.681" (data-pc-only-titles-as-ps5; the only such post in 10,334 top-300 Steam posts).
+  assert.ok(pcScopedPost('[p][b]\u25c8 Update version:[/b][/p][list][*][p]Window: v1.0.6.2021[/p][/*][*][p]Mac: v1.0.6.681[/p][/*][/list][p][b]\u25c8 Update Content:[/b][/p]'))
   assert.ok(!pcScopedPost('Windows: v1.0.6.2132\nMac: v1.0.6.776\nPS5: 1.0.6'))
   assert.ok(!pcScopedPost('Fixed a crash on startup.'))
 })
@@ -179,6 +246,20 @@ test('backfill repairs rows the old rules made from the same post, and leaves ot
   const fixed = ps5Of(db, 'dawnwalker@1.3')!
   assert.deepEqual([fixed.status, fixed.verification], ['announced', 'official'])
   assert.equal(ps5Of(db, 'dawnwalker@10.3.0'), undefined)
+})
+
+// data-pc-only-titles-as-ps5: AC Mirage's "Steam Deck Compatibility Update" said "coming tomorrow, October 29", so its old PS5 row was
+// dated the next day. The backfill must still see that row as the post's own claim and drop it.
+test('backfill drops a PS5 row a PC-only post made at a time it stated for a later day', async () => {
+  const { db, deps } = await setup([{ gid: '1', title: 'Steam Deck Compatibility Update', date: ago(10), contents: 'A small update coming tomorrow will allow Steam Deck compatibility.', tags: ['patchnotes'] }])
+  const id = (db.prepare("SELECT release_id FROM seen_posts WHERE post_id = '1'").get() as { release_id: string }).release_id
+  const pc = store.getRelease(db, id)!.platforms.find((p) => p.platform === 'pc')!.liveAt!
+  // The old rules: live on PS5 the next day, as the post stated.
+  const nextDay = new Date(Date.parse(pc.value) + 86400e3).toISOString()
+  store.upsertPlatform(db, id, 'ps5', { status: 'live', verification: 'assumed', liveAt: store.field(nextDay, 'assumed', pc.sourceId) })
+  assert.ok(ps5Of(db, id))
+  await runIngest(deps, { force: true, until: new Date(Date.now() - 90 * 86400e3).toISOString() })
+  assert.equal(ps5Of(db, id), undefined)
 })
 
 test('backfill drops the mislabelled release the same post made before (10.2 -> 10.2.2a)', async () => {

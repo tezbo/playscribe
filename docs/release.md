@@ -6,6 +6,9 @@ Nothing ships to TestFlight by itself. Merging to main never uploads a build; on
    recommendations, and asks Terry whether anything else should go in. Every `## x.y.z` section ends with this
    standing line (Terry, 2026-11-06, while TestFlight feedback becomes public issues): "Feedback you send through
    TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details."
+   What to Test is written for any tester, in a neutral voice: it says what to do and what to see, and never names
+   or speaks to a particular person or team member (no "what you found", no playtester or teammate names). Terry,
+   2026-11-30, before adding more testers.
 2. **Three sign-offs** on that exact commit, each naming its SHA:
    - **Backend and data** (QA thread): the feed, alerts and links for the release's games are right.
    - **Front end** (QA thread): docs/ux-acceptance.md passes in every pose, driven by taps, not stills alone: every
@@ -39,6 +42,12 @@ Nothing ships to TestFlight by itself. Merging to main never uploads a build; on
 app and install it again; use Settings, Reset to first run only on a developer build.
 
 Versions: patch (0.2.1) for fixes only, minor (0.3.0) for features, 1.0.0 for the App Store launch.
+
+## Sprint-end beta
+Terry said "Yes to all" on 3 Dec 2026 (`cmsg_0158fPo4KUquo5U1yUvNer8v987pPye83t57DUarMifX4L`): a TestFlight beta is cut automatically at each sprint end, with no new "go". Pass that message id as `approval` for betas only. Conditions: main is green; the release gate passes on the exact SHA (top-300 coverage not below the last beta, full intro tour in all six poses at standard and AX5, Quinn and Nadia signs); the CHANGELOG What to Test section has landed; scope was frozen at sprint start. Nadia and Quinn run `release.yml` (dry run, then real) at sprint end. Sprint 1 ends 5 Dec 20:10Z. Public versions still need Terry's own "go X.Y.Z".
+
+## Sprint-close cost record
+At every sprint's close the process thread adds one record to the cost dashboard's Sprint history (Claude cost and tokens by agent and model, Limrun credits, Actions minutes, cards done, estimated against actual hours, PRs merged, bugs fixed, coverage change). Nadia links it in the sprint review. The steps are in the shared folder at `process/sprint-close-cost-record.md`.
 
 ## Bundle IDs and the Home Screen widget
 

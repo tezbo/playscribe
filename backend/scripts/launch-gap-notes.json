@@ -1,0 +1,54 @@
+{
+  "$comment": "bug-101: why a top-300 game more than 14 days past its PS5 launch has no update in the feed. One entry per game: igdbId, name, reason (what was checked), next (who does what), checked (YYYY-MM-DD, rechecked every 30 days). scripts/launch-gaps.ts reads it.",
+  "games": [
+    {
+      "igdbId": 52189,
+      "name": "Grand Theft Auto VI",
+      "reason": "No Steam release and no readable official source yet.",
+      "next": "Theo: add a registry entry with a sourceGap so the app shows the untracked line; recheck when a PC version or a readable official page exists.",
+      "checked": "2026-12-05"
+    },
+    {
+      "igdbId": 405454,
+      "name": "Final Fantasy Resonance",
+      "reason": "Followed on Steam (app 3259780). It has 3 official posts (pre-purchase, demo, launch on 22 Oct) and no patch since launch.",
+      "next": "Theo: read Square Enix's own news page for it after a terms and robots check; until then the Steam follow catches a patch posted there.",
+      "checked": "2026-12-05"
+    },
+    {
+      "igdbId": 415005,
+      "name": "The Witcher 3: Wild Hunt Remastered",
+      "reason": "The feed holds this game as witcher-3 (the original), so the remaster's index id has no feed file.",
+      "next": "Priya: map the remaster to its own id in data-top300-index-fixes.",
+      "checked": "2026-12-05"
+    },
+    {
+      "igdbId": 404716,
+      "name": "The Wolf Among Us Remastered",
+      "reason": "Followed on Steam (app 3884860). It has 9 official posts, all trailers, the demo and the 29 Oct launch, and no patch since launch.",
+      "next": "Theo: check the publisher's news page after a terms and robots check; the Steam follow catches a patch posted there.",
+      "checked": "2026-12-05"
+    },
+    {
+      "igdbId": 2933,
+      "name": "Kingdom Hearts III",
+      "reason": "The index gives a PS5 date of 8 Oct 2026, but this is a 2019 game. Steam (app 2552450) has no patch posts, only the 2024 PC launch and a sale.",
+      "next": "Priya: fix the date in data-top300-index-fixes; then it leaves this list or needs its own reason.",
+      "checked": "2026-12-05"
+    },
+    {
+      "igdbId": 426714,
+      "name": "Resonance of Fate Enhanced Remaster",
+      "reason": "Followed on Steam (app 4996080), which has no posts at all since its 30 Oct launch.",
+      "next": "Theo: find the publisher's patch page and check its terms.",
+      "checked": "2026-12-05"
+    },
+    {
+      "igdbId": 347637,
+      "name": "End of Abyss",
+      "reason": "No Steam link and no registry source.",
+      "next": "Theo: find the publisher's patch page and check its terms.",
+      "checked": "2026-12-05"
+    }
+  ]
+}

@@ -67,6 +67,19 @@ export interface Release {
   platforms: PlatformRelease[]
   /** Catch-up summary derived from the notes (src/digest.ts). */
   digest: Digest
+  /** A line quoted from the update's own official notes, or the post title's subtitle: the app's second line. Absent when nothing fits, never a filler. */
+  headline?: string
+  /** Up to 3 lines quoted from the official notes (src/digest.ts headlinesOf). */
+  keyChanges?: string[]
+  /** summary-plus-link (src/summaries.ts). Named notesSummary because the app's own Release.summary is an editorial String?: present only on a release with no notes of its own that has a short summary in our words. The app shows it as "Summary" with a link row; absent everywhere else, and old apps ignore it. */
+  notesKind?: 'summary'
+  notesSummary?: { text: string; writtenAt: string }
+  /** With notesKind summary: the publisher's page with the full notes (https; its host is in the app's brand map). */
+  fullNotesUrl?: string
+  /** Creator or modder group titles folded into the last group; the log of what moved. */
+  foldedGroups?: string[]
+  /** Titles of same-titled groups that sat back to back and were merged into one. */
+  mergedGroups?: string[]
   revision: number
   updatedAt: string
 }

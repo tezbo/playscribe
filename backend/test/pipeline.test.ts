@@ -8,7 +8,7 @@ import type { Apns } from '../src/push/apns.ts'
 import * as store from '../src/store.ts'
 import { getRelease, newsOf, promoteAnnounced } from '../src/store.ts'
 import { clearRobotsCache } from '../src/http.ts'
-import { hotGameIds } from '../src/hot.ts'
+import { hotGameIds, HOT_MAX } from '../src/hot.ts'
 import { fakeFetch, pressArticle, pressIndexPage, rss, steamNews } from './helpers.ts'
 
 const recent = (h: number) => new Date(Date.now() - h * 3600_000).toISOString()
@@ -75,6 +75,21 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.2', { maxAgeHours: 72 })).sent, 1)
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.2', { maxAgeHours: 72 })).skipped, 'alreadyPushed')
   assert.equal(sent.length, 1)
+  // s-notes-build-seen-alert: the payload says whether notes are still to come, so the app can pair it with notes-arrived.
+  const p0 = sent[0] as { aps: { alert: { body: string } }; notesPending?: boolean }
+  const hasNotes = getRelease(db, 'dawnwalker@1.2')!.notes.some((s) => s.items.length > 0)
+  assert.equal(p0.notesPending, hasNotes ? undefined : true)
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = 'dawnwalker@1.1.1'").run()
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run(t)
+  assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
+  const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
+  assert.deepEqual([bare.aps.alert.body, bare.notesPending], [`${getRelease(db, 'dawnwalker@1.1.1')!.displayName} is out on PS5. No patch notes yet.`, true])
+  // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
+  db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
+  await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
+  const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
+  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes yet.'), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -241,7 +256,7 @@ test('roadmap 11: the hot set is the games with a patch in the last 14 days plus
   const hot = hotGameIds(db, new Date(), ['yotei'])
   assert.ok(hot.has('yotei') && hot.has('dawnwalker'))
   assert.ok(hotGameIds(db, new Date(Date.now() + 40 * 86400e3), []).size === 0)
-  assert.equal(hotGameIds(db, new Date(), ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm']).size, 12)
+  assert.equal(hotGameIds(db, new Date(), Array.from({ length: HOT_MAX + 1 }, (_, i) => `p${i}`)).size, HOT_MAX)
   // 30 minutes later a hot game's sources are due again; a cold game's and the shared press sources are not.
   db.prepare("UPDATE source_state SET last_fetched_at = ?").run(new Date(Date.now() - 30 * 60_000).toISOString())
   const r = await runIngest(deps, { hot: true })
@@ -441,6 +456,23 @@ test('a press-only duplicate stored before this rule is folded into the real rel
   assert.equal(store.mergeSilentDuplicates(db), 0)
 })
 
+// Cyberpunk 2.5 (bug-100 follow-up): the studio's post made Update 2.5 with its notes; Push Square reported the PS5 build 02.500.200 a week
+// later as a date-named "PS5 update" with no notes, which then led the page and the coverage measure. Same console build = same patch.
+test('a press-only row with the same PS5 build as an earlier release (up to 21 days before) folds into it; a different build does not', () => {
+  const db = openDb(':memory:')
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO games (id, name, igdb_id, created_at) VALUES ('cyberpunk-2077', 'Cyberpunk 2077', 1877, ?)").run(t)
+  const ins = (id: string, key: string, kind: string, at: string, build: string | null) => {
+    db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES (?, 'cyberpunk-2077', ?, ?, ?, 'inferred', ?, '[]', '["x"]', ?, ?, ?)`).run(id, key, key, kind, at, id, t, t)
+    db.prepare(`INSERT INTO platform_releases (release_id, platform, status, version, size_bytes, live_at, bundles, verification, updated_at) VALUES (?, 'ps5', 'live', ?, NULL, NULL, '[]', 'reported', ?)`).run(id, build ? JSON.stringify({ value: build, verification: 'reported', sourceId: 'ps5-builds', checkedAt: t }) : null, t)
+  }
+  ins('cyberpunk-2077@2.5', '2.5', 'major', '2026-10-20T10:00:00.000Z', '02.500.200')
+  ins('cyberpunk-2077@major-2026-10-27', 'major-2026-10-27', 'silent', '2026-10-27T17:15:00.000Z', '02.500.200')
+  ins('cyberpunk-2077@major-2026-12-01', 'major-2026-12-01', 'silent', '2026-12-01T10:00:00.000Z', '02.600.000')
+  assert.equal(store.mergeSilentDuplicates(db), 1)
+  assert.deepEqual((db.prepare("SELECT id FROM releases ORDER BY id").all() as { id: string }[]).map((r) => r.id), ['cyberpunk-2077@2.5', 'cyberpunk-2077@major-2026-12-01'])
+})
+
 test('"Patch 10.2" and "Patch 10.2.0" months apart are different patches; "2.0" is not "2"', async () => {
   const { versionIdentity, equivalentRelease } = store
   assert.equal(versionIdentity('1.4.0'), versionIdentity('1.4'))
@@ -455,12 +487,29 @@ test('"Patch 10.2" and "Patch 10.2.0" months apart are different patches; "2.0" 
   assert.equal(equivalentRelease(db, 'dawnwalker', '10.2', '2026-09-16T15:06:00.000Z')?.id, 'dawnwalker@10.2.0')
 })
 
+test('core-pc-only-13: a version number reused over a year later is a new patch, and its hotfixes join it (Hades II "Patch 2")', async () => {
+  const db = openDb(':memory:')
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null })
+  const t = new Date().toISOString()
+  db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES ('dawnwalker@2', 'dawnwalker', '2', 'Patch 2', 'patch', 'studio', '2024-06-04T18:32:02.000Z', '[]', '[]', 'x', ?, ?)`).run(t, t)
+  const key = (at: string) => store.recycledVersionKey(db, 'dawnwalker', '2', at, 365)
+  assert.equal(key('2024-06-20T10:00:00.000Z'), '2', 'a hotfix weeks later is the same patch')
+  assert.equal(key('2026-04-14T16:07:13.000Z'), '2-2026-04-14', 'two years later is a new patch, dated')
+  assert.equal(key('2026-04-14T16:07:13.000Z'), '2-2026-04-14')
+  db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES ('dawnwalker@2-2026-04-14', 'dawnwalker', '2-2026-04-14', 'Patch 2', 'patch', 'studio', '2026-04-14T16:07:13.000Z', '[]', '[]', 'x', ?, ?)`).run(t, t)
+  assert.equal(key('2026-07-28T10:00:00.000Z'), '2-2026-04-14', 'its hotfix months later joins the new patch, not the 2024 one')
+  assert.equal(store.recycledVersionKey(db, 'dawnwalker', '3', '2026-07-28T10:00:00.000Z', 365), '3', 'an unused number is unchanged')
+})
+
 test('richer alerts (r050): counts in the title, headline body, counts fallback', () => {
   const d = { new: 3, fixed: 12, balance: 0, other: 1, ps5: 2 }
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { ...d, topNew: ['New skill tree'] }), { title: 'Dawnwalker: 3 new, 12 fixed, 2 PS5-only', body: 'Update 1.1: New skill tree' })
   assert.equal(alertCopy('Dawnwalker', 'Update 1.1', d).body, '3 new, 12 fixed, 2 PS5-only.')
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 1, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker: 1 new', body: '1 new.' })
   assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 0, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker', body: 'A new update is out' })
+  // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
+  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.3', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false), { title: 'Dawnwalker', body: 'Update 1.3 is out on PS5. No patch notes yet.' })
+  assert.equal(alertCopy('Dawnwalker', ' ', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false).body, 'A new update is out on PS5. No patch notes yet.')
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {
@@ -699,4 +748,182 @@ test('a game last filled under older IGDB rules is asked again once, then left a
   db.prepare('UPDATE games SET igdb_rev = 0').run()
   await seedGames({ db, fetchFn: fakeFetch({}), igdb })
   assert.equal(calls, first * 2, 'a row from before the rule change is refreshed')
+})
+
+// core-stale-43: Phasmophobia's "Announcing - Phasmophobia's December Update" (1 Dec 2026) teased an update launching 8 Dec and was
+// stored as a live PS5 release. A teaser headline is news; a same-day post that says the update is available is still the release.
+test('a teaser headline ("Announcing - ... December Update", launching later) is not a release; a same-day "now available" post is', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([
+      { gid: '71', title: "Announcing - Dawnwalker's December Update", date: recent(6), contents: 'Our final update of the year will launch December 8th on PC and PS5 and bring a new region and a winter event.' },
+      { gid: '72', title: 'December Update is now available', date: recent(4), contents: 'The December Update is now available on PC and PS5.[h2]Changes[/h2][list][*]Added the winter event[*]Fixed a crash[/list]', tags: ['patchnotes'] },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const releaseOf = (gid: string) => (db.prepare("SELECT release_id FROM seen_posts WHERE post_id = ?").get(gid) as { release_id: string | null } | undefined)?.release_id ?? null
+  assert.equal(releaseOf('71'), null, 'the teaser makes no release')
+  const live = getRelease(db, releaseOf('72')!)!
+  assert.equal(live.platforms.find((p) => p.platform === 'ps5')!.status, 'live')
+})
+
+// core-stale-43: Psychonauts 2 showed a sale post and a Windows-only update as its newest PS5 updates.
+test('a sale post tagged patch notes makes no release; an update "Released for Windows" gets no PS5 row', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([
+      { gid: '81', title: 'Latest Update Released for Windows', date: recent(8), contents: 'New features for Windows:[list][*]Added Simplified Chinese[*]Fixed a crash[/list]', tags: ['patchnotes'] },
+      { gid: '82', title: 'Dawnwalker artbook DLC and the best sale yet!', date: recent(4), contents: "We've placed it on sale plenty of times. That day is today.", tags: ['patchnotes'] },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const releaseOf = (gid: string) => (db.prepare('SELECT release_id FROM seen_posts WHERE post_id = ?').get(gid) as { release_id: string | null } | undefined)?.release_id ?? null
+  assert.equal(releaseOf('82'), null, 'the sale post makes no release')
+  const win = getRelease(db, releaseOf('81')!)!
+  assert.equal(win.platforms.find((p) => p.platform === 'pc')!.status, 'live')
+  assert.equal(win.platforms.find((p) => p.platform === 'ps5'), undefined)
+})
+
+// Where Winds Meet, 13 Nov 2026: "BABE WAKE UP it's the wwm anniversay update", an image-only post the day after Update 2.4's notes,
+// made an empty release that hid 2.4 (102 items) as the game's newest PS5 update. The second case is an image-only "Out Now!"
+// a day after its own patch notes, on another day than them.
+const STEAM_DW = 'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260'
+const notesBody = '[h2]Fixes[/h2][list][*]Fixed a crash[*]Fixed a softlock[/list]'
+const releasesOf = (db: ReturnType<typeof openDb>) => (db.prepare(`SELECT id FROM releases WHERE game_id = 'dawnwalker' ORDER BY id`).all() as { id: string }[]).map((r) => r.id)
+
+test('an empty post with no version joins the release its source gave notes for in the 3 days before', async () => {
+  const db = openDb(':memory:')
+  const deps = {
+    db,
+    igdb: null,
+    fetchFn: fakeFetch({
+      [STEAM_DW]: steamNews([
+        { gid: '1', title: 'Update 2.4', date: recent(40), contents: `Update 2.4 is out now.${notesBody}`, tags: ['patchnotes'] },
+        { gid: '2', title: "BABE WAKE UP it's the anniversary update", date: recent(20), contents: '', tags: ['workshop'] },
+        { gid: '3', title: 'Showdown Update - Patch Notes', date: recent(200), contents: notesBody, tags: ['patchnotes'] },
+        { gid: '4', title: 'Showdown Update - Out Now!', date: recent(170), contents: '[img]{STEAM_CLAN_IMAGE}/1/showdown.png[/img]' },
+      ]),
+    }),
+  }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  const ids = releasesOf(db)
+  assert.equal(ids.length, 2, ids.join(', '))
+  assert.ok(ids.includes('dawnwalker@2.4'))
+  const seen = (gid: string) => (db.prepare(`SELECT release_id FROM seen_posts WHERE post_id = ?`).get(gid) as { release_id: string }).release_id
+  assert.equal(seen('2'), 'dawnwalker@2.4')
+  assert.equal(seen('4'), seen('3'))
+  // The joined release keeps its own name, date and notes.
+  const r = getRelease(db, 'dawnwalker@2.4')!
+  assert.equal(r.displayName, 'Update 2.4')
+  assert.equal(r.announcedAt.slice(0, 13), recent(40).slice(0, 13))
+  assert.ok(r.notes.flatMap((s) => s.items).some((i) => i.text === 'Fixed a softlock'))
+})
+
+test('a post with a body, a version, or more than 3 days after the noted release stays its own release', async () => {
+  const db = openDb(':memory:')
+  const deps = {
+    db,
+    igdb: null,
+    fetchFn: fakeFetch({
+      [STEAM_DW]: steamNews([
+        { gid: '1', title: 'Update 2.4', date: recent(120), contents: `Update 2.4 is out now.${notesBody}`, tags: ['patchnotes'] },
+        { gid: '2', title: 'Update 2.5', date: recent(110), contents: '', tags: ['patchnotes'] },
+        { gid: '3', title: 'Halloween update', date: recent(100), contents: 'Pumpkins are back in every town.', tags: ['patchnotes'] },
+        { gid: '4', title: 'Anniversary update', date: recent(20), contents: '' },
+      ]),
+    }),
+  }
+  await seedGames(deps)
+  await runIngest(deps, { force: true, games: ['dawnwalker'] })
+  // 2.4, 2.5 (a version), the Halloween post (a body) and the anniversary post (4 days after 2.4's notes): four releases.
+  assert.equal(releasesOf(db).length, 4, releasesOf(db).join(', '))
+})
+
+test('backfill: the empty release an image post made under the old rules goes, and the post joins the noted release', async () => {
+  const db = openDb(':memory:')
+  const items = [
+    { gid: '1', title: 'Update 2.4', date: recent(40), contents: `Update 2.4 is out now.${notesBody}`, tags: ['patchnotes'] },
+    { gid: '2', title: "BABE WAKE UP it's the anniversary update", date: recent(20), contents: '', tags: ['workshop'] },
+  ]
+  const deps = { db, igdb: null, repairClaims: true, fetchFn: fakeFetch({ [STEAM_DW]: steamNews(items) }) }
+  await seedGames(deps)
+  // What the old rules stored: post 2 as its own empty release with an assumed PS5 row.
+  const old = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: `major-${recent(20).slice(0, 10)}`, displayName: "BABE WAKE UP it's the anniversary update", kind: 'major', kindBasis: 'inferred', announcedAt: recent(20), notes: [], sourceId: 'dawnwalker-steam' })
+  store.upsertPlatform(db, old.id, 'ps5', { status: 'live', verification: 'assumed', liveAt: store.field(recent(20), 'assumed', 'dawnwalker-steam') })
+  store.markSeen(db, 'dawnwalker-steam', '2', old.id)
+  await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
+  assert.deepEqual(releasesOf(db), ['dawnwalker@2.4'])
+  assert.equal((db.prepare(`SELECT COUNT(*) AS n FROM platform_releases WHERE release_id = ?`).get(old.id) as { n: number }).n, 0)
+})
+
+// bug-092: a backfill re-read whose only change is bracketed labels coming back replaces the stored notes, even with fewer items,
+// so words an older parser deleted ("\[BIPOD]" stored as "\") return. Any other difference keeps the fuller notes.
+test('backfill: a re-read that only brings bracketed labels back replaces the stored notes', async () => {
+  const db = openDb(':memory:')
+  const body = '[list][*]\\[BIPOD] FG42 bipod will clip through the player character hand[*]\\[RCON] V2 Client gets laggy after some time[/list]'
+  const deps = { db, igdb: null, repairClaims: true, fetchFn: fakeFetch({ [STEAM_DW]: steamNews([{ gid: '1', title: 'Update 2.4', date: recent(40), contents: body, tags: ['patchnotes'] }]) }) }
+  await seedGames(deps)
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const stored = [{ title: 'Changes', items: [item('\\ FG42 bipod will clip through the player character hand'), item('\\'), item('\\ V2 Client gets laggy after some time')] }]
+  const old = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: '2.4', displayName: 'Update 2.4', kind: 'major', kindBasis: 'studio', announcedAt: recent(40), notes: stored, sourceId: 'dawnwalker-steam' })
+  store.markSeen(db, 'dawnwalker-steam', '1', old.id)
+  await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
+  const notes = JSON.parse((db.prepare('SELECT notes FROM releases WHERE id = ?').get(old.id) as { notes: string }).notes)
+  assert.deepEqual(notes.flatMap((s: { items: { text: string }[] }) => s.items.map((i) => i.text)), ['[BIPOD] FG42 bipod will clip through the player character hand', '[RCON] V2 Client gets laggy after some time'])
+})
+
+test('backfill: a shorter re-read with other words never replaces the stored notes', async () => {
+  const db = openDb(':memory:')
+  const body = '[list][*]\\[BIPOD] FG42 bipod will clip through the player character hand[/list]'
+  const deps = { db, igdb: null, repairClaims: true, fetchFn: fakeFetch({ [STEAM_DW]: steamNews([{ gid: '1', title: 'Update 2.4', date: recent(40), contents: body, tags: ['patchnotes'] }]) }) }
+  await seedGames(deps)
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const stored = [{ title: 'Changes', items: [item('Fixed a door'), item('Fixed a crash'), item('Added a map')] }]
+  const old = store.upsertRelease(db, { gameId: 'dawnwalker', versionKey: '2.4', displayName: 'Update 2.4', kind: 'major', kindBasis: 'studio', announcedAt: recent(40), notes: stored, sourceId: 'dawnwalker-steam' })
+  store.markSeen(db, 'dawnwalker-steam', '1', old.id)
+  store.markSeen(db, 'dawnwalker-steam', '9', old.id)
+  await runIngest(deps, { force: true, games: ['dawnwalker'], until: recent(24 * 30) })
+  const notes = JSON.parse((db.prepare('SELECT notes FROM releases WHERE id = ?').get(old.id) as { notes: string }).notes)
+  assert.equal(notes.flatMap((s: { items: unknown[] }) => s.items).length, 3)
+})
+
+// s-notes-arrived-alert (api.md "Notes arrived push"): a release that alerted with no notes gets one more full alert when they arrive.
+test('notes arrived: one more alert when notes first appear after a no-notes alert; never twice, never after an alert with notes', async () => {
+  const { prepareNotesArrived, preparePs5Push, notesCollapseId, queueNewPs5 } = await import('../src/push/notify.ts')
+  const { db } = await setup()
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO devices (id, key_hash, apns_token, environment, created_at, updated_at, quiet_from, quiet_until, quiet_tz) VALUES ('n', 'hn', ?, 'production', ?, ?, 0, 1439, 'UTC')").run('n'.repeat(64), t, t)
+  db.prepare("INSERT INTO follows (device_id, game_id, notify) VALUES ('n', 'dawnwalker', 'all')").run()
+  const id = 'dawnwalker@1.1.1'
+  const stored = db.prepare('SELECT notes FROM releases WHERE id = ?').get(id) as { notes: string }
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = ?").run(id)
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = ? AND platform = 'ps5'").run(t, id)
+  const first = preparePs5Push(db, id, { maxAgeHours: 72 })
+  assert.equal((first.job!.payload as { notesPending?: boolean }).notesPending, true)
+  // No notes yet: nothing to send, and nothing claimed.
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive')
+  db.prepare('UPDATE releases SET notes = ? WHERE id = ?').run(stored.notes, id)
+  const q = queueNewPs5(db, { maxAgeHours: 72 })
+  const job = q.jobs.find((j) => j.job.releaseId === id && j.outcome.kind === 'notes-arrived')!.job
+  const p = job.payload as { aps: { alert: { title: string; body: string }; sound?: string; 'interruption-level': string }; kind: string; digest?: unknown }
+  const r = getRelease(db, id)!
+  assert.equal(p.aps.alert.title, `${db.prepare("SELECT name FROM games WHERE id = 'dawnwalker'").get()!.name}: patch notes added`)
+  assert.ok(p.aps.alert.body.startsWith(`${r.displayName}`))
+  assert.deepEqual([p.kind, p.digest, p.aps.sound, p.aps['interruption-level']], ['notes-arrived', undefined, 'default', 'active'])
+  assert.equal(job.collapseId, `${id}#notes`)
+  assert.equal(job.targets[0]!.quiet?.from, 0, 'quiet hours travel with the job, so delivery sends it passive inside them')
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'alreadyPushed')
+  assert.equal(queueNewPs5(db, { maxAgeHours: 72 }).jobs.filter((j) => j.job.releaseId === id).length, 0)
+  // A release whose alert carried notes never gets a second one.
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, notes_pending = 0, notes_pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
+  preparePs5Push(db, id, { maxAgeHours: 72 })
+  assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive')
+  // The collapse id keeps its suffix under APNs' 64-byte cap.
+  const long = notesCollapseId('x'.repeat(80))
+  assert.ok(long.endsWith('#notes') && Buffer.byteLength(long) === 64)
 })

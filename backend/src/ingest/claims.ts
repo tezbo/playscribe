@@ -1,9 +1,9 @@
 // What a post does and does not say about PS5 (r050-feed-ps5-claim-fixes, from Quinn's spot-check of 25 rows).
 // Each rule is conservative: when it fires, the feed claims less ("announced", or no PS5 row), never more.
 
-/** A test build is not a release: PTB, public test, test build, beta, preview, playtest. Read from the title only. */
+/** A test build is not a release: PTB, PTS (The Division 2's "Spearfall PTS Patch Notes"), public test, test build, beta, preview, playtest. Read from the title only. */
 export const isTestBuildPost = (title: string) =>
-  /\b(ptb|public\s+test(?:ing)?(?:\s+(?:realm|build|server|branch))?|test\s+(?:build|server|realm|branch)|(?:open\s+|closed\s+)?beta|preview(?:\s+build)?|playtest|experimental\s+branch)\b/i.test(title)
+  /\b(ptb|pts|public\s+test(?:ing)?(?:\s+(?:realm|build|server|branch))?|test\s+(?:build|server|realm|branch)|(?:open\s+|closed\s+)?beta|preview(?:\s+build)?|playtest|experimental\s+branch)\b/i.test(title)
 
 /**
  * A headline announcing an update that has not shipped ("Palworld's next major update, Feybreak, releases on Dec. 23",
@@ -12,7 +12,15 @@ export const isTestBuildPost = (title: string) =>
  */
 export const isAnnouncementTitle = (title: string) =>
   /\b(?:next|upcoming)\s+(?:major\s+|big\s+|free\s+)?(?:update|patch|hotfix|season|expansion)\b(?!\s*v?\d+(?:\.\d+)+)/i.test(title) ||
-  /\b(?:update|patch|hotfix|season|expansion)\b[^|]{0,40}\b(?:is\s+)?(?:coming|arrives?|arriving|releases?|launch(?:es|ing)?|drops?)\s+(?:soon|tomorrow|next\b|this\s+(?:week|month)|(?:on|in)\s+(?:\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d))/i.test(title)
+  /\b(?:update|patch|hotfix|season|expansion)\b[^|]{0,40}\b(?:is\s+)?(?:coming|arrives?|arriving|releases?|launch(?:es|ing)?|drops?)\s+(?:soon|tomorrow|next\b|this\s+(?:week|month)|(?:on|in)\s+(?:\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d))/i.test(title) ||
+  // "... A free update is also coming!": an update that is only promised, with no date (Capcom posts this to every Resident Evil game's feed).
+  /\b(?:update|patch|hotfix)\s+(?:is\s+)?(?:also\s+)?(?:coming|on\s+the\s+way)\s*[!.]*\s*$/i.test(title) ||
+  // A dated teaser with no "on": "Resonance Update Releases November 24th, 2026", "Free Update Releasing 3 December".
+  /\b(?:update|patch|hotfix|expansion)\b[^|]{0,40}\b(?:releases?|releasing|launch(?:es|ing)?|arriv(?:es|ing))\s+(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d|\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))/i.test(title) ||
+  // core-stale-43: a headline that only names the update's date or teases it ("Announcing - Phasmophobia's December Update",
+  // "Incursions Update Release Date Announcement", "Announcing: Future Winter Update") is news, unless it also says something is out.
+  ((/^\W*announcing\s*[-\u2013\u2014:]/i.test(title) || /\b(?:update|patch)\b[^|]{0,30}\brelease\s+date\s+announc/i.test(title)) &&
+    !/\d+\.\d+|\b(?:out\s+now|is\s+out|is\s+here|is\s+live|now\s+live|live\s+now|available|released)\b/i.test(title))
 
 const PLAYSTATION = /\b(ps5|ps4|playstation)\b/i
 
@@ -24,7 +32,7 @@ const PLAYSTATION = /\b(ps5|ps4|playstation)\b/i
 export const pcScopedPost = (text: string) => {
   if (PLAYSTATION.test(text)) return false
   const builds = new Set<string>()
-  for (const m of text.matchAll(/\b(windows|mac(?:os)?|linux|steam\s*deck|xbox|switch)\b\s*[:\-–]\s*v?\d+\.\d+/gi)) builds.add(m[1]!.toLowerCase().replace(/\s+/g, ''))
+  for (const m of text.matchAll(/\b(windows?|mac(?:os)?|linux|steam\s*deck|xbox|switch)\b\s*[:\-–]\s*v?\d+\.\d+/gi)) builds.add(m[1]!.toLowerCase().replace(/\s+/g, '').replace(/^window$/, 'windows'))
   if (builds.size >= 2) return true
   // "(PC first, other platforms coming soon)" about one item in a full cross-platform patch is not the whole post's scope.
   const outsideParens = (re: RegExp) => {
@@ -42,11 +50,30 @@ export const pcScopedPost = (text: string) => {
  * True when a post's title scopes it to PC: "PC Hotfix", "DLSS 3 & Reflex PC Update", "Hotfix 1.2 for PC", "Patch 2.1 (PC only)".
  * A title that names PlayStation or another platform alongside PC is not PC-scoped (bug-058).
  */
+// data-pc-only-titles-as-ps5: computer platforms. Plain "Steam" only counts inside a list ("for Steam and Steam Deck").
+const PC_PLATFORM = String.raw`(?:steam\s*deck(?:\u2122)?|steamdeck|mac\s*os(?:\s*\d+(?:\s*(?:and|&|,)\s*\d+)*)?|macos|mac|linux|windows(?:\s*1[01])?|pc)`
+const PC_PLATFORM_LIST = new RegExp(String.raw`\b(?:steam|${PC_PLATFORM})(?:\s*(?:\/|&|,|and)\s*${PC_PLATFORM})+\b|\b${PC_PLATFORM}\b`, 'gi')
+
+/**
+ * A title about a computer platform and nothing else ("Steam Deck Verified", "Mac Hotfix Live!", "[MacOS only] 6/18 Hotfix",
+ * "Linux Stability Update") is not a PS5 update. A title that also names other work keeps its PS5 row: a full patch that mentions the
+ * Deck ("Patch Notes – Ray Tracing, DLSS, UI Fixes and Steam Deck Improvements", "Save crash fix + change default launch option for Steamdeck").
+ */
+export const pcPlatformOnlyTitle = (title: string) => {
+  if (/\b(?:xbox|switch|cross[-\s]?platform|all\s+platforms|other\s+(?:platforms|os(?:es)?))\b/i.test(title)) return false
+  const rest = title.replace(PC_PLATFORM_LIST, 'PCPLAT')
+  if (!rest.includes('PCPLAT')) return false
+  return !/\+|&|,|\band\b|\balongside\b|\bplus\b|\badded\b|\bwith\b[^|]*\b(?:patch|update)\b|\bpatch\s+notes\b|\bmajor\b|\bbiggest\b|\bperformance\b|\bcontent\b|\bseason\b|\bchapter\b|\d+\.\d+/i.test(rest)
+}
+
 export const pcTitledPost = (title: string) => {
   if (PLAYSTATION.test(title) || /\bconsoles?\b|\bpc\s+gaming\b|\bpc\s+performance\b/i.test(title)) return false
   return (
+    pcPlatformOnlyTitle(title) ||
     /\bpc\s+(?:only\s+|version\s+)?(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b/i.test(title) ||
     /\b(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b[^|]{0,40}\b(?:for|on)\s+(?:the\s+)?pc\b(?!\s*(?:,|and|&|\/)\s*\w)/i.test(title) ||
+    // core-stale-43: "Latest Update Released for Windows" (Psychonauts 2), "Patch for MacOS": a computer OS named as the target.
+    /\b(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b[^|]{0,40}\bfor\s+(?:windows|mac\s*os|macos|mac)\b(?!\s*(?:,|and|&|\/)\s*\w)/i.test(title) ||
     /\(\s*pc\s+only\s*\)|\bpc[-\s]only\b/i.test(title)
   )
 }
@@ -179,6 +206,18 @@ export const isNewsOnlyTitle = (title: string, opts: { patchnotesTag?: boolean }
   const hasNotes = /\b(?:change\s*-?logs?|(?:patch|release|hot\s*-?fix)\s+notes?|what['\u2019]?s\s+new)\b/i.test(title)
   if (isAnnouncementTitle(title)) return true
   if (hasNotes) return false
+  // bug-100: a trailer, a teaser or a studio's own news about the game is not a patch, whatever Steam tagged it and whatever the body says.
+  // "Ash & Iron Major Update Trailer", "Tower of Power | Free Update Trailer", "Competitive Integrity Update: Modified PlayStation 4 Consoles",
+  // "An Update from the Anti-Cheat Team", "Dev Blog | Custom Servers: December Update Preview", "December patch plans and last livestream".
+  // A title that says it is out ("Update 2.3 is out now! Watch the trailer") is still the release.
+  if (!isOut) {
+    if (!(numbered && namesPatch) && /\b(?:trailers?|teasers?)\b/i.test(title)) return true
+    if (!numbered && !namesPatch && /\b(?:reveal(?:ed)?|cinematic)\b/i.test(title)) return true
+    if (!numbered && /\b(?:anti-?cheat|competitive integrity|dev(?:eloper)?s?['\u2019]?\s*(?:blog|diary)|devblog|state of (?:the )?game|(?:update|patch(?:es)?)\s+(?:preview|plans)|patch plans|road\s?map|important notice)\b/i.test(title)) return true
+  }
+  // core-stale-43: a sale headline that names no update, patch, fix or version is news even when Steam tagged it patch notes
+  // ("Double Fine PsychOdyssey DLC and the best sale yet!"). "Autumn sales & Compatibility issues resolved" is a release.
+  if (/\bsales?\b/i.test(title) && !/\b(?:update[ds]?|patch(?:es)?|hot\s*-?fix(?:es)?|fix(?:es|ed)?|resolved|languages?|v?\d+\.\d+)\b/i.test(title)) return true
   // A developer diary with no version number is news, `#N` or not ("Development Update #7 - TFH is Coming to Consoles"), unless Steam tagged it patch notes.
   if (!/\d+\.\d+/.test(title) && /\bdev(?:elopment|eloper)?s?['\u2019]?\s+(?:update|diary|diaries|log)\b/i.test(title)) return !opts.patchnotesTag
   // A patch for another title in the same Steam feed ("Patch 1.9.7 for the first Kingdom Come: Deliverance") is not this game's release.

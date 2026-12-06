@@ -17,8 +17,9 @@
 //                                       when they opted in to the follow list (r071; see adminDead)
 //
 // Cron (scheduled handler): GitHub's own schedule for the Feed workflow fires late or not at all for hours at a time
-// (11 Nov 2026: one full poll in 4.5 hours, no hot runs), so this Worker's cron triggers, at :22 and :52, start the Feed
-// workflow by workflow_dispatch when GitHub has not started a run in the last 10 minutes. Needs FEED_DISPATCH_TOKEN
+// (11 Nov 2026: one full poll in 4.5 hours, no hot runs), so this Worker's cron triggers start the Feed workflow by
+// workflow_dispatch: a full poll at :22 unless GitHub's own :17 run started in the last 10 minutes, and a hot run (the hot set only)
+// at :02, :12, :32, :42 and :52 unless any run started in the last 5 minutes (s-notes-faster-checks-library). Needs FEED_DISPATCH_TOKEN
 // (fine-grained GitHub token, this repository only, Actions read and write); without it the handler does nothing.
 // Decision: docs/decisions/feed-cron-worker.md.
 //
@@ -570,28 +571,33 @@ const adminLimrun = async (env, request) => {
 /** The Feed workflow's repository and file; the dispatch and the "already running" check both name them. */
 const FEED_REPO = 'tezbo/playscribe'
 const FEED_WORKFLOW = 'feed.yml'
-/** A Feed run created this recently means GitHub's own schedule fired, so the cron does not start a second one. */
+/** A full tick skips when GitHub's own schedule started a run this recently (its :17 run), so the full poll is not doubled.
+ *  Only scheduled runs count: a hot run the Worker started at :12 must never cost the hour its full poll. */
 const FEED_RECENT_MS = 10 * 60_000
-/** The Worker's hot cron; anything else is a full poll. deploy.sh registers both. */
-export const FEED_HOT_CRON = '52 * * * *'
+/** A hot tick skips when any Feed run started this recently: the run that just started already read the hot set. */
+const FEED_HOT_RECENT_MS = 5 * 60_000
+/** s-notes-faster-checks-library: hot ticks every 10 minutes, except :22, the full poll. deploy.sh registers both. */
+export const FEED_HOT_CRON = '2,12,32,42,52 * * * *'
 export const FEED_FULL_CRON = '22 * * * *'
 
 /**
- * Starts the Feed workflow for a cron tick, unless a run began in the last 10 minutes. `hot` follows the cron that fired.
+ * Starts the Feed workflow for a cron tick, unless a run it would double began recently. `hot` follows the cron that fired:
+ * everything but the full cron is hot.
  * Returns what it did, for tests and the Worker log; never throws, because a cron handler has no one to answer.
  */
 export async function dispatchFeed(env, cron, now = Date.now(), fetchImpl = fetch) {
   const token = env.FEED_DISPATCH_TOKEN
   if (!token) return { dispatched: false, reason: 'no FEED_DISPATCH_TOKEN' }
-  const hot = cron === FEED_HOT_CRON
+  const hot = cron !== FEED_FULL_CRON
   const headers = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'playscribe-relay', 'x-github-api-version': '2022-11-28' }
   const base = `https://api.github.com/repos/${FEED_REPO}/actions/workflows/${FEED_WORKFLOW}`
   try {
-    const recent = await fetchImpl(`${base}/runs?per_page=1`, { headers })
+    const recent = await fetchImpl(`${base}/runs?${hot ? '' : 'event=schedule&'}per_page=1`, { headers })
     if (recent.ok) {
       const { workflow_runs: runs = [] } = await recent.json()
       const last = runs[0]?.created_at ? Date.parse(runs[0].created_at) : 0
-      if (now - last < FEED_RECENT_MS) return { dispatched: false, reason: 'a run started in the last 10 minutes', hot }
+      if (hot && now - last < FEED_HOT_RECENT_MS) return { dispatched: false, reason: 'a run started in the last 5 minutes', hot }
+      if (!hot && now - last < FEED_RECENT_MS) return { dispatched: false, reason: 'GitHub started a scheduled run in the last 10 minutes', hot }
     }
     const r = await fetchImpl(`${base}/dispatches`, {
       method: 'POST', headers: { ...headers, 'content-type': 'application/json' },
@@ -601,6 +607,50 @@ export async function dispatchFeed(env, cron, now = Date.now(), fetchImpl = fetc
   } catch (e) {
     return { dispatched: false, reason: 'GitHub unreachable', hot }
   }
+}
+
+/** Source on add: POST /v1/sources/check { igdbId } runs one game through the Feed now. The id is the only field; nothing about the
+ *  device or the person is stored or sent. Limits: 5 a minute per address (CHECK_LIMIT binding), one run per game every 10 minutes, 100 a day. */
+export const MAX_CHECKS_PER_DAY = 100
+export const CHECK_COOLDOWN_SECONDS = 600
+export async function dispatchCheck(env, igdbId, fetchImpl = fetch) {
+  const token = env.FEED_DISPATCH_TOKEN
+  if (!token) return false
+  try {
+    const r = await fetchImpl(`https://api.github.com/repos/${FEED_REPO}/actions/workflows/${FEED_WORKFLOW}/dispatches`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'playscribe-relay', 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { action: 'check', igdb_id: String(igdbId) } }),
+    })
+    return r.status === 204
+  } catch {
+    return false
+  }
+}
+const tooMany = (msg, seconds) => {
+  const r = bad(msg, 429)
+  r.headers.set('retry-after', String(seconds))
+  return r
+}
+const sourceCheck = async (env, request) => {
+  const parsed = await readJson(request)
+  if (parsed.tooBig) return bad('body too large', 413)
+  const extra = Object.keys(parsed.body).filter((k) => k !== 'igdbId')
+  if (extra.length) return bad(`only igdbId may be sent here, not ${extra.sort().join(', ')}`)
+  const id = parsed.body.igdbId
+  if (!Number.isInteger(id) || id < 1 || id > 99_999_999) return bad('igdbId must be a whole number')
+  if (env.CHECK_LIMIT) {
+    const { success } = await env.CHECK_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })
+    if (!success) return tooMany('too many checks from this address, try again in a minute', 60)
+  }
+  if (await env.KV.get(`ck:${id}`)) return tooMany('that game was checked a moment ago', CHECK_COOLDOWN_SECONDS)
+  const dayKey = `c:${now().slice(0, 10)}`
+  const todays = Number((await env.KV.get(dayKey)) ?? 0)
+  if (todays >= MAX_CHECKS_PER_DAY) return tooMany('too many checks today, try again tomorrow', 3600)
+  if (!(await dispatchCheck(env, id, env.fetchImpl ?? fetch))) return bad('could not start the check, try again later', 502)
+  await env.KV.put(`ck:${id}`, '1', { expirationTtl: CHECK_COOLDOWN_SECONDS })
+  await env.KV.put(dayKey, String(todays + 1), { expirationTtl: 172800 })
+  return json({ queued: true }, 202)
 }
 
 export default {
@@ -619,6 +669,7 @@ export default {
       if (pathname === '/v1/devices' && m === 'POST') return await register(env, request)
       if (pathname === '/v1/devices/me' && m === 'PATCH') return await patchMe(env, request)
       if (pathname === '/v1/devices/me' && m === 'DELETE') return await deleteMe(env, request)
+      if (pathname === '/v1/sources/check' && m === 'POST') return await sourceCheck(env, request)
       if (pathname === '/v1/follows' && m === 'POST') return await registerFollows(env, request)
       if (pathname === '/v1/devices/me/follows' && m === 'PUT') return await putFollows(env, request)
       if (pathname === '/v1/devices/me/follows' && m === 'GET') {

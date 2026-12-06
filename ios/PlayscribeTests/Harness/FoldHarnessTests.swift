@@ -173,7 +173,8 @@ struct FoldHarnessTests {
         let size: UIContentSizeCategory = sizeIndex == 0 ? .accessibilityExtraLarge : .accessibilityExtraExtraExtraLarge
         let r = try #require(await HarnessRules.timedRender(p, type: size))
         defer { FoldHost.dispose(r) }
-        HarnessRules.checkDeck(r, maxFraction: 0.5)
+        // J-5d: in Closed portrait at AX the deck may take the tallest caption's height, up to the visible container (Iris, r054).
+        HarnessRules.checkDeck(r, maxFraction: id == "closed" ? 1.0 : 0.5)
     }
 
     /// Every pose at AX3 and AX5: it must render within the time budget (a layout loop or hang fails here, naming pose and size),
@@ -267,6 +268,13 @@ enum HarnessRules {
     /// The deck is at most `maxFraction` of the container height, plus 12 pt of slack (the same slack as the UI test).
     static func checkDeck(_ r: Rendered, maxFraction: CGFloat?, sourceLocation: SourceLocation = #_sourceLocation) {
         guard let maxFraction else { return }
+        // s-07-cover-go-live (Iris): at compact width with regular height the front cover wraps the same cards and the deck is not used;
+        // it leaves the 40 pt peek, so it is at most the container height minus 40 (plus the same 12 pt of slack).
+        if r.named["latestDeck"] == nil, let cover = r.named["frontCover"] {
+            let limit = r.pose.container.height - 40 + 12
+            require(cover.height <= limit, "\(r.pose.id) cover: \(Int(cover.height)) pt is over \(Int(limit)) pt, the peek is covered", sourceLocation: sourceLocation)
+            return
+        }
         guard let deck = r.named["latestDeck"] else {
             fail("\(r.pose.id): the Latest updates deck was not on screen", sourceLocation: sourceLocation)
             return

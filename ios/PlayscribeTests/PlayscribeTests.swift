@@ -134,8 +134,11 @@ struct ModelTests {
         plain.pushLine = nil
         let fallback = NotificationService.body(for: plain)
         #expect(fallback.filter { $0 == ":" }.count == 1 && fallback.count <= 60)
-        // Nothing to say: the plain fallback.
+        // bug-097: the feed drops the key change the headline quotes, so the headline leads the alert when there is no push line.
         plain.keyChanges = nil
+        #expect(plain.headline != nil && NotificationService.headline(for: plain) != nil, "the headline leads when no key change is left")
+        // Nothing to say: the plain fallback.
+        plain.headline = nil
         plain.digest = nil
         #expect(NotificationService.body(for: plain) == "A new update is out")
         plain.digest = .init(new: 3, fixed: 5, ps5: 2)
@@ -146,6 +149,14 @@ struct ModelTests {
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
         #expect(c.userInfo["releaseId"] as? String == "dawnwalker@1.1")
+        // s-notes-alerts-never-quiet (N-3): a hotfix or patch is a full alert too, never passive by kind.
+        for kind in [ReleaseKind.hotfix, .patch] {
+            var minor = r
+            minor.kind = kind
+            let mc = NotificationService.content(for: minor, game: m.game("dawnwalker")!, badge: 1)
+            #expect(mc.interruptionLevel == .active, "\(kind) is a full alert")
+            #expect(mc.sound != nil, "\(kind) plays a sound")
+        }
     }
 
     @Test("Feed records decode: camelCase ids and fractional-second dates")
@@ -418,7 +429,7 @@ struct GameBookStateTests {
         #expect(!again.isUnread(other))
     }
 
-    @Test("D-13: each game reopens on its last chapter, after a relaunch")
+    @Test("bug-072, R-1: a game reopens on its newest update, not its last section, after a relaunch")
     func chapterPerGame() {
         let url = URL.temporaryDirectory.appending(path: "d13-\(UUID().uuidString).json")
         let m = AppModel(storeURL: url)
@@ -429,10 +440,10 @@ struct GameBookStateTests {
         m.saveNow()
         let again = AppModel(storeURL: url)
         again.openGame("dawnwalker")
-        #expect(again.nav.chapter == .companion)
+        #expect(again.nav.chapter == .updates)
     }
 
-    @Test("D-13, R-7 (0.5.6): a World chapter saved by 0.5.5 reopens as Companion")
+    @Test("bug-072, R-7: a World chapter saved by 0.5.5 no longer reopens a game on a section")
     func savedWorldReopensAsCompanion() {
         let url = URL.temporaryDirectory.appending(path: "d13w-\(UUID().uuidString).json")
         let m = AppModel(storeURL: url)
@@ -442,8 +453,8 @@ struct GameBookStateTests {
         m.saveNow()
         let again = AppModel(storeURL: url)
         again.openGame("dawnwalker")
-        #expect(again.nav.chapter == .companion)
-        #expect(again.section("dawnwalker") == .companion)
+        #expect(again.nav.chapter == .updates)
+        #expect(again.section("dawnwalker") == .updates)
     }
 
     @Test("D-4: with nothing selected the Page shows the newest PS5 release")
@@ -530,6 +541,32 @@ struct ReadTimeTests {
         #expect(release([NoteItem(text: long)]).readMinutes == 2)
         var pc = NoteItem(text: long); pc.pcOnly = true
         #expect(release([NoteItem(text: "Fixed a crash"), pc]).readMinutes == 1)
+    }
+
+    /// bug-083: Minecraft 26.60 read "38 min read" over three short What’s new lines, its 625 items closed in sections.
+    @Test("A read time much longer than what shows before opening a section says it is for the full notes")
+    func readTimeForFullNotes() throws {
+        let long = Array(repeating: "word", count: 220 * 38).joined(separator: " ")
+        var r = release([NoteItem(text: long)])
+        r.headline = "Added custom sounds for Ice block"
+        r.keyChanges = ["Added custom sounds for Ice block", "Fixed multiple narration enumeration problems within modals"]
+        #expect(r.readMinutes == 38)
+        #expect(r.readTimeIsForFullNotes(ps5Page: false))
+        let label = try #require(r.readTimeLabel(ps5Page: false))
+        #expect(label.text == "38\u{00A0}min read in full", "a no-break space keeps \"38 min\" whole at AX5")
+        #expect(label.spoken == "About 38 minutes to read the full notes")
+
+        // Short notes, all of it near what shows: the plain read time.
+        var short = release([NoteItem(text: "Fixed a crash when loading a save")])
+        short.headline = "Fixed a crash"
+        #expect(!short.readTimeIsForFullNotes(ps5Page: false))
+        #expect(short.readTimeLabel(ps5Page: false)?.text == "1\u{00A0}min read")
+        #expect(short.readTimeLabel(ps5Page: false)?.spoken == "About 1 minute to read")
+
+        // Exactly twice what shows is still the plain read time; more than twice says "in full".
+        #expect(!release([NoteItem(text: Array(repeating: "word", count: 440).joined(separator: " "))]).readTimeIsForFullNotes(ps5Page: false))
+        #expect(release([NoteItem(text: Array(repeating: "word", count: 441).joined(separator: " "))]).readTimeIsForFullNotes(ps5Page: false))
+        #expect(release([]).readTimeLabel(ps5Page: false) == nil)
     }
 }
 
@@ -843,6 +880,16 @@ struct BuildChannelTests {
         #expect(!BuildChannel.showsTeamAlerts(receiptName: "receipt"))
     }
 
+    @Test("r070: the Crash the app test shows on development and TestFlight builds, never on the App Store (Nadia, 29 Nov)")
+    func crashTestGuard() {
+        #expect(BuildChannel.showsCrashTest(receiptName: nil))
+        #expect(BuildChannel.showsCrashTest(receiptName: "sandboxReceipt"))
+        #expect(!BuildChannel.showsCrashTest(receiptName: "receipt"))
+        BuildChannel.overrideIsDistribution = true
+        defer { BuildChannel.overrideIsDistribution = nil }
+        #expect(!BuildChannel.showsCrashTest)
+    }
+
     #if targetEnvironment(simulator)
     @Test("The simulator is never a distribution build, so QA routes run there")
     func simulatorShowsInternalTools() {
@@ -1057,6 +1104,13 @@ struct VersionGlueTests {
         #expect("v1.1".keepingVersionsTogether == "v1.\u{2060}1")
         #expect("Hades II".keepingVersionsTogether == "Hades II")
         #expect("Fixed. Next".keepingVersionsTogether == "Fixed. Next", "a full stop between words is left alone")
+    }
+
+    @Test("a version chip is spoken as a version, not a number or date (r060-version-chip-spoken)")
+    func spokenVersion() {
+        #expect("v1.012".spokenVersion == "version 1 point 012")
+        #expect("1.1".spokenVersion == "version 1 point 1")
+        #expect("01.\u{2060}004.\u{2060}000".spokenVersion == "version 01 point 004 point 000")
     }
 }
 

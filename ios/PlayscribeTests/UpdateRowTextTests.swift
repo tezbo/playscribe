@@ -60,7 +60,63 @@ struct UpdateRowTextTests {
         let r = release(name: "Patch 1.7.3", headline: "Fixes and tuning", ps4: true)
         let t = UpdateRowText(r)
         let spoken = UpdateRowLabel.spoken(t, unread: true, release: r)
-        #expect(spoken == "Patch 1.7.3, New, Fixes and tuning, \(t.date), Out on PS5, PS4 update")
+        // This release has no notes, so the row says "No notes" after the headline (honest-miss state 1).
+        #expect(spoken == "Patch 1.7.3, New, Fixes and tuning, No notes, \(t.spokenDate), Out on PS5, PS4 update")
         for s in [t.title, t.headline ?? "", t.date, t.status ?? "", spoken] { #expect(!s.contains("·")) } // dot-ok
+    }
+
+    /// Ezra's final strings (27 Nov): every row of the list shows the year, "16 Sep 2026" (UTC day), and VoiceOver reads it in full.
+    @Test("The year shows on every row, and VoiceOver reads the month in full")
+    func yearOnEveryRow() {
+        let t = UpdateRowText(release(name: "Patch 1", headline: nil))
+        #expect(t.date == "16 Sep 2026")
+        #expect(t.spokenDate == "16 September 2026")
+        let spoken = UpdateRowLabel.spoken(t, unread: false, release: release(name: "Patch 1", headline: nil))
+        #expect(spoken.contains("16 September 2026") && !spoken.contains("16 Sep 2026"))
+    }
+
+    /// A PS4 patch on a PS5 row says "PS4 update, plays on PS5" where any other reported row says "Reported on PS5"; the chip would
+    /// only repeat it, so neither the row nor VoiceOver says "PS4 update" twice.
+    @Test("A PS4 patch on a PS5 row reads 'PS4 update, plays on PS5'")
+    func ps4PlaysOnPS5() {
+        let r = release(name: "Patch 1", headline: nil, verification: .reported, ps4: true)
+        #expect(r.isPS4PlayingOnPS5)
+        let t = UpdateRowText(r)
+        #expect(t.status == "PS4 update, plays on PS5")
+        let spoken = UpdateRowLabel.spoken(t, unread: false, release: r)
+        #expect(spoken.hasSuffix("PS4 update, plays on PS5"))
+        #expect(spoken.components(separatedBy: "PS4 update").count == 2, "said once")
+        // Other reported rows, and a PS4 patch that is out on PS5, keep their words.
+        #expect(UpdateRowText(release(name: "P", headline: nil, verification: .reported)).status == "Reported on PS5")
+        #expect(UpdateRowText(release(name: "P", headline: nil, ps4: true)).status == "Out on PS5")
+    }
+
+    /// copy-update-list-year-and-reported (Ezra, 2 Dec): a PS5 number from the PS5 build list reads "Reported as 01.006.000 on PS5"
+    /// on the update page, explained by "Version number not confirmed by the publisher."; the update's list row stays "Out on PS5".
+    @Test("A build-list number carries 'Version number not confirmed by the publisher.'; nothing else does")
+    func reportedVersionNote() {
+        var build = release(name: "P", headline: nil)
+        if let i = build.platforms.firstIndex(where: { $0.platform == .ps5 }) {
+            build.platforms[i].version = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: .now)
+        }
+        #expect(PS5StatusLines(build).note == "Version number not confirmed by the publisher.")
+        #expect(PS5StatusLines(build).spoken == "Out on PS5. Reported as 01.006.000 on PS5. Version number not confirmed by the publisher.")
+        #expect(UpdateRowText(build).status == "Out on PS5")
+        #expect(PS5StatusLines(release(name: "P", headline: nil, version: "01.004.000")).note == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil)).note == nil)
+        #expect(PS5StatusLines(release(name: "P", headline: nil, verification: .reported)).note == nil)
+    }
+
+    /// bug-078: where a headline shows, it is the feed's own words or nothing. The app never invents a filler such as
+    /// "Fixes and tuning" for a release that has none.
+    @Test("No invented headline filler in the app's views")
+    func noInventedHeadline() throws {
+        let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Playscribe/UI")
+        let files = try FileManager.default.contentsOfDirectory(at: ui, includingPropertiesForKeys: nil).filter { $0.pathExtension == "swift" }
+        #expect(!files.isEmpty)
+        for f in files {
+            let src = try String(contentsOf: f, encoding: .utf8)
+            #expect(!src.contains("Text(\"Fixes and tuning\")"), "\(f.lastPathComponent) draws an invented headline")
+        }
     }
 }

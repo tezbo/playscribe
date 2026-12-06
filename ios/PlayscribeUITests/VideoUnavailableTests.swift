@@ -13,6 +13,8 @@ final class VideoUnavailableTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["This video plays only on YouTube"].waitForExistence(timeout: 10), "reason for 150 [\(pose)]")
         let open = app.buttons["Open in YouTube"]
         XCTAssertTrue(open.exists && open.isHittable, "Open in YouTube [\(pose)]")
+        // bug-blocked-video-tap-targets (Iris, 27 Nov): a large prominent button, at least 44 pt tall in every pose.
+        XCTAssertGreaterThanOrEqual(open.frame.height, 44, "Open in YouTube is at least 44 pt tall: \(open.frame) [\(pose)]")
         XCTAssertTrue(app.buttons["Close"].isHittable, "Close [\(pose)]")
         XCTAssertFalse(app.buttons["Watch on YouTube"].exists, "one wording only [\(pose)]")
     }

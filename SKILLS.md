@@ -55,7 +55,7 @@ Claude Code loads these on its own in any session that checks out the repo, and 
 |---|---|
 | `five-pose-stills` | A UI change needs stills, a shoot list or a layout sign-off across the Duo poses. |
 | `duo-pose-shoot` | You need real hinge stills from the cloud (Closed, Book, Tabletop, Open) without the Mac, or must prove you can run native simulator QA. |
-| `ax3-layout-check` | Adding or changing text-bearing SwiftUI, to avoid AX3 clipping, missing chips, overlap. |
+| `ax3-layout-check` | Adding or changing text-bearing SwiftUI, to avoid AX3 to AX5 clipping, mid-word wraps, squeezed titles, missing chips, overlap. |
 | `precheck-loop` | About to push or open a PR without Xcode: push, read PRECHECK PASS/FAIL, fix, then PR. |
 | `status-protocol` | A message is just "s", or a step is finished (`Next:` line). |
 | `review-merge-handoff` | Requesting or giving a sign-off, or merging. |
@@ -65,6 +65,7 @@ Claude Code loads these on its own in any session that checks out the repo, and 
 | `playscribe-code-review` | Reviewing a diff with the repo rules first. |
 | `swiftui-pro` | Writing or reviewing SwiftUI (modern API, data flow, layout as the window resizes incl. iPhone Duo, Dynamic Type/VoiceOver). Vendored, MIT, Paul Hudson; Playscribe rules win. |
 | `swiftui-accessibility-auditor` | Auditing a SwiftUI view for VoiceOver, Dynamic Type, focus, touch targets; P0/P1/P2 findings. Vendored, MIT, rgmez; does not replace the AX5 stills gate. |
+| `apple-design` | Reviewing a screen, mockup or SwiftUI against Apple's HIG (123 pages incl. iPhone Duo, kept in /mnt/project-files/design/apple-hig/ for licensing) plus a craft lens: the "does it look good" judgment in Iris's design signs. Vendored, MIT, Peilin Wu; load 8 to 12 pages, cite file and heading; Playscribe rules win. |
 | `release-manager` | Tagging a release, creating a GitHub release, rolling one back, or any git/gh command that changes tags, releases or remote refs. Held by the release manager (Ollie) alone. |
 | `swift-testing-pro` | Writing or reviewing `import Testing` unit and logic tests (UI tests stay XCTest). Vendored, MIT, Paul Hudson. |
 

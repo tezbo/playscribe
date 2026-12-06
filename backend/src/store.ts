@@ -3,9 +3,12 @@ import { now, type DB } from './db.ts'
 import newsSources from './sources/news-sources.json' with { type: 'json' }
 import { alertOf } from './alerts.ts'
 import { artworkUrl, squareCoverUrl } from './artwork.ts'
-import { digestOf } from './digest.ts'
+import { summaryFor } from './summaries.ts'
+import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
-import { tagNotes } from './ingest/notes.ts'
+import { registry } from './registry.ts'
+import { cleanText, hasWordGap, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
+import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
 // Reads and writes for the release model. Rows hold the spec's nested types as JSON.
@@ -79,10 +82,22 @@ export const upsertAutoGame = (db: DB, g: GameInput & { steamIsPcPort?: boolean 
   return true
 }
 
+/** A hand game takes its IGDB id over from an auto row (live or retired) that holds it under another id: that row is
+ * retired and lets the id go, so the hand row can be written (games.igdb_id is unique). A hand row holding it is left alone. */
+export const releaseIgdbIdFromAuto = (db: DB, igdbId: number, handId: string) => {
+  const r = db.prepare('UPDATE games SET auto = 2, igdb_id = NULL WHERE igdb_id = ? AND id != ? AND auto != 0').run(igdbId, handId)
+  return Number(r.changes)
+}
+
+/** A hand game whose id an auto row already had (promoted under the same id, like blade-assault-207392) owns that row: it becomes a
+ * hand row (auto = 0), so retiring the derived set never hides it from the export. Returns true when the row changed. */
+export const claimHandRow = (db: DB, id: string) => Number(db.prepare('UPDATE games SET auto = 0 WHERE id = ? AND auto != 0').run(id).changes) > 0
+
 /** Auto rows no longer in the derived set (the game joined the hand registry, or lost its Steam link) are retired (auto = 2):
  * not polled, not exported, history kept. A later derivation that lists the id again reactivates it. Returns the count retired. */
 export const retireAutoGames = (db: DB, keep: Set<string>) => {
-  const rows = db.prepare('SELECT id FROM games WHERE auto = 1').all() as { id: string }[]
+  // A game added through a one-game check (source_checks) stays, whether or not the derived set lists it.
+  const rows = db.prepare('SELECT id FROM games WHERE auto = 1 AND id NOT IN (SELECT game_id FROM source_checks WHERE game_id IS NOT NULL)').all() as { id: string }[]
   let n = 0
   for (const { id } of rows) if (!keep.has(id)) { db.prepare('UPDATE games SET auto = 2 WHERE id = ?').run(id); n++ }
   return n
@@ -110,22 +125,39 @@ const platformFromRow = (r: Row, links: ReleaseLinks): PlatformRelease => ({
   ...alertOf(r as { platform: string; status: string; verification: string; alert_from?: string | null; live_at?: string | null }, links),
 })
 
+/** A headline or key change with a word gap ("in the \ event") reads as nonsense: it goes, and the app shows no subtitle (bug-092). */
+const withoutGaps = (h: { headline?: string; keyChanges?: string[] }) => {
+  const keyChanges = h.keyChanges?.filter((k) => !hasWordGap(k))
+  return { ...(h.headline && !hasWordGap(h.headline) ? { headline: h.headline } : {}), ...(keyChanges?.length ? { keyChanges } : {}) }
+}
+
+// Sources that say when an update went live but never what changed (a status page): a release fed only by them has no notes, however it was stored (bug-100).
+const STATUS_SOURCES = new Set(Object.values(registry.games).flatMap((g) => g.sources.filter((x) => x.kind === 'statuspage').map((x) => x.id)))
+
 export const releaseFromRow = (db: DB, r: Row): Release => {
   // Tagged on read, so stored notes follow the current platform rules.
   const sourceIds = json<string[]>(r.source_ids, [])
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
-  const notes = tagNotes(json(r.notes, []), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5'))
+  const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
+  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
+  // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
+  const displayName = cleanText(r.display_name) || r.display_name
   return {
     id: r.id,
     gameId: r.game_id,
-    displayName: r.display_name,
+    displayName,
     kind: r.kind,
     kindBasis: r.kind_basis,
     ...(r.ps4 ? { ps4: true as const } : {}),
     announcedAt: r.announced_at,
     notes,
+    ...(folded.length ? { foldedGroups: folded } : {}),
+    ...(merged.length ? { mergedGroups: merged } : {}),
     digest: digestOf(notes),
+    ...(summaryFor(r.id, notes.some((sec) => sec.items.length)) ?? {}),
+    ...(handWrittenHeadlines().has(r.id) ? {} : withoutGaps(headlinesOf(notes, displayName))),
     sourceIds,
     links: json(r.links, {}),
     platforms: platformRows.map((p) => platformFromRow(p, json(r.links, {}))),
@@ -171,6 +203,34 @@ export interface ReleaseInput {
 
 const countItems = (notes: NoteSection[]) => notes.reduce((n, s) => n + s.items.length, 0)
 
+/** The words of a set of notes, titles and items in order, without bracketed labels, backslashes or punctuation. */
+const plainWords = (notes: NoteSection[]) =>
+  notes.flatMap((s) => [s.title, ...s.items.map((i) => i.text)]).join(' ').replace(/\[[^\]\n]*\]|\\/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+const bracketCount = (notes: NoteSection[]) => notes.reduce((n, s) => n + (s.title.match(/\[/g)?.length ?? 0) + s.items.reduce((m, i) => m + (i.text.match(/\[/g)?.length ?? 0), 0), 0)
+/**
+ * A re-read whose only change is bracketed labels coming back ("\ FG42 bipod…" read again as "[BIPOD] FG42 bipod…") replaces the
+ * stored notes, even when the items split differently: every other word the reader sees is the same, in the same order (bug-092,
+ * compared after the read-time cleanup, so a promo line both versions drop doesn't count; lines with a word gap are kept for the
+ * comparison, since those are the lines a re-read restores). Any other
+ * difference keeps the fuller rule, so a shorter or truncated re-read never replaces notes.
+ */
+export const onlyRestoresBrackets = (oldNotes: NoteSection[], newNotes: NoteSection[]) =>
+  countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes, false, true)) === plainWords(tagNotes(oldNotes, false, true))
+
+const WEB_ADDRESS = /https?:\/\/|\bwww\.[a-z0-9-]+\./i
+/**
+ * A re-read that only drops items holding a web address (a sign-off's social links, "[X](https://x.com/…)" read as text), every
+ * other item kept word for word: fewer items, yet the better notes, since an address is never a note (V-3).
+ */
+export const onlyDropsAddresses = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
+  const texts = (n: NoteSection[]) => n.flatMap((sec) => sec.items.map((i) => i.text))
+  const kept = new Set(texts(newNotes))
+  const dropped = texts(oldNotes).filter((t) => !kept.has(t))
+  const old = new Set(texts(oldNotes))
+  // A kept item may be the start of a dropped one: Wildlands' last item had the sign-off and its links glued on.
+  return kept.size > 0 && dropped.length > 0 && dropped.every((t) => WEB_ADDRESS.test(t)) && [...kept].every((t) => old.has(t) || dropped.some((d) => d.startsWith(t)))
+}
+
 /** Creates or merges a release. Returns the id and what changed. */
 export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; created: boolean; revised: boolean } => {
   const id = `${input.gameId}@${input.versionKey}`
@@ -186,9 +246,12 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const sourceIds = new Set<string>(json(existing.source_ids, []))
   sourceIds.add(input.sourceId)
   // Keep the fuller set of notes; a studio label beats an inferred kind; a silent (press-only)
-  // release becomes a real one when an official post turns up.
+  // release becomes a real one when an official post turns up. With as many items, the longer text wins: a backfill re-read
+  // that now keeps words an older parser dropped ("the \[Fishing Festival] event", bug-092) replaces the shorter notes.
   const oldNotes = json<NoteSection[]>(existing.notes, [])
-  const notes = countItems(input.notes) > countItems(oldNotes) ? input.notes : oldNotes
+  const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
+  const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
+  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis
@@ -367,7 +430,12 @@ const ownPs5Row = (db: DB, releaseId: string, sourceId: string, publishedAt: str
   const f = json<Field<string> | null>(row?.live_at, null)
   if (!row || !f || f.sourceId !== sourceId) return null
   if (f.value === publishedAt) return row
-  return f.verification === 'assumed' && f.value > publishedAt && f.value.slice(0, 10) === publishedAt.slice(0, 10) ? row : null
+  if (f.verification !== 'assumed' || f.value <= publishedAt) return null
+  if (f.value.slice(0, 10) === publishedAt.slice(0, 10)) return row
+  // data-pc-only-titles-as-ps5: a time the post stated for a later day ("a small update coming tomorrow, October 29") is still this
+  // post's claim when no other post of this source feeds the release. Within a week only; a later post would have its own time.
+  const others = (db.prepare('SELECT COUNT(*) AS n FROM seen_posts WHERE release_id = ? AND source_id = ?').get(releaseId, sourceId) as { n: number }).n
+  return others <= 1 && Date.parse(f.value) - Date.parse(publishedAt) <= 7 * 86400e3 ? row : null
 }
 
 /** True when this release's PS5 row is an assumed claim held announced until a time this source's post stated. */
@@ -380,7 +448,10 @@ export const heldByStatedTime = (db: DB, releaseId: string, sourceId: string) =>
 /** Backfill repair: the post's old claim ("live at the post time") is replaced by what it really says. */
 export const repairOwnLiveAt = (db: DB, releaseId: string, sourceId: string, publishedAt: string, liveAt: Field<string> | null, status: PlatformStatus) => {
   if (status === 'live' && liveAt?.value === publishedAt) return
-  if (!ownPs5Row(db, releaseId, sourceId, publishedAt)) return
+  const own = ownPs5Row(db, releaseId, sourceId, publishedAt)
+  if (!own) return
+  // Already what the post says: leave the row (and its alert state) alone.
+  if (own.status === status && json<Field<string> | null>(own.live_at, null)?.value === liveAt?.value) return
   db.prepare("UPDATE platform_releases SET status = ?, live_at = ?, alert_from = NULL, updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(status, JSON.stringify(liveAt), now(), releaseId)
   db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), releaseId)
 }
@@ -499,6 +570,22 @@ export const versionIdentity = (key: string) => {
  * The stored release that is the same patch under another spelling of its version ("Update 1.4" from the press,
  * "Update 1.4.0" from Steam), announced within 3 days. Months apart they are different patches and stay separate.
  */
+/**
+ * A version number reused more than `days` after the release stored under it is a different patch ("Patch 2" in Early Access, 2024, and
+ * "Post-Launch Patch 2", 2026, both key "2"): without this, the later posts merged into the old release and the new patch never showed.
+ * Returns the key to store under: the plain key while it is fresh, else a dated one (`2-2026-04-14`), reusing a dated release of the
+ * same number within `days` so a patch and its hotfixes stay one release.
+ */
+export const recycledVersionKey = (db: DB, gameId: string, versionKey: string, publishedAt: string, days: number): string => {
+  const base = db.prepare('SELECT announced_at FROM releases WHERE id = ?').get(`${gameId}@${versionKey}`) as { announced_at: string } | undefined
+  const gap = (a: string) => Math.abs(Date.parse(publishedAt) - Date.parse(a)) / 86400e3
+  if (!base || gap(base.announced_at) <= days) return versionKey
+  const dated = (db.prepare(`SELECT version_key, announced_at FROM releases WHERE game_id = ? AND version_key GLOB ?`).all(gameId, `${versionKey}-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]`) as { version_key: string; announced_at: string }[])
+    .filter((r) => gap(r.announced_at) <= days)
+    .sort((a, b) => gap(a.announced_at) - gap(b.announced_at))[0]
+  return dated?.version_key ?? `${versionKey}-${publishedAt.slice(0, 10)}`
+}
+
 export const equivalentRelease = (db: DB, gameId: string, versionKey: string, announcedAt: string): { id: string; version_key: string } | undefined => {
   const want = versionIdentity(versionKey)
   return (
@@ -509,6 +596,21 @@ export const equivalentRelease = (db: DB, gameId: string, versionKey: string, an
 }
 
 /**
+ * A press row that reports a PS5 build number (Cyberpunk's "02.500.200") is the same patch as the earlier release of that game
+ * which carries the same PS5 build (registry ps5Builds names it), when the press came up to 21 days after the studio's post
+ * (bug-100 follow-up: Cyberpunk showed "PS5 update, no notes" above Update 2.5 with its notes).
+ */
+const sameConsoleBuild = (db: DB, s: Row): { id: string } | undefined => {
+  const build = json<{ value?: string } | null>(getPlatformRow(db, s.id, 'ps5')?.version, null)?.value
+  if (!build) return undefined
+  return (
+    db
+      .prepare(`SELECT id FROM releases WHERE game_id = ? AND id != ? AND kind != 'silent' AND announced_at <= ? AND julianday(?) - julianday(announced_at) <= 21 ORDER BY announced_at DESC`)
+      .all(s.game_id, s.id, s.announced_at, s.announced_at) as { id: string }[]
+  ).find((r) => json<{ value?: string } | null>(getPlatformRow(db, r.id, 'ps5')?.version, null)?.value === build)
+}
+
+/**
  * Repair for duplicates stored before equivalentRelease existed: a press-only (silent) release that is the same patch as a
  * real one is folded into it (its reported PS5 version and size, its source) and removed. Safe to run every ingest.
  */
@@ -516,7 +618,7 @@ export const mergeSilentDuplicates = (db: DB) => {
   let merged = 0
   const silent = db.prepare(`SELECT * FROM releases WHERE kind = 'silent'`).all() as Row[]
   for (const s of silent) {
-    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at)
+    const target = equivalentRelease(db, s.game_id, s.version_key, s.announced_at) ?? sameConsoleBuild(db, s)
     const t = target && (db.prepare('SELECT * FROM releases WHERE id = ?').get(target.id) as Row)
     if (!t || t.kind === 'silent') continue
     const ps5 = getPlatformRow(db, s.id, 'ps5')
@@ -541,6 +643,35 @@ export const dropSupersededRelease = (db: DB, oldId: string, newId: string, sour
   if (!o || !n || o.game_id !== n.game_id || o.announced_at !== n.announced_at) return false
   const sources = json<string[]>(o.source_ids, [])
   if (sources.length !== 1 || sources[0] !== sourceId) return false
+  db.prepare('UPDATE review_items SET release_id = ? WHERE release_id = ?').run(newId, oldId)
+  db.prepare('UPDATE seen_posts SET release_id = ? WHERE release_id = ?').run(newId, oldId)
+  db.prepare('DELETE FROM platform_releases WHERE release_id = ?').run(oldId)
+  db.prepare('DELETE FROM releases WHERE id = ?').run(oldId)
+  return true
+}
+
+/** The newest release of this game that this source gave notes for, announced in the `days` before `at` (an empty post joins it). */
+export const notedReleaseBefore = (db: DB, gameId: string, sourceId: string, at: string, days: number) =>
+  (db
+    .prepare(`SELECT id, version_key, notes, source_ids FROM releases WHERE game_id = ? AND announced_at < ? AND julianday(?) - julianday(announced_at) <= ? ORDER BY announced_at DESC`)
+    .all(gameId, at, at, days) as { id: string; version_key: string; notes: string; source_ids: string }[])
+    .find((r) => json<string[]>(r.source_ids, []).includes(sourceId) && countTextItems(json<NoteSection[]>(r.notes, [])) > 0) ?? null
+
+/** Note items with words in them: an item that is only markup ("[img src=…]", "[dynamiclink …]") does not count. */
+const countTextItems = (notes: NoteSection[]) => notes.reduce((n, s) => n + s.items.filter((i) => i.text.replace(/\[\/?[^\]]*\]|\{STEAM_CLAN_IMAGE\}\S*/g, '').trim()).length, 0)
+
+/**
+ * Backfill repair: an empty post that made its own empty release under the old rules now joins the release it is about
+ * (notedReleaseBefore). The old release goes when that post was its only source and it has no notes.
+ */
+export const dropJoinedEmptyRelease = (db: DB, oldId: string, newId: string, sourceId: string) => {
+  const o = db.prepare('SELECT * FROM releases WHERE id = ?').get(oldId) as Row | undefined
+  const n = db.prepare('SELECT * FROM releases WHERE id = ?').get(newId) as Row | undefined
+  if (!o || !n || o.game_id !== n.game_id || countTextItems(json<NoteSection[]>(o.notes, [])) > 0) return false
+  const sources = json<string[]>(o.source_ids, [])
+  if (sources.length !== 1 || sources[0] !== sourceId) return false
+  const posts = (db.prepare('SELECT COUNT(*) AS n FROM seen_posts WHERE release_id = ?').get(oldId) as { n: number }).n
+  if (posts > 1) return false
   db.prepare('UPDATE review_items SET release_id = ? WHERE release_id = ?').run(newId, oldId)
   db.prepare('UPDATE seen_posts SET release_id = ? WHERE release_id = ?').run(newId, oldId)
   db.prepare('DELETE FROM platform_releases WHERE release_id = ?').run(oldId)
@@ -615,3 +746,16 @@ export const preferOfficialDate = (db: DB, releaseId: string): void => {
   if (!first || first <= r.announced_at || Date.parse(first) - Date.parse(r.announced_at) > 14 * 86400e3) return
   db.prepare('UPDATE releases SET announced_at = ?, updated_at = ? WHERE id = ?').run(first, now(), releaseId)
 }
+
+export type SourceCheckStatus = 'polled' | 'no-source' | 'unknown'
+export const recordSourceCheck = (db: DB, c: { igdbId: number; gameId: string | null; name: string | null; status: SourceCheckStatus; releases: number }, at = now()) =>
+  db.prepare(
+    `INSERT INTO source_checks (igdb_id, game_id, name, status, releases, checked_at) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT (igdb_id) DO UPDATE SET game_id = excluded.game_id, name = COALESCE(excluded.name, name), status = excluded.status, releases = excluded.releases, checked_at = excluded.checked_at`,
+  ).run(c.igdbId, c.gameId, c.name, c.status, c.releases, at)
+
+/** What the app reads for a game it added that has no feed page yet: newest checks first, capped so the file stays small. */
+export const sourceChecks = (db: DB, limit = 500) =>
+  (db.prepare('SELECT igdb_id, game_id, name, status, releases, checked_at FROM source_checks ORDER BY checked_at DESC, igdb_id LIMIT ?').all(limit) as Record<string, any>[]).map((r) => ({
+    igdbId: r.igdb_id as number, gameId: (r.game_id as string | null) ?? null, status: r.status as SourceCheckStatus, releaseCount: r.releases as number, checkedAt: r.checked_at as string,
+  }))

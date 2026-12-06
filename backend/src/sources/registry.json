@@ -1,5 +1,5 @@
 {
-  "$comment": "Per-game official source registry. See docs/ps5-patch-data.md. trust=official can set PS5 status; secondary can only mark 'reported'; a Steam patch is taken as out on PS5 too (verification assumed) unless steamIsPcPort is set. fetch=manual means the site blocks automated fetches; do not work around it. playstation-blog is manual on purpose (2026-11-03, Theo): playstation.com's terms bar automated access; re-enable only with written permission (docs/ps5-patch-data.md). A game with no source has a sourceGap (reason, next step, date); the registry test fails for neither (Terry, 22 Nov 2026).",
+  "$comment": "Per-game official source registry. See docs/ps5-patch-data.md. trust=official can set PS5 status; secondary can only mark 'reported'; a Steam patch is taken as out on PS5 too (verification assumed) unless steamIsPcPort is set. fetch=manual means the site blocks automated fetches; do not work around it. playstation-blog is manual on purpose (2026-11-03, Theo): playstation.com's terms bar automated access; re-enable only with written permission (docs/ps5-patch-data.md). A game with no source has a sourceGap (reason, next step, date); the registry test fails for neither (Terry, 22 Nov 2026). The Call of Duty patch-notes sources (codPatchNotes) are manual on purpose (2026-11-30, Theo): callofduty.com answers browsers only and refuses our reader's own User-Agent; re-enable only when Activision allows it, never by sending a browser's identity.",
   "version": 1,
   "shared": [
     {
@@ -339,8 +339,26 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "cod-mw4-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-modern-warfare-4-"
         }
-      ]
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/modernwarfare4",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
     },
     "gta5": {
       "name": "Grand Theft Auto V",
@@ -391,7 +409,7 @@
           ],
           "trust": "official",
           "fetch": "auto",
-          "ps5Signal": "explicit"
+          "ps5Signal": "always"
         }
       ],
       "links": {
@@ -403,6 +421,9 @@
       "name": "Cyberpunk 2077",
       "igdbId": 1877,
       "ps5TitleIds": [],
+      "ps5Builds": {
+        "2.5": "02.500.200"
+      },
       "sources": [
         {
           "id": "cyberpunk-2077-steam",
@@ -906,6 +927,19 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "tekken-8-bandai-news",
+          "kind": "bandaiNews",
+          "url": "https://www.bandainamcoent.com/games/tekken-8",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always"
         }
       ]
     },
@@ -964,6 +998,22 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "r6-siege-ubisoft-news",
+          "kind": "ubisoftNews",
+          "url": "https://www.ubisoft.com/en-us/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "RAINBOW SIX SIEGE"
+          ]
         }
       ]
     },
@@ -1062,6 +1112,18 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "no-mans-sky-release-log",
+          "kind": "nmsLog",
+          "url": "https://www.nomanssky.com/release-log/",
+          "platforms": [
+            "pc",
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
         }
       ]
     },
@@ -1083,6 +1145,45 @@
         }
       ]
     },
+    "pubg-battlegrounds-27789": {
+      "name": "PUBG: Battlegrounds",
+      "aliases": [
+        "PUBG"
+      ],
+      "igdbId": 27789,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "pubg-steam",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/578080/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit",
+          "patchOnly": true
+        },
+        {
+          "id": "pubg-news",
+          "kind": "pubgNews",
+          "url": "https://pubg.com/en/news?category=patch_notes",
+          "platforms": [
+            "ps5",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "alwaysPending": true
+        }
+      ],
+      "links": {
+        "official": "https://pubg.com/en/",
+        "patchNotes": "https://pubg.com/en/news?category=patch_notes"
+      }
+    },
     "valorant": {
       "name": "Valorant",
       "igdbId": 126459,
@@ -1099,8 +1200,10 @@
           ],
           "trust": "official",
           "fetch": "auto",
-          "ps5Signal": "explicit",
+          "ps5Signal": "always",
           "patchOnly": true,
+          "notBefore": "2024-08-02",
+          "alwaysPending": true,
           "titleMatch": "patch notes"
         }
       ],
@@ -1373,6 +1476,22 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "ac-shadows-ubisoft-news",
+          "kind": "ubisoftNews",
+          "url": "https://www.ubisoft.com/en-us/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "ASSASSIN'S CREED SHADOWS"
+          ]
         }
       ],
       "aliases": [
@@ -1983,6 +2102,22 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "assassins-creed-origins-ubisoft-news",
+          "kind": "ubisoftNews",
+          "url": "https://www.ubisoft.com/en-us/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "ASSASSIN'S CREED ORIGINS"
+          ]
         }
       ],
       "links": {
@@ -2052,6 +2187,22 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "far-cry-5-ubisoft-news",
+          "kind": "ubisoftNews",
+          "url": "https://www.ubisoft.com/en-us/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "FAR CRY 5"
+          ]
         }
       ],
       "links": {
@@ -2122,6 +2273,22 @@
           "ps5Signal": "explicit",
           "patchOnly": true,
           "titleMatch": "title update"
+        },
+        {
+          "id": "the-division-2-ubisoft-news",
+          "kind": "ubisoftNews",
+          "url": "https://www.ubisoft.com/en-us/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "TOM CLANCY'S THE DIVISION 2"
+          ]
         }
       ],
       "aliases": [
@@ -2172,6 +2339,19 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "ghost-recon-wildlands-ubisoft-news",
+          "kind": "ubisoftNews",
+          "url": "https://www.ubisoft.com/en-us/games/tom-clancys-ghost-recon-wildlands",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always"
         }
       ],
       "aliases": [
@@ -2330,6 +2510,410 @@
           "ps5Signal": "explicit"
         }
       ]
+    },
+    "roblox": {
+      "name": "Roblox",
+      "aliases": [],
+      "igdbId": 17269,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": {
+        "official": "https://www.roblox.com/",
+        "patchNotes": "https://devforum.roblox.com/c/updates/release-notes/62"
+      },
+      "sourceGap": {
+        "reason": "Roblox updates its client and experiences on the server every week with no player-facing patch notes. The only official notes are the Developer Forum release notes (devforum.roblox.com/c/updates/release-notes/62, RSS), written for creators about Studio and the Engine and linking out to the Creator Hub, so they are not a player patch source.",
+        "next": "Priya: watch for a player-facing Roblox update page or feed. Until then the app says plainly that Roblox lists no notes.",
+        "since": "2026-11-27"
+      }
+    },
+    "horizon-forbidden-west-112874": {
+      "name": "Horizon Forbidden West",
+      "aliases": [
+        "Horizon Forbidden West Complete Edition"
+      ],
+      "igdbId": 112874,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "horizon-forbidden-west-guerrilla-bluesky",
+          "kind": "bluesky",
+          "url": "https://bsky.app/profile/guerrilla.bsky.social",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "Horizon Forbidden West"
+          ],
+          "patchOnly": true
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/horizon-forbidden-west/"
+      }
+    },
+    "horizon-zero-dawn-remastered-317103": {
+      "name": "Horizon Zero Dawn Remastered",
+      "aliases": [
+        "Horizon Zero Dawn"
+      ],
+      "igdbId": 317103,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "horizon-zero-dawn-remastered-guerrilla-bluesky",
+          "kind": "bluesky",
+          "url": "https://bsky.app/profile/guerrilla.bsky.social",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "Horizon Zero Dawn"
+          ],
+          "patchOnly": true
+        },
+        {
+          "id": "steam-2561580",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2561580/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/horizon-zero-dawn-remastered/"
+      }
+    },
+    "ea-fc-24": {
+      "name": "EA Sports FC 24",
+      "aliases": [
+        "EA FC 24",
+        "FC 24"
+      ],
+      "igdbId": 256092,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "ea-fc-24-steam",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2195250/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ]
+    },
+    "ea-ufc-6": {
+      "name": "EA Sports UFC 6",
+      "aliases": [
+        "UFC 6"
+      ],
+      "igdbId": 400095,
+      "ps5TitleIds": [],
+      "sources": [],
+      "links": {
+        "official": "https://www.ea.com/games/ufc"
+      },
+      "sourceGap": {
+        "reason": "UFC 6 has no PC version, so there is no Steam page to read. EA's site lists no UFC 6 news or update page in its sitemap (checked 2026-11-30), and EA's user agreement reserves its content from text and data mining, so ea.com is not read automatically without EA's permission.",
+        "next": "Terry: decide whether to ask EA for permission to read ea.com update pages (no email sent). Press reports cover updates as Reported meanwhile.",
+        "since": "2026-11-30"
+      }
+    },
+    "cod-bo7": {
+      "name": "Call of Duty: Black Ops 7",
+      "aliases": [
+        "Black Ops 7",
+        "BO7"
+      ],
+      "igdbId": 348220,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-bo7-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-black-ops-7-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-bo6": {
+      "name": "Call of Duty: Black Ops 6",
+      "aliases": [
+        "Black Ops 6",
+        "BO6"
+      ],
+      "igdbId": 302156,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-bo6-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-black-ops-6-|/bo6-preseason-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-mw3": {
+      "name": "Call of Duty: Modern Warfare III",
+      "aliases": [
+        "Modern Warfare III",
+        "MWIII",
+        "MW3"
+      ],
+      "igdbId": 260780,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-mw3-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-modern-warfare-iii-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-warzone": {
+      "name": "Call of Duty: Warzone",
+      "aliases": [
+        "Warzone"
+      ],
+      "exclude": [
+        "Warzone Mobile"
+      ],
+      "igdbId": 217815,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "cod-warzone-patch-notes",
+          "kind": "codPatchNotes",
+          "url": "https://www.callofduty.com/sitemap.xml",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "manual",
+          "ps5Signal": "always",
+          "slugMatch": "-warzone-"
+        }
+      ],
+      "links": {
+        "official": "https://www.callofduty.com/warzone",
+        "patchNotes": "https://www.callofduty.com/patchnotes"
+      }
+    },
+    "cod-mw2": {
+      "name": "Call of Duty: Modern Warfare II",
+      "aliases": [
+        "Modern Warfare II",
+        "MWII"
+      ],
+      "igdbId": 200165,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Modern Warfare II, so there is no official text to read.",
+        "next": "Theo: recheck the sitemap when Activision adds pages; the press covers any new patch as Reported meanwhile.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "cod-mw2019": {
+      "name": "Call of Duty: Modern Warfare",
+      "aliases": [
+        "Modern Warfare 2019",
+        "CoD MW 2019"
+      ],
+      "exclude": [
+        "Modern Warfare II",
+        "Modern Warfare III",
+        "Modern Warfare 2",
+        "Modern Warfare 3",
+        "Modern Warfare 4",
+        "Modern Warfare Remastered"
+      ],
+      "igdbId": 119177,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Modern Warfare (2019), so there is no official text to read.",
+        "next": "Theo: recheck the sitemap when Activision adds pages; the press covers any new patch as Reported meanwhile.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "cod-bo2": {
+      "name": "Call of Duty: Black Ops II",
+      "aliases": [
+        "Black Ops II",
+        "Black Ops 2"
+      ],
+      "igdbId": 1122,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Black Ops II, a PlayStation 3 game, so there is no official text to read.",
+        "next": "None while the game gets no patches; recheck if Activision posts one.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "cod-bo": {
+      "name": "Call of Duty: Black Ops",
+      "exclude": [
+        "Black Ops II",
+        "Black Ops 2",
+        "Black Ops III",
+        "Black Ops 3",
+        "Black Ops 4",
+        "Black Ops 6",
+        "Black Ops 7",
+        "Cold War",
+        "Declassified"
+      ],
+      "igdbId": 545,
+      "ps5TitleIds": [],
+      "sources": [],
+      "sourceGap": {
+        "reason": "Activision's official patch notes site lists every Call of Duty patch page in its sitemap (callofduty.com/sitemap.xml, checked 2026-11-30); it has no page for Black Ops (2010), a PlayStation 3 game, so there is no official text to read.",
+        "next": "None while the game gets no patches; recheck if Activision posts one.",
+        "since": "2026-11-30"
+      },
+      "links": {
+        "official": "https://www.callofduty.com/"
+      }
+    },
+    "path-of-exile": {
+      "name": "Path of Exile",
+      "igdbId": 1911,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "path-of-exile-ps-forum",
+          "kind": "poeForum",
+          "url": "https://www.pathofexile.com/forum/view-forum/ps4-patch-notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always"
+        }
+      ],
+      "links": {
+        "official": "https://www.pathofexile.com/",
+        "patchNotes": "https://www.pathofexile.com/forum/view-forum/ps4-patch-notes"
+      }
+    },
+    "dragon-ball-sparking-zero-279634": {
+      "name": "Dragon Ball: Sparking! Zero",
+      "igdbId": 279634,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "dragon-ball-sparking-zero-bandai-news",
+          "kind": "bandaiNews",
+          "url": "https://www.bandainamcoent.com/games/dragon-ball-sparking-zero/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always"
+        },
+        {
+          "id": "steam-1790600",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/1790600/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ]
+    },
+    "black-desert-6292": {
+      "name": "Black Desert",
+      "igdbId": 6292,
+      "steamIsPcPort": true,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "steam-582660",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/582660/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://blackdesert.pearlabyss.com/Console/"
+      }
     }
   }
 }

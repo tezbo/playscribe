@@ -3,23 +3,43 @@
 Playscribe follows semantic versioning. Each `## x.y.z` section becomes that build's "What to Test" in TestFlight,
 so write it for testers. Release steps are in docs/release.md.
 
-## 0.6.0 candidate
+## 0.7.0 candidate
 
-Playscribe 0.6 is a fresh coat: light and dark appearance, clearer art, one deck card per game, day-one patches, a moving front cover and every video in our own player. Beta 5 adds new deck dots, one look for buttons and labels over art, steadier search and accessibility fixes. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 starts with finding your games faster. The Library can now be sorted four ways, with the sort in use always shown in words, and filtered by genre. This beta also fixes issues found in 0.6.0. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for beta 5
-1. Library deck: swipe slowly, then flick. The dots under the deck follow every swipe, the current card shows as one pill, and a flick moves exactly one card. You can reach the last card and its dot.
-2. Say it with the real microphone: Add a game, Say it, tap the microphone once and say two titles, like Elden Ring and Astro Bot. Do it twice: once tap the microphone to stop, once just pause. Both times Playscribe stays open and shows both titles. Allow Speech Recognition and the Microphone if asked.
-3. Search in Closed landscape: in the Library, type "control" fast, then delete it all fast. Every tile comes back and the list is never blank. Do it ten times. Then try one search each in Book, Tabletop and Open landscape.
-4. Light mode: Playscribe now follows your phone’s appearance, so if your phone is set to Light the app turns light after this update, with no prompt. Open Settings, then Appearance, and try System, Light and Dark. The app follows each straight away. In Light, Settings is cream, not grey, and the headers on game and update pages are easy to read, including the clock and battery over the art.
+Your Duo checks for 0.7.0 beta 1
+1. In the Library, tap "Sorted by: Recently updated" and pick Date added, then Release date, then Name. The list reorders each time, the button shows the new choice, and each tile’s date line matches it (such as "Added 3 Nov 2026").
+2. Pick a sort, close the app fully and open it again. The same sort is still on.
+3. In Playing, tap "Genre: All" and pick a genre. Only those games show, and the button reads that genre. Then tap Owned: if none match, you see "No <genre> games in Owned" with Show all genres. On a game page, tap one of its genres: the Library opens filtered to it.
+4. Tabletop, at your usual text size and at the largest: open the sort and genre choices. They open as a list in the lower half, every choice fully on screen, nothing above the fold.
+5. Open Upcoming with the Duo fully open, upright and sideways. The title and its "Sorted by: Release date, soonest first" line show in full, not cut off at the left.
+6. Add a game you haven’t added before. The top of the Library says "Looking for PS5 updates…", then shows its newest update, never "No patch notes yet" when its page has notes.
+7. Open a game, then unfold the Duo. The "Press and hold a game" tip never appears over the notes.
+8. Open five games you play. Each lands on its newest update with what changed, or says plainly that no notes were found yet. No notes show a web address or a social handle.
 
-Also check
-5. Buttons that float over art (the rail, Back, Share, Play) look like glass. Labels on art (version chips, the tile status mark, "1 of 3") are a dark pill. With Reduce Transparency on (your phone’s Settings, Accessibility, Display & Text Size), the floating buttons go solid.
-6. A deck card whose headline already names the version shows no second version chip.
-7. Play an update video, a trailer and a Gallery video, Closed and in Tabletop. All play inside Playscribe, with the reflection under the video in Tabletop. If a video can’t play here, you see Open in YouTube. Full screen, Closed or Open, fills the screen and keeps playing.
-8. Add Astro Bot. Its tile shows its cover, and its page says "We don’t track this game’s updates yet."
-9. At the largest text size, Library tile dates stay on one line and the Tabletop filter chips sit after the tiles.
-10. On a game page, open More, then Check for updates. A message says what happened, also in Airplane Mode.
+Optional, if you have a minute
+9. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
+
+Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
+
+## 0.6.0
+
+Playscribe 0.6 is about one question: what changed in my game? Of the 280 most popular PS5 games that are out, 171 now show their newest PS5 update with its notes. The rest show the latest PS5 update we have, or say plainly that no PS5 notes were found yet, instead of a blank page or a PC patch. Notes no longer show stray formatting codes, and words that were missing from some notes are back. Beta 8 also fixes issues found in beta 7. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+
+Your Duo checks for beta 8
+1. Open five games you play. Each lands on its newest update. It either lists what changed, or says plainly that no notes were found yet, with a Checked time. No game opens blank or shows a PC patch as a PS5 one.
+2. Add a game you haven’t added before. Its page says "Looking for PS5 updates…", then shows them, or says none were found.
+3. In What’s new, every update row shows its year, such as 16 Sep 2026. When a version number is only reported, a short line under it says it isn’t confirmed by the publisher.
+4. Open an update that’s still loading on a slow connection. You see a spinner on its own, with no words beside it.
+5. Open an update from an old notification or share link for an update that’s gone. In every pose you see "Can’t load updates" with Retry, never a blank page and never a different update.
+6. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest. The tour has two steps, its card is readable, and the clock stays readable.
+7. Settings: the "Turn on alerts" row looks tappable, in the accent colour.
+8. Long-press a PS5 version number on an update page and copy it, in every pose.
+9. Book: the game’s art shows once, on the Contents page. More has Swap sides.
+10. Relaunch the app after a day away and open Minecraft. It opens normally, never blank.
+
+Optional, if you have a minute
+11. On the largest text size, open News and Upcoming with no connection. The error text wraps whole words.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 

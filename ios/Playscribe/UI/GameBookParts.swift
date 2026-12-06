@@ -30,7 +30,10 @@ struct PageView: View {
             VStack(alignment: .leading, spacing: 16) {
                 // Tabletop Gallery: the stage's art card is the one image (Iris on #556 at 6bc9f703: the art band above it showed
                 // the same key art a second time, its logo cut off).
-                if !(viewOnly && chapter == .gallery && !model.gallery(gameID).isEmpty) { PageArtBand(gameID: gameID) }
+                // Book: the Contents page already opens with this art (ContentsView), so the reading page does not repeat it (Terry, 1 Dec).
+                if duo.pose != .book, !(viewOnly && chapter == .gallery && !model.gallery(gameID).isEmpty) { PageArtBand(gameID: gameID) }
+                // With no band above it, the reading page's first line keeps clear of the top edge (Iris, #724).
+                if duo.pose == .book { Color.clear.frame(height: 12).accessibilityHidden(true) }
                 StaleHint()
                 Group {
                     switch chapter {
@@ -44,6 +47,9 @@ struct PageView: View {
                                 }
                             }
                             .pageTurn(key: r.id)
+                        } else if model.isMissingSelection(gameID) {
+                            // The stage above the fold is view only: Tabletop shows this in the lower half instead.
+                            if !viewOnly { MissingUpdateView(gameID: gameID) }
                         } else if let g = model.game(gameID) {
                             NoNotesPage(game: g)
                         }
@@ -107,6 +113,8 @@ struct PageView: View {
         // read at (RootView copies it here; 0.5.6 hotfix).
         .onChange(of: model.nav.selected?[gameID]) { _, new in
             if let new, ReadingPlace.mark(model.nav.anchors[anchorKey])?.hasPrefix("mark-\(new)-") == true { restore(); return }
+            // The update unfolding moved here, read between its title and its first section: no section to return to, so its pixel offset (bug-075).
+            if let new, model.nav.pagedPush?.ref.releaseID == new, let a = model.nav.anchors[anchorKey], ReadingPlace.mark(a) == nil, Double(a) != nil { restore(); return }
             position.scrollTo(edge: .top)
         }
         .background(PlayscribeRole.bg)
@@ -167,6 +175,7 @@ struct PageArtBand: View {
         let hasArt = asset != nil || game?.heroArtURL != nil || game?.coverURL != nil
         Group {
             if coverOnly || (asset == nil && game?.heroArtURL == nil && game?.coverURL != nil) {
+                // Closed: the band runs on under the rail, so the thumbnail keeps clear of that strip (bug-076, Quinn on 381234).
                 CoverHeader(game: game, asset: asset)
             } else {
                 ArtView(asset: asset, game: game)
@@ -177,6 +186,9 @@ struct PageArtBand: View {
         .frame(maxWidth: .infinity)
         .clipped()
         .modifier(ExtensionUnlessSlim(slim: slim || !extendsUnderRail))
+        // bug-076 (Iris, Closed): the art runs to the trailing screen edge, behind the rail column, as the update page's does in
+        // portrait. The rail's controls keep their own glass; nothing else moves. Other poses keep their band as it was.
+        .ignoresSafeArea(.container, edges: duo.pose == .closed ? .trailing : [])
         .accessibilityHidden(true)
     }
 }
@@ -208,14 +220,23 @@ struct FadeMask: ViewModifier {
 struct CoverHeader: View {
     var game: CatalogGame?
     var asset: String?
+    @Environment(\.colorScheme) private var scheme
+    /// bug-076 (Iris, Tomb Raider: Catalyst): a warm, dim wash of the cover's colours across the whole full-bleed band (scaled past the
+    /// edges so the blur has no smear), the thumbnail at the leading margin like a book on a shelf: clear of the rail and housing in
+    /// every pose by construction.
     var body: some View {
         GeometryReader { geo in
-            ZStack(alignment: .trailing) {
-                cover.scaledToFill().frame(width: geo.size.width, height: geo.size.height).blur(radius: 30).brightness(-0.35).clipped()
-                cover.scaledToFit().frame(height: geo.size.height * 0.6).padding(.trailing, 24)
+            ZStack(alignment: .leading) {
+                cover.scaledToFill().frame(width: geo.size.width, height: geo.size.height).clipped()
+                    .scaleEffect(1.3).blur(radius: 40).clipped()
+                Color.black.opacity(scheme == .dark ? 0.55 : 0.45)
+                cover.scaledToFit().frame(height: geo.size.height * 0.6).padding(.leading, 20)
             }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .clipped()
         }
-        .modifier(FadeMask())
+        // Dark: only the bottom fade into the page. The leading fade would dim the thumbnail the band is built around.
+        .modifier(FadeMask(enabled: false))
     }
 
     @ViewBuilder private var cover: some View {
@@ -229,6 +250,11 @@ struct CoverHeader: View {
 /// One release on the Page: header, then GR-3's story-first body, with spoilers inline (D-6).
 struct ReleasePage: View {
     @Environment(AppModel.self) private var model
+    /// Height of the copyable version line's text, to sit the reported note under the text rather than under its 44 pt hit frame.
+    @State private var versionTextHeight: CGFloat = 0
+    /// polish-reported-note-spacing (Iris, #744 sign): the note sits about half as far under the Reported line as the gap above
+    /// Checked (13 pt at std, Closed portrait 29f7471): 2 pt stack spacing plus this.
+    @ScaledMetric(relativeTo: .subheadline) private var noteGap: CGFloat = 4
     @Environment(\.duo) private var duo
     var release: Release
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -240,7 +266,9 @@ struct ReleasePage: View {
         let unread = model.isUnread(r)
         // Whole words always; the name never shrinks below the headline (22 pt).
         VStack(alignment: .leading, spacing: 6) {
-            WholeWordText(text: r.displayName, font: Self.nameFont, lines: 4, color: nil)
+            // r054-release-title-cap-std: at most 6 lines at standard sizes, 4 at accessibility sizes (a 40 pt title is tall); whole words
+            // and "…", the full title stays in the VoiceOver label (WholeWordText keeps it).
+            WholeWordText(text: r.displayName, font: Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("releaseTitle")
             if unread {
                 Text("New").font(PlayscribeFont.caption.weight(.bold)).foregroundStyle(PlayscribeRole.newText)
@@ -265,25 +293,64 @@ struct ReleasePage: View {
             if r.isPS5Listed && typeSize.isAccessibilitySize { HStack { Spacer(minLength: 0); ShareUpdateButton(release: r) } }
             if let h = ps5Page ? r.ps5Headline : r.headline {
                 WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 4 : 3, color: nil)
-            } else if !r.notes.isEmpty {
-                Text("Fixes and tuning").font(PlayscribeFont.title2)
             }
-            // Date and read time share one row (a gap, not a dot); at AX sizes they stack.
+            // No headline in the feed: no subtitle at all, never a filler (bug-078). Date and read time share one row (a gap, not a dot); at AX sizes they stack.
             let dateRow = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
             dateRow {
                 Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
-                if let minutes = r.readMinutes {
-                    Text("\(minutes) min read").accessibilityLabel("About \(minutes) minute\(minutes == 1 ? "" : "s") to read")
+                if let read = r.readTimeLabel(ps5Page: ps5Page) {
+                    Text(read.text).accessibilityLabel(read.spoken)
                 }
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
-                if let v = status.version { Text(v).font(PlayscribeFont.subheadline).monospacedDigit().foregroundStyle(PlayscribeRole.textSecondary) }
+            // Closed's update page is a pushed page with no More: the copy glyph sits inline at the end of the version line, beside the
+            // number it copies (Iris, #731). Other poses carry Copy PS5 version in More.
+            if duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                        .accessibilityIdentifier("ps5Status")
+                    if let v = status.version {
+                        Button { model.copyPS5Version(r) } label: {
+                            (Text(v.keepingVersionsTogether).foregroundStyle(PlayscribeRole.textSecondary)
+                                + Text("\u{00A0}") + Text(Image(systemName: "doc.on.doc")).foregroundStyle(PlayscribeRole.action))
+                                .font(PlayscribeFont.subheadline).monospacedDigit()
+                                .multilineTextAlignment(.leading)
+                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { versionTextHeight = $0 }
+                                .frame(minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .tappableFrame()
+                        .accessibilityLabel("Copy PS5 version \(r.copyablePS5Version ?? "")")
+                        .accessibilityIdentifier("copyPS5Version")
+                    }
+                    if let n = status.note {
+                        // The 44 pt frame pads the version text by (44 - text) / 2 below it; lift the note by that, so the gap is the text's.
+                        Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, noteGap - max(0, 44 - versionTextHeight) / 2)
+                            // It overlaps the bottom of the copy button's 44 pt frame: read-only text, so taps go to the button (Iris, #749).
+                            .allowsHitTesting(false)
+                    }
+                }
+                .copyablePS5Version(r, model: model)
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                    if let v = status.version { Text(v.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1).foregroundStyle(PlayscribeRole.textSecondary) }
+                    if let n = status.note { Text(n).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, noteGap) }
+                }
+                .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
+                .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
+                .accessibilityIdentifier("ps5Status")
+                // Copy the console's own number to paste or check against a PS5: long-press (or the VoiceOver action) on the status block.
+                .copyablePS5Version(r, model: model)
             }
-            .accessibilityElement(children: .ignore).accessibilityLabel(status.spoken)
-            .accessibilityAddTraits(.isStaticText)   // read as text, never audited as a control (d194c511)
-            .accessibilityIdentifier("ps5Status")
+            // Honest-miss state 4: every update page says when it was checked, unless the no-notes text already gives the time.
+            if r.isPS5Listed && !HonestMiss.hasNoNotes(r) {
+                Text(model.timeLine(r.gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityLabel(model.timeLineSpoken(r.gameID))
+                    .accessibilityIdentifier("checkedLine")
+            }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             ForYouCard(release: r)
@@ -310,9 +377,6 @@ struct SpoilerLine: View {
         Button {
             model.setSpoilersShown(gameID, !shown)
             model.show(Toast(text: shown ? "Spoilers hidden" : "Spoilers shown"))
-            // Only the person's own flip moves the tour on: watching the stored value also caught the demo route setting it,
-            // which ended step 3 before its card showed (c73186d2, tour/3).
-            model.tourNoticed(spoilersToggled: true)
         } label: {
             // At accessibility sizes the label takes the full width in whole words and the Show button sits under it,
             // on its own 44 pt line, so the label never breaks by letter and the button is never cut by the next row.
@@ -333,7 +397,6 @@ struct SpoilerLine: View {
         }
         .buttonStyle(.plain)
         .tappableFrame()
-        .tourAnchor(.spoiler)
     }
 }
 
@@ -400,15 +463,15 @@ struct GameLinks: View {
     }
 }
 
-/// Tabletop: the genres line under the title (Iris, bug-tabletop-game-details-missing). Whole words, wraps, hidden with no genres.
+/// Tabletop: the genres under the title in the lower half (Iris, bug-tabletop-game-details-missing), as capsules that open the Library on that genre. Hidden with no genres.
 struct GameGenresLine: View {
     var game: CatalogGame
     var body: some View {
         let info = game.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
         let genres = info?.genres ?? game.igdbID.flatMap { UpcomingStore.shared.extras[$0] }?.genres ?? []
         if !genres.isEmpty {
-            Text(genres.joined(separator: ", ")).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            // s-08: the lower half is where controls live, so each genre is a tappable capsule here (the stage stays view only).
+            FlowLayout(spacing: 8) { ForEach(genres, id: \.self) { g in GenreLink(genre: g) } }
         }
     }
 }
@@ -463,7 +526,7 @@ struct GameBasicsView: View {
         return Array(unique.prefix(3))
     }
 
-    static let noDetailsLine = "More about this game soon."
+    static let noDetailsLine = "More about this game isn’t available yet."
     /// True when nothing about the game can be shown: no About, no Story, no genres, no trailer, no links.
     static func hasNoDetails(info: GameBasics?, summary: String?, trailers: Int) -> Bool {
         summary == nil && info?.storyline == nil && (info?.genres ?? []).isEmpty && trailers == 0
@@ -489,9 +552,11 @@ struct GameBasicsView: View {
                 Text(move).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
             }
             if !genres.isEmpty {
-                Text(genres.joined(separator: ", ")).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    // Wraps, never a silent cut (Iris: Tabletop AX5 showed only "Role-playing").
-                    .fixedSize(horizontal: false, vertical: true)
+                // s-08: each genre is a link to the Library filtered to it (status chip on All). Bordered, not filled: only "New update"
+                // is filled. Wraps on whole words (Iris: Tabletop AX5 showed only "Role-playing"). The upper stage's line stays plain text.
+                FlowLayout(spacing: 8) {
+                    ForEach(genres, id: \.self) { g in GenreLink(genre: g) }
+                }
             }
             if !videos.isEmpty {
                 ForEach(videos, id: \.youtubeId) { v in
@@ -658,7 +723,11 @@ struct TrailerView: View {
                                                video: ReleaseVideo(youtubeID: videoID, label: name, duration: nil, posted: "", posterAsset: nil),
                                                game: game, gameName: game?.name ?? "", release: nil, onClose: close)
                         } else if fullScreen && FullBleedVideo.offered(in: duo.pose) {
-                            FullBleedVideo(controller: controller, posterAsset: nil, game: gameID.flatMap { model.game($0) }) { fullScreen = false }
+                            // The video's own title, then the game (Iris's specBands), never the game twice.
+                            let gameName = gameID.flatMap { model.game($0)?.name } ?? ""
+                            FullBleedVideo(controller: controller, posterAsset: nil, game: gameID.flatMap { model.game($0) },
+                                           title: name == gameName || gameName.isEmpty ? name : "\(name), \(gameName)",
+                                           division: duo.division, occlusions: duo.occlusions) { fullScreen = false }
                         } else {
                             framed(controller)
                         }
@@ -666,7 +735,10 @@ struct TrailerView: View {
                 }
                 .background(Color.black)
                 .overlay(alignment: .bottomLeading) { VideoTimeProbe(controller: controller) }
-                .onChange(of: [duo.pose == .tabletop, controller != nil], initial: true) { controller?.setNativeControls(duo.pose != .tabletop) }
+                .onChange(of: [duo.pose == .tabletop, controller != nil, fullScreen], initial: true) {
+                    // bug-071: in full screen our band controls drive the player, so YouTube's are off (controls=0).
+                    controller?.setNativeControls(duo.pose != .tabletop && !fullScreen)
+                }
                 .onChange(of: FullBleedVideo.offered(in: duo.pose)) { _, offered in if !offered { fullScreen = false } }
                 .toolbarVisibility(duo.pose == .tabletop || fullScreen ? .hidden : .automatic, for: .navigationBar)
                 .toolbar {
@@ -720,7 +792,25 @@ struct ContentsView: View {
     @State private var position = ScrollPosition(idType: String.self)
     @State private var anchorY: CGFloat = 0
     @State private var tocPinned = false
+    /// polish-pose-change-scroll-anchor: the update list's place (a row and the distance into it), shared with the one-column page.
+    @State private var marks = ReadingPlace.Marks()
+    @State private var insetTop: CGFloat = 0
+    @State private var liveOffset: CGFloat = 0
     var gameID: String
+
+    /// polish-pose-change-scroll-anchor (Jun, beta 7: unfolding to Tabletop landed the list at the top of the page): the update list
+    /// comes back at the row and the distance into it that the one-column page saved, the way GamePageColumn restores it.
+    private func restoreList() {
+        guard model.section(gameID) == .updates, duo.pose == .tabletop,
+              let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(150))
+            position.scrollTo(id: place.id, anchor: .top)
+            try? await Task.sleep(for: .milliseconds(250))
+            let now = marks.tops[place.id] ?? 0
+            position.scrollTo(y: liveOffset + now - (insetTop + 1) + CGFloat(place.within))
+        }
+    }
 
     private var leading: CGFloat { duo.hingeInset(16, facingHinge: pageOnLeft) }
     private var trailing: CGFloat { duo.hingeInset(16, facingHinge: !pageOnLeft) + railWidth }
@@ -744,12 +834,18 @@ struct ContentsView: View {
                 LazyVStack(alignment: .leading, spacing: 14, pinnedViews: duo.pose == .book ? .sectionHeaders : []) {
                     // Book: the left page opens with the game's art, as the one-column page does.
                     if duo.pose == .book { PageArtBand(gameID: gameID) }
+                    if duo.pose == .tabletop, model.section(gameID) == .updates {
+                        TabletopUpdateState(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
+                    }
                     // Tabletop: the video rows come first in the lower panel, above the title and search (Iris order, #511). Inside
                     // the lazy list's body they were never built at AX5, where the head fills the panel (Mac at c072400: no
                     // "Play trailer" to reach).
                     if duo.pose == .tabletop, [.updates, .gallery].contains(model.section(gameID)) {
                         TabletopTrailerRow(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                     }
+                    // Tabletop, Companion: the Trophies and Maps rows first in the lower panel's scroll, so a row that wraps at
+                    // AX5 grows and pushes the rest down. Pinned under the bar they were held to 44 pt and overlapped (Quinn, 3c8ed67).
+                    if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {
@@ -776,6 +872,16 @@ struct ContentsView: View {
             .modifier(ScrolledTopEdge(active: duo.pose == .tabletop, ink: PlayscribeRole.surface))
             .clearsMessages()
             .scrollPosition($position)
+            .environment(\.readingMarks, marks)
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
+            .onAppear(perform: restoreList)
+            .onChange(of: duo.pose) { restoreList() }
+            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
+            .onScrollPhaseChange { old, phase in
+                guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
+                model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
+            }
             .accessibilityIdentifier("contentsScroll")
             .scrollIndicators(.hidden)
         }
@@ -802,6 +908,38 @@ struct CompanionFilter: View {
             .frame(minHeight: 44)
             .tappableFrame()
             .accessibilityIdentifier("companionFilter")
+        }
+    }
+}
+
+/// Tabletop: the stage above the fold is view only, so the state of the update it shows (E-3, or no notes with the time line)
+/// is the lower half's first line, directly under the section tabs and above Play trailer (Iris, #718 nit).
+struct TabletopUpdateState: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.sourceSearchShown(gameID) {
+            // Source on add: first in the lower half, with Retry here and not on the stage (nothing tappable above the fold).
+            SourceSearchLine(gameID: gameID)
+        } else if model.isMissingSelection(gameID) {
+            MissingUpdateView(gameID: gameID)
+        } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(HonestMiss.pageLine(r))
+                Text(model.timeLine(gameID))
+            }
+            .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
+            .accessibilityIdentifier("noPatchNotes")
+        } else if !model.ps5Releases(gameID).isEmpty {
+            // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
+            // own line under its newest row is not drawn there (one time line per screen).
+            Text(model.timeLine(gameID)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(model.timeLineSpoken(gameID))
+                .accessibilityIdentifier("checkedLine")
         }
     }
 }
@@ -838,7 +976,7 @@ struct ContentsHead: View {
             if duo.pose == .tabletop, let game { GameGenresLine(game: game) }
             if model.entry(gameID) == nil, let game {
                 Button("Add to library") { model.addGame(game, status: .watching) }
-                    .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeColor.onAccent).hitTarget()
+                    .buttonStyle(.borderedProminent).foregroundStyle(PlayscribeRole.onAction).hitTarget()
             }
         }
     }
@@ -939,6 +1077,7 @@ struct NotesSearchField: View {
                 Image(systemName: "magnifyingglass").foregroundStyle(PlayscribeRole.textSecondary)
                 TextField(prompt, text: $model.noteQuery)
                     .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
                     .submitLabel(.search)
                     .onSubmit { model.rememberSearch(model.noteQuery) }
                 if !model.noteQuery.isEmpty {
@@ -1026,14 +1165,33 @@ struct ReleaseTimeline: View {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
                 // is nothing (untracked: "We don't track this game's updates yet."; tracked: "No updates yet." and Checked).
-                if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID).padding(.top, 2) }
+                if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID, showsSource: false).padding(.top, 2) }
+            }
+            // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).
+            if let line = HonestMiss.pcOnlyLine(model.releases(gameID)) {
+                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 8)
+                    .accessibilityLabel(HonestMiss.pcOnlyLine(model.releases(gameID), spoken: true) ?? line)
+                    .accessibilityIdentifier("pcOnlyLine")
             }
             // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
             // keep the selected row filled, beside the page that shows it.
             let first = (ps5.first ?? pc.first)?.id
-            ForEach(ps5) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
+            ForEach(ps5) { r in
+                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
+                // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
+                if r.id == ps5.first?.id, duo.pose != .tabletop { checkedLine }
+            }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
         }
+    }
+
+    private var checkedLine: some View {
+        Text(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+            .padding(.horizontal, 10).padding(.bottom, 6)
+            .accessibilityLabel(model.timeLineSpoken(gameID))
+            .accessibilityIdentifier("checkedLine")
     }
 
     private func row(_ r: Release, selected: Bool, divided: Bool) -> some View {
@@ -1047,7 +1205,7 @@ struct ReleaseTimeline: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("releaseRow-\(r.displayName)")
-        .id("row-\(r.id)")
+        .readingMark("row-\(r.id)")
         .accessibilityAddTraits(selected ? .isSelected : [])
         .tappableFrame()
         .readToggleActions(r)
@@ -1219,11 +1377,15 @@ struct ReleaseDetailView: View {
     @State private var position = ScrollPosition(idType: String.self)
     @State private var insetTop: CGFloat = 0
     @State private var marks = ReadingPlace.Marks()
+    @State private var liveOffset: CGFloat = 0
     var gameID: String
     var releaseID: String
 
     /// Where this pushed release was read (0.5.6): unfolding moves it onto the Page, which picks this up (RootView).
     static func anchorKey(_ releaseID: String) -> String { "detail-\(releaseID)" }
+    /// Set when folding back to one column pushes this release again (AppModel.enterOneColumn): the pushed page comes up at that place,
+    /// once. A normal open still starts at the top (bug-075).
+    static func restoreKey(_ releaseID: String) -> String { "detail-restore-\(releaseID)" }
 
     var body: some View {
         ScrollView {
@@ -1231,6 +1393,9 @@ struct ReleaseDetailView: View {
                 PageArtBand(gameID: gameID)
                 if let r = model.release(gameID, releaseID) {
                     ReleasePage(release: r).padding(.horizontal, 20)
+                } else {
+                    // An update the app can't find (a stale link, a share, a feed that dropped it) is never a blank page.
+                    MissingUpdateView(gameID: gameID).padding(.horizontal, 20)
                 }
             }
             .padding(.bottom, 24)
@@ -1238,9 +1403,24 @@ struct ReleaseDetailView: View {
         }
         .scrollPosition($position)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
         .onScrollPhaseChange { old, phase in
             guard phase == .idle, old == .interacting || old == .decelerating else { return }
+            // The section the reader is in; between the title and the first section there is none, so the pixel offset stands in for
+            // it (bug-075: that place was lost, and Book opened the update at its top).
             model.nav.anchors[Self.anchorKey(releaseID)] = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode)
+                ?? (liveOffset > 0 ? String(Int(liveOffset)) : nil)
+        }
+        .onAppear {
+            guard let saved = model.nav.anchors[Self.restoreKey(releaseID)] else { return }
+            model.nav.anchors[Self.restoreKey(releaseID)] = nil
+            let mark = ReadingPlace.mark(saved)
+            Task { @MainActor in
+                if mark == nil, let y = Double(saved), y > 0 { position.scrollTo(y: y); return }
+                guard let mark else { return }
+                try? await Task.sleep(for: .milliseconds(300))
+                position.scrollTo(id: mark, anchor: .top)
+            }
         }
         // Closed portrait to landscape rewraps the notes: back to the section, not the old offset.
         .onChange(of: duo.isLandscape) {
@@ -1384,7 +1564,7 @@ struct LinksSheet: View {
         // One log line per opened row, so a QA run can confirm the tap reached the system (#493: the simulator showed black).
         .environment(\.openURL, OpenURLAction { url in
             Logger(subsystem: "co.codeconnectors.playscribe", category: "links").info("links open: \(url.host() ?? "?", privacy: .public)")
-            return model.playVideoLink(url) ? .handled : .systemAction
+            return model.openLink(url) ? .handled : .systemAction
         })
     }
 
@@ -1414,5 +1594,33 @@ struct WordFlow: Layout {
             x += s.width + hSpacing; row = max(row, s.height); maxX = max(maxX, x - hSpacing)
         }
         return (points, CGSize(width: maxX, height: y + row))
+    }
+}
+
+
+/// s-08-library-genre-filter: a genre on a game page, as a capsule that opens the Library on Playing with that genre set and the status
+/// chip on All. Outlined in the action colour, never filled; at least 44 pt tall; the name wraps on whole words.
+struct GenreLink: View {
+    @Environment(AppModel.self) private var model
+    var genre: String
+
+    var body: some View {
+        Button { model.showLibrary(genre: genre) } label: {
+            Text(genre)
+                .font(PlayscribeFont.subheadline)
+                .foregroundStyle(PlayscribeRole.action)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .frame(minHeight: 44)
+                .overlay { Capsule().strokeBorder(PlayscribeRole.action, lineWidth: 1) }
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(genre). Shows your \(genre) games")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("genreLink-\(genre)")
+        .tappableFrame()
     }
 }

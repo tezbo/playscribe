@@ -22,6 +22,30 @@ extension AppModel {
     /// "3 Nov, 14:20"
     static func checkedStamp(_ d: Date) -> String { "\(d.localDayMonth), \(d.formatted(date: .omitted, time: .shortened))" }
 
+    /// Honest-miss state 4: "12 min ago", "3 h ago" under 24 h, else a day and month ("28 Nov"). Local time. Plain facts, no promises.
+    static func checkedAgo(_ d: Date, now: Date = .now) -> String {
+        let s = max(0, now.timeIntervalSince(d))
+        if s < 60 { return "just now" }
+        if s < 3600 { return "\(Int(s / 60)) min ago" }
+        if s < 86_400 { return "\(Int(s / 3600)) h ago" }
+        return d.localShortDay   // "22 Oct 2026": the list's own form, so no screen mixes two (Iris)
+    }
+
+    /// What VoiceOver reads: "12 minutes ago", "3 hours ago", "22 October 2026".
+    static func checkedAgoSpoken(_ d: Date, now: Date = .now) -> String {
+        let s = max(0, now.timeIntervalSince(d))
+        func n(_ v: Int, _ unit: String) -> String { "\(v) \(unit)\(v == 1 ? "" : "s") ago" }
+        if s < 60 { return "just now" }
+        if s < 3600 { return n(Int(s / 60), "minute") }
+        if s < 86_400 { return n(Int(s / 3600), "hour") }
+        return d.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB")).day().month(.wide).year())
+    }
+
+    static func checkedSentenceSpoken(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgoSpoken(d, now: now))." }
+
+    /// "Checked 12 min ago." or "Checked 28 Nov." (spec: every game page and update page shows it, always).
+    static func checkedSentence(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgo(d, now: now))." }
+
     /// Retry: check again and say the result aloud, since the line changes silently (a11y pass).
     func retryCheck() async {
         await refreshFeed()
@@ -106,13 +130,19 @@ struct NoUpdatesLine: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     var gameID: String
+    /// Source on add: the state shows here (game page, Book and Open's reading pane). Off where another place owns it (Tabletop's
+    /// lower half leads with it, and its stage above the fold shows art and title only).
+    var showsSource = true
+    @Environment(\.viewOnlyStage) private var viewOnly
     /// The "checked, nothing yet" line. Only a game in the library promises to tell the reader (Tabletop's lower half, Iris): a game
     /// that is only being browsed has no alert to promise, so it says the plain fact.
     static func checkedCopy(tabletop: Bool, inLibrary: Bool) -> String {
-        tabletop && inLibrary ? "No updates yet. We’ll tell you when the first one lands." : "No updates yet."
+        tabletop && inLibrary ? "No updates yet." : "No updates yet."
     }
     var body: some View {
-        if model.feedTracksGame(gameID) {
+        if model.sourceSearchShown(gameID) {
+            if showsSource && !viewOnly { SourceSearchLine(gameID: gameID) }
+        } else if model.feedTracksGame(gameID) {
             VStack(alignment: .leading, spacing: 2) {
                 switch model.checkState {
                 // Tabletop's lower half is the only place a reader looks for why there is nothing (Iris, bug-tabletop-game-details-missing).

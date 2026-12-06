@@ -101,6 +101,7 @@ final class NotificationService: NSObject {
                 content.title = g.name
                 content.body = "Out today on PS5"
                 content.sound = .default
+                content.userInfo = ["kind": "release-day", "gameId": g.id]
                 // The UTC day number, at 09:00 on the device: "out today" never disagrees with the printed date.
                 var parts = Date.utcCalendar.dateComponents([.year, .month, .day], from: day)
                 parts.hour = 9
@@ -135,8 +136,9 @@ final class NotificationService: NSObject {
             center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix("plus-leaving-") })
             for i in due {
                 let content = UNMutableNotificationContent()
-                content.title = "PS Plus games leaving soon"
+                content.title = "PS Plus games leaving soon"  // copy-lint: ok, category name for content that is leaving, a fact about the content
                 content.body = i.body
+                content.userInfo = ["kind": "plus-leaving"]
                 if i.passive { content.interruptionLevel = .passive } else { content.sound = .default }
                 center.add(UNNotificationRequest(identifier: i.id, content: content,
                                                  trigger: UNCalendarNotificationTrigger(dateMatching: i.parts, repeats: false)))
@@ -161,6 +163,7 @@ final class NotificationService: NSObject {
             content.title = g.name
             content.body = [line, g.ps5DateLine.flatMap { $0 == "Release date TBA" ? nil : $0 }].compactMap { $0 }.joined(separator: ". ")
             content.interruptionLevel = .passive
+            content.userInfo = ["kind": "date-move", "gameId": g.id]
             center.add(UNNotificationRequest(identifier: "date-move-\(key)", content: content, trigger: nil))
         }
         model.data.notifiedMoves = done
@@ -274,8 +277,10 @@ final class NotificationService: NSObject {
         c.title = game.name
         c.body = body(for: release)
         c.threadIdentifier = game.id
-        c.interruptionLevel = release.kind.countsAsMajor ? .active : .passive
-        c.sound = release.kind.countsAsMajor ? .default : nil
+        // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
+        // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
+        c.interruptionLevel = .active
+        c.sound = .default
         c.badge = NSNumber(value: badge)
         c.userInfo = ["gameId": game.id, "releaseId": release.id]
         c.categoryIdentifier = "release"
@@ -289,9 +294,9 @@ final class NotificationService: NSObject {
         return fit("\(release.displayName): \(head)")
     }
 
-    /// The first PS5 change line, or the editorial push line; the part before any colon or semicolon.
+    /// The editorial push line, else the headline (the feed no longer repeats it as a key change, bug-097), else the first PS5 change line; the part before any colon or semicolon.
     static func headline(for release: Release) -> String? {
-        let raw = release.pushLine.flatMap { PCOnly.matches($0) ? nil : $0 } ?? release.ps5KeyChanges.first
+        let raw = release.pushLine.flatMap { PCOnly.matches($0) ? nil : $0 } ?? release.headline.flatMap { PCOnly.matches($0) ? nil : $0 } ?? release.ps5KeyChanges.first
         guard let raw else { return nil }
         var line = String(raw.split(whereSeparator: { $0 == ":" || $0 == ";" }).first ?? Substring(raw))
             .trimmingCharacters(in: CharacterSet(charactersIn: " .,"))
@@ -342,9 +347,13 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         let info = notification.request.content.userInfo
         let gameID = info["gameId"] as? String
         let releaseID = info["releaseId"] as? String
+        let notesArrived = (info["kind"] as? String) == "notes-arrived"
         nonisolated(unsafe) let done = completionHandler
         Task { @MainActor in
-            if let gameID, let releaseID { self.model?.releaseArrivedInForeground(gameID: gameID, releaseID: releaseID) }
+            if let gameID, let releaseID {
+                if notesArrived { self.model?.notesArrivedInForeground(gameID: gameID, releaseID: releaseID) }
+                else { self.model?.releaseArrivedInForeground(gameID: gameID, releaseID: releaseID) }
+            }
             done([.badge, .list])
         }
     }
@@ -352,19 +361,59 @@ extension NotificationService: UNUserNotificationCenterDelegate {
     /// N-6: tapping opens that release in whatever pose the device is in. The handler is called on the main actor (see above).
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                             withCompletionHandler completionHandler: @escaping () -> Void) {
-        let info = response.notification.request.content.userInfo
-        let gameID = info["gameId"] as? String
-        let releaseID = info["releaseId"] as? String
+        let route = NotificationRoute(identifier: response.notification.request.identifier,
+                                      userInfo: response.notification.request.content.userInfo)
         nonisolated(unsafe) let done = completionHandler
         Task { @MainActor in
-            if let gameID, let releaseID {
-                self.launchedFromNotification = true
-                #if INTERNAL
-                self.qaLastResponse = "\(gameID)/\(releaseID); model \(self.model == nil ? "nil" : "set")"
-                #endif
-                self.model?.openRelease(gameID: gameID, releaseID: releaseID)
+            self.launchedFromNotification = true
+            #if INTERNAL
+            self.qaLastResponse = "\(route); model \(self.model == nil ? "nil" : "set")"
+            // The hosted notify scenario reads this file to know the tap reached the app, as sim-use's tree can still show
+            // the home screen after a relaunch (run 46149163927).
+            if let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+                try? self.qaLastResponse?.write(to: dir.appendingPathComponent("qa-last-response.txt"), atomically: true, encoding: .utf8)
             }
+            #endif
+            self.model?.open(route)
             done()
+        }
+    }
+}
+
+/// bug-079 (Terry, beta 6: the PS Plus alert opened the app wherever it was): every notification opens its own screen.
+/// Read from the payload's `gameId` / `releaseId` / `kind`, or, for a local alert an older build scheduled without them,
+/// from its identifier. Anything else (team alerts) opens the Library at the top.
+nonisolated enum NotificationRoute: Equatable, Sendable, CustomStringConvertible {
+    /// A PS5 update (pushed, simulated or day-one): that update's page; Back goes to the game's page.
+    case release(gameID: String, releaseID: String)
+    /// A game's own alert (release day, date move, issue fixed): the game's page.
+    case game(String)
+    /// PS Plus leaving soon: the Library, scrolled to the PS Plus card.
+    case plusCard
+    case library
+
+    init(identifier: String, userInfo: [AnyHashable: Any]) {
+        let gameID = (userInfo["gameId"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        let kind = userInfo["kind"] as? String
+        if let gameID, let releaseID = userInfo["releaseId"] as? String, !releaseID.isEmpty {
+            self = .release(gameID: gameID, releaseID: releaseID)
+        } else if kind == "plus-leaving" || identifier.hasPrefix("plus-leaving-") {
+            self = .plusCard
+        } else if let gameID {
+            self = .game(gameID)
+        } else if identifier.hasPrefix("release-day-"), identifier.count > "release-day-".count {
+            self = .game(String(identifier.dropFirst("release-day-".count)))
+        } else {
+            self = .library
+        }
+    }
+
+    var description: String {
+        switch self {
+        case let .release(g, r): "\(g)/\(r)"
+        case let .game(g): "game \(g)"
+        case .plusCard: "plus card"
+        case .library: "library"
         }
     }
 }
@@ -560,6 +609,10 @@ enum PushRegistrar {
     }
 
     static var baseURL: URL? {
+        #if INTERNAL
+        // QA: -qaNoFeed YES runs as if the feed were unreachable (a first launch offline), e.g. for the tour's fallback (bug-077).
+        if UserDefaults.standard.bool(forKey: "qaNoFeed") { return nil }
+        #endif
         guard let s = Bundle.main.object(forInfoDictionaryKey: "PlayscribeAPIBaseURL") as? String, !s.isEmpty else { return nil }
         return URL(string: s)
     }

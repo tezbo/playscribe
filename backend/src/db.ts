@@ -88,7 +88,8 @@ CREATE TABLE IF NOT EXISTS source_state (
   last_fetched_at TEXT,
   last_status INTEGER,
   last_error TEXT,
-  blocked INTEGER NOT NULL DEFAULT 0 -- 403 or robots.txt: stays off until a person changes the registry
+  blocked INTEGER NOT NULL DEFAULT 0, -- 403 or robots.txt: stays off until a person changes the registry
+  last_ok_at TEXT                    -- the last fetch that read the source (status 200); last_fetched_at is the last attempt
 );
 
 CREATE TABLE IF NOT EXISTS devices (
@@ -109,6 +110,17 @@ CREATE TABLE IF NOT EXISTS follows (
 );
 
 -- IGDB cover per PS Plus lineup title, resolved by name once (null = looked, not found; retried after a week).
+-- A one-game check asked for through the relay (source on add): what the Feed found for that IGDB game, and when.
+-- status: polled (a source was read), no-source (no Steam page or registry source: Priya's source queue reads these), unknown (IGDB has no such game).
+CREATE TABLE IF NOT EXISTS source_checks (
+  igdb_id INTEGER PRIMARY KEY,
+  game_id TEXT,
+  name TEXT,
+  status TEXT NOT NULL,
+  releases INTEGER NOT NULL DEFAULT 0,
+  checked_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS plus_covers (
   name TEXT PRIMARY KEY,
   cover_id TEXT,
@@ -139,6 +151,15 @@ CREATE TABLE IF NOT EXISTS dead_tokens (
   found_at TEXT NOT NULL
 );
 
+-- s-notes-alert-lag-headline: one row per PS5 update, the hours from going live on PS5 to its notes first reaching the feed.
+CREATE TABLE IF NOT EXISTS alert_lags (
+  release_id TEXT PRIMARY KEY,
+  game_id TEXT NOT NULL,
+  hours REAL NOT NULL,
+  library INTEGER NOT NULL,
+  top300 INTEGER NOT NULL,
+  measured_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS push_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   release_id TEXT NOT NULL,
@@ -156,6 +177,8 @@ export const openDb = (path: string): DB => {
   // Columns added after the first feed went out; CREATE TABLE IF NOT EXISTS leaves old tables as they were.
   const has = (table: string, col: string) => (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === col)
   if (!has('source_state', 'fail_streak')) db.exec('ALTER TABLE source_state ADD COLUMN fail_streak INTEGER NOT NULL DEFAULT 0')
+  // An older row whose last attempt succeeded was read then.
+  if (!has('source_state', 'last_ok_at')) db.exec("ALTER TABLE source_state ADD COLUMN last_ok_at TEXT; UPDATE source_state SET last_ok_at = last_fetched_at WHERE last_status = 200")
   if (!has('games', 'ps5_release_precision')) db.exec('ALTER TABLE games ADD COLUMN ps5_release_precision TEXT')
   // Early Access before a later full release (r052-early-access-dates); igdb_rev says which IGDB rules last filled the row.
   if (!has('games', 'ea_since')) db.exec('ALTER TABLE games ADD COLUMN ea_since TEXT')
@@ -166,6 +189,9 @@ export const openDb = (path: string): DB => {
   if (!has('releases', 'ps4')) db.exec('ALTER TABLE releases ADD COLUMN ps4 INTEGER NOT NULL DEFAULT 0')
   if (!has('releases', 'links')) db.exec("ALTER TABLE releases ADD COLUMN links TEXT NOT NULL DEFAULT '{}'")
   if (!has('platform_releases', 'alert_from')) db.exec('ALTER TABLE platform_releases ADD COLUMN alert_from TEXT')
+  // s-notes-arrived-alert: the release push went out with no notes (notes_pending), and the one notes-arrived push is claimed once (notes_pushed_at).
+  if (!has('platform_releases', 'notes_pending')) db.exec('ALTER TABLE platform_releases ADD COLUMN notes_pending INTEGER NOT NULL DEFAULT 0')
+  if (!has('platform_releases', 'notes_pushed_at')) db.exec('ALTER TABLE platform_releases ADD COLUMN notes_pushed_at TEXT')
   if (!has('devices', 'quiet_from')) db.exec('ALTER TABLE devices ADD COLUMN quiet_from INTEGER')
   if (!has('devices', 'quiet_until')) db.exec('ALTER TABLE devices ADD COLUMN quiet_until INTEGER')
   if (!has('devices', 'quiet_tz')) db.exec('ALTER TABLE devices ADD COLUMN quiet_tz TEXT')

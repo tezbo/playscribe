@@ -25,6 +25,7 @@ final class StatusBarTone {
     private let controller = ToneController()
     private var art: [UUID: CGRect] = [:]
     private var coverUp = false
+    private var tourUp = false
     private(set) var light = false
 
     /// The status bar's bottom edge in window coordinates.
@@ -75,6 +76,13 @@ final class StatusBarTone {
         window?.isHidden = false
     }
 
+    /// The intro tour's welcome or a step is showing.
+    func setTour(_ up: Bool) {
+        guard tourUp != up else { return }
+        tourUp = up
+        recompute()
+    }
+
     /// A full-screen cover (the update player or a trailer) is up: always light over the player.
     func setCover(_ up: Bool) {
         guard coverUp != up else { return }
@@ -94,15 +102,20 @@ final class StatusBarTone {
     /// Art is under the bar when its top edge is above the bar's bottom (a header that starts part way down the bar counts: Mac at
     /// d7656024, Closed portrait: art starting under the clock drew dark glyphs at 3.4:1) and its bottom edge is below the bar's bottom. Going dark needs the edge
     /// above the bar's bottom; coming back to light needs it a further 8 pt down, so a scroll resting on the edge never flickers.
-    nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true) -> Bool {
+    /// While the intro tour shows (bug-087): art that is only a sliver past the bar is the hero scrolled nearly away, and does not
+    /// hold the glyphs light over the cream page (Quinn and Iris, #703: near-white clock on cream at step 2). A real hero covers far more.
+    nonisolated static let tourSliver: CGFloat = 24
+
+    nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
+                                    tour: Bool = false) -> Bool {
         if coverUp || !pageLight { return true }
         guard bar > 0 else { return false }
-        let needed = current ? bar : bar + hysteresis
+        let needed = (current ? bar : bar + hysteresis) + (tour ? tourSliver : 0)
         return art.contains { $0.minY < bar && $0.maxY > needed }
     }
 
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight)
+        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp)
         guard next != light else { return }
         light = next
         controller.light = next

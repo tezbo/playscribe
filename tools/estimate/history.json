@@ -1,0 +1,602 @@
+[
+ {
+  "id": "bug-055-feed-steam-announcements",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Feed lists Steam announcements as updates",
+  "est": null,
+  "act": 5.0,
+  "est_wait": null,
+  "act_wait": 2.0
+ },
+ {
+  "id": "bug-055-game-opens-old-patch",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Tapping a game opens an older patch, not the latest",
+  "est": 1.5,
+  "act": 1.5,
+  "est_wait": 3.0,
+  "act_wait": 3.0
+ },
+ {
+  "id": "bug-055-rail-icons-shift",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Rail icons change between poses and are half hidden",
+  "est": 3.0,
+  "act": 2.5,
+  "est_wait": 4.0,
+  "act_wait": 3.5
+ },
+ {
+  "id": "bug-056-pc-build-in-update-name",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Update names show a Steam build number",
+  "est": 1.0,
+  "act": 1.0,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "bug-057-feed-leftover-devlogs",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Feed: 57 leftover devlog rows and a Railroads double rename",
+  "est": null,
+  "act": 2.0,
+  "est_wait": null,
+  "act_wait": 3.0
+ },
+ {
+  "id": "bug-058-feed-maintenance-notices",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Feed: maintenance and server notices read as updates",
+  "est": null,
+  "act": 5.0,
+  "est_wait": null,
+  "act_wait": 0.5
+ },
+ {
+  "id": "bug-065-controlborder-test-flake",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "ControlBorderTests.renderedBorder fails intermittently (pixel test)",
+  "est": null,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 1.0
+ },
+ {
+  "id": "bug-072-game-opens-on-stale-section",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "",
+  "est": 2.5,
+  "act": 3.0,
+  "est_wait": null,
+  "act_wait": 9.0
+ },
+ {
+  "id": "bug-076-closed-header-art-rail-gap",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "Closed game page: header art stops short of the rail, and the title sits tight to the art",
+  "est": 1.0,
+  "act": 0.4,
+  "est_wait": 4.5,
+  "act_wait": 1.5
+ },
+ {
+  "id": "bug-077-tour-games-without-notes",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "First-run tour offers games whose newest update has no notes",
+  "est": null,
+  "act": 1.0,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "bug-080-hero-key-art-not-moving",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Key-art motion only runs in the internal cover preview, so hero art never moves",
+  "est": null,
+  "act": 0.5,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "bug-090-closed-landscape-back-under-clock",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "Closed landscape: the rail's Back sits partly under the clock pill on the game page",
+  "est": 1.0,
+  "act": 0.8,
+  "est_wait": 3.0,
+  "act_wait": 3.2
+ },
+ {
+  "id": "bug-090",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "Closed landscape game page: rail Back sits partly under the clock pill and can't be tapped",
+  "est": 1.0,
+  "act": 0.8,
+  "est_wait": 3.0,
+  "act_wait": 3.2
+ },
+ {
+  "id": "bug-091-raw-steam-markup-in-notes",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Raw Steam markup shows as note lines (1,763 items, 401 games)",
+  "est": 1.1,
+  "act": 0.6,
+  "est_wait": 0.75,
+  "act_wait": 0.1
+ },
+ {
+  "id": "bug-092-escaped-brackets-and-markup-residue",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Escaped brackets and other markup residue in notes and headlines",
+  "est": 1.6,
+  "act": 2.3,
+  "est_wait": 0.2,
+  "act_wait": 1.9
+ },
+ {
+  "id": "bug-093-hero-no-notes-after-add",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "Library hero says \u201cNo patch notes yet\u201d right after adding a game whose page has notes",
+  "est": 1.5,
+  "act": 2.5,
+  "est_wait": 14.75,
+  "act_wait": 2.0
+ },
+ {
+  "id": "bug-094-press-hold-toast-covers-content",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "\u201cPress and hold a game\u2026\u201d toast covers content after unfolding",
+  "est": 1.1,
+  "act": 2.0,
+  "est_wait": 14.75,
+  "act_wait": 2.5
+ },
+ {
+  "id": "bug-095-upcoming-offset-open-std",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "Upcoming page sits past the left edge in Open at standard text, clipping the title and the \u201cSorted by\u201d line",
+  "est": 1.0,
+  "act": 3.0,
+  "est_wait": null,
+  "act_wait": 3.0
+ },
+ {
+  "id": "bug-blocked-video-tap-targets",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Blocked-video state (R-12): Close 38x38 and Open in YouTube 152x31 are under the 44 pt minimum target",
+  "est": null,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 2.5
+ },
+ {
+  "id": "bug-catalog-missing-igdb-ids",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Ghost of Y\u014dtei and Astro Bot pages show no genres, trailer, About, links or similar games",
+  "est": 0.6,
+  "act": 0.08333333333333333,
+  "est_wait": 1.0,
+  "act_wait": null
+ },
+ {
+  "id": "bug-deck-card-closed-landscape-ax5-dots-order",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Closed landscape AX5 deck card: page dots sit on the text, and game name leads instead of the patch",
+  "est": 1.5,
+  "act": 1.5,
+  "est_wait": 1.5,
+  "act_wait": 2.0
+ },
+ {
+  "id": "bug-playing-upcoming-switch-ax5-small",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "",
+  "est": null,
+  "act": 4.0,
+  "est_wait": null,
+  "act_wait": 36.0
+ },
+ {
+  "id": "bug-psplus-card-missing-cover-empty-grid",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "PS Plus card: Tomb Raider cover is a text placeholder you can't tap, and the grid leaves the right two-thirds empty",
+  "est": null,
+  "act": 3.0,
+  "est_wait": null,
+  "act_wait": 17.0
+ },
+ {
+  "id": "bug-relay-optin-cleared-token",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Opt-in device with a cleared token re-sends its token",
+  "est": null,
+  "act": 1.0,
+  "est_wait": null,
+  "act_wait": 2.2
+ },
+ {
+  "id": "bug-ui-runner-terminate-flake",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "ui job fails on simulator \"Failed to terminate\" / launch errors (runner flake)",
+  "est": null,
+  "act": 4.0,
+  "est_wait": null,
+  "act_wait": 6.0
+ },
+ {
+  "id": "companion-scaffold",
+  "shape": "feature",
+  "sprint": null,
+  "title": "Companion scaffold: CompanionModel.build plus one view",
+  "est": null,
+  "act": 5.0,
+  "est_wait": null,
+  "act_wait": 4.0
+ },
+ {
+  "id": "copy-update-list-year-and-reported",
+  "shape": "copy",
+  "sprint": "S1",
+  "title": "Update list: the year shows on some rows only; 'Reported on PS5' isn't explained",
+  "est": 0.4,
+  "act": 1.3,
+  "est_wait": 3.0,
+  "act_wait": 5.4
+ },
+ {
+  "id": "core-pc-only-13",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Coverage: the top-300 games showing only PC patches (16 at 2 Dec 20:13Z) get a PS5 source or an honest miss",
+  "est": 0.9,
+  "act": 0.6,
+  "est_wait": 0.75,
+  "act_wait": 0.4
+ },
+ {
+  "id": "core-ps5-alert-lag",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Measure alert lag: hours from a PS5 patch going live to its notes in Playscribe",
+  "est": 0.9,
+  "act": 0.8,
+  "est_wait": 0.75,
+  "act_wait": 4.0
+ },
+ {
+  "id": "core-stale-14-source-fixes",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Coverage: the last 14 stale top-300 games need source fixes (newer posts are PC, DLC, Epic or Rockstar pages)",
+  "est": null,
+  "act": 2.4,
+  "est_wait": null,
+  "act_wait": 0.6
+ },
+ {
+  "id": "core-stale-43",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Coverage: check the 43 stale top-300 games against their publisher",
+  "est": 0.9,
+  "act": 1.1,
+  "est_wait": 0.75,
+  "act_wait": 0.25
+ },
+ {
+  "id": "core-ubisoft-news-route",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "Ubisoft news route: read Ubisoft's own patch-note articles (Wildlands first, then the other Ubisoft top-300 games)",
+  "est": 2.0,
+  "act": 0.5,
+  "est_wait": 0.2,
+  "act_wait": 0.4
+ },
+ {
+  "id": "data-pc-only-titles-as-ps5",
+  "shape": "backend",
+  "sprint": "S1",
+  "title": "107 live PS5 updates are PC-only by their title (Mac, Linux, Steam Deck hotfixes)",
+  "est": 1.5,
+  "act": 0.3,
+  "est_wait": 0.75,
+  "act_wait": 0.1
+ },
+ {
+  "id": "feed-log-lines-to-step",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Feed: print ingest log lines and device count in the job log",
+  "est": null,
+  "act": 0.6,
+  "est_wait": null,
+  "act_wait": 0.8
+ },
+ {
+  "id": "feed-stale-announced-rows",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Feed: why 11 old patch rows stayed 'announced' for months (root cause)",
+  "est": null,
+  "act": 1.0,
+  "est_wait": null,
+  "act_wait": 0.1
+ },
+ {
+  "id": "feed-state-db-size",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Feed state DB outgrows git: real fix after the gzip stopgap",
+  "est": null,
+  "act": 2.0,
+  "est_wait": null,
+  "act_wait": 24.0
+ },
+ {
+  "id": "pill-clear-of-hero-open-landscape",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Pills sit over the hero text in Open landscape",
+  "est": 0.3,
+  "act": 0.3,
+  "est_wait": 0.1,
+  "act_wait": 0.1
+ },
+ {
+  "id": "polish-reported-note-spacing",
+  "shape": "ui_fix",
+  "sprint": "S1 (finishes copy-update-list-year-and-reported)",
+  "title": "Update list: the note under \u201cReported as X on PS5\u201d sits about half the gap above \u201cChecked\u201d",
+  "est": 0.3,
+  "act": 0.6,
+  "est_wait": 2.5,
+  "act_wait": 1.8
+ },
+ {
+  "id": "polish-spinner-no-loading-text",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "Update page spinner: drop the visible \"Loading update\" text",
+  "est": 1.0,
+  "act": 1.5,
+  "est_wait": 3.0,
+  "act_wait": 3.0
+ },
+ {
+  "id": "qa-ci-sim-boot-time",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "CI: why does simulator boot take 4.9 min?",
+  "est": null,
+  "act": 0.4166666666666667,
+  "est_wait": null,
+  "act_wait": 0.3333333333333333
+ },
+ {
+  "id": "qa-screen-diffs-branch-reset",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "Screen diffs branch: monthly reset so the repo stops growing",
+  "est": null,
+  "act": 0.3333333333333333,
+  "est_wait": null,
+  "act_wait": 2.0
+ },
+ {
+  "id": "qa-screen-diffs-on-prs",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "Screen diffs on PRs (pick 1)",
+  "est": null,
+  "act": 4.5,
+  "est_wait": null,
+  "act_wait": 1.5
+ },
+ {
+  "id": "r052-harness-png-matrix",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "Test harness: PNG matrix as CI artifacts for triage",
+  "est": 8.0,
+  "act": 6.0,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "r052-relay-rate-limit",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Rate-limit the relay's register POST",
+  "est": 1.5,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 6.0
+ },
+ {
+  "id": "r054-harness-matrix-followup",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "Harness PNG matrix: pose line, frame dump, SPLIT Book, Tabletop cells (follow-up to #457)",
+  "est": 5.0,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 0.5833333333333334
+ },
+ {
+  "id": "r054-probe-constant-pairs",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "Harness probe: explain the two Open/Book crossing pairs that never change",
+  "est": null,
+  "act": 1.0,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "r054-probe-updates-tab",
+  "shape": "tooling",
+  "sprint": null,
+  "title": "Harness probe: open the Updates tab and compare before and after #382",
+  "est": null,
+  "act": 2.0,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "r060-dayone-patch-watch",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Release-day and day-one patch watch",
+  "est": 8.0,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 4.0
+ },
+ {
+  "id": "r060-psplus-compact-ax3",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Use the compact PS Plus row at AX3 and above in every pose",
+  "est": null,
+  "act": 3.0,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "r070-crash-reporting",
+  "shape": "feature",
+  "sprint": null,
+  "title": "Crash reporting for strangers (MetricKit plus TestFlight crash reports)",
+  "est": 4.0,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 6.0
+ },
+ {
+  "id": "r070-relay-block-list",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Relay block list for abusive devices",
+  "est": 8.0,
+  "act": 2.0,
+  "est_wait": null,
+  "act_wait": 0.25
+ },
+ {
+  "id": "r080-news-outlet-terms",
+  "shape": "backend",
+  "sprint": null,
+  "title": "Revisit the news outlets' terms before public testing",
+  "est": 2.0,
+  "act": 0.9,
+  "est_wait": null,
+  "act_wait": 0.0
+ },
+ {
+  "id": "s-06-control-border",
+  "shape": "feature",
+  "sprint": null,
+  "title": "STORY Light mode: fields and outlined buttons use the control border role",
+  "est": null,
+  "act": 4.0,
+  "est_wait": null,
+  "act_wait": 3.0
+ },
+ {
+  "id": "s-06-gamepage-nav-model",
+  "shape": "feature",
+  "sprint": null,
+  "title": "Redesign C+D logic: game page sections and Back behaviour",
+  "est": 4.2,
+  "act": 1.1,
+  "est_wait": 3.0,
+  "act_wait": null
+ },
+ {
+  "id": "s-07-library-sorts",
+  "shape": "feature",
+  "sprint": "S2",
+  "title": "Library sorts: date added and release date, with the active sort always visible",
+  "est": 3.2,
+  "act": 5.0,
+  "est_wait": 5.0,
+  "act_wait": 14.0
+ },
+ {
+  "id": "s-08-genre-filter-spec",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Confirm the genre sections of the sorts spec and fill the gaps",
+  "est": 0.5,
+  "act": 0.5,
+  "est_wait": 1.0,
+  "act_wait": 0.0
+ },
+ {
+  "id": "s-notes-arrived-app",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "A full alert the moment notes arrive (app side)",
+  "est": 1.6,
+  "act": 2.5,
+  "est_wait": 14.75,
+  "act_wait": 2.0
+ },
+ {
+  "id": "tech-library-tile-ids-by-game",
+  "shape": "ui_fix",
+  "sprint": null,
+  "title": "Library tile test ids carry the game id, not the tile width",
+  "est": 0.5,
+  "act": 0.5,
+  "est_wait": null,
+  "act_wait": 1.5
+ },
+ {
+  "id": "tool-copy-lint",
+  "shape": "tooling",
+  "sprint": "S1",
+  "title": "CI check: copy-lint (straight apostrophes, dot separators, dates without year, promise words)",
+  "est": 0.9,
+  "act": 0.6,
+  "est_wait": 0.75,
+  "act_wait": 0.1
+ },
+ {
+  "id": "tool-feed-state-check",
+  "shape": "tooling",
+  "sprint": "S1",
+  "title": "Skill: feed-state-check (backend change against a live Feed state snapshot, with coverage diff)",
+  "est": 1.3,
+  "act": 0.7,
+  "est_wait": 0.2,
+  "act_wait": 0.15
+ }
+]

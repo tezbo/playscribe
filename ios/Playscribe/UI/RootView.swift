@@ -174,7 +174,7 @@ struct RootView: View {
                 if duo.pose == .book || (duo.pose == .flat && duo.isLandscape) { RightPagePanel(duo: duo) }
 
                 if splashVisible {
-                    SplashView(duo: duo) { splashVisible = false }
+                    SplashView(duo: duo, lit: BrandMark.isLit(totalUnread: model.totalUnread)) { splashVisible = false }
                         .transition(.opacity)
                         .zIndex(10)
                 }
@@ -274,8 +274,14 @@ struct RootView: View {
         // bug-064: in light mode the status bar is light over art and the player, dark over the cream page (StatusBarTone).
         .background(StatusBarToneAnchor().frame(width: 0, height: 0).accessibilityHidden(true))
         .onChange(of: model.player != nil || model.trailer != nil, initial: true) { _, up in StatusBarTone.shared.setCover(up) }
-        // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player.
-        .environment(\.openURL, OpenURLAction { url in model.playVideoLink(url) ? .handled : .systemAction })
+        .onChange(of: model.tourActive, initial: true) { _, up in StatusBarTone.shared.setTour(up) }
+        // s-07-in-app-browser (off until Iris signs the design): a web page in the system web view, in a sheet.
+        .sheet(item: Binding(get: { model.browserPage }, set: { model.browserPage = $0 })) { page in
+            InAppBrowserSheet(url: page.url).ignoresSafeArea()
+        }
+        // R-11: every link the app opens passes here, sheets and covers included; a YouTube video plays in our player, and a web
+        // page opens in the in-app browser when that is on.
+        .environment(\.openURL, OpenURLAction { url in model.openLink(url) ? .handled : .systemAction })
     }
 }
 
@@ -287,7 +293,7 @@ struct TabRoot: View {
         @Bindable var model = model
         TabView(selection: $model.data.nav.tab) {
             Tab("Library", systemImage: "books.vertical", value: AppTab.library) {
-                LibraryRoot(duo: duo).auditActive(model.nav.tab == .library).underLowerPanel(duo)
+                LibraryRoot(duo: duo).reportsTabBarInsets().auditActive(model.nav.tab == .library).underLowerPanel(duo)
                     .tourLane(model.nav.tab == .library && model.nav.gameID == nil && (model.tourWelcome || model.tourStep != nil))
             }
             .badge(model.totalUnread)
@@ -375,12 +381,22 @@ struct LibraryRoot: View {
 
     var body: some View {
         NavigationStack(path: Binding(
-            get: { (model.nav.gameID.map { [$0] } ?? []) + (model.nav.gameID != nil ? model.nav.detailReleaseID.map { ["release:" + $0] } ?? [] : []) },
+            // bug-070: the games opened from inside a game sit under the open one, so the edge swipe and Back both return to them.
+            get: { (model.nav.gameID.map { (model.nav.gameTrail ?? []) + [$0] } ?? [])
+                + (model.nav.gameID != nil ? model.nav.detailReleaseID.map { ["release:" + $0] } ?? [] : []) },
             set: { path in
-                // A swipe back from the game leaves it the way the Back button does (D-1: to where it was opened from).
-                if path.isEmpty, model.nav.gameID != nil { model.closeGame(); return }
-                model.nav.gameID = path.first
-                model.nav.detailReleaseID = path.count > 1 ? String(path[1].dropFirst("release:".count)) : nil
+                let games = path.filter { !$0.hasPrefix("release:") }
+                let current = (model.nav.gameTrail ?? []) + (model.nav.gameID.map { [$0] } ?? [])
+                // A swipe back from a game leaves it the way the Back button does (D-1: to where it was opened from; bug-070:
+                // the previous game first).
+                // Popped to the root (a Library tab re-tap): leave every game.
+                if games.isEmpty, model.nav.gameID != nil { model.nav.gameTrail = nil; model.closeGame(); return }
+                if games.count == current.count - 1, path.last?.hasPrefix("release:") != true, games == Array(current.prefix(games.count)) {
+                    model.closeGame(); return
+                }
+                model.nav.gameID = games.last
+                model.nav.gameTrail = games.count > 1 ? Array(games.dropLast()) : nil
+                model.nav.detailReleaseID = path.last.flatMap { $0.hasPrefix("release:") ? String($0.dropFirst("release:".count)) : nil }
             }
         )) {
             LibraryView()
@@ -578,7 +594,7 @@ struct LowerMessages: View {
                 } label: {
                     HStack(spacing: 8) {
                         UnreadDot()
-                        Text("New on PS5: \(game.name.gluingTrailingNumeral) \(r.displayName)")
+                        Text(AppModel.pillText(game: game.name.gluingTrailingNumeral, release: r.displayName, notesArrived: model.pillIsNotesArrived))
                             .font(PlayscribeFont.subheadline.weight(.semibold))
                             // Never cut: up to three lines at the capped size (Iris, 0.5.1 spec 2).
                             .lineLimit(3)

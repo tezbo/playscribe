@@ -10,18 +10,21 @@
 // raises it locally from the feed's `alert`).
 import { config } from '../config.ts'
 import { openDb } from '../db.ts'
-import { exportStatic } from '../export.ts'
+import { exportOneGame, exportStatic } from '../export.ts'
 import { failingSources, healthSummary } from '../health.ts'
 import { infoContractProblems } from '../contract.ts'
 import { feedProblems } from '../quality.ts'
-import { appendFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { Igdb } from '../ingest/igdb.ts'
 import { runIngest, seedGames } from '../ingest/pipeline.ts'
+import { checkOneGame } from '../ingest/checkOne.ts'
 import { deriveAutoRegistry, seedAutoGames } from '../ingest/autoRegistry.ts'
-import { fetchPlus, resolvePlusCovers } from '../plusAuto.ts'
+import { fetchPlus, plusMissingCovers, resolvePlusCovers } from '../plusAuto.ts'
 import { loadPlus } from '../plus.ts'
 import { Apns } from '../push/apns.ts'
 import { pushNewPs5, queueNewPs5 } from '../push/notify.ts'
+import { alertLags, lagStats, lagStatsSummary, lagSummary, recordLags } from '../alertLag.ts'
 
 const args = process.argv.slice(2)
 const exportDir = args.includes('--export') ? args[args.indexOf('--export') + 1] : undefined
@@ -32,24 +35,30 @@ await seedGames(deps)
 // Auto-onboarding (0.5.4): AUTO_SLICE games a run from the derived registry (0 or unset = off; the dry run in feed.yml still prints
 // what it would add). Only a full poll seeds and polls them; the hot run and a backfill never do.
 const autoSlice = Number(process.env.AUTO_SLICE ?? 0) || 0
-if (autoSlice > 0 && exportDir && !args.includes('--hot') && !args.includes('--backfill')) {
+if (autoSlice > 0 && exportDir && !args.includes('--hot') && !args.includes('--backfill') && !args.includes('--igdb')) {
   const auto = deriveAutoRegistry(`${exportDir}/v1/info`)
   const seeded = seedAutoGames(db, auto.games)
   console.log(`auto-onboarding: ${auto.games.length} derived games (${seeded.written} rows written, ${seeded.retired} retired), skipped ${JSON.stringify(auto.skipped)}`)
 }
 const until = args.includes('--backfill') ? new Date(args[args.indexOf('--backfill') + 1]!).toISOString() : undefined
-const summary = await runIngest(deps, { force: args.includes('--force') || !!until, until, hot: args.includes('--hot'), noNewReleases: args.includes('--repair-only'), games: args.includes('--games') ? args[args.indexOf('--games') + 1]!.split(',').filter(Boolean) : undefined, autoSlice, autoBudgetMs: Number(process.env.AUTO_BUDGET_MS ?? 9 * 60_000) })
+// --igdb <id>: the relay's one-game check (source on add): that game only, read now, and what was found recorded.
+const igdbArg = args.includes('--igdb') ? Math.trunc(Number(args[args.indexOf('--igdb') + 1])) : 0
+if (args.includes('--igdb') && !(igdbArg > 0)) throw new Error('--igdb needs an IGDB id')
+const checked = igdbArg ? await checkOneGame(deps, igdbArg) : null
+if (checked) console.log('source check:', JSON.stringify(checked))
+const summary = igdbArg ? { polled: [], errors: [], skipped: [] } as unknown as Awaited<ReturnType<typeof runIngest>> : await runIngest(deps, { force: args.includes('--force') || !!until, until, hot: args.includes('--hot'), noNewReleases: args.includes('--repair-only'), games: args.includes('--games') ? args[args.indexOf('--games') + 1]!.split(',').filter(Boolean) : undefined, autoSlice, autoBudgetMs: Number(process.env.AUTO_BUDGET_MS ?? 9 * 60_000) })
 console.log(JSON.stringify(summary, null, 2))
-if (!args.includes('--hot')) {
+if (!args.includes('--hot') && !igdbArg) {
   await fetchPlus(db, fetch, console.log)
   await resolvePlusCovers(db, igdb, console.log, loadPlus().months)
+  for (const m of plusMissingCovers(db, loadPlus().months)) console.log(`::warning title=PS Plus entry without cover art::${m}`)
 }
 const { keyId, teamId, key, topic } = config.apns
 const apns = process.env.PUSH_ENABLED === '1' && keyId && teamId && key ? new Apns({ keyId, teamId, key, topic }) : null
 // PUSH_DEFER=1: the Feed job could not load the relay's devices. Claiming a release now would lose its alert for everyone, so leave it for the next run.
 // PUSH_QUEUE=<file>: the Feed job. Claim the releases now (the claim travels with the state into Publish) but send nothing: the jobs go to the file
 // and scripts/push-send.ts sends them after Publish succeeds, so a run that fails to publish never alerts for a release the feed does not hold.
-let alerts: unknown[] = []
+let alerts: { releaseId: string; skipped?: string }[] = []
 if (process.env.PUSH_DEFER === '1') console.log('push deferred: relay devices not loaded')
 else if (process.env.PUSH_QUEUE) {
   const q = queueNewPs5(db, { maxAgeHours: config.pushMaxAgeHours, hasApns: !!apns })
@@ -58,8 +67,18 @@ else if (process.env.PUSH_QUEUE) {
   console.log(`push queued for after Publish: ${q.jobs.length} releases`)
 } else alerts = await pushNewPs5(db, apns, { maxAgeHours: config.pushMaxAgeHours })
 if (alerts.length) console.log('alerts:', JSON.stringify(alerts))
+// core-ps5-alert-lag: the hours from each newly claimed PS5 update going live to its notes reaching the feed (this run).
+const lags = alertLags(db, alerts.filter((a) => a.skipped !== 'notLive').map((a) => a.releaseId))
+for (const l of lags) console.log(`alert lag: ${l.releaseId} ${l.hours.toFixed(1)} h${l.library ? ' (library)' : ''}`)
+const lagMd = lagSummary(lags, config.pushMaxAgeHours)
+// s-notes-alert-lag-headline: keep each update's notes lag, and report the rolling median, p90 and worst 5 (library, top 300, all).
+recordLags(db, lags, config.pushMaxAgeHours)
+const lagWeek = lagStats(db, 7)
+console.log('notes lag (7 days):', JSON.stringify(lagWeek))
+if (exportDir && existsSync(join(exportDir, 'state'))) writeFileSync(join(exportDir, 'state', 'notes-lag.json'), JSON.stringify({ updatedAt: new Date().toISOString(), days: 7, groups: lagWeek }, null, 2))
 apns?.close()
-if (exportDir) console.log('exported', exportStatic(db, exportDir))
+// A one-game check (--igdb) rewrites only that game's files on top of the feed already in the output folder; without one it exports all.
+if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, checked.gameId) ? { oneGame: checked.gameId } : exportStatic(db, exportDir))
 // Feed health: sources failing 3 polls in a row, and the exported data's quality rules.
 const sick = failingSources(db)
 for (const h of sick) console.log(`::error title=Source failing::${h.sourceId} failed ${h.failStreak} polls in a row: ${h.lastError ?? h.lastStatus}`)
@@ -67,7 +86,7 @@ const problems = exportDir ? feedProblems(exportDir) : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {
-  const md = [healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')
+  const md = [lagMd ?? '', lagStatsSummary(lagWeek), healthSummary(sick), problems.length ? `## Data quality\n\n${problems.map((p) => `- ${p}`).join('\n')}\n` : ''].filter(Boolean).join('\n')
   if (md) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n')
 }
 if (problems.length) process.exitCode = 1

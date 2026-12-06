@@ -63,10 +63,12 @@ device's follows address alerts and do not widen the hourly tier. Budget: about 
 
 GitHub runs scheduled workflows from a shared queue and, when it is busy, fires them hours late or not at all: on 11 Nov 2026 the
 Feed workflow had one full poll between 18:31 and 23:04 UTC and no :47 hot run. Hourly currency is the app's value, so the Worker
-holds the clock too. Two cron triggers (`22 * * * *` full, `52 * * * *` hot; `FEED_FULL_CRON`, `FEED_HOT_CRON` in worker.js,
-registered by deploy.sh) call `dispatchFeed`: it reads the workflow's latest run and, when none was created in the last 10 minutes,
-POSTs a `workflow_dispatch` (`action: poll`, `hot: true` on the :52 tick) to `feed.yml` on main. Five minutes after GitHub's own
-:17 and :47 so a run GitHub did start is seen and not doubled; `concurrency: feed` serialises any race. The token is
+holds the clock too. Two cron triggers (`22 * * * *` full, `2,12,32,42,52 * * * *` hot; `FEED_FULL_CRON`, `FEED_HOT_CRON` in worker.js,
+registered by deploy.sh) call `dispatchFeed`, which POSTs a `workflow_dispatch` (`action: poll`, `hot: true` on every tick but :22) to
+`feed.yml` on main. The full tick, five minutes after GitHub's own :17, skips when a scheduled run was created in the last 10 minutes
+(only scheduled runs count, so a hot run never costs the hour its full poll). A hot tick skips when any run was created in the last
+5 minutes. Hot ticks every 10 minutes are s-notes-faster-checks-library: Library games' notes within about 10 minutes of being posted.
+`concurrency: feed` serialises any race. The token is
 `FEED_DISPATCH_TOKEN`: a fine-grained GitHub token for this repository only, permission Actions read and write, stored as a
 repository secret and bound to the Worker by deploy.sh (relay-deploy.yml passes it). Without it the handler logs
 "no FEED_DISPATCH_TOKEN" and does nothing, so the old schedule keeps working. Blast radius of the token: starting, cancelling or
@@ -101,6 +103,9 @@ devices a send (`tm:<id>` index keys) to stay inside the free plan's 50 subreque
 org; there are no credit or balance events). It verifies `Limrun-Signature: t=<unix>,v1=<hex>` (HMAC-SHA256 over `<t>.<raw body>`, whole secret
 including `whsec_` as the key, five-minute window) against the Worker secret `LIMRUN_WEBHOOK_SECRET`, and answers 401 until that secret exists.
 - Open instances are kept in KV as `lr:<id>`; a terminated event adds the lifetime minutes to a per-month, per-product counter `lu:YYYY-MM:<product>` and clears the record.
-- The existing cron (:22 and :52) pushes one fixed Team alert, "A Limrun simulator is still running", for any instance open more than 20 minutes.
+- The existing cron (every 10 minutes) pushes one fixed Team alert, "A Limrun simulator is still running", for any instance open more than 20 minutes.
 - `GET /admin/limrun` (admin token) lists the month counters and open instances. Minutes are instance lifetime, an approximation of billed minutes; the billed figure is the Limrun usage analytics API.
 - Secret: Limrun shows the signing secret once in Console > Settings > Webhooks. Add it as the repository secret `LIMRUN_WEBHOOK_SECRET`, then run the Relay deploy workflow.
+
+## Source on add (0.7)
+`POST /v1/sources/check { igdbId }` (docs/api.md "Source on add") dispatches the Feed workflow with `action: check`, using the same `FEED_DISPATCH_TOKEN` as the cron. It stores nothing about the caller. KV cost per accepted check: two writes (`ck:<id>` for the 10-minute cooldown, `c:<day>` for the 100-a-day cap), so at most 200 of the day's 1,000. `relay/deploy.sh` adds a `CHECK_LIMIT` Rate Limiting binding (5 a minute per address). A run waits behind a running Feed job (`concurrency: feed`), so the answer can lag a full poll by a few minutes.
