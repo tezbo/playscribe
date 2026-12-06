@@ -134,14 +134,19 @@ struct FrontCoverPage: View {
                 if !solid { fade }
                 // Cover content starts below the bottom edge of the top controls at every size (Iris on #817): at accessibility sizes the
                 // caption steps down a size until it fits the room under them, instead of running up beneath Settings.
-                ViewThatFits(in: .vertical) {
+                // AX3 and below stay as signed (the caption is already capped at AX3); AX4 and AX5 are where it ran under the controls.
+                if typeSize > .accessibility3 {
+                    ViewThatFits(in: .vertical) {
+                        plateStack(cap: .accessibility3)
+                        plateStack(cap: .accessibility2)
+                        plateStack(cap: .accessibility1)
+                        plateStack(cap: .xxxLarge)
+                        plateStack(cap: .large)
+                    }
+                    .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
+                } else {
                     plateStack(cap: .accessibility3)
-                    plateStack(cap: .accessibility2)
-                    plateStack(cap: .accessibility1)
-                    plateStack(cap: .xxxLarge)
-                    plateStack(cap: .large)
                 }
-                .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
                 .padding(.leading, 20 + leadingInset + safeArea.leading)
                 .padding(.trailing, (typeSize.isAccessibilitySize ? 20 + railInset : 20) + safeArea.trailing)
                 .padding(.top, solid ? 20 : 0)
