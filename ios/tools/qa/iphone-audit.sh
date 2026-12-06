@@ -22,8 +22,8 @@ shoot() { # route orientation size
   [ "$(wc -c < "$f-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] || { sleep 4; xcrun simctl io "$UDID" screenshot "$f-shot.png" >/dev/null 2>&1; }
   sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1
   if [ -n "${SCROLLED:-}" ]; then   # one swipe up from the middle of the screen, for what sits under the tab bar at rest
-    if [ "$ori" = landscape ]; then sim-use swipe --from 478,330 --to 478,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1
-    else sim-use swipe --from 220,700 --to 220,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi
+    if [ "$ori" = landscape ]; then sim-use swipe --from 800,330 --to 800,150 --duration 0.7 --device "$UDID" >/dev/null 2>&1
+    else sim-use swipe --from 400,700 --to 400,300 --duration 0.7 --device "$UDID" >/dev/null 2>&1; fi
     sleep 2
     xcrun simctl io "$UDID" screenshot "$f-scrolled-shot.png" >/dev/null 2>&1
   fi
