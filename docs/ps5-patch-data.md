@@ -188,6 +188,13 @@ The PS5 version is the console's `XX.YYY.ZZZ` string. A studio's "Ver. 1.005.000
 - A second Actions schedule at :47 runs `npm run ingest -- --hot`: it polls only the hot games' sources (25 minute minimum interval, instead of 55) and skips the shared press sources. The hourly :17 run does everything as before and also uses the 25 minute interval for hot games. Hot games are therefore checked about every 30 minutes; the rest hourly.
 - Budget: each hot run takes about 1 to 2 minutes (cached install, up to 12 games), so roughly 1,000 to 1,500 extra Actions minutes a month. The repository is public, so this is free. GitHub may delay scheduled runs, so these are targets, not guarantees.
 
+## 0.7 faster checks for Library games (s-notes-faster-checks-library)
+
+- The hot set now also holds every game any device follows (the relay's follow lists, loaded at the start of each run), most followed first, after the pinned list and ahead of launching and recent games. The cap is 40 (`HOT_MAX`).
+- The relay Worker starts a hot run every 10 minutes (:02, :12, :32, :42, :52) and the full poll at :22 (docs/push-relay.md "Feed cron"). In a hot run a hot game's feed-type sources (Steam news, RSS, status pages) are due after 9 minutes (`FAST_POLL_MS`), so every hot run reads them; page sources (studio, publisher and Ubisoft pages) keep the 25-minute interval.
+- Budget: about 2 to 3 minutes a hot run, 6 an hour (5 from the Worker plus GitHub's :47): roughly 9,000 extra Actions minutes a month, about 300 a day, free on a public repository. The Feed workflow's guard job writes the day's Feed minutes to the job summary and skips hot runs past the `FEED_DAILY_MINUTES` repository variable (900 if unset); full polls always run.
+- Success measure: the median and p90 of notes lag (notes posted to notes in the feed) in `state/notes-lag.json`, before and after.
+
 ## 0.5.0 known issues (roadmap 16)
 
 - `src/issues.ts` derives issues from stored notes at export time (no new table): a "Known issues" section or a "Known issue:" line, PC-only lines excluded. Id = hash of game and normalised text.

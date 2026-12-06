@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { hotGameIds, launchingGameIds, HOT_POLL_MS } from '../hot.ts'
+import { hotGameIds, hotPollMs, launchingGameIds } from '../hot.ts'
 import { now, tx, type DB } from '../db.ts'
 import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
@@ -491,7 +491,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     // One Steam request each for the derived games a backfill repairs: spaced out, so the whole pass stays polite.
     if (repairOnly.has(game.id)) await new Promise((r) => setTimeout(r, 250))
     for (const s of sourcesFor(game)) {
-      if (!due(deps.db, s, !!opts.force, hot.has(game.id) ? HOT_POLL_MS : MIN_POLL_MS)) {
+      if (!due(deps.db, s, !!opts.force, hot.has(game.id) ? hotPollMs(s.kind) : MIN_POLL_MS)) {
         summary.skipped.push(s.id)
         continue
       }

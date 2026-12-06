@@ -386,7 +386,7 @@ const github = (lastRunAgoMs, dispatchStatus = 204) => {
   const calls = []
   const fetchImpl = async (url, init = {}) => {
     calls.push({ url, init })
-    if (url.endsWith('/runs?per_page=1')) {
+    if (/\/runs\?(event=schedule&)?per_page=1$/.test(url)) {
       const runs = lastRunAgoMs === null ? [] : [{ created_at: new Date(1_800_000_000_000 - lastRunAgoMs).toISOString() }]
       return new Response(JSON.stringify({ workflow_runs: runs }), { status: 200 })
     }
@@ -418,6 +418,18 @@ test('feed cron: a run GitHub started in the last 10 minutes is not doubled', as
   const r = await dispatchFeed({ FEED_DISPATCH_TOKEN: 'ghp' }, FEED_FULL_CRON, NOW, gh.fetchImpl)
   assert.equal(r.dispatched, false)
   assert.equal(gh.calls.length, 1, 'only the runs check was made')
+  assert.match(gh.calls[0].url, /runs\?event=schedule&per_page=1$/, 'a full tick looks only at scheduled runs, so a hot run never costs the full poll')
+})
+
+test('s-notes-faster-checks-library: every tick but :22 is hot, and a hot tick skips only when a run started in the last 5 minutes', async () => {
+  assert.equal(FEED_HOT_CRON, '2,12,32,42,52 * * * *')
+  const fresh = github(4 * 60_000)
+  assert.deepEqual(await dispatchFeed({ FEED_DISPATCH_TOKEN: 'ghp' }, FEED_HOT_CRON, NOW, fresh.fetchImpl), { dispatched: false, reason: 'a run started in the last 5 minutes', hot: true })
+  assert.match(fresh.calls[0].url, /runs\?per_page=1$/)
+  const tenAgo = github(10 * 60_000)
+  assert.deepEqual(await dispatchFeed({ FEED_DISPATCH_TOKEN: 'ghp' }, FEED_HOT_CRON, NOW, tenAgo.fetchImpl), { dispatched: true, hot: true })
+  const any = github(60 * 60_000)
+  assert.deepEqual(await dispatchFeed({ FEED_DISPATCH_TOKEN: 'ghp' }, '12 * * * *', NOW, any.fetchImpl), { dispatched: true, hot: true })
 })
 
 test('feed cron: without the token nothing is called; a refused dispatch is reported, not thrown', async () => {
