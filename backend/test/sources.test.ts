@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, poeForumLinks, parsePoeThread, zonedTime } from '../src/ingest/adapters.ts'
+import { fetchPosts, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -177,6 +177,33 @@ test('Valorant: the game-updates page lists patch notes with Riot\'s own publish
   assert.deepEqual(parseRiotNews('v', 'https://playvalorant.com', '<html></html>'), [])
 })
 
+// PUBG: its Steam posts made a PS5 release per patch with no notes; pubg.com's own patch-notes pages (labelled PC and CONSOLE) have them.
+// The fixture is the live list state and the first part of the 44.2 page (1 Dec 2026), with the inline styles dropped.
+test('PUBG: pubg.com patch-notes posts join the Steam release of the same version and give it its notes, pending a person', async () => {
+  const f = JSON.parse(readFileSync(new URL('./fixtures/pubg-patch-notes.json', import.meta.url), 'utf8')) as { listing: string; article: string }
+  assert.deepEqual(pubgPosts('p', f.listing).map((p) => [p.postId, p.title, p.publishedAt]), [
+    ['11419', 'Patch Notes - Update 44.2', '2026-12-01T06:00:00.000Z'],
+    ['11338', 'Patch Notes - Update 44.1', '2026-11-03T06:00:00.000Z'],
+    ['11136', 'Patch Notes - Update 43.2', '2026-10-13T06:00:00.000Z'],
+  ])
+  assert.match(pubgArticleHtml(f.article), /Live Maintenance Schedule/)
+  assert.doesNotMatch(pubgArticleHtml(f.article), /style=/)
+  const at = (n: number) => new Date(Date.now() - n * 3600e3).toISOString()
+  const { db } = await ingest({
+    'https://pubg.com/en/news/11419': f.article,
+    'https://pubg.com/en/news/11338': f.article,
+    'https://pubg.com/en/news/11136': f.article,
+    'https://pubg.com/en/news?category=patch_notes': f.listing.replace(/2026-12-01 06:00:00/, at(30).slice(0, 19).replace('T', ' ')),
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=578080&': steamNews([{ gid: 'p1', title: 'Update 44.2', date: at(31), contents: 'Update 44.2 is live.', tags: ['patchnotes'] }]),
+  })
+  const ids = releasesOf(db, 'pubg-battlegrounds-27789')
+  assert.ok(ids.includes('pubg-battlegrounds-27789@44.2'), ids.join())
+  assert.equal(ids.filter((i) => i.includes('44.2')).length, 1, 'one release for 44.2, not one per source')
+  const r = store.getRelease(db, 'pubg-battlegrounds-27789@44.2')!
+  assert.ok(r.notes.reduce((n, g) => n + g.items.length, 0) > 3, 'the notes come from the pubg.com page')
+  assert.notEqual(ps5Of(db, r.id)?.verification, 'official', 'the page says CONSOLE, never PS5: a person confirms')
+})
+
 // core-valorant-riot-notes (gap-queue rank 21): Valorant showed "No updates yet" although Riot posts real notes every week. Two causes: the
 // post's own text never names PS5 (the notes are shared across platforms), and the listing carries only a one-line blurb.
 // The fixture is the rich text of the live 13.11 page (1 Dec 2026), trimmed to its text blades.
@@ -215,6 +242,29 @@ test('Valorant: a patch whose text says "now available" still waits for a person
   assert.ok(row, 'the patch is a PS5 update row')
   assert.equal(row!.verification, 'pending')
   assert.equal(registry.games.valorant!.sources[0]!.alwaysPending, true)
+})
+
+// gap-queue (No Man's Sky, 6 Dec): the studio's release log is readable and lists, per patch, the platforms it is out on. The fixtures are
+// the live listing and the 7.16 page (2 Dec 2026), trimmed. A patch badged PS5 makes an official PS5 row; one badged PC only makes none.
+test("No Man's Sky: the release log's PS5 badge makes the PS5 row official, and a PC-only patch makes no PS5 row", async () => {
+  const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8')
+  const items = nmsReleaseLog(fx('nms-release-log.html'))
+  assert.deepEqual(items.map((i) => [i.path, i.platforms.includes('PS5')]), [['/2026/12/holiday-expeditions-2026-7-16/', true], ['/2026/11/holiday-expeditions-2026-7-15-1/', false]])
+  const art = nmsArticle(fx('nms-patch-7-16.html'))
+  assert.equal(art.date, '2026-12-02T00:00:00.000Z')
+  const pc = '<main><div class="post-meta"><span class="date">November 20, 2026</span></div><div class="block"><p>Hello</p><p><strong>Bug Fixes</strong></p><ul><li>Fixed a hang.</li></ul></div></main>'
+  const { db } = await ingest({
+    'https://www.nomanssky.com/release-log/': fx('nms-release-log.html'),
+    'https://www.nomanssky.com/2026/12/holiday-expeditions-2026-7-16/': fx('nms-patch-7-16.html'),
+    'https://www.nomanssky.com/2026/11/holiday-expeditions-2026-7-15-1/': pc,
+  })
+  const ids = releasesOf(db, 'no-mans-sky')
+  assert.ok(ids.some((i) => i.endsWith('7.16')), `7.16 is a release (${ids})`)
+  const r = store.getRelease(db, ids.find((i) => i.endsWith('7.16'))!)!
+  assert.ok(r.notes.some((n) => /bug fixes/i.test(n.title) && n.items.length > 5), 'notes come from the patch page')
+  assert.equal(ps5Of(db, r.id)?.verification, 'official')
+  const old = ids.find((i) => i.endsWith('7.15.1'))
+  if (old) assert.equal(ps5Of(db, old), undefined, 'a PC-only patch has no PS5 row')
 })
 
 // Quinn, #601: a Steam patch is taken as out on PS5 unless the game is marked steamIsPcPort, so the older Ubisoft games (no PS5 build

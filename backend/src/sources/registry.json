@@ -1112,6 +1112,18 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "no-mans-sky-release-log",
+          "kind": "nmsLog",
+          "url": "https://www.nomanssky.com/release-log/",
+          "platforms": [
+            "pc",
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
         }
       ]
     },
@@ -1132,6 +1144,45 @@
           "ps5Signal": "explicit"
         }
       ]
+    },
+    "pubg-battlegrounds-27789": {
+      "name": "PUBG: Battlegrounds",
+      "aliases": [
+        "PUBG"
+      ],
+      "igdbId": 27789,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "pubg-steam",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/578080/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit",
+          "patchOnly": true
+        },
+        {
+          "id": "pubg-news",
+          "kind": "pubgNews",
+          "url": "https://pubg.com/en/news?category=patch_notes",
+          "platforms": [
+            "ps5",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "alwaysPending": true
+        }
+      ],
+      "links": {
+        "official": "https://pubg.com/en/",
+        "patchNotes": "https://pubg.com/en/news?category=patch_notes"
+      }
     },
     "valorant": {
       "name": "Valorant",

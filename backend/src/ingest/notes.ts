@@ -167,6 +167,8 @@ export const isPromoTitle = (title: string) => {
 
 export const isPromoLine = (text: string) => /^\s*https?:\/\/\S+\s*$/i.test(text) || (PROMO_LINE.test(text) && !CHANGE_WORD.test(text) && !GAME_ECONOMY.test(text))
 
+const HAS_WORD = /[\p{L}\p{N}]/u
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -193,6 +195,8 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     // post's text, so it is an item: otherwise a post that is only such headings reads as having no notes at all.
     const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
     const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
+    // A heading of symbols only ("________", an emoji) is a divider line, not a group: its items stay in the group above.
+    if (heading && !HAS_WORD.test(heading)) continue
     if (heading) {
       sawHeading = true
       lastItem = null
@@ -478,6 +482,17 @@ export const mergeSameTitledGroups = (sections: NoteSection[]): { notes: NoteSec
   const merged: string[] = []
   for (const s of sections) {
     const k = norm(s.title)
+    // A group titled with symbols only ("________", an emoji) is a divider: its items join the group above, or are "Changes" when it leads.
+    if (s.title.trim() && !HAS_WORD.test(s.title)) {
+      if (notes.length) {
+        const last = notes.length - 1
+        notes[last] = { ...notes[last]!, items: withoutAdjacentRepeats([...notes[last]!.items, ...s.items]) }
+        merged.push(s.title)
+        continue
+      }
+      notes.push({ ...s, title: 'Changes' })
+      continue
+    }
     const i = k ? at.get(k) : undefined
     if (i !== undefined) {
       // bug-097: the merge can put a repeat back to back (Ready or Not Patch 5 ends one "Fixed" group and starts the next with the same line).
