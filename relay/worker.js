@@ -17,8 +17,9 @@
 //                                       when they opted in to the follow list (r071; see adminDead)
 //
 // Cron (scheduled handler): GitHub's own schedule for the Feed workflow fires late or not at all for hours at a time
-// (11 Nov 2026: one full poll in 4.5 hours, no hot runs), so this Worker's cron triggers, at :22 and :52, start the Feed
-// workflow by workflow_dispatch when GitHub has not started a run in the last 10 minutes. Needs FEED_DISPATCH_TOKEN
+// (11 Nov 2026: one full poll in 4.5 hours, no hot runs), so this Worker's cron triggers start the Feed workflow by
+// workflow_dispatch: a full poll at :22 unless GitHub's own :17 run started in the last 10 minutes, and a hot run (the hot set only)
+// at :02, :12, :32, :42 and :52 unless any run started in the last 5 minutes (s-notes-faster-checks-library). Needs FEED_DISPATCH_TOKEN
 // (fine-grained GitHub token, this repository only, Actions read and write); without it the handler does nothing.
 // Decision: docs/decisions/feed-cron-worker.md.
 //
@@ -570,28 +571,33 @@ const adminLimrun = async (env, request) => {
 /** The Feed workflow's repository and file; the dispatch and the "already running" check both name them. */
 const FEED_REPO = 'tezbo/playscribe'
 const FEED_WORKFLOW = 'feed.yml'
-/** A Feed run created this recently means GitHub's own schedule fired, so the cron does not start a second one. */
+/** A full tick skips when GitHub's own schedule started a run this recently (its :17 run), so the full poll is not doubled.
+ *  Only scheduled runs count: a hot run the Worker started at :12 must never cost the hour its full poll. */
 const FEED_RECENT_MS = 10 * 60_000
-/** The Worker's hot cron; anything else is a full poll. deploy.sh registers both. */
-export const FEED_HOT_CRON = '52 * * * *'
+/** A hot tick skips when any Feed run started this recently: the run that just started already read the hot set. */
+const FEED_HOT_RECENT_MS = 5 * 60_000
+/** s-notes-faster-checks-library: hot ticks every 10 minutes, except :22, the full poll. deploy.sh registers both. */
+export const FEED_HOT_CRON = '2,12,32,42,52 * * * *'
 export const FEED_FULL_CRON = '22 * * * *'
 
 /**
- * Starts the Feed workflow for a cron tick, unless a run began in the last 10 minutes. `hot` follows the cron that fired.
+ * Starts the Feed workflow for a cron tick, unless a run it would double began recently. `hot` follows the cron that fired:
+ * everything but the full cron is hot.
  * Returns what it did, for tests and the Worker log; never throws, because a cron handler has no one to answer.
  */
 export async function dispatchFeed(env, cron, now = Date.now(), fetchImpl = fetch) {
   const token = env.FEED_DISPATCH_TOKEN
   if (!token) return { dispatched: false, reason: 'no FEED_DISPATCH_TOKEN' }
-  const hot = cron === FEED_HOT_CRON
+  const hot = cron !== FEED_FULL_CRON
   const headers = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'playscribe-relay', 'x-github-api-version': '2022-11-28' }
   const base = `https://api.github.com/repos/${FEED_REPO}/actions/workflows/${FEED_WORKFLOW}`
   try {
-    const recent = await fetchImpl(`${base}/runs?per_page=1`, { headers })
+    const recent = await fetchImpl(`${base}/runs?${hot ? '' : 'event=schedule&'}per_page=1`, { headers })
     if (recent.ok) {
       const { workflow_runs: runs = [] } = await recent.json()
       const last = runs[0]?.created_at ? Date.parse(runs[0].created_at) : 0
-      if (now - last < FEED_RECENT_MS) return { dispatched: false, reason: 'a run started in the last 10 minutes', hot }
+      if (hot && now - last < FEED_HOT_RECENT_MS) return { dispatched: false, reason: 'a run started in the last 5 minutes', hot }
+      if (!hot && now - last < FEED_RECENT_MS) return { dispatched: false, reason: 'GitHub started a scheduled run in the last 10 minutes', hot }
     }
     const r = await fetchImpl(`${base}/dispatches`, {
       method: 'POST', headers: { ...headers, 'content-type': 'application/json' },
