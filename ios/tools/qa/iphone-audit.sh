@@ -15,11 +15,18 @@ shoot() { # route orientation size
   xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
   [ "$size" = ax5 ] && args=(-UIPreferredContentSizeCategoryName "$AX5")
   xcrun simctl launch "$UDID" $B -qaRoute "$route" -qaOrientation "$ori" ${args[@]+"${args[@]}"} >/dev/null 2>&1
-  sleep 9
+  # A landscape launch rotates after the app is up: at AX5 the first seconds are the portrait cover mid-turn (Iris, #838). Give it time.
+  if [ "$ori" = landscape ]; then sleep 15; else sleep 9; fi
   f="$OUT/$LABEL-$(echo "$route" | tr '/' '_')-$ori-$size"
   xcrun simctl io "$UDID" screenshot "$f-shot.png" >/dev/null 2>&1
   [ "$(wc -c < "$f-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] || { sleep 4; xcrun simctl io "$UDID" screenshot "$f-shot.png" >/dev/null 2>&1; }
   sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1
+  if [ -n "${SCROLLED:-}" ]; then   # one swipe up from the middle of the screen, for what sits under the tab bar at rest
+    if [ "$ori" = landscape ]; then sim-use swipe --from 478,330 --to 478,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1
+    else sim-use swipe --from 220,700 --to 220,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi
+    sleep 2
+    xcrun simctl io "$UDID" screenshot "$f-scrolled-shot.png" >/dev/null 2>&1
+  fi
   echo "$LABEL $route $ori $size: $(head -1 "$f-ui.txt" | cut -c1-60) | $(grep -o 'pose: [a-zA-Z]*' "$f-ui.txt" | head -1)" | tee -a "$OUT/poses.txt"
 }
 # Portrait first, then landscape, so a turned launch cannot colour the next one.
