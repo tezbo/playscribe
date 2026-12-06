@@ -315,7 +315,7 @@ struct UpcomingView: View {
             if watched.isEmpty {
                 VStack(spacing: 8) {
                     Text("Nothing on your watchlist yet").font(PlayscribeFont.headline)
-                    Text("Watch a game that isn’t out yet and Playscribe will tell you when its first update lands.")
+                    Text("Watch a game that isn’t out yet and Playscribe will tell you when its first update lands.")  // copy-lint: ok, conditional on the person watching a game, which is true
                         .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center)
                 }
                 // Book: the empty state stays on the left page, centred there, never across the spine (Quinn, #348).
@@ -349,7 +349,7 @@ struct UpcomingView: View {
                 }
                 .accessibilityElement(children: .combine)
             } else if more.isEmpty && watched.isEmpty && !UpcomingStore.shared.failed {
-                Text("Nothing upcoming. Announced updates will show here.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                Text("Nothing upcoming. Announced updates show here.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             } else if !more.isEmpty {
                 section("Coming to PS5", games: more, watching: false)
             }

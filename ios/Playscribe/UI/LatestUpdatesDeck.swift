@@ -1037,7 +1037,7 @@ struct DeckStage: View {
             VStack(alignment: .leading, spacing: 6) {
                 // Wraps instead of squeezing "New update" away at accessibility sizes (28c6063 Tabletop AX3).
                 FlowLayout(spacing: 8) {
-                    if upcomingLine != nil { Text("Coming soon").foregroundStyle(PlayscribeColor.accent) }
+                    if upcomingLine != nil { Text("Not out yet").foregroundStyle(PlayscribeColor.accent) }
                     if card.unread { Text(card.chipText).foregroundStyle(PlayscribeColor.accent) }
                     if let v = card.release?.deckVersionChip { Text(v.keepingVersionsTogether).monospacedDigit().accessibilityLabel(v.spokenVersion).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)) }
                 }
@@ -1105,7 +1105,7 @@ struct DeckStage: View {
 /// bug-text-on-bright-art (Iris spec 2b): a fixed black scrim behind a text block over key art, so small text keeps 4.5:1 on
 /// the brightest art. 0% a line and a half above the block, eased, full `strength` from the block's top to 8 pt under its last line, soft
 /// side edges, no box. It belongs to the text, not the art, so it does not move under key-art motion. `strength` is at least
-/// 0.6 behind white lines and 0.75 behind the ember eyebrow ("New update", "Coming soon").
+/// 0.6 behind white lines and 0.75 behind the ember eyebrow ("New update", "Not out yet").
 struct BrightArtScrim: ViewModifier {
     var strength: Double
     /// One text line and a half above the block, well under the Tabletop cap of 15% of the stage (about 56 pt).

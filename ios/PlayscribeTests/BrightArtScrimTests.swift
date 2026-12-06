@@ -5,7 +5,7 @@ import UIKit
 
 /// bug-text-on-bright-art, Tabletop stage (Iris on #514): the stage scrim has no edge on the art. It spans the full stage width
 /// (no side edge), eases in from clear at its top (no top edge) and holds to the stage's bottom (no bottom edge). Rendered over
-/// pure white, the worst case, with a caption block far narrower than the stage, as "Coming soon" with a short name is.
+/// pure white, the worst case, with a caption block far narrower than the stage, as "Not out yet" with a short name is.
 @MainActor
 struct BrightArtScrimTests {
     private let stage = CGSize(width: 400, height: 300)

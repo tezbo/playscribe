@@ -136,7 +136,7 @@ final class NotificationService: NSObject {
             center.removePendingNotificationRequests(withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix("plus-leaving-") })
             for i in due {
                 let content = UNMutableNotificationContent()
-                content.title = "PS Plus games leaving soon"
+                content.title = "PS Plus games leaving soon"  // copy-lint: ok, category name for content that is leaving, a fact about the content
                 content.body = i.body
                 content.userInfo = ["kind": "plus-leaving"]
                 if i.passive { content.interruptionLevel = .passive } else { content.sound = .default }
