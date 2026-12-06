@@ -2002,6 +2002,8 @@ final class AppModel {
 
     /// The offer waits for the "Added … Undo" toast to go (Iris, #816): the toast sat on its buttons. The list card stays away meanwhile.
     var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
+    /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
+    var earlyOfferHeight: CGFloat = 0
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
