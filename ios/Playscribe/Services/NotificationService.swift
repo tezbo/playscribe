@@ -277,7 +277,7 @@ final class NotificationService: NSObject {
         c.title = game.name
         c.body = body(for: release)
         c.threadIdentifier = game.id
-        // s-notes-alerts-never-quiet (N-3, Terry): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
+        // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
         // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
         c.interruptionLevel = .active
         c.sound = .default
