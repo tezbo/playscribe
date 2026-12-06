@@ -515,7 +515,8 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
   xcrun simctl ui "$UDID" content_size large
   # Each step starts with Safari closed, so a still of Safari is this step's handoff, not the last one's. The simulator's hinge
   # jumps to the angle, so the app sees no passing poses here; the unit tests cover the Closed to Open pass through Book.
-  for to in "90 portrait tabletop" "90 landscape-left book" "180 landscape-left open"; do
+  # Book first: a fold that fails ends the run, and the Tabletop fold with a page open fails most often on hosted runners (e2cb478).
+  for to in "90 landscape-left book" "180 landscape-left open" "90 portrait tabletop"; do
     read -r angle orient name <<<"$to"
     xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
     # -qaHandOffSettle 25: fold() can rest 5 s per retry in a wrong orientation (0172091 handed off in Book through a passing
