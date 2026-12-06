@@ -144,7 +144,10 @@ struct LatestUpdatesDeck: View {
     private var edgeHeight: CGFloat { hasEdgeRow ? Self.pageEdgeHeight : 0 }
 
     /// Compact: the card's art height. The card keeps `maxHeight` less the page edge whether or not that row shows.
-    private var compactArt: CGFloat { grownArt(max(96, maxHeight - Self.pageEdgeHeight)) }
+    /// At standard sizes never under `minCompactArt`: the chip row on the card's top edge, one headline line and the byline need that
+    /// much (Pro Max landscape held cards to 96 pt, and the version chip sat on the headline).
+    private var compactArt: CGFloat { grownArt(max(typeSize.isAccessibilitySize ? 96 : Self.minCompactArt, maxHeight - Self.pageEdgeHeight)) }
+    static let minCompactArt: CGFloat = 120
 
     /// J-5: the deck is at most half the container's height (the harness allows 12 pt more; 4 pt here for rounding).
     /// r054-closed-ax5-hero-headline-4-lines (Iris): at accessibility sizes in Closed portrait the deck may grow to the tallest caption in it
