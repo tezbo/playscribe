@@ -25,9 +25,21 @@ struct HarnessRealWidthDriftTests {
         "openPortrait": Real(x: 16, width: 520, dx: -44, dw: 0),
     ]
 
-    /// The picker: the topmost frame that is at least 200 pt wide and 40 to 50 pt tall.
+    /// The picker: the topmost frame that is at least 200 pt wide and 40 to 50 pt tall, below the system navigation band. Offscreen,
+    /// the system bar puts a 220 x 44 toolbar frame in that band (FoldHost.inNavigationBand), the same size as Closed landscape's
+    /// picker, so a page that sits its picker closer to the bar must not let the bar's frame be mistaken for it
+    /// (tool-harness-bar-gap-below-23pt). Frames whose bottom edge is within the band (maxY <= 60) are skipped.
     static func picker(_ frames: [CGRect]) -> CGRect? {
-        frames.filter { $0.width >= 200 && $0.height >= 40 && $0.height <= 50 }.min { ($0.minY, $0.minX) < ($1.minY, $1.minX) }
+        frames.filter { $0.width >= 200 && $0.height >= 40 && $0.height <= 50 && $0.maxY > 60 }.min { ($0.minY, $0.minX) < ($1.minY, $1.minX) }
+    }
+
+    @Test func pickerIgnoresTheSystemBarsFrameAndFollowsThePageUpward() {
+        let bar = CGRect(x: 100, y: 8, width: 220, height: 44)
+        let page = CGRect(x: 16, y: 70, width: 220, height: 44)
+        #expect(Self.picker([bar, page]) == page, "the bar's 220 x 44 frame is not the picker")
+        let tight = CGRect(x: 16, y: 40, width: 220, height: 44)
+        #expect(Self.picker([bar, tight]) == tight, "a picker 30 pt higher, a smaller gap under the bar, is still found")
+        #expect(Self.picker([bar]) == nil)
     }
 
     @Test(.timeLimit(.minutes(3)), arguments: ["closed", "closedLandscape", "book", "open", "tabletop", "openPortrait"])
