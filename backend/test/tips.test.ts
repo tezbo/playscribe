@@ -69,3 +69,37 @@ test('tips: the stored PS5 row state must match the feed, and only official or r
   assert.equal(tipShows({ ps5Row: 'pending' }), false)
   assert.equal(tipShows({}), false)
 })
+
+test('tips export: only tips whose release is in the history with a live official or reported PS5 row are published (s-07-tips-app-wire)', async () => {
+  const { tipsToPublish } = await import('../src/tips.ts')
+  const hist = [
+    { id: 'g@1', platforms: [{ platform: 'ps5', status: 'live', verification: 'official' }] },
+    { id: 'g@2', platforms: [{ platform: 'ps5', status: 'live', verification: 'reported' }] },
+    { id: 'g@3', platforms: [{ platform: 'ps5', status: 'live', verification: 'assumed' }] },
+    { id: 'g@4', platforms: [{ platform: 'pc', status: 'live' }] },
+    { id: 'g@5', platforms: [{ platform: 'ps5', status: 'announced', verification: 'official' }] },
+  ]
+  const file: TipFile = { game: 'g', tips: [
+    tip({ release: 'g@1', ps5Row: 'official', text: ' One. ' }),
+    tip({ release: 'g@2', ps5Row: 'reported', text: 'Two.' }),
+    tip({ release: 'g@3', ps5Row: 'assumed', text: 'Held back: assumed.' }),
+    tip({ release: 'g@4', ps5Row: 'official', text: 'PC only: no PS5 row.' }),
+    tip({ release: 'g@5', ps5Row: 'official', text: 'Not live on PS5.' }),
+    tip({ release: 'g@9', ps5Row: 'official', text: 'Release gone from the history.' }),
+    tip({ release: 'g@1', ps5Row: 'assumed', text: 'Stored row is stale: tips-check was not rerun.' }),
+    tip({ release: 'g@2', ps5Row: 'reported', text: '  ' }),
+  ] }
+  assert.deepEqual(tipsToPublish(file, hist), [{ release: 'g@1', text: 'One.' }, { release: 'g@2', text: 'Two.' }])
+  assert.deepEqual(tipsToPublish(null, hist), [])
+})
+
+test('tips export: every checked-in tips file loads by its game id', async () => {
+  const { loadTipFile } = await import('../src/tips.ts')
+  const { readdirSync } = await import('node:fs')
+  const dir = new URL('../src/sources/tips/', import.meta.url)
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const id = f.replace(/\.json$/, '')
+    assert.equal(loadTipFile(id)?.game, id, `${f}: its game must equal the file name, or the export never finds it`)
+  }
+  assert.equal(loadTipFile('no-such-game'), null)
+})

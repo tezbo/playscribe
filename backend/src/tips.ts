@@ -4,6 +4,8 @@
 // Ezra's writer rules (7 Dec 2026, spike read): one tip cites one line; use the line's own verb, never a stronger one; no tip for a fix whose
 // only point is "works as written"; PC-only lines never make a tip (the feed's pcOnly flag decides, not the writer).
 
+import { readFileSync } from 'node:fs'
+
 export interface Tip {
   /** The release id the tip comes from, e.g. 'cyberpunk-2077@2.5'. Required. */
   release: string
@@ -79,4 +81,29 @@ export const checkTips = (file: TipFile, releases: FeedRelease[]): string[] => {
     seen.add(cited)
   })
   return problems
+}
+
+/** What `games/<id>.json` carries for the app (s-07-tips-app-wire): the release id and the tip text, nothing about the cited line. */
+export interface ExportedTip { release: string; text: string }
+
+/**
+ * The tips to publish for one game, in file order. A tip is published only when its release is in the game's history now and that
+ * release's live PS5 row is official or reported now (Nadia, 7 Dec). The stored `ps5Row` must say the same: a stored row that has moved
+ * on means tips-check has not been rerun, so the tip waits rather than ship on a row nobody re-read. The app checks the row again.
+ */
+export const tipsToPublish = (file: TipFile | null, releases: { id: string; platforms?: { platform: string; status?: string; verification?: string }[] }[]): ExportedTip[] => {
+  if (!file) return []
+  const byId = new Map(releases.map((r) => [r.id, r]))
+  return file.tips.flatMap((t) => {
+    const release = byId.get(t.release)
+    const row = release ? ps5RowOf(release) : null
+    const text = (t.text ?? '').trim()
+    return release && row && row === t.ps5Row && tipShows({ ps5Row: row }) && text ? [{ release: t.release, text }] : []
+  })
+}
+
+const TIPS_DIR = new URL('./sources/tips/', import.meta.url)
+/** The game's tips file, or null when it has none (a game with nothing usable gets no file). */
+export const loadTipFile = (gameId: string, dir: URL = TIPS_DIR): TipFile | null => {
+  try { return JSON.parse(readFileSync(new URL(`${gameId}.json`, dir), 'utf8')) as TipFile } catch { return null }
 }
