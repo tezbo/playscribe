@@ -4,7 +4,7 @@ import { checkTips, type TipFile } from '../src/tips.ts'
 
 const releases = [
   {
-    id: 'g@1', kindBasis: 'studio',
+    id: 'g@1', kindBasis: 'studio', platforms: [{ platform: 'pc', status: 'live' }, { platform: 'ps5', status: 'live', verification: 'official' }],
     notes: [{ title: 'Changes', items: [
       { text: 'Added a new side quest, Clampdown, set in Night City.' },
       { text: 'Added support for DLSS 4.5 on PC.', pcOnly: true },
@@ -12,7 +12,7 @@ const releases = [
       { text: 'Fixed some minor issues.' },
     ] }],
   },
-  { id: 'g@2', kindBasis: 'inferred', notes: [{ title: 'Changes', items: [{ text: 'Photo mode has been added.' }] }] },
+  { id: 'g@2', kindBasis: 'inferred', platforms: [{ platform: 'ps5', status: 'live' }], notes: [{ title: 'Changes', items: [{ text: 'Photo mode has been added.' }] }] },
 ]
 type T = TipFile['tips'][number]
 const tip = (over: Partial<T>): T => ({ release: 'g@1', line: 'Added a new side quest, Clampdown', text: 'Clampdown is a new side quest.', ...over })
@@ -48,10 +48,15 @@ test('tips: one tip cites one line, so the same line twice fails; promises and "
 })
 
 test('tips: every named thing must be in the cited release, and a condition may not be dropped (Ezra 7 Dec)', () => {
-  const r = [{ id: 'g@1', kindBasis: 'studio', notes: [{ title: 'Pack', items: [{ text: 'Added the Idus Knight class, which unlocks after you finish Gate Quest.' }] }] }]
+  const r = [{ id: 'g@1', kindBasis: 'studio', platforms: [{ platform: 'ps5', status: 'live' }], notes: [{ title: 'Pack', items: [{ text: 'Added the Idus Knight class, which unlocks after you finish Gate Quest.' }] }] }]
   const base = { release: 'g@1', line: 'Added the Idus Knight class' }
   assert.deepEqual(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class unlocks after you finish Gate Quest.' }] }, r), [])
   assert.match(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added in the Tarnished Pack.' }] }, r).join('|'), /"Tarnished" is not in the text/)
   assert.match(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added.' }] }, r).join('|'), /condition \(after\)/)
   assert.deepEqual(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added.', condition: 'the unlock is not shown here' }] }, r), [])
+})
+
+test('tips: a release with no live PS5 row gets no tip (PC-only releases)', () => {
+  const pc = [{ id: 'g@1', kindBasis: 'studio', platforms: [{ platform: 'pc', status: 'live' }], notes: [{ title: 'Changes', items: [{ text: 'Added a new side quest, Clampdown, set in Night City.' }] }] }]
+  assert.match(checkTips({ game: 'g', tips: [{ release: 'g@1', line: 'Added a new side quest, Clampdown', text: 'Clampdown is a new side quest.' }] }, pc).join('|'), /no live PS5 row/)
 })

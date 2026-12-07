@@ -17,7 +17,7 @@ export interface Tip {
 export interface TipFile { game: string; tips: Tip[] }
 
 interface FeedItem { text: string; pcOnly?: boolean }
-interface FeedRelease { id: string; kindBasis?: string; notes?: { title: string; items: FeedItem[] }[] }
+interface FeedRelease { id: string; kindBasis?: string; platforms?: { platform: string; status?: string; verification?: string }[]; notes?: { title: string; items: FeedItem[] }[] }
 
 const MIN_LINE = 20
 
@@ -41,6 +41,9 @@ export const checkTips = (file: TipFile, releases: FeedRelease[]): string[] => {
     const release = byId.get(tip.release)
     if (!release) return void problems.push(`${at}: release ${tip.release} is not in the feed`)
     if (release.kindBasis !== 'studio') problems.push(`${at}: ${tip.release} is not an official (studio) release`)
+    // A tip is for a PS5 player: its release needs a live PS5 row. A PC-only release gets no tip. Whether that row must be official or may be
+    // reported is Nadia's product call (7 Dec); until she decides any live PS5 row counts, and the check prints which kind.
+    if (!(release.platforms ?? []).some((p) => p.platform === 'ps5' && p.status === 'live')) problems.push(`${at}: ${tip.release} has no live PS5 row`)
     const items = (release.notes ?? []).flatMap((g) => g.items)
     const key = (tip.line ?? '').trim()
     const hits = key ? items.filter((i) => i.text.trim().startsWith(key) && (key.length >= MIN_LINE || i.text.trim() === key)) : []

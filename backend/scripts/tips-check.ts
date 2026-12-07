@@ -11,13 +11,15 @@ let total = 0
 const rows: string[] = []
 for (const f of readdirSync(tipsDir).filter((x) => x.endsWith('.json')).sort()) {
   const file = JSON.parse(readFileSync(tipsDir + f, 'utf8')) as TipFile
-  let releases = []
+  let releases: { id: string; platforms?: { platform: string; status?: string; verification?: string }[] }[] = []
   try { releases = JSON.parse(readFileSync(`${dir}/v1/games/${file.game}.json`, 'utf8')).releases } catch { console.log(`${file.game}: no feed file`); failed++; continue }
   const problems = checkTips(file, releases)
   for (const p of problems) console.log(p)
   failed += problems.length
   total += file.tips.length
-  rows.push(`${file.game}: ${file.tips.length} tips from ${new Set(file.tips.map((t) => t.release)).size} releases`)
+  const kinds = new Set(file.tips.map((t) => t.release))
+  const reported = [...kinds].filter((id) => releases.find((r) => r.id === id)?.platforms?.find((p) => p.platform === 'ps5')?.verification !== 'official').length
+  rows.push(`${file.game}: ${file.tips.length} tips from ${kinds.size} releases${reported ? ` (${reported} with a PS5 row that is not official)` : ''}`)
 }
 console.log(rows.join('\n'))
 console.log(`${rows.length} games, ${total} tips, ${failed} problems`)
