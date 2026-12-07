@@ -330,23 +330,17 @@ enum PCOnly {
 }
 
 /// Lines the feed quotes (headline, key changes), checked again in the app for data written before the feed learned the same rules
-/// (backend/src/digest.ts `headingLike`, notes.ts `LEAD_IN`).
+/// (backend/src/notes.ts `LEAD_IN`).
 enum FeedLine {
     static func key(_ t: String) -> String {
         LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()
     }
     private static let leadIn = try! NSRegularExpression(pattern: #"(?i)(this|the) (update|patch|hotfix|release) (also )?(includes?|contains?)|^in terms of other|^the following( changes| fixes| improvements)?$"#)
-    private static let changeVerb = try! NSRegularExpression(pattern: #"(?i)^(fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)|\b(is|are|was|were|has|have|can|wil{2}|now|no longer)\b"#)
-    private static let small: Set<String> = ["and", "or", "of", "the", "for", "to", "in", "on", "a", "an", "with", "&", "–", "—", "-"]
-    /// A sub-heading ("Multiplayer Balance – Nik Skandaro") or a lead-in ("…this update includes:") is no change.
+    /// A lead-in ("…this update includes:") is no change. Sub-headings are caught by the feed itself (digest.ts `headingLike`), which sends the
+    /// headline and key changes again on every run; guessing at them here also caught real lines such as "Available on PC, PlayStation 5 and Xbox".
     static func isNotAChange(_ raw: String) -> Bool {
         let t = LinkedText.clean(raw).trimmingCharacters(in: .whitespacesAndNewlines)
-        let range = NSRange(t.startIndex..., in: t)
-        if t.hasSuffix(":") || leadIn.firstMatch(in: t, range: range) != nil { return true }
-        guard let last = t.last, !".!?,;".contains(last), changeVerb.firstMatch(in: t, range: range) == nil else { return false }
-        return t.split(separator: " ").allSatisfy { w in
-            small.contains(w.lowercased()) || (w.first.map { $0.isUppercase || $0.isNumber || "“\"‘'(".contains($0) } ?? false)
-        }
+        return t.hasSuffix(":") || leadIn.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil
     }
 }
 

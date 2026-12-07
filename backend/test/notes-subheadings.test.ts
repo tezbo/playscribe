@@ -87,3 +87,8 @@ test('a hedged spoiler warning flags nothing; a definite one flags the lines aft
   const definite = extractNotes('[h2]Fixes[/h2]\nBe advised, the following notes contain spoilers.\n- Fixed a crash in the opening mission.')
   assert.equal(definite.flatMap((s) => s.items).filter((i) => i.spoiler).length, 1)
 })
+
+test('a real line that happens to be capitalised is not taken for a sub-heading (Launch: "Available on PC, PlayStation 5 and Xbox")', () => {
+  const n = [{ title: 'Launch', items: [{ text: 'Available on PC, PlayStation 5 and Xbox Series X|S', ps5ProOnly: false, pcOnly: false, category: 'other' as const }] }]
+  assert.equal(headlinesOf(n, '').headline, 'Available on PC, PlayStation 5 and Xbox Series X|S')
+})
