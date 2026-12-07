@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Playscribe copy lint (Ezra). Flags UI-string mistakes in Swift sources.
-Rules: C1 straight apostrophe, C2 dot separator, C3 date without a year, C4 promise words.
+Rules: C1 straight apostrophe, C2 dot separator, C3 date without a year, C4 promise words, C5 Checked line with a clock time, C6 bare "No updates yet".
 Usage: copy_lint.py PATH... [--baseline FILE] [--write-baseline FILE]
 Exit 1 if there are findings not in the baseline. Suppress one line with `// copy-lint: ok`.
 Python 3 standard library only."""
@@ -13,6 +13,8 @@ C2 = re.compile(r'[·•∙⋅]')                # middle dot, bullet
 C3 = re.compile(r'\b\d{1,2}\s+' + MONTH + r'\b(?!,?\s+(?:19|20)\d\d)(?!\s*\\\()')  # 22 Oct with no year
 C3F = re.compile(r'\bd{1,2}\s+MMM+\b(?!.*y)')                # date format without y
 C4 = re.compile(r"\b(?:coming soon|(?<!as )soon(?! as)|we'll|we’ll|will)\b", re.I)  # "as soon as" is not a promise
+C5 = re.compile(r'Checked.*(\d{1,2}:\d\d|HH:mm|h:mm)')   # Checked line is relative under 24 h, else a date, never a clock time
+C6 = re.compile(r'\bNo updates yet\b')                    # reads as a claim about the game; use "No PS5 updates found yet."
 SKIP_PATH = re.compile(r'(Tests?|UITests?|Fixtures?|Preview|\.build)(/|$)')
 
 def is_ui_string(s):
@@ -36,6 +38,8 @@ def scan_file(path):
             if C1.search(s): out.append((path, n, 'C1', "straight apostrophe, use ’", s))
             if C2.search(s): out.append((path, n, 'C2', 'dot separator, use words, a comma or a label', s))
             if C3.search(s): out.append((path, n, 'C3', 'date without a year, write 22 Oct 2026', s))
+            if C5.search(s): out.append((path, n, 'C5', 'Checked line with a clock time, use relative under 24 h, else a date with the year', s))
+            if C6.search(s): out.append((path, n, 'C6', 'reads as a claim about the game, write No PS5 updates found yet.', s))
             if C4.search(s): out.append((path, n, 'C4', 'promise word (soon, will), state facts only', s))
     return out
 
