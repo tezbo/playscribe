@@ -886,3 +886,16 @@ test('stream, live-event and credit lines are promo; real change lines that ment
   for (const t of ['Fixed an issue where the live stream audio cut out in Photo Mode', 'Added a tune in option to the radio', 'Fixed the Twitch Drops reward not appearing'])
     assert.equal(isPromoLine(t), false, t)
 })
+
+test('diamond-marker items are split, one note item each (Stellar Blade 1.2.0, Ezra 7 Dec 2026)', () => {
+  // Shape of Stellar Blade 1.2.0: each change is a 🔸 line under a heading line that ends in a colon, after a list item.
+  const body = '[list][*]Badges, Trading Cards, Still and Animated Backgrounds, Stickers, and more![/list]\n🔸As a token of appreciation, we\'ve prepared 7 newly arranged tracks.\nDon’t Forget Me (Refresh)\n🔸"Hard Mode" is now available from the start of the game.\n🔸If saving fails during gameplay, a save failure message will be displayed.'
+  const items = extractNotes(body).flatMap((s) => s.items.map((i) => i.text))
+  // The plain line under it (a track name) still describes that item, as under any list item.
+  assert.ok(items.includes('🔸As a token of appreciation, we\'ve prepared 7 newly arranged tracks.: Don’t Forget Me (Refresh)'), items.join(' | '))
+  assert.ok(items.includes('🔸"Hard Mode" is now available from the start of the game.'), items.join(' | '))
+  assert.ok(items.includes('🔸If saving fails during gameplay, a save failure message will be displayed.'), items.join(' | '))
+  // Several on one line (Knock on the Coffin Lid): one item each.
+  const run = extractNotes('🔸 There is no final battle yet 🔸 Not all monsters in the glossary are displayed').flatMap((s) => s.items.map((i) => i.text))
+  assert.deepEqual(run, ['🔸 There is no final battle yet', '🔸 Not all monsters in the glossary are displayed'])
+})
