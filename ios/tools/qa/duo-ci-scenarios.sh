@@ -487,22 +487,51 @@ companion) # companion-scaffold: Dawnwalker's Companion (guide groups, sample Tr
     launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; fold 90 landscape-left; sleep 3; fold 90 portrait; sleep 4; snap companion 7-tabletop-$tag
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
-browser) # s-07-in-app-browser plumbing (off by default; -inAppBrowser YES): Companion's Map row opens the in-app sheet. Closed, Open, Book, std and AX5
+browser) # s-07-in-app-browser: Companion's Map row opens the in-app browser (full screen in Closed, form sheet in Open); Book hands off to Safari. std and AX5
   tapRow() { local f; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Map on MapGenie' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')
     local x y w h; read -r x y w h <<<"$f"; [ -n "${x:-}" ] || { echo "browser: Map row not found"; return; }
     sim-use tap -x $(python3 -c "print(int($x+$w/2))") -y $(python3 -c "print(int($y+$h/2))") --device "$UDID" >/dev/null 2>&1; sleep 6; }
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
     fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
-    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -inAppBrowser YES; sleep 4
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4
     scroll_end 233,560 233,160 browser-$tag; tapRow; snap browser 1-closed-sheet-$tag
-    # Inner poses: fold first, then open the sheet with the route (the row tap found nothing on the inner display, 16a3791).
-    launch -qaRoute browser; fold 180 landscape-left; sleep 6; snap browser 2-flat-sheet-$tag
-    launch -qaRoute browser; fold 90 landscape-left; sleep 6; snap browser 3-book-sheet-$tag
+    sim-use ios rotate landscape-left --device "$UDID" >/dev/null 2>&1; sleep 4; snap browser 1b-closed-landscape-$tag
+    sim-use ios rotate portrait --device "$UDID" >/dev/null 2>&1; sleep 3
+    # Inner poses: the route opens the page 30 s after launch, so fold first (launch plus a fold with retries can take 20 s; at 15 s
+    # the page opened on the cover display, a5c01c8).
+    launch -qaRoute browser; fold 180 landscape-left; sleep 25; snap browser 2-flat-sheet-$tag
+    launch -qaRoute browser; fold 90 landscape-left; sleep 25; snap browser 3-book-handoff-$tag
   done
-  # Off (the default): the same tap leaves the app for the system browser, as today.
+  # Tabletop: the same route hands the page to the default browser (nothing tappable above the fold).
   xcrun simctl ui "$UDID" content_size large
-  launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES; sleep 4; scroll_end 233,560 233,160 browser-off; tapRow; snap browser 4-closed-off
+  launch -qaRoute browser; fold 90 portrait; sleep 25; snap browser 4-tabletop-handoff
+  fold 0 portrait ;;
+browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. Closed to Tabletop closes it and opens it in the default browser;
+  # Closed to Book and Closed to Open keep it; an Open form sheet folded back to Closed stays. Its own scenario so each browser run fits the 60-minute job (a runner with slow outline reads cancelled 1f23c53's single run).
+  tapRow() { local f; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Map on MapGenie' | head -1 | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')
+    local x y w h; read -r x y w h <<<"$f"; [ -n "${x:-}" ] || { echo "browser-unfold: Map row not found"; return; }
+    sim-use tap -x $(python3 -c "print(int($x+$w/2))") -y $(python3 -c "print(int($y+$h/2))") --device "$UDID" >/dev/null 2>&1; sleep 6; }
+  xcrun simctl ui "$UDID" content_size large
+  # Each step starts with Safari closed, so a still of Safari is this step's handoff, not the last one's. The simulator's hinge
+  # jumps to the angle, so the app sees no passing poses here; the unit tests cover the Closed to Open pass through Book.
+  # Book first: a fold that fails ends the run, and the Tabletop fold with a page open fails most often on hosted runners (e2cb478).
+  for to in "90 landscape-left book" "180 landscape-left open" "90 portrait tabletop"; do
+    read -r angle orient name <<<"$to"
+    xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
+    # -qaHandOffSettle 90: on hosted runners fold() can leave the inner display in Tabletop for 27 s before a retry turns it
+    # to Book (763115c browser log: "tabletop ... settled in tabletop" in the Book step). The settle outlasts fold()'s retries,
+    # so only the pose it lands in counts, as on a real hinge. The app ships with 0.8 s.
+    launch -qaRoute gamepage/dawnwalker/companion -qaCompanionLinks YES -qaHandOffSettle 90; sleep 4
+    scroll_end 233,560 233,160 browser-unfold-$name; tapRow; snap browser-unfold 1-closed-before-$name
+    fold $angle $orient; sleep 100   # fold() retries until the inner display reports the pose (a bare fold left 0d5f366 on the cover)
+    snap browser-unfold 2-unfolded-to-$name
+    xcrun simctl spawn "$UDID" log show --last 8m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "browser"' 2>/dev/null | grep 'browser:' | sed "s/^/browser-unfold $name: /" | tail -8
+  done
+  # An Open form sheet folded back to Closed (Quinn, #839): the route opens it 30 s after launch, once the fold has landed.
+  xcrun simctl terminate "$UDID" com.apple.mobilesafari >/dev/null 2>&1
+  launch -qaRoute browser; fold 180 landscape-left; sleep 25; snap browser-unfold 3-open-sheet
+  fold 0 portrait; sleep 6; snap browser-unfold 4-folded-back-to-closed
   fold 0 portrait ;;
 tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
