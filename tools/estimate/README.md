@@ -28,3 +28,7 @@ Cycle time is a poor target for a point estimate: across 176 cards a median by c
 `python3 tools/estimate/card_check.py --body-file <PR body file, or - for stdin> --cards <board cards export dir> [--exempt-l0]`
 
 Exit 0 passes. Exit 1 prints `FAIL no-card: ...` (the body names no card, or the card is not on the board) or `FAIL no-estimate: ...` (the card's `est_work` is empty, not a number of hours, or `n/e` with no reason). The card is the id on a line `Card: <id>` in the PR body. Tests: `python3 -m unittest tools/estimate/test_card_check.py` from `tools/estimate`.
+
+## body_check.py: what the gate runs
+
+The gate checks the PR body only (CI cannot read the board). `python3 tools/estimate/body_check.py --body-file <PR body file, or - for stdin> [--exempt-l0]`. The body needs a line `Card: <board card id>` and a line `Estimate: <number> h` or `Estimate: n/e: <reason>`. Exit 1 prints `FAIL card-line: ...` and or `FAIL estimate-line: ...`, naming the line to fix. Nadia audits the estimate against the board weekly. `card_check.py` above stays for a person who has a cards export. Tests: `python3 -m unittest test_body_check` from `tools/estimate`.
