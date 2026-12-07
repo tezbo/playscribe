@@ -82,7 +82,12 @@ for (let offset = 0; ; offset += 500) {
   const ttb = new Map<number, any>()
   for (let i = 0; i < page.length; i += 500) {
     const ids = page.slice(i, i + 500).map((g: any) => g.id)
-    for (const row of await igdb.query<any>('game_time_to_beats', `fields game_id,hastily,normally,completely; where game_id = (${ids.join(',')}); limit 500;`)) ttb.set(row.game_id, row)
+    // An IGDB error here costs only the time to beat for these games; it never stops the weekly run.
+    try {
+      for (const row of await igdb.query<any>('game_time_to_beats', `fields game_id,hastily,normally,completely; where game_id = (${ids.join(',')}); limit 500;`)) ttb.set(row.game_id, row)
+    } catch (e) {
+      console.error(`game-info: time to beat skipped for page at offset ${offset}: ${(e as Error).message}`)
+    }
   }
   for (const g of page) {
     const videos = (g.videos ?? [])
