@@ -55,4 +55,65 @@ struct CompanionTipsTests {
         #expect(footer == ["Official game material"])
         #expect(CompanionModel.build(entries: [], tips: CompanionTip.entries(gameID: "g", tips: [], releases: history), links: nil).isEmpty)
     }
+
+    // MARK: PR b: the page (Iris, 7 Dec, R-7 as written)
+
+    private func model() -> AppModel {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "tips-\(UUID().uuidString).json"))
+        m.resetDemo()
+        return m
+    }
+    private func seed(_ m: AppModel, _ gameID: String, _ v: Verification = .official) {
+        m.gameReleases[gameID] = (m.gameReleases[gameID] ?? []) + [
+            Release(id: "\(gameID)@tips", gameID: gameID, displayName: "Update", kind: .patch, kindBasis: .studio, announcedAt: .now,
+                    notes: [], sourceIDs: [], platforms: [PlatformRelease(platform: .ps5, status: .live, verification: v)])]
+        m.gameTips[gameID] = [CompanionTip(release: "\(gameID)@tips", text: "Photo mode is in the pause menu.")]
+    }
+
+    @Test("Tips only: Companion shows, with no World / Tips filter")
+    func tipsOnlyHasNoFilter() {
+        let m = model()
+        let game = "qa-tips-only"
+        #expect(!m.chapters(game).contains(.companion))
+        seed(m, game)
+        let c = m.sectionContent(game)
+        #expect(c.tipEntries == 1 && c.worldEntries == 0)
+        #expect(m.chapters(game).contains(.companion))
+        #expect(GameSections.companionFilters(c).isEmpty)
+        #expect(m.companionEntries(game).map(\.title) == ["Photo mode is in the pause menu."])
+    }
+
+    @Test("World and tips: the World / Tips filter shows, and Tips lists the feed tip with the hand-written ones")
+    func bothKindsHaveTheFilter() {
+        let m = model()
+        let before = m.sectionContent("dawnwalker").tipEntries
+        seed(m, "dawnwalker")
+        let c = m.sectionContent("dawnwalker")
+        #expect(c.worldEntries > 0 && c.tipEntries == before + 1)
+        #expect(GameSections.companionFilters(c) == [.world, .companion])
+        m.setCompanionKind("dawnwalker", .companion)
+        #expect(m.companionEntries("dawnwalker").contains { $0.title == "Photo mode is in the pause menu." })
+        m.setCompanionKind("dawnwalker", .world)
+        #expect(!m.companionEntries("dawnwalker").contains { $0.section == "tips" && $0.body.isEmpty })
+    }
+
+    @Test("A tip on an assumed row adds nothing: no Companion section for a game with no other entries")
+    func heldBackTipAddsNothing() {
+        let m = model()
+        seed(m, "qa-held", .assumed)
+        #expect(m.sectionContent("qa-held").tipEntries == 0)
+        #expect(!m.chapters("qa-held").contains(.companion))
+    }
+
+    @Test("A tip's id is stable across launches and feed order, so a bookmark finds it again")
+    func stableIDs() {
+        let a = CompanionTip.id("g@1", "Photo mode is in the pause menu.")
+        #expect(a == CompanionTip.id("g@1", "Photo mode is in the pause menu."))
+        #expect(a != CompanionTip.id("g@2", "Photo mode is in the pause menu.") && a != CompanionTip.id("g@1", "Other."))
+        let m = model()
+        let game = m.data.collection.first!.gameID
+        seed(m, game)
+        let tip = m.feedTipEntries(game)[0]
+        #expect(m.bookEntry(id: tip.id) == tip)
+    }
 }

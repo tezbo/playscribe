@@ -212,8 +212,8 @@ struct SearchView: View {
             : term.isEmpty ? [] : model.games.values.filter { DisplayText.searchKey($0.name).contains(term) }.sorted { $0.name < $1.name }
         let noteHits = noteLines(term: term, library: library, tabletop: tabletop)
         let entryHits: [BookEntry] = tabletop
-            ? (letter.map { l in model.fixtures.book.filter { library.contains($0.gameID) && LetterIndex.matches($0.title, l) } } ?? [])
-            : term.isEmpty ? [] : model.fixtures.book.filter { library.contains($0.gameID) && DisplayText.searchKey($0.title + " " + $0.body).contains(term) }
+            ? (letter.map { l in model.bookEntries(in: library).filter { LetterIndex.matches($0.title, l) } } ?? [])
+            : term.isEmpty ? [] : model.bookEntries(in: library).filter { DisplayText.searchKey($0.title + " " + $0.body).contains(term) }
 
         List {
             if tabletop {
