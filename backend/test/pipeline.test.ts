@@ -993,6 +993,8 @@ test('repair: two posts of one release a minute apart across midnight share one 
   const early = '2026-09-21T23:59:30.000Z'
   // The second post, one minute later and on the next UTC day, wrote the assumed time.
   store.upsertPlatform(db, id, 'ps5', { status: 'live', verification: 'assumed', liveAt: store.field('2026-09-22T00:00:30.000Z', 'assumed', 'dawnwalker-steam'), confirm: true })
+  // Both posts are seen for this release, so the lone-post allowance does not apply.
+  db.prepare("INSERT OR IGNORE INTO seen_posts (source_id, post_id, release_id, seen_at) VALUES ('dawnwalker-steam', 'sibling-a', ?, ?), ('dawnwalker-steam', 'sibling-b', ?, ?)").run(id, early, id, early)
   const stated = '2026-09-23T08:00:00.000Z'
   store.repairOwnLiveAt(db, id, 'dawnwalker-steam', early, store.field(stated, 'assumed', 'dawnwalker-steam'), 'announced')
   assert.deepEqual([row()?.status, row()?.liveAt?.value], ['announced', stated])
