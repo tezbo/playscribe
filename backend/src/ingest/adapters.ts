@@ -402,14 +402,14 @@ const bandaiNews = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
 /**
  * Kinetic Games' own news (kineticgames.co.uk, Phasmophobia; robots.txt allows everything and no website terms bar reading it,
  * logged 7 Dec 2026): the index lists each post's link, publish time and title in the page HTML, and a patch-notes article
- * carries its notes as plain HTML. Only posts titled "Patch Notes" or "Hotfix" are opened, a few new ones a run.
+ * carries its notes as plain HTML. Only posts titled "Patch Notes" or "Hotfix" that name the game (the site also carries Kinetic Publishing's other games) are opened, a few new ones a run.
  */
-export const kineticIndex = (html: string, pageUrl: string): { url: string; title: string; publishedAt: string }[] => {
+export const kineticIndex = (html: string, pageUrl: string, mentions: string[] = []): { url: string; title: string; publishedAt: string }[] => {
   const out: { url: string; title: string; publishedAt: string }[] = []
   for (const m of html.matchAll(/<a href="(\/news\/[^"]+)"[^>]*class="post-preview"[\s\S]*?<time datetime="([^"]+)"[\s\S]*?<div class="post-title"[^>]*>([\s\S]*?)<\/div>/g)) {
     const title = plain(m[3]!)
     const at = Date.parse(m[2]!)
-    if (!title || Number.isNaN(at) || !/\b(patch notes|hotfix)\b/i.test(title)) continue
+    if (!title || Number.isNaN(at) || !/\b(patch notes|hotfix)\b/i.test(title) || (mentions.length && !namesAny(title, mentions))) continue
     out.push({ url: new URL(m[1]!, pageUrl).toString(), title, publishedAt: new Date(at).toISOString() })
   }
   return out
@@ -421,7 +421,7 @@ export const kineticArticle = (html: string): string => {
   return plain(html.slice(at, end < 0 ? undefined : end).replace(/^[^>]*>/, ''))
 }
 const kineticNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts): Promise<Post[]> => {
-  const items = kineticIndex(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url).filter((i) => !opts.seen?.(i.url)).slice(0, opts.until ? 12 : 3)
+  const items = kineticIndex(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url, s.mentions).filter((i) => !opts.seen?.(i.url)).slice(0, opts.until ? 12 : 3)
   const out: Post[] = []
   for (const i of items) {
     try {

@@ -903,10 +903,13 @@ test('diamond-marker items are split, one note item each (Stellar Blade 1.2.0, E
 test('kineticNews reads Kinetic Games\' index and a patch-notes article (Phasmophobia)', () => {
   const index = `<a href="/news/phasmophobia-v02000-resonance-patch-notes" class="post-preview" style="x"><div class="game"></div><time datetime="2026-11-24T11:44:32.374Z" class="published-date">11/24/2026</time><div class="post-title" data-v-1>Phasmophobia v0.20.0.0 - Resonance Patch Notes</div></a>
 <a href="/news/edgefield-rework" class="post-preview"><time datetime="2026-12-01T12:00:00.000Z">12/1/2026</time><div class="post-title">Announcing - Edgefield Rework</div></a>
-<a href="/news/cursedhollow-hotfix" class="post-preview"><time datetime="2026-10-02T09:00:00.000Z">x</time><div class="post-title">Cursed Hollow Hotfix</div></a>`
-  const items = kineticIndex(index, 'https://kineticgames.co.uk/news')
+<a href="/news/cursedhollow-hotfix" class="post-preview"><time datetime="2026-10-02T09:00:00.000Z">x</time><div class="post-title">Phasmophobia Cursed Hollow - Hotfix v0.12.1.1</div></a>
+<a href="/news/other-game-patch-notes" class="post-preview"><time datetime="2026-10-03T09:00:00.000Z">x</time><div class="post-title">Another Kinetic Game v1.2 - Patch Notes</div></a>`
+  const items = kineticIndex(index, 'https://kineticgames.co.uk/news', ['Phasmophobia'])
   assert.deepEqual(items.map((i) => i.url), ['https://kineticgames.co.uk/news/phasmophobia-v02000-resonance-patch-notes', 'https://kineticgames.co.uk/news/cursedhollow-hotfix'])
   assert.equal(items[0]!.publishedAt, '2026-11-24T11:44:32.374Z')
+  // Another Kinetic game's patch notes are dropped when the source names the game; with no names they pass.
+  assert.equal(kineticIndex(index, 'https://kineticgames.co.uk/news').length, 3)
   const article = `<main><section><div class="richTextContainer post-rich-text" style=""><div class="payload-richtext"><p>Welcome back.</p><h3>Console Specific Fixes</h3><ul><li>Fixed an issue where PS5 players were not kicked.</li></ul></div></div></section></main><footer>Privacy</footer>`
   const body = kineticArticle(article)
   assert.match(body, /Console Specific Fixes\nFixed an issue where PS5 players/)
