@@ -65,10 +65,11 @@ struct GameOpensOnNewestTests {
         let other = "other-game"
         m.openGame(game)
         let rid = m.releases(game).first?.id ?? "\(game)@none"
-        let kept = [
-            "column-\(game)-updates", "list-\(game)", "page-\(game)-updates", "page-\(game)-updates#y",
-            AppModel.bookKey(game, .updates), "detail-\(rid)", "detail-restore-\(rid)",
-        ]
+        var kept = ["list-\(game)", "detail-\(rid)", "detail-restore-\(rid)"]
+        // Every section keeps its own place (R-7), so every section's keys go, not only the Updates ones (Quinn, #846).
+        for c in Chapter.allCases {
+            kept += ["column-\(game)-\(c.rawValue)", "page-\(game)-\(c.rawValue)", "page-\(game)-\(c.rawValue)#y", AppModel.bookKey(game, c)]
+        }
         let elsewhere = ["library", "column-\(other)-updates", "list-\(other)"]
         for k in kept + elsewhere { m.nav.anchors[k] = "120" }
         m.closeGame()

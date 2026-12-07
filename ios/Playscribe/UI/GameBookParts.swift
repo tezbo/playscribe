@@ -257,10 +257,17 @@ struct ReleasePage: View {
     @ScaledMetric(relativeTo: .subheadline) private var noteGap: CGFloat = 4
     @Environment(\.duo) private var duo
     var release: Release
+    /// bug-106b (Iris, #848): the page shown in place at the top of What's new, under the game title and the section bar. Its patch name
+    /// is one step lighter (Title, 28 pt) so the page has one head, and from AX3 the Share button is a leading 44 pt row after the
+    /// Checked line instead of standing alone beside a wrapped title.
+    var inPlace = false
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Card A: the patch name is the page's largest text, "New" ends its row only while unread, then headline, one row with the
     /// date and read time, one PS5 status block, then the notes. No dot separators, no game line (the art names the game).
     static let nameFont = Font.custom("InstrumentSans-Bold", size: 40, relativeTo: .largeTitle)
+    static let inPlaceNameFont = Font.custom("InstrumentSans-Bold", size: 28, relativeTo: .title)
+    /// Share sits beside the title unless the type is large: always at standard sizes; in place also through AX2.
+    private var shareBesideTitle: Bool { !typeSize.isAccessibilitySize || (inPlace && typeSize < .accessibility3) }
 
     @ViewBuilder private func nameRow(_ r: Release) -> some View {
         let unread = model.isUnread(r)
@@ -268,7 +275,7 @@ struct ReleasePage: View {
         VStack(alignment: .leading, spacing: 6) {
             // r054-release-title-cap-std: at most 6 lines at standard sizes, 4 at accessibility sizes (a 40 pt title is tall); whole words
             // and "…", the full title stays in the VoiceOver label (WholeWordText keeps it).
-            WholeWordText(text: r.displayName, font: Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
+            WholeWordText(text: r.displayName, font: inPlace ? Self.inPlaceNameFont : Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("releaseTitle")
             if unread {
                 Text("New").font(PlayscribeFont.caption.weight(.bold)).foregroundStyle(PlayscribeRole.newText)
@@ -288,9 +295,9 @@ struct ReleasePage: View {
             HStack(alignment: .top, spacing: 8) {
                 nameRow(r)
                 Spacer(minLength: 0)
-                if r.isPS5Listed && !typeSize.isAccessibilitySize { ShareUpdateButton(release: r) }
+                if r.isPS5Listed && shareBesideTitle { ShareUpdateButton(release: r) }
             }
-            if r.isPS5Listed && typeSize.isAccessibilitySize { HStack { Spacer(minLength: 0); ShareUpdateButton(release: r) } }
+            if r.isPS5Listed && !shareBesideTitle && !inPlace { HStack { Spacer(minLength: 0); ShareUpdateButton(release: r) } }
             if let h = ps5Page ? r.ps5Headline : r.headline {
                 WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 4 : 3, color: nil)
             }
@@ -351,6 +358,7 @@ struct ReleasePage: View {
                     .accessibilityLabel(model.timeLineSpoken(r.gameID))
                     .accessibilityIdentifier("checkedLine")
             }
+            if inPlace, r.isPS5Listed, !shareBesideTitle { HStack { ShareUpdateButton(release: r); Spacer(minLength: 0) } }
             }
             .dynamicTypeSize(...(duo.pose == .tabletop ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
             ForYouCard(release: r)
@@ -1153,15 +1161,19 @@ struct ReleaseTimeline: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     var gameID: String
+    /// bug-106b: the update shown in place above the list; its row is left out, and "Checked" sits under that page.
+    var skipping: String? = nil
 
     var body: some View {
         let selected = model.selectedRelease(gameID)?.id
-        let ps5 = model.ps5Releases(gameID)
+        let ps5All = model.ps5Releases(gameID)
+        let ps5 = ps5All.filter { $0.id != skipping }
         let pc = model.pcOnlyReleases(gameID)
         VStack(alignment: .leading, spacing: 0) {
+            if skipping == nil || !(ps5.isEmpty && pc.isEmpty) {
             Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
                 .padding(.bottom, 4)
-            if ps5.isEmpty, let g = model.game(gameID) {
+            if ps5All.isEmpty, let g = model.game(gameID) {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
                 // is nothing (untracked: "We don't track this game's updates yet."; tracked: "No updates yet." and Checked).
@@ -1181,9 +1193,10 @@ struct ReleaseTimeline: View {
             ForEach(ps5) { r in
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
-                if r.id == ps5.first?.id, duo.pose != .tabletop { checkedLine }
+                if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
             }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
+            }
         }
     }
 
