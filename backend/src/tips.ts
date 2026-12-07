@@ -9,11 +9,22 @@ export interface Tip {
   release: string
   /** The official note line it cites: the start of that item's text, at least 20 characters (or all of it when shorter), matching exactly one line. */
   line: string
+  /** The live PS5 row's state when stored; the check fails when the feed's row has moved on, and `tips-check --write` refreshes it. */
+  ps5Row: Ps5Row
   /** Only when the cited line holds a condition (if, when, after, only...) the tip text does not repeat: say in a few words how the tip handles it. */
   condition?: string
   /** The tip as the player reads it: plain, present tense, no 'we', no promise. */
   text: string
 }
+/** The state of the release's live PS5 row when the tip was stored (Nadia, 7 Dec): a tip SHOWS only on 'official' or 'reported'; on 'assumed' or 'pending' it is built and held back. */
+export type Ps5Row = 'official' | 'reported' | 'assumed' | 'pending'
+export const tipShows = (tip: { ps5Row?: string }) => tip.ps5Row === 'official' || tip.ps5Row === 'reported'
+export const ps5RowOf = (release: { platforms?: { platform: string; status?: string; verification?: string }[] }): Ps5Row | null => {
+  const row = (release.platforms ?? []).find((p) => p.platform === 'ps5' && p.status === 'live')
+  if (!row) return null
+  return row.verification === 'official' || row.verification === 'reported' || row.verification === 'pending' ? row.verification : 'assumed'
+}
+
 export interface TipFile { game: string; tips: Tip[] }
 
 interface FeedItem { text: string; pcOnly?: boolean }
@@ -43,7 +54,9 @@ export const checkTips = (file: TipFile, releases: FeedRelease[]): string[] => {
     if (release.kindBasis !== 'studio') problems.push(`${at}: ${tip.release} is not an official (studio) release`)
     // A tip is for a PS5 player: its release needs a live PS5 row. A PC-only release gets no tip. Whether that row must be official or may be
     // reported is Nadia's product call (7 Dec); until she decides any live PS5 row counts, and the check prints which kind.
-    if (!(release.platforms ?? []).some((p) => p.platform === 'ps5' && p.status === 'live')) problems.push(`${at}: ${tip.release} has no live PS5 row`)
+    const row = ps5RowOf(release)
+    if (!row) problems.push(`${at}: ${tip.release} has no live PS5 row`)
+    else if (tip.ps5Row !== row) problems.push(`${at}: ps5Row is ${tip.ps5Row ?? 'missing'} but the release's PS5 row is ${row}; run tips-check with --write`)
     const items = (release.notes ?? []).flatMap((g) => g.items)
     const key = (tip.line ?? '').trim()
     const hits = key ? items.filter((i) => i.text.trim().startsWith(key) && (key.length >= MIN_LINE || i.text.trim() === key)) : []

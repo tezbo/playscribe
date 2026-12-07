@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkTips, type TipFile } from '../src/tips.ts'
+import { checkTips, tipShows, type TipFile } from '../src/tips.ts'
 
 const releases = [
   {
@@ -15,7 +15,7 @@ const releases = [
   { id: 'g@2', kindBasis: 'inferred', platforms: [{ platform: 'ps5', status: 'live' }], notes: [{ title: 'Changes', items: [{ text: 'Photo mode has been added.' }] }] },
 ]
 type T = TipFile['tips'][number]
-const tip = (over: Partial<T>): T => ({ release: 'g@1', line: 'Added a new side quest, Clampdown', text: 'Clampdown is a new side quest.', ...over })
+const tip = (over: Partial<T>): T => ({ release: 'g@1', line: 'Added a new side quest, Clampdown', ps5Row: 'official', text: 'Clampdown is a new side quest.', ...over })
 const run = (...tips: T[]) => checkTips({ game: 'g', tips }, releases)
 
 test('tips: a tip that cites a real official line passes', () => {
@@ -49,7 +49,7 @@ test('tips: one tip cites one line, so the same line twice fails; promises and "
 
 test('tips: every named thing must be in the cited release, and a condition may not be dropped (Ezra 7 Dec)', () => {
   const r = [{ id: 'g@1', kindBasis: 'studio', platforms: [{ platform: 'ps5', status: 'live' }], notes: [{ title: 'Pack', items: [{ text: 'Added the Idus Knight class, which unlocks after you finish Gate Quest.' }] }] }]
-  const base = { release: 'g@1', line: 'Added the Idus Knight class' }
+  const base = { release: 'g@1', line: 'Added the Idus Knight class', ps5Row: 'assumed' as const }
   assert.deepEqual(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class unlocks after you finish Gate Quest.' }] }, r), [])
   assert.match(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added in the Tarnished Pack.' }] }, r).join('|'), /"Tarnished" is not in the text/)
   assert.match(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added.' }] }, r).join('|'), /condition \(after\)/)
@@ -58,5 +58,14 @@ test('tips: every named thing must be in the cited release, and a condition may 
 
 test('tips: a release with no live PS5 row gets no tip (PC-only releases)', () => {
   const pc = [{ id: 'g@1', kindBasis: 'studio', platforms: [{ platform: 'pc', status: 'live' }], notes: [{ title: 'Changes', items: [{ text: 'Added a new side quest, Clampdown, set in Night City.' }] }] }]
-  assert.match(checkTips({ game: 'g', tips: [{ release: 'g@1', line: 'Added a new side quest, Clampdown', text: 'Clampdown is a new side quest.' }] }, pc).join('|'), /no live PS5 row/)
+  assert.match(checkTips({ game: 'g', tips: [{ release: 'g@1', line: 'Added a new side quest, Clampdown', ps5Row: 'assumed', text: 'Clampdown is a new side quest.' }] }, pc).join('|'), /no live PS5 row/)
+})
+
+test('tips: the stored PS5 row state must match the feed, and only official or reported rows show (Nadia 7 Dec)', () => {
+  assert.match(run(tip({ ps5Row: 'assumed' }))[0] ?? '', /ps5Row is assumed but the release's PS5 row is official/)
+  assert.equal(tipShows({ ps5Row: 'official' }), true)
+  assert.equal(tipShows({ ps5Row: 'reported' }), true)
+  assert.equal(tipShows({ ps5Row: 'assumed' }), false)
+  assert.equal(tipShows({ ps5Row: 'pending' }), false)
+  assert.equal(tipShows({}), false)
 })
