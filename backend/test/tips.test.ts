@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { checkTips, type TipFile } from '../src/tips.ts'
+
+const releases = [
+  {
+    id: 'g@1', kindBasis: 'studio',
+    notes: [{ title: 'Changes', items: [
+      { text: 'Added a new side quest, Clampdown, set before the events of the show.' },
+      { text: 'Added support for DLSS 4.5 on PC.', pcOnly: true },
+      { text: 'Fixed some minor issues.' },
+      { text: 'Fixed some minor issues.' },
+    ] }],
+  },
+  { id: 'g@2', kindBasis: 'inferred', notes: [{ title: 'Changes', items: [{ text: 'Photo mode has been added.' }] }] },
+]
+type T = TipFile['tips'][number]
+const tip = (over: Partial<T>): T => ({ release: 'g@1', line: 'Added a new side quest, Clampdown', text: 'Clampdown is a new side quest.', ...over })
+const run = (...tips: T[]) => checkTips({ game: 'g', tips }, releases)
+
+test('tips: a tip that cites a real official line passes', () => {
+  assert.deepEqual(run(tip({})), [])
+})
+
+test('tips: no release id fails (Nadia 27 Nov: no tip without one)', () => {
+  assert.match(run(tip({ release: '' }))[0] ?? '', /no release id/)
+  assert.match(run(tip({ release: undefined as unknown as string }))[0] ?? '', /no release id/)
+})
+
+test('tips: a release that is not in the feed, or is not official, fails', () => {
+  assert.match(run(tip({ release: 'g@9' }))[0] ?? '', /not in the feed/)
+  assert.match(run(tip({ release: 'g@2', line: 'Photo mode has been added.' }))[0] ?? '', /not an official/)
+})
+
+test('tips: the cited line must exist exactly once', () => {
+  assert.match(run(tip({ line: 'Added a brand new thing' }))[0] ?? '', /matches 0 lines/)
+  assert.match(run(tip({ line: 'Fixed some minor issues.' }))[0] ?? '', /matches 2 lines/)
+})
+
+test('tips: a tip from a PC-only line fails (the feed flag decides)', () => {
+  assert.match(run(tip({ line: 'Added support for DLSS 4.5 on PC.', text: 'DLSS 4.5 is supported.' }))[0] ?? '', /PC-only/)
+})
+
+test('tips: one tip cites one line, so the same line twice fails; promises and "we" fail', () => {
+  assert.match(run(tip({}), tip({ text: 'Another word for the same line.' })).join('|'), /cited twice/)
+  assert.match(run(tip({ text: 'We will add more Clampdown soon.' }))[0] ?? '', /promise/)
+  assert.match(run(tip({ text: 'x'.repeat(161) }))[0] ?? '', /over 160/)
+})

@@ -1,0 +1,51 @@
+// Companion Tips (s-07-companion-tips-every-game). A tip is one plain line an agent wrote from ONE official note line, for a registry game.
+// Tips live in src/sources/tips/<gameId>.json and are checked against the feed by scripts/tips-check.ts. The check is the guard Nadia set
+// on 27 Nov: no tip without a release id, and the id must point at a real official release that holds the line the tip cites.
+// Ezra's writer rules (7 Dec 2026, spike read): one tip cites one line; use the line's own verb, never a stronger one; no tip for a fix whose
+// only point is "works as written"; PC-only lines never make a tip (the feed's pcOnly flag decides, not the writer).
+
+export interface Tip {
+  /** The release id the tip comes from, e.g. 'cyberpunk-2077@2.5'. Required. */
+  release: string
+  /** The official note line it cites: the start of that item's text, at least 20 characters (or all of it when shorter), matching exactly one line. */
+  line: string
+  /** The tip as the player reads it: plain, present tense, no 'we', no promise. */
+  text: string
+}
+export interface TipFile { game: string; tips: Tip[] }
+
+interface FeedItem { text: string; pcOnly?: boolean }
+interface FeedRelease { id: string; kindBasis?: string; notes?: { title: string; items: FeedItem[] }[] }
+
+const MIN_LINE = 20
+
+const PROMISE = /\b(we|our|soon|will|coming|later|stay tuned)\b/i
+const MAX_TEXT = 160
+
+/** Problems with one game's tips, each naming the tip. Empty means the file passes. */
+export const checkTips = (file: TipFile, releases: FeedRelease[]): string[] => {
+  const problems: string[] = []
+  const byId = new Map(releases.map((r) => [r.id, r]))
+  const seen = new Set<string>()
+  file.tips.forEach((tip, n) => {
+    const at = `${file.game} tip ${n + 1}`
+    if (!tip.release || typeof tip.release !== 'string') return void problems.push(`${at}: no release id`)
+    const release = byId.get(tip.release)
+    if (!release) return void problems.push(`${at}: release ${tip.release} is not in the feed`)
+    if (release.kindBasis !== 'studio') problems.push(`${at}: ${tip.release} is not an official (studio) release`)
+    const items = (release.notes ?? []).flatMap((g) => g.items)
+    const key = (tip.line ?? '').trim()
+    const hits = key ? items.filter((i) => i.text.trim().startsWith(key) && (key.length >= MIN_LINE || i.text.trim() === key)) : []
+    if (hits.length !== 1) problems.push(`${at}: the cited line matches ${hits.length} lines of ${tip.release}; it must match exactly one`)
+    else if (hits[0]!.pcOnly) problems.push(`${at}: the cited line is PC-only`)
+    const text = (tip.text ?? '').trim()
+    if (!text) problems.push(`${at}: empty text`)
+    if (text.length > MAX_TEXT) problems.push(`${at}: text is ${text.length} characters, over ${MAX_TEXT}`)
+    const word = text.match(PROMISE)
+    if (word) problems.push(`${at}: "${word[0]}" is a promise or a 'we'`)
+    const cited = `${tip.release}\n${hits[0]?.text.trim() ?? key}`
+    if (seen.has(cited)) problems.push(`${at}: line cited twice; one tip cites one line`)
+    seen.add(cited)
+  })
+  return problems
+}
