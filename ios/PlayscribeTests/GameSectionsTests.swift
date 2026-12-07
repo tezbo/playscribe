@@ -68,11 +68,14 @@ struct GameSectionsTests {
         #expect(m.companionKind("dawnwalker") == .companion)
     }
 
-    @Test func aGameWithoutEntriesHasNoCompanion() {
-        let m = model()
-        #expect(!m.chapters("kcd2").contains(.companion))
-        m.openGame("kcd2", chapter: .companion)
-        #expect(m.section("kcd2") == .updates)
+    /// Decided from the content counts, not from a game and the live feed: once the feed carries base facts for every game (At a glance,
+    /// companion-igdb-base-b), any real game may legitimately show Companion, so this asserts the rule itself.
+    @Test func aGameWithNothingForCompanionHasNoCompanion() {
+        let none = GameSections.Content(worldEntries: 0, tipEntries: 0, companionLinks: 0, newsCount: nil, galleryItems: 0)
+        #expect(!GameSections.visible(none, current: nil).contains(.companion))
+        #expect(GameSections.resolve(.companion, in: GameSections.visible(none, current: nil)) == .updates)
+        let facts = GameSections.Content(worldEntries: 0, tipEntries: 0, companionLinks: 1, newsCount: nil, galleryItems: 0)
+        #expect(GameSections.visible(facts, current: nil).contains(.companion))
     }
 
     @Test func openingAnEntryLandsOnCompanionAtItsKind() throws {
