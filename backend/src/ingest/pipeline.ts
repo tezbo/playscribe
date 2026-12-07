@@ -370,7 +370,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       return releaseId
     }
     if (ps5LiveStated(text)) officialPs5(releaseId)
-    else if (!registry.games[game.id]?.steamIsPcPort && !game.steam_is_pc_port && !(game.ps5_release && post.publishedAt.slice(0, 10) < game.ps5_release)) {
+    else if (!registry.games[game.id]?.steamIsPcPort && !game.steam_is_pc_port && !(game.ps5_release && post.publishedAt.slice(0, 10) < game.ps5_release) && !(ps5DatelessFromIndex()?.has(game.igdb_id) && !store.hasStatedPs5(deps.db, game.id))) {
       // Taken as out on PS5 too, unless the post says otherwise. Never the PC version or size: those are PC facts.
       // A later time stated in the post holds the row as announced until then.
       const status = stated ? 'announced' : ps5StatusOf(text)
@@ -608,6 +608,9 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const folded = store.mergeSilentDuplicates(deps.db)
   lap('mergeDuplicates')
   if (folded) deps.log?.(`ingest: folded ${folded} press-only duplicates into the release they report`)
+  const noPs5Date = ps5DatelessFromIndex()
+  const undated = noPs5Date ? store.dropAssumedPs5Undated(deps.db, [...noPs5Date]) : 0
+  if (undated) deps.log?.(`ingest: dropped ${undated} Steam-assumed PS5 rows of games the index gives no PS5 or PS4 date (bug-107)`)
   const dropped = store.dropPreLaunchPs5(deps.db)
   lap('dropPreLaunch')
   if (dropped) deps.log?.(`ingest: dropped ${dropped} Steam-assumed PS5 rows dated before the game's PS5 launch`)
@@ -658,6 +661,27 @@ export const timingLine = (timings: [string, number][]) =>
 let running: Promise<IngestSummary> | null = null
 export const runIngestExclusive = (deps: IngestDeps, opts: IngestOpts = {}) =>
   (running ??= runIngest(deps, opts).finally(() => (running = null)))
+
+/**
+ * IGDB ids of the bundled index's games that have no PS5 date and no PS4 date (`d` and `b` both unset: IGDB lists PS5 for them
+ * with the date TBD, or lists no day at all). Such a game is not out on PS5 and does not play on it through backward compatibility,
+ * so no PS5 row may be assumed for it from a PC post (bug-107). Fails open: undefined when the index cannot be read, and then
+ * nothing is dropped or held back.
+ */
+const ps5DatelessCache = new Map<string, Set<number>>()
+export const ps5DatelessFromIndex = (url: URL = new URL('../../../ios/Playscribe/Resources/Data/ps5-index.json', import.meta.url)) => {
+  const cached = ps5DatelessCache.get(url.href)
+  if (cached) return cached
+  try {
+    const raw = JSON.parse(readFileSync(url, 'utf8'))
+    const ids = new Set<number>()
+    for (const g of raw.games ?? raw) if (typeof g.i === 'number' && !g.d && !g.b) ids.add(g.i)
+    ps5DatelessCache.set(url.href, ids)
+    return ids
+  } catch {
+    return undefined
+  }
+}
 
 /**
  * IGDB id to PS4 release day, from the bundled PS5 index (`b`: set only when the game had a PS4 release before its PS5 one).
