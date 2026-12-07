@@ -32,6 +32,29 @@ struct AlertGameIDTests {
         #expect(m.game(m.pill!.gameID) != nil && m.release(m.pill!.gameID, r.id) != nil, "the pill's view resolves both")
     }
 
+    @Test("Red first (bug-108): a searched game's alert in the foreground shows a pill the Library can draw (N-7)")
+    func searchedGamePill() throws {
+        let m = model()
+        m.feedIndexGames = [.init(id: "apex-legends", igdbId: 114795)]
+        let apex = try #require(PS5Index.shared.entry(igdb: 114795).map { PS5Index.shared.game($0) })
+        m.addGames([apex], status: .owned)
+        #expect(m.entry("igdb-114795") != nil, "a game added from search is kept as igdb-N")
+        let r = m.simulatedRelease(gameID: "igdb-114795", kind: .major, arrives: .now.addingTimeInterval(-60))
+        m.data.simulated.insert(r, at: 0)
+        // The push names the feed id, as the relay sends it.
+        m.releaseArrivedInForeground(gameID: "apex-legends", releaseID: r.id)
+        let pill = try #require(m.pill, "no pill at all")
+        #expect(m.game(pill.gameID) != nil, "the pill's game resolves (on main it was apex-legends, which the app doesn't keep)")
+        #expect(m.release(pill.gameID, pill.releaseID) != nil, "the pill's update resolves")
+    }
+
+    @Test("A shared link from a device that kept the game as igdb-N opens that game, not a blank page (bug-108)")
+    func sharedIgdbLink() {
+        let m = model()
+        let id = m.alertGameID("igdb-114795")
+        #expect(m.game(id)?.name == "Apex Legends")
+    }
+
     @Test("A release the history doesn't hold yet shows no pill until it is fetched (no pill for an update the page can't open)")
     func unknownReleaseWaits() {
         let m = model()

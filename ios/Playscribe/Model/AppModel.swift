@@ -595,6 +595,8 @@ final class AppModel {
     /// match on the id's words in the PS5 index (never a near miss). nil: nothing known, the id stands.
     func canonicalGameID(_ gameID: String) -> String? {
         var igdb = feedIndexGames?.first(where: { $0.id == gameID })?.igdbId
+        // A shared link (or widget row) from a device that kept the game as "igdb-N" names it that way (bug-108).
+        if igdb == nil, gameID.hasPrefix("igdb-") { igdb = Int(gameID.dropFirst(5)) }
         if igdb == nil {
             let name = gameID.replacingOccurrences(of: "-", with: " ")
             igdb = PlusCard.resolve(PlusMonth.Game(name: name, gameId: nil), tracked: { _ in nil })?.igdbID
