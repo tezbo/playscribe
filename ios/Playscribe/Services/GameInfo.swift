@@ -68,8 +68,14 @@ final class GameInfoStore {
     /// per-game page), so Companion's link rows can be shot. Real rows come only from the registry.
     private static func qaLinks(_ b: GameBasics) -> GameBasics {
         #if INTERNAL
-        guard UserDefaults.standard.bool(forKey: "qaCompanionLinks") else { return b }
         var b = b
+        // `-qaCompanionFacts all|modes`: invented base facts for every game (all four, or only Modes), so At a glance can be shot with no network.
+        switch UserDefaults.standard.string(forKey: "qaCompanionFacts") {
+        case "all": b.timeToBeat = 21.6; b.modes = ["Single player", "Co-operative"]; b.franchises = ["The Dawnwalker"]; b.themes = ["Fantasy", "Action", "Open world"]
+        case "modes": b.timeToBeat = nil; b.modes = ["Single player"]; b.franchises = nil; b.themes = nil
+        default: break
+        }
+        guard UserDefaults.standard.bool(forKey: "qaCompanionLinks") else { return b }
         var links = b.links ?? GameBasics.Links()
         links.trophies = URL(string: "https://www.playstationtrophies.org/")
         links.maps = URL(string: "https://mapgenie.io/")

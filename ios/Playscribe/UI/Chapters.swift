@@ -11,8 +11,13 @@ struct EntriesChapter: View {
     var body: some View {
         // companion-scaffold (Nadia, 29 Nov): the guide groups in a fixed order, then Trophies and Maps, then the Sources footer.
         let links = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
-        let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links)
+        let info = model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
+        let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links, info: info)
         return VStack(alignment: .leading, spacing: 14) {
+            // At a glance is the first block, above the World / Tips filter, in every pose (Iris, 7 Dec). Not tappable: on Tabletop's stage too.
+            ForEach(slots, id: \.self) { slot in
+                if case .glance(let facts) = slot { CompanionGlance(facts: facts) }
+            }
             if duo.pose != .tabletop { CompanionFilter(gameID: gameID) }
             ForEach(slots, id: \.self) { slot in
                 if case .guide(let g) = slot {
@@ -22,7 +27,7 @@ struct EntriesChapter: View {
             }
             // Trophies and Maps as one pair, 4 pt apart, each row 44 pt (Iris, #690). Tabletop: the standing half is view only
             // (G-4), so these rows are in the lower half instead (CompanionLinkRows).
-            let rows = slots.filter { if case .guide = $0 { false } else if case .sources = $0 { false } else { true } }
+            let rows = slots.filter { switch $0 { case .guide, .sources, .glance: false; default: true } }
             if duo.pose != .tabletop, !rows.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(rows, id: \.self) { CompanionLinkRow(slot: $0) }
@@ -34,6 +39,40 @@ struct EntriesChapter: View {
         }
         // Opened straight on Companion (a route, a bookmark), What's new never loaded the game's feed links.
         .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
+    }
+}
+
+/// companion-igdb-base-b, Iris 7 Dec (design/companion-at-a-glance/spec.md): the game's base facts, the first block in Companion. Standard
+/// sizes: label leading in secondary, value trailing in primary, a hairline between rows (none after the last). From AX1 the label
+/// stacks above the value, both leading, and values wrap on whole words. Not tappable, no chevrons; one VoiceOver element per row.
+struct CompanionGlance: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var facts: [CompanionModel.Fact]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: "At a glance")
+            ForEach(Array(facts.enumerated()), id: \.offset) { i, f in
+                row(f).padding(.vertical, 10)
+                if i < facts.count - 1 { Divider() }
+            }
+        }
+        .accessibilityIdentifier("companionGlance")
+    }
+
+    @ViewBuilder private func row(_ f: CompanionModel.Fact) -> some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        layout {
+            Text(f.label).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
+            Text(f.value).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeColor.textPrimary)
+                .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(CompanionModel.spoken(f))
     }
 }
 

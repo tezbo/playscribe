@@ -18,10 +18,10 @@ struct CompanionFactsTests {
     @Test func factsComeInAFixedOrderAndOnlyWhereTheFeedHasThem() throws {
         let i = try info(#"{"modes":["Single player","Co-operative"],"themes":["Fantasy"],"franchises":["Witcher"],"timeToBeat":51.5}"#)
         #expect(CompanionModel.facts(i) == [
+            .init(label: "Time to beat", value: "About 52 hours"),
             .init(label: "Modes", value: "Single player, Co-operative"),
-            .init(label: "Themes", value: "Fantasy"),
             .init(label: "Franchise", value: "Witcher"),
-            .init(label: "Time to beat", value: "About 51.5 hours"),
+            .init(label: "Themes", value: "Fantasy"),
         ])
         let partial = try info(#"{"themes":[],"franchises":["Souls","Elden Ring"],"timeToBeat":0}"#)
         #expect(CompanionModel.facts(partial) == [.init(label: "Franchises", value: "Souls, Elden Ring")])
@@ -30,6 +30,16 @@ struct CompanionFactsTests {
     @Test func timeToBeatReadsAsAboutAndNeverFalselyPrecise() {
         #expect(CompanionModel.timeToBeat(12) == "About 12 hours")
         #expect(CompanionModel.timeToBeat(1) == "About 1 hour")
-        #expect(CompanionModel.timeToBeat(7.5) == "About 7.5 hours")
+        #expect(CompanionModel.timeToBeat(21.6) == "About 22 hours")
+        #expect(CompanionModel.timeToBeat(0.5) == "Under an hour")
+    }
+
+    @Test func theBlockIsFirstNamesGameDatabaseAndCountsAsCompanionContent() throws {
+        let i = try info(#"{"modes":["Single player"]}"#)
+        let slots = CompanionModel.build(entries: [], links: nil, info: i)
+        #expect(slots == [.glance([.init(label: "Modes", value: "Single player")]), .sources(["Game database"])])
+        #expect(!"\(slots)".contains("IGDB"))
+        #expect(CompanionModel.build(entries: [], links: nil, info: nil).isEmpty)
+        #expect(CompanionModel.spoken(.init(label: "Time to beat", value: "About 22 hours")) == "Time to beat, about 22 hours")
     }
 }
