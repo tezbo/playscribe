@@ -12,7 +12,7 @@ struct DeckNoReleaseLineTests {
     }
 
     @Test func anUntrackedGameSaysWeDoNotTrackIt() {
-        #expect(DeckCard.noReleaseLine(tracked: false) == "Playscribe isn’t tracking this game’s updates yet.")
+        #expect(DeckCard.noReleaseLine(tracked: false) == "Playscribe isn’t tracking this game’s updates yet")
     }
 
     @Test func theTwoStatesStayDistinctAndNeverEchoTheName() {
