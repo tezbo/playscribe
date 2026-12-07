@@ -224,6 +224,19 @@ enum FoldHost {
         let sceneNote = screen.width > screen.height ? "landscape \(scene.interfaceOrientation.rawValue)" : "portrait \(scene.interfaceOrientation.rawValue)"
         let rawMinX = (box.frames + Array(box.named.values)).map(\.minX).min() ?? .nan
         print("harness error: [info, diag] \(pose.id) window \(window.frame) host in window \(hc.view.convert(CGPoint.zero, to: nil)) host in screen \(hc.view.convert(CGPoint.zero, to: window.screen.coordinateSpace)) margins \(hc.view.layoutMargins) safe \(hc.view.safeAreaInsets) additional \(hc.additionalSafeAreaInsets) origin \(origin) rawMinX \(rawMinX) leftmost \(leftmost) scene \(sceneNote) screen \(screen)")
+        // Diagnostic (blind-fix-limit, try 2): what sits left of the pose in Book and Open portrait. Scroll views with their offset
+        // and adjusted inset, and any view whose left edge is negative in the pose's own space, so the next run names the 44 pt.
+        var scrolls: [String] = [], negatives: [String] = []
+        func walk(_ v: UIView, _ depth: Int) {
+            let f = v.convert(v.bounds, to: hc.view)
+            if let sv = v as? UIScrollView, sv.bounds.width > 100, scrolls.count < 10 {
+                scrolls.append("\(type(of: sv)) f \(f.integral) off \(sv.contentOffset) adj \(sv.adjustedContentInset) size \(sv.contentSize)")
+            }
+            if f.minX < -1, f.width > 40, negatives.count < 10 { negatives.append("d\(depth) \(type(of: v)) \(f.integral)") }
+            for c in v.subviews { walk(c, depth + 1) }
+        }
+        walk(hc.view, 0)
+        print("harness error: [info, diag2] \(pose.id) scrolls \(scrolls) negatives \(negatives) hcFrame \(hc.view.frame) hcSafe \(hc.view.safeAreaInsets) sizeClass \(hc.traitCollection.horizontalSizeClass.rawValue)")
         return r
     }
 
