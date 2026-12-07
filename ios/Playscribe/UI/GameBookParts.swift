@@ -1176,7 +1176,7 @@ struct ReleaseTimeline: View {
             if ps5All.isEmpty, let g = model.game(gameID) {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
-                // is nothing (untracked: "We don't track this game's updates yet."; tracked: "No updates yet." and Checked).
+                // is nothing (untracked: "Playscribe isn’t tracking this game’s updates yet."; tracked: "No PS5 updates found yet." and Checked).
                 if pc.isEmpty, duo.pose == .tabletop { NoUpdatesLine(gameID: gameID, showsSource: false).padding(.top, 2) }
             }
             // Honest-miss state 2: the newest patch is PC only, said above the list, in secondary text (spec: all poses).

@@ -21,7 +21,7 @@ struct DeckCard: Identifiable, Hashable {
     /// The line under a hero headline for a card with no release: the headline is already the game name, so the line
     /// never repeats it (r053-hero-duplicate-title-no-notes). A game the feed does not follow says so, as the Page does.
     static func noReleaseLine(tracked: Bool) -> String {
-        tracked ? "No PS5 updates found yet" : "We don’t track this game’s updates yet"
+        tracked ? "No PS5 updates found yet" : "\(Brand.name) isn’t tracking this game’s updates yet."
     }
 }
 
