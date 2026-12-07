@@ -305,7 +305,7 @@ final class NotificationService: NSObject {
         var end = label.startIndex
         while end < label.endIndex, plain(String(label[..<end])) != g { end = label.index(after: end) }
         guard plain(String(label[..<end])) == g else { return label }
-        let rest = label[end...].drop(while: { "™®© -–—:|·".contains($0) }).trimmingCharacters(in: .whitespaces)
+        let rest = label[end...].drop(while: { "™®© -–—:|".contains($0) }).trimmingCharacters(in: .whitespaces)
         return rest.count >= 3 ? rest : label
     }
 
