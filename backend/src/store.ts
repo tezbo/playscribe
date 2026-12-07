@@ -432,6 +432,8 @@ const ownPs5Row = (db: DB, releaseId: string, sourceId: string, publishedAt: str
   if (f.value === publishedAt) return row
   if (f.verification !== 'assumed' || f.value <= publishedAt) return null
   if (f.value.slice(0, 10) === publishedAt.slice(0, 10)) return row
+  // Two posts of one release a minute apart across midnight (DDV Season of Scares): the later one wrote this time, and it is the earlier one's too.
+  if (Date.parse(f.value) - Date.parse(publishedAt) <= 3600e3) return row
   // data-pc-only-titles-as-ps5: a time the post stated for a later day ("a small update coming tomorrow, October 29") is still this
   // post's claim when no other post of this source feeds the release. Within a week only; a later post would have its own time.
   const others = (db.prepare('SELECT COUNT(*) AS n FROM seen_posts WHERE release_id = ? AND source_id = ?').get(releaseId, sourceId) as { n: number }).n
