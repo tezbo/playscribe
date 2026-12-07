@@ -8,7 +8,7 @@ import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
 import { isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from './claims.ts'
-import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5SizeOf, ps5StatusOf, sizeBytesOf } from './classify.ts'
+import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5NamedAsCovered, ps5SizeOf, ps5StatusOf, sizeBytesOf } from './classify.ts'
 import { IGDB_REV, type Igdb } from './igdb.ts'
 import { extractNotes, mentionsPs4, mentionsPs5, ps5PageOf, isPromoTitle } from './notes.ts'
 
@@ -374,6 +374,11 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
       // Taken as out on PS5 too, unless the post says otherwise. Never the PC version or size: those are PC facts.
       // A later time stated in the post holds the row as announced until then.
       const status = stated ? 'announced' : ps5StatusOf(text)
+      // The studio's own notes name PS5 as covered ("Fixed a crash on PS5", never a platform list or a later date): official, dated the post's day.
+      if (!stated && status === 'live' && ps5NamedAsCovered(text) && !store.heldByStatedTime(db, releaseId, s.id)) {
+        officialPs5(releaseId)
+        return releaseId
+      }
       const liveAt = stated ? store.field(stated, 'assumed', s.id) : status === 'live' ? store.field(post.publishedAt, 'assumed', s.id) : null
       if (stated) held('stated')
       if (deps.repairClaims) store.repairOwnLiveAt(db, releaseId, s.id, post.publishedAt, liveAt, status)

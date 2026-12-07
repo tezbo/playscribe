@@ -139,3 +139,28 @@ export const ps5StatusOf = (text: string): PlatformStatus => {
   if (near('(coming soon|later|next week|in the coming|certification|cert\\b|as soon as|follow shortly|following week|in a day or two|in a few days|should expect|expect to see)').test(text)) return 'announced'
   return 'live'
 }
+
+const PS5_NAME = /\b(?:PS5|PlayStation\s*®?\s*5)\b/i
+const PLATFORM_WORDS = /\b(?:PS5|PlayStation\s*®?\s*5|PS4|PlayStation\s*®?\s*4|PC|Steam|Epic|Xbox(?:\s*Series)?(?:\s*X\|S|\s*X\/S|\s*X|\s*S)?|Series\s*X\|S|Switch\s*2?|Nintendo|Mac|consoles?|all platforms|platforms?|and|or|on|for|to|the|a|in|of|with|between|across)\b/gi
+// A line that says a console's update comes later, or is for one platform only.
+const PLATFORM_DELAY = /\b(?:soon|later|(?:will|to|should|yet to) follow|follows? (?:shortly|soon|later|after|next|on)|will be available|coming|rolling out|upcoming|shortly|at a later (?:date|time)|console versions?|PC[ -]only)\b/i
+const PLATFORM_ANY = /\b(?:console|PlayStation|PS5|Xbox|Switch)/i
+// A change the update makes, not a platform list, a launch note or a known issue still being worked on.
+const CHANGE = /\b(?:fixed|resolved|improved|addressed|corrected|adjusted|no longer|reduced|restored|removed|updated|added|changed)\b/i
+const NOT_A_CHANGE = /\b(?:aware of|investigating|looking into|working on|cross-?play)\b/i
+
+/**
+ * The note line that shows a studio or Steam post covers PS5 ("PS5: Fixed a crash on the map", "Fixed the lighting on
+ * PS5"), so the PS5 row of a PC post is official, not assumed; null when none does. Not enough: a platform list
+ * ("Cross-play between PC, PS5 and Xbox"), a known issue still being worked on, a PS5 controller, a PS5 line with a
+ * delay word, any console line in the post that holds a delay word, or a "PC and Xbox" line with no PS5 on it (the PS5
+ * build is not part of that post).
+ */
+export const ps5CoveredLine = (text: string): string | null => {
+  const t = text.replace(/(PS5|PlayStation\s*®?\s*5)(\s*(DualSense|DualSense Edge))?\s*(controllers?|pads?|gamepads?|button prompts?|icons?|glyphs?)|DualSense/gi, '')
+  const lines = t.split(/\n|(?<=[.!?])\s*(?=[A-Z])/).map((l) => l.trim()).filter(Boolean)
+  if (lines.some((l) => PLATFORM_ANY.test(l) && PLATFORM_DELAY.test(l))) return null
+  if (lines.some((l) => /\bPC\b[^.\n]{0,20}\band\b[^.\n]{0,20}\bXbox\b/i.test(l) && !PS5_NAME.test(l))) return null
+  return lines.find((l) => PS5_NAME.test(l) && CHANGE.test(l) && !NOT_A_CHANGE.test(l) && l.replace(PLATFORM_WORDS, ' ').replace(/[^A-Za-z]+/g, ' ').trim().split(' ').filter((w) => w.length > 1).length >= 4) ?? null
+}
+export const ps5NamedAsCovered = (text: string): boolean => ps5CoveredLine(text) !== null

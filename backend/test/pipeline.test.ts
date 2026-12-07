@@ -927,3 +927,26 @@ test('notes arrived: one more alert when notes first appear after a no-notes ale
   const long = notesCollapseId('x'.repeat(80))
   assert.ok(long.endsWith('#notes') && Buffer.byteLength(long) === 64)
 })
+
+test('a Steam post whose own notes name PS5 as covered makes the PS5 row official; a list, a later date or a known issue does not', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([
+      { gid: '11', title: 'Hotfix 1.3.1', date: recent(30), contents: '[list][*]Fixed a crash on PS5 when opening the map[*]Fixed a typo in the quest log[/list]', tags: ['patchnotes'] },
+      { gid: '12', title: 'Hotfix 1.3.2', date: recent(20), contents: '[list][*]Fixed a crash on PC[*]Fixed a freeze on PS5 when joining co-op, which ships in a later build[/list] The PS5 version is coming soon after certification.', tags: ['patchnotes'] },
+      { gid: '13', title: 'Hotfix 1.3.3', date: recent(10), contents: '[list][*]Cross-play between PC, PS5 and Xbox[*]Fixed a typo in the quest log[/list]', tags: ['patchnotes'] },
+      { gid: '14', title: 'Hotfix 1.3.4', date: recent(5), contents: '[list][*]We are aware of an issue on PS5 and are working on it[*]Fixed a typo in the quest log[/list]', tags: ['patchnotes'] },
+      { gid: '15', title: 'Hotfix 1.3.5', date: recent(4), contents: '[list][*]Fixed a crash on PC and Xbox[*]Fixed a PS5 crash that ships later today[/list]', tags: ['patchnotes'] },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const row = (id: string) => getRelease(db, id)?.platforms.find((p) => p.platform === 'ps5')
+  const named = row('dawnwalker@1.3.1')!
+  assert.deepEqual([named.status, named.verification, named.liveAt?.verification], ['live', 'official', 'official'])
+  assert.equal(named.liveAt?.value, getRelease(db, 'dawnwalker@1.3.1')!.platforms.find((p) => p.platform === 'pc')!.liveAt?.value, 'dated the post, nothing back-dated')
+  for (const id of ['dawnwalker@1.3.3', 'dawnwalker@1.3.4']) assert.equal(row(id)?.verification, 'assumed', `${id} stays assumed`)
+  assert.notEqual(row('dawnwalker@1.3.2')?.verification, 'official', 'a PS5 fix with a later PS5 date stays unconfirmed')
+  assert.notEqual(row('dawnwalker@1.3.5')?.verification, 'official', 'a PS5 line with "later" stays unconfirmed')
+})
