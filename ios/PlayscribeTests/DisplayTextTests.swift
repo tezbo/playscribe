@@ -15,6 +15,18 @@ struct DisplayTextTests {
         #expect(DisplayText.curly("No apostrophe") == "No apostrophe")
     }
 
+    @Test("A quote opened at a word start and closed later gets an opening mark; elisions keep the apostrophe (Iris, #851)")
+    func quotes() {
+        #expect(DisplayText.curly("'Hardcore' mode") == "\u{2018}Hardcore\u{2019} mode")
+        #expect(DisplayText.curly("Beat 'em up") == "Beat \u{2019}em up")
+        #expect(DisplayText.curly("the '90s") == "the \u{2019}90s")
+        #expect(DisplayText.curly("Assassin's Creed") == "Assassin\u{2019}s Creed")
+        #expect(DisplayText.curly("players' gear") == "players\u{2019} gear")
+        #expect(DisplayText.curly("'Rock 'n' Roll'") == "\u{2018}Rock \u{2019}n\u{2019} Roll\u{2019}")
+        #expect(DisplayText.curly("Added the 'Hardcore' difficulty. Don't miss it") == "Added the \u{2018}Hardcore\u{2019} difficulty. Don\u{2019}t miss it")
+        #expect(DisplayText.searchKey("\u{2018}Hardcore\u{2019}") == DisplayText.searchKey("'hardcore'"))
+    }
+
     @Test("Search folds both kinds of apostrophe, so a typed straight one finds curly text")
     func search() {
         #expect(DisplayText.searchKey("Assassin\u{2019}s Creed").contains(DisplayText.searchKey("assassin's")))
