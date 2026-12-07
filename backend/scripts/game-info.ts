@@ -4,7 +4,7 @@
 // every game in the bundled PS5 catalogue (same selection as scripts/ps5-index.ts).
 //
 //   TWITCH_CLIENT_ID=… TWITCH_CLIENT_SECRET=… npm run game-info -- <outDir>
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Igdb } from '../src/ingest/igdb.ts'
 import { similarOf, type SimilarGame } from '../src/similar.ts'
@@ -122,7 +122,14 @@ for (let offset = 0; ; offset += 500) {
 
 // A game we track that IGDB does not list on PS5 (a PC or Switch release we follow for its PS5 update) still gets its basics,
 // so its page is never blank. Looked up by id; a failed lookup is logged and costs only those games.
-const tracked = [...new Set(Object.values(registry.games).map((g) => g.igdbId).filter((x): x is number => !!x && !seen.has(x)))]
+// Games added by a person (source on add) are in the published index, not the registry, so the index counts too.
+const indexIds: number[] = []
+try {
+  for (const g of JSON.parse(readFileSync(join(outDir, 'v1', 'index.json'), 'utf8')).games ?? []) if (Number.isInteger(g?.igdbId)) indexIds.push(g.igdbId)
+} catch {
+  // No published index yet (first run): the registry alone.
+}
+const tracked = [...new Set([...Object.values(registry.games).map((g) => g.igdbId), ...indexIds].filter((x): x is number => !!x && !seen.has(x)))]
 for (let i = 0; i < tracked.length; i += 100) {
   const ids = tracked.slice(i, i + 100)
   try {
