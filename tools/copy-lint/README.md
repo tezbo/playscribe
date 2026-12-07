@@ -1,29 +1,17 @@
-# Copy lint (card tool-copy-lint, Ezra, 2 Dec 2026)
-A small stdlib-only Python check that flags UI-string mistakes in Swift sources. Files: copy_lint.py, fixtures/Bad.swift (must produce 6 findings).
+# copy-lint
 
-## Rules
-- C1 Straight apostrophe in a UI string (don't, Couldn't). Use the curly one: ’.
-- C2 Dot separator (middle dot or bullet) inside a UI string. Use words, a comma or a label and a button.
-- C3 Date without a year ("22 Oct"), and date format templates with day and month but no year. Write "22 Oct 2026". Relative times are fine.
-- C4 Promise words: soon, will, we’ll, coming soon. State facts only.
-A "UI string" is a Swift string literal with at least two words, no URL, path, format-only or identifier shape. Test, UITest, Fixtures and Preview folders are skipped. Suppress one line with the comment `// copy-lint: ok` (use sparingly, say why).
+Ezra's check for UI strings in Swift sources. It runs in the Typography guard workflow.
 
-## Run
-python3 tools/copy-lint/copy_lint.py ios/Playscribe --baseline tools/copy-lint/baseline.txt
-Exit 1 only for findings not in the baseline, so today's strings do not block anyone. Create the first baseline once, then shrink it as strings are fixed:
-python3 tools/copy-lint/copy_lint.py ios/Playscribe --write-baseline tools/copy-lint/baseline.txt
+| Rule | Flags | Write instead |
+|---|---|---|
+| C1 | Straight apostrophe in a UI string | ’ |
+| C2 | A dot separator (· • ∙ ⋅) | Words, a comma or a label |
+| C3 | A date without a year, or a date format with no `y` | 22 Oct 2026 |
+| C4 | Promise words: soon, will, we’ll | State facts only |
+| C5 | A Checked line with a clock time ("Checked 3 Nov, 14:20") | "Checked 27 min ago", or a date with its year |
+| C6 | A bare "No updates yet" | "No PS5 updates found yet." |
 
-## CI
-Add one step to the existing Typography guard workflow (cloud runner, no Xcode needed):
-- name: Copy lint
-  run: python3 tools/copy-lint/copy_lint.py ios/Playscribe --baseline tools/copy-lint/baseline.txt
-
-## Limits (be honest)
-It reads literals, not rendered strings: interpolated strings, localized catalogs and strings built from parts are only partly checked. "will" is flagged anywhere in a UI string, so a legitimate use needs the suppress comment. It does not check tone or the honest-miss rules; that stays with review.
-
-## Hand-off
-I cannot push to the repo. A free engineer thread: copy this folder to tools/copy-lint/, run --write-baseline on main, add the workflow step, open the PR; Quinn signs.
-
-## Added 7 Dec 2026 (bug-104)
-- C5 Checked line with a clock time ("Checked 5 Dec, 12:23" or a HH:mm format). One format everywhere: relative under 24 h ("Checked 27 min ago"), otherwise a date with the year ("Checked 5 Dec 2026"). Fixture now gives 9 findings.
-- C6 bare "No updates yet". Use "No PS5 updates found yet.".
+- `tools/copy-lint/baseline.txt` holds the strings that existed when the check was added (15). They don't fail CI. A new or changed string does. To fix an old one, change the string and delete its line from the baseline.
+- To suppress a single line, add `// copy-lint: ok` and give the reason in review.
+- `fixtures/Bad.swift` must return 9 findings: `python3 tools/copy-lint/copy_lint.py tools/copy-lint/fixtures/Bad.swift`.
+- Limitations: it reads string literals only, so interpolated and catalogue strings are checked only in part. It skips test, fixture and preview folders.
