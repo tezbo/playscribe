@@ -46,6 +46,24 @@ struct HarnessPickerAncestryTests {
         }
         print("harness error: [info, ancestry] \(id): container \(Int(p.container.width))x\(Int(p.container.height)), picker ancestry (leaf first, host-relative):")
         for (i, line) in chain.enumerated() { print("harness error: [info, ancestry] \(id) #\(i) \(line)") }
+        // Probe 2: the scroll view that holds the picker (its insets), and the tab bar controller (its mode and traits).
+        var up: UIView? = leaf
+        while let cur = up, !(cur is UIScrollView) { up = cur.superview }
+        if let sv = up as? UIScrollView {
+            print("harness error: [info, ancestry2] \(id) scroll contentInset \(ins(sv.contentInset)) adjusted \(ins(sv.adjustedContentInset)) behaviour \(sv.contentInsetAdjustmentBehavior.rawValue) offset \(sv.contentOffset) contentSize \(sv.contentSize) bounds \(box(sv.bounds)) superSafe \(ins(sv.superview?.safeAreaInsets ?? .zero)) superBounds \(box(sv.superview?.bounds ?? .zero))")
+        }
+        var tbc: UITabBarController?
+        func findTBC(_ vc: UIViewController) {
+            if tbc == nil, let t = vc as? UITabBarController { tbc = t }
+            for c in vc.children where tbc == nil { findTBC(c) }
+        }
+        findTBC(r.controller)
+        if let t = tbc {
+            let tc = t.traitCollection
+            print("harness error: [info, ancestry2] \(id) tabController mode \(t.mode.rawValue) h \(tc.horizontalSizeClass.rawValue) v \(tc.verticalSizeClass.rawValue) idiom \(tc.userInterfaceIdiom.rawValue) tabBar \(box(t.tabBar.convert(t.tabBar.bounds, to: r.window))) hidden \(t.isTabBarHidden) viewSafe \(ins(t.view.safeAreaInsets)) additional \(ins(t.additionalSafeAreaInsets)) selectedSafe \(ins(t.selectedViewController?.view.safeAreaInsets ?? .zero)) selectedAdditional \(ins(t.selectedViewController?.additionalSafeAreaInsets ?? .zero))")
+        } else {
+            print("harness error: [info, ancestry2] \(id) no UITabBarController under the host")
+        }
         let bars = all.filter { let n = String(describing: Swift.type(of: $0)); return n.contains("TabBar") || n.contains("Sidebar") || n.contains("Floating") }
         for b in bars.prefix(8) {
             let f = b.convert(b.bounds, to: r.window).offsetBy(dx: -originInWindow.x, dy: -originInWindow.y)
