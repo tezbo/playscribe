@@ -257,7 +257,7 @@ struct Fixtures {
         let catalog: CatalogFile = decode("catalog")
         let book: [BookEntry] = decode("book")
         return Fixtures(
-            games: catalog.games,
+            games: catalog.games.map { var g = $0; g.name = DisplayText.curly(g.name); g.developer = DisplayText.curly(g.developer); g.publisher = DisplayText.curly(g.publisher); return g },
             seedCollection: catalog.seedCollection,
             releases: decode("releases"),
             // GR-2: the game book is a PS5 page, so PC-only help (GPU crashes, frame generation) stays out.
@@ -337,7 +337,8 @@ struct PS5Index {
 
     private init() {
         let file: File = Fixtures.decode("ps5-index")
-        entries = file.games
+        // Names, developers and publishers are shown, so they read like text in code: curly apostrophes (copy-lint-feed-strings).
+        entries = file.games.map { var e = $0; e.n = DisplayText.curly(e.n); e.v = DisplayText.curly(e.v); e.p = DisplayText.curly(e.p); return e }
         folded = file.games.map { Self.fold($0.n) }
         foldedAliases = file.games.map { ($0.k ?? []).map { Self.fold($0) } }
     }

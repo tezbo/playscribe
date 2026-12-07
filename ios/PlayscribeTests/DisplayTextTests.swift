@@ -36,6 +36,13 @@ struct DisplayTextTests {
         #expect(r.notes[0].items[0].text == "Fixed the boss\u{2019}s attack, see https://x.test/it's")
     }
 
+    @Test("No bundled game or PS5 index name shows a straight apostrophe")
+    func bundledNames() {
+        for g in Fixtures.shared.games { #expect(g.name == DisplayText.curly(g.name), "straight apostrophe in \(g.id): \(g.name)") }
+        let straight = PS5Index.shared.entries.filter { $0.n.contains("'") || ($0.v ?? "").contains("'") || ($0.p ?? "").contains("'") }
+        #expect(straight.isEmpty, "\(straight.prefix(3).map(\.n))")
+    }
+
     @Test("No bundled release shows a straight apostrophe outside a web address")
     func bundled() {
         for r in Fixtures.shared.releases {
