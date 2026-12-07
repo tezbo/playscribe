@@ -16,14 +16,14 @@ struct CompanionFactsTests {
     }
 
     @Test func factsComeInAFixedOrderAndOnlyWhereTheFeedHasThem() throws {
-        let i = try info(#"{"modes":["Single player","Co-operative"],"themes":["Fantasy"],"franchises":["Witcher"],"timeToBeat":51.5}"#)
+        let i = try info(#"{"modes":["Single player","Co-operative"],"themes":["Fantasy"],"franchises":["Witcher"],"timeToBeat":{"normally":51.5}}"#)
         #expect(CompanionModel.facts(i) == [
             .init(label: "Time to beat", value: "About 52 hours"),
             .init(label: "Modes", value: "Single player, Co-operative"),
             .init(label: "Franchise", value: "Witcher"),
             .init(label: "Themes", value: "Fantasy"),
         ])
-        let partial = try info(#"{"themes":[],"franchises":["Souls","Elden Ring"],"timeToBeat":0}"#)
+        let partial = try info(#"{"themes":[],"franchises":["Souls","Elden Ring"],"timeToBeat":{"normally":0}}"#)
         #expect(CompanionModel.facts(partial) == [.init(label: "Franchises", value: "Souls, Elden Ring")])
     }
 
@@ -32,6 +32,15 @@ struct CompanionFactsTests {
         #expect(CompanionModel.timeToBeat(1) == "About 1 hour")
         #expect(CompanionModel.timeToBeat(21.6) == "About 22 hours")
         #expect(CompanionModel.timeToBeat(0.5) == "Under an hour")
+    }
+
+    @Test func theRushedAndCompleteRunsFormASecondLineOnlyWhereTheFeedHasThem() throws {
+        let all = try info(#"{"timeToBeat":{"hastily":14.6,"normally":21.6,"completely":60.2}}"#)
+        #expect(CompanionModel.facts(all) == [.init(label: "Time to beat", value: "About 22 hours", detail: "Rushed about 15 hours, everything about 60 hours")])
+        let one = try info(#"{"timeToBeat":{"normally":10,"completely":25}}"#)
+        #expect(CompanionModel.facts(one).first?.detail == "everything about 25 hours")
+        let onlyOthers = try info(#"{"timeToBeat":{"hastily":0.4,"completely":9}}"#)
+        #expect(CompanionModel.facts(onlyOthers) == [.init(label: "Time to beat", value: "Rushed under an hour, everything about 9 hours")])
     }
 
     @Test func theBlockIsFirstNamesGameDatabaseAndCountsAsCompanionContent() throws {
