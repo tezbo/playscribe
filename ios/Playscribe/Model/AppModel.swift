@@ -737,10 +737,10 @@ final class AppModel {
     }
 
     func shownRows() -> [LibraryRow] {
-        let q = libraryQuery.trimmingCharacters(in: .whitespaces).lowercased()
+        let q = DisplayText.searchKey(libraryQuery.trimmingCharacters(in: .whitespaces))
         let genre = activeGenre
         let rows = libraryRows.filter { r in
-            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || r.game.name.lowercased().contains(q))
+            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || DisplayText.searchKey(r.game.name).contains(q))
                 && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
         return Self.sortedRows(rows, by: nav.sort)

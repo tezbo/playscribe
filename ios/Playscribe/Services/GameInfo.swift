@@ -5,7 +5,7 @@ import Observation
 /// release and YouTube videos with the launch trailer first, so no game page is ever blank.
 struct GameBasics: Codable, Hashable {
     /// A genre as shown: curly apostrophes, like every other word in the app ("Hack and slash/Beat ’em up").
-    static func displayGenre(_ g: String) -> String { g.replacingOccurrences(of: "'", with: "\u{2019}") }
+    static func displayGenre(_ g: String) -> String { DisplayText.curly(g) }
     /// The same basics with curly genre names, so the Library menu, the capsules, the filter and a saved choice all agree.
     func curlyGenres() -> GameBasics { var c = self; c.genres = genres?.map(Self.displayGenre); return c }
 

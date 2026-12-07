@@ -188,8 +188,8 @@ struct SearchView: View {
         for g in library {
             for r in model.releases(g) {
                 var hits: [(Release, String)] = []
-                if ([r.displayName, r.headline ?? "", r.summary ?? ""].joined(separator: " ")).lowercased().contains(term) { hits.append((r, r.headline ?? r.displayName)) }
-                for s in r.notes { for i in s.items where i.spoiler != true && i.text.lowercased().contains(term) { hits.append((r, i.text)) } }
+                if DisplayText.searchKey([r.displayName, r.headline ?? "", r.summary ?? ""].joined(separator: " ")).contains(term) { hits.append((r, r.headline ?? r.displayName)) }
+                for s in r.notes { for i in s.items where i.spoiler != true && DisplayText.searchKey(i.text).contains(term) { hits.append((r, i.text)) } }
                 out += hits.prefix(3)
             }
         }
@@ -204,16 +204,16 @@ struct SearchView: View {
         let ownField = !tabletop
         let badgeExtra = duo.occlusions.filter { $0.minY < 190 && $0.maxY > 40 }
             .map { max(0, duo.size.width - $0.minX) }.max() ?? 0
-        let term = tabletop ? "" : query.trimmingCharacters(in: .whitespaces).lowercased()
+        let term = tabletop ? "" : DisplayText.searchKey(query.trimmingCharacters(in: .whitespaces))
         let active = tabletop ? letter != nil : !term.isEmpty
         let library = Set(model.data.collection.map(\.gameID))
         let gameHits: [CatalogGame] = tabletop
             ? (letter.map { l in model.games.values.filter { LetterIndex.matches($0.name, l) }.sorted { $0.name < $1.name } } ?? [])
-            : term.isEmpty ? [] : model.games.values.filter { $0.name.lowercased().contains(term) }.sorted { $0.name < $1.name }
+            : term.isEmpty ? [] : model.games.values.filter { DisplayText.searchKey($0.name).contains(term) }.sorted { $0.name < $1.name }
         let noteHits = noteLines(term: term, library: library, tabletop: tabletop)
         let entryHits: [BookEntry] = tabletop
             ? (letter.map { l in model.fixtures.book.filter { library.contains($0.gameID) && LetterIndex.matches($0.title, l) } } ?? [])
-            : term.isEmpty ? [] : model.fixtures.book.filter { library.contains($0.gameID) && ($0.title + " " + $0.body).lowercased().contains(term) }
+            : term.isEmpty ? [] : model.fixtures.book.filter { library.contains($0.gameID) && DisplayText.searchKey($0.title + " " + $0.body).contains(term) }
 
         List {
             if tabletop {
