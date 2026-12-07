@@ -1,6 +1,6 @@
 # Companion Tips (s-07-companion-tips-every-game)
 
-Tips are one-line facts a player can act on, written by an agent from official patch notes. They are built and checked, and not shown yet: no app code reads them until the Companion ships ("built, switched off").
+Tips are one-line facts a player can act on, written by an agent from official patch notes. They are built and checked. The Feed publishes the ones that may show in `games/<id>.json` as `tips: [{ release, text }]` (docs/api.md, `tipsToPublish` in `src/tips.ts`), and the app decodes them (`CompanionTip` in `CompanionModel.swift`). Nothing shows them until the Companion ships ("built, switched off").
 
 - Files: `backend/src/sources/tips/<gameId>.json`, `{ game, tips: [{ release, line, text }] }`.
 - `release` is required: the id of a studio-verified release in the feed. `line` is the start of the one official note line the tip cites (at least 20 characters, matching exactly one line of that release). `text` is the tip, 160 characters at most.

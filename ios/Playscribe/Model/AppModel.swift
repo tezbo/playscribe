@@ -533,6 +533,8 @@ final class AppModel {
     var feedIndexGames: [FeedClient.Index.Game]?
     /// Known issues per game from games/<id>.json.
     var gameIssues: [String: [KnownIssue]] = [:]
+    /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
+    var gameTips: [String: [CompanionTip]] = [:]
 
     private func rebuildMerged() {
         let curated = Dictionary(fixtures.releases.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })

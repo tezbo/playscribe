@@ -125,3 +125,29 @@ enum CompanionModel {
         return .skipped
     }
 }
+
+/// Companion tips from the feed (s-07-tips-app-wire). `games/<id>.json` carries `tips: [{ release, text }]`: one plain line an agent
+/// wrote from one official note line of that release (docs/companion-tips.md). The feed publishes only tips whose release's live
+/// PS5 row is official or reported; the app checks again against the history it holds, so a row that has since moved, or a
+/// release it no longer has, never shows a tip (Nadia, 7 Dec: official or reported only; PC-only never).
+struct CompanionTip: Codable, Hashable {
+    var release: String
+    var text: String
+
+    /// The tips that may show for this game, as Companion entries in the Tips group, in feed order. Each tip's release must be in
+    /// `releases` with a live PS5 row that is official or reported. The entry is tagged official: its words come from the
+    /// studio's own notes, so the Sources footer reads "Official game material" (V-3: no source name).
+    static func entries(gameID: String, tips: [CompanionTip], releases: [Release]) -> [BookEntry] {
+        let byID = Dictionary(releases.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var seen = Set<String>()
+        return tips.enumerated().compactMap { n, tip in
+            let text = tip.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty, seen.insert(text).inserted,
+                  let row = byID[tip.release]?.ps5, row.status == .live,
+                  row.verification == .official || row.verification == .reported else { return nil }
+            return BookEntry(id: "tip-\(gameID)-\(n)", gameID: gameID, chapter: .companion, section: "tips",
+                             title: text, body: "", spoiler: false, verification: "official")
+        }
+    }
+}
+

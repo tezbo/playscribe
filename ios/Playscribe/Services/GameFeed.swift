@@ -39,12 +39,15 @@ extension FeedClient {
     struct GameHistory: Decodable {
         var releases: [Release]
         var issues: [KnownIssue]
-        enum CodingKeys: String, CodingKey { case releases, issues }
+        /// Companion tips (s-07-tips-app-wire); absent for most games.
+        var tips: [CompanionTip]
+        enum CodingKeys: String, CodingKey { case releases, issues, tips }
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             releases = try c.decode([Release].self, forKey: .releases)
-            // Additive: a bad or missing issues list never costs the history.
+            // Additive: a bad or missing issues or tips list never costs the history.
             issues = (try? c.decodeIfPresent([KnownIssue].self, forKey: .issues)) ?? []
+            tips = (try? c.decodeIfPresent([CompanionTip].self, forKey: .tips)) ?? []
         }
     }
 
@@ -76,6 +79,7 @@ extension AppModel {
                let h = try? JSONCoding.decoder.decode(FeedClient.GameHistory.self, from: raw) {
                 out[c.gameID] = h.releases.map { $0.reassigned(to: c.gameID) }
                 gameIssues[c.gameID] = h.issues
+                gameTips[c.gameID] = h.tips
                 markPastAsRead(out[c.gameID] ?? [])
             }
         }
@@ -103,6 +107,7 @@ extension AppModel {
             historyStamps[gameID] = stamp
             gameReleases[gameID] = fresh
             gameIssues[gameID] = history.issues
+            gameTips[gameID] = history.tips
         }
         alertAddressedIssues()
         notifyNewlyOnPS5()

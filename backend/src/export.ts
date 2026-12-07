@@ -5,13 +5,14 @@ import { issuesOf } from './issues.ts'
 import { loadPlus } from './plus.ts'
 import { storedPlusMonths, withPlusCovers } from './plusAuto.ts'
 import { sourcesFor } from './ingest/pipeline.ts'
+import { loadTipFile, tipsToPublish } from './tips.ts'
 import { registry } from './registry.ts'
 import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceChecks } from './store.ts'
 
 // Writes the read side of the API as static files, so the app can sync from any static host
 // (the `feed` branch on GitHub, see .github/workflows/feed.yml). Shapes match docs/api.md.
 //   v1/index.json          every game, with its newest release and when it last changed
-//   v1/games/<id>.json     one game, all its releases and its known issues
+//   v1/games/<id>.json     one game, all its releases, its known issues and its showing Companion tips
 //   v1/news/<id>.json      one game's news headlines (title, date, url), newest first
 //   v1/latest.json         the 100 most recently changed releases, for a cheap "anything new?" check
 //   v1/review.json         open review items (public post links only)
@@ -67,7 +68,10 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   const noSource = hasNoReadablePatchSource(g.id, releases.length)
   if (!autoIds.has(g.id)) write(join(root, 'news', `${g.id}.json`), { items: newsOf(db, g.id) })
   const check = sourceCheckOf(db, g.id)
-  write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(check ?? {}) })
+  // Companion tips (s-07-tips-app-wire): only those whose release's live PS5 row is official or reported; absent when none, so a game
+  // without tips writes the same file as before.
+  const tips = tipsToPublish(loadTipFile(g.id), releases)
+  write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
   return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(check ?? {}) }, changed: updatedAt }
 }
