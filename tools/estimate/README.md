@@ -22,3 +22,9 @@ Wait: the shape range (p10 to p90) held 7 of 9 actual waits in Sprint 1, and 33 
 - `groom.py size --cards DIR --sprint S2 [--capacity 72]`: per owner, the sum of est_work (and with wait) against the 72 h sprint. Cards without an estimate are counted, not guessed.
 
 Cycle time is a poor target for a point estimate: across 176 cards a median by card type is 3x off (about 30% within 2x), because it runs from 1 minute to 390 h. Use it for the wait range, not for est_work.
+
+## card_check.py: no card, no merge
+
+`python3 tools/estimate/card_check.py --body-file <PR body file, or - for stdin> --cards <board cards export dir> [--exempt-l0]`
+
+Exit 0 passes. Exit 1 prints `FAIL no-card: ...` (the body names no card, or the card is not on the board) or `FAIL no-estimate: ...` (the card's `est_work` is empty, not a number of hours, or `n/e` with no reason). The card is the id on a line `Card: <id>` in the PR body. Tests: `python3 -m unittest tools/estimate/test_card_check.py` from `tools/estimate`.
