@@ -72,12 +72,11 @@ if (!ps5 || !typeIds.length) throw new Error('PS5 platform or game types not fou
 
 const shards: Record<string, GameInfo>[] = Array.from({ length: SHARDS }, () => ({}))
 let n = 0
-for (let offset = 0; ; offset += 500) {
-  const page = await igdb.query<any>(
-    'games',
-    'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,collections.name;' +
-      `where platforms = (${ps5.id}) & game_type = (${typeIds.join(',')}) & version_parent = null; sort id asc; limit 500; offset ${offset};`,
-  )
+const seen = new Set<number>()
+const FIELDS =
+  'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,collections.name;'
+
+const addPage = async (page: any[], label: string) => {
   // Time to beat is its own IGDB endpoint, keyed by game id.
   const ttb = new Map<number, any>()
   for (let i = 0; i < page.length; i += 500) {
@@ -86,7 +85,7 @@ for (let offset = 0; ; offset += 500) {
     try {
       for (const row of await igdb.query<any>('game_time_to_beats', `fields game_id,hastily,normally,completely; where game_id = (${ids.join(',')}); limit 500;`)) ttb.set(row.game_id, row)
     } catch (e) {
-      console.error(`game-info: time to beat skipped for page at offset ${offset}: ${(e as Error).message}`)
+      console.error(`game-info: time to beat skipped for ${label}: ${(e as Error).message}`)
     }
   }
   for (const g of page) {
@@ -107,10 +106,32 @@ for (let offset = 0; ; offset += 500) {
       ...basicsOf(g, ttb.get(g.id)),
     }
     shards[g.id % SHARDS]![g.id] = JSON.parse(JSON.stringify(info))
+    seen.add(g.id)
     n++
   }
+}
+
+for (let offset = 0; ; offset += 500) {
+  const page = await igdb.query<any>(
+    'games',
+    FIELDS + `where platforms = (${ps5.id}) & game_type = (${typeIds.join(',')}) & version_parent = null; sort id asc; limit 500; offset ${offset};`,
+  )
+  await addPage(page, `page at offset ${offset}`)
   if (page.length < 500) break
 }
+
+// A game we track that IGDB does not list on PS5 (a PC or Switch release we follow for its PS5 update) still gets its basics,
+// so its page is never blank. Looked up by id; a failed lookup is logged and costs only those games.
+const tracked = [...new Set(Object.values(registry.games).map((g) => g.igdbId).filter((x): x is number => !!x && !seen.has(x)))]
+for (let i = 0; i < tracked.length; i += 100) {
+  const ids = tracked.slice(i, i + 100)
+  try {
+    await addPage(await igdb.query<any>('games', FIELDS + `where id = (${ids.join(',')}); limit 100;`), `tracked games at ${i}`)
+  } catch (e) {
+    console.error(`game-info: tracked games at ${i} skipped: ${(e as Error).message}`)
+  }
+}
+console.log(`game-info: ${tracked.length} tracked games were not on IGDB's PS5 list; looked up by id`)
 
 const dir = join(outDir, 'v1', 'info')
 mkdirSync(dir, { recursive: true })
