@@ -400,6 +400,41 @@ const bandaiNews = async (fetchFn: FetchFn, s: SourceDef): Promise<Post[]> => {
 }
 
 /**
+ * Kinetic Games' own news (kineticgames.co.uk, Phasmophobia; robots.txt allows everything and no website terms bar reading it,
+ * logged 7 Dec 2026): the index lists each post's link, publish time and title in the page HTML, and a patch-notes article
+ * carries its notes as plain HTML. Only posts titled "Patch Notes" or "Hotfix" that name the game (the site also carries Kinetic Publishing's other games) are opened, a few new ones a run.
+ */
+export const kineticIndex = (html: string, pageUrl: string, mentions: string[] = []): { url: string; title: string; publishedAt: string }[] => {
+  const out: { url: string; title: string; publishedAt: string }[] = []
+  for (const m of html.matchAll(/<a href="(\/news\/[^"]+)"[^>]*class="post-preview"[\s\S]*?<time datetime="([^"]+)"[\s\S]*?<div class="post-title"[^>]*>([\s\S]*?)<\/div>/g)) {
+    const title = plain(m[3]!)
+    const at = Date.parse(m[2]!)
+    if (!title || Number.isNaN(at) || !/\b(patch notes|hotfix)\b/i.test(title) || (mentions.length && !namesAny(title, mentions))) continue
+    out.push({ url: new URL(m[1]!, pageUrl).toString(), title, publishedAt: new Date(at).toISOString() })
+  }
+  return out
+}
+export const kineticArticle = (html: string): string => {
+  const at = html.indexOf('class="richTextContainer')
+  if (at < 0) return ''
+  const end = html.indexOf('</section>', at)
+  return plain(html.slice(at, end < 0 ? undefined : end).replace(/^[^>]*>/, ''))
+}
+const kineticNews = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts): Promise<Post[]> => {
+  const items = kineticIndex(await getText(fetchFn, s.url, { accept: 'text/html' }), s.url, s.mentions).filter((i) => !opts.seen?.(i.url)).slice(0, opts.until ? 12 : 3)
+  const out: Post[] = []
+  for (const i of items) {
+    try {
+      const body = kineticArticle(await getText(fetchFn, i.url, { accept: 'text/html' }))
+      if (body) out.push({ sourceId: s.id, postId: i.url, url: i.url, title: i.title, publishedAt: i.publishedAt, body })
+    } catch {
+      // the next poll tries it again
+    }
+  }
+  return out
+}
+
+/**
  * Ubisoft's own site (www.ubisoft.com, allowed 3 Dec 2026): a game's page, or the shared /news page, lists its news as Next.js
  * page data, and each article page carries the full article as Markdown in the same data. Only public pages are read: one
  * listing a run (shared by the sources that use it) and at most a few new articles, with our own User-Agent. Never Ubisoft's
@@ -862,6 +897,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
   if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
+  if (s.kind === 'kineticNews') return forGame(s, await kineticNews(fetchFn, s, opts))
   if (s.kind === 'nmsLog') return nmsLog(fetchFn, s, opts)
   if (s.kind === 'poeForum') return forGame(s, await poeForum(fetchFn, s))
   if (s.kind === 'codPatchNotes') return codPatchNotes(fetchFn, s)
