@@ -71,7 +71,7 @@ struct CompanionModelTests {
         let slots = CompanionModel.build(entries: all, tips: tips, links: links)
         #expect(groups(slots) == [.story, .characters, .places, .howToPlay, .tips])
         let kinds = slots.map { s -> String in
-            switch s { case .guide: "guide"; case .trophies: "trophies"; case .maps: "maps"; case .sources: "sources" }
+            switch s { case .glance: "glance"; case .guide: "guide"; case .trophies: "trophies"; case .maps: "maps"; case .sources: "sources" }
         }
         #expect(kinds == ["guide", "guide", "guide", "guide", "guide", "trophies", "maps", "sources"])
     }
