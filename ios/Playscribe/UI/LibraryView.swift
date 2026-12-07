@@ -284,9 +284,15 @@ struct LibraryShelf: View {
 
     /// Closed landscape (container wider than tall): the compact first screen.
     private var closedWide: Bool { duo.pose == .closed && duo.isLandscape }
-    /// Closed landscape below accessibility sizes: chips, Sort and Genre on one row (Iris on #803, by size class).
+    /// Flat landscape (Open, Pro Max) below accessibility sizes with room for the 520 pt switch and a search field beside it (Iris, 7 Dec,
+    /// mirroring #803, by width): the switch and the search share one row, and Sort and Genre join the chips' row, so the first row of tiles
+    /// shows with its art. Decided from the container's width, never the device; AX sizes keep the stacked rows.
+    private var openWide: Bool {
+        duo.pose == .flat && duo.isLandscape && !typeSize.isAccessibilitySize && duo.size.width - railWidth - 32 >= 800
+    }
+    /// Closed landscape and Open landscape below accessibility sizes: chips, Sort and Genre on one row (Iris on #803, by size class).
     private var filterRowMerged: Bool {
-        closedWide && !typeSize.isAccessibilitySize && model.libraryTab == .playing
+        (closedWide || openWide) && !typeSize.isAccessibilitySize && model.libraryTab == .playing
     }
 
     /// The one exception to one order in every pose (docs/ux-acceptance.md B-12, Nadia 24 Nov): at accessibility sizes in Closed
@@ -514,15 +520,16 @@ struct LibraryShelf: View {
                     }
                 }
                 // Book: the control stays on the left page; it never crosses the fold (Iris, hero-wide-layouts).
-                if closedWide {
-                    // Closed landscape: the control and the search field share one row, 44 pt each (Iris, cf6c889).
+                if closedWide || openWide {
+                    // Closed landscape: the control and the search field share one row, 44 pt each (Iris, cf6c889). Open landscape: the same row,
+                    // the switch at its usual 520 pt and the search in what is left.
                     // At accessibility sizes the switch is two chips (LibraryTabPicker) and takes its own row, search under it.
                     if LibraryTabPicker.usesChips(typeSize) {
                         LibraryTabPicker().frame(maxWidth: .infinity, alignment: .leading)
                         if model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
                     } else {
                         HStack(spacing: 12) {
-                            LibraryTabPicker().frame(width: 220, height: 44)
+                            LibraryTabPicker().frame(width: closedWide ? 220 : LibraryControl.maxWidth, height: 44)
                             if model.libraryTab == .playing && !all.isEmpty { searchField(binding: $model.libraryQuery) }
                         }
                     }
@@ -547,7 +554,7 @@ struct LibraryShelf: View {
                     UpcomingView()
                 } else {
                 // Tabletop: the search button and A to Z strip come after the tiles (see below), so a first view shows games.
-                if duo.pose != .tabletop, !portraitTilesFirst, !heroOnRightPage, !closedWide, !all.isEmpty { searchField(binding: $model.libraryQuery) }
+                if duo.pose != .tabletop, !portraitTilesFirst, !heroOnRightPage, !closedWide, !openWide, !all.isEmpty { searchField(binding: $model.libraryQuery) }
                 // D-7: a narrowed list always says so and offers the way back.
                 if model.nav.filter != .all && layout == .list {
                     HStack(spacing: 12) {
