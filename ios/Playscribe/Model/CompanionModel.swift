@@ -120,7 +120,11 @@ enum CompanionModel {
     }
 
     /// One line of a game's base facts: a label and its value, as the Companion's "At a glance" block would show them.
-    struct Fact: Hashable { var label: String; var value: String }
+    struct Fact: Hashable {
+        var label: String; var value: String
+        /// A second line in secondary text under the value (Time to beat: the rushed and complete runs), where the feed has them.
+        var detail: String? = nil
+    }
 
     /// The Sources footer's name for the base facts (V-3: never the database's own name).
     static let glanceSource = "Game database"
@@ -134,11 +138,24 @@ enum CompanionModel {
             return names.isEmpty ? nil : names.joined(separator: ", ")
         }
         var out: [Fact] = []
-        if let h = info.timeToBeat, h > 0 { out.append(Fact(label: "Time to beat", value: timeToBeat(h))) }
+        if let t = info.timeToBeat, let f = timeFact(t) { out.append(f) }
         if let m = list(info.modes) { out.append(Fact(label: "Modes", value: m)) }
         if let f = list(info.franchises) { out.append(Fact(label: info.franchises?.count == 1 ? "Franchise" : "Franchises", value: f)) }
         if let t = list(info.themes) { out.append(Fact(label: "Themes", value: t)) }
         return out
+    }
+
+    /// "About 22 hours" for the normal run, with "Rushed about 15 hours, everything about 60 hours" under it where IGDB has either of
+    /// the others; with only those, that line alone (Iris, 7 Dec).
+    static func timeFact(_ t: GameBasics.TimeToBeat) -> Fact? {
+        func has(_ h: Double?) -> Double? { h.flatMap { $0 > 0 ? $0 : nil } }
+        func about(_ h: Double) -> String { let v = timeToBeat(h); return v == "Under an hour" ? "under an hour" : v.prefix(1).lowercased() + v.dropFirst() }
+        var parts: [String] = []
+        if let r = has(t.hastily) { parts.append("Rushed \(about(r))") }
+        if let c = has(t.completely) { parts.append("everything \(about(c))") }
+        let detail = parts.isEmpty ? nil : parts.joined(separator: ", ")
+        if let n = has(t.normally) { return Fact(label: "Time to beat", value: timeToBeat(n), detail: detail) }
+        return detail.map { Fact(label: "Time to beat", value: $0) }
     }
 
     /// Whole hours, never a false precision: "About 22 hours", "About 1 hour", "Under an hour" (Iris, 7 Dec).
@@ -149,7 +166,9 @@ enum CompanionModel {
     }
 
     /// How VoiceOver reads a row, as one element: "Time to beat, about 22 hours".
-    static func spoken(_ f: Fact) -> String { "\(f.label), \(f.value.prefix(1).lowercased() + f.value.dropFirst())" }
+    static func spoken(_ f: Fact) -> String {
+        "\(f.label), \(f.value.prefix(1).lowercased() + f.value.dropFirst())" + (f.detail.map { ". \($0)" } ?? "")
+    }
 
     /// Tier 1 (our own), else tier 2 (a confirmed link to a site we can name), else skipped. A link to a host we can't
     /// name by brand is skipped, never shown as an address or as "the developer's site".

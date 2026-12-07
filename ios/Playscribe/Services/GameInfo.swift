@@ -27,7 +27,9 @@ struct GameBasics: Codable, Hashable {
     var modes: [String]?
     var themes: [String]?
     var franchises: [String]?
-    var timeToBeat: Double?
+    /// IGDB's time to beat, hours to the nearest tenth; each key only where IGDB has it ("hastily" is the rushed run).
+    struct TimeToBeat: Codable, Hashable { var hastily: Double?; var normally: Double?; var completely: Double? }
+    var timeToBeat: TimeToBeat?
 }
 
 @MainActor @Observable
@@ -71,7 +73,7 @@ final class GameInfoStore {
         var b = b
         // `-qaCompanionFacts all|modes`: invented base facts for every game (all four, or only Modes), so At a glance can be shot with no network.
         switch UserDefaults.standard.string(forKey: "qaCompanionFacts") {
-        case "all": b.timeToBeat = 21.6; b.modes = ["Single player", "Co-operative"]; b.franchises = ["The Dawnwalker"]; b.themes = ["Fantasy", "Action", "Open world"]
+        case "all": b.timeToBeat = .init(hastily: 14.6, normally: 21.6, completely: 60.2); b.modes = ["Single player", "Co-operative"]; b.franchises = ["The Dawnwalker"]; b.themes = ["Fantasy", "Action", "Open world"]
         case "modes": b.timeToBeat = nil; b.modes = ["Single player"]; b.franchises = nil; b.themes = nil
         default: break
         }
