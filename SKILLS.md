@@ -57,6 +57,8 @@ Claude Code loads these on its own in any session that checks out the repo, and 
 | `duo-pose-shoot` | You need real hinge stills from the cloud (Closed, Book, Tabletop, Open) without the Mac, or must prove you can run native simulator QA. |
 | `ax3-layout-check` | Adding or changing text-bearing SwiftUI, to avoid AX3 to AX5 clipping, mid-word wraps, squeezed titles, missing chips, overlap. |
 | `precheck-loop` | About to push or open a PR without Xcode: push, read PRECHECK PASS/FAIL, fix, then PR. |
+| `blind-fix-limit` | A check failed once and you are about to push a second fix for it: the next push carries a diagnostic, not another guess. |
+| `pass-bar-first` | Starting, reviewing or signing a layout, edge, pose or gesture change: write the full symmetric pass bar before round one. |
 | `status-protocol` | A message is just "s", or a step is finished (`Next:` line). |
 | `review-merge-handoff` | Requesting or giving a sign-off, or merging. |
 | `playscribe-estimate` | Picking up, sizing or closing a card: `est_work`, `est_wait`, `basis`, then actuals (PERT, never invented). |
