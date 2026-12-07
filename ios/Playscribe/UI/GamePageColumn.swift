@@ -190,7 +190,7 @@ struct WhatsNewList: View {
                     // bug-106b (Iris, R-1): opening a game lands on its newest update's notes, shown in place under the section bar;
                     // All updates follows with the older rows (one column only: Book's right page and Tabletop's stage already show it).
                     if let r = model.selectedRelease(gameID), r.isPS5Listed {
-                        ReleasePage(release: r)
+                        ReleasePage(release: r, inPlace: true)
                             .accessibilityIdentifier("newestInPlace")
                         ReleaseTimeline(gameID: gameID, skipping: r.id)
                     } else {
