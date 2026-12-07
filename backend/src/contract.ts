@@ -90,6 +90,8 @@ export const contractProblems = {
     for (const [id, g] of Object.entries<J>(j.games)) {
       for (const k of ['summary', 'storyline', 'firstRelease']) if (g[k] != null && typeof g[k] !== 'string') out.push(`info ${id}.${k}: not a string`)
       if (g.genres != null && (!Array.isArray(g.genres) || g.genres.some((x: J) => typeof x !== 'string'))) out.push(`info ${id}.genres: not [String]`)
+      for (const k of ['modes', 'themes', 'franchises']) if (g[k] != null && (!Array.isArray(g[k]) || g[k].some((x: J) => typeof x !== 'string'))) out.push(`info ${id}.${k}: not [String]`)
+      if (g.timeToBeat != null && (!isObj(g.timeToBeat) || Object.values<J>(g.timeToBeat).some((x: J) => typeof x !== 'number'))) out.push(`info ${id}.timeToBeat: not numbers`)
       if (g.videos != null && (!Array.isArray(g.videos) || g.videos.some((v: J) => typeof v?.youtubeId !== 'string' || typeof v?.name !== 'string'))) out.push(`info ${id}.videos: needs youtubeId and name`)
       if (g.links != null) for (const k of ['official', 'patchNotes']) if (g.links[k] != null && !isUrl(g.links[k])) out.push(`info ${id}.links.${k}: not a URL`)
     }

@@ -16,6 +16,10 @@ export const FIELDS: Field[] = [
   { key: 'official', label: 'Official site link', need: 'info.links.official', required: true },
   { key: 'notes', label: 'Patch-notes link', need: 'info.links.patchNotes', required: true },
   { key: 'similar', label: 'Games like this', need: 'info.similar', required: false },
+  { key: 'modes', label: 'Game modes', need: 'info.modes', required: false },
+  { key: 'themes', label: 'Themes', need: 'info.themes', required: false },
+  { key: 'franchises', label: 'Franchise', need: 'info.franchises', required: false },
+  { key: 'timeToBeat', label: 'Time to beat', need: 'info.timeToBeat', required: false },
   { key: 'ps5date', label: 'PS5 release date', need: 'game.ps5Release', required: true },
   { key: 'update', label: 'At least one update', need: 'releaseCount > 0', required: true },
   { key: 'ps5row', label: 'PS5 row on the newest update', need: 'releases[0].platforms has ps5', required: false },
@@ -38,7 +42,7 @@ export const coverage = (dir: string) => {
     }
     rows.set(g.id, {
       cover: filled(g.cover), hero: filled(g.artwork), square: filled(g.squareCover), about: filled(i.summary), story: filled(i.storyline), genres: filled(i.genres),
-      trailers: filled(i.videos), official: filled(i.links?.official), notes: filled(i.links?.patchNotes), similar: filled(i.similar), ps5date: filled(g.ps5Release),
+      trailers: filled(i.videos), official: filled(i.links?.official), notes: filled(i.links?.patchNotes), similar: filled(i.similar), modes: filled(i.modes), themes: filled(i.themes), franchises: filled(i.franchises), timeToBeat: filled(i.timeToBeat), ps5date: filled(g.ps5Release),
       update: g.releaseCount > 0, ps5row,
     })
   }
