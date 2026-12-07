@@ -484,4 +484,6 @@ test('ps5SizeOf for a PC post: a size not written next to PS5 is the PC download
   assert.equal(ps5SizeOf('Download size: 6GB. Fixed a crash on PS5.', true), null)
   assert.equal(ps5SizeOf('Download size: 6GB. Fixed a crash on PS5.'), 6e9)
   assert.equal(ps5SizeOf('PS5: 2.5 GB. PC: 6GB.', true), 2.5e9)
+  assert.equal(ps5SizeOf('PlayStation®5: 2.28 GB', true), 2.28e9)
+  assert.equal(ps5SizeOf('Fixed on PS5 (update is 6GB)', true), null)
 })
