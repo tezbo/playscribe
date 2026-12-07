@@ -1,0 +1,499 @@
+{
+ "game": {
+  "id": "runa-the-chaikur-legacy-238734",
+  "igdbId": 238734,
+  "name": "Runa & the Chaikurú Legacy",
+  "cover": {
+   "imageId": "co6kq2",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6kq2.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2724",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2724.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "runa-the-chaikur-legacy-238734@1.6.0",
+   "gameId": "runa-the-chaikur-legacy-238734",
+   "displayName": "Update 1.6.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-04T14:32:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Version 1.6.0 is out, and most of it is about one thing: getting Runa to run well on more computers. If you've ever looked at your laptop and wondered whether it could handle the jungle, this one's for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Five graphics presets (yes, including Potato)",
+     "items": [
+      {
+       "text": "At the top of Settings > Graphics there's a new Graphics quality option. Pick a preset and it sets resolution, shadows, texture filtering and anti-aliasing in one go.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Potato. Half resolution, no shadows, no extras. Your old laptop deserves to see the ruins too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Low. 75% resolution, no shadows, a bit of texture filtering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Medium. Turns shadows on and adds 2x anti-aliasing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High. Sharper textures and 4x anti-aliasing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Very high. Full resolution with everything turned up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you change any of those settings by hand, the preset switches to Custom, so the game never overwrites your choices.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The game picks one for you",
+     "items": [
+      {
+       "text": "The first time you start Runa, you'll see \"Adjusting video configuration...\" for a few seconds. In that time the game tries the presets on your machine and keeps the best one that still runs smoothly. On the Steam Deck it picks Low.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Already playing? Don't worry, we leave your current settings alone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Lighter shadows",
+     "items": [
+      {
+       "text": "Grass, flowers, mushrooms, bushes and small rocks no longer cast shadows. Trees, palms and big rocks still do. That cut the number of objects casting shadows from about 51,000 to about 4,300. Weaker graphics cards will feel the difference, and we bet you'll have a hard time spotting it on screen. The old Simple shadows option is gone, so it's just Off or Detailed now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sharper textures, no restart",
+     "items": [
+      {
+       "text": "Texture filtering (anisotropic filtering, if you like the technical name) now applies the moment you change it, with no restart. With it on, the ground in the distance looks much crisper.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam Deck players: we also fixed a rare one-frame black flash over the grass.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Fixes and smaller changes",
+     "items": [
+      {
+       "text": "In The Hidden City, throwing the Carayá at a subway cart carrying a ball no longer knocks the ball off. Runa climbs aboard like she should.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some of you found that spamming jumps up a rocky slope got you to the Observatory path without the Yaguareté Seal. Impressive! That path is now closed because it broke your save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "On The Lanterns Route, after you light a big lantern, talk to Rocky nearby and Rocky will show you that lantern's monument.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rocky's waves, jumps and sounds are back in the monument viewer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We fixed a few rare hangs: a loading screen that never finished, a black screen after pressing Continue, and losing control of Runa if you went back to the menu during the ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Controllers now work even when another device grabs the first slot, like a second gamepad or a racing wheel. This also hit some Steam Deck players after reconnecting a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The level selector now shows how many artifacts you've found in each section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If your music is muted, seal cutscenes play it quietly anyway. Mute sound effects too and they stay silent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spanish now comes in two versions, Spanish (Argentina) and Spanish (Spain), and we fixed over 300 lines of Spanish text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Windows: fixed the game failing to start on PCs missing some Microsoft system libraries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mac: Runa now runs natively on Apple Silicon (M1 and later), and we fixed a crash in fullscreen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Optional crash reports",
+     "items": [
+      {
+       "text": "If Runa ever closes unexpectedly, the next time you open it we'll ask whether you want to send us a crash report. Nothing is sent unless you say yes. These reports help us track down crashes we can't reproduce on our own machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thanks for playing! We tuned the presets on a handful of machines, so if your PC lands on one that feels wrong, tell us in the discussions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fanny Pack Studios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Rocky's waves, jumps and sounds are back in the monument viewer",
+   "keyChanges": [
+    "The level selector now shows how many artifacts you've found in each section",
+    "Windows: fixed the game failing to start on PCs missing some Microsoft system libraries",
+    "Mac: Runa now runs natively on Apple Silicon (M1 and later), and we fixed a crash in fullscreen"
+   ],
+   "sourceIds": [
+    "steam-2283470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2283470/view/1851095567578376"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-04T14:32:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-2283470",
+      "checkedAt": "2026-12-04T20:24:33.767Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-04T14:32:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2283470",
+      "checkedAt": "2026-12-04T20:24:33.769Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-04T14:32:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-04T20:24:33.769Z"
+  },
+  {
+   "id": "runa-the-chaikur-legacy-238734@0.11.0",
+   "gameId": "runa-the-chaikur-legacy-238734",
+   "displayName": "Patch 0.11.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-18T15:00:45.000Z",
+   "notes": [
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "Added sounds to bossfight cinematics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweaks to final bossfight stage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Applied some optimizations to the rendering of the boleadoras.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Applied optimizations that should improve performance in Ants Nest and Unstable Cave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix bug that could cause player to be trapped in an underwater checkpoint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crashes that happened seemingly at random and were related to steam achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added sounds to bossfight cinematics",
+   "keyChanges": [
+    "Fix bug that could cause player to be trapped in an underwater checkpoint",
+    "Tweaks to final bossfight stage",
+    "Applied some optimizations to the rendering of the boleadoras"
+   ],
+   "sourceIds": [
+    "steam-2283470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2283470/view/1791580426127999"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-18T15:00:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-2283470",
+      "checkedAt": "2026-12-02T16:25:08.679Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-18T15:00:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2283470",
+      "checkedAt": "2026-12-02T16:25:08.680Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-18T15:00:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:08.680Z"
+  },
+  {
+   "id": "runa-the-chaikur-legacy-238734@1",
+   "gameId": "runa-the-chaikur-legacy-238734",
+   "displayName": "UPDATE 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-01T17:00:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "With your help we continue to improve Runa! The first update after our Early Access launch is now live! 🎮✨",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've been reading your feedback and working non-stop to bring you new content. We hope you like it! 💚",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keep enjoying Runa, and don't forget to share your adventures with us. Thank you for being part of this project! We couldn't do it without you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll be waiting for your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "With your help we continue to improve Runa! The first update after our Early Access launch is now…",
+   "keyChanges": [
+    "Keep enjoying Runa, and don't forget to share your adventures with us. Thank you for being part of this project! We couldn't do it without…"
+   ],
+   "sourceIds": [
+    "steam-2283470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2283470/view/6339469370200805889"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-01T17:00:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-2283470",
+      "checkedAt": "2026-12-02T16:25:08.676Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-01T17:00:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2283470",
+      "checkedAt": "2026-12-02T16:25:08.676Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-01T17:00:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:08.676Z"
+  }
+ ],
+ "issues": []
+}

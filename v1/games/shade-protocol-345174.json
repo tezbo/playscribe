@@ -1,0 +1,831 @@
+{
+ "game": {
+  "id": "shade-protocol-345174",
+  "igdbId": 345174,
+  "name": "Shade Protocol",
+  "cover": {
+   "imageId": "co9us1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9us1.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3lsh",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3lsh.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "shade-protocol-345174@major-2025-10-31",
+   "gameId": "shade-protocol-345174",
+   "displayName": "LOG.03 // SEPT.25 Update - Shaping Worlds, Smarter Foes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-31T17:06:20.000Z",
+   "notes": [
+    {
+     "title": "Hello everyone!",
+     "items": [
+      {
+       "text": "We’re back with our third DevLog, and once again we want to thank you all for the incredible support. Every wishlist, every message, and every moment you spend with us keeps the project moving forward. Your enthusiasm for SHADE Protocol continues to shape the game in meaningful ways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let’s get into this month’s updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Machiner",
+     "items": [
+      {
+       "text": "We took a look at the feedback on the sprite work plus some of the motions that we expect from how menacing and dangerous the Machiner should feel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This enemy will have attacks on its Mech form and on its Sentry mode, so it will be able to reposition and be a threat at all times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Arc Brawler",
+     "items": [
+      {
+       "text": "The Arc Brawler is an oppressive powerhouse that mixes multiple fighting styles to push your experience to the limit. With a variety of mix-ups, heavy blocks that break your block, and grabs that scrape the floor with your self esteem, it will stop at nothing to get the glorious rest it craves!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Don’t worry, Zura’s perfectly fine. This was only a demonstration.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Arc Twins",
+     "items": [
+      {
+       "text": "Arc Twins, a dangerous and oppressive enemy type that towers over Zura with force and grace. Each one of them has their own unique moveset, and they are definitely deadlier when they fight alongside each other.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "2. New Enemies, Threats, and Combat Types",
+     "items": [
+      {
+       "text": "Polish and feedback are key to combat and exploration. This month brought a mix of animation reworks and fresh effects:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spear Attack 2 Rework – Cleaned up animations for smoother combat flow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shield Charge Attack – Adjusted and refined animation for more impactful movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Zura Particle Effects – New visuals added to enhance her attacks and overall feel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Environmental Effects – Expanded effects, including axe gates, chakram barriers, door transitions, and ambient bramble particles that now look even more dangerous.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Hang in there, Zura!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "3. Background & Worldbuilding",
+     "items": [
+      {
+       "text": "The world of SHADE Protocol continues to grow in both detail and atmosphere:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Persistent Breakables – Destroyed objects now leave behind broken states, grounding the world with more realism.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Environmental Effects – More particle effects and lighting bring life and depth to environments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Biomes in Pre-Production – Half a dozen fresh biomes are in the early stages, expanding the game’s variety.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Worldbuilding Layer – Adding narrative meaning to environmental assets, strengthening the bond between world design and story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Introducing Tema",
+     "items": [
+      {
+       "text": "Tema, the frozen land with a lot to tell, frozen still in beautiful melancholy, yet the ice remembers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The enemies here embody the region’s chill hostility. You are an intruder here, and they will demand tribute to those buried beneath the drifts by trying to drag you down to join them. These foes are tougher and more varied than anything faced in Bastion Suna, pushing Zura to tap deeper into her full range of skills to endure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "What would you like to discover in a biome like this? Environmental details, unique enemies, fresh mechanics? Share your ideas!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "4. Audio Systems",
+     "items": [
+      {
+       "text": "The soundscape of SHADE Protocol is becoming more immersive with new layers of detail:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Foley & Object SFX – Added unique sounds for chests, weapon-specific destructibles, elevators, and more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dash Recharge – A dedicated sound cue now gives clear feedback when your dash is ready again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spear SFX – New spear attack sounds add more weight and identity to combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General Improvements – Small refinements across the audio mix bring greater clarity and atmosphere.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Behind the scenes, our focus has been AI and stability",
+     "items": [
+      {
+       "text": "Smarter AI – Enemies now pursue with greater awareness: no more running endlessly into walls. They’ll wait if they can’t reach you, and adjust when you’re above them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stability Fixes – Many freezes and crashes resolved, making the game more reliable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Flicker Removal – Cleaned up visual flickering across assets and environments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "6. Breaking Protocol – Mini Podcast",
+     "items": [
+      {
+       "text": "Don’t forget that SHADE Protocol has its own mini-series podcast with The Razzle Dazzle Show, called Breaking Protocol.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the series, we dive into development insights, inspirations, and behind-the-scenes stories you won’t find anywhere else. If you’d like to hear more about how SHADE Protocol is being built, this is the perfect way to join us on the journey.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Check the previous episode",
+     "items": [
+      {
+       "text": "BREAKING Protocol: Zura - Reflection or Reality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your support and excitement mean everything to our team. With each update, we’re getting closer to bringing this world to life, and we couldn’t do it without you. Thanks for being with us on this journey, we can’t wait to share even more soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Until the next signal,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—The Little Legendary Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previous Signals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "LOG.01 // JUL.25 Update - SHADE Protocol",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "LOG.02 // AUG.25 Update - Momentum & Expansion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 3,
+    "balance": 0,
+    "other": 25,
+    "ps5": 0,
+    "topNew": [
+     "Polish and feedback are key to combat and exploration. This month brought a mix of animation reworks and fresh effects:",
+     "Spear Attack 2 Rework – Cleaned up animations for smoother combat flow.",
+     "Shield Charge Attack – Adjusted and refined animation for more impactful movement."
+    ]
+   },
+   "headline": "Spear Attack 2 Rework – Cleaned up animations for smoother combat flow",
+   "keyChanges": [
+    "Shield Charge Attack – Adjusted and refined animation for more impactful movement",
+    "Zura Particle Effects – New visuals added to enhance her attacks and overall feel",
+    "(Hang in there, Zura!)"
+   ],
+   "sourceIds": [
+    "steam-3581730"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3581730/view/1815034432910052"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T17:06:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-3581730",
+      "checkedAt": "2026-12-02T16:25:12.201Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T17:06:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3581730",
+      "checkedAt": "2026-12-02T16:25:12.202Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-31T17:06:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.202Z"
+  },
+  {
+   "id": "shade-protocol-345174@major-2025-09-06",
+   "gameId": "shade-protocol-345174",
+   "displayName": "LOG.02 // AUG.25 Update - Momentum & Expansion",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-06T14:16:06.000Z",
+   "notes": [
+    {
+     "title": "Hello everyone!",
+     "items": [
+      {
+       "text": "We’re back with our second DevLog, and this one comes with some incredible news. SHADE Protocol has officially reached over 50,000 wishlists on Steam in less than 3 months! 🎉",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We’re beyond grateful for the overwhelming support and for every one of you who decided to be part of this journey with us. Your feedback, excitement, and encouragement fuel our team every single day. Thank you for helping us get this far.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let’s dive into what we’ve been working on since our last update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Development Highlights",
+     "items": [
+      {
+       "text": "This month, we focused on refining Zura’s arsenal and enemy interactions. Alongside work on the Grappler and many net-new animations for Zura, we’ve also been expanding her move set. We've also taken the time to pay tribute to a dear friend's pet that passed away,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "The Piano Shield - Improving the fantasy of Defense",
+     "items": [
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shield Charge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Recent changes",
+     "items": [
+      {
+       "text": "NEW! Shield Charge / Dash Attack – A high-impact offensive move that doubles as a gap-closer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Auto-deflects most projectiles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drags enemies along with Zura",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ends with a big “swat” bash (still counts as Block/Parry).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Spear Throw and Spear Rush (Teleport)",
+     "items": [
+      {
+       "text": "We’ve been iterating on the Spear Throw, testing out one of the ideas that came directly from our community discussions: should the ability use a lock-on system or remain a freeform throw? Each approach has its own pros and cons, but so far, we really like how this experiment feels within Zura’s kit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A quick note about the preview GIF: the speed may look a bit slow compared to actual gameplay. That’s intentional—we’ve slowed things down to clearly show each stage of the mechanic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The ability itself involves two distinct inputs",
+     "items": [
+      {
+       "text": "Spear 1 → The initial Spear Throw.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spear 2 → A chain rush/teleport that follows up the throw.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This layered design opens up new possibilities for combat flow and player expression, and we’re excited to keep refining it further.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other examples",
+     "items": [
+      {
+       "text": "Single Target Spear Rush - Here you can see how the Flute Spear helps close the gap quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Target Spear Rush (Airborne) - You can target airborne enemies and follow the Spear Rush with other Instruments, like the Guitar Axe Crash. The sky is the limit, literally!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Enemy Concept: The Grappler (Codename for now!)",
+     "items": [
+      {
+       "text": "We’ve been working on a brand-new enemy type from the ground up. For now, it doesn’t have a final name, its codename is “the Grappler” (though the real name would give away a little too much).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Unlike the Replicas you’ve encountered before, these machines belong to an entirely different faction. They aren’t inherently “evil,” but they also aren’t allies to Zura. Sentient, intelligent, and fully aware, they exist with a singular purpose, one that puts them directly in Zura’s path. While not as “human-like” as the Replicas, their focus and drive make them formidable adversaries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The first round of voting that we shared with our Discord community:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Grappler fills a mid-range threat role. Its signature ability allows it to shoot out an arm, grab Zura, and fling her around the battlefield. In addition, it can perform wide, sweeping mid-range swings that are difficult to avoid. What really sets this enemy apart is its unblockable mechanic, the “get over here” grab cannot be blocked or dodged, forcing players to jump or counterattack to avoid being caught. This introduces a new layer of challenge to encounters, especially when the Grappler interacts with other enemy types (which we’ll reveal later).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "While not classified as an Elite like the Exo or the Deathletter, the Grappler has the potential to evolve into one if it becomes exciting enough in playtesting. Its design goal is to shake up combat flow by giving players a problem they can’t solve with simple blocking or dodging, demanding quick reactions and creative counterplay. We've added Zura on the left and the Xavior Exo sprite on the right to show you the sheer size and scale of this enemy!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Size comparison, color variations and details first pass",
+     "items": [
+      {
+       "text": "We have revealed many more enemies in our Discord Community, more to come on those very soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "3. Background & Worldbuilding",
+     "items": [
+      {
+       "text": "The world of SHADE Protocol is expanding with new biomes and visual refinements:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "City Biome Expansion: A more intricate urban landscape (look out for Zura sprinting through it!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rocky & Snow Biomes: New terrain adds variety and atmosphere (sneak peek below!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perspective Guidelines: Fine-tuning our style for consistency across environments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pickups in Progress: Beta versions of Health and Elythium pickups are in testing, complete with new animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special Doors & Effects: New asset work, including cryptic, thematic doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animated Tiles & Effects: Expanding environmental motion, like the evolving Shade Brambles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "4. Audio Systems",
+     "items": [
+      {
+       "text": "SHADE Protocol continues to evolve not just visually, but sonically. This month we’ve made big strides in sound design:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Combat Sounds: Added SFX for Spear, Shield, and Axe combos, bringing more impact and clarity to combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "World Cut SFX + Violin Medley: Implemented fresh soundscapes that heighten immersion during cinematic moments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Attenuation System: Distance-based audio now rolls off naturally, making environments feel more alive and reactive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "5. Systems and other Development Updates",
+     "items": [
+      {
+       "text": "On the coding side, we’ve been expanding gameplay depth and stability:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unlockable Instruments & Talents: A new system lays the foundation for progression and player customization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More Interactable Objects: Terminals, moving platforms, chests, and more are now functional.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interactive Animations: Doors, switches, and other activatable elements have imported animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chakram Controls Revamp: Improved precision and feel for smoother gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Snacklet Integration: Work continues on implementing every enemy variant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Katana World Cut Revisited: Multiple issues fixed for a more polished experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stability Improvements: Numerous bug fixes have made the game more reliable and consistent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "6. Tribute to Mochi",
+     "items": [
+      {
+       "text": "Not long ago, a dear friend of ours said goodbye to their beloved dog, Mochi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "She wasn’t just a pet, she was a guardian, a companion, and a light in the lives she touched.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To honor her spirit, we’ve immortalized Mochi in SHADE Protocol, as you can see in the image below. In our world, her footsteps will continue to echo, running beside travelers even in the shadow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mochi also inspired a system we hadn't considered but we're now looking to expand; friendly animals and other creatures (maybe tiny robots?) that Zura will get to interact with, sit by, and definitely pet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Run free, Mochi.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your song will never fade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once again, we can’t thank you enough for being part of this adventure with us. Your support continues to shape SHADE Protocol into the best version of itself, and we’re excited to share even more in the coming months.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Until the next signal,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "—The Little Legendary Games Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previous Signals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "LOG.01 // JUL.25 Update - SHADE Protocol",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 9,
+    "fixed": 0,
+    "balance": 0,
+    "other": 44,
+    "ps5": 0
+   },
+   "headline": "NEW! Shield Charge / Dash Attack – A high-impact offensive move that doubles as a gap-closer",
+   "keyChanges": [
+    "The first round of voting that we shared with our Discord community",
+    "New Combat Sounds: Added SFX for Spear, Shield, and Axe combos, bringing more impact and clarity to combat",
+    "Let’s dive into what we’ve been working on since our last update"
+   ],
+   "sourceIds": [
+    "steam-3581730"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3581730/view/1809869180101368"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-06T14:16:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-3581730",
+      "checkedAt": "2026-12-02T16:25:12.199Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-06T14:16:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3581730",
+      "checkedAt": "2026-12-02T16:25:12.200Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-06T14:16:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:12.200Z"
+  }
+ ],
+ "issues": []
+}

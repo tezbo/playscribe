@@ -1,0 +1,4481 @@
+{
+ "game": {
+  "id": "back-to-the-dawn-200544",
+  "igdbId": 200544,
+  "name": "Back to the Dawn",
+  "cover": {
+   "imageId": "coa4pz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coa4pz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3v7t",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3v7t.jpg"
+  },
+  "ps5Release": "2026-10-22",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.35",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.35",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-01T03:11:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello fellow inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’d like to share some great news: Back to the Dawn has made it to the finals for the \"Indie Game of the Year\" award at the INDIE Live Expo Awards! This wouldn't have been possible without your support so we thank you all from the bottom of our hearts!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, this update brings you Japanese voiceovers! You can toggle them on or off via the options menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A bundle featuring our game alongside Casualties: Unknown is now available. Can you uncover the truth hidden behind the brutal worlds of these two games?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure…",
+   "keyChanges": [
+    "Additionally, this update brings you Japanese voiceovers! You can toggle them on or off via the options menu"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1850460853001650"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-01T03:11:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.417Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-01T03:11:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.417Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-01T03:11:29.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-01T10:24:03.429Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.34",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.34",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-15T06:26:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As usual, thank you everyone for your support and feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fix",
+     "items": [
+      {
+       "text": "Fixed an issue where the \"Furious Counter\" skill was incorrectly acquired under certain conditions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the logic for painting-related actions in the General Building, regarding the check for whether the player possesses the required paint (item must be carried).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in keyboard and mouse mode where Owen’s Rapport would be displayed while in the Mailroom at night.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an intermittent issue where the quest prompt failed to pop up, causing the game to freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect collage-related actions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in keyboard and mouse mode where the cursor would disappear if the dialogue mode was toggled while viewing a card.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue with the stamp animation during the ending scene at the border.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where prompt boxes would remain on screen within the combat interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the combat idle animation for Apache the Condor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several typos in the Chinese text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the \"Furious Counter\" skill was incorrectly acquired under certain conditions",
+   "keyChanges": [
+    "Fixed an intermittent issue where the quest prompt failed to pop up, causing the game to freeze",
+    "Fixed incorrect collage-related actions",
+    "Fixed an issue with the stamp animation during the ending scene at the border"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1846651706676512"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-15T06:26:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.416Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.531Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.31",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.31",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-05T02:29:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As usual, thank you everyone for your support and feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimization",
+     "items": [
+      {
+       "text": "Added Chinese voice-over. You may enable and disable it in [Settings].",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fix",
+     "items": [
+      {
+       "text": "Fixed an issue where skipping TV programs on the 2nd floor of the lobby could cause save file corruption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where character positioning was incorrect after selecting \"Restart\" after failing a Ultimate Fight match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added Chinese voice-over. You may enable and disable it in [Settings]",
+   "keyChanges": [
+    "Fixed an issue where skipping TV programs on the 2nd floor of the lobby could cause save file corruption",
+    "Fixed an issue where character positioning was incorrect after selecting \"Restart\" after failing a Ultimate Fight match",
+    "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1826362059919807"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-05T02:29:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.414Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:36:14.992Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.29",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.29",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-10-31T02:32:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimizations & Adjustments",
+     "items": [
+      {
+       "text": "Increased speed for boxing matches from 2x to 4x.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "You can now end cooking tasks early in the kitchen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fix",
+     "items": [
+      {
+       "text": "The Charmer skill now works correctly while bonding with Chris.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Text improvements for Simplified Chinese and Korean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "\"Back to the Dawn X Roulette Hero\" Bundle OUT NOW!",
+     "items": [
+      {
+       "text": "Get the Back to the Dawn X Roulette Hero\" Bundle to get two wonderful animal-themed games! Buy it now to stack the discounts from the Publisher Sale with the bundle discount!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 2,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Increased speed for boxing matches from 2x to 4x",
+   "keyChanges": [
+    "You can now end cooking tasks early in the kitchen",
+    "The Charmer skill now works correctly while bonding with Chris",
+    "Text improvements for Simplified Chinese and Korean"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1815034432889943"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T02:32:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.412Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 6,
+   "updatedAt": "2026-12-03T12:33:26.413Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.27",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.27",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-08T08:10:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimizations & Adjustments",
+     "items": [
+      {
+       "text": "Added a fast travel feature, limited to the Main Building, located next to the quick return to cell button in the lower left corner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized the Item Encyclopedia feature so that when viewing prisoners who possess a specific item, their locations are displayed simultaneously.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the initial display of the \"Leave it to Bob\" option in the Boiler Room Water Pipe mini-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the placement of the Kangaroo after losing money and leaving the club on the 20th day in a certain branch to make it more logical.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a clue for delivering multiple quest items, requiring all items to be on hand for delivery.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the Fox's location after 21 days when Black Panther is the protagonist, so that it will vary based on the number of days since the wallet was given.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the action switching interval for prisoners playing basketball in the exercise area, appropriately delaying the delay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fix：",
+     "items": [
+      {
+       "text": "Fixed an issue with the ending scene display being incorrect;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where accepting the quest \"Bruce's Money Problem\" after the eighth day might prevent the main storyline from progressing;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the dialog box in the Boxing Ring and while bonding with Jumbo the Elephant was partially obscured by the screen edge;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where characters moving items in the narrow space of the guard room's cleaning room might cause a freeze;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where triggering the Endure Challenge while holding a mop in the guard room's cleaning room could cause a freeze;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the positions of some prisoners in the nighttime relationship screen were incorrectly displayed;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some prisoners' positions were wrong after a riot;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the character information in the lower right corner of the portrait might be wrong;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Witness roll buff still applied during nighttime prayers in the church;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in Thomas' route where on the afternoon of 10th day, Bernard the Capybara's level in the recreation area was incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in Thomas' route where on the afternoon of 10th day, Rudolph the Reindeer's level in the general building was incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where checking Dr. Harry's window during non-riot lockdown would trigger riot-related phrases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the pop-up window for viewing cultural artifact skills could occasionally be closed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a blur filter could occasionally appear in certain scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where you could still trigger the listening function after listening to inmates who have taken laxatives and left.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Fenra's character information could occasionally appear on the Sharp Tooth Gang relationship screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a certain quick jump option could allow players to reach the ground level during the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where focus points would not be restored after winning certain battles when the \"Esports Legend\" skill was activated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the \"Game of Kings I\" skill description did not match its actual effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where, in multiplayer 1v2 combat, after performing a super-speed action in controller mode, it was possible to continue attacking a downed character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where clicking options in the opening scene of the cafe in the Fox arc could cause a freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where, after the 14th day roll call, clicking options in the dialogue with Bruce could cause a freeze if the Warden's invitation to a boxing match event was triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 23,
+    "balance": 7,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added a clue for delivering multiple quest items, requiring all items to be on hand for delivery",
+   "keyChanges": [
+    "Optimized the Item Encyclopedia feature so that when viewing prisoners who possess a specific item, their locations are displayed…",
+    "Adjusted the initial display of the \"Leave it to Bob\" option in the Boiler Room Water Pipe mini-game",
+    "Adjusted the placement of the Kangaroo after losing money and leaving the club on the 20th day in a certain branch to make it more logical"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1807332909597332"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-08T08:10:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.410Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.528Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.26",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.26",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-29T10:36:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimizations & Adjustments",
+     "items": [
+      {
+       "text": "Improved the loading speed when using Memory Recall, with a faster loading animation and removal of scene information display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized performance in sewer-related scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the Befriended condition. You must now befriend a prisoner before you can deepen your understanding of them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the trigger time for Thomas’s monologue when already befriended in Start New Game+. It can now be triggered on Day 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved collision detection for the package cart on the first floor of the prison.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added the method to claim the Artbook in the DLC Bundle Guide on the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the method of claiming items from the package cart. The cart will now display a maximum of 100 item records at a time. After collecting items, reopening the cart will refresh and show the remaining items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the UI layout of the Memory Recall (Load/Save) feature to improve the visibility of the New Save button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the save logic in Fenra’s chapter. Automatic Memory Recall saves will no longer be generated during this chapter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a softlock issue that occurred after helping prisoners play cards in the General Building when time passed 5:30 PM.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where placing a Toothbrush Shank under Hakuna’s bed would show time consumption but did not actually consume time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the Black Panther escape cutscene with Fenra would get stuck in the operating room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could challenge Crunchy in the hospital.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where entering the hospital examination room by guessing the password would result in a prompt saying the player had no password upon exit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed abnormal door behavior for the Church Lounge and the Staff Block cleaning room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where weapons with cutting traits could not use combat skills, specifically the Holy Sword.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where invisible walls appeared around chairs in the cafeteria.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a text display issue where speaking to the guard in the Staff Block and going to the infirmary would result in garbled text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where having the Iron Throne skill would prevent stamina gain when using the toilet in certain locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 9,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Optimized performance in sewer-related scenes",
+   "keyChanges": [
+    "Improved collision detection for the package cart on the first floor of the prison",
+    "Improved the loading speed when using Memory Recall, with a faster loading animation and removal of scene information display",
+    "Adjusted the Befriended condition. You must now befriend a prisoner before you can deepen your understanding of them"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1806064758767892"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-29T10:36:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.409Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.527Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@post-2025-07-28",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "OST Music Revision",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-28T13:07:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added a new track: \"Eyes on the Screen – Battle Mix\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Replaced the track: \"Gambling\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added a new track: \"Eyes on the Screen – Battle Mix\"",
+   "keyChanges": [
+    "Replaced the track: \"Gambling\""
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1806064758738691"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-28T13:07:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.408Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.527Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.25",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.25",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-24T12:26:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimization and adjustments：",
+     "items": [
+      {
+       "text": "Soda can now be consumed in batches;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A new prompt for the steps to claim the Supporter Pack DLC has been added to the main menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The option to apply for a psychiatric evaluation from Dr. Beth has been adjusted, and it has been moved to the same floor as the injection. It will no longer disappear after chatting;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The use of the inspection doors on both sides of the pipe area has been optimized. You can now unlock and enter and exit freely from the Recreation Yard;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changed the jumping conditions of the jump point at the Recreation Yard's sewers. Now you can perform the jump challenge when the power is off;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fix",
+     "items": [
+      {
+       "text": "Fixed the issue where the rooftop jailbreak might fail to trigger the action of hiding the glider component;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that Black Panther did not receive the betting point bonus after buying 10 lottery tickets;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that the infinite mode of \"Mineworld\" could not be played in segregation;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that Thomas and Bill behaved abnormally when bathing in the bathroom at night on D19;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that the seating arrangement of prisoners in the church was wrong in the afternoon on D19;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that there was a chance that the animation could be triggered and the opponent could not fall to the ground after being defeated in battle;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the \"Not enough time\" dialogue would still trigger even if the player completed the action within the required time limit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 5,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Soda can now be consumed in batches",
+   "keyChanges": [
+    "The option to apply for a psychiatric evaluation from Dr. Beth has been adjusted, and it has been moved to the same floor as the injection…",
+    "The use of the inspection doors on both sides of the pipe area has been optimized. You can now unlock and enter and exit freely from the…",
+    "Changed the jumping conditions of the jump point at the Recreation Yard's sewers. Now you can perform the jump challenge when the power is…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1806064758608951"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-24T12:26:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.407Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.526Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.24",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.24",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-23T04:53:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates! Thank you all for your support and feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where players could get stuck or clip through the environment when interacting with the doors of the Chapel Lounge and the Staff Block Cleaning Room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where players could get stuck or clip through the environment when interacting with…",
+   "keyChanges": [
+    "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1806064758565975"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-23T04:53:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.406Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.526Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.23",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.23",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-22T09:51:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements and adjustments：",
+     "items": [
+      {
+       "text": "Removed the reputation level requirement for choosing the \"Persuade him to let go\" option when Crunchy blackmails Thomas at the cafeteria door on the first and seventh afternoons, and appropriately lowered the challenge point requirement;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bob can now go to the mental rehabilitation unit at night to use \"hacking skills\" to crack the \"consultation room door\" and \"pharmacy door\" after performing \"Dr. Harry's psychological treatment\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "If Bob now asks Richard and Franklin to make \"special tools\" during the day and completes their request before the evening arrives, he can get the \"special tools\" that night. (If the requirements are completed at night, you still need to wait until the roll call tomorrow morning to get the tools);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The width of the \"green success area\" for the \"cutting vegetables\" task in the kitchen helper game has been widened;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The speed of the red progress bar after the stewing timeout has been slowed down, so that the stew is less likely to be \"burnt\";",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The time required to complete a \"grinding\" task has been shortened;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fix",
+     "items": [
+      {
+       "text": "Fixed the issue with duplicated psychiatric evaluation certificates being obtained.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 6,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "The time required to complete a \"grinding\" task has been shortened",
+   "keyChanges": [
+    "Bob can now go to the mental rehabilitation unit at night to use \"hacking skills\" to crack the \"consultation room door\" and \"pharmacy door\"…",
+    "The width of the \"green success area\" for the \"cutting vegetables\" task in the kitchen helper game has been widened",
+    "The speed of the red progress bar after the stewing timeout has been slowed down, so that the stew is less likely to be \"burnt\""
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1805431065493397"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-22T09:51:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.405Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.525Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.22",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.22",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-21T16:58:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, fellow inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've been collecting feedback from you all, and we may be a little slow in responding because we're busy with bug fixes, game improvements and general gamedev-ing, so please bear with us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the new version, we've upgrading the Black Panther Arc experience and updated the following: (spoiler warning on the mission flow!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Optimizations and Tweaks",
+     "items": [
+      {
+       "text": "Optimized the logic of releasing water from sluice gate [002] at the sewer cave-in when Bob is the protagonist, so that the water will all be released on the same night as opening the sluice gate, and there is no need to release sluice gate [001] again;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the rapport requirement for real-time display of prisoner location, now you can see the real-time location of the prisoner from the Relationships screen after befriending;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When using Bob as the protagonist, even after getting to know Thomas in-depth, subsequent weeks can still trigger the Find Wallet dialog;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "With Bob as the protagonist, if the skill “Clue Hunter” has already been acquired, finding wolf fur will no longer trigger the skill discovery pop-up box;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When Bob is the protagonist, if you enter the boiler room in the reverse direction, the first time you complete the sewage pipe mini-game, a success message will not pop up;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added clue hints for relevant interactions that need to be triggered in order to travel to the boiler room from the pipe area in Cell Block B;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the number of side dishes required to work as a cover in the Cooking Room, reducing the requirement to 1 side dish;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the difficulty of the Sewer Jumps by lowering the Agility attribute of all jump points by 2 points, and simultaneously lowering the Challenge Point requirement by 2 points;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the completion requirement of the Captain Bruce's mission “Pay Phone \"Bugging\"”, and reduced the number of eavesdropping to 6;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the cost of bribing Fernando to provide the surgery room with electricity to 200 dollars;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "In the first week with Bob as the main character, if the progress of the main line is not reached, the player will be temporarily prevented from changing cells;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized the unlocking of the door in the upper left corner of the recreation area, so that Bob will automatically open the deadbolt to unlock the door when he reaches the designated area;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the trigger conditions for thinking about crate puzzles in the Sewer's Electrical Room, reducing the number of crate pushes required and lowering the intelligence requirement for Thinking to 4;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a camera prompt after starting the electricity in the electrical room to trigger a shortcut to the cistern;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the number of times the item \"Corrosive Solution\" can be used, increasing it to be usable 4 times;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized the art and audio performance of characters and scenes related to the Black Panther Arc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the issue where the first arrival action to reach the sewers from the north corner of the sewers could trigger twice;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the Tiger Combo triggered by a Rush action causing a critical hit that cannot be covered by the Pelican;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where trash cans remained closed when prisoners have rummaged through them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Prison and Power] Bundle is now live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Sultan's Game x Back to the Dawn bundle is here! Get 10% off your purchase with this adrenaline-filled deal!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Will you stay imprisoned or come to power? It's up to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 16,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Adjusted the cost of bribing Fernando to provide the surgery room with electricity to 200 dollars",
+   "keyChanges": [
+    "Optimized the art and audio performance of characters and scenes related to the Black Panther Arc",
+    "Adjusted the rapport requirement for real-time display of prisoner location, now you can see the real-time location of the prisoner from…",
+    "When using Bob as the protagonist, even after getting to know Thomas in-depth, subsequent weeks can still trigger the Find Wallet dialog"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1805431065470547"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-21T16:58:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.403Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T12:33:26.402Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.21",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.21",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-19T12:17:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements and adjustments",
+     "items": [
+      {
+       "text": "Adjusted the combat skill \"Disarm Stance\", which will give an additional 8% dodge chance during its effect;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the combat skill \"Riot Control\", which will hit the target when used and will deduct an additional 10 points of the opponent's energy;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the recipe for the \"Hang Glider Keel\", reducing the required 9 dowels to 6; Using [Snap Gun] to pry the second lock of the double wafer lock on the side door of the pipeline area will not consume an additional focus point;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added task clues for how to approach the dining cart to hide the watch;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added floating highlight and interactive white label prompts for the interaction of the wooden board at the railing of the sewer;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the location arrangement of Phil the Otter on the third morning, so that Bob has the opportunity to \"talk\" with Phil alone;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the objective hints for the main quest related to the Cistern.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the attribute requirements of the high platform jump action at the lower position of the sewer ventilation area from 10 to 8, and the completion points were also reduced by 2 points;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized action trigger that will lead to a route to the nameless open space. Now after checking the iron mesh, the player will be directly prompted how to go there;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added prompts for the hidden tool mission stage, and Bob will mark the suspected location on the map;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bob’s 1v3 ambush will now affect the actual combat based on his Strength attribute.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the initial acquaintance status of Lin the Pangolin when Bob the Panther is the protagonist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the unarmed attack type of the Pelican and Swan from blunt to slashing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the Swan’s maximum HP by 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated the performance point deduction rules for moving prison cells. After moving a cell once, subsequent moves will no longer consume performance points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fix：",
+     "items": [
+      {
+       "text": "Fixed the issue that the player get stuck on the ladder when the player interacted with the prison roof and ladder to view the iron barrel;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that the gray cat could not be beaten on the fifth night when Black Panther was the protagonist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where invisible walls could occasionally appear in the cafeteria.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where completing the underground waterway route could sometimes prevent the first objective of the “Breakout” mission from being completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a misalignment issue with the Fox's bathing position on Day 11.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 15,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added task clues for how to approach the dining cart to hide the watch",
+   "keyChanges": [
+    "Adjusted the objective hints for the main quest related to the Cistern",
+    "Bob’s 1v3 ambush will now affect the actual combat based on his Strength attribute",
+    "Adjusted the unarmed attack type of the Pelican and Swan from blunt to slashing"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1805431065401014"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-19T12:17:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.401Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.524Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.20",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.20",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-18T14:48:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here are the details of this update",
+     "items": [
+      {
+       "text": "Fixed the bug where after retrieving \"Wesley's Recording Watch\", there is a chance that the subsequent actions cannot be triggered, causing the progress of the main quest to be stuck. (For players who have already encountered this issue, subsequent actions for the main quest will be triggered after leaving the cooking room or actively interacting with the prisoner crafting table.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Additionally, due to a Steam technical issue, there are currently two purchase options showing on the store page. Please make sure to choose the one with the discount! We’re urgently working to resolve this and apologize for the inconvenience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We would also like to address an issue related to the support packs: the Back to the Dawn Concept Art Collection is currently only available in Simplified Chinese due to scheduling and typesetting challenges. We plan to add other languages at a later date and hope for your understanding. Thank you for your patience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "If you come across any issues. Your feedback is crucial in helping us improve the game and ensure…",
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1805431065372474"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-18T14:48:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.399Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-11T18:34:22.523Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@2.0.0.19",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 2.0.0.19",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-07-18T10:25:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since the official release of Back to the Dawn, we’ve received a lot of valuable feedback, and our team has been working non-stop to address the issues. Thank you all for your continued support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here are the details of the latest update",
+     "items": [
+      {
+       "text": "Fixed an issue where players would get stuck and unable to interact after entering the Hidden Room Movie CD-ROM scene while using a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where, after entering the Hidden Room Movie CD-ROM scene while in the \"borrowing a book\" state, the borrow UI would remain permanently visible even after returning the book.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect quick key prompts when leaving the Hidden Room Movie CD-ROM scene in controller mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the number of days served would display incorrectly when playing as the Black Panther.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where collecting the “package mailed by Rocky” from the delivery cart would cause the game to freeze if there were other items already in the cart.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected several text typos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We would also like to address an issue related to the support packs: the Back to the Dawn Concept Art Collection is currently only available in Simplified Chinese due to scheduling and typesetting challenges. We plan to add other languages at a later date and hope for your understanding. Thank you for your patience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, due to a Steam technical issue, there are currently two purchase options showing on the store page. Please make sure to choose the one with the discount! We’re urgently working to resolve this and apologize for the inconvenience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We truly appreciate all the love and support you've shown for Back to the Dawn. We hope you're enjoying your time behind bars—especially following Bob’s storyline! If you come across any issues. Your feedback is crucial in helping us improve the game and ensure your prison escape experience is as smooth and thrilling as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where players would get stuck and unable to interact after entering the Hidden Room…",
+   "keyChanges": [
+    "Fixed incorrect quick key prompts when leaving the Hidden Room Movie CD-ROM scene in controller mode",
+    "Fixed an issue where the number of days served would display incorrectly when playing as the Black Panther",
+    "Fixed a bug where collecting the “package mailed by Rocky” from the delivery cart would cause the game to freeze if there were other items…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/1805431065366160"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-18T10:25:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.398Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.977Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@1.3.84.8",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 1.3.84.8",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-14T06:11:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your support and feedback for our last update with Thomas! For today's update, we've conducted a new round of fixes and optimizations to improve your gaming experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Game Optimizations",
+     "items": [
+      {
+       "text": "When purchasing items gifted to other prisoners, they will retain their original attributes and durability will not refresh.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now use the pen placed in the cabinet directly from the desk in your cell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The contraband value of important items in your backpack will now be read correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The contraband value of the items “Parole Certificate” and “Prison Letterhead Paper” has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added sound effects for the diving mini-game, Easter eggs, and transitions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Corrected some traditional Chinese typos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced the brightness in the bakery and bookstore on the commercial street, removed the fog animation, added wind-blown tree effects, and toned down the grass movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved the character's standing posture during NPC interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Performance optimization: animations for the white marker will now be hidden when not visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed the issue while performing the action “Assemble a wooden bridge with a hammer in the sewer.” did not consume stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the crocodile not being present on the playground on Day 8 in the afternoon would cause the ransom event to freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the character animation in the laundry room for the Panther was incorrect during a certain branch on Day 20.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the game would freeze when picking up a reflective object in the kitchen club if the backpack was full.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where plants on the rooftop construction site were not interactive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the character could pass through the upper-left iron door when the screen went black upon entering the first-floor lobby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where when another NPC's diarrhea buff disappeared, the log incorrectly displayed that the player's diarrhea buff had disappeared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the “Talk about building a pool” option still appeared after completing the in-depth interaction with the walrus, even in subsequent playthroughs with aquatic animals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the Great White Shark poster effect continued to accumulate after escaping from prison.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where using white paper from the cabinet while writing a letter would not consume the paper.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where listening and moving in the fighting arena on the night of Day 12 could potentially freeze the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where moving behind the door after opening the metal mesh door in the north corner of the sewer would cause the game to freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the prisoner status icons could be dragged in the prisoner overview screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where using keyboard arrow keys to control movement would also scroll the log page.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the issue where the audio from the TV in the Level 1 guard room at night would continue to play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That’s all for today’s update! Once again, we greatly appreciate all your support as we continue to work on the Black Panther storyline, and we encourage you to share the game with your friends if you enjoyed playing Back to the Dawn!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As always, we value your feedback and suggestions on the latest updates, so please continue to share them with us on the discussion boards :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discord | Twitter | Tiktok |",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 18,
+    "balance": 1,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Added sound effects for the diving mini-game, Easter eggs, and transitions",
+   "keyChanges": [
+    "Improved the character's standing posture during NPC interactions",
+    "Reduced the brightness in the bakery and bookstore on the commercial street, removed the fog animation, added wind-blown tree effects, and…",
+    "Fixed the issue where plants on the rooftop construction site were not interactive"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/6211118320236798567"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-14T06:11:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.396Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.968Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@major-2024-08-27",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Thomas Is Getting A New Story Content Update Soon!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-27T03:56:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your continued support and feedback for the previous updates! We’re thrilled to announce that brand new story content for Thomas the Fox is coming your way on September 12th!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NEW Escape Route + Story Content!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Prepare to dive into Thomas's final escape route, \"The Devil,\" where you'll face the ultimate test of your cunning and strategy. With over 20,000 words of new storyline content, you’re in for an unforgettable experience that will conclude his story!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Limited-Time Discount!",
+     "items": [
+      {
+       "text": "To celebrate this major update, we're offering a 15% discount on the game from September 12th to September 22nd. Don’t miss this chance to grab your escape plans at a reduced price!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "More Sneak Peeks of Bob!",
+     "items": [
+      {
+       "text": "And of course, we didn't forget about Bob! While we've been hard at work fleshing out his own unique storyline, here's a little teaser on what he's up to :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bob vs Thomas?!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bob Chilling at Home",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Dark and Rainy Night...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's all for today! Thank you once again for your support, and we hope you'll look forward to the new content update for Thomas. If you have any suggestions for improvements, please take some time to leave your comments or reviews on Steam!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Discord | Twitter | Tiktok |",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "NEW Escape Route + Story Content!",
+   "keyChanges": [
+    "Bob Chilling at Home",
+    "A Dark and Rainy Night",
+    "And of course, we didn't forget about Bob! While we've been hard at work fleshing out his own unique storyline, here's a little teaser on…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5875595438705006813"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-27T03:56:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.395Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.966Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@1.3.83.14",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 1.3.83.14",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-26T10:57:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your support and feedback for previous patch! For today's update, we've conducted a new round of fixes and optimizations to improve your gaming experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed the issue where loading the save list would get freezed and the game would not start in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "------------------------------------------------------",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Once again, we greatly appreciate all your support, and we encourage you to share the game with your friends if you enjoyed it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As always, we value your feedback and suggestions on the latest updates, so please continue to share them with us on the discussion boards :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discord | Twitter | Tiktok |",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed the issue where loading the save list would get freezed and the game would not start in some…",
+   "keyChanges": [
+    "Once again, we greatly appreciate all your support, and we encourage you to share the game with your friends if you enjoyed it!",
+    "As always, we value your feedback and suggestions on the latest updates, so please continue to share them with us on the discussion boards…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5963413094351560646"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-26T10:57:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.394Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.965Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@1.3.83.13",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 1.3.83.13",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-18T07:07:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your support and feedback for previous patch! For today's update, we've conducted a new round of fixes and optimizations to improve your gaming experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes and Optimizations",
+     "items": [
+      {
+       "text": "Fixed an issue where entering the prisoner warehouse via a shortcut could prevent obtaining the mailroom permit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the incomplete display issue of the administration building map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the dim display issue of the clothes cart in the top right of the laundry room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the water valve might change from fully open to half-open when returning to the sewers from the central garden.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the incorrect display of the remaining time for cold beer in the guard activity room fridge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where searching the guard activity room fridge did not consume energy and time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where after draining the sewer, if the cleaning room cabinet in the guard room blocked the drain, entering directly from the pipeline area might cause animation clipping: now it will jump to Guard Activity Room 2L.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the actual deducted time did not match the deducted computer usage time when playing games on the computer in the administration building with the Golden Watch effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the first trigger of the Sun Escape Route plot could be skipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where you could still request Selina's help for escape after Iris's visit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where placing the wooden bridge in the sewer could still be executed with insufficient energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where Lester and the boy would feel sleepy even without giving them sleeping pills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Modified the trigger conditions for the \"CD Operation\" task: it cannot be triggered during non-working hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you have learned about the skills of the Master Chef and Selina during the plot performance, this action record will be retained in subsequent playthroughs even if the plot is skipped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That concludes the contents of this update!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Once again, we greatly appreciate all your support, and we encourage you to share the game with your friends if you enjoyed it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As always, we value your feedback and suggestions on the latest updates, so please continue to share them with us on the discussion boards :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Discord | Twitter | Tiktok |",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 18,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed the incomplete display issue of the administration building map",
+   "keyChanges": [
+    "Fixed the dim display issue of the clothes cart in the top right of the laundry room",
+    "Fixed the incorrect display of the remaining time for cold beer in the guard activity room fridge",
+    "Fixed the issue where searching the guard activity room fridge did not consume energy and time"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5969041959963867032"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-18T07:07:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.393Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.963Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@1.3.83.12",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 1.3.83.12",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-07-12T10:59:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hope you have all been enjoying the new content! In today's update, we have made another round of fixes and optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes and Optimizations",
+     "items": [
+      {
+       "text": "Fixed an issue where the logo was incorrectly displayed in the background after switching the language to Traditional Chinese.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected some typos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where having too many Buffs on the character's main interface caused the frame to overflow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where some scene items were displayed prematurely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where returning to the hall to make a phone call in the last minute of finding the package in the prisoner warehouse triggered a forced transition.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where after leaving the shower and triggering the boxing match (betting), the option to go to the boxing room could be moved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where selecting to dump coffee in the coffee delivery phase and then closing the page could trigger a forced transition.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where after updating the wall excavation points in the sewage room, some players were unable to return from the sewage room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where after finding the sun pendant, a full backpack prevented the item from being automatically added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the wrong judgment condition for the warden being taken away for investigation led to inconsistencies between the related dialogues and performances of the administrative building escape route and the actual content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the right area of the item encyclopedia could not be scrolled for viewing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a crash prompt might appear when exiting the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where calling Reed the night after obtaining the bar card would transition to the restaurant the next evening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's all for today! Once again, we really appreciate all your support so do share the game with your friends if you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "And as always, we love to hear your thoughts and suggestions on the latest updates so please share them with us on the discussion boards. Happy gaming everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "DiscordTwitter Tiktok",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 16,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed the issue where some scene items were displayed prematurely",
+   "keyChanges": [
+    "Fixed an issue where the right area of the item encyclopedia could not be scrolled for viewing",
+    "Fixed an issue where a crash prompt might appear when exiting the game",
+    "Fixed an issue where the logo was incorrectly displayed in the background after switching the language to Traditional Chinese"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/6000566704269008507"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-12T10:59:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.391Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.962Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@major-2024-03-08",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "We’ve Pushed Out A New Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-08T06:50:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exciting news! Following last week's announcement about our new update on the open test branch, we're thrilled to share that we have pushed out the update officially onto the main branch. A huge thank you to everyone for your insightful feedback and unwavering support over the past week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This latest update introduces functional enhancements, skill tweaks, and several bug fixes aimed at improving your gameplay experience. For a detailed overview of the update's contents, please revisit our previous announcement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We can't express enough how much we value your support and enthusiasm for the game. Whether you're enjoying your time in-game or have suggestions for improvement, we encourage you to share your thoughts with us. Please leave your comments on Steam or fill out our suggestion form here. Your feedback is instrumental in our quest to make your escape experience both exhilarating and rewarding.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5679673637654837503"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-08T06:50:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.390Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.958Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@post-2024-02-06",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Minor Bug Fix and Updates!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-02-06T09:48:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings Inmates,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hope you’ve all been having a fun time in Boulderton Prison! We wanted to share a quick update that is now live in both the main and Opentest branches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where the prison lobby's first floor map was not displayed correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Content Updates",
+     "items": [
+      {
+       "text": "Updated some in-game sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Updated some in-game sound effects."
+    ]
+   },
+   "headline": "Updated some in-game sound effects",
+   "keyChanges": [
+    "Fixed an issue where the prison lobby's first floor map was not displayed correctly",
+    "Hope you’ve all been having a fun time in Boulderton Prison! We wanted to share a quick update that is now live in both the main and…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5582843074958495570"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-02-06T09:48:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.389Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.955Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@post-2024-01-18",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "New Bug Fix Updates!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-01-18T07:44:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hope you have all been enjoying the latest additions in v1.3.80! We wanted to share a quick bug fix today that has been pushed to both the main branch and the Opentest branch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where manually saving in the Broadcast Building and then finishing the game would did not trigger the correct completion status.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That’s all for today’s update, we have more content updates coming soon so make sure to follow us on Steam to stay updated! 🙂",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Once again, we really appreciate all your support so do share the game with your friends if you can! And as always, we love to hear your thoughts and suggestions so please share them with us on the discussion boards. Happy gaming inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back To The Dawn Tiktok",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Back to the Dawn Twitter",
+   "keyChanges": [
+    "Back to the Dawn Discord",
+    "Fixed an issue where manually saving in the Broadcast Building and then finishing the game would did not trigger the correct completion…",
+    "Hope you have all been enjoying the latest additions in v1.3.80! We wanted to share a quick bug fix today that has been pushed to both the…"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5510784213097071812"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-18T07:44:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.387Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.953Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@major-2023-11-23",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Our First Major Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-23T13:33:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you are well and thriving in your daring adventures within Boulderton Prison! Which escape route is your favorite so far? Let us know in the comments below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since our game's launch, your feedback and suggestions have been amazing, inspiring and guiding us towards making our game even better. And today, we're thrilled to announce our first ever major update, packed with feature optimizations, bug fixes, and some eagerly awaited new features that many of you have been asking for!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Without further ado, let’s dive right in! 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Difficulty Selection",
+     "items": [
+      {
+       "text": "We understand that every player brings a unique playstyle and set of preferences to the table. That's why we've introduced a new Difficulty Selection feature. You can choose among three modes, each with their unique perks and challenges! Whether you're looking to soak in the story at a leisurely pace or push your limits with zero memory recall option, these modes will give you the freedom to shape your adventure from the very beginning. Additionally, we've added new guidance for the new game modes to ensure a smooth and enjoyable experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "New Game+",
+     "items": [
+      {
+       "text": "Survived your first stint in Boulderton Prison? Get ready to dive back in with New Game+! Keep all your hard-earned inmate relationships, specialties, and skills as you embark on a fresh journey. Get ready to navigate the treacherous world of Boulderton Prison, but this time being well prepared!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Feature Optimizations",
+     "items": [
+      {
+       "text": "Added a feature to skip cutscenes and conversations between inmates. Now, listening to inmate conversations can be skipped by long-pressing the right mouse button, and cutscenes can be skipped via a confirmation pop-up.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a feature to skip work tasks. After repeating certain tasks several times, they can be delegated to Thomas to auto-complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the frequency of the Chaplain's appearance. In the third week (day 15—21), the Chaplain will visit the prison every day..",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the display position of the lack of Focus Point prompt when re-rolling after a failed steal attempt, to prevent it from being obscured by the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a puzzle replacement option. After failing a jigsaw puzzle several times, players can choose to accumulate dice rolls instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added \"Pentacles\" and \"The Magician\" achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a pop-up guide for adding skill points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new combat debuff, \"Diarrhea.\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an Easter Egg jailbreak route.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option to mix laxatives into food and share it with your tablemate to spike them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "After confessing the jailbreak plan to Sam, Sam will no longer engage in cover-up related conversations with Thomas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It's now possible to visit Reed in the hospital with Maggie or Beth under specific conditions (Affection with Maggie or Beth is no less than 50).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the \"Fish in a Tank\" status. After obtaining the status, the “Weak Mind” trigger threshold is reduced by 10 points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Game cartridges that have been completed can now be exchanged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the display of the kitchen mini-game. After cooking more than 9 dishes, it no longer displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If the recipient hates a gifted item, the item will remain in the player's inventory (but the Rapport will still decrease).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In the absence of a hammer, the task of nailing together a wooden bridge in the sewer can be done using other items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It's no longer possible to retrieve the rope after reaching the bottom layer of the Pipe Area via the infirmary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the conditions to complete certain quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized performance issues in the “Rainy Night” and the sewer scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized some aspects of the tutorial interface display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized some dialogue content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Skill Adjustments",
+     "items": [
+      {
+       "text": "Optimized the skill description for \"Rumination+\", which now extends duration by 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The \"Ambush\" status can stack up to 5 layers. Upon reaching full stacks, the \"Total Hibernation\" effect is activated, ensuring the next attack will hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The attack effect of \"Tiger Combo\" is adjusted from end-of-turn to per-attack calculation. Subsequent combos triggered will no longer be affected by single-use buff consumption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "\"Pincer Smash\" now includes a \"guaranteed hit\" effect, making the hit rate for this attack 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "\"Geek\" has been modified to give +2 Intelligence and -1 Agility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized the skill description for \"Crushing Blow\". When a critical hit is guaranteed, the hit rate is displayed as 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where skipping Angelo's main storyline visit could prevent Reed's second visit from triggering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem where entering the infirmary during the day prevented leaving through the door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where, after successfully helping Sam during the riot, Sam did not continue providing cover-up after day 19.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where using a controller made it impossible to select \"Add Skill Points\" after acquiring more than 24 skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the discounted price of gang store items was incorrect after joining a gang.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where games could be played without a handheld game console when in segregation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug in the Central Garden stealth challenge where incorrect point bonuses were applied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where \"Mineworld Endless Mode\" could be played when the current cartridge was not \"Mineworld\" or the handheld game console was out of power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a display bug where, during the riot lockdown, moving the camera to the corridor while Thomas was in a single room showed him in the cell on the first floor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the \"Healing Rest\" skill did not remove debuffs during combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where playing with a handheld game console in segregation would cause the game to freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where a 10% discount from activating Billy's shopping benefit disappeared when increasing his Rapport to 100.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where, after successfully declaring your feeling to Beth, choosing \"Cheer her up\" did not increase her Affection for you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where replacing battery in a powerless handheld game console was not possible if there were multiple sets of batteries in your pocket and the first set contained less than four batteries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the \"Brass Knuckles\" item's buff of +4 to unarmed attacks was not effective.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where snitching on Caesar caused his position to be fixed on the second floor of the Main Building on the morning of the same day in all saves, which caused a black screen for all the inmate conversations related to him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a display issue where the \"Galactic Knight\" buff still showed even when the player did not go first in a combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem where the \"Makeshift Mask\" was not effective.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Corrected inconsistency between the buff description and the actual HP deduction for arrow wounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Your feedback and suggestions are important, as it helps us understand how we can improve Back to the Dawn. So please continue to share your experiences, suggestions, and any issues you encounter, we are all ears! Additionally, we will launch accessibility optimizations for mini-games in the next version!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you’re enjoying the new updates and feel that we’ve addressed your concerns, we’d appreciate it if you could consider updating your review, especially if it was previously negative. Your positive feedback not only encourages us but also helps in continuously improving Back to the Dawn!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you once again for your ongoing support and enthusiasm. We hope you enjoy these new updates and continue to join us in this thrilling journey of strategy and survival. Stay tuned for more updates, and have fun strategizing your next prison break!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 22,
+    "fixed": 26,
+    "balance": 7,
+    "other": 4,
+    "ps5": 0,
+    "topNew": [
+     "Added \"Pentacles\" and \"The Magician\" achievements.",
+     "Added a pop-up guide for adding skill points.",
+     "Added a new combat debuff, \"Diarrhea.\""
+    ]
+   },
+   "headline": "Added \"Pentacles\" and \"The Magician\" achievements",
+   "keyChanges": [
+    "Added a new combat debuff, \"Diarrhea.\"",
+    "Added an Easter Egg jailbreak route",
+    "Added an option to mix laxatives into food and share it with your tablemate to spike them"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5382426458977245153"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-23T13:33:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.385Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.949Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@major-2023-11-09",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Our New Update Is Live!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-09T12:42:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s been close to a week since we launched Back to the Dawn, and we are absolutely humbled by the enthusiasm you’ve all shown. Watching you delve into the prison world we’ve created, forming alliances and rivalries with different inmates and sharing survival tips reminds us of the joy we felt during development and the immersive experience we aimed to create with the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve been taking in your feedback and suggestions as we continue to optimize the game, and today we're thrilled to announce that we have rolled out another new update with several feature optimizations and bug fixes, and a new feature that many of you have been asking for!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Manual Save/Load Feature",
+     "items": [
+      {
+       "text": "Added a manual save/load game functionality within Memory Recall, with a maximum of 10 save slots. Now, you can plan your escape with even more precision, save crucial moments before making pivotal decisions, and explore various pathways without losing progress!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Feature Optimizations",
+     "items": [
+      {
+       "text": "Added an option to skip puzzles after multiple failed attempts in the mailroom and electrical room puzzles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new tutorials for attribute enhancement, prompts for gang orders, and tips related to donation bags.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the difficulty of dice rolls in the TV station scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a confirmation prompt button when adding skill points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Exercising in the dormitory, whether by the bed or using the small desk, now accumulates towards the same progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the successful connection prompt in the sewer valve adjustment minigame to display an arrow instead of a square.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the illustrations for the glider and signal tower after a successful escape.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added ending text for the graveyard ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved performance issues with animations during the rainy night scene and for some prisoners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized certain in-game visuals and animation scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized sound effects in the hospital.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized the loading screen icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue in the \"After-Hours Consultation\" quest where the \"Corrosion Solution\" made before receiving the task could not be used to fulfill the objectives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the time spent not halving in the kitchen and yard toilet areas after learning the “Iron Throne” skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where using the \"Master Pickpocket\" skill would result in negative money.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the money stolen using the \"Master Pickpocket\" skill could exceed the victim’s total amount.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue preventing the purchase of free bread when you have negative money.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where forcefully quitting the game could prevent re-entry into the game on subsequent attempts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing a game freeze when signing up for a boxing match and checking registration the next day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the game freezing when interacting with the door on the right after entering the operating room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain incorrect timings in task completion evaluations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could increase Father Anderson's favorability after his departure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where staying in the cafeteria until 13:00 on riot day incorrectly forced a scene change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the endless ladder climbing animation for Thomas at low frame rates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the inability to interact with the ladder on the right side of the pipe area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with overlapping prisoner positions and display errors in certain scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the mailroom warehouse where being over the time limit would forcibly move the player to the right side of the mailroom, and clicking on the cabinet behind the workbench at an angle would teleport back to the warehouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue preventing exit from the hospital door when entering the operating room at night.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the disappearance of time limits in hospital scenes after saving and quitting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where players could get stuck when lying on the bed and selecting \"Check under the bed\" or \"Tidy up the bed”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Franklin and Ray would appear on the first floor when brawling with Diego on the second night.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue allowing computer usage despite having no remaining computer time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In our previous announcement, we shared about an upcoming Difficulty Selection Mode feature. While this is still very much on our agenda, we decided to implement the manual save/load feature first as we believe it would offer more flexibility and control to your current playthroughs. Rest assured that we're in the midst of testing and fine tuning, and will keep you updated on our progress. Thank you for your understanding and patience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We're grateful for your feedback and suggestions as they are key in refining Back to the Dawn at every step ahead. While we may not be able to implement all of them, we are committed to striking a balance between your expectations and the core essence of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you’re enjoying the new updates and feel that we’ve addressed your concerns, we’d appreciate it if you could consider to update your review, especially if was previously negative. Your positive feedback not only encourages us but also helps in continuously improving Back to the Dawn!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you once again for your unwavering support. Please continue to stay tuned for more updates, and in the meantime, happy strategizing (and prison breaking)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 28,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Added an option to skip puzzles after multiple failed attempts in the mailroom and electrical room puzzles.",
+     "Added new tutorials for attribute enhancement, prompts for gang orders, and tips related to donation bags.",
+     "Adjusted the difficulty of dice rolls in the TV station scenes."
+    ]
+   },
+   "headline": "Adjusted the difficulty of dice rolls in the TV station scenes",
+   "keyChanges": [
+    "Optimized the illustrations for the glider and signal tower after a successful escape",
+    "Added ending text for the graveyard ending",
+    "Improved performance issues with animations during the rainy night scene and for some prisoners"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5302486387998008330"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-09T12:42:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.383Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.946Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@major-2023-11-04",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Minor Update: Bug Fixes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-04T05:52:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just a quick touch-base following yesterday's update. Based on your feedback, we've made a couple more bug fixes to the game, ensuring that every prison corridor you tread is as immersive and bug-free as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a bug where players could not re-enter the game after saving in the pipe area, following a switch selection on the rooftop construction site.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where certain items such as work shoes affected Stamina recovery during rest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We want to extend our gratitude to you for sharing your experiences and feedback with us, it has been super helpful in helping us make the game better for everyone.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the meantime, keep calm, and break free!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug where certain items such as work shoes affected Stamina recovery during rest",
+   "keyChanges": [
+    "In the meantime, keep calm, and break free!",
+    "Back to the Dawn Twitter",
+    "Back to the Dawn Discord"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5288974951212700629"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-04T05:52:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.381Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.944Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@major-2023-11-03",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "We've Rolled Out A New Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-03T16:17:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope your time in Back to the Dawn has been filled with intrigue, cunning strategies, and a complex web of alliances and rivalries. As you continue to adapt, survive, and craft your master break out plan, we are thrilled to share that we have rolled out an update to address some bugs and optimize your prison-break experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Without further ado, let's dive right in!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Feature Optimizations",
+     "items": [
+      {
+       "text": "Added 9 more Memory Recall points that's related to the storyline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "On the afternoon of Day 8, when encountering the Crunchy the Crocodile, you can now get past him by giving away half of your money if you have more than $50.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where crafting or repairing items would consume materials from both your backpack and storage. Now, materials from your backpack will be prioritized first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevents players from requesting a hospital visit from the kitchen guards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where you might bump into an inmate trying to use the same shower stall, preventing you from continuing your shower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the tar mini-game when working on the rooftop, where if a player's skill level is too high, they would not be able to complete the task.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue during one of Chameleon's quest: If the character's contraband level was too high, players would not be able to converse with Barbara, and choosing to cancel the deal will highlight the contraband level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several translation errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We genuinely appreciate the time you've taken to share your experiences and feedback with us, as is crucial in helping us refine Back to the Dawn every step of the way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you are enjoying your time (no pun intended!) with the game, we would really appreciate if you could leave us a review on Steam. Your positive feedback is a tremendous encouragement and motivates us to continually improve. Thank you for your support!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "In the meantime, stay sharp, keep those alliances tight, and may your prison break adventure be every bit as electrifying as you've imagined!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 12,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added 9 more Memory Recall points that's related to the storyline",
+   "keyChanges": [
+    "On the afternoon of Day 8, when encountering the Crunchy the Crocodile, you can now get past him by giving away half of your money if you…",
+    "Fixed an issue that prevents players from requesting a hospital visit from the kitchen guards",
+    "Back to the Dawn Twitter"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5288974951210637731"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-03T16:17:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.380Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.943Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@1.3",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 1.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-20T10:06:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quick update here - We've rolled out an update for our demo version! In this latest version, we have fixed the following:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the bug that caused the infirmary door to be stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Disabled the combat assistant to refine gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rectified the glitch causing endless random mouse clicking",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Should you encounter any bugs or anything that seems like a bug during your gameplay, please feel free to head over to our Steam Community Page or our Discord server. Your input is highly valued and will contribute to further enhancements of our game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you all for your continuous support, and we're excited to continue this thrilling journey with you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Fixed the bug that caused the infirmary door to be stuck",
+   "keyChanges": [
+    "Disabled the combat assistant to refine gameplay",
+    "Back to the Dawn Twitter",
+    "Back to the Dawn Discord"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5896948309857168898"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-20T10:06:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.378Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.934Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@post-2023-06-19",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Infirmary Bug: A Simple Workaround!",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-06-19T11:18:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Attention Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the current demo version, some players may have noticed an issue where Thomas is unable to exit the infirmary after receiving an injection. This glitch is triggered when attempting to leave through the right-hand side door of the infirmary.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We apologize for any inconvenience this may cause in your gameplay experience. As a temporary workaround, we recommend players to use the left exit from the infirmary until we rectify the bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're currently working to address this issue, and appreciate your understanding and patience in the meantime! Thank you all!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Back to the Dawn Twitter",
+   "keyChanges": [
+    "Back to the Dawn Discord"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/5896948309853706290"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-19T11:18:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.377Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.932Z"
+  },
+  {
+   "id": "back-to-the-dawn-200544@1",
+   "gameId": "back-to-the-dawn-200544",
+   "displayName": "Update 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-04-17T15:00:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings Inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Over the past few months, we have received a ton of fantastic feedback and suggestions from our community. Today, we would like to share some of the development progress and updates we have made with Back to the Dawn!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sizzling New Kitchen Minigames!",
+     "items": [
+      {
+       "text": "Experience a variety of minigames in the kitchen! Image credits: FlaglerLive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We have heard your desire for more minigames and activities during the day, and we've got you covered! We are introducing brand new kitchen activities! Like the laundry room, the kitchen will be an additional work option for you to experience prison jobs during the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There are a wide variety of minigames in the kitchen to experience, such as washing dishes, peeling potatoes and pickling cucumbers that can be played via dice rolls! If you have enough strength stats, you can even try your hand at transporting ingredients.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Prepare meals for your fellow inmates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In addition, we are currently developing cooking mini games for the kitchen, where you can cook over a dozen types of food! Our goal is to capture the feeling of excitement as you prepare various dishes during a prison mealtime to feed your fellow inmates. To achieve this, we are currently designing various types of mini-games from the ground up to let you immerse yourselves into roleplaying as a prison cook!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "However, if you thought you would get a free meal from working in the kitchen, think again! Prisoners must be careful not to get caught stealing or cheating by the watchful chef, or face the consequences. If you are willing to take the risk, there are secret opportunities for you to sneak into the kitchen cellar to steal food, or who knows, you might even discover a new escape path in the kitchen.🤫",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Achievements Galore!",
+     "items": [
+      {
+       "text": "Achievements unlocked!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have heard your feedback and we're excited to share that we are currently working to include achievements in the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As achievement hunters ourselves, we understand how much replayability achievements can add to a game. And with multiple endings in Back to the Dawn, we want to add loads of fun easter eggs for you to discover through our achievements!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have any creative ideas for achievements, feel free to share them in the comments below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoyed this sneak peek into the development progress of Back to the Dawn! We can't wait to share more about the game in the coming months. Get ready to plot your escape out of prison and navigate your way to freedom!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And if you haven't already, add Back to the Dawn to your Steam wishlist to be the first to know when the game is released!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back to the Dawn Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back to the Dawn Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Facebook",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spiral Up Games Youtube",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Experience a variety of minigames in the kitchen! Image credits: FlaglerLive",
+   "keyChanges": [
+    "Prepare meals for your fellow inmates!",
+    "If you have any creative ideas for achievements, feel free to share them in the comments below!",
+    "Back to the Dawn Twitter"
+   ],
+   "sourceIds": [
+    "steam-1735700"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1735700/view/6539831519500375563"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-04-17T15:00:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-1735700",
+      "checkedAt": "2026-12-03T12:33:26.376Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:14.928Z"
+  }
+ ],
+ "issues": []
+}

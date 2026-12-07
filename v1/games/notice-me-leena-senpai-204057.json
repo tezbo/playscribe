@@ -1,0 +1,871 @@
+{
+ "game": {
+  "id": "notice-me-leena-senpai-204057",
+  "igdbId": 204057,
+  "name": "Notice Me, Leena-Senpai!",
+  "cover": {
+   "imageId": "co9pdd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9pdd.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6bod",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6bod.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "notice-me-leena-senpai-204057@1.0.3.2",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Patch 1.0.3.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-11T00:03:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone, Tosh here! Today I'm pushing out a very small patch that fixes the Tosh's Notes item, as it currently removes all disabled types of towers. It should only remove the red marks. Elixir of Death is specifically for removing ghost types. I've also reduced the price of Elixirs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The games soundtrack has been updated with the 6 final tracks of the game, three of which were intended for trailers. This includes the track for the main trailer seen on the store page, which is also used for Leena Mode. This increases the track count to its final number of 50 tracks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Fixed Tosh's Notes affect all disabled tower types",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the price of Elixir of Death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted some lair dialogue data",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added 6 tracks to the games OST",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added 6 tracks to the games OST",
+   "keyChanges": [
+    "Adjusted some lair dialogue data",
+    "Fixed Tosh's Notes affect all disabled tower types",
+    "Adjusted the price of Elixir of Death"
+   ],
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/1785774543474319"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-11T00:03:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.430Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-11T00:03:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.430Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-11T00:03:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.430Z"
+  },
+  {
+   "id": "notice-me-leena-senpai-204057@1.0.1.8",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Patch 1.0.1.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-25T23:45:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "One of Leena's final patches before Release, this one is for balancing the latter half of the game, the end game content, as well as fixing a few bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Fixed a critical bug with certain bosses crashing the game in worlds 7 through 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted and balanced the waves of world 2, 4, and worlds 7 through 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the starting gold of several maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the grid size and expansions of worlds 7 through 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted some dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug in the item shop displaying incorrect item data if at least one item is in the inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added more bosses to some maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the unique monster Exhausteeds explosion damage and explosion start time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the price of all items in the item shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the health gain of barriers and grinders per upgrade level by 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the prices of the following towers: Leena, Icicle, Missile, Portals, Flamethrower, Pellet, Freeze Mine, Vortex and Push",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 8,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added more bosses to some maps",
+   "keyChanges": [
+    "Adjusted and balanced the waves of world 2, 4, and worlds 7 through 10",
+    "Adjusted the starting gold of several maps",
+    "Adjusted the grid size and expansions of worlds 7 through 10"
+   ],
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/1783872412125289"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-25T23:45:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.428Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-25T23:45:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.428Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-25T23:45:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.428Z"
+  },
+  {
+   "id": "notice-me-leena-senpai-204057@1.0.1.2",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Patch 1.0.1.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-20T05:42:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I just pushed out a small update to fix a reported issue with portals crashing the game. Portals should now be working properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Should you have any issues, please report the bugs in the steam community forum or the yanako rpg's discord server in the #leena-senpai channel. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "I just pushed out a small update to fix a reported issue with portals crashing the game. Portals…",
+   "keyChanges": [
+    "Should you have any issues, please report the bugs in the steam community forum or the yanako rpg's discord server in the #leena-senpai…"
+   ],
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/1783872411937231"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-20T05:42:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.427Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-20T05:42:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.427Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-20T05:42:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.427Z"
+  },
+  {
+   "id": "notice-me-leena-senpai-204057@major-2024-11-19",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Leena's final major update is here! Release date announced!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-11-19T18:24:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone it's been a while! First I'd like to apologize for the small delay. In our previous announcement we had given a few dates to aim for, as well as a tentative roadmap of how the last few updates would work out. In the end, I decided to combine all of the updates into one single final update, which would give me time to make sure everything worked well together and I didn't overlook any bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So a little about this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Originally, I had planned to add 2 post-campaign maps, and the campaign itself would be 9 worlds, as stated in the Early Access description. However, I decided to scrap the post-campaign idea, and bring one of the maps into the main campaign. This means, there are now 10 worlds in the campaign, but there is no post-campaign. This brings the campaign levels to an even 30 levels, with the first world having four levels, and the final world having only two. The rest have three levels each.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One of the final towers I had planned was also scrapped, as it would take a considerable amount of extra work to add it alone. This means, the total tower count in the game is set at 28 towers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alright, so let's jump into the details, as this update is fairly large like the others!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Towers",
+     "items": [
+      {
+       "text": "The first bit of news is that this update brings the final two towers in the game. I wasn't sure if one of them would be finished in time due to its complexity, but I managed to do it! The two new towers are the vortex tower and the push tower. Vortex allows the creation of mini-loops in a lane, up to three loops per enemy, while the push tower pushes enemies back a set distance at a set interval. These have also been added to the tower shop for purchase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Game Statistics",
+     "items": [
+      {
+       "text": "Next up, we have the new game statistics menu. In the previous major update, these stats were added and depending on what the player does, the stats accumulate. Nothing was done with these stats at the time, but they did exist. In this update, we finally show them to the player and use them for new steam achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Which brings us to...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Steam Achievements",
+     "items": [
+      {
+       "text": "Previously, only 11 achievements existed in the game. This update brings with it a total of 35 new achievements, which means the total has increased to 46! More may be added in the days leading up to release so stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Two Complete Worlds",
+     "items": [
+      {
+       "text": "The first level of the Lair was added in the previous major update. This update completes the lair, and adds a new world called the Forgotten Dungeon. This is the final world in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Pause Menu",
+     "items": [
+      {
+       "text": "The new and improved pause menu brings with it many QoL additions that testers asked for in feedback. This includes the ability to exit the map during a wave, as well as adjusting volume settings and changing the Fullscreen status.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Visual Novel Enhancements",
+     "items": [
+      {
+       "text": "Dialogue scenes now have some voiced audio! A total of 250 audio clips have been painfully processed and added to the game to enhance scenes with Japanese audio for the characters! Be aware these are not full sentences, but rather just clips of certain words per character. This is to enhance scenes more than just the words can provide.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Bosses",
+     "items": [
+      {
+       "text": "A few new bosses were added to the final build. You'll have to play to find out who/what they are though!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Two New Items",
+     "items": [
+      {
+       "text": "Two new items have been added to the game! These are specifically for removing disabled spots on maps. They're very useful, but very costly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Other details to be aware of",
+     "items": [
+      {
+       "text": "Items are now enabled on campaign maps, starting with world seven.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the difficulty of survival modes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Clearing a world now grants a bonus of 100 gems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam achievements are checked only if a map is cleared. Survival modes are an exception, as these: are checked on clear or failure.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New drop Mystery Bag, which has a chance to drop gold, gems or trading cards. May drop more than: one item at once.: Now this brings us to our final bit of news!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Leena Release Date",
+     "items": [
+      {
+       "text": "I've decided Leena is ready to be released! And the date for this will be November 29th, 2024! I hope everyone will enjoy playing the game! Expect a few final minor patches to fix any bugs between now and release.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And that's it for this update! Stay tuned for an announcement the day of release! And thanks for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 0,
+    "balance": 1,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "A few new bosses were added to the final build. You'll have to play to find out who/what they are…",
+   "keyChanges": [
+    "Two new items have been added to the game! These are specifically for removing disabled spots on maps. They're very useful, but very costly!",
+    "New drop Mystery Bag, which has a chance to drop gold, gems or trading cards. May drop more than: one item at once.: Now this brings us to…",
+    "Increased the difficulty of survival modes"
+   ],
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/1783238125382282"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-19T18:24:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.423Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-19T18:24:46.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.424Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-19T18:24:46.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.424Z"
+  },
+  {
+   "id": "notice-me-leena-senpai-204057@0.2.5.0",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Patch 0.2.5.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-05T15:24:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The first patch since the second major update, this update fixes a few issues:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where watching a scene and retrying or exiting the map would entirely skip the scene when entering the level once again. Normally you should be able to re-watch the initial scenes until the level is cleared.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bonus related bug involving set difficulties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Created a build that is fully optimized. An engine bug was preventing this optimization earlier, but I have found a work around to do so now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scenes can now be instantly skipped, rather than having to wait for the fade out of the scene before transitioning. In controller mode this can be done as soon as the scene starts to load, but in mouse mode, you'll have to wait until the scene fully populates.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bonus related bug involving set difficulties",
+   "keyChanges": [
+    "Fixed a bug where watching a scene and retrying or exiting the map would entirely skip the scene when entering the level once again…",
+    "The first patch since the second major update, this update fixes a few issues",
+    "Created a build that is fully optimized. An engine bug was preventing this optimization earlier, but I have found a work around to do so now"
+   ],
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/5963413728350052994"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-05T15:24:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.421Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-05T15:24:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.421Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-05T15:24:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.421Z"
+  },
+  {
+   "id": "notice-me-leena-senpai-204057@hotfix-2024-01-19",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Another small hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-19T09:54:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Reduced the range of bio archers from 96 to 30. This is to prevent most edge cases of soft locks due to out-healing the enemies damage while out of range in survival mode. The range may be further reduced before World 8 is released, and applied to all bio monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug where special monsters were not affected by portals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where special monsters were not affected by super mines nor freeze mines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug where special monsters were not affected by portals",
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/5510784213101047015"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-19T09:54:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.420Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-19T09:54:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.420Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-01-19T09:54:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.420Z"
+  },
+  {
+   "id": "notice-me-leena-senpai-204057@hotfix-2024-01-17",
+   "gameId": "notice-me-leena-senpai-204057",
+   "displayName": "Hotfix for survival mode",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-01-17T04:38:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I just released a hotfix for a bug found in survival mode. Please download the latest version to ensure the best playing experience. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "I just released a hotfix for a bug found in survival mode. Please download the latest version to…",
+   "sourceIds": [
+    "steam-1988530"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1988530/view/5510784213092953909"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-17T04:38:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.419Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-01-17T04:38:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1988530",
+      "checkedAt": "2026-12-02T16:24:54.419Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-01-17T04:38:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.419Z"
+  }
+ ],
+ "issues": []
+}

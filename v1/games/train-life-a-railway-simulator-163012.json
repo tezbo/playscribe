@@ -1,0 +1,2635 @@
+{
+ "game": {
+  "id": "train-life-a-railway-simulator-163012",
+  "igdbId": 163012,
+  "name": "Train Life: A Railway Simulator",
+  "cover": {
+   "imageId": "co3ivo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3ivo.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar11f6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar11f6.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "train-life-a-railway-simulator-163012@24",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 24",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-12-02T09:11:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings Engineers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s been a long time since our last patch and with multiple delays, blood, sweat and tears that have been shed, we’re finally proud to announce the second patch for Train Life! As you can probably already tell, this is going to be a doozy of a patch note. Everything from Tracks and Railways to the HUD, gameplay and scenarios have been tweaked and fixes have been made. I know you all want to get into it, so without further ado, let’s dive right in!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tracks & Railways",
+     "items": [
+      {
+       "text": "Tweaked some issues with the placement of electric lines – there were some players reporting electrical lines missing, now you’ll be able to make a zappy connection with your ET’s!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tweaked some issues with lack of camera collision with stations elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "HUD",
+     "items": [
+      {
+       "text": "Updated Block Occupancy icon under the mini map to display the state of not only the next (closest to the Player) blocking signal, but also the state of the following one (second closest one)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated GPS Destination Switcher above the mini map to display the remaining distance to the next route target when in Custom Route mode. This has been requested by the community many times, so hopefully you guys enjoy it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Replaced the old Next Speed Limit icon on speedometer with the new, dedicated widget placed next to the Brake and Throttle indicators under the speedometer - now players will be able to see how far they are from the next Speed Limit sign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with mini map auto-resize function not working. Now the mini-map will zoom out and in when moving forward or not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with vanishing \"Reverse Train Direction\" option from Radial Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem that caused displaying Navigation Mode Change icon as debug output",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with incorrect distance shown in Cargo minigame",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with finished contracts summary screen displayed improperly after using contract details screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tablet",
+     "items": [
+      {
+       "text": "Introduced new Info tab, that aggregates the Codex and restored Production Tree tabs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added to the World Map an option to clear current GPS route with single click",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed codex formatting, added more images",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with incorrect cities counter displayed in Dashboard tab",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with inability of scrolling lists content while using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problem with inability to zoom the World Map under some circumstances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with CODEX pages flickering under some circumstances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Incline/Decline Multiplier has been adjusted. Inclines and declines should have much more impact on driving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated visualization of passengers waiting on station to a new one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Locomotive and wagon doors now open on the correct side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved automatic GPS mode behavior for Cargo gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a problem with loading incorrect saved data for passengers and postage contracts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with inconsistent show behavior in Alpine areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem that prevents saving changes done in Vibration settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Due to copyrights issues the Radio has been disabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Scenarios",
+     "items": [
+      {
+       "text": "Hannover – Munich scenario estimated time increased – Maybe I will be able to personally complete the scenario times finally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hague Pumpjack scenario estimated time increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brussels-Amsterdam starting location changed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Requesting station access at the beginning of the Company Management Tutorial is now an objective",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with the last VO not being synchronized with subtitles when playing Train Control Basics tutorial as scenario",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with the confirm task objective completes prematurely in the Company Management tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with not being able to fulfill a passengers/postage boarding objective",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with Early Bird achievement does not unlock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with tracks separated in Scenario being also separated after returning to Career",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with new contracts generation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with GPS mode switched prematurely in passenger scenarios if the player misses the correct track.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with GPS ceased to function after requesting access to Brussels Warehouse in Brussels-Amsterdam scenario",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed upcoming blocking signal visibility state to reflect correctly game settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem that caused train unexpectedly derail after closing the window with Orient Express input controls information",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with steam particles being overactive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with Vienna and Strasbourg being displayed in dashboard without installed DLC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with missing input prompts on the initial screen for Orient Express scenarios if input was adjusted in the previous live version",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Sound",
+     "items": [
+      {
+       "text": "Tweaks in engine sounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Language",
+     "items": [
+      {
+       "text": "Added missing translations for all languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed multiple translation bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "On behalf of Simteract and Nacon, we thank the entire community for sticking with us through thick and thin, and we hope Train Life will be a game you all will enjoy for years to come! Oh, and sorry for the delay on this one, as you can tell it was HUGE, but hopefully the wait was worth it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Until next time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simteract Community Manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 26,
+    "balance": 0,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "Added to the World Map an option to clear current GPS route with single click",
+   "keyChanges": [
+    "Improved automatic GPS mode behavior for Cargo gameplay",
+    "Fixed a problem with incorrect distance shown in Cargo minigame",
+    "Fixed a problem with inability of scrolling lists content while using a controller"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4979322040019749248"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-02T09:11:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.792Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-12-02T09:11:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.793Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-12-02T09:11:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.793Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@1.10",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 1.10",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-10-12T15:25:23.000Z",
+   "notes": [
+    {
+     "title": "Hello Engineers!",
+     "items": [
+      {
+       "text": "Welcome to patch 1.10! Your friendly neighborhood community manager Mike is here 😊",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re pleased to announce that you’ll be able to experience the new HUD we teased over the last couple of months as well as some other gameplay and visual improvements to the game. With that out of the way, let's dive right in!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tracks & Railways",
+     "items": [
+      {
+       "text": "Tweaked some issues with the placement of electric lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with a blocked player movement at Service Center Innsbruck warehouse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with broken traffic lights at Main Brussels and near Paris Station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We fixed a problem with the sudden stop of the train when high speed is reached, between Zurich Factory and Zurich Main – this was reported by a few players highlighting that the train came to an immediate halt due to the environment not loading in on time. You should not have this issue any more in this section of the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with a sharp connection angle between rails in Berlin region – this should fix derailing on these sections of the tracks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixing a problem with missing part of the tracks near Munich Refinery",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with sudden stop of the train near Leipzig Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "HUD",
+     "items": [
+      {
+       "text": "Now we can sort Cities table using controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed bug where inverting camera axis was affecting map controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug that was deleting GPS route after switching navigation mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "HUD Overhaul – this has been a long-awaited feature since the launch of Train Life, and we are pleased to announce that it is here! Let us know what you think of the new features!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed GPS Bugs – this should have fixed the issue with navigation points being removed after the player arrives to one, among other bugs as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now Train cannot be reversed, and cabin cannot be changed during boarding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Scenarios",
+     "items": [
+      {
+       "text": "Fixed a problem with missing a track section near Antwerp pumpjack during Brussels-Amsterdam scenario",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with a redundant blockade near Strasbourg Main during scenario Paris-Vienna",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Better Orient Express steam release particles – when doing the OE scenario, you should now see that smoke is coming from the chimney.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Level Art & Design",
+     "items": [
+      {
+       "text": "Fixed a problem with snow under the roof at Munich Station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with buildings on the tracks at Strasbourg Station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cleaning track zone from branches, grass, and ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple minor art fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Language",
+     "items": [
+      {
+       "text": "Fixed Translation bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We will continue to keep you guys updated with the games upcoming hotfixes and patches on a weekly basis as we have been doing since the release of Train Life. Thank you all for sticking with us throughout this time and until next time, engineers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Signing out,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simteract Community Manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Fixed a problem with a blocked player movement at Service Center Innsbruck warehouse",
+   "keyChanges": [
+    "Fixed a problem with broken traffic lights at Main Brussels and near Paris Station",
+    "Fixed a problem with sudden stop of the train near Leipzig Main",
+    "Fixed bug where inverting camera axis was affecting map controls"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4867853509331395350"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-12T15:25:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.791Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-10-12T15:25:23.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.791Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-10-12T15:25:23.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.791Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@1.03",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 1.03",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-22T10:40:49.000Z",
+   "notes": [
+    {
+     "title": "Hello everyone!",
+     "items": [
+      {
+       "text": "Welcome to Hotfix 1.03 for PC. We’re also releasing the Orient Express content for all PC players that took part in the Early Access for Train Life.In the meantime, we have some fixes for today's patch to get through, so without further ado, let's dive right in!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tracks & Railways",
+     "items": [
+      {
+       "text": "Tweaked some issues with the placement of electric lines. Now you will not get shocked by the electrical lines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cleaning track zone from branches, grass, ground. To do this, we developed a lawn mower as well as a hedge cutter in UE4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with a broken traffic light near the Bremen Smeltery. No more traffic jams at the intersection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tablet",
+     "items": [
+      {
+       "text": "Added additional highlights to active buttons. It should be easier to tell the difference regarding which selection you are making.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a problem with saving force feedback option",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated translations. If you find any more translation errors, we encourage you to let us know!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem with the Back button on a few screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with input configuration from older versions. This was reported by the community from people coming from the EA version to the 1.0 version of Train Life regarding the new navigation buttons, that well, were not working, that great to say the least. But now, everything should be fine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with not updating immediately tooltips for GPS Mode Toggle after input rebinding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added keyboard and gamepad controls for Show Hide HUD action.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed employee list to better show its content",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with Cancel button in scenario start panel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Improvement of train inertia.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a wrong top speed of locomotives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"Renowned Tourist\" achievement. Players might have to revisit the stations once again to get the achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with the number of passengers during boarding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Scenarios",
+     "items": [
+      {
+       "text": "Fixed GPS route in some scenarios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Level Art & Design",
+     "items": [
+      {
+       "text": "The switch near the Munich Factory has had its logic reversed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Part of the wood floating in the air near Hague Pumpjack is not floating anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Stability & Performance",
+     "items": [
+      {
+       "text": "Fixed a rare crash during a boarding passenger in the scenario \"Paris – Strasbourg\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That about wraps it up folks! We hope you are enjoying the fixes that we are implementing throughout this time, and we hope the players enjoy the Orient Express content we added for all Early Access players!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Until next time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Simteract Community Manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 16,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed a problem with saving force feedback option",
+   "keyChanges": [
+    "Fixed employee list to better show its content",
+    "Fixed a wrong top speed of locomotives",
+    "Fixed a bug with the number of passengers during boarding"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4589754330731653479"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-22T10:40:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.789Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-22T10:40:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.789Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-22T10:40:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.789Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@1.02",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 1.02",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-12T16:00:01.000Z",
+   "notes": [
+    {
+     "title": "Hello Drivers!",
+     "items": [
+      {
+       "text": "We’re coming back with another back-to-back patch for Hotfix 1.02! Joey is sick, so, I Mike, the all mighty community manager will be taking the reins of writing these patch notes this time around. Let’s all wish Joey to get well soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keeping in-line with our communication strategy with the community, we want to keep hot fixing the game on a weekly basis and improve the rocky launch of Train Life. With that out of the way, lets get into it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sounds",
+     "items": [
+      {
+       "text": "Added a sound alarm for an occupied track. Another quality-of-life feature that we believe will further help the community with making sure they are dodging trains the correct way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Settings",
+     "items": [
+      {
+       "text": "Added an option to disable force feedback vibrations in control settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Tracks & Railways",
+     "items": [
+      {
+       "text": "Fixed a problem with a broken traffic light near the Bern Food Plant",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked some issues with the placement of electric a pole.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "HUD",
+     "items": [
+      {
+       "text": "Fixed a problem with player input of track action and switching navigation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the blocking signal notification from notification panel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tablet",
+     "items": [
+      {
+       "text": "Locomotives in Service Center now are sorted by unlock level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated company logos, now they have bigger resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more sound effects in UI elements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added confirmation pop up when escaping to main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the track interaction controls prompt for inputs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed non-existent cities from the start cities list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Adjusted the default keybindings of the Navigation Mode selector",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a long-standing bug regarding electricity costs in electric locomotives, restoring a cost to using electric locomotives for the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare crash during game load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug in Early Bird achievement. The player might have to complete any scenario again to unlock the achievment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the passenger wagon capacity perk which sometimes doesn't work after game load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with not saved properly camera and zoom inversion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with removing player's GPS route after adding a task for a hired driver",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with two actions with the same bind input",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare bug with ghost contracts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with disappearing station the Zurich Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a snow appearance in some part of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated an electricity cost calculation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed visibility of UI elements during second cinematic after skipping fifth tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with delivery goods after loading save game on service center",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Scenarios",
+     "items": [
+      {
+       "text": "Fixed some text in Postage Scenario descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Switching GPS Map Mode is scenarios in disabled - the game change GPS Map Mode automatically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Language",
+     "items": [
+      {
+       "text": "Updated translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Updated a game version number to 1.02",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DEVELOPER NOTE: If any players encounter with not working navigation mode buttons such as ( , and . ) the players should remove input.ini file from C:\\Users\\AppData\\Local\\TrainLife\\Saved\\Config\\WindowsNoEditor and it should solve the issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We really appreciate all the effort you guys are putting into making Train Life a game you will be playing for years to come. Thanks once again from the Dev Team and next week, we will have some more news updates to share with you all.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Best,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simteract Community manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 16,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "Added an option to disable force feedback vibrations in control settings",
+   "keyChanges": [
+    "Added a sound alarm for an occupied track. Another quality-of-life feature that we believe will further help the community with making sure…",
+    "Fixed a problem with a broken traffic light near the Bern Food Plant",
+    "Fixed a problem with player input of track action and switching navigation"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4606641560263409094"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-12T16:00:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.787Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-12T16:00:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.788Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-12T16:00:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.788Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@1.01",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 1.01",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2022-09-02T11:57:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "It's been a hectic start as we're sure you all can agree, however, we're happy to bring you the first post-launch hotfix 1.01! Without further adeu, let's dive right in!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changes & Fixes",
+     "items": [
+      {
+       "text": "HUD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with scenario saves always being first on the ‘load save’ list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with problematic GPS routes via non-existing rails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the level up screen not appearing in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tablet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Production Tree image missing from the Codex",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player’s company logo being low resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple problems in tutorials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues with employee routes and map filters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the locomotive customization camera in some locomotives from blocking the view",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the ‘Passenger Wagon Capacity’ perk resetting after reloading the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue preventing an objective in Scenario 7 from being completed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Level Art & Design",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some problems with asset clipping in the locomotive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some problems with disconnected and missing electric overhead lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stability & Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed career and save game limit resulting in massive save bloat – This will automatically cull (delete) save games past a limit of 20 per career, choosing the oldest first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some situations that resulted in lag when saving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a fatal error crash when attempting to load save data",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Miscellaneous",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Update the game version to 1.0, removing the “beta” watermark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the game version watermark from the gameplay screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That about wraps it up for this hotfix! There will be more to come, and just a reminder in case you missed the last developer blog, we will keep you guys updated regarding the transparency we want to keep with the community with weekly updates on addressing your issues and sharing some of the things we're working on so there are no surprises. Make sure to join the official Train Life Discord and follow Train Life on Twitter!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Until next time!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Simteract Community Manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 28,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a problem with scenario saves always being first on the ‘load save’ list",
+   "keyChanges": [
+    "Fixed a bug with problematic GPS routes via non-existing rails",
+    "Fixed the level up screen not appearing in some cases",
+    "Fixed the Production Tree image missing from the Codex"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4621277624694292504"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-02T11:57:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.785Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-02T11:57:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.786Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-09-02T11:57:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.786Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@19",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 19",
+   "kind": "dayOne",
+   "kindBasis": "studio",
+   "announcedAt": "2022-08-25T08:25:59.000Z",
+   "notes": [
+    {
+     "title": "Patch #19 | FULL RELEASE + DAY 1 PATCH",
+     "items": [
+      {
+       "text": "Engineers! The time is nigh, Train Life 1.0 is here and it's time to talk about what you can expect today patch while playing the game. Before we get into that, I would like to welcome all new and returning players back to the game. As for those veterens who have stuck around for the entirety of Early Access, you guys are the real MVP's! Lets dive right in ladies and gentleman!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Added Codex tab to the Tablet - now you can learn about the game as your on the move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added possibility of reverse train anywhere - No more reversing at Service Stations!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new Map system and minimap - a long awaited feature, that will definitely make your life that much more easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added controller feedback support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added “Lucky Cargo Values” City Bonus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Scenarios",
+     "items": [
+      {
+       "text": "Added Towing Scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Shunting Scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added possibility to continue game in scenario after derailing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Sounds",
+     "items": [
+      {
+       "text": "Added voice lines in the tutorials - We considered adding Joey's voice, but he's from Wisconsin, so yeah...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New voice lines when contacting stations via the station communications panel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Miscellaneous",
+     "items": [
+      {
+       "text": "Added animation to come cabin cusomization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed some gameplay settings not being saved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with skipping tutorials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various smaller problems in tutorials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various smaller problems in scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Before we end here, I wanted to share a few words (it's actually a lot, but Joey is a little softy when it comes to these things) a word from our Lead Game Designer:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"It’s a tremendously exciting day for game developers to release their game, which is usually the culmination of many years of challenging work. For Simteract, and the incredible team we’ve had working on Train Life, it’s no different. Allow me to take just a moment of your time, and then we can get back to gaming!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First and foremost, I want to thank our community members who have been with us from the start, and the ones who are joining us on day one of our full release. While it’s easy to pinpoint the monetary support as a direct contribution to our artform, it would be remiss of me if I failed to mention your bug reports, criticism, and activity within our online communities. Early Access is a grueling, but crucial, phase of iteration, polish, and community involvement. I sincerely hope that we removed as many barriers as possible to aid the flow of information between you and us, the developers. Going forward as a studio, I can certainly promise the continued treatment of the community as an extension of the game’s development team. We look forward to the long-term fans and appeal that our games generate, as well as proving that, at our heart, Simteract aims for transparent and collaborative development with our community.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To our team, our lovely group of quirky and talented men and women, I have nothing but pride thinking of how much we’ve grown and learned. Our combined mental forces can conquer even the mightiest of hurdles, and I could not ask for a better set of people to work with on a daily basis. Stand up proudly and wear a well-deserved smile when you think of where this game is now and where it began. Game development is certainly not an easy industry, but even on the toughest days I can rely on my team to put a smile on my face and encourage me onwards. Keep being your best selves, being honest, objective, and fun. Keep being the best friends I’ve ever had, and let’s make some great games together!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lastly, but absolutely not least, our friends and business partners at Nacon deserve a big spotlight as our publisher. We’re all in this industry together, and putting all of the puzzle pieces together can, at times, be stressful and hectic. Like any good marriage, communication is key. Thank you, Nacon, for showing us a ton of care, consideration, and understanding when it came to Train Life. Working with you has been an immense pleasure for us, and we’re looking forward to the future of our relationship with you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From all of us to you players, thank you for everything! <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Joey Bougneit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Creative Lead & Lead Game Designer\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simteract Community Manager",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "HUD",
+     "items": [
+      {
+       "text": "Fixed access to radial menu during cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with subtitles in tutorial cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated tutorials and scenarios by changing the way that tasks are displayed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated radial menu icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tablet",
+     "items": [
+      {
+       "text": "Fixed \"new career\" panel navigation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated the position of tutorial widgets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the displayed price of locomotive parts not being affected by the career customization multiplier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the render opacity for the confirmation popup in the Escape Menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing button prompt in company management",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed a lack of rain particles in some places",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with refreshing the GPS when changing locomotive cabins",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with the state of lights after game load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated camera sensitivity settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lowered the default wagon XP value of all cargo goods by ~50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the default passenger/postage XP by 20%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lowered the default wagon cash value of all cargo goods by 25-33%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a few more variants of NPC locomotives you can encounter during events",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the starting number of wagons that start on production points at the start of a new game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the starting number of passengers and postage that start on main stations and warehouses at the start of a new game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the price of derailing and continuing from 10,000 to 50,000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the price of returning to the previous station from 5,000 to 10,000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Level Art & Design",
+     "items": [
+      {
+       "text": "Fixed asset popping on scenario’s start",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Stability & Performance",
+     "items": [
+      {
+       "text": "Improvements to path searching in the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improvement to the GPS system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with fps drops while scrolling the list of locomotives in the Service Center",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Miscellaneous"
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 17,
+    "balance": 7,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Added possibility of reverse train anywhere - No more reversing at Service Stations!",
+   "keyChanges": [
+    "Added controller feedback support",
+    "Added “Lucky Cargo Values” City Bonus",
+    "Added possibility to continue game in scenario after derailing"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4514316500001954403"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-08-25T08:25:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.783Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-08-25T08:25:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.784Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-08-25T08:25:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.784Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@18",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 18",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-07-15T08:29:02.000Z",
+   "notes": [
+    {
+     "title": "Patch #18 - Build 25036",
+     "items": [
+      {
+       "text": "Hello Engineers, your community manager Mike is here! Joey is still recovering from his vacation and is lazily sitting in his home-made hammock wondering, what I am going to write in these patch notes. It's been a while since we launched Update 3 and while it was a success, we noticed that the community encountered some pretty strange issues which, we can address right now. So with that out of the way, lets dive right in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changes & Fixes",
+     "items": [
+      {
+       "text": "Tracks & Railways",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problem with some missing, redundant, and clipping sign and signals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problem with the unfunctional bumper block at Szczecin Farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problem with tracks covered by snow under roof at the Zurich Main. Joey mentioned in the last patch notes that this was the winds problem. Well, I agree.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix problem with tracks covered by snow in Bern’s tunnel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problem with spawn frequency of a snow pile event. To be honest, too much snow doesn't sound so bad this summer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some problems with camera collision",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not counting postage missions as a city level up task for Liechtenstein",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not working switching train lights from older save versions. We know this was a huge pain in the butt for the community, and although we know it shouldn't of happened in the first place, we're glad we could alleviate the pain. It just took us a bit longer than your average pain medicine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the place of back wagon camera",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few issues with tutorial objectives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hate bugs, and need to rant about them?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We're here to listen, and fix them! It's a great way to get more immediate feedback, or just watch me get banned for posting memes in general.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 15,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed problem with some missing, redundant, and clipping sign and signals",
+   "keyChanges": [
+    "Fixed problem with the unfunctional bumper block at Szczecin Farm",
+    "Fix problem with tracks covered by snow in Bern’s tunnel",
+    "Fixed some problems with camera collision"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4937651144688191835"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-15T08:29:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.781Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-15T08:29:02.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.781Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-07-15T08:29:02.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.781Z"
+  },
+  {
+   "id": "train-life-a-railway-simulator-163012@17",
+   "gameId": "train-life-a-railway-simulator-163012",
+   "displayName": "Patch 17",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-06-23T07:45:24.000Z",
+   "notes": [
+    {
+     "title": "Patch #17 - Build 24310",
+     "items": [
+      {
+       "text": "Hey everyone, Joey here! It's been far too long since we had the pleasure of bringing you the latest batch of fixes. First and foremost, we're really sorry about the extended delay here. As we're nearing larger milestones internally with the project, we recently had some goals that required 'all hands on deck', so to speak. Unfortunately, however, this had the consequence of delaying our PC patch that we had planned to have out much sooner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the bright side, the scope of these internal milestones, which I sadly can't talk about just yet, resulted in many bug fixes as well as performance improvements. I can hint that they will lead to some really exciting bits of news in the near future though! As we start to shift from content development to polishing, a more stable and finished product will thankfully emerge from the other end. It's too soon to pour the whiskey just yet, but we can see the light at the end of the tunnel!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I won't drone on further here though, because we both know you just want those juicy notes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additions",
+     "items": [
+      {
+       "text": "Features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a rear-view camera that you can switch to in order to see from the back of your wagons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Changes & Fixes",
+     "items": [
+      {
+       "text": "Tracks & Railways",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with an absent track in Hamburg Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with 50km/h speed limit bypass tracks at Liechtenstein Grain Mill, Bern Main, and at Prague Warehouse – Not much of a bypass if you’re asked to drive slower than grandma going to buy lotto tickets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed problem with blocked tracks in Cologne area, Dresden Pumpjack, and at the entrance of Szczecin Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with a missing entrance marker in Dortmund Steel Mill",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with snow covering rails in tunnels – I mean, I could have found some excuse for this, like maybe the wind blew it in or something",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with “blocking signals” at entrance of the Brussels Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with 80km/h speed limits set in Luxembourg Main and Basel Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed many instances of missing, redundant, disconnected, and clipping signs and signals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with a dysfunctional bumper block at Calais Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with broken switches near the entrance of Dresden Main, Hamburg Main, and Cologne Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with the speed limit setup between Berlin Smeltery and Berlin Warehouse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some instances of missing entrances and track markers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "HUD/UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with notifications of Level Crossing being duplicated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the functionality of the coupling/decoupling icon in the locomotive's dashboard in scenario 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some improper terms in gamepad joystick terminology",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the headlight icon under the speedometer not reflecting the current state of lights after game load",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a missing part of the Pickup Planner Keyboard Input Legend",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed exiting Career Options taking the user to the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made some visual changes to the main menu loading bar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed showing XP and monetary rewards on scenario list screen which do not correspond with actual rewards received",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added missing control tooltips in main menu and escape menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the missing Pizza Square icon in Locomotive Customization section of the Service Center – Just remember, do NOT buy the cursed pineapple pizza; we are unlikely to ever be friends and I've heard rumours that the game crashes more often for those that like pineapple pizza",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed using SPACE as control action's input",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with stations only producing 1 contract per good type, now they will produce a maximum of 10 per good type – This can only be described as a major bug that I'm surprised wasn't noticed sooner, but we're really looking forward to how the community enjoys the intended contract gameplay!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue allowing players to enter service centers without applying the emergency brake first",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the player could enter the pickup/dropoff minigame without applying the emergency brake first",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with postage deliveries not counting for Liechtenstein’s level up – We told them that if they don't let players level up then they can't receive all the junk they ordered off of Amazon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with the money bonus from contracts being different than expected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a wrong time bonus multiplier with delivering an expired postage contract",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed receiving 2X rewards on completing a cargo 'Delivery' task – Wish it worked that way in real life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with an objective in Tutorial 1 asking you to switch cabin",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed showing the wrong distance to the pickup track on cargo contracts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed not gaining time and XP multipliers after completing passenger/postage deliveries",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some bugs and made minor changes in Tutorial 3 and 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an improper button prompt for increasing the throttle in objective 5 and 10 of the first tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed custom bankruptcy thresholds not being properly applied and saved on new careers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cargo contracts being labeled as “Delivery” completed in details screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with contracts finished on a save migrated from Update 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some objective text in the third tutorial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed fog light penalty in scenario 'Leipzig-Nuremberg (Logs)'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed improper completion time displayed after finishing Scenario 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"Contract finished\" objective in scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the estimated times of two scenarios – We know you like it fast, but nobody is THAT fast...not even me when they put the mulled wine on sale",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Level Art & Design",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various problems with some missing, disconnected, and clipping electrical lines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with redundant lampposts at Szczecin Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with missing passengers on the platforms of Hamburg Main",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sound",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem with the horn when the player opens the tablet – I'd still like to add a 1/10000 chance that when you honk the horn you hear a goose instead. We'll see what the future holds!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Language",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some missing translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stability & Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash while re-entering decoupling mode after delivering a contract",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare crash that occurred while leaving a Service Center",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a common crash that occurred when trying to switch to a different tab from the Station Panel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Miscellaneous",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with pickup and drop off tracks not appearing after loading save data created within the station",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved the visual transition into and out of snowy regions – Minecraft-esque biome transitions definitely shouldn't be present in our game, as much as I love Minecraft",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hate bugs, and need to rant about them?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We're here to listen, and fix them! It's a great way to get more immediate feedback, or just watch me get banned for posting memes in general.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 63,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Features",
+     "Added a rear-view camera that you can switch to in order to see from the back of your wagons"
+    ]
+   },
+   "headline": "Added a rear-view camera that you can switch to in order to see from the back of your wagons",
+   "keyChanges": [
+    "Fixed a problem with an absent track in Hamburg Main",
+    "Fixed a problem with a missing entrance marker in Dortmund Steel Mill",
+    "Fixed a problem with “blocking signals” at entrance of the Brussels Main"
+   ],
+   "sourceIds": [
+    "steam-1330660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1330660/view/4474904295728971413"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-23T07:45:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.779Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-23T07:45:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1330660",
+      "checkedAt": "2026-12-02T16:25:34.780Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-06-23T07:45:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:34.780Z"
+  }
+ ],
+ "issues": []
+}

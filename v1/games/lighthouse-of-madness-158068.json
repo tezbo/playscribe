@@ -1,0 +1,905 @@
+{
+ "game": {
+  "id": "lighthouse-of-madness-158068",
+  "igdbId": 158068,
+  "name": "Lighthouse of Madness",
+  "cover": {
+   "imageId": "co46m4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co46m4.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar213u",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar213u.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "lighthouse-of-madness-158068@1.06.041226",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Update 1.06.041226",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-05T13:05:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, lighthouse keepers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've just released a major update (version 1.06.041226), bringing features you've been asking for, along with fixes and improvements:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added key remapping for the game's main actions. You can access the remapping interface from the pause menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a setting in the options menu to choose how sprinting works: hold the button, or press it once to toggle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Optimized the game's videos, which now use the Bink encoder, making the game more accessible to a wider range of players and systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed several bugs, including one that allowed players to carry the Reichmann office key to the lighthouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This update was only possible thanks to you. If you find any more bugs, please keep letting us know.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0,
+    "topNew": [
+     "Added key remapping for the game's main actions. You can access the remapping interface from the pause menu.",
+     "Added a setting in the options menu to choose how sprinting works: hold the button, or press it once to toggle."
+    ]
+   },
+   "headline": "Optimized the game's videos, which now use the Bink encoder, making the game more accessible to a…",
+   "keyChanges": [
+    "Fixed several bugs, including one that allowed players to carry the Reichmann office key to the lighthouse",
+    "Added key remapping for the game's main actions. You can access the remapping interface from the pause menu",
+    "Added a setting in the options menu to choose how sprinting works: hold the button, or press it once to toggle"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/1851095567581598"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-05T13:05:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-05T14:25:26.460Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-05T13:05:57.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-05T14:25:26.461Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-05T13:05:57.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-05T14:25:26.461Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@1.04.031126",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Hotfix 1.04.031126",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-03T23:41:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, lighthouse keepers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve just released our hotfix (version 1.04.031126), with bug fixes and other improvements:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crashes related to puzzles in Act III (Shadow Room)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a soft lock involving videos in the lighthouse corridor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where items could disappear when picked up with a full inventory (mines)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visual bugs in the mine cart puzzles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a dedicated volume slider for dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved controller movement, which now feels smoother",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a collision bug at the top of the lighthouse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you to everyone who reported issues and helped us track them down! If you find any other bugs, please keep letting us know.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 5,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added a dedicated volume slider for dialogue",
+   "keyChanges": [
+    "Improved controller movement, which now feels smoother",
+    "Fixed crashes related to puzzles in Act III (Shadow Room)",
+    "Fixed a soft lock involving videos in the lighthouse corridor"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/1848557880477174"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T23:41:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.127Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-03T23:41:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.127Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-03T23:41:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.127Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@1.03.271026",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Hotfix 1.03.271026",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-28T00:05:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, lighthouse keepers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve just released our second hotfix (version 1.03.271026), with fixes for several bugs:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed various crashes in Act III",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed interaction with the cypher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Collision fixes in Act I",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item drop fixes in Act I",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orb logic fixes in Act III",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks to everyone who reported issues and helped us track them down! If you find any more bugs, please keep letting us know.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed various crashes in Act III",
+   "keyChanges": [
+    "Fixed interaction with the cypher",
+    "Collision fixes in Act I",
+    "Item drop fixes in Act I"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/1847920302229092"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-28T00:05:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.126Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-28T00:05:28.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.126Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-28T00:05:28.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.126Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@1.02.221026",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Hotfix 1.02.221026",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-23T03:33:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, lighthouse keepers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve just released our first hotfix (version 1.02.221026), which fixes several bugs:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lantern disappearing in the lighthouse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Issues with videos and cutscenes not playing correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Held items and completed tasks not being saved properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual bugs in Act III",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who reported issues and helped us track them down! If you run into any other bugs, please keep letting us know.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Lantern disappearing in the lighthouse",
+   "keyChanges": [
+    "Issues with videos and cutscenes not playing correctly",
+    "Held items and completed tasks not being saved properly",
+    "Visual bugs in Act III"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/1847286114034862"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-23T03:33:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.125Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-23T03:33:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.125Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-23T03:33:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.125Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@28.02.25",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "UPDATE 28.02.25",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-02-28T23:21:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, the new patch for Lighthouse of Madness Demo is live correcting some bugs!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some interaction bugs that were causing players to lose control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some bugs in the main menu with audio volume",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed intro synchronization with the sound: Enjoy your weekend and have a great one!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed some interaction bugs that were causing players to lose control",
+   "keyChanges": [
+    "Fixed intro synchronization with the sound: Enjoy your weekend and have a great one!",
+    "Fixed some bugs in the main menu with audio volume"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/1792751526056770"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-28T23:21:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.123Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-28T23:21:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.123Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-28T23:21:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.123Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@01.19.07.2024",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Patch 01.19.07.2024",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-20T01:42:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everybody!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we released Patch 01.19.07.2024 for the Lighthouse of Madness DEMO. In this Patch, after our tests at GAMESCOM LATAM, we corrected:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bugs found in interaction systems and character thought system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Correction of scenery and objectives in some puzzles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Correction of scenarios and texts to better fit the game's plot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Addition of new particles and models to improve the game's atmosphere: Thank you very much to everyone who was present at GAMESCOM LATAM and who could test our game hands-on!: Also a big thank you to everyone who downloaded and played our demo!: Flying Jack Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Bugs found in interaction systems and character thought system",
+   "keyChanges": [
+    "Correction of scenery and objectives in some puzzles",
+    "Correction of scenarios and texts to better fit the game's plot"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/5969041959970333665"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-20T01:42:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.122Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-20T01:42:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.122Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-20T01:42:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.122Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@0.1.03.06",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Patch 0.1.03.06",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-06-03T21:21:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everybody! Today we make the 0.1.03.06.24 demo correction patch available, here are some of the changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed interaction bug with the mansion phone;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted resolution bug in the options menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted brightness calibration button in the options menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed bug where items could disappear on a second play attempt;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New version of Intro;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimizations and code fixes: Thank you for your support and feedback!: Flying Jack Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 2,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "New version of Intro",
+   "keyChanges": [
+    "Fixed interaction bug with the mansion phone",
+    "Fixed bug where items could disappear on a second play attempt",
+    "Optimizations and code fixes: Thank you for your support and feedback!: Flying Jack Team"
+   ],
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/5742731639345888118"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-03T21:21:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.120Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-06-03T21:21:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.121Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-06-03T21:21:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.121Z"
+  },
+  {
+   "id": "lighthouse-of-madness-158068@0.1.01.11",
+   "gameId": "lighthouse-of-madness-158068",
+   "displayName": "Update 0.1.01.11",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-11-02T01:29:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The small update 0.1.01.11.2023 for the Demo version is now live with the following changes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed collision bug that made players fall from the map near the mansion well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed collision bug that made players fall from the map near the mansion well",
+   "sourceIds": [
+    "steam-1564060"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1564060/view/5288974951204743067"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-02T01:29:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.119Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-11-02T01:29:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1564060",
+      "checkedAt": "2026-12-02T16:24:40.120Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-11-02T01:29:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:40.120Z"
+  }
+ ],
+ "issues": []
+}

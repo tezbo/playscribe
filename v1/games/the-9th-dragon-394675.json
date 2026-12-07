@@ -1,0 +1,1088 @@
+{
+ "game": {
+  "id": "the-9th-dragon-394675",
+  "igdbId": 394675,
+  "name": "The 9th Dragon",
+  "cover": {
+   "imageId": "cobrca",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobrca.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5jj1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5jj1.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-9th-dragon-394675@3",
+   "gameId": "the-9th-dragon-394675",
+   "displayName": "Update 3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-29T14:13:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Attention, BlueShields!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've just updated our The 9th Dragon demo once more - based on your feedback. The third update brings some new features, a bunch of improvements and fixes, and some balancing changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "BUG FIXES",
+     "items": [
+      {
+       "text": "Fixed an issue where the ESC key was not working in the menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented certain tutorials from being closed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed objective texts appearing behind dialogues. Objectives now appear after the dialogue is closed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "GENERAL IMPROVEMENTS",
+     "items": [
+      {
+       "text": "Adjusted STATS text in several languages to prevent UI overflow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed \"Exit Game\" to \"Main Menu\" on the demo completion screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the time required to climb stairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced door transition time to 0.2 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Closed doors now consistently use the interaction button instead of directional inputs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the save game selection layout to reduce spacing between levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a missing collectible in Level 01.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "CONTROLS & UI",
+     "items": [
+      {
+       "text": "Finishers assigned to the middle mouse button can now be rebound.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Non-rebindable controls are now displayed at 50% opacity to distinguish them from customizable bindings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue preventing the E and F keys from being rebound due to duplicate key detection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player position, objectives and mission markers are now visible across all map depth layers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "MISSIONS, DIALOGUE & NAVIGATION",
+     "items": [
+      {
+       "text": "Reviewed and improved several dialogues across both demo levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dialogue text now appears faster, with natural pauses at punctuation marks for better pacing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Renamed \"Victor Liu\" to \"Cheung Kam-fai\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the first enemy encounter in the Level 01 garage. The enemy no longer detects the player immediately upon entering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reviewed all levels to prevent NPCs from standing too close to doors, avoiding overlapping interaction prompts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a checkpoint halfway through the final mission of Level 01 to reduce lost progress during this lengthy mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "COMBAT IMPROVEMENTS",
+     "items": [
+      {
+       "text": "Increased the Finisher activation window from 1 to 3 seconds, and extended it further in the latest update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reintroduced all Finishers, which had temporarily been disabled for debugging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a tutorial explaining how to kick grounded enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Simplified the Parry indicator by removing the duplicate warning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pistols now fire with every trigger press instead of being limited to one shot per second.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the delay between drawing a weapon and firing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed bullet hit detection from ray tracing to sphere tracing to reduce shots passing through characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved enemy attack variety, with enemies now using punches more frequently instead of relying primarily on kicks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted enemy attack behaviour to prevent immediate or overlapping attacks. Enemies must now complete their current animation before initiating another attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Updated enemy hit reactions",
+     "items": [
+      {
+       "text": "Punch: Flinch reaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kick: Stagger reaction (loss of balance)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added four new directional attacks",
+     "items": [
+      {
+       "text": "Light Up: Keyboard: W + Punch / Controller: Up + Punch - Reverse Punch",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Light Down: Keyboard: S + Punch / Controller: Down + Punch - Stomach Punch",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Heavy Up: Keyboard: W + Kick / Controller: Up + Kick",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Heavy Down: Keyboard: S + Kick / Controller: Down + Kick",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "These attacks deal increased Stamina damage and trigger stronger enemy reactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "KNOWN ISSUES / WORK IN PROGRESS",
+     "items": [
+      {
+       "text": "Blood effects still need to be added to some Finisher animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemy reaction animations for the new directional attacks still require further adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have played the demo and have not yet shared your feedback with us, please do so by following the link in the demo's main menu. The link leads to a questionnaire that won't eat up more than 5-10 minutes of your time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We truly appreciate your support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in the walled city!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "FrameOver & Headup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 18,
+    "fixed": 4,
+    "balance": 1,
+    "other": 16,
+    "ps5": 0,
+    "topNew": [
+     "Adjusted STATS text in several languages to prevent UI overflow.",
+     "Changed \"Exit Game\" to \"Main Menu\" on the demo completion screen.",
+     "Reduced the time required to climb stairs."
+    ]
+   },
+   "headline": "Reduced the time required to climb stairs",
+   "keyChanges": [
+    "Reduced door transition time to 0.2 seconds",
+    "Adjusted the save game selection layout to reduce spacing between levels",
+    "Added a missing collectible in Level 01"
+   ],
+   "sourceIds": [
+    "steam-4402330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4402330/view/1847920302234920"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T14:13:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-4402330",
+      "checkedAt": "2026-12-02T16:25:25.896Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T14:13:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4402330",
+      "checkedAt": "2026-12-02T16:25:25.896Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-29T14:13:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:25.896Z"
+  },
+  {
+   "id": "the-9th-dragon-394675@2",
+   "gameId": "the-9th-dragon-394675",
+   "displayName": "Update 2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-23T22:21:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Attention, BlueShields!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've just updated our The 9th Dragon demo once again - based on your feedback. The second updates brings some new features, a bunch of improvements and fixes, and some balancing changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "NEW FEATURES & IMPROVEMENTS",
+     "items": [
+      {
+       "text": "Added support for PS5 and Nintendo controllers in the demo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Added controller vibration for combat impacts, with an option to disable it in the settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a fully functional map accessible via the minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new enemy reactions and animations when hit by kicks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added smooth transitions between different depth levels on the map to make doors and staircases easier to follow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Reworked mouse controls",
+     "items": [
+      {
+       "text": "Left Mouse Button (Click): Punch",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Right Mouse Button (Click): Kick",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Right Mouse Button (Hold): Aim",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Left Mouse Button (while Aiming): Shoot/Throw",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Increased the amount of blood during combat",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved dialogues and progression to reduce unnecessary backtracking",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved the map and its overall functionality",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved map navigation, zoom functionality and overall responsiveness",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved combat VFX and added new animations for parrying and sprint attacks (punches and kicks)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved camera shake to feel faster and more impactful, including during finishers and weapon attacks",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Tutorials and dialogues can now be closed using the left mouse button",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Tutorials can now also be closed using additional buttons",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Reorganized the settings menu, placing audio settings above graphics settings to prevent accidental resolution changes",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Changed the default FPS cap to 60 FPS, with options for 30, 120 or unlimited FPS",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Updated maps in Levels 01, 02 and 03 with additional details for better orientation",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "New missions now appear after dialogues instead of during them",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Antihero choices now require holding the button to prevent accidental selections",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "BALANCING",
+     "items": [
+      {
+       "text": "Re-enabled hit stop effects during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted combat hitboxes, attack speeds and other combat parameters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the time the Finisher icon remains visible, shortening the window to perform a finisher",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Kicks now consume twice as much stamina as punches",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enemies no longer stand idle in front of the player and will actively perform actions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enemies now only drop coins for more consistent economy balancing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced controller stick dead zones for more responsive movement",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "FIXES",
+     "items": [
+      {
+       "text": "Fixed an issue where the character could kick and aim simultaneously",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with performing a parry followed by a kick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an input issue caused by doors that could prevent certain controls from responding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the character could aim without performing the aiming animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where dropped items could prevent interactions with NPCs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the FPS counter not displaying correctly in the Settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the FPS cap would incorrectly revert to unlimited when returning to the menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where dead enemies could block doorways",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed smoke effects appearing when pressing sprint while standing still",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the bar where a police officer's dialogue indicator remained visible after completing the mission, despite having no further dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you have played the demo and have not yet shared your feedback with us, please do so by following the link in the demo's main menu. The link leads to a questionnaire that won't eat up more than 5-10 minutes of your time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We truly appreciate your support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See you in the walled city!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "FrameOver & Headup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 14,
+    "balance": 7,
+    "other": 2,
+    "ps5": 1,
+    "topNew": [
+     "Added support for PS5 and Nintendo controllers in the demo",
+     "Added controller vibration for combat impacts, with an option to disable it in the settings",
+     "Added a fully functional map accessible via the minimap"
+    ]
+   },
+   "headline": "Added support for PS5 and Nintendo controllers in the demo",
+   "keyChanges": [
+    "Added controller vibration for combat impacts, with an option to disable it in the settings",
+    "Added a fully functional map accessible via the minimap",
+    "Added new enemy reactions and animations when hit by kicks"
+   ],
+   "sourceIds": [
+    "steam-4402330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4402330/view/1847286114038139"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-23T22:21:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-4402330",
+      "checkedAt": "2026-12-02T16:25:25.894Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-23T22:21:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4402330",
+      "checkedAt": "2026-12-02T16:25:25.894Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-23T22:21:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:25.894Z"
+  },
+  {
+   "id": "the-9th-dragon-394675@1",
+   "gameId": "the-9th-dragon-394675",
+   "displayName": "Update 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-20T16:22:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Attention, BlueShields!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for playing our The 9th Dragon demo! Based on the feedback we received from you (thanks a ton for that - please keep it coming!) we've recently updated the demo with some balancing changes, fixes, and more.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "FIXES",
+     "items": [
+      {
+       "text": "Fixed the crash after refusing to give the money to the man in the bathtub",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the character getting stuck in crouch sections when crouching before the prompt appears",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the volume sliders not working during gameplay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Russian localization/font issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The character no longer stays crouched in areas where he shouldn't",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "BALANCING",
+     "items": [
+      {
+       "text": "Hit Stop is now active on all hits; before, it was only active on the final hits of combos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hit Stop increased from 0.1 to 0.2 hold time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The window to perform a finisher now disappears faster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The character now reacts faster after an enemy attack (reduced from 0.4 to 0.2)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced the stun animation (stars); the enemy no longer goes directly from stun to attack; there is now an intermediate animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reviewed and adjusted the grab from behind after a roll",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "After a front grab, the enemy now stays on the ground a bit longer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "MORE",
+     "items": [
+      {
+       "text": "Added FPS cap option in the settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "While carrying a weapon, the weapon menu is now always open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Color Overlay on each hit is now a more intense red",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finisher and health icons are now always displayed on screen above 3D objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have played the demo and have not yet shared your feedback with us, please do so by following the link in the demo's main menu. The link leads to a questionnaire that won't eat up more than 5-10 minutes of your time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We truly appreciate your support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you in the walled city!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "FrameOver & Headup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 7,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Hit Stop is now active on all hits; before, it was only active on the final hits of combos",
+   "keyChanges": [
+    "Hit Stop increased from 0.1 to 0.2 hold time",
+    "The window to perform a finisher now disappears faster",
+    "The character now reacts faster after an enemy attack (reduced from 0.4 to 0.2)"
+   ],
+   "sourceIds": [
+    "steam-4402330"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4402330/view/1846651706695930"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T16:22:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-4402330",
+      "checkedAt": "2026-12-02T16:25:25.892Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T16:22:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4402330",
+      "checkedAt": "2026-12-02T16:25:25.892Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-20T16:22:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:25.893Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "015ee0178422",
+   "text": "Blood effects still need to be added to some Finisher animations.",
+   "status": "open",
+   "firstReleaseId": "the-9th-dragon-394675@3"
+  },
+  {
+   "id": "3d1424f571b8",
+   "text": "Enemy reaction animations for the new directional attacks still require further adjustments.",
+   "status": "open",
+   "firstReleaseId": "the-9th-dragon-394675@3"
+  },
+  {
+   "id": "fee2226543ee",
+   "text": "If you have played the demo and have not yet shared your feedback with us, please do so by following the link in the demo's main menu. The link leads to a questionnaire that won't eat up more than 5-10 minutes of your time.",
+   "status": "open",
+   "firstReleaseId": "the-9th-dragon-394675@3"
+  },
+  {
+   "id": "3ecaf2271022",
+   "text": "We truly appreciate your support!",
+   "status": "open",
+   "firstReleaseId": "the-9th-dragon-394675@3"
+  },
+  {
+   "id": "8c6c223955e1",
+   "text": "See you in the walled city!",
+   "status": "open",
+   "firstReleaseId": "the-9th-dragon-394675@3"
+  },
+  {
+   "id": "951d707878e4",
+   "text": "FrameOver & Headup",
+   "status": "open",
+   "firstReleaseId": "the-9th-dragon-394675@3"
+  }
+ ]
+}

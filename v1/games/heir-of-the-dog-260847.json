@@ -1,0 +1,888 @@
+{
+ "game": {
+  "id": "heir-of-the-dog-260847",
+  "igdbId": 260847,
+  "name": "Heir of the Dog",
+  "cover": {
+   "imageId": "co6wv7",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6wv7.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2h6x",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2h6x.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-30",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update Notes - 30/11/2-26",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-30T16:42:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "There's been a slightly weird bug when playing the game across multiple Linux builds (e.g. on a Linux PC and Steam Deck), where random objects start moving left across the screen. My theory is that the updated builds are confusing these objects with the fog, but I really have no idea. :D",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The game engine devs have added some code which will hopefully help prevent it happening again, and I have added some code into the game which should keep the objects in place, but no idea whether it will solve it completely!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also, someone discovered a rare soft-lock near the end of the game, so that should now be fixed too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Another couple of Kickstarter backers' names added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Also, someone discovered a rare soft-lock near the end of the game, so that should now be fixed too",
+   "keyChanges": [
+    "Another couple of Kickstarter backers' names added"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1850460852999673"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-30T16:42:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.088Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-30T16:42:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.088Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-30T16:42:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.088Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-20",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 20/11/2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-20T10:19:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "• Added a couple more Kickstarter backers to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added a cheat code which enables players to toggle the recently simplified cleaner exam puzzle back to the \"harder\" version. - This can be triggered by typing the word \"exam\" when inside the dog pound, Cummerbund will say \"Ok then.\" if it has been successful, or \"Better not.\" if you toggle it back to the newer, simpler version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Hopefully didn't break anything.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added a couple more Kickstarter backers to the game",
+   "keyChanges": [
+    "Hopefully didn't break anything"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1849827110431603"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-20T10:19:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.087Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-20T10:19:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.088Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-20T10:19:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.088Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-18",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 18/11/2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-18T11:44:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I added a little Easter egg to the game in the last update, but unfortunately it broke something else.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Should be all good now :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Should be all good now :)",
+   "keyChanges": [
+    "I added a little Easter egg to the game in the last update, but unfortunately it broke something else"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1849827110423866"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-18T11:44:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.087Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-18T11:44:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.087Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-18T11:44:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.087Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-17",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 17/11/2-26",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-17T09:53:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dog poster quiz",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The main change in this update is to the controvertial \"dog poster\" puzzle which is not to some people's taste (on account of it including mathematical conversions and a certain amount of busy work).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The answers to this puzzle will now no longer be randomised each time that the questions are asked, so once you have your answers for a specific playthrough, you won't need any more. They won't necessarily match any online walk/playthroughs though, as it is randomised at the start of each new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Red herrings have also been removed from the quiz responses to prevent unnecessary confusion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In addition to this, if you have viewed at least two of the posters and acquired the list of baits through conversation with another character, a new option to skip the puzzle completely will appear if you select wrong answers or \"I don't know\" a few times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Also fixed a couple of small bugs where Cummerbund would disappear if an action triggered him to speak when he was not in the current scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I think that's it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Red herrings have also been removed from the quiz responses to prevent unnecessary confusion",
+   "keyChanges": [
+    "I think that's it!",
+    "The main change in this update is to the controvertial \"dog poster\" puzzle which is not to some people's taste (on account of it including…",
+    "Also fixed a couple of small bugs where Cummerbund would disappear if an action triggered him to speak when he was not in the current scene"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1849458702692994"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-17T09:53:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.086Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-17T09:53:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.086Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-17T09:53:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.086Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-13",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 13/11/2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-13T20:43:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed bug where initiating a save during a specific sequence would cause a soft-lock when re-loading the saved game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed bug where initiating a save during a specific sequence would cause a soft-lock when…",
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1849192144189124"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-13T20:43:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.085Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-13T20:43:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.085Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-13T20:43:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.085Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-10",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 10/11/2-26",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-10T15:15:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed bug of the wrong voice being triggered near the end of the game, and subsequently the character spontaneously becoming invisible (don't ask!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A couple more Kickstarter credits added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One of the cutscenes had the background layers out of order so it just looked really boring... it should look more interesting now (even though it only lasts for about four seconds)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed bug of the wrong voice being triggered near the end of the game, and subsequently the…",
+   "keyChanges": [
+    "A couple more Kickstarter credits added",
+    "One of the cutscenes had the background layers out of order so it just looked really boring... it should look more interesting now (even…"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1848664643359878"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-10T15:15:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.084Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-10T15:15:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.084Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-10T15:15:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.084Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-09",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 09/11/2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-09T18:13:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Had a report of a strange soft-lock bug where a specific dialogue option wasn't appearing, even though it had been triggered. I have now added another way to trigger it, so it should always be possible to access the dialogue option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1848664643356541"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-09T18:13:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.083Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-09T18:13:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.083Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-09T18:13:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.084Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-11-01",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 01/11/2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-01T19:07:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Some more late Kickstarter credits added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironed out an interaction between two characters and an object which was confusing if approached from a different perspective",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed soft-lock bug caused if you do not ask characters about a specific subject before they disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where a character speaks to you when you are not in a \"speaking\" state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Hopefully these fixes won't break anything else! :D",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed bug where a character speaks to you when you are not in a \"speaking\" state",
+   "keyChanges": [
+    "Fixed soft-lock bug caused if you do not ask characters about a specific subject before they disappear",
+    "Some more late Kickstarter credits added",
+    "Hopefully these fixes won't break anything else! :D"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1847920302245807"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-01T19:07:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.080Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-01T19:07:13.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.081Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-01T19:07:13.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.081Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-10-30",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 30/10/2026",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-30T11:00:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added credits for a couple more Kickstarter backers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Have signed and notarized the MacOS app build (fingers crossed that fixes the little tyke)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added credits for a couple more Kickstarter backers",
+   "keyChanges": [
+    "Have signed and notarized the MacOS app build (fingers crossed that fixes the little tyke)!"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1847920302238076"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-30T11:00:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.080Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-30T11:00:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.080Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-30T11:00:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.080Z"
+  },
+  {
+   "id": "heir-of-the-dog-260847@major-2026-10-29",
+   "gameId": "heir-of-the-dog-260847",
+   "displayName": "Update notes - 29/10/2016",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-29T15:52:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed mismatched line of dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added Kickstarter backers to credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Re-compiled MacOS version",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Added Kickstarter backers to credits",
+   "keyChanges": [
+    "Fixed mismatched line of dialogue"
+   ],
+   "sourceIds": [
+    "steam-2431920"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2431920/view/1847920302235311"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T15:52:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.079Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T15:52:36.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2431920",
+      "checkedAt": "2026-12-02T16:24:32.079Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-29T15:52:36.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.079Z"
+  }
+ ],
+ "issues": []
+}

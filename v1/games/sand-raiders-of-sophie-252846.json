@@ -1,0 +1,6067 @@
+{
+ "game": {
+  "id": "sand-raiders-of-sophie-252846",
+  "igdbId": 252846,
+  "name": "Sand: Raiders Of Sophie",
+  "cover": {
+   "imageId": "coc93o",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc93o.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2ck3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2ck3.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "sand-raiders-of-sophie-252846@13",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 13",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-26T13:47:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update #13 is live! Introducing a new loot recovery failsafe system, outfitting presets and auto-equip, improved performance, Trampler maneuverability changes, improved shooting and hit registration, and a whole lot more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out everything new below 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Added a “Failsafe” system that will save your loot* if the server crashes or restarts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "*Every 5-10 minutes, the master server receives information about loot that you have on your trampler and on your character. If the server crashes or restarts, you’ll receive loot that the master server received. If you were in the crew, loot will be divided between all crewmembers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added “Presets” and “Auto-equip” to the Outfitting stage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now you can create and save up to 5 presets for the character and trampler inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "“Auto-equip” fills the outfitting automatically with the best items from your storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added shader prewarming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Prewarming happens during game launch to prevent freezes/hiccups during gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Initial launch of the game will be a couple of seconds longer; all subsequent launches will be faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prewarming happens when the GPU driver is updated, the game is updated, or after launching the game for the first time ever",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Maneuverability changes",
+     "items": [
+      {
+       "text": "Maneuver Engines no longer increase the cap of the trampler maneuverability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trampler now won't stop when a leg is broken if it has 60+ nominal maneuverability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nominal Maneuverability - It’s the number that you see in the Trampler Editor in the Maneuverability Field. *Basically its the value before the modifiers are applied, which means legs destruction does not affect the Nominal Maneuverability. *",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Maneuver Engines Increase the Nominal Maneuverability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destroyed legs still decrease the Max Speed and Maneuverability (Its just this maneuverability doesn’t affect whether the trampler will get stunned or not)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mines now slow the trampler by 20% for 10s (can be stacked)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated “Killed by” screen to include more causes of death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added zoom to the Tech Tree",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now you’ll be able to zoom out and better see the Tech Tree",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alarm Box will not play SFX when it's on the trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added SFX",
+     "items": [
+      {
+       "text": "When climbing vines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Additional SFX to the outfitting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added “Claim All” state to the “Refuse All” button on Expedition Result screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "On the loot division screen, Refuse All was one-way: after pressing it, there was no way to undo, and you had to claim every item back one by one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the distance at which items can be pinged",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the way items are dropped on the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This should decrease situations where items would fall into the terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you find situations where items are falling into the terrain, send us a video, please",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Brought back and improved trampler reaction to the impacts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Trampler now reacts to the impacts of turret hits, grenades, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made improvements to the shooting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Should fix situations where shotgun didn’t hit character in point blank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Characters behind turret and steering wheel will receive melee damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hit registration on the moving trampler should feel better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The upcoming patch should include additional shooting improvements. But if you notice any issues with shooting and hit registration, send us videos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the game would soft-lock after pressing “Change Regions” in the ESC menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed vase position on shelf",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the size of the smokes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where you weren’t able to rebuild a trampler while being in the team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the turret would “fly away” after being packed while holding a large item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where cannon trails would not disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "There may be graphical issues and artifacts when playing on Intel GPU’s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unfortunately, the flickering and teleporting ghouls have returned when attempting to mount a turret.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There might be places in terrain where the character can fall under terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This occurs in places where terrain is extremely steep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 25,
+    "fixed": 0,
+    "balance": 0,
+    "other": 27,
+    "ps5": 0,
+    "topNew": [
+     "When climbing vines",
+     "Additional SFX to the outfitting",
+     "Added “Claim All” state to the “Refuse All” button on Expedition Result screen"
+    ]
+   },
+   "headline": "Added a “Failsafe” system that will save your loot* if the server crashes or restarts",
+   "keyChanges": [
+    "Added “Presets” and “Auto-equip” to the Outfitting stage",
+    "Added zoom to the Tech Tree",
+    "Additional SFX to the outfitting"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1850460852985554"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-26T13:47:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.064Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-26T13:47:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.064Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-26T13:47:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.065Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@12",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 12",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-09T14:29:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update #12 has landed, bringing a new biome, new enemy variants, fixes, optimisations and more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With a ton of other new additions, balance changes, and fixes, there's a lot to discover on Sophie this week. Check out everything that's new below...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "New Fog biome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Deep fog covers part of the terrain. Fog hides the trampler's smoke, but try not to get lost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The wind swept the sand away from Weltraumbahnhof (Spaceport), revealing the entrance to its basement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are rumors that the government didn’t have time to evacuate all the valuables from the basement...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New types of Upiors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Upiors in armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upiors with rocket launchers (also in armor)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "▮▮▮▮▮▮▮▮▮ Upiors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New types of Ironclads",
+     "items": [
+      {
+       "text": "Targe - Variation of Buckler with Deflector Shield",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pallasch - Variation of Scimitar with Smoke Emitters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "For now, these Ironclads spawn",
+     "items": [
+      {
+       "text": "On the Dreadnought",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From Sentinels for crews with 4+ players (with moderate rarity)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the amount of coral dust produced from Coral Chunks by Production Lines from 10 to 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed the Mechanical parts that were produced from coral chunks (it was an oversight and never intended)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the Energy amount in the Dreadnought Reactor from 3min to 1.5min",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Lots of geometry fixes on islands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lights on Energy Doors are a bit dimmer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added warning messages if you didn’t take enough food or weapons during the outfitting stage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added screen effects when receiving damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased number of islands in the world back to 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Divided keyboard and controller settings to avoid confusion",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Optimizations of the interior trampler lighting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decreased usage of the CPU without hindering the quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where the jumping animation wasn’t played from the 3rd POV",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Ironclads could be triggered multiple times by re-entering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the character would fall off the ladder when reaching the upper point if the trampler is placed at a certain angle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the character could get inside the loot room without opening the Blue Door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a box could be stuck in the fridge after destroying the compartment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where items are not transferred between boxes when interacting with a box on a shelf from a specific angle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the character could get stuck between the Captain's Cabin and restored shelves after repairing the S&H Cargo Deck compartment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issues where two identical interaction hints displayed for the hatch, 'operate canon' and 'transfer all contents'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where more than 60k of resources wouldn’t be extracted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This issue was mostly noticeable by players who were converting a lot of coral chunks into crowns and then trying to extract them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some buttons couldn’t be reassigned on AZERTY keyboards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where two or more energy rods could be inserted into the reactor simultaneously",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an exploit with armor that allowed certain sections of the trampler to overhang.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where hatches can be placed in the canopy on canopy deck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Backend bug fixes and improvements. Including, but not limited to:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player receives an Error message if swapping the same items inside of 2 different cargos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Swapping items in the player's inventory may cause an Error during Outfitting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You might notice freezes/FPS drops in the first ~20 minutes of your match. This happens because of the shader compilation. In future updates, we’ll try to improve the compilation process so it doesn't affect gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "There may be graphical issues and artifacts when playing on Intel GPU’s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game will soft-lock after pressing “Change Regions” in the ESC menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on a speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unfortunately, the flickering and teleporting ghouls have returned when attempting to mount a turret.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There might be places in terrain where the character can fall under terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This occurs in places where terrain is extremely steep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Box with cannon can fly in the air after uninstalling it while holding large items in hands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 13,
+    "balance": 4,
+    "other": 35,
+    "ps5": 0
+   },
+   "headline": "New types of Upiors",
+   "keyChanges": [
+    "Targe - Variation of Buckler with Deflector Shield",
+    "Pallasch - Variation of Scimitar with Smoke Emitters",
+    "Added warning messages if you didn’t take enough food or weapons during the outfitting stage"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1848664643355668"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-09T14:29:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.062Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-09T14:29:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.063Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-11-09T14:29:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.063Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@hotfix-2026-10-22",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Hotfix Update - 22/10/26",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-22T14:45:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We've just released a hotfix to address some issues that have been reported following this weeks content update, you can check out the notes below!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Fix for missing extraction points in Voyage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Additional improvements to the world generation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Should improve passability of terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved spawning of smaller POI's in the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Improved spawning of smaller POI's in the world",
+   "keyChanges": [
+    "Fix for missing extraction points in Voyage",
+    "Additional improvements to the world generation",
+    "Should improve passability of terrain"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1847286114032976"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-22T14:45:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.055Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-22T14:45:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.055Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-22T14:45:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.055Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@1",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "UPDATE 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-19T13:52:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Allies!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "SAND's first major content update, “Last Port in the Storm,” is out now! Bringing a brand-new biome, a new final extraction point, a dynamic dropship event, expanded islands, new environmental hazards, additional lore, community-requested improvements, and much more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Read on for the full update notes...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "New island: Spaceport",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "An expansive new island filled with valuable loot and resources",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Will be used as a final extraction point in Storm Dive",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Biome: Obsidian Crater",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Aurogen Crystals will only spawn in this biome",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Has a unique POI inside it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Has unique lava cracks that will deal damage to players and tramplers who approach them too closely",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Has a new Heat mechanic that will accumulate character’s temperature and will start dealing damage once it is accumulated enough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dropship Crash Site",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small event that happens once in a specific time window",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In order for the new dropship timer to start, the current one should despawn first. For that it should be visited at least once by any player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dropship that got covered by Storm automatically counts as visited.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dropship Crash Site is marked on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Approaching the Crash Site will trigger the Ironclads to spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some Islands now have additional secret spots to explore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some islands now have Energy Powered Doors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In order to open those doors, the reactor should be enabled and have energy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Every Energy Consuming Device is now visually linked to its reactor by set of wires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reactor on the Dreadnought is broken and can’t be refilled, so make every second count while using the doors linked to them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some readable notes. To some of the islands to expand the lore of the Sophie a bit,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More notes will be added in the future",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nerfed The Throwing Speed of the Impact Grenades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "They can no longer be Spammed because of the increased wind up time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the musical system so that combat music will start and stop correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added “Report Player” button to the “You’ve been killed” screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the drop items mechanic so that items couldn’t be dropped through obstacles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the world generation. Now terrain should be less mountainous and easier to traverse",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Also the Islands should stay a bit further away from the edges of the map so most of them don’t get covered by the first circle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an exploit that allowed duplicating some items (including Orbital Strike)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where it was impossible to reload the ‘M82’ Rifle with non-default ammo if it was brought from orbit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that player name might not be shown to other players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a lot of issues with gamepad controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that gunboats would be semi-transparent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that some VFX weren’t visible through the windows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where “Apply” & “Save changes” buttons become unresponsive after entering the Keyboard & Mouse Keybindings",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where the trampler blueprint image would be corrupted in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reverted “Fixed an issue where the trampler kept moving after the steering wheel was destroyed”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now the trampler will continue moving after the Steering Wheel was destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the avatar appeared partially or completely below the ground after re-entering an expedition",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that allowed players to use ladders to access restricted areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You might notice freezes/FPS drops in the first ~20 minutes of your match. This happens because of the shader compilation. In future updates, we’ll try to improve the compilation process so it doesn’t affect gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "There may be graphical issues and artifacts when playing on Intel GPU’s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on a speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by reentering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player may not receive a corresponding VFX from heat damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boxes may remain stuck inside the fridge after the Trampler is destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unfortunately, the flickering and teleporting ghouls have returned when attempting to mount a turret.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There might be places in terrain where the character can fall under terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This occurs in places where terrain is extremely steep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can let go of ladder if it’s under an angle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Box with cannon can fly in the air after uninstalling it while holding large items in hands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for your patience while we worked on this update folks, we hope you all enjoy it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 10,
+    "balance": 1,
+    "other": 46,
+    "ps5": 0
+   },
+   "headline": "New Biome: Obsidian Crater",
+   "keyChanges": [
+    "Added some readable notes. To some of the islands to expand the lore of the Sophie a bit",
+    "Improved the musical system so that combat music will start and stop correctly",
+    "Nerfed The Throwing Speed of the Impact Grenades"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1846651706690319"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-19T13:52:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.053Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-19T13:52:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.054Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-19T13:52:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.054Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@11",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 11",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-21T13:25:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Update #11 has landed, and even with a major content update on the way later this month, this one is packed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Find teammates in game with the recruitment office, wield new EMP weapons, explore a new POI, and more in our biggest update yet!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out everything that's new below...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "The recruitment office is now open!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "At the recruitment office, you can find teammates to join your expedition or theirs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can add tags to your recruitment ad so you can easily find players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can find it under the list of players in the team (blue buttons)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small improvements to world generation so terrain is slightly more variable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New items",
+     "items": [
+      {
+       "text": "EMP Grenade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "EMP Rocket",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "V1 Repair Patch - instantly fixes damaged patches and pipes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Advanced Repair Kit Fuel - fixes compartments faster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "For now, those items can only be found in the Suspicious Pile of Sand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added POI (POI Archipelago)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It can be seen on the map, and it doesn’t have a name like islands",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added “Take All” mechanic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Now you can press F when opening a box to take all items from it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rum cars now have loot in their trunks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added stationary medkits on islands and forts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "They are one-time use",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added climbable vines to some of the islands and forts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "They’re greener than others and can be climbed similar to ladders",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "VFX improvements and optimizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where Captain's compartment could be placed in hard-to-reach places if the door is located above compartments with smoking pipes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where Captain's Compartment is highlighted as valid in the trampler editor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "even when it was blocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the character's hitbox didn’t change position while operating the turret",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the held large item disappears after swapping it with another large item on the moving Trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a clipping issue with moving toward the window while crouched inside the M78v Embrasure",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the game wouldn’t respond to user inputs:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "After using a turret with a box placed on top of it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "While using a steering wheel if there is a staircase in front of it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where KF \"Vershyna\" Crow's nest ladder remained flying in the air after destroying the compartment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where some items had “+1” displayed near them on the expedition results even though no additional item was extracted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where Join by code stops working after opening another menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where the Trampler blueprint couldn’t be deleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Your keyboard and controller settings might reset after installing the update",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "You might notice freezes/FPS drops in the first ~20 minutes of your match. This happens because of the shader compilation. In future updates, we’ll try to improve the compilation process so it doesn't affect gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Rework of the gamepad controls - Beta",
+     "items": [
+      {
+       "text": "We started reworking gamepad controls to support new features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changes to the button mapping",
+     "items": [
+      {
+       "text": "L3 - Sprint",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "R3 - Scope/Melee",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "X|A - Jump",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "O|B - Crouch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Square|X - Reload/Interact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Holding Square|X - Interact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Triangle|Y - Change Weapon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Holding Triangle|Y - Change Ammo Type",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1|LB - Inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "R1|RB - Ping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L2|LT - Scope/Hip",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "R2|RT - Shoot/Melee",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional options added",
+     "items": [
+      {
+       "text": "Flip Reload and Interact (Off by default (Short Interactions for reload)) - Flip long interactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "with short. Reload triggers when you hold the reload button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gamepad Long Action Time - Slider with a min value of 1 sec and a max value of 5 sec. The",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "default position is at 1.5 sec. Will allow you to choose how long the holding interaction should",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Changes to the inventory controls",
+     "items": [
+      {
+       "text": "X|A - Take Item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Square|X - Take All",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Circle|B - Drop item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Triangle|Y - Split",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "R2|RT - Change Inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Update 23/09: Terrain Gen may be overpopulating mountains and coral reefs on some maps. We are working on a hotfix to address this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some actions on the controller might not work as intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Names of the players might disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There may be graphical issues and artifacts when playing on Intel GPU’s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial popup background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on a speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by reentering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There’s a big black shader inside Fort Tarnopol",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fnally: The SAND Sountrack is available now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In addition, we've just dropped the SAND Soundtrack on pretty much every music Streaming platform - Head over to your preferred platform and enjoy SANDs Austro-Hungarian inspired tunes now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 33,
+    "fixed": 0,
+    "balance": 0,
+    "other": 46,
+    "ps5": 0,
+    "topNew": [
+     "EMP Grenade",
+     "EMP Rocket",
+     "V1 Repair Patch - instantly fixes damaged patches and pipes"
+    ]
+   },
+   "headline": "V1 Repair Patch - instantly fixes damaged patches and pipes",
+   "keyChanges": [
+    "Advanced Repair Kit Fuel - fixes compartments faster",
+    "For now, those items can only be found in the Suspicious Pile of Sand",
+    "Added POI (POI Archipelago)"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1844115010501373"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-21T13:25:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.051Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-21T13:25:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.052Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-21T13:25:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.052Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@major-2026-09-15",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Mission Update: Merging Server Regions",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-15T12:38:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Allies,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After a few weeks of investigation and work to ensure that potential server merges would not compromise player characters or progression, we have now begun the process of merging server regions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Here's what has changed",
+     "items": [
+      {
+       "text": "Brazil and Central US will be merged into East US",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Korea and Australia will be merged into Asia",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "GB will be merged into Europe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "US West will be unaffected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The affected regions will undergo server maintenance as a result, and this work should last around 1-2 hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Characters and progression on servers that are being merged should carry over without issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please don’t hesitate to inform us if you encounter any progression loss, connection, or ping related issues following this update so that we can investigate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Note that these changes are not final, and we will be adjusting server regions over the course of Early Access based on player feedback.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UPDATE (15/09 - 19:41 CEST)",
+     "items": [
+      {
+       "text": "The server maintenance may take longer than expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "US merge should now be complete in about 1 hour",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Asia merge roughly 2-4 hours from now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Europe merge will begin tomorrow (will update with details when we launch the maintenance on these servers)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UPDATE 2 (15/09 - 21:42 CEST)",
+     "items": [
+      {
+       "text": "We've identified the issue with US Central characters being lost and have deployed the fix. Servers should be back up in around 1 - 1.5 hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UPDATE 3 (16/09 00:59 CEST)",
+     "items": [
+      {
+       "text": "Server maintenance on Asia and East US is now complete",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UPDATE 4 (16/09 11:12 CEST)",
+     "items": [
+      {
+       "text": "We will being maintenance on EU/GB servers to accommodate the merge shortly, this work should take 3-4 hours to complete",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UPDATE 5 (16/09 13:23 CEST)",
+     "items": [
+      {
+       "text": "The server merges are now complete, thank you all for your patience",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 20,
+    "ps5": 0
+   },
+   "headline": "Brazil and Central US will be merged into East US",
+   "keyChanges": [
+    "Korea and Australia will be merged into Asia",
+    "GB will be merged into Europe",
+    "US West will be unaffected"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1843481262704451"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-15T12:38:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.050Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-15T12:38:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.050Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-15T12:38:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.050Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@10",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 10",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-10T13:49:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update #10 is here, introducing a whole new mechanic, fixing a number of commonly reported issues and introducing further quality of life improvements!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the full list below 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Added “Threat” mechanic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crew that has destroyed X* tramplers in a single expedition gets marked as a “Threat”:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "*In Solo expeditions - 2 tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "*In Duo, Small Crews, and Large Crew expeditions - 3 tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a team captured other tramplers, then all of their tramplers will be marked as a “Threat”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All other players in the same session are able to see the marked tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "“Threat” status can be lost by",
+     "items": [
+      {
+       "text": "Losing all the tramplers related to that crew",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extracting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using a radio in the municipality building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made matchmaking changes for the new players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first couple of matches new players will be matched with new players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a report number after reporting the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This is done, so you can provide any additional information through Discord or Customer Care. We will not provide information on the results of your report.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed one of the main reasons that Voyage servers would crash over time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In some cases, game objects and/or colliders increased memory usage and the physics engine’s workload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue where ammo type couldn’t be changed in the Outlaw control scheme if the weapon is not fully loaded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the player’s camera would become corrupted during interaction with a Turret or Control Panel if Orbital Strike was previously used. Occurred with Smuggler weapon handling Mode enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where uncommon ammo couldn’t be loaded into the slots of the Experimental 80 mm turret",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where loaded ammo would disappear after packing a turret with a full inventory slot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where Low Heat 40 mm Turret Ammo couldn’t be extracted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where fall damage wasn’t incorrectly received when reentering the game on disconnect",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where the game would freeze briefly when closing the Players List",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "There may be graphical issues and artifacts when playing on Intel GPU’s",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by reentering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blueprint can’t be deleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 8,
+    "balance": 0,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "Added a report number after reporting the player",
+   "keyChanges": [
+    "Fixed one of the main reasons that Voyage servers would crash over time",
+    "Fixed the issue where loaded ammo would disappear after packing a turret with a full inventory slot",
+    "Fixed the issue where Low Heat 40 mm Turret Ammo couldn’t be extracted"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1843481262692281"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T13:49:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.048Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T13:49:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.049Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-10T13:49:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.049Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@9",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-01T13:55:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus scavengers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update 9 has landed, bringing a ton of improvements, balance changes and fixes to the most commonly reported issues we've seen reported of late!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've also implemented new systems to address teamers, added custom mouse keybinds and separate sensitivity settings, and more...",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Check out everything that’s new below 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelist",
+     "items": [
+      {
+       "text": "Made changes on the backend to decrease the chances that players who team up before the start of the expedition would be placed into the same expedition",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Repair Kit balance changes",
+     "items": [
+      {
+       "text": "Repair Kit Orbital Storage Stack Capacity 10 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Repair Kit Fuel Stack Capacity increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Orbital Storage 24 -> 60",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Large Stack 30 -> 60",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Medium Stack 12 -> 24",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Small Stack 3 -> 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Repair Kit Fuel Capacity increased 3 -> 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changes to the Drop and Hide Item Actions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Press X",
+     "items": [
+      {
+       "text": "While holding Small Items (or Weapons) - Put the item back into inventory from the hands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While holding Large Items - Drop the carried item from the hands onto the ground. Equip the last carried small item (when possible; if not, equip the hands)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hold X",
+     "items": [
+      {
+       "text": "While holding Small Items - Drop the carried item from the hands onto the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While holding Large Items - Drop the carried item from the hands onto the ground. Equip the last carried small item (when possible; if not, equip the hands)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items/Weapons currently held in the hands can be placed in storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, you had to unequip the item/weapon before placing it in storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the ability to assign buttons to the side mouse keys",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added separate sensitivity for the following states",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Idle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hip",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scope",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sniper Scope",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turret",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turret Scope",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "SteamID is displayed near the player’s name",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This makes it easier to find players when processing reports that were not submitted via “Report Player” in the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added EULA and Players Conduct to be shown at the start of the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These screens will only be shown during the first launch and when changes are made to them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Possibly fixed an exploit that allowed artifacts to be used more than once",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixed anticheat false positives",
+     "items": [
+      {
+       "text": "Where the player was flagged by anticheat while using the trampler ladder below a certain height",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Where the player was flagged by anticheat after exiting to the Main Menu while crouched and then resuming the expedition",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed turret icons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "“New icons” should’ve been shown only in the Outfitting stage when turrets are added to the trampler, not everywhere.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the trampler reactor could not be turned on while a weapon was in hip mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where compartments that can be passed through, such as cargo decks and framed stairs,could block access to the Essential Compartments without triggering a pathfinding error",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where blueprints with no access to Core Compartments could’ve been created",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that allowed building a trampler with compartments outside the designated area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the ‘Evacuation Temporarily unavailable’ message was displayed on a previously activated tower",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the item prompt in Storage had too many hotkey options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a crew member’s body might’ve partially remained in the Captain’s lobby after leaving the party in any way",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the trampler kept moving after the steering wheel was destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a backend issue where players could get stuck on the “Waiting for rival expeditions 0/0” screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "The game may freeze briefly when closing the Players List.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This occurs after closing the player list four or more times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by reentering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blueprint can’t be deleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character might get broken animations on turrets and steering wheel after using Orbital Strike on Smuggler control scheme",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Walkaround: get any tool or weapon in hands or respawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, raiders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 13,
+    "balance": 8,
+    "other": 36,
+    "ps5": 0
+   },
+   "headline": "Added separate sensitivity for the following states",
+   "keyChanges": [
+    "Added EULA and Players Conduct to be shown at the start of the game",
+    "Repair Kit Orbital Storage Stack Capacity 10 -> 20",
+    "Repair Kit Fuel Stack Capacity increased"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1842212951313474"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T13:55:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.047Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T13:55:28.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.047Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-01T13:55:28.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.047Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@8",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-20T16:43:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update 8 has dropped, and it's probably our biggest one yet! Introducing the first iteration of Gear Based Matchmaking, new trampler armor sets, new shell types, a trampler reactor rework and more...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out everything that's new below 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Gear-based matchmaking BETA",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matchmaking will now consider the gear score that is combined from the trampler compartments installed and the items placed into the outfitting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If matchmaking fails to find enough players at the matching player level, it will widen the search range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This system is in BETA, and changes to the matchmaking might be made based on your feedback and information that we’ll see on our backend",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These changes to matchmaking might also slightly increase the time required to find a match",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "BUT even during the least player-saturated hours, you will get matched eventually because the Matchmaker will throw everyone into the general queue no matter the Gear Score at a certain point, so you won't be stuck because of it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3 new armor sets for the trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can be unlocked in the Tech Tree",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3 new types of shells",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "70mm Armor-Piercing / Shrapnel Shell - Shot as a singular projectile. Penetrates the Armor and creates a burst of shrapnel on the other side",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "80mm Subcaliber Shell - Has 100% Penetration Chance - Can penetrate multiple compartments in a row",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "40mm Low Heat-Optimized Shells - Reduces the Overheat Buildup while shooting Autocannons by 50%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "There are 4 types of shell hits",
+     "items": [
+      {
+       "text": "Hit - the projectile hit, dealt damage, and was destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ricochet - Shell deals 20% of its damage and gets deflected into the other direction from the compartment that it hit. The deflected shell can still deal its full damage if it hits something else on its way",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Penetrate - Shell deals 50% of its damage to a compartment and keeps flying until it hits another obstacle (Basically you can deal 150% of shell's damage in one shot)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clean Through - can be seen when the shell passes through a destroyed compartment. It Doesn't deal damage to it and doesn't get destroyed. It just goes cleanly through it. (This mechanic was always there; we just added a notification to make it less confusing when the shell flies through the trampler.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trampler Reactor changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reactor now visually show their health status and boost effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It reddens when it loses HP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All reactors now have 50% more HP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shooting at the back of the reactor will deal critical damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reactor smoke VFX reacts to gear, boost, and reactor state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Anti-cheat false positive fixes",
+     "items": [
+      {
+       "text": "Fixed when driving towards the island and grabbing the ladder during the jump",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed when driving towards the island and starting parkour during the jump",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue with turret shooting giving “Suspicious Activity” message",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Item changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "“The Great Silence” is now a large item and can’t be stored in the character's inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Repair Kit can now be reloaded, so it no longer is destroyed after being fully used",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fuel for the Repair Kit is dropped from the ironclads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Empty Repair Kit can be purchased in the Storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Repair kit taken to the expedition now starts with 0 fuel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Repair kit extracted from the expedition gets automatically unloaded, and its unloaded fuel gets extracted separately",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Refactored Trampler Editor to support new armor types",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Additional VFX improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated model of the energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Possibly fixed an exploit when a cheater could steal items from the box in your hands remotely",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a number of duplication exploits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an exploit where default ammo could be changed into special ammo type",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Possibly fixed situations when a trampler can move through another trampler on collision",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where trampler legs would be in incorrect position after reentering the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that the weapon didn't have animation and recoil while shooting and activating the flashlight simultaneously",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue when Upiors positions could be different between client and server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Trampler reactor might not be turned on while having a weapon in hip mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by reentering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item prompt in Storage has too many hotkey options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blueprint can’t be deleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character might get broken animations on turrets and steering wheel after using Orbital Strike on Smuggler control scheme",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Walkaround: get any tool or weapon in hands or respawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3440×1440 resolution is not available",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character hands are “broken” when they carry energy rods",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A note on pre-teamers/queue snipers/cheats",
+     "items": [
+      {
+       "text": "We wanted to take a moment here to give you all a quick update on the subject of pre-teaming and our in game moderation plans. We are aware of the reports going around of players manipulating the matchmaking systems to be placed with their friends on servers meant for smaller crews.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To be clear, this behaviour is prohibited in SAND, and will result in your account being banned from the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are working hard to address this and ensure that SAND remains a fun and evenly leveled playing ground for everyone. Here's a quick summary of what we're doing on this front:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have recently instated new admins for managing bans and reviewing reports more quickly, efficiently and regularly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll be implementing a code of conduct soon that requires acceptance before playing the game to make it clear which conduct is prohibited in SAND with an emphasis on discouraging third party cheats and pre-teaming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are actively working on mitigating the ability queue snipe within the game itself, with the full implementation of GBMM being a starting point. We are looking into queue delays and active checks for players regularly placed together in the same server to limit peoples ability to manipulate the system, and identify anyone who continues to engage in such activity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're also working on getting an advanced in-game admin system set up so that we can look into reports in real time and spectate reportees for immediate confirmation, but this is in the early stages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have begun processing reports and issuing bans to pre-teamers daily. (Previously, bans were issued in large waves)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We encourage you to report either via the in-game reporting system or on our Discord anyone you suspect to be pre-teaming, exploiting or cheating. Let's keep the deserts clean folks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 20,
+    "balance": 0,
+    "other": 51,
+    "ps5": 0
+   },
+   "headline": "Fixed when driving towards the island and grabbing the ladder during the jump",
+   "keyChanges": [
+    "Fixed issue with turret shooting giving “Suspicious Activity” message",
+    "“The Great Silence” is now a large item and can’t be stored in the character's inventory",
+    "Repair Kit can now be reloaded, so it no longer is destroyed after being fully used"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1841579228666216"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-20T16:43:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.045Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-20T16:43:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.046Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-20T16:43:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.046Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@7",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-10T12:15:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Allies,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update #7 just dropped, bringing a highly requested feature and addressing numerous commonly reported issues!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out the full patch notes below 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changelog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added in-game ping system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can ping with the middle mouse button",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "• Refactored the system for the character's death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the position of the killed character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue when the character would respawn outside of the trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "• Added SFX when someone is interacting with trampler ownership device",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed that teams of 4 players couldn’t choose “Small Crews”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed exploit where auto-cannon would shoot faster than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed anticheat false positive while respawning on the moving trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that crafting on islands didn’t work correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added pulse animation when zooming on the map, so that it would be easier to find your position",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Now turrets will be grabbed after packing them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• VFX improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Trampler will continue moving if there’s any player on it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, if the owner was away from the trampler, it would stop or turn off even if another player was on it. Now the trampler will not stop or turn off if another player is on it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that the character could clip through terrain/obstacles when interacting with a ladder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that damaged hatches would be displayed as unharmed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that the kick option becomes unavailable when the captain presses Ready",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that marked items become unmarked after disconnecting and reentering the Loot Division screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that terrain can be occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue when on Low and Medium settings, \"seams\" can be seen on the terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue when Repair Kit VFX is displayed in the wrong position from 3rd POV",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue when some parts of the environment can be seen through broken compartments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the respawn timer for objects that had a 30-minute timer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that turret ammo from the Player's Inventory cannot be loaded into the Turret if another type of Ammo is already placed in the Turret's Inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the issue that multiple players could mount the same turret",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Tutorial will no longer start again after restarting the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Additional fixes on the backend",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Known Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Upiors positioned may be different between client and server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the client, it looks like Upior doesn't receive damage, but you might see their “shimmering/blink” body near them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Ironclads can be triggered multiple times by reentering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Item prompt in Storage has too many hotkey options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Blueprint can’t be deleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Jumping and staying on the enemy character head can give you a ban",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Character might get broken animations on turrets and steering wheel after using Orbital Strike on Smuggler control scheme",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Walkaround: get any tool or weapon in hands or respawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, raiders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 47,
+    "ps5": 0
+   },
+   "headline": "Improved the position of the killed character",
+   "keyChanges": [
+    "Fixed an issue when the character would respawn outside of the trampler",
+    "Check out the full patch notes below 👇",
+    "Added in-game ping system"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1840310314351386"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-10T12:15:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.043Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-10T12:15:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.043Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-10T12:15:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.044Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@6",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-03T13:45:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus allies!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update #6 is live and most importantly - trampler capture is back!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out what else is new in this update below 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Trampler capture has been reactivated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additional anticheat improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Includes fixes for some of the false positives",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are continuing to improve the anticheat and fixing any false positives that will be found",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Matchmaking queue changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added “Duo only” queue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Small Crews now teams of 3 and 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large Crews now teams of 5 and 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Maneuverability changes",
+     "items": [
+      {
+       "text": "The boost that the energy rod provides now scales with the trampler’s maneuverability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The boost will remain 100% until 30% maneuverability. After that, it will steadily decline until 50% at 0% maneuverability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leg Stun Mechanic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trampler with low maneuverability now has a stun penalty when the leg breaks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The lower the maneuverability, the longer the stun",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trampler’s max speed is capped to 20% during stun",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The penalty starts when the maneuverability is below 30%. From there it goes from 0 (at 30% maneuverability or more) to 5 sec (at 0% maneuverability)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using engines to compensate for the maneuverability will also decrease stun duration and negate the rod boost penalty since the maneuverability is increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other",
+     "items": [
+      {
+       "text": "Ownership device will no longer be destroyed when the Captain’s compartment is destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This means that tramplers can be captured even if the Captain’s compartment is destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The large extraction icon will now be displayed when you enter the extraction zone, not while you remain inside it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue where interaction animations would end earlier than the interaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where trampler would bounce after being destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where a large item could be displayed on the character’s back in Spectator mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Known Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upiors positioned may be different between client and server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the client, it looks like Upior doesn’t receive damage, but you might see their “shimmering/blink” body near them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by re-entering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On Low and Medium settings, “seams” can be seen on the terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Terrain can be occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crafing on islands doesn’t work correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item prompt in Storage has too many hotkey options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blueprint can’t be deleted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can become occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jumping and staying on the enemy character head can give you ban",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 40,
+    "ps5": 0
+   },
+   "headline": "Added “Duo only” queue",
+   "keyChanges": [
+    "Fixed the issue where interaction animations would end earlier than the interaction",
+    "Fixed the issue where trampler would bounce after being destroyed",
+    "Fixed the issue where a large item could be displayed on the character’s back in Spectator mode"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1839676055894807"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-03T13:45:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.042Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-03T13:45:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.042Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-03T13:45:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.042Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@major-2026-07-31",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Mission Update - 31 July (Trampler Capture)",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-31T16:17:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey raiders,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We wanted to give you a quick update on the current status of our next update and the return of Trampler Capturing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few weeks ago, we disabled Trampler Capturing. This was not an active attempt to \"stop cheaters from stealing tramplers,\" but rather a measured decision to give players time to report any cheats or cheaters they encountered and help us identify the best way to address the issue while improving our anti-cheat systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trampler Capturing is a particularly vulnerable feature if we don't protect it against teleportation and no-clip exploits, and even more so with limited options to report cheaters following an expedition. The improvements made in our last anti-cheat update resulted in a noticeable improvement on this front, and with this update we're building on that even further.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However, one of the biggest challenges in fighting cheaters is that it's very easy to accidentally flag legitimate players. During our internal testing for this update, we've seen that become a much more prominent issue. Because of this, alongside a few other critical issues that have come up in this build, we've seen the planned release times slip on a few occasions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Throughout the week, we've been testing new detection methods and refining our checks every day. While we've made significant progress, we're still concerned that the current version could result in too many false-positive bans and similar issues to those that led to the initial deactivation of Trampler Capturing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To shed some light on the false-ban issue: to reliably determine whether a player's movement is legitimate, the anti-cheat has to account for many different situations. It needs to know whether the player is on foot or riding a Trampler, whether they've grabbed a ladder, whether the Trampler is accelerating, or whether it suddenly turned around after colliding with a rock or another Trampler. It also has to consider where a player jumped from and where they landed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On top of all that, the system has to handle network conditions such as high ping and packet loss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've already solved most of these cases, but there are still a few edge cases we aren't satisfied with yet, alongside some other issues in the build that need to be ironed out before we're comfortable releasing the update. As a result, we're now expecting to release it sometime next week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We want to make it clear that once Trampler Capturing is reactivated, we do not plan to deactivate it again. The systems we're putting in place, along with the anti-cheat improvements, should ensure that the issues which led to the feature's removal do not arise again going forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Maksym",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Head of Hologryph Studio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "On top of all that, the system has to handle network conditions such as high ping and packet loss",
+   "keyChanges": [
+    "Head of Hologryph Studio"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1839676055888732"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-31T16:17:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.040Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-31T16:17:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.041Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-31T16:17:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.041Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@5",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-24T12:22:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Allies!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update #5 is out now, designed around addressing some of the most common user feedback and reports from the last couple of weeks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Check out the full changelist",
+     "items": [
+      {
+       "text": "Battleye anti-cheat improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized rendering and streaming of the terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Loading of terrain is now smoother",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Artifacts rebalance",
+     "items": [
+      {
+       "text": "Sphere shield is now impenetrable from both sides",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased sphere shield HP from 15k to 25k",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Activated artifacts can be destroyed by dealing direct damage to them. They have 900HP and can take Infantry and Siege damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WOK Bomb can’t be destroyed by Infantry and Siege damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Activated artifacts are now instantly destroyed if being hit by an EMP Wave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WOK Bomb can be destroyed by EMP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Artifacts now play small VFX and SFX on destruction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smoke no longer attaches to the trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed item duplication exploit with boxes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that trampler can go under terrain after being destroyed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "One of the causes for the “suspicious activity” kicks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue that the character may become transparent in Spectator mode in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed softlock on the extraction for teams of 2 and more",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will be fixed in the upcoming updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upiors positioned may be different between client and server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the client, it looks like Upior doesn’t receive damage, but you might see their “shimmering/blink” body near them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ironclads can be triggered multiple times by re-entering the trigger area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On Low and Medium settings, \" seams \" can be seen on the terrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Terrain can be occluded in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crafing on islands doesn’t work correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item prompt in Storage has too many hotkey options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The trampler capturing mechanic will be reactivated with an update Early next week alongside further significant anti-cheat improvements. Appreciate your patience at this time and we'll keep you all updated on this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 1,
+    "other": 31,
+    "ps5": 0
+   },
+   "headline": "Increased sphere shield HP from 15k to 25k",
+   "keyChanges": [
+    "Fixed item duplication exploit with boxes",
+    "Fixed issue that trampler can go under terrain after being destroyed",
+    "Fixed issue that the character may become transparent in Spectator mode in some cases"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1839041357029405"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-24T12:22:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.039Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-24T12:22:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.039Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-24T12:22:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.039Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@major-2026-07-23",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Mission Update - July 23",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-23T14:44:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Allies,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With the increasing number of reports of a known exploit making the rounds right now, we are pushing the release of the update planned for today to early next week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this extra time, we can address some more of the recent exploits that have begun cropping up and ensure we’re reactivating the Trampler Capturing mechanics in a stable and secure environment for our players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Apologies for keeping you waiting. We know how much you all want to see this feature reintroduced, but we need to make sure we don’t bring it back before we’re confident it won’t be vulnerable to the same kinds of issues that led to its removal in the first place.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ahead of the update's release next week, here is the planned changelist 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-enabled trampler capture",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue that trampler can go under terrain after being destroyed (one of the reasons why some players were kicked due to suspicious activity)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue that the character was missing customization on the spectator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed softlock on the extraction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Anti-cheat improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes for a number of significant exploits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Addressing Duplicated Items",
+     "items": [
+      {
+       "text": "In addition, over the last few weeks, we have been able to identify all users who took advantage of an item duplication exploit, as well as the items that were duplicated. Today, as part of a server-side update, we have removed all duplicated items from those who took advantage of the exploit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will not impact anyone who did not actively utilize the exploit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Fixed issue that the character was missing customization on the spectator",
+   "keyChanges": [
+    "Fixed softlock on the extraction",
+    "Fixes for a number of significant exploits",
+    "Fixed issue that trampler can go under terrain after being destroyed (one of the reasons why some players were kicked due to suspicious…"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1839041357026910"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-23T14:44:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.037Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-23T14:44:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.038Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-23T14:44:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.038Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@4",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-14T15:10:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey All,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quick status update before jumping in to the Update Notes",
+     "items": [
+      {
+       "text": "First off, we're still working on strengthening our anti-cheat system and implementing new protections against cheaters. We hope to have these implemented this week, if all goes to plan and this work should go a long way toward improving everyone's experience in SAND by addressing the prevalence of cheats and cheaters in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once this work is finished and implemented, we'll reactivate the ability to capture enemy Tramplers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are taking this issue very seriously, and will continue to combat cheats and cheat distributors in every way we can.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Secondly, server issues in West US and Central US should now be resolved, however OCE continues to experience some issues as a result of server outages. The dev team are working with our providers to get these resolved as quickly as possible and to ensure that similar situations are avoided in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Apologies for the inconvenience here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As for today's update, check out what's new 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Additional round of improvements to the hit registration and position of the tramplers and players on the server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Killed characters are put in the correct position on moving tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dropping items on moving tramplers now works better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Occlusion now works correctly on moving tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interactions will now work better on fast tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Parkour will register actions better on moving tramplers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shooting on moving tramplers should register better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ll continue improving hit registration; Don’t hesitate to leave feedback or bugs that you might encounter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update smoke of the destroyed trampler so it’s no longer possible to see players’ silhouettes inside the smoke",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added SFX for the EMP explosions and shooting at upiors helmets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crows Nest now requires support. Hope you had fun while it lasted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you have a trampler with Crows Nest that violates rules, the trampler will be automatically sold, and resources will be granted back to you",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a newly reported duplication method",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue when at the last Storm Dive sequence the player didn’t receive damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Fixed colliders of some compartments in the Trampler Editor",
+     "items": [
+      {
+       "text": "It should be easier to interact with them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue when other player models might look in idle pose",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Character may become transparent in Spectator mode in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character cannot crouch while carrying the Repair Kit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will be fixed in the upcoming updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upiors positioned may be different between client and server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the client, it looks like Upior doesn’t receive damage, but you might see their “shimmering/blink” body near them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First level of the trampler looks black in the Trampler Editor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shotgun might not deal damage at close range distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 32,
+    "ps5": 0
+   },
+   "headline": "Added SFX for the EMP explosions and shooting at upiors helmets",
+   "keyChanges": [
+    "Fixed a newly reported duplication method",
+    "Fixed issue when at the last Storm Dive sequence the player didn’t receive damage",
+    "It should be easier to interact with them"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1837955055366429"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-14T15:10:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.036Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-14T15:10:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.036Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-14T15:10:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.036Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@hotfix-2026-07-12",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Hotfix Update Notes - 12/07",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-12T18:18:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have today launched a small update to address some of the cheater reports we have been seeing over the last week or so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is only one change in it - players are now unable to capture tramplers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is a forced, but temporary measure until we can implement reliable protection against no clip and teleportation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "By the end of next week we plan to release an update with protection against the most prevalent cheats and apologize for the inconvenience in the meantime.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "tinyBuild Games / Hologryph",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "There is only one change in it - players are now unable to capture tramplers",
+   "keyChanges": [
+    "By the end of next week we plan to release an update with protection against the most prevalent cheats and apologize for the inconvenience…"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1837955055361644"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-12T18:18:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.035Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-12T18:18:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.035Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-12T18:18:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.035Z"
+  },
+  {
+   "id": "sand-raiders-of-sophie-252846@3",
+   "gameId": "sand-raiders-of-sophie-252846",
+   "displayName": "Update 3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-10T12:26:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Servus Allies,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update #3 is now live! As always, we've been closely monitoring your feedback and have today released an update addressing a number of suggestions and reports we've seen over recent weeks (along with adding a brand new Island POI - Halbmond).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out what's new 👇",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Hitreg fix - Fixed issues and made improvements to melee and shooting at close distances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Character movement changes",
+     "items": [
+      {
+       "text": "Movement speed is lower when characters have items in their hands (weapons, grenades, artifacts, tools",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Strafing and moving backward are now slower",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added movement penalty for consecutive jumps/bunnyhop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Graphical improvements and VFX fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance of the small scatter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Terrain Detail graphics settings — Low / Med / High. Controls the range and density of grass and bushes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small pebbles and grass appear gradually with distance — without suddenly “popping in”",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added wind effect to props with fabric material",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed that Light from the flashlight would be displayed with artifacts when casting in motion at a surface at nighttime",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect VFX for the Crystal with Handles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrectly baked shadows in some of the compartments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that Revolver muzzle flash was positioned incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed that the bottom of the Wok Bomb emitted light too brightly while moving it above certain light source objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed repair Kit VFX being displayed in the wrong position from 3rd POV",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New Island: Halbmond",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New compartment: Crow’s Nest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improvements to the failure points",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Failure and trampler module points will now emit particles once, after being fully repaired",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed visual artifacts on the smoke from smoking metal patches, turret slot, and door circuit boxes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improvements for the orbital strike and binoculars",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shows the distance now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You’re no longer able to shoot at great distances with orbital strike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, you would waste the Orbital Strike",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the issue where disconnection from the lobby would cause certain characters to lose their customizations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where, on some regional settings in Windows, players would get stuck in the air/sky at the start of the expedition",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue that DLSS was unavailable for players with NVIDIA GPUs (forgot to mention it in the last patch)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue that unlockable items in the Tech Tree couldn’t be scrolled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where lootboxes could be looted more than once",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the character could get stuck on top of the ladder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with parts of terrain on Schwalbenberg that caused issues with tesselation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed softlock on the Connecting screen when trying to connect to the unavailable server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You’ll be redirected to the server selection screen with a disconnect message",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Character may become transparent in Spectator mode in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character cannot crouch while carrying the Repair Kit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items may be displayed inside the character’s body in some cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large items may float around the character",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullets can pass through the character on speed-boosted trampler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This will be fixed in the upcoming updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upiors positioned may be different between client and server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the client, it looks like Upior doesn’t receive damage, but you might see their “shimmering/blink” body near them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Other player models might look in idle pose",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Catch you on the dunes, Scavengers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hologryph / tinyBuild Games",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 14,
+    "balance": 0,
+    "other": 29,
+    "ps5": 0
+   },
+   "headline": "Added movement penalty for consecutive jumps/bunnyhop",
+   "keyChanges": [
+    "Improved performance of the small scatter",
+    "Added wind effect to props with fabric material",
+    "New compartment: Crow’s Nest"
+   ],
+   "sourceIds": [
+    "steam-1431300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1431300/view/1837955055356711"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-10T12:26:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.033Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-10T12:26:55.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1431300",
+      "checkedAt": "2026-12-02T16:25:10.034Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-10T12:26:55.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:10.034Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "def79df7ceaa",
+   "text": "Character may become transparent in Spectator mode in some cases",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "da8cbb507249",
+   "text": "Character cannot crouch while carrying the Repair Kit",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "b1a13c4a650b",
+   "text": "The Character cannot enter the Expedition if the Invite has been accepted at the Tutorial pop-up background",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "1571b82d8f7f",
+   "text": "Items may be displayed inside the character’s body in some cases",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "4b49bbb26b93",
+   "text": "Large items may float around the character",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "3c2adf719237",
+   "text": "Character may become invulnerable to melee damage while interacting with turrets or the steering wheel",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "ebee9ae69c59",
+   "text": "Bullets can pass through the character on speed-boosted trampler",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "ab52b5dc69f1",
+   "text": "This will be fixed in the upcoming updates",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "ba077052b077",
+   "text": "Upiors positioned may be different between client and server",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "b9427224a002",
+   "text": "On the client, it looks like Upior doesn’t receive damage, but you might see their “shimmering/blink” body near them.",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "53c221120908",
+   "text": "Other player models might look in idle pose",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3",
+   "addressedBy": "sand-raiders-of-sophie-252846@4",
+   "addressedAt": "2026-07-14T15:10:58.000Z"
+  },
+  {
+   "id": "8bf283f3f44b",
+   "text": "Catch you on the dunes, Scavengers!",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3"
+  },
+  {
+   "id": "684529fc5c20",
+   "text": "Hologryph / tinyBuild Games",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@3",
+   "addressedBy": "sand-raiders-of-sophie-252846@hotfix-2026-07-12",
+   "addressedAt": "2026-07-12T18:18:11.000Z"
+  },
+  {
+   "id": "2253ec4ceab5",
+   "text": "First level of the trampler looks black in the Trampler Editor",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@4"
+  },
+  {
+   "id": "f4b925028f19",
+   "text": "Shotgun might not deal damage at close range distance",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@4"
+  },
+  {
+   "id": "3f6ed08a8f2e",
+   "text": "Ironclads can be triggered multiple times by re-entering the trigger area",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@5",
+   "addressedBy": "sand-raiders-of-sophie-252846@6",
+   "addressedAt": "2026-08-03T13:45:49.000Z"
+  },
+  {
+   "id": "77ad4f072913",
+   "text": "On Low and Medium settings, \" seams \" can be seen on the terrain",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@5",
+   "addressedBy": "sand-raiders-of-sophie-252846@6",
+   "addressedAt": "2026-08-03T13:45:49.000Z"
+  },
+  {
+   "id": "bf3811ba2e8f",
+   "text": "Terrain can be occluded in some cases",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@5",
+   "addressedBy": "sand-raiders-of-sophie-252846@6",
+   "addressedAt": "2026-08-03T13:45:49.000Z"
+  },
+  {
+   "id": "b2e07ece238a",
+   "text": "Crafing on islands doesn’t work correctly",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@5",
+   "addressedBy": "sand-raiders-of-sophie-252846@6",
+   "addressedAt": "2026-08-03T13:45:49.000Z"
+  },
+  {
+   "id": "8db4dddc9859",
+   "text": "Item prompt in Storage has too many hotkey options",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@5",
+   "addressedBy": "sand-raiders-of-sophie-252846@6",
+   "addressedAt": "2026-08-03T13:45:49.000Z"
+  },
+  {
+   "id": "d9e33083385a",
+   "text": "The trampler capturing mechanic will be reactivated with an update Early next week alongside further significant anti-cheat improvements. Appreciate your patience at this time and we'll keep you all updated on this.",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@5"
+  },
+  {
+   "id": "f72357c05473",
+   "text": "Trampler reactor might not be turned on while having a weapon in hip mode",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8",
+   "addressedBy": "sand-raiders-of-sophie-252846@9",
+   "addressedAt": "2026-09-01T13:55:28.000Z"
+  },
+  {
+   "id": "7e49be351710",
+   "text": "Ironclads can be triggered multiple times by reentering the trigger area",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "a4182addfb7f",
+   "text": "Blueprint can’t be deleted",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "b8fa411b9449",
+   "text": "Character can become occluded in some cases",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "29baf20e265a",
+   "text": "Character might get broken animations on turrets and steering wheel after using Orbital Strike on Smuggler control scheme",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "f05bc6c9372d",
+   "text": "Walkaround: get any tool or weapon in hands or respawn",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "dd176dad07d3",
+   "text": "3440×1440 resolution is not available",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "90075544a907",
+   "text": "Character hands are “broken” when they carry energy rods",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@8"
+  },
+  {
+   "id": "8bb22af91cd5",
+   "text": "The game may freeze briefly when closing the Players List.",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@9",
+   "addressedBy": "sand-raiders-of-sophie-252846@10",
+   "addressedAt": "2026-09-10T13:49:09.000Z"
+  },
+  {
+   "id": "ec8e60d0af31",
+   "text": "This occurs after closing the player list four or more times",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@9"
+  },
+  {
+   "id": "2a770df44617",
+   "text": "Catch you on the dunes, raiders.",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@9"
+  },
+  {
+   "id": "2e5cf81c0382",
+   "text": "There may be graphical issues and artifacts when playing on Intel GPU’s",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@10"
+  },
+  {
+   "id": "f4d5e01143b2",
+   "text": "Update 23/09: Terrain Gen may be overpopulating mountains and coral reefs on some maps. We are working on a hotfix to address this.",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "91ca3802fc6e",
+   "text": "Some actions on the controller might not work as intended",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "cc94d3ca17cc",
+   "text": "Names of the players might disappear",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "bc5dd476f485",
+   "text": "The character cannot enter the Expedition if the Invite has been accepted at the Tutorial popup background",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "9154428a9808",
+   "text": "Character may become invulnerable to melee damage while interacting with turrets or the",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "9d553d4b8567",
+   "text": "steering wheel",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "19250513863e",
+   "text": "Bullets can pass through the character on a speed-boosted trampler",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "fea9530ec937",
+   "text": "There’s a big black shader inside Fort Tarnopol",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "d651dfd4770e",
+   "text": "##",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "89f5a8e05b47",
+   "text": "Fnally: The SAND Sountrack is available now!",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "aaec536effba",
+   "text": "In addition, we've just dropped the SAND Soundtrack on pretty much every music Streaming platform - Head over to your preferred platform and enjoy SANDs Austro-Hungarian inspired tunes now!",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@11"
+  },
+  {
+   "id": "31da79bafa11",
+   "text": "Player may not receive a corresponding VFX from heat damage",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "4103b83f9ff2",
+   "text": "Boxes may remain stuck inside the fridge after the Trampler is destroyed",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "3aa3d70db402",
+   "text": "Unfortunately, the flickering and teleporting ghouls have returned when attempting to mount a turret.",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "f6e866e0bd23",
+   "text": "There might be places in terrain where the character can fall under terrain",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "508818f44c88",
+   "text": "This occurs in places where terrain is extremely steep",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "2265cee39ca8",
+   "text": "Character can let go of ladder if it’s under an angle",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "f504700ad3cc",
+   "text": "Box with cannon can fly in the air after uninstalling it while holding large items in hands",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "66577d6c7bd4",
+   "text": "Thanks for your patience while we worked on this update folks, we hope you all enjoy it!",
+   "status": "open",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@1"
+  },
+  {
+   "id": "c819650c7cce",
+   "text": "The game will soft-lock after pressing “Change Regions” in the ESC menu",
+   "status": "addressed",
+   "firstReleaseId": "sand-raiders-of-sophie-252846@12",
+   "addressedBy": "sand-raiders-of-sophie-252846@13",
+   "addressedAt": "2026-11-26T13:47:35.000Z"
+  }
+ ]
+}

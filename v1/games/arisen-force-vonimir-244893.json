@@ -1,0 +1,602 @@
+{
+ "game": {
+  "id": "arisen-force-vonimir-244893",
+  "igdbId": 244893,
+  "name": "Arisen Force: Vonimir",
+  "cover": {
+   "imageId": "co7emm",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7emm.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar29lr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar29lr.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "arisen-force-vonimir-244893@post-2026-10-20",
+   "gameId": "arisen-force-vonimir-244893",
+   "displayName": "DEMO Patch Notes – Bug Fixes",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-20T11:36:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where players could not return to the fortress after challenging the Frost Dragon early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the fourth hit of the longsword combo could not be canceled by movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where enemies sometimes failed to spawn during duels, blocking game progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the fourth hit of the longsword combo could not be canceled by movement",
+   "keyChanges": [
+    "Fixed an issue where enemies sometimes failed to spawn during duels, blocking game progression",
+    "Fixed an issue where players could not return to the fortress after challenging the Frost Dragon early"
+   ],
+   "sourceIds": [
+    "steam-2359660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2359660/view/1846651706694881"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T11:36:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-2359660",
+      "checkedAt": "2026-12-02T16:23:51.707Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-20T11:36:45.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2359660",
+      "checkedAt": "2026-12-02T16:23:51.707Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-20T11:36:45.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.707Z"
+  },
+  {
+   "id": "arisen-force-vonimir-244893@major-2025-07-13",
+   "gameId": "arisen-force-vonimir-244893",
+   "displayName": "Devlope Vlog Update&Share 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-13T07:24:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone, long time no see!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I know many of you have been curious about our progress. As the producer, there’s a lot I’d love to share with you — so let’s treat this video as a casual dev vlog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Over the past year, our team has been fully focused on technological upgrades and iteration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As some of you may have seen, we recently launched the Nintendo Switch version of Arisen Force: LifeDevotee on the Nintendo eShop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This title leverages our latest tech framework, allowing it to run close to 60 FPS on Switch — and for an action game, that smooth framerate is crucial to the player experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s something we’re incredibly proud of as a team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also submitted version 1.0.2, which addresses some potential issues, and we expect the update to go live soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now, let’s talk about Vonimir.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In our latest build, we’ve made significant improvements to character rendering and lighting systems, aiming for full cross-platform support and dynamic lighting effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We tackled the challenge of handling complex environment transitions, while still preserving the spatial freedom necessary for both combat and exploration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also built a range of in-house terrain tools, which dramatically improved the workflow efficiency for constructing the world of Vonimir — making level design much more flexible and efficient.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After releasing LifeDevotee and HeroTest, we realized that for a larger-scale project like Vonimir, continuous tech iteration, workflow optimization, and multi-platform testing are absolutely critical.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s why we dedicated this entire year to going back to the fundamentals and refining every layer of our pipeline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Because our whole team has been focused on development, we haven’t had much time for community updates or video content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But as LifeDevotee quietly made its debut on Switch, you could say — we prefer to speak through our work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Currently, the PlayStation version is also in development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Please continue to believe in us, and support us — thank you, truly, to every warrior of Vonimir!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the next vlog, I plan to showcase some of the exploration skills, as well as how each weapon evolves — stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 18,
+    "ps5": 1
+   },
+   "headline": "Over the past year, our team has been fully focused on technological upgrades and iteration",
+   "keyChanges": [
+    "It’s something we’re incredibly proud of as a team",
+    "Now, let’s talk about Vonimir",
+    "Currently, the PlayStation version is also in development"
+   ],
+   "sourceIds": [
+    "steam-2359660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2359660/view/1805065414293061"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-13T07:24:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-2359660",
+      "checkedAt": "2026-12-02T16:23:51.706Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-13T07:24:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2359660",
+      "checkedAt": "2026-12-02T16:23:51.706Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-13T07:24:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.706Z"
+  },
+  {
+   "id": "arisen-force-vonimir-244893@1.0.3",
+   "gameId": "arisen-force-vonimir-244893",
+   "displayName": "Update 1.0.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-17T01:43:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We appreciate your support and feedback. We have been working hard to improve the gaming experience, listening to your feedback, and addressing issues that may affect your enjoyment of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features",
+     "items": [
+      {
+       "text": "Basic TalentSystem Revealed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Item System Revealed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability for players to freely control the direction while sprinting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the jumpcancel for normal attacks and skill at an appropriate time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added German language support.: Added support for backpack scrolling with the right joystick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "Fixed an issue where knockback skills were sometimes ineffective.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug related to the recall of summoned creatures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimized the performance of hit reactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the position and displacement of damage numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the triggering of derived attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the aerial combo and juggling effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the performance of aerial dashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the attack speed of melee weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the resource consumption of some skills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased the flight speed of arrows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Optimized some skill hitbox.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Scenes",
+     "items": [
+      {
+       "text": "Added more rewards for destructible objects in the scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed scene performance issue after duel failure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Fixed mouse interaction errors.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added save game guide.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized some UI icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized the loading of the world map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an opening animation for the world map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for Inventory scrolling with the right joystick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Systems",
+     "items": [
+      {
+       "text": "Character TalentSystem Unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Implemented a diverse item system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved system stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Optimized the logic for selecting multiple languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized some translated texts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added German language support.(please note that due to budget constraints, translation quality may be low, and we will strive to improve future localization quality).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We hope these fixes and updates enhance your gaming experience. If you encounter any issues or have further suggestions, please feel free to contact us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wishing you a joyful adventure in the Vonimir Land! Your support will make our content even better!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Check out our Kickstarter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 3,
+    "balance": 1,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "Added the ability for players to freely control the direction while sprinting",
+   "keyChanges": [
+    "Added the jumpcancel for normal attacks and skill at an appropriate time",
+    "Added German language support.: Added support for backpack scrolling with the right joystick",
+    "Added more rewards for destructible objects in the scene"
+   ],
+   "sourceIds": [
+    "steam-2359660"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2359660/view/5409450219981777952"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-17T01:43:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2359660",
+      "checkedAt": "2026-12-02T16:23:51.701Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-17T01:43:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2359660",
+      "checkedAt": "2026-12-02T16:23:51.702Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-12-17T01:43:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:51.702Z"
+  }
+ ],
+ "issues": []
+}

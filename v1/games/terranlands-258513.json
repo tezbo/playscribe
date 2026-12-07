@@ -1,0 +1,538 @@
+{
+ "game": {
+  "id": "terranlands-258513",
+  "igdbId": 258513,
+  "name": "TerranLands",
+  "cover": {
+   "imageId": "coczid",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coczid.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2f46",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2f46.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "terranlands-258513@1.0.1",
+   "gameId": "terranlands-258513",
+   "displayName": "Patch 1.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-17T19:34:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Sorry for taking so long to bring these fixes — my previous controller broke, and without one I couldn’t fix the issues in the game. Now I’ve got a new one :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Interface bugs while playing with a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The controller cursor could collide with solid in-game objects;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It was not possible to build inside caves while playing with a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It was not possible to skip through dialogues quickly while playing with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Minor Changes",
+     "items": [
+      {
+       "text": "Chandeliers now emit fire particles;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you cut all the grass in the Kingdom, the Gardener will now have a reward for you;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is now possible to quickly drag items through menus by clicking the Scroll Wheel (Middle Mouse Button) on the item, or by pressing Y (or Triangle) on a controller;",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Item icons now have smooth animations when interacted with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Interface bugs while playing with a controller",
+   "keyChanges": [
+    "The controller cursor could collide with solid in-game objects",
+    "It was not possible to build inside caves while playing with a controller",
+    "It was not possible to skip through dialogues quickly while playing with a controller"
+   ],
+   "sourceIds": [
+    "steam-2508640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2508640/view/1832700592796832"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-17T19:34:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2508640",
+      "checkedAt": "2026-12-02T16:25:25.271Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-17T19:34:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2508640",
+      "checkedAt": "2026-12-02T16:25:25.271Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-17T19:34:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:25.271Z"
+  },
+  {
+   "id": "terranlands-258513@major-2026-02-12",
+   "gameId": "terranlands-258513",
+   "displayName": "Huge Demo Update! (Definitive Edition)",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-12T16:32:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone! I’m here to bring you the Definitive Edition of the TerranLands Demo! With all the content that was previously planned now implemented in the demo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve had many content updates, visual updates, and quality-of-life improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Main Changes",
+     "items": [
+      {
+       "text": "It is now possible to build inside caves (you are no longer limited to building only inside your house);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fully updated Crafting Interface: Much easier to view and search for the items you want;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lakes and waterfalls now appear throughout the caves: Water is definitely one of the main elements of this update. With it, many new mechanics have appeared, and both you and enemies can interact with it in different ways;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fishing: Now that we have water, it is also possible to fish! A new workstation has been added, the Fishing Table, where the full set of fishing equipment can be crafted, from fishing rods and bait to aquariums;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New cosmetic - Fishing Bobbers: This complements the point above, you can also customize your fishing rod’s bobber;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New opening Cutscene: Now when starting a new Save, there will be a new animated cutscene introducing the story of TerranLands;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New animations for ALL enemies in the game: Some enemies have had their behavior reworked, for example the Rhino Beetle, which is no longer extremely aggressive and dangerous;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Enemies",
+     "items": [
+      {
+       "text": "Grass-Eater;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Spiny Carapace;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ghost Husk;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shiny Butterfly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hermit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New Quest System",
+     "items": [
+      {
+       "text": "Fully updated Quest Interface;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New NPC Quests;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It is now possible to review quests while exploring the caves;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mailboxes added (to receive certain NPC quests);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Quest Type: Rare Hunt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improvements to Melee Weapons: All four melee weapon types (Sword, Hammer, Dagger and Spear) have been improved, many with new mechanics;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hammers and Spears now have charged attacks: Hold for a moment to deal heavy damage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Daggers have new types of attacks;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "New options added to the options menu",
+     "items": [
+      {
+       "text": "Option to change Cursor size;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Option to invert Gamepad joystick axes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Background blur option;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New NPCs: Pipp and the Gardener;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated Main Menu;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated attributes interface;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New auto-sort inventory buttons added;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "To drop down platforms you now press the jump button while holding S or the joystick down;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Buff Statues added;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Statue Buffs now work on a timer instead of areas;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Potion effects now pause if you enter a cutscene;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Boomerangs no longer pass through walls;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Descriptions added for inventory buttons;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shop interface updated;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shops will always have 1 guaranteed Rare Item for sale;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New explosion animations for Bombs and Fireworks;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bomb area increased by 25%;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flying enemies now stop chasing if they stay far away for too long;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Collectible resources now glow slightly;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It is no longer possible to use healing items if your health is full;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It is no longer possible to use mana items if your mana is full;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minions now show their lifetime while holding their respective staff;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Backgrounds received parallax improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "That’s the big list of changes. Soon I’ll bring you news about the full game, stay tuned to the game’s news tab on Steam :)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Have fun and thank you all for the support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 40,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0,
+    "topNew": [
+     "Grass-Eater;",
+     "Spiny Carapace;",
+     "Ghost Husk;"
+    ]
+   },
+   "headline": "Fully updated Quest Interface",
+   "keyChanges": [
+    "It is now possible to review quests while exploring the caves",
+    "Mailboxes added (to receive certain NPC quests)",
+    "New Quest Type: Rare Hunt"
+   ],
+   "sourceIds": [
+    "steam-2508640"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2508640/view/1824459501607381"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-12T16:32:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-2508640",
+      "checkedAt": "2026-12-02T16:25:25.270Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-12T16:32:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2508640",
+      "checkedAt": "2026-12-02T16:25:25.270Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-12T16:32:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:25.270Z"
+  }
+ ],
+ "issues": []
+}

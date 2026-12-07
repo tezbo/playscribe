@@ -1,0 +1,847 @@
+{
+ "game": {
+  "id": "psychonauts-2-14741",
+  "igdbId": 14741,
+  "name": "Psychonauts 2",
+  "cover": {
+   "imageId": "cob7mx",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob7mx.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4lj",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4lj.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "psychonauts-2-14741@major-2022-08-17",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Latest Update Released for Windows",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-08-17T22:59:06.000Z",
+   "notes": [
+    {
+     "title": "New features for Windows",
+     "items": [
+      {
+       "text": "Added Simplified Chinese text language including in-game art and signage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added UI Improvements for all languages including larger font sizes and layout adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Added Simplified Chinese text language including in-game art and signage",
+     "Added UI Improvements for all languages including larger font sizes and layout adjustments"
+    ]
+   },
+   "headline": "Added Simplified Chinese text language including in-game art and signage",
+   "keyChanges": [
+    "Added UI Improvements for all languages including larger font sizes and layout adjustments"
+   ],
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4584121659778622226"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-08-17T22:59:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.698Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:42:33.725Z"
+  },
+  {
+   "id": "psychonauts-2-14741@post-2022-06-11",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Achievements are now available for macOS and Linux players",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-06-11T01:06:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "macOS and Linux players can now unlock achievements while playing on those platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4480532686353036738"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-06-11T01:06:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.698Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:51:58.698Z"
+  },
+  {
+   "id": "psychonauts-2-14741@major-2022-05-24",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Latest Update Released",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-05-24T16:12:00.000Z",
+   "notes": [
+    {
+     "title": "The latest update contains the following exciting changes",
+     "items": [
+      {
+       "text": "Add two additional text languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix stability of the Strike City checkpoint at the end of the level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "macOS and Linux versions released.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "In addition, here is more information about the new Mac and Linux versions.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "macOS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General information and troubleshooting",
+     "items": [
+      {
+       "text": "Save data location: ~/Library/Containers/com.doublefine.psychonauts2/Data/Library/Application Support/Epic/Psychonauts2/Saved",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Run the game on the latest macOS version if possible (12.4 as of May 2022) to ensure stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Xbox gamepads are not fully supported. Please use a PlayStation 4 or PlayStation 5 gamepad",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Due to the large file size, app verification that occurs the first time you launch the game may take several minutes to complete on SSDs, and upwards of 15 minutes on slower hard drive storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changing resolution is handled by the \"Resolution Scaling\" slider found in the Settings > Graphics menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Save data is located in: ~/.config/Epic/Psychonauts2/",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game may crash at launch or when attempting to alter Display settings such as Window Mode. Please try the following troubleshooting solutions:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Use alternate display drivers, found in Software & Updates > Additional Drivers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Go to Settings > Appearance and reposition the Activities bar to the bottom of the screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Use an alternate desktop environment (DE) such as Gnome on X.Org or Ubuntu on Wayland",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Try changing the resolution with the \"Resolution Scaling\" slider found in the Settings > Graphics menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 12,
+    "ps5": 1
+   },
+   "headline": "Fix stability of the Strike City checkpoint at the end of the level",
+   "keyChanges": [
+    "Add two additional text languages",
+    "Xbox gamepads are not fully supported. Please use a PlayStation 4 or PlayStation 5 gamepad",
+    "Save data is located in: ~/.config/Epic/Psychonauts2/"
+   ],
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4292505348843992346"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-05-24T16:12:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.697Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-05-24T16:12:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.697Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-05-24T16:12:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:01.573Z"
+  },
+  {
+   "id": "psychonauts-2-14741@1089619",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Update 1089619",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-22T19:29:41.000Z",
+   "notes": [
+    {
+     "title": "Update 1089619 addressed the following issues",
+     "items": [
+      {
+       "text": "Fix intermittent hitches on PC.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix water in Bob's Bottles displays incorrectly in photo mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix lighting issues in Strike City and Cassie's Collection",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix dialog tree delay in Fatherland Follies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Panic Attack not using its phantom attack during Psychoseismometer battles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix water in Bob's Bottles displays incorrectly in photo mode",
+   "keyChanges": [
+    "Fix lighting issues in Strike City and Cassie's Collection",
+    "Fix dialog tree delay in Fatherland Follies",
+    "Fix Panic Attack not using its phantom attack during Psychoseismometer battles"
+   ],
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4227186657156438906"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-22T19:29:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.696Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-22T19:29:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.696Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-11-22T19:29:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:01.571Z"
+  },
+  {
+   "id": "psychonauts-2-14741@1088619",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Update 1088619",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-11-02T16:09:07.000Z",
+   "notes": [
+    {
+     "title": "New features",
+     "items": [
+      {
+       "text": "Bonus Psychoseismometer unlocked in Otto's lab after finishing Gisu's quest, making it possible to unlock enemy achievements during post-game state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Check marks appear in location selection menus to indicate if all collectibles in a location have been found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Otto-Spot photo filter to show collectibles in the Otto-Shot photo mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Show all available figments in the figment viewer menu even if you haven't found them yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugs fixed",
+     "items": [
+      {
+       "text": "General stability improvements for all platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve environmental collision to prevent player and objects rarely falling through walls and floors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix issues related to fall death and water curse, and preventing them from being broken if interrupted by a cutscene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix duplicate characters and stray animation appearing in some cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix issue that could cause flickering around objects submerged in water.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve save checkpoints to prevent the player's save data getting into a bad state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve photo mode stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Expand the mental health advisory message.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "HUD improvements to prevent extra health brains from appearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve PS4 version's resolution and stability on PS5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Pause PC version when controller is unplugged.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Standardize PC controls between cutscenes and dialogue trees.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improve xCloud streaming touch controls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 12,
+    "balance": 0,
+    "other": 0,
+    "ps5": 1,
+    "topNew": [
+     "Check marks appear in location selection menus to indicate if all collectibles in a location have been found.",
+     "Otto-Spot photo filter to show collectibles in the Otto-Shot photo mode.",
+     "Show all available figments in the figment viewer menu even if you haven't found them yet."
+    ]
+   },
+   "headline": "Otto-Spot photo filter to show collectibles in the Otto-Shot photo mode",
+   "keyChanges": [
+    "Bonus Psychoseismometer unlocked in Otto's lab after finishing Gisu's quest, making it possible to unlock enemy achievements during…",
+    "General stability improvements for all platforms",
+    "Fix duplicate characters and stray animation appearing in some cutscenes"
+   ],
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4186652357042702185"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-02T16:09:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.695Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-11-02T16:09:07.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.695Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-11-02T16:09:07.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:01.571Z"
+  },
+  {
+   "id": "psychonauts-2-14741@1087126",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Update 1087126",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-09-10T00:01:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Game version is viewable in the Settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Version 1087126 addresses the following issues",
+     "items": [
+      {
+       "text": "The player could get blocked in Strike City.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unblock players stuck in the dam section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "The player could get blocked in Strike City",
+   "keyChanges": [
+    "Unblock players stuck in the dam section",
+    "Game version is viewable in the Settings menu"
+   ],
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4020014731796498457"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-10T00:01:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.694Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-10T00:01:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.694Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-09-10T00:01:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:01.570Z"
+  },
+  {
+   "id": "psychonauts-2-14741@1087071",
+   "gameId": "psychonauts-2-14741",
+   "displayName": "Update 1087071",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-09-03T04:12:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Game version is viewable in the Settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Version 1087071 addresses the following issues",
+     "items": [
+      {
+       "text": "The player could get stuck in Cruller's Correspondence if they quit after hitting the first lever and then resuming the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player could get stuck if they view the final tableau with Bob in the Mote of Light's quiet place and then quit and resume the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player may not be able to proceed past the Nose/Mouth Shrine due to missing instruments after the Panic Attack battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player could skip the moth introduction cutscene in Bob's Bottles and get blocked from progressing further.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player could get stuck if they unlocked Otto's gadgets in the post-game state and then quit without triggering a checkpoint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Poses for Otto-Shot were not available in the Windows version of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Steam version of the game would fail to start on Windows 7.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "The player could get stuck in Cruller's Correspondence if they quit after hitting the first lever…",
+   "keyChanges": [
+    "The player could get stuck if they view the final tableau with Bob in the Mote of Light's quiet place and then quit and resume the game",
+    "The player may not be able to proceed past the Nose/Mouth Shrine due to missing instruments after the Panic Attack battle",
+    "The player could skip the moth introduction cutscene in Bob's Bottles and get blocked from progressing further"
+   ],
+   "sourceIds": [
+    "steam-607080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/607080/view/4020014099090508620"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-03T04:12:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.693Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-03T04:12:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-607080",
+      "checkedAt": "2026-12-03T08:51:58.693Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-09-03T04:12:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:01.569Z"
+  }
+ ],
+ "issues": []
+}

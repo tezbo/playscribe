@@ -1,0 +1,5549 @@
+{
+ "game": {
+  "id": "chronomon-244487",
+  "igdbId": 244487,
+  "name": "Chronomon",
+  "cover": {
+   "imageId": "co87vh",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co87vh.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar29al",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar29al.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "chronomon-244487@major-2026-05-26",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update: Massive Controller and UI fixes",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-26T23:06:09.000Z",
+   "notes": [
+    {
+     "title": "Hello Monster Tamers and Farmers!",
+     "items": [
+      {
+       "text": "It has been a few weeks since the last update and a very busy one at that. I wanted to address the concerns over the controller issues in depth. Along with this, you may notice a change in the UI and scaling for most menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since Chronomon is multi-platform, it was absolutely necessary to make sure that any screen from phones -> tablets -> Ultra wide screen monitors etc looked good and scaled properly. This is in preperation with hopefully some upcoming good news...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We may be porting to consoles soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From here on out, I'll be focusing my time on completing the relationships and marriage feature as well as some light Co-op multiplayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Twist button added to player editor menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shops now sell all items available in the same day",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Items: Chain link fences (sold at ViceVale)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hotbar size settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Energy used during the tutorial is reduced to .25 of the normal amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Daycare monsters spawn in different positions instead of on top of each other",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Day of year and year now displayed in player info menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Button opacity minimum set for cloud loading (so never completely invisible)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better tablet UI menu sizes and fitting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mountain farm has a chance to spawn ore veins now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Starting pupil color set to blue (instead of white to help differentiate)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player head shape changed (nose added)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Left settings menu fader removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map menu zoom levels increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added confirm build dialog when upgrading a building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Placing paths now show ghost path",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Massive changes to main top menu in scalability to support ultra-wide monitors and tablets",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Tool-tips moved up a bit more on mobile",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clicking calendar button in player info menu now opens the calendar menu (when available)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mobile purchase buttons will now display other currencies converted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements to friends menu readability and UI scaling",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special channels on tv changed to not show noise screen. Missed channels will play until there are none. Then it will play whatever is on for the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battling in live mode now adds to job kills",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hatched egg monster no longer spawn with held items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items placed on top of objects now sit better in the middle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sleepy hat modifier increased from 2 -> 4 extra energy per hour slept",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mini tree border now shows when planting trees inside",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Celestial crop always drops its seed and is now not affected by farm skill harvesting ability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trees build inside buildings now have a little border around them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Umbra wilds areas added to map menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved farm monster AI. Watering, planting, harvest, lumbering and breaking rocks will detect if another monster is currently assigned to it. If the player handles the action, the monster will resume other duties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mobile fishing pull line button size increased and move further from the edge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory will update when open and monster removes or adds an item to it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Controller ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to navigate to all buttons in settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Back button can now close: top menu, Nickname menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After viewing monster, LT/RT no longer move past the monster menu and opens when in a chest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can open top menu after visiting settings in the start window then starting a new game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various held item give/take errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many controller navigation issues fixed ~30 changes and fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple PVP menu and sub menus fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Moving to main settings buttons uses left instead of back button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Build menu sort buttons visibility and build types size decreased to have 5 rows",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes in map scrolling with rJoy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Multiple back buttons changed from select to back (east)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to close top menu in certain menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to navigate after clicking time button in sleep menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map menu navigation simplified when teleporting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sell chest menu auto sell with north button, improvements in controller QOL",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to close PC tutorial when dialog appears",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quest menu now scrolls while you cycle through it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to press top menu buttons after accessing piggy bank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Move learner house not updating cost when cycling through it. Menu not accepting input after dialog to relearn move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pressing back button while choosing quantity in build menu closes entire build menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can't navigate left in mover relearner menu after opening it a 2nd time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collider size fixes for Chillspire build area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Raider send back spot in wrong place in raider hideout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some icons appearing upside down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish grinder giving back the same amount of meat no matter the quantity given",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Daycare monsters visually duplicating when cloud loading while game is open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual fixes (sitting on benches sideways, trees, grass etc on wrong layers, empty potion when breaking headstone)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Placing paths inside causes soft lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sprite map tearing inside farm maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Twisting furniture that has no other directions available causes soft lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hot bar number keys not working after opening tech menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frost Route fossil spot can't be accessed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Palmshore furniture store has duplicate items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Levi build menu had no translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jo-Jo tries to move to the building in progress when spawning back when he shouldn't",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some pvp opponent loading issues when choosing a fighter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mill is accepting seeds instead of just the crops",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some areas can lead into the void",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some areas in map menu connected to wrong area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some black areas in maps when zoomed out all the way or have a super wide device",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some map areas displaying more items to find than possible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While sitting, if you switch to a tool and try to interact it breaks the object and soft locks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple issues when starting a new game when another game had already been open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Legacy achievements not counting previously caught monsters for rare, legend and slime hunts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievement menu displaying wrong achievement when clicked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hatched monsters not showing up as rare or normal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Non-breedable monsters able to still breed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First opening move selection in battle displays wrong info",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monsters names in Chronodex first letter not capitalized",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nexus Slither game not resetting properly and hitting invisible objects. Apples spawning on edge walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nexus Breezeke game pipe hit boxes off. Able to interact before countdown begins",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements fixed: Monster Mash, Labour Leader, All farm max building levels, Golems, Geologist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player teleport on game open when leaving game on dock at farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish battles on dock forcing camera way off screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mine elevators doors in actual mines not opening or closing on button press",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple issues regarding the Move Relearner menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Highest mining level not being saved on floor 50",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Using ladder to reach floor 50 in the mines treats it like an elevator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character can move directly after finishing a build area, causing jitter when jumping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removing item from chest that a monster will plant before they are done issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Timers and monsters not pausing when in menu and setting applied (monsters will finish the current task and then wait)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Latest update breaking the move relearner \"accept\" button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nexus slither game has apples spawning out of bounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Silent Bugs",
+     "items": [
+      {
+       "text": "Checking achievements after taking held item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Navigating with controller in quest menu when there are no quests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 4,
+    "balance": 0,
+    "other": 98,
+    "ps5": 0
+   },
+   "headline": "New Items: Chain link fences (sold at ViceVale)",
+   "keyChanges": [
+    "Added confirm build dialog when upgrading a building",
+    "Improved farm monster AI. Watering, planting, harvest, lumbering and breaking rocks will detect if another monster is currently assigned to…",
+    "Fixed some black areas in maps when zoomed out all the way or have a super wide device"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1833968530883996"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-26T23:06:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.704Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-26T23:06:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.705Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-26T23:06:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.705Z"
+  },
+  {
+   "id": "chronomon-244487@major-2026-05-04",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .80587 - Idle Animations, bug fixes and more",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-04T12:36:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "EA Patch - .80587",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hello Monster Tamer and Farmers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From the previous update, I have decided to dedicate all time to squash bugs in preperation for 1.0. The last update provided me a way to view silent bugs that may not be seen by you or myself and of which were likely causing more prominent \"Ghost Bugs\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This latest update will handle quite a few of those silent bugs. In addition, a few new things were added!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The world felt a bit \"unmoving\" so NPCs will now have idle animations! Nothing fancy but a bit of love to get them up and moving. In addition, a nursery was added to Fenland forest for A. A means to choose what trees grow on your farm and B. A way to finish out Umbra Wilds build area for those that did not have the seed types needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Change Log",
+     "items": [
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nursery added to Fenland forest to purchase tree seeds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPC idle animations added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased chance to get an item while digging in the mines (5% -> 20%)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Farm room sizes changed in tiles needed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tiny: Same",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small: 20 (from 25)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Medium: (35 from 50)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Large: (50 from 100)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Huge: (> 50)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to withdraw hay when silo contains no grain (grass)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPC/Monster with idle animations reverting back to idle while actively moving causing jumping walking pattern",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Umbra brick paths in build area not able to build",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Daily farm objects sometimes spawning on other objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Farm mons getting stuck on treadmill after workout completes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Issues starting new game after starting a game (game no longer allows new game, force close needed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monsters sometimes being added to the battle twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Controller) Unable to call monster back while in monster mode using west button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nyra and Lyra rooms not able to be entered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sometimes while controlling a monster in the mines, they will stop moving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Farm bedroom system not increasing farm monster capacity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing some translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Silent Bugs Squashed",
+     "items": [
+      {
+       "text": "Sometimes building or placing an object doesn't exist when one isn't selected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Opening bottom PC buttons occasionally silently failing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Getting NPC random dialog can break sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Casting skills on the map sometimes causing pop up errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Issue getting random move in battle from monsters that don't exist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "While controlling monster and dying in mines, issue setting back to player control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trying to interact with monster when the object doesn't exist error",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Setting a monster to stay when it doesn't exist error",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Extra Sector and map checks performed to ensure they are not empty (causing map load issues sometimes)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Farm dropped items sometimes come back empty, breaking the save string",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trying to complete town board jobs that don't exist (controller only issue)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 1,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "Increased chance to get an item while digging in the mines (5% -> 20%)",
+   "keyChanges": [
+    "Sometimes building or placing an object doesn't exist when one isn't selected",
+    "Getting NPC random dialog can break sometimes",
+    "Casting skills on the map sometimes causing pop up errors"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1831432155577280"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-04T12:36:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.702Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-04T12:36:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.702Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-04T12:36:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.702Z"
+  },
+  {
+   "id": "chronomon-244487@major-2026-04-23",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .8058 Bug Fixes / ChangeLog",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-23T16:31:16.000Z",
+   "notes": [
+    {
+     "title": "EA Update .8058(x)",
+     "items": [
+      {
+       "text": "Monster Tamers and Farmers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are getting closer to the 1.0 update and just around the corner is the 1 year launch anniversary. We have come so far and still so much work to do!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Planned features Features that made it in this update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Umbra Wilds - Island exploration is now available! You can begin the quest speaking to a new camp located south of Palmshore. This will begin your journey to create a boat that will be available in your boathouse (once you upgrade it) and include quite a few things!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4 new Monsters (Nephlume, Nephlord, Wyrmie, Mantiraith)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3 large maps to explore",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5 new build areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Antique decoration set (Bed, chair, couch, multiple tables, wall art and much more)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fossil Museum - Scattered around the world will be areas that you can now dig up with your shovel giving you valuable fossils. These fossils can be given to a new town build area in Fenland Village once it has been built. Complete the set and get access to 1 of 2 rare monsters (Choice between Scorchip or Burmadon) both of which have an evolution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upcoming Features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Relationships and marriage are currently in the works! Please feel free to let me know what you think, i'll TLDR it here but if you are interested, there is a steam discussion on the topic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Romancing will have 4 stages. Friendship -> Dating -> Marriage -> Children",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To start, 6-8 candidates will be romancable. More information available as we get closer (or in the steam discussion)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(Changes being added for sub-versions ongoing)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Change Log",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bookshelf added to Levi's house to explain farm room system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monsters without assigned personalities from previous updates will get a random one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recall monster button shows when monster is in control (again)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mining set now gives 15% chance to increase ore dropped by 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory item info panel larger size on mobile devices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Collecting honey from Apiary now adds \"Wilderness\" exp to player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mobile fishing buttons will always show even with controller connected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mobile dragging object no longer triggers move when going over buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only 1 monster can help forge at a time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mine creation timeout increased to 15 seconds for older devices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player eating food now reduces the one used if multiple (or diff quality) in inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPC emojis now always show up in front of objects in the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While entering the mine elevator, if monster is further than 15 tiles, it no longer walks to you",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Follow monster no longer jumps ledges with you if in stay mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain ground objects can no longer have items placed above them (ie. Treadmill)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Send bug report directly to discord button in settings added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All IAP issues will automatically be sent to dev",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advanced IAP testing for low end mobile devices having issues with premium purchase: --- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can see the barn from inside the raider hideout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Random teleport from vicevale raiders to barn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fossil museum loading wrong data in cloud loud causing game lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rare mobile issue where fishing buttons will not appear and it detects a ghost controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tap to move toggle not saving between sessions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Regrowable crops show wrong days left when watered vs not",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain farm rooms not registering properly (Artisan Chamber -> Apothecary)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mon bathroom not being used",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interacting with farm monster while the are transporting an item, drops it on the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster beds staying occupied after waking them while they are sleeping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill books can be used infinitely until closing the use item menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When 2 monsters are helping forge and one leaves, timer stops going down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Merchant NPCs that move can start walking while you are shopping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish on tv screen staying open when switching to weather",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rare error when closing monster summary from cloud menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Error when getting fossils without shovel in inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mining life level increase affecting all crafting items instead of just ore bars",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Museums show items not donated upon startup or first update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Random portal at boathouse on east side when walking up against it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soft lock when trying to break training equipment down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster workout infinitely on the same machine... all day",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Face accessories meant to mask all hair not working when quit to main -> back in game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Occasional item stack issue in the inventory making it look like there are no more spaces left",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Potions in battle causing double attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some items usable when they aren't supposed to be",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Festival decorations are active when starting a new game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster daily training not resetting if not deployed to the farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some build areas not active. Fenland cemetery not showing buildable objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sunrays sometimes showing up in Mining town",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player sometimes jumps out of bed into a wall if the bed is next to one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes to typos / grammar issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New umbra wilds build area has some placement / unplaceable items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sacrifice chamber giving back items with 0 quantity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can continue placing build area objects even after it's been placed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game not pausing in menu when setting is activated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Silent Bugs Squashed",
+     "items": [
+      {
+       "text": "Displaying skill animations from monster info menu when none exist (phase and a few other skills)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trying to use a held item in battle that doesn't exist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trying to cast a skill on the map where the animation doesn't exist",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Getting harvest changes from farm monsters on new day silent fails",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Open settings menu and pulling playerID when not connected to the server",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Leaderboard billboards not initializing when server not connected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mobile \"restore purchase button\" fails when not on official store (warning will appear now)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 8,
+    "balance": 0,
+    "other": 68,
+    "ps5": 0
+   },
+   "headline": "New umbra wilds build area has some placement / unplaceable items",
+   "keyChanges": [
+    "Trying to use a held item in battle that doesn't exist",
+    "Trying to cast a skill on the map where the animation doesn't exist",
+    "Getting harvest changes from farm monsters on new day silent fails"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1830797770233657"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-23T16:31:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.700Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-23T16:31:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.701Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-23T16:31:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.701Z"
+  },
+  {
+   "id": "chronomon-244487@post-2026-02-25",
+   "gameId": "chronomon-244487",
+   "displayName": "EA .8049 Fishing Channel + Fixes",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-02-25T21:21:54.000Z",
+   "notes": [
+    {
+     "title": "Update .8049! Fishing Channel && Bug Fixes",
+     "items": [
+      {
+       "text": "There were a few rare but important bugs to address so this patch was pushed out to address them. I want to also address a few controller issues where a/b for dialog advancing are swapped. For anyone with the issue, disabling auto steam input in the controller settings before starting the game will fix this. The next update will have this automatically handled as well.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "I'm amazed after a year since EA launched that bugs are still popping up. Good news is they are on the rarer side and will be addressed like any monster tamer; Full force.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--- Upcoming Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have a few features that I planned for 1.0! I will be working on them over the coming weeks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boathouse Island Exploration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The boathouse will soon transport you to a faraway island, ripe with new opportunities and hours of exploration and fun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Multiple new maps to explore including a tiny broken down village you can help repair",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New Chronomon to battle and catch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Find all NPCs and convince them to join the new village",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Many new buildable areas to craft and clear for",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New craftables and farm decorations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Solaris Town Build",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Solaris's first town build will have a giant battle tower, similar to the arena but deeper mechanics for the end game players. (similar to Pokemon Battle towers)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Marriage and Romance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "It was and still is my intention to add deeper NPC gameplay, allowing players to date and marry other select NPCs and have them join you on your farm. Let me know who you want to flirt with! Marriage will not be gender bound but will have \"heart events\" that determine how you want to move forward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "I have been wishy-washy on this subject but after reading a few user comments, I do believe taking the extra time for multiplayer will be a net positive no matter how absurdly hard it is to implement. I have always stood by making Chronomon for the player and by the player. This will absolutely push 1.0 back but I just know it will be worth it. PLEASE let me know what specific multiplayer features you want to see and help shape what you want from Chronomon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--- Update Log ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monster info in battles now show if a monster is holding an item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fishing channel: Tuesdays feature rare fish, where to find them and how to get them: --- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missing translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shops no longer open menu if the merchant is too far away",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Beezap element 2 changed to insect -> both drop zynther instead of honeycombs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stalking monsters will now check steps to spot and not engage if more than 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some eyes not showing when fishing looking south",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Farm debris spawn chances changed to include a better variety",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mining life skill Drop down level and Refining now implemented",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Night monsters now give 2x increased EXP gain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Night monsters are strong only when the player is in control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boss EXP multiplier increased from 1.25 to 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mons can no longer learn the same move twice",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Palmshore shopkeeps not interactable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Interacting with farm monsters shows energy and hunger in info pop up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Item selling cost no longer shows up if you haven't sold it before",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Imprints Fixed: Molten Core: --- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Restore purchase button not updating properly (for odd purchases, promo codes)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Register button showing for non premium accounts and in settings before starting the game -> also causing data loss when trying to register before starting the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some collisions missing inside towns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Undisclosed item duplication bug",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Recalling monster as live battle initiates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Random night encounters sometimes spawn unrelated weak chronomon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Rare) Area pop up is small after sleeping then exiting quickly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monster attack animation moving them at start of battle to different location",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Running from multiple monster back to back causing soft-lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mines sometimes staying lit for a few seconds when entering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trainer battles sometimes summoning mon into objects/walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Camera in PVP sometimes making background all black",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Battle camera not waiting for mon to stop moving before setting zoom level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ladder spawning off center when live battling in the mines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Seeds not using sometimes -> Farm perk LV 10 not activating properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Certain trainers not leaving the battle and turning off instantly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New farm debris not setting to current season sprite",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Foragable debris on farm not loading back in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Grass in museum changing with season",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Palmshore boss getting stuck in cutscene if skipping dialogue too quickly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Soft lock in battles when no moves left or using a multi-hit move and killing selected monster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPC schedule and location fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 58,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Multiple new maps to explore including a tiny broken down village you can help repair",
+   "keyChanges": [
+    "New Chronomon to battle and catch",
+    "Find all NPCs and convince them to join the new village",
+    "Many new buildable areas to craft and clear for"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1825727806706014"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-25T21:21:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.698Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-25T21:21:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.699Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-25T21:21:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.699Z"
+  },
+  {
+   "id": "chronomon-244487@major-2026-02-11",
+   "gameId": "chronomon-244487",
+   "displayName": "Chronomon EA .8040 Price Reduction And Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-11T16:32:31.000Z",
+   "notes": [
+    {
+     "title": "Hello Monster Tamers and Farmers!",
+     "items": [
+      {
+       "text": "The time has come for the massive pre-1.0 release (just to double check compatibility and bugs). With this update comes quite a few changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Price Reduction",
+     "items": [
+      {
+       "text": "Steam: $14.99usd -> $9.99usd",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mobile Android/Apple: $9.99usd -> Free to try and $4.99 unlock full game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The reason for the price drop is to stay competitive (but let's be honest, there are a ton of AMAZING games for $15) and I felt although Chronomon has a ton of content, that it was only fair for the price to reflect the experience. On another note, Chronomon has not done that well in terms of sales, the customer is always right and with the reduction i'm hoping more people will give it a try.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Current News",
+     "items": [
+      {
+       "text": "Multiplayer -I would like to be as transperant as possible. I have spent the last few months working on the live multi-player. It still needs more work but in reality, I'm not sure that adding it in anymore will be feasible (server-costs). As much as I want to keep going, Chronomon just isn't doing well enough to justify the costs that are going into it. HOWEVER, if the new update and 1.0 go well I will 100% continue it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Status of Multiplayer: A ton of it is already done and working, realistically players could join granted I didn't allow player 2 to leave the farm. The issue is the world spawns, cutscenes and syncing the towns. Everything else is ready to go. Turns out multi-player is a massive amount of work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "1.0 Release",
+     "items": [
+      {
+       "text": "This will be the final pre-release before 1.0. I want to make absolutely certain that all bugs are tackled and most importantly, the controller feels natural. This has been by far the hardest thing to tackle coming from being a mobile dev only.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Update Log",
+     "items": [
+      {
+       "text": "(Kinda massive)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "--- Features ---",
+     "items": [
+      {
+       "text": "Farm room system - create specialized rooms that give perks and new monster actions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Monsters - Goompkin, Rootmourn, Strawling, Scornrow, Hydroid",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Items - Torch, Lamp Post",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Holding torch in hotbar now increases the players lighting size at night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Twist more objects on farm: Crafting table, CIM Table, Potion Table, Tombstone, Training Dummy, Apiary, Fish Grinder, Bait Rack, Blackboard, Pool Table, Server, School Desk, Pink Weight, Fireplace, Large Dresser, Stove, All chests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Monster will now train on each equipment each day instead of just picking one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Scythe upgrades harvests crops in larger sections",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Player can now sit in chairs (Only ones on the farm) from any direction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Wheelie can be upgraded for faster speeds at the smith",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Items: Monster Toilet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Room Types Added",
+     "items": [
+      {
+       "text": "Bedroom: Heal energy faster when napping (1.3x faster), +1 Friendship, +1 monster on farm for each unique bedroom type",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Map Build Objectives: Some maps will have build/break objectives to \"pretty\" up the area and unlock new recipes and decorations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Crafting Items: Brick Wall fence, Evo Core, Goop Torch, Log bench, Wood stool, Crate, Log Pile, Arrow Sign post, Pallets, Brick Pile, Toilet, Sink, Plunger, Towel Rack, Metal Shelf, Toilet Paper, Laundry Basket, Shower, Sink Cabinet, Garbage Bin, Manhole cover, Burning Barrel, Empty Barrel, Orange Pylon, Skinny Pylon, Air vent, Air cover, Safety Cone, Brazier, Short Stool, Hat Rack, Clothing Rack, Vases, Lantern, Log Stool, Log Round Table, Sand Castle, Beach shovel, Beach Bucket, Barricade, Steel Sink, Steel Table, Table Knife, Wheel Cart, Fancy Bench",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Tv episode: Craft brick walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shops: Bathroom decorations in Vicevale, Misc items in Fenland",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Crops: Coffee Beans",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Crafting Items:Wood Casket, Basic Casket, Stone Casket, Grave Shovel, Fancy Headstone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "PVP rewards. 21 for each pvp group (Rewards and PVP points reset monthly)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "PVP leaderboard added to Vicevale",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bathroom: Monsters will #2 in the room instead of randomly dropping \"item\" on the ground. +1 Friendship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Gym: Workout speeds increased 1/3 faster. +1 Friendship. +1 workout to category when finished a full set. Total max training per type increased by 10%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Workshop: 20% decrease in crafting times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Techlab: 20% decrease in crafting times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Apothecary: 20% decrease in crafting times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Forge: 20% decrease smelting times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hatchery: 20% decrease hatching times. +1 random aptitude on hatching",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Artisan Chamber: 30% decrease crafting times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Simple Kitchen: 10% decrease in cook times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Kitchen: 15% decrease in cook times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Playground: +1 Friendship per day",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Items",
+     "items": [
+      {
+       "text": "Prisms for each stat (+20)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Night Walkers (stops random night encounters)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "--- Balancing ---",
+     "items": [
+      {
+       "text": "Chronomon below level 15 gain an additional 25% EXP in battles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Total rebalance on cooked food. Adds together all base craftable item amounts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Monster skill buttons can be rebound independent from player buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "--- Customization ---",
+     "items": [
+      {
+       "text": "New Hairstyles: Bangs, Bangs with bun, Bangs double buns, Afro, Cowlick, Buzzcut, Medium Messy, Wavy, Updo, Single bang, Single bang ponytail, Long Hair straight, Braids, Military cut, Comeover, Balding, Throwback",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Lower Outfits: Long Dress, Beekeeper hat and suit (No bee stings and +1 honey drop)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "--- Controller ---",
+     "items": [
+      {
+       "text": "Controller: When minimizing while in battle and choosing action, nothing highlighted and can't move around when coming back in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle \"back\" button and Mon PC exit changed from select to cancel button (B)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "West button can twist an object while moving it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster storage menu fixed for navigation and \"sort\" auto-clicking when moving to it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smith menu, count selector exit now cancel (B)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/R1 actions skipping (doubling) after building or crafting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exiting out of shop with B when you can't purchase leaves the dialog up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mon PC not closing with controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Right Joystick Click changes the top right menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Left Joystick Click quick summons/removes first monster in party",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tutorials not allowing you to click through sometimes, soft locking game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "R-Joy used to navigate credits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "--- Other Changes ---",
+     "items": [
+      {
+       "text": "Some monsters will now only show up in the correct in-game season",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All fire monsters now light up at night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Air Defence and Attack imprints swapped for 2nd upgrade",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some Settings from main menu texts not updating in from Main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster faces in storage can now show up as Rare",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotbar key binding text turns on and off when changing out devices",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Game time paused when sleep menu is open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mobile: Left button harder to click then the others, hitbox size fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dialogue open/close animation and small wait time after closing to keep from doubling up on next interaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovering with mouse over items shows info pop up faster",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "PC: Clicking item while trying to get one back only needs 1 click, no longer click then press select button",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed on screen buttons for fishing and added helper tooltips",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Choosing moves in battle possible for keyboard now",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Ending battle wait times reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mines no longer use FOW but are darker always",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fire decorations lighting size increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mine doors changed to be more obvious",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated layout to NPC menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Refined farm monster movement for better walking, item locating and pathfinding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shovel now used to uncrop plants instead of scythe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upgraded watering can now only waters crops that aren't watered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scythe no longer un-crops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can no longer move object where player is",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor graphical changes to the smith menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elevator menu exit changed from select to B. Navigation between buttons fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player no longer has a stewie football head when looking forward/backwards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Farm monsters can walk over each other and you can walk through them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interacting && drag to move objects now target the top most objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects can now be moved onto rugs without needing to place it down first",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monsters will no longer consider the mill, headstone as an inventory source",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decorations dynamically change in position depending on what's under them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decorations that previously could only be on objects can now be on the ground as well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modified a few Chronomon descriptions to be shorter and changed duplicates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Palmshore flea market door tied to Sarkix friendship removed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time between showing choices increased slightly to keep from double clicks on controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smith now shows tool to be upgraded instead of current quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pupils and body color now show in VS screen and dialog screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player life skill EXP gained for each watered plant with upgraded watering can now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "White fence fixed to need axe instead of hammer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Opening an NPCs private bedroom brought down from MAX (500) to Friends (300)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item images no longer stretched in sell chest menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Levi will find the shipping chest on the farm and move to it instead of standing at the spot in front of the house",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can no longer place random items like meat in the flower beds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If monster pathfinding is too far, they will teleport to the spot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Default tools unlocked to be craftable when joining your first Multiplayer game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extra bed added to all Inns for multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pathway tiles sprite tearing fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Default dialog text size increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed dropping items on death",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish can now be stacked based on quality. Weight remains but replaced with highest value when stacked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items given in cutscenes are sent to farm mailbox when no space instead of dropped",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skills learned or swapped get max MP",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster spawns happen in town if they are meant to now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added menu to new game button warning if an account is already active",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controller changes made in Mon PC so it works better",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP item: Echo Seals used for purchasing from special shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP loss reduced max points from 20 -> 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP wins gain 3 echo seals and losses gain 1 echo seal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP raider selection now randomly grabs one from the users 10 above and 10 below instead of tier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "French ascend/descend letters showing up extra small (font changed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some translations missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed \"move\" button in inventory (legacy button no longer needed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed text sizing in Building menu to fit properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "SM chest capacity 6 -> 10. MD chest capacity 18 -> 20",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "--- Bugs ---",
+     "items": [
+      {
+       "text": "Donate in towns causing soft lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPC friendship doors fixed: Spiro, Nexari, Viedra, Daniel, Skaudi, Dorrain, Seraphina, Veliora, Desi, Lyra, Nyra",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Translations fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Issue with accidental object dragging when moving on mobile",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Give NPC present image shows up wrong in town menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missing colliders in maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gifting NPC soft-lock sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Issues with NPC save data causing certain data to be wiped",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Issue fixed where monster finishes training and gets stuck or doesn't workout again",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Controller move item issue in inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some chairs making you get out the wrong way",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Soft lock when opening the game, having a monster following, exiting to main (not full close) then cloud loading with no monster following",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lumibot face image showing up as the wrong icon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Opening main menu before completely exiting elevator in mines causes soft-lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mine containers spawing on walls sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Farm monsters not always going to beds to sleep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dragging items on farm too quickly sometimes causing soft-lock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Town popularity not increasing past 1 (Max 2000 per town)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crops marked incorrectly now allowing monsters to walk through them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fences not keeping correct sprite when objects placed below/above them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fence gates changing to closed sprite when altering fences around them but staying open",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Can't remove crop with new shovel method",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shop menu not selecting available item on controller when removing 1 after purchase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monster info menu showing default values if no monsters in the team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cobiotos in Obsidian Hollow walking around in the void sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Phase skill giving enemy boosts instead of self",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Energy tutorial causing soft lock when inventory is full",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ocean farm not allowing ocean fishing when on beach area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Interacting with battle only monsters shows you pet them first",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sprite sort order on Umbrella decoration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some items shown as \"sold\" when they haven't been. Fix applies to new games only",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Battle system staying active when quitting to main just as a battle happens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Wood fences connecting to the forge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Town Festivals showing up 1 day after than the actual day",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Founders Day festival not showing up for some users",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Able to move objects onto the Monster PC in the farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some NPC pathing for schedules (Daniel leaving shop)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Using status healing items on monster without a status issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Teleporter occasionally not opening when walking on it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Multiple issues with interacting when no auto-tool set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Opening map inside mines causes error",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Monsters sometimes spawning on objects inside mines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Missing sprites on trees in Fenland forest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Obsidian Hollow ladder not functioning after 2nd use",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Small dressers on wrong layer (acting as rugs) and certain \"topper\" decorations floating while on the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Occasional rock in mines spawning in void",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Light sometimes not setting properly when entering the mine during dawn/dusk",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Achievement for collecting only checking when building, not collecting as well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Summon sounds in battle still playing when sound turned all the way down",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changing UI back keybind to normal letter exits nickname menu when pressing it",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Auto-Swap setting not stopping the auto swap from actually happening",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Flower beds masking top of players head when walking below it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Flickerwing quest/cutscenes not playing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Click to move/interact issues fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Daycare soft-lock when taking out 2 monsters in a row. Not loading monster in cloud loads",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Museum soft lock when using space to navigate. Museum sometimes not giving back final reward",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Map loading issue when spawning game on teleporter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Info buttons while viewing monster summary not on if player party has no monsters and checking the PC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Large hair showing improperly while wearing a hat that should cover the top while jumping in to bed/using tools",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Losing a raider battle keeps the Chronomon on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tool downgrading when in a chest and breaking it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "East controller button not working with live monster battle skills",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Night walking boots causes pop up error",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All Held item icons wrongly assigned after adding in new PVP items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Meteolite collision bounds too large",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Echo Seals text after winning displaying wrong text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Exp is modified when assigning monster to fight in pvp",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Mons in Palmshore 2 map able to commence battle from further away than normal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chests in map not opening or staying open when collecting item",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Can't select building to upgrade (from latest Beta)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Shop Keeper discounts not showing when selecting quantity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Back/Body accessory not showing in dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player face disappearing after yawning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changing direction on stairs no letting you move",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Room Types Added"
+   ],
+   "digest": {
+    "new": 33,
+    "fixed": 75,
+    "balance": 3,
+    "other": 80,
+    "ps5": 0,
+    "topNew": [
+     "Farm room system - create specialized rooms that give perks and new monster actions",
+     "New Monsters - Goompkin, Rootmourn, Strawling, Scornrow, Hydroid",
+     "New Items - Torch, Lamp Post"
+    ]
+   },
+   "headline": "Farm room system - create specialized rooms that give perks and new monster actions",
+   "keyChanges": [
+    "New Monsters - Goompkin, Rootmourn, Strawling, Scornrow, Hydroid",
+    "New Items - Torch, Lamp Post",
+    "Holding torch in hotbar now increases the players lighting size at night"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1824459501604267"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-11T16:32:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.696Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-11T16:32:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.697Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-11T16:32:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.697Z"
+  },
+  {
+   "id": "chronomon-244487@patch-2025-08-20",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Patch .8023",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-20T15:35:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8023 Released",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Side Quests Added: Ca'raijyn, Tariq, Lyra, Keith",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item info pop-up moved to left side of screen to for sure not cover the hotbar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Crop tiles now blocked from having debris grow on them daily",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed move swap menu discard/confirm button to be more obvious",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player pupils now change in the player info menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Farm mon teleporting outside buildings if not the barn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP loading into a black screen in any match style",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Nice map monsters sometimes not where they are supposed to be (in walls or void)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Veyrin meetup cutscene in 3rd town not activating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Level 100+ mine rooms sometimes not removing all FOW",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Animation and soft lock issues with mining town elevator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tariq, Keith schedule path wrong",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can't remove item from sell chest on farm sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No night monsters spawning in South Farm 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing collisions in Chillspire on fireplaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Butterflies spawning in Obsidian Hollow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Text issue showing where monsters show up in Chronodex",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Containers spawning in and near doors in the mines",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "Side Quests Added: Ca'raijyn, Tariq, Lyra, Keith",
+   "keyChanges": [
+    "Crop tiles now blocked from having debris grow on them daily",
+    "Farm mon teleporting outside buildings if not the barn",
+    "PVP loading into a black screen in any match style"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1808601382414195"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-20T15:35:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.692Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-20T15:35:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.692Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-20T15:35:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.692Z"
+  },
+  {
+   "id": "chronomon-244487@patch-2025-08-13",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Patch .8021",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-13T17:16:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8022",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Small patch today to fix a few long lived bugs but most importantly, add in quick tap/click to turn. Don't ask how this wasn't in. I hope it helps!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quick Tap/click to turn player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Schedule additions: Clover,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Side quests added for: Scotty, Mr. Lift, Clover, Hopper, Crafty, Faye",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory button slots size increased",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player pupils will now only change color instead of the whole eye",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turn delay settings button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fishing and finish crafting items dropped auto move to player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovering over hearts show exact friendship amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hovering over Imprint borders show tree type (Attack, Defense, Support)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inventory items sometimes going invisible when dragging or swapping",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L2/Shift button not working sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster skill buttons staying open if entering turn-based battle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "Quick Tap/click to turn player",
+   "keyChanges": [
+    "Side quests added for: Scotty, Mr. Lift, Clover, Hopper, Crafty, Faye",
+    "Player pupils will now only change color instead of the whole eye",
+    "Fishing and finish crafting items dropped auto move to player"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1807966710821269"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-13T17:16:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.691Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-13T17:16:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.691Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-13T17:16:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.691Z"
+  },
+  {
+   "id": "chronomon-244487@patch-2025-08-11",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Patch .8021",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-11T14:03:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8021",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previous updates broke the auto-sign in for online accounts. I have added a new button in the settings menu (other) that will let you link your local data back up to that account.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Be sure to be in the game before doing this, the save afterwards to get the data back up to recent. Let me know if you have any questions or issues!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Max level monsters are no longer included in the EXP share",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Meet Isabella first cutscene can be activated in other schedules now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added \"Re-Link\" account button to settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fishing items automatically move to player now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item info pop up no longer shows when dragging (to keep off hotbar): --- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Settings save/load issue causing cloud load issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First game run though, monsters will not work on the farm, just walk around",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing tile in Camillia allowing void walk",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Long trainer names not fitting in VS screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lighting sometimes stuck on the screen on day changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quests requiring quality specific items not accepting when quality is > normal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quests requiring items to be stacked to finish it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Held item image wrong when viewing the monsters info",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cloud save/load issues with logging user out on new device",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Marcus not showing up after cutscene issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Black screen when sleeping in town and going into a new day",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some mine chests not giving any items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some black parts in Mine levels (89)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing collider in forest farm allowing monsters to walk-through into water",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 22,
+    "ps5": 0
+   },
+   "headline": "Max level monsters are no longer included in the EXP share",
+   "keyChanges": [
+    "Meet Isabella first cutscene can be activated in other schedules now",
+    "Fishing items automatically move to player now",
+    "Item info pop up no longer shows when dragging (to keep off hotbar): --- Bugs ---"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1807332909701064"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-11T14:03:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.690Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-11T14:03:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.690Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-11T14:03:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.690Z"
+  },
+  {
+   "id": "chronomon-244487@major-2025-08-07",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .8019 Translations",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-07T14:44:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8018",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update may seem a bit smaller but translations are no joke of a feature to implement. Note* These translations were not professionally done. Because of the massive amount of text in game, I was not able to financially handle it. For this I apologize.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I have a few discord users helping comb through the translations, if anyone has any issues, wants too help please don't hesitate too reach out and I'll get them fixed!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Translations (Simplified Chinese, English, French, German, Japanese, Korean, Portuguese, Russia, Spanish): --- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All plots created have a chance to give worms (not just the center 1) with shovel upgraded",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Worm chance increased from 5% to 10% when using shovel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tutorial quests : Find bait, Fishing, Fish grinder, Firepit cooking, Heal w/ Items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"Grind All\" button added to grinder",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP points given when winning clamped to 5 lowest (previous 0): --- Items ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish Grinder (Creates cookable fish meat)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish Meat, Grilled fish: --- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto player sign-in issues not allowing cloud saving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Incubator top part showing up in front of large items near it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Town Job achievements not activating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Job board complete and item image open when no jobs left",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "All plots created have a chance to give worms (not just the center 1) with shovel upgraded",
+   "keyChanges": [
+    "Worm chance increased from 5% to 10% when using shovel",
+    "Tutorial quests : Find bait, Fishing, Fish grinder, Firepit cooking, Heal w/ Items",
+    "PVP points given when winning clamped to 5 lowest (previous 0): --- Items ---"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1807332909573284"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-07T14:44:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.689Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-07T14:44:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.689Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-08-07T14:44:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.689Z"
+  },
+  {
+   "id": "chronomon-244487@major-2025-07-29",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .8015",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-29T16:34:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8015",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ViceVale Festival - Neon Lights",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vicevale NPCs extra schedules",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Neon Nexus arcade mini games (Breezeke Blitz, Incheon Slither, Scorch Squadron)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quick sign-in button added to cloud loading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto deposit/withdraw all items button for inventories",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chillspire Build Level 2 - Move Relearning house",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Massive pathfinding overhaul for farm monsters increasing performance, battery life and stopping intermittent lag",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Farm monsters can now work while in any building",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hot bar will always clamp to right side of screen when opening inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rottato evolution line rare color changed from green -> purple",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 2 more shop NPCs to Chillspire (to stop confusion on where to interact)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Town builds now require creds on top of materials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map fixes in Vicevale and nexus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Specia shops can now accept items as a currency",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Farm monsters can now be walked over while following",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly improved startup times especially on mobile devices",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Items ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decorations: Arcade machine, Lumibot Plushie, Speakers (LG, SM), Gamer Art",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lumibot helmet",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Controls ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some keybindings don't save/load properly when moving from controller device to keyboard device",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Can't click top button with start key sometimes on game startup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Meet Veyrin after first cutscene in Fenland not activating",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Krimidual up idle animation fixed (was choppy). Penguinetic face image wrong",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Front tile while digging soil watering itself",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lag issues while farm monster is checking for next task when not in farm area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chronomon PC double cycling though pages with Q/E",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Issues with spawning in the void (caused by minimizing/soft closing game)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Debris spawning sometimes on houses, bridges and stairs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Debris only spawning in the top left part of the farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing tillable spots in mountain farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cloud load issues with new festival system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 34,
+    "ps5": 0
+   },
+   "headline": "Added 2 more shop NPCs to Chillspire (to stop confusion on where to interact)",
+   "keyChanges": [
+    "ViceVale Festival - Neon Lights",
+    "Vicevale NPCs extra schedules",
+    "Neon Nexus arcade mini games (Breezeke Blitz, Incheon Slither, Scorch Squadron)"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1806064758776399"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-29T16:34:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.688Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-29T16:34:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.688Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-29T16:34:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.688Z"
+  },
+  {
+   "id": "chronomon-244487@major-2025-07-18",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .8013",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-18T21:53:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8013",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Town festivals (Camilla - Founders Day)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Palmshore town build - Flea Market (Including expanded town and buildings) with 2 new shops",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Camillia NPCs schedules upgrade (Rain, Weekend), quests added and new cutscenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-Rotation for landscape left/right in mobile added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-Sort now combines like items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Junk items get a fun catch dialog",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievement icon changed : Skills & Ranching",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Achievements fixed: Fishing fervor, Defcon, Support Master, Elemental Guru, Aquatic Monsters, Contractor, Expert Tamer, In the rough, Mayor's Right Hand, Quest Quencher, Raider Rumble, Rancher, Ranch Hand, Element House, Skill Arbitor, Skill Novice, Tactician, Whoa Bro, Move Maestro, All buildings Achs, Alchemist, Sommelier, Taste Tester, You can cook, Swap Fest, Waterhorse, Apples",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Breezeke hit box too large (Can't walk above them)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Silos now process grass -> hay every 5 minutes in game time. Max grass and max grain can be stored or processed based on current level cap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Isabella (Camillia) sprite change",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revive now takes farmable mushrooms. Wild mushrooms (red) icon change and name",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quests can now require quality and weight (fish) to finish, some needed can also only be completed when the NPC is in the same schedule as recieved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lamps now have an increased light range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPCs can only be gifted twice a week (from everyday). Sometimes they will send thank you mail when gifting twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Items ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish Tanks (LG, Tall) Can contain fish and decorative items, 21 total",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Goop (Used for fishing junk)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Barrel, Microwave, Billiards Triangle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Founders Set (Wallpaper, Painting, Wall Light, Planter, Statue, Blueberry Waffles, Plushie)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aptitude Potions: Increases aptitude of Chronomon permanently (blue stats)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Balancing ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Accuracy of hits altered to be more forgiving and better random odds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Controls ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to open main menu after exiting the shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shop auto clicks to purchase another item after closing from purchase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Encyclopedia navigation issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Map navigation from Palmshore inside not set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some items don't auto-stack when picking up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Black areas in map in Camillia when zoomed all the way out",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Silo filling feedboxes does not subtract from silo grain amount",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 34,
+    "ps5": 0
+   },
+   "headline": "New Palmshore town build - Flea Market (Including expanded town and buildings) with 2 new shops",
+   "keyChanges": [
+    "Town festivals (Camilla - Founders Day)",
+    "Camillia NPCs schedules upgrade (Rain, Weekend), quests added and new cutscenes",
+    "Auto-Rotation for landscape left/right in mobile added"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1805431065382227"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-18T21:53:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.685Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-18T21:53:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.686Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-18T21:53:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.686Z"
+  },
+  {
+   "id": "chronomon-244487@major-2025-07-09",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .8011",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-09T21:26:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8011",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chillspire dungeon added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trash cans now permanently allow you to throw away items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player can now add grass to silo (Instead of just monsters)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unity project upgrade from 2021 -> Unity 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game launch speeds increased by 25%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Decreased storage requirements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Mobile battery usage decreased by 15%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance speeds increased 10-45%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Android SDK 35 targeted (New google requirements)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inn costs increased - Heal monster party while sleeping at inns now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skill names fixed, Exoskeleton and Vampire Bite",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rare monster palette changes + evolution line - Mandeblite, Blobby(s), Artiknife, Lognaw",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish weights now show in info box top/center when clicking items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Balancing ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Water damaged to Electric from 2x -> 1x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Control Fixes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unable to open main menu after exiting the monster storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Passport menu issues moving through each NPC",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shift/L2 not always working for quick transfering items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster skills now toggle in monster control side menu. Right joystick no longer used and while active, N/E/S/W buttons used while open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Inconsistencies with dialog box closing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can't open PVP menu after building it up (Menu locked behind Solaris build)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spectral moves getting reset to other move types",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can't assign monsters to farm after doing a full page sort",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Palmshore inn door blocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First time opening map menu while inside farm showing wrong numbers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battle action choices popping up after capturing monster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Trainer battles sometimes spawning multiple monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boltoso missing evolution from visual evolve list",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gold showing up as 999 sometimes when checking items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Silo issue with adding grass to max capacity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 1,
+    "other": 34,
+    "ps5": 0
+   },
+   "headline": "Trash cans now permanently allow you to throw away items",
+   "keyChanges": [
+    "Player can now add grass to silo (Instead of just monsters)",
+    "Unity project upgrade from 2021 -> Unity 6",
+    "Game launch speeds increased by 25%"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1803527891939859"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-09T21:26:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.684Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-09T21:26:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.684Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-09T21:26:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.684Z"
+  },
+  {
+   "id": "chronomon-244487@major-2025-07-05",
+   "gameId": "chronomon-244487",
+   "displayName": "PVP Update .8010",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-05T23:38:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Early Access .8010",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Online PVP (Assign defense team, 1v1, 3v3, 6v6) Moved to Vicevale",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PVP Leaderboards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple town constructions in progress, Vicevale added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MonPC added to Solaris online center",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Solaris map fixed walkable wall tile",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sell amount shown on item infos while in sell chest",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added settings option to remove hold/drag to move decorations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Walking behind daycare counter in Palmshore now possible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quest items needed keep aspect ratio in menu now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Recipes changed : Octopus Stirfry",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Objects can't be dragged while not in free roam state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster EXP now shows as max when maxed out level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mill ready items now drop when breaking it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shrapnel skill has wrong name (Metal Maelstorm)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Repair building name added to job board",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mine boss level monsters levels changed (5 + level) and monster types",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mine treasure chests guaranteed to give items now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Code added to handle out of version monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster 117 Added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All quality removed from junk items while fishing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some un-plowable spots in the mountain farm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "--- Balancing ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Night monsters stats reduced from 3x to 2x normal stats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Total stats in Chronodex adding up wrong",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mobile: Trying to move with decorations underneath the UI makes the objects move too",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Birthday cake and other MAX Hp/Mp items not working properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exit to main menu and re-open not respawning monsters in the map you were in",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ectoplasm missing from database causing it to disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual issues with leaderboards and masking hair",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some map spaces not walkable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some NPC doors can't be opened with full friendship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soft-lock in battle from certain status checking imprints",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gates top sprites wrong type when vertical",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exiting teleporter allows you to walk, setting the player off-center",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Silo only ever adding 1 to total no matter how many were delivered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Soft lock while placing pathway down on fence gate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Time counting up with forge sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MP items healing double what they should",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotbar not showing back up after calling monster back while using skills",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 41,
+    "ps5": 0
+   },
+   "headline": "Added settings option to remove hold/drag to move decorations",
+   "keyChanges": [
+    "Fixed some un-plowable spots in the mountain farm",
+    "Online PVP (Assign defense team, 1v1, 3v3, 6v6) Moved to Vicevale",
+    "Multiple town constructions in progress, Vicevale added"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1803527891814876"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-05T23:38:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.683Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-05T23:38:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.683Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-07-05T23:38:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.683Z"
+  },
+  {
+   "id": "chronomon-244487@major-2025-06-25",
+   "gameId": "chronomon-244487",
+   "displayName": "EA Update .8009",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-25T20:06:16.000Z",
+   "notes": [
+    {
+     "title": "Early Access .8009",
+     "items": [
+      {
+       "text": "As promised we are diving into deeper, more meaningful features! This update contains a crucial features, The online friend system, that will be needed for more multiplayer features in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "--- Features ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Friend System: Add/Accept/Block and gift monsters/gift items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Click/Touch to interact with objects on screen. Farming objects will move the player as well",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Piggy Bank - Purchase in Solaris and quest added for Krynth",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slider added to count selector: --- Other Changes ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mail system setup to change player levels JIC for the bugzes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Count selector menu now moves with the hotbar position settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fishing in Camellia before finishing sewers missing text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MP items no longer heal all moves, only the one selected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shark can no longer be caught with grasshoppers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fishing junk no longer has a quality/weight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cliff jumps added to Fen Crossroads to navigate south from Fenland Village",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item amount text changed to pure black to be more legible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed legends from arena battles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Critical chance & critical % altering wrong causing almost always criticals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Passives fixed - Volt Stride, Floral Precision, Arcane Surcharge,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MP & HP Orbs not working in battle when held",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PC dialogue box size reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Evolution in view screen or MonPC no longer allowed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Leaderboard/Player info hair showing up certain head accessories: --- Bugs ---",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotbar position changes not persisting through sessions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2nd and 3rd accessories not showing on player in info menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mill hitboxes fixed no longer allowing overlap when moving",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Jobs in towns not updating properly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unique items like fish with different weight stacking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster control buttons not updating properly when calling back to player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Top menu not reactivating after battle when monster not in control",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"Copy Error\" settings button fixed to help debugging",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Number keys not working on PC builds anymore",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Item signs not saving unique values or quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "MonPC not sorting properly when all pages are selected",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Game freeze when monsters spawn on ice at night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 32,
+    "ps5": 0
+   },
+   "headline": "Friend System: Add/Accept/Block and gift monsters/gift items",
+   "keyChanges": [
+    "Slider added to count selector: --- Other Changes ---",
+    "Mail system setup to change player levels JIC for the bugzes",
+    "Fishing in Camellia before finishing sewers missing text"
+   ],
+   "sourceIds": [
+    "steam-2370420"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2370420/view/1803527891484758"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-25T20:06:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.681Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-25T20:06:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2370420",
+      "checkedAt": "2026-12-02T16:24:02.682Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-06-25T20:06:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:02.682Z"
+  }
+ ],
+ "issues": []
+}

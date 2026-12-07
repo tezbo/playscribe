@@ -1,0 +1,757 @@
+{
+ "game": {
+  "id": "hero-exe-133074",
+  "igdbId": 133074,
+  "name": "Hero.EXE",
+  "cover": {
+   "imageId": "co42d7",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co42d7.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arlmi",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arlmi.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "hero-exe-133074@0.0.7",
+   "gameId": "hero-exe-133074",
+   "displayName": "Update 0.0.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-12-14T00:04:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey Pilots! Long time no see-- here's a nice juicy update to our Demo, complete with a massive Art & Animation overhaul!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "+ Character Art Overhaul (incorporating Spine2D animation system)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Combat Stage Art Overhaul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Combat Projectile VFX Art Overhaul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ New Cards added to the Pool",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ New Enemy Variants added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Partial Controller Support added (Combat-Only currently, still undergoing refinement)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Remappable Controls added to Options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Further SFX backend system improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Improvements and adjustments to VN Scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Improvements and adjustments to SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Various minor Bugfixes and Gameplay feel refinements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further reduced frequency of Random Encounters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known issues",
+     "items": [
+      {
+       "text": "Phantom Tile highlights can occasionally be triggered by Health Volcano and Charge Attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Grenade projectiles can occasionally get stuck spinning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "+ Character Art Overhaul (incorporating Spine2D animation system)",
+   "keyChanges": [
+    "+ Combat Stage Art Overhaul",
+    "+ Combat Projectile VFX Art Overhaul",
+    "+ New Cards added to the Pool"
+   ],
+   "sourceIds": [
+    "steam-1302770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1302770/view/7585814657458510756"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-14T00:04:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.417Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-12-14T00:04:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.418Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-12-14T00:04:29.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.418Z"
+  },
+  {
+   "id": "hero-exe-133074@0.0.6",
+   "gameId": "hero-exe-133074",
+   "displayName": "Hotfix 0.0.6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2021-09-26T17:45:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thank you to everyone who has helped support the game so far! We have a small update for today to address an audio issue that cropped up in the latest demo patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "Buffer based audio distortion issue addressed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Buffer based audio distortion issue addressed",
+   "sourceIds": [
+    "steam-1302770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1302770/view/3936699406881489446"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-26T17:45:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.416Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-26T17:45:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.417Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-09-26T17:45:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.417Z"
+  },
+  {
+   "id": "hero-exe-133074@0.0.5",
+   "gameId": "hero-exe-133074",
+   "displayName": "Update 0.0.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-09-21T16:56:22.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Attention Pilots! The Grid needs you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hero.EXE is now live on Kickstarter! We have a ton of exclusive physical rewards for all of our amazing fans! Pledge early to get access to the Early Bird rewards! If you can’t pledge please like and share to help us reach our goal!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have some exciting updates for the demo coinciding with the launch of our Kickstarter campaign!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changelog",
+     "items": [
+      {
+       "text": "+ NEW DEMO BOSS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ New tutorial system",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ New event CG scenes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ New intro video sequence for Valentine campaign",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ ‘Morale’ system overhaul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Voice acting content updated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+ Sound effect and system overhaul",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "'Message' system in POCIT disabled for demo while we flesh out content for it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced random encounter probability: + Credits screen updated: + Various bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Splash screen volume is louder than surrounding sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Possible slight lag/unresponsiveness when first launching the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fire particle sorting order is incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 1,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Reduced random encounter probability: + Credits screen updated: + Various bug fixes",
+   "keyChanges": [
+    "Attention Pilots! The Grid needs you!",
+    "+ New event CG scenes",
+    "+ New intro video sequence for Valentine campaign"
+   ],
+   "sourceIds": [
+    "steam-1302770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1302770/view/5418383147754248401"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-21T16:56:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.415Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-21T16:56:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.416Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-09-21T16:56:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.416Z"
+  },
+  {
+   "id": "hero-exe-133074@0.3",
+   "gameId": "hero-exe-133074",
+   "displayName": "Update 0.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2021-01-31T22:37:03.000Z",
+   "notes": [
+    {
+     "title": "Notes",
+     "items": [
+      {
+       "text": "VN character size adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We adjusted the characters to be a bit smaller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charge attack adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Charge attack was not consistently firing. We've adjusted them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New credits video added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We added the new credits video at the end of the demo. We'll be adding the new VA lines soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Broken tile time reduced by half",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We got some feed back that the broken tiles lasted to long so we adjusted them to half their original time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Valentine talks less during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Valentine will now speak less during combat encounters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new VN illustrations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added 2 new illustrations to the Meet the merchants scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crack cards no longer crack the tile you are standing on",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When using wave based crack cards the card would also crack the tile you are standing on. Now all projectiles start on the tile in front of you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More SFX added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We added a few more sound effects to the game in various spots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "New credits video added",
+   "keyChanges": [
+    "Added new VN illustrations",
+    "Added 2 new illustrations to the Meet the merchants scene",
+    "VN character size adjusted"
+   ],
+   "sourceIds": [
+    "steam-1302770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1302770/view/4050393736350529583"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-31T22:37:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.414Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-31T22:37:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.414Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-01-31T22:37:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.415Z"
+  },
+  {
+   "id": "hero-exe-133074@0.2",
+   "gameId": "hero-exe-133074",
+   "displayName": "Update 0.2",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-01-17T23:47:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "+Faster combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+New Compile phase animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+New Basic Attack for Valentine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+New Charge attack for Valentine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+Visual Novel animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+Visual Novel SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+Combat SFX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "+Bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "+New Compile phase animations",
+   "keyChanges": [
+    "+New Basic Attack for Valentine",
+    "+New Charge attack for Valentine"
+   ],
+   "sourceIds": [
+    "steam-1302770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1302770/view/4483864038814860626"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-17T23:47:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.413Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-17T23:47:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1302770",
+      "checkedAt": "2026-12-02T16:24:32.413Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2021-01-17T23:47:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.413Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "9fbf03650c58",
+   "text": "Splash screen volume is louder than surrounding sequences.",
+   "status": "open",
+   "firstReleaseId": "hero-exe-133074@0.0.5"
+  },
+  {
+   "id": "d6cf3f5fa88e",
+   "text": "Possible slight lag/unresponsiveness when first launching the game.",
+   "status": "open",
+   "firstReleaseId": "hero-exe-133074@0.0.5"
+  },
+  {
+   "id": "6d67d5932b7f",
+   "text": "Fire particle sorting order is incorrect.",
+   "status": "open",
+   "firstReleaseId": "hero-exe-133074@0.0.5"
+  },
+  {
+   "id": "25549e2b33ee",
+   "text": "Phantom Tile highlights can occasionally be triggered by Health Volcano and Charge Attack",
+   "status": "open",
+   "firstReleaseId": "hero-exe-133074@0.0.7"
+  },
+  {
+   "id": "2742be61be71",
+   "text": "Grenade projectiles can occasionally get stuck spinning",
+   "status": "open",
+   "firstReleaseId": "hero-exe-133074@0.0.7"
+  }
+ ]
+}

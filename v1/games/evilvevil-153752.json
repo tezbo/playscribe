@@ -1,0 +1,1023 @@
+{
+ "game": {
+  "id": "evilvevil-153752",
+  "igdbId": 153752,
+  "name": "EvilvEvil",
+  "cover": {
+   "imageId": "co3c5y",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3c5y.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2sxu",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2sxu.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "evilvevil-153752@post-2024-10-11",
+   "gameId": "evilvevil-153752",
+   "displayName": "Path Notes 11th of October",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-11T11:48:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone, and thank you for playing EvilVEvil!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have pushed a new patch today focused towards fixing crashes, improving stability and some overall tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tech & Stability",
+     "items": [
+      {
+       "text": "Fixed an issue which didn't allow to accept invitations for joining someone's lobby;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players, who has never participated your lobby, no more able to join you if a match has already started;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "QoL things",
+     "items": [
+      {
+       "text": "Difficulty Panel in the Quick Game context menu has been disabled by default to prevent an issue when players weren't able to find someone else;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue which didn't allow to accept invitations for joining someone's lobby",
+   "keyChanges": [
+    "Players, who has never participated your lobby, no more able to join you if a match has already started",
+    "Difficulty Panel in the Quick Game context menu has been disabled by default to prevent an issue when players weren't able to find someone…"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/6931694080294882297"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-11T11:48:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.405Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-11T11:48:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.405Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-11T11:48:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.406Z"
+  },
+  {
+   "id": "evilvevil-153752@post-2024-09-16",
+   "gameId": "evilvevil-153752",
+   "displayName": "Patch Notes 16th of September",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-09-16T08:02:44.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone, and thank you for playing EvilVEvil. It means the world to us <3!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have pushed a new patch today focused towards fixing crashes, improving stability and some overall tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Animation",
+     "items": [
+      {
+       "text": "Fixed an issue where SMG animations were floating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tech & Stability",
+     "items": [
+      {
+       "text": "Fixed a rare crash while switching between levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Jump can now be bound to any key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased stability for offline mode substantially.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A lot of tweaks and improvements to lobby functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue when damage dealt by character abilities wasn't counted towards challenges.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added support of black list: blocked users can neither join your lobby nor communicate with you",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Portals now have a delay after each objective is destroyed, as well as each objective getting a small health boost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements and tweaks to ADS (Aim Down Sights).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved how the Bone Gunner works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 7,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Improved how the Bone Gunner works",
+   "keyChanges": [
+    "Fixed an issue where SMG animations were floating",
+    "Fixed a rare crash while switching between levels",
+    "Jump can now be bound to any key"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/6250522009526940294"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-16T08:02:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.403Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-16T08:02:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.404Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-16T08:02:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.404Z"
+  },
+  {
+   "id": "evilvevil-153752@3",
+   "gameId": "evilvevil-153752",
+   "displayName": "Hotfix 3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-22T12:42:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone and thanks for playing EvilVEvil!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have released our third hotfix today and are in parallel working towards Evils first bigger patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Today's fixes include",
+     "items": [
+      {
+       "text": "-Fixed a bug where weapons sometimes became invisible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed an issue with AGL Thumper refusing to reload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed a bunch of weapon animation issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed the two most common crashes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you like the game please give it a thumbs up on Steam, it helps us enormously. //The Evil team",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug where weapons sometimes became invisible",
+   "keyChanges": [
+    "Fixed an issue with AGL Thumper refusing to reload",
+    "Fixed a bunch of weapon animation issues",
+    "Fixed the two most common crashes"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/5969041959979293734"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-22T12:42:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.402Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-22T12:42:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.403Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-22T12:42:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.403Z"
+  },
+  {
+   "id": "evilvevil-153752@2",
+   "gameId": "evilvevil-153752",
+   "displayName": "Hotfix 2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-17T15:53:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone and thanks for playing EvilVEvil!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added fixes",
+     "items": [
+      {
+       "text": "-Fixed an issue where enemies could spawn behind locked doors causing soft locks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed an issue where enemies could sometime teleport.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you like the game please give it a thumbs up on Steam it helps us enormously. //The Evil Team",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where enemies could spawn behind locked doors causing soft locks",
+   "keyChanges": [
+    "Fixed an issue where enemies could sometime teleport"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/5969041959961553914"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-17T15:53:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.402Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-17T15:53:50.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.402Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-17T15:53:50.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.402Z"
+  },
+  {
+   "id": "evilvevil-153752@1",
+   "gameId": "evilvevil-153752",
+   "displayName": "Hotfix 1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-07-17T13:46:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone and thanks for playing EvilVEvil! With this hotfix we have fixed the two most common crashes and hope to do another one soon fixing when enemies sometime spawn behind doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Added fixes",
+     "items": [
+      {
+       "text": "-Fixed a crash for when biting & shooting at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "-Fixed a crash for when doing drag-and-drop operations while switching artifacts/mod with high latency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you like the game please give it a thumbs up on Steam, it helps us enormously. //The Evil Team",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash for when biting & shooting at the same time",
+   "keyChanges": [
+    "Fixed a crash for when doing drag-and-drop operations while switching artifacts/mod with high latency"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/5969041959961230902"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-17T13:46:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.401Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-07-17T13:46:28.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.405Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-07-17T13:46:28.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.401Z"
+  },
+  {
+   "id": "evilvevil-153752@0.02",
+   "gameId": "evilvevil-153752",
+   "displayName": "Patch 0.02",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-04-05T17:40:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "First of all, thank you yet again for participating in Evil V Evil’s closed beta. We greatly appreciate your support and continue to do our best to fix all the issues reported by our beta testers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is the last planned closed beta before Evil participates in Steam’s upcoming FPS-Fest in April - which will have an open demo for all to play! We’re looking forward to everyone having a chance to try out Evil V Evil very soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tech",
+     "items": [
+      {
+       "text": "Fixed number display and added support for millions. (You did make Persephida proud!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Destructible Objects can now be damaged with quick-melee.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More fixes to weapon animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimization for the matchmaking scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem where clients did not get outlines on enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various graphical optimizations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additional improvements to the GPU detection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Core Gameplay",
+     "items": [
+      {
+       "text": "Increased audio damage feedback when being damaged from behind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed issue where enemies would move between cover without playing animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked Bone Gunners behavior and balancing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heavies can no longer be staggered when their shield is up and fixed a bug where shields would go invisible after attempting to bite Heavies with their shield up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies will now smoothly aim towards the players instead of snapping towards them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Weapons",
+     "items": [
+      {
+       "text": "BAR-17 - Adjusted the scope to be better usable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "JGI-AC 26 Burst - Increased Damage per round, fire rate and shortened pause between bursts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Levels",
+     "items": [
+      {
+       "text": "The warehouse - Tweaked spawning for a more consistent experience and tweaked shading environment to make heaviest shields more visible in certain places. Fixed potential soft lock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Deep Downtown - Added more occult pressure at the end of the first level. Fixed potential soft lock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Infiltrate to annihilate - Added an objective for more streamlined experience and increased occult pressure in the first level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you again and good hunting! Here are some bonus weapon concepts!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 1,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "Increased audio damage feedback when being damaged from behind",
+   "keyChanges": [
+    "Fixed number display and added support for millions. (You did make Persephida proud!)",
+    "Fixed a problem where clients did not get outlines on enemies",
+    "Fixed issue where enemies would move between cover without playing animations"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/5756237364312452173"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-05T17:40:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.399Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-04-05T17:40:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.399Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-04-05T17:40:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.399Z"
+  },
+  {
+   "id": "evilvevil-153752@0.01",
+   "gameId": "evilvevil-153752",
+   "displayName": "Patch 0.01",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-03-14T23:14:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "First of all we want to say a huge thank you to everyone that participated in the first Closed Beta. We have been blown away by the kind words and great feedback. Your testing highlights a variety of issues and helps us tremendously to prioritize all the possible improvements that we strive for to make the game better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here is a list of the fixes that we worked on to deliver you a better experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Tech",
+     "items": [
+      {
+       "text": "Improved GPU detection and possibility to define the used GPU in settings to tackle performance issues some players faced. If you are still experiencing performance issues please let us know",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Core Gameplay",
+     "items": [
+      {
+       "text": "Feeding - first health tick comes in earlier now, also split the health gain in more ticks to speed up the average health gain towards the start of the feeding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Melee - increased range by 10%",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mashakas Gateway - made faster and more fluid, also added a small explosion on exit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Artifacts",
+     "items": [
+      {
+       "text": "Teleport - rebalanced explosion damage, now also adds a fire DoT to enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blood reload - changed the reload to happen at the start of the feeding, not when you reach 100% health",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pyro - removed an unwanted legacy health buff that came with the artifact",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Choke - bug fix with calculations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Levels",
+     "items": [
+      {
+       "text": "Cut the Cult - changed layout and scripting of the final fight in the second level and removed a potential softlock",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Misc",
+     "items": [
+      {
+       "text": "Renamed “Extra 1” to “Mouse 4” + “Extra 2” to “Mouse 5” in the controls",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Minor Text updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improvements to matchmaking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an array of bugs regarding weapon animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moved epilepsy warning to before intro",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you again and good hunting! Make Persephida proud!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Fixed an array of bugs regarding weapon animations",
+   "keyChanges": [
+    "Melee - increased range by 10%",
+    "Mashakas Gateway - made faster and more fluid, also added a small explosion on exit",
+    "Teleport - rebalanced explosion damage, now also adds a fire DoT to enemies"
+   ],
+   "sourceIds": [
+    "steam-809090"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/809090/view/7309977427436378017"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-14T23:14:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.397Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-03-14T23:14:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-809090",
+      "checkedAt": "2026-12-02T16:24:22.397Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-03-14T23:14:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:22.397Z"
+  }
+ ],
+ "issues": []
+}

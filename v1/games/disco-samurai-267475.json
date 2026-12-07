@@ -1,0 +1,486 @@
+{
+ "game": {
+  "id": "disco-samurai-267475",
+  "igdbId": 267475,
+  "name": "Disco Samurai",
+  "cover": {
+   "imageId": "co8bzr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8bzr.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2jcq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2jcq.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "disco-samurai-267475@2025.10.05",
+   "gameId": "disco-samurai-267475",
+   "displayName": "Update 2025.10.05",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-05T19:23:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, Kohan here - the programmer behind Disco Samurai,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this update we've improved custom music implementation - both BPM detection algorithm as well as UI have been improved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Beat detection algorithm / UI overhaul",
+     "items": [
+      {
+       "text": "The BPM detection algorithm should now handle most of the songs correctly - so most of the time you don't even have to configure anything.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Though you will probably want to make sure that the song was configured correctly - to do so you can check if the yellow outline is pulsing to the music you hear and you can also check if the Beats (red lines) overlap with peaks/sharp changes in a waveform - on top of that you will also hear a metronome, which should overlap with the music.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just keep in mind that some songs change BPM throughout the song - so to be sure that everything is setup correctly I suggest checking different parts of the song. In case the song changes BPM you will need to use trimming (mentioned below) to isolate a fragment with stable BPM as we don't support varying BPM in gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Trimming",
+     "items": [
+      {
+       "text": "If you only do the previous step the song should already work, but a lot of the time you will probably also want to trim it. The songs often have quiet parts on start/end and they definitely don't help in a rhythm game - so using trimming menu you can set the start and end points of the song to get rid of quiet parts. But It will also be helpful if you need to isolate certain part of the song - which as mentioned before - you will need to do if the song has variable BPM.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And that would be it for this update - I know it's not a lot of changes but we've been focusing on balancing and fixing bugs to make sure we deliver quality game - which by the way should be soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "The BPM detection algorithm should now handle most of the songs correctly - so most of the time you…",
+   "keyChanges": [
+    "And that would be it for this update - I know it's not a lot of changes but we've been focusing on balancing and fixing bugs to make sure…",
+    "In this update we've improved custom music implementation - both BPM detection algorithm as well as UI have been improved"
+   ],
+   "sourceIds": [
+    "steam-2576410"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2576410/view/1811772772582422"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-05T19:23:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2576410",
+      "checkedAt": "2026-12-02T16:24:15.252Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-05T19:23:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2576410",
+      "checkedAt": "2026-12-02T16:24:15.253Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-05T19:23:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.253Z"
+  },
+  {
+   "id": "disco-samurai-267475@major-2025-06-18",
+   "gameId": "disco-samurai-267475",
+   "displayName": "Demo update and Eastern Martial Artists Week",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-18T18:16:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, Kohan here - the programmer behind Disco Samurai,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Great news! - Because of the fact that we are participating in Eastern Martial Artists Week event and because we haven't updated for some time (\"some time\" here meaning almost a year...) we've decided that it's a great time to update the demo!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New levels",
+     "items": [
+      {
+       "text": "Demo now features entire chapter 1 (out of 7 in full game). It now also includes 2 story levels where you can learn a little bit more about real-world life of the Fox. And on top of that you will also have an opportunity to take part in a motorcycle chase!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Rhythm improvements",
+     "items": [
+      {
+       "text": "Rhythm is fundamental to our game... and It worked kinda meh before. So now we made a lot of improvements and fixes, including fixing audio-video synchronization issues and enchancing UI/UX - you can now see more things that react to the rhythm. But the most important change, I think, is sound effects scheduling - it means that even if you perform action slightly to early the game will wait until it's the right time and it will play the sound effect on the beat! it really helps you to stay in the rhythm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "And we've also added a calibration screen - most of the time the game should work without calibration, but you might need to use it if you feel some delay (for example when playing on TV).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Keychains (Perks)",
+     "items": [
+      {
+       "text": "You can now customize your playstyle! You do that by wearing keychains which provide you small bonuses - but before you can equip them you need to earn them. Each keychain has a challenge you need to complete in order to unlock that keychain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Polishing",
+     "items": [
+      {
+       "text": "There was a trillion changes in that department so I'll just share the most fun ones:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Destructible environments - you can now destroy small parts of the environment - like chairs or glasses - It doesn't have any tactical meaning, It's just for fun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rhythmic environment - parts of the level now just move to the rhythm! Hopefully that also helps you keep up with the beat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies leave blood splatters - It makes the world feel just a little bit more interactive (and brutal).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Custom music",
+     "items": [
+      {
+       "text": "And you can now use custom music in the game! However, you must first complete the level before you can play it with custom music. Please bear in mind, though, that the UI for custom music is still a work in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One final note - the demo now has a separate store page - which means you can leave a review!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And that would be it for today - I hope you will try out the demo!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 0,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "And we've also added a calibration screen - most of the time the game should work without…",
+   "keyChanges": [
+    "There was a trillion changes in that department so I'll just share the most fun ones",
+    "And that would be it for today - I hope you will try out the demo!",
+    "Destructible environments - you can now destroy small parts of the environment - like chairs or glasses - It doesn't have any tactical…"
+   ],
+   "sourceIds": [
+    "steam-2576410"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2576410/view/1802893906704017"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-18T18:16:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-2576410",
+      "checkedAt": "2026-12-02T16:24:15.251Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-18T18:16:11.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2576410",
+      "checkedAt": "2026-12-02T16:24:15.251Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-06-18T18:16:11.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.251Z"
+  },
+  {
+   "id": "disco-samurai-267475@major-2024-08-12",
+   "gameId": "disco-samurai-267475",
+   "displayName": "Demo update based on your feedback",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-12T12:27:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey, Kohan here - the programmer behind Disco Samurai,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today I wanted to share with you some of the changes we made to the demo based on the feedback we received from you during Steam Next Fest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Those changes include",
+     "items": [
+      {
+       "text": "Difficulty balance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced levels - we're making them a bit easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enemies now have shorter attack range, allowing you to dash away if you're under pressure",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies now show an indicator one beat before they start their attack sequence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Enemies now attack more sparingly, allowing you to take more initiative between their combos",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Success window is now larger - so if you've got trouble keeping up with the rhythm it should help",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Both powers - kick and shooting - now cost the same amount of flow to keep flow management simpler",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added \"Restart level\" button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added video tutorials in place of images",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Temporarily disabled calibration - currently it caused more problems than it resolved, but it will definitely be back for release",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you've played previous demo version your progress will be reset",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bug fixes and other small changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And while these changes in a large part make the game easier, please keep in mind that we still want our game to be challenging, but we definitely don't want it to be frustrating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's all from me - I hope you will have a blast on upcoming Rhythm Fest!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 1,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Added video tutorials in place of images",
+   "keyChanges": [
+    "Rebalanced levels - we're making them a bit easier",
+    "Enemies now have shorter attack range, allowing you to dash away if you're under pressure",
+    "Enemies now show an indicator one beat before they start their attack sequence"
+   ],
+   "sourceIds": [
+    "steam-2576410"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2576410/view/5963414363404939036"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-12T12:27:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2576410",
+      "checkedAt": "2026-12-02T16:24:15.250Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-12T12:27:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2576410",
+      "checkedAt": "2026-12-02T16:24:15.250Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-08-12T12:27:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.250Z"
+  }
+ ],
+ "issues": []
+}

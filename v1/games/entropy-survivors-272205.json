@@ -1,0 +1,860 @@
+{
+ "game": {
+  "id": "entropy-survivors-272205",
+  "igdbId": 272205,
+  "name": "Entropy Survivors",
+  "cover": {
+   "imageId": "co7ntd",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ntd.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2kvn",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2kvn.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "entropy-survivors-272205@1.7.3",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Patch 1.7.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-05T16:45:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We've rewritten Unreal's native PC save system to be more resilient to hardware crashes and power outages in the middle of a save write. This should prevent any of the rare remaining save loss situations where players lost data due to catastrophic hardware failures while writing to disk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Armor stats no longer render as a percent, as they do not truly behave as one",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed missing upgrade on nature core level 6",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed holiday configuration showing incorrect years",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed missing upgrade on nature core level 6",
+   "keyChanges": [
+    "Fixed holiday configuration showing incorrect years",
+    "Armor stats no longer render as a percent, as they do not truly behave as one"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1831432155580709"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-05T16:45:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.685Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-05T16:45:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.685Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-05T16:45:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.685Z"
+  },
+  {
+   "id": "entropy-survivors-272205@1.7.2",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Patch 1.7.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-08T20:59:25.000Z",
+   "notes": [
+    {
+     "title": "Happy New Year! This minor update includes the following",
+     "items": [
+      {
+       "text": "Fixed missing sound effects on several menu buttons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various small UI improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Schedule holiday events, including the upcoming Lunar New Year",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More players show up on endless leaderboards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Fixed missing sound effects on several menu buttons",
+     "Various small UI improvements",
+     "Schedule holiday events, including the upcoming Lunar New Year"
+    ]
+   },
+   "headline": "Schedule holiday events, including the upcoming Lunar New Year",
+   "keyChanges": [
+    "More players show up on endless leaderboards",
+    "Fixed missing sound effects on several menu buttons",
+    "Various small UI improvements"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1821288646579599"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-08T20:59:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.684Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-08T20:59:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.684Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-01-08T20:59:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.684Z"
+  },
+  {
+   "id": "entropy-survivors-272205@1.7.1",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Patch 1.7.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-08T18:08:08.000Z",
+   "notes": [
+    {
+     "title": "This hotfix contains the following changes",
+     "items": [
+      {
+       "text": "Hard mode challenges no longer erroneously count unique planets instead of unique missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minor alignment changes in level select UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Hard mode challenges no longer erroneously count unique planets instead of unique missions",
+   "keyChanges": [
+    "Minor alignment changes in level select UI"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1818118366183419"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-08T18:08:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.682Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-08T18:08:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.682Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-08T18:08:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.682Z"
+  },
+  {
+   "id": "entropy-survivors-272205@1.7",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Update 1.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-03T18:00:25.000Z",
+   "notes": [
+    {
+     "title": "Congratulations for Surviving through 2025!",
+     "items": [
+      {
+       "text": "This year we’ve been blown away by how good some of you got at piloting Froggie and GERM. For those looking for an extra challenge outside of Endless Missions—especially players new to our game but who have beaten 100 other bullet heavens already—we’ve added a Hard Mode toggle to the mission select. Hard Mode makes enemies more powerful, and in exchange bumps up the drop rate for enhancement currencies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And of course Hard Mode comes with some new Challenges, featuring some very fresh unlockable outfits!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s hard to believe this game launched just a year ago. Entropy Survivors has changed in some big ways since that initial release, but one thing that’s remained constant is our wonderful fanbase. We’re capping off the game’s first birthday with a little Anniversary celebration, complete with cake, balloons, and two new Anniversary skins:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for celebrating our birthday with us. Until next time: Stay Alive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Moving Pieces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Update Outline",
+     "items": [
+      {
+       "text": "● Anniversary Event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "○ The game’s been out for a year! Celebrate with new decorations in the game’s Hub.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "○ Contains two limited-time challenges that unlock fun Entropy Survivors-themed skins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "● Hard Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "○ For players wanting an extra challenge throughout the entire game, Hard Mode makes enemies more powerful. While playing in Hard Mode, resources (ability gems, etc) are more likely to drop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "○ Comes with new in-game challenges, including 3 unlockable skins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "● Minor balance changes and UI tweaks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "○ The game’s been out for a year! Celebrate with new decorations in the game’s Hub",
+   "keyChanges": [
+    "○ Contains two limited-time challenges that unlock fun Entropy Survivors-themed skins",
+    "○ Comes with new in-game challenges, including 3 unlockable skins",
+    "And of course Hard Mode comes with some new Challenges, featuring some very fresh unlockable outfits!"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1818118366170904"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-03T18:00:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.679Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-03T18:00:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.680Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-03T18:00:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.680Z"
+  },
+  {
+   "id": "entropy-survivors-272205@major-2025-10-21",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Halloween Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-21T17:00:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Boo! Hey, Survivors!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s harvest season in Deep Space!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the next few weeks, celebrate the spookiest time of year with hub decorations and two unlockable dyes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update also includes the following balance changes and bugfixes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Armor values above 90 now offer diminishing damage protection with an exponential falloff, meaning values above 100 will still allow a tiny fraction of damage through. Previously armor was capped at 99%, making players effectively invulnerable at values above 100.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In-game damage numbers now support up to 5 digits (y’all are getting too good at this game). Previously the final digit would silently be dropped for super-high damage values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance increases on the Main Menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made it harder to accidentally launch the game without Steam running, which would cause players to not be able to join multiplayer games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Jet core’s Refuel perk no longer stops applying invulnerability to a player who has extended their flight for a really long time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue with the Refuel perk where target enemies could be defeated by your Jet flight before the refuel time extension could apply.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Keep fighting the good fight!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~Moving Pieces and First Break Labs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Fixed issue with the Refuel perk where target enemies could be defeated by your Jet flight before…",
+   "keyChanges": [
+    "It’s harvest season in Deep Space!",
+    "Keep fighting the good fight!",
+    "~Moving Pieces and First Break Labs"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1813674389107253"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-21T17:00:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.678Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-21T17:00:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.679Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-21T17:00:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.679Z"
+  },
+  {
+   "id": "entropy-survivors-272205@1.5.2",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Hotfix 1.5.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-01T17:27:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This patch updates our networking library to fix a rare issue where players with out-of-date root certificates may not be able to connect to multiplayer games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay tuned for some meatier updates in the coming weeks :)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1811772772449200"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-01T17:27:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.678Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-01T17:27:32.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.678Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-01T17:27:32.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.678Z"
+  },
+  {
+   "id": "entropy-survivors-272205@1.5.1",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Patch 1.5.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-25T16:01:51.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Changed start-up video encoding that in rare cases was causing hangs for some system configurations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated online services middleware",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Changed start-up video encoding that in rare cases was causing hangs for some system configurations",
+   "keyChanges": [
+    "Updated online services middleware"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1803527891478768"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-25T16:01:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.676Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-25T16:01:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.676Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-06-25T16:01:51.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:20.676Z"
+  },
+  {
+   "id": "entropy-survivors-272205@1.5.0",
+   "gameId": "entropy-survivors-272205",
+   "displayName": "Patch 1.5.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-23T18:17:35.000Z",
+   "notes": [
+    {
+     "title": "Massive Limited-time Demo + Galactic Summer",
+     "items": [
+      {
+       "text": "Some universe-shaking news for fans and their frog-curious friends: we’re bringing back the Entropy Survivors demo and it’s going to be huge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This new free demo offers the first three worlds of the game, a sample of classes and weapons, and half of Entropy Survivors’ 48 in-game abilities. There’s genuinely hours upon hours of content here—so much so that our publisher has asked us to make the demo available for just a few weeks. Snag it now while you can!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This revamped demo is totally compatible with the full game in online multiplayer! Returning players can now bring their demo-owning friends along with them as they cut and blast their way through the game’s missions and remixes, and vice-versa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can’t stop playing? Unlock the full game and seamlessly bring over your demo progress to keep Froggie and GERM’s adventures going.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Galactic Summer Event",
+     "items": [
+      {
+       "text": "It’s summer in the northern hemisphere, which means it's also summer in outer space!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For players old and new alike, we’ve got a festive Galactic Summer event running for the next few weeks. Catch some rays on the sandless beaches of the Entropy Survivors hub and win some missions to unlock this sunny Beach dye or the refreshing Watermelon skin.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In addition to the massive new limited-time demo and the Galactic Summer event, the Entropy Survivors 1.5 update also features minor bugfixes and other improvements. Full patch notes to come.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "-Moving Pieces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "It’s summer in the northern hemisphere, which means it's also summer in outer space!",
+   "keyChanges": [
+    "Some universe-shaking news for fans and their frog-curious friends: we’re bringing back the Entropy Survivors demo and it’s going to be huge",
+    "In addition to the massive new limited-time demo and the Galactic Summer event, the Entropy Survivors 1.5 update also features minor…"
+   ],
+   "sourceIds": [
+    "steam-2602030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2602030/view/1802893906865679"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-23T18:17:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.674Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-23T18:17:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2602030",
+      "checkedAt": "2026-12-02T16:24:20.675Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-06-23T18:17:35.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:24:20.675Z"
+  }
+ ],
+ "issues": []
+}

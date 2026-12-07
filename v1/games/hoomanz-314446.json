@@ -1,0 +1,94 @@
+{
+ "game": {
+  "id": "hoomanz-314446",
+  "igdbId": 314446,
+  "name": "Hoomanz!",
+  "cover": {
+   "imageId": "coad87",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coad87.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar43kt",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar43kt.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "hoomanz-314446@major-2025-12-17",
+   "gameId": "hoomanz-314446",
+   "displayName": "Update notes for 17th December",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-17T15:53:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Build updated with updates for Steam Deck verification, virtual keyboard and controller glyphs, and bug fixes for stability and performance.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3156450"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3156450/view/1819386365087084"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-17T15:53:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-3156450",
+      "checkedAt": "2026-12-02T16:24:32.551Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-17T15:53:39.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-3156450",
+      "checkedAt": "2026-12-02T16:24:32.551Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-17T15:53:39.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:32.551Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,4501 @@
+{
+ "game": {
+  "id": "of-ash-and-steel-322389",
+  "igdbId": 322389,
+  "name": "Of Ash and Steel",
+  "cover": {
+   "imageId": "co91vb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co91vb.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar36s4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar36s4.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "of-ash-and-steel-322389@1.08",
+   "gameId": "of-ash-and-steel-322389",
+   "displayName": "Patch 1.08",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-09T11:44:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It's finally time to pay off the biggest chunk of technical debt we've built up over the whole development. Some of you probably know that the game used to eat a huge amount of memory, which could lead to crashes, long loading times and other unpleasant stuff.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To fix this, we had to optimize most of our assets, clear a lot of junk out of the project and completely rework some of the memory-related tech under the hood. It's a very long and, honestly, incredibly exhausting process — but it was absolutely worth it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Just look at the results",
+     "items": [
+      {
+       "text": "We managed to cut almost half of the RAM usage and significantly reduce video memory usage (and the most important thing — solve the problem with crashes due to memory, like when entering the city). On top of that, the game now takes up 10 GB less space. Even though these changes are mostly about resource usage, in some cases we got a performance boost too. Naturally, all this memory work sped up loading the game from the menu quite a bit — roughly twice as fast.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On top of that, we finally fixed one of those long-standing inventory issues we just couldn't track down for ages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Under very specific conditions, the last picked-up item could end up in an inventory slot that didn't actually exist, which meant it was lost. The same thing could happen to reusable items like Roony's whistle on the quick bar. We found the problem and fixed it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you happen to have lost an item, use the command: Shift + F12 > AddItemID (ID). You can find the full list of item IDs at this link — we've added a handy database there to look items up in every supported language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Important note! We've also added a small fix for an issue that caused crashes when trying to load some older saves (usually from versions 1.03 and 1.04). Unfortunately we didn't have a large sample of such saves, but every one we had on hand loaded successfully.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside that, we added a small fix for the latest nVidia drivers that could cause an infinite load on the start screen (and, of course, a few fixes for the story quests we somehow managed to break in the previous patch).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Now let's talk about the cool new stuff!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Immersive Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One of the most frequent player requests was a first-person mode for even deeper immersion in the world of the Kingdom of Seven. At first we wanted to go with a compromise — moving around the world in first person and everything else in third — but the more we tested the game like that, the more we realized just how much potential was hiding there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Meet immersive mode (hold the show-tasks key, Tab by default) and see the world through Tristan's eyes. Every one of the hero's actions, from crafting an item to dialogues and battles, can now be felt closer than ever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Active Map Markers",
+     "items": [
+      {
+       "text": "For convenience, map markers can now be made active. Active markers will show up on your compass.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Alternative Aiming",
+     "items": [
+      {
+       "text": "By popular request, we've added a new combat aiming system. By default, the hero carries an attack through to the current active target (unless target lock is on), or strikes in front of them if there's no target. In alternative mode, the hero always strikes in the direction of the camera (target lock being the exception). It gives you a bit more freedom in combat and feels a little different.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can pick this mode in the control settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crypt's Blessing",
+     "items": [
+      {
+       "text": "For those who find battles a bit too easy, we've added a small Crypt altar with 6 candles — each candle increases enemy strength and fully restores enemy health when the game loads, but in return grants extra experience in combat. The candles' effect is reversible. You can put them out to return everything to its original values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The altar is located near the ruined village, not far from the \"King's Brother\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gamepad & Steam Deck Support",
+     "items": [
+      {
+       "text": "Technically, gamepad support has been there since launch, but it worked very unreliably — some elements didn't respond to input, some places lacked contextual prompts, and a few things conflicted with each other.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We managed to close every control bug that was in the bug reports and make the controls more responsive across various UI elements — at least with the default control layout on Xbox One gamepads.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Some rough edges may still turn up — please send us a message through the in-game form, and we'll do our best to close every issue in the very first hotfix.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "P.S.: We recently set up a default gamepad input profile, but sometimes an old preset may stick around — click the gamepad icon in the Steam panel and pick the correct mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "For PlayStation gamepads, disable Steam Input in the Steam settings. This may also be relevant for any non-Xbox gamepads.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "P.S.S.: We'll also be adding cloud save support very soon.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Plans for Upcoming Updates",
+     "items": [
+      {
+       "text": "We often see questions about our plans for upcoming updates, and after patch 1.08 the plan has become quite concrete. Right now we have three main directions: enemy combat AI, bug fixing, and a big balance update. And now that the memory issue is sorted, we're finally able to ship more prompt hotfixes and updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Enemy Combat AI",
+     "items": [
+      {
+       "text": "Right now it's fairly easy to find a cheesy tactic for almost any enemy: narrow passages, high ground, or just the sluggishness of some especially dangerous foes. We plan to adjust the AI logic and give enemies more room for aggressive actions, so that fights are fair and proper leveling and gear actually give you the edge you need in combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And to counter various terrain-based cheese, we'll give enemies a way to \"reach\" the hero when he's out of range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixing",
+     "items": [
+      {
+       "text": "Of course, fixing all sorts of annoying bugs stays a priority: from game logic to quests and gameplay mechanics. Right now our quest task pool from the bug reports is almost cleared (well, at least until we broke a couple of story triggers in 1.07 and fixed them in 1.08), but there's still plenty of work ahead on things big and small.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "At the very least, we plan to fully clear the current list of reports in 1.09 and add another batch of free content with TRULY unique artifacts, dangerous bosses and new gameplay mechanics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "A Big Balance Discussion with the Community",
+     "items": [
+      {
+       "text": "This is probably the most exciting part of the planned patch 1.09 — we want to reshape the balance so that, at the very least, gold feels valuable all the way to the end of the game, enemies don't become too weak starting from Chapter 3, and some foes that are far too weak for their status get a boost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changes like these usually involve several layers at once: how fast the hero gets rich, cheesy ways to farm experience/gold, item costs, enemy strength and enemy AI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "To gather that much information, we'll split the discussion into several parts tied to different aspects of gameplay. Every player will get access to their own topics in Discord where they can weigh in on the set themes. Once we've collected the feedback, we'll put a list of potential changes up for open discussion and stress-test our theories. If a theory holds up — we close that block and move on to the next.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Naturally, we understand that the same change can get completely opposite reactions, so the final verdict is ours either way — based on our vision of how Of Ash and Steel should feel. But this approach will let us quickly weed out clearly bad ideas and give us some food for thought.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed cases where cooking food at a campfire could reduce or remove items from the quick slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a number of cases where NPCs could get stuck drawing their weapon when the target was unreachable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added more aggression to two large monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a number of cases where received items weren't actually added to the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Bestiary rewards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted several item IDs that wouldn't stack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bow proficiency skills now correctly grant damage bonuses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the displayed damage type for arrows and crossbow bolts (a cosmetic change — the damage itself was and remains piercing).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Wanderer can no longer block bow/crossbow attacks from behind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added experience for auto-lockpicking doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed post-processing in the snowy location that could switch off too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You can now comfortably climb onto draggable barrels and crates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added more reliable state-loading logic for the final chapter and earlier chapters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a physics fix that could, in rare cases, cause PhysX crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted recovery of fatigue, hunger and thirst when resting at a tavern or a tent camp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted stamina regen for human enemies in combat (it's now smooth during stamina-recovery moves and can be interrupted).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added smoothing when turning with a bow or crossbow in combat mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sleeping NPCs no longer notice theft or entering restricted areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a choice of voice-over / text language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an immersive camera mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an active marker for the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Crypt candles that let you raise enemy difficulty in exchange for extra experience (only for winning fights).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new melee aiming mode — based on camera direction (enabled in the control settings).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed random flickering in the inventory that could occur under specific save/load conditions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a fallback interaction cutoff when using a ladder while sprinting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the bleed formula — bleed damage now scales off the final damage dealt to the target, with a constant modifier on every hit. FinalDamage * 0.01 or 0.05 + 1 = Bleed Damage / 1 sec * 1.25 for each additional hit while the bleed is active (0.01 or 0.05 depends on whether you have the skill). Works only with piercing weapons (rapiers or daggers).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added more extras to the brothel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Sawyer and his \"Let's talk about…\" dialogue branch are now unavailable after Chapter 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the response timing for the dialogue with Denesh below the fort (it could previously lead to an empty dialogue).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "After the mine is liberated, combat sounds now switch off on time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed duplicated journal text for the quest \"Why Do They Need a Cartographer?\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a looping interaction with the townsperson by the house in Shade's quest \"Dark Dealings\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A strength check in the dialogue with Mustard now grants experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When the hero stands in for Talorn in Alpha and Omega, the guard no longer appears out of thin air.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the dialogue with Sawyer, the question about the banker no longer appears if he has already left.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the quest \"Thieves' Nuances\", the merchant now has a beard, just as Shade says.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the objective in the task \"The Restless Neighbor\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the notification for the quest \"The Unquiet Husband\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Skipper's accomplices are no longer attacked by the guards as bandits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the journal entry for the quest \"A Troubled Night\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the dialogue with Eremey by the bridge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The lighthouse in the outskirts now activates its beam right after interaction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Critical damage values are now rounded for cleaner visuals in the UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the display of debuff durations on high difficulty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Shift key sticking while working with the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the Bestiary, monster rewards that are available to unlock now have a special marker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added 40 and 50 FPS frame limits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed situations where rapidly entering and exiting the \"War\" skills section could cause the character to flicker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "Reduced the game's size by 10 GB.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Significantly reduced memory usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significantly sped up loading the game from the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked streaming on transitions between locations (the first load is faster, subsequent ones are almost instant).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Significantly reduced GPU load in cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimized particles and lighting on some enemies that were causing FPS drops.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the monster tick rate on weaker hardware, which could cause animation stutter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a case where opening merchant, hero and storage inventories caused excessive resource usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gamepad",
+     "items": [
+      {
+       "text": "Scrolling up/down now works in the inventory, quest list, trading, crafting and all menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The right stick lets you switch the current target while locked on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The left stick no longer moves the character in the campfire camp menu and while trading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The sensitivity slider is now limited to correct values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The cursor works fully in Ranta, all trade menus, skill training, crafting and trading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Special abilities and active skills work correctly on the gamepad, with no mixed-up buttons (LB+Y, LB+X, LB+A, etc.) and without sheathing your weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"Until Midnight\" and \"Until Noon\" sleep modes work correctly on the gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Centering on the map now works as it should.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Holding the \"hook\"/\"reel\" buttons while fishing no longer triggers multiple inputs that led to quick failures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Coachmen now work correctly with the gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The quick-access in combat is now bound to the assigned sprint button instead of X.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Notice board: the correct gamepad icon is shown instead of Esc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The recipe-switching arrows and the +/– quantity buttons now work correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved detection of gamepad/mouse input in menus.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Language selection works correctly on the gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Combat interactions (throwing a spear, kicking a bottle, etc.) no longer sheathe your weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scrolling in large bags is now smooth, without abruptly jumping to the end/start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved handling of Roony.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed movement display with low stick values.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect binding of the rest time buttons in the temporary camp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 21,
+    "balance": 12,
+    "other": 55,
+    "ps5": 0
+   },
+   "headline": "Added more aggression to two large monsters",
+   "keyChanges": [
+    "Added experience for auto-lockpicking doors",
+    "Added more reliable state-loading logic for the final chapter and earlier chapters",
+    "Added a physics fix that could, in rare cases, cause PhysX crashes"
+   ],
+   "sourceIds": [
+    "steam-2893820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2893820/view/1836506165583118"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-09T11:44:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.705Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-09T11:44:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.707Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-09T11:44:17.000Z"
+     }
+    }
+   ],
+   "revision": 6,
+   "updatedAt": "2026-12-03T12:33:31.706Z"
+  },
+  {
+   "id": "of-ash-and-steel-322389@1.07",
+   "gameId": "of-ash-and-steel-322389",
+   "displayName": "Update 1.07",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-27T17:13:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone! Patch 1.07 is now live!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is probably our biggest and most feature-rich patch to date. Aside from fixing various bugs — negative stats (like attack speed), crafting and inventory issues, crashes in the city, and all sorts of other annoying things — we’ve added plenty of gameplay improvements and new game content!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hairstyles and Beards",
+     "items": [
+      {
+       "text": "The first content update is cosmetic. Tristan now has more hairstyle and beard options, so he can be rightfully called the dandiest man on Grayshaft! Or just terrify even seasoned hobsters with his looks — however you want to play it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Primestriders’ Dungeon (Recommended Level: 10+)",
+     "items": [
+      {
+       "text": "The second free expansion is a completely new 10-level dungeon with tough battles and a unique reward for clearing it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This dungeon was discovered in an abandoned mine near Nerest’s house. An ominous portal in the ritual halls beckons to adventurers. Prepare to fight through ten levels across three different areas with gradually increasing difficulty. Every time you enter the portal, the enemies, rewards, and chest locations change. Praise the Seven that you have a compass — it’s very easy to get lost in these intertwined tunnels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keep an eye on the time! If you linger longer than necessary, the enemies will grow stronger. Continue to overstay your welcome, and the dungeon guardian will appear to swiftly send you straight to The One!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The main treasure of this place is the mythical Lazar Stones, which you can find on every level. Our distant ancestors used these crystals as offerings, hoping for generous gifts in return.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you gather enough, you can get a unique reward — the Royal Guard Armor. This armor was forged back in Grayshaft’s golden age, when the King himself favored the Fifth Island. Back then, the armor embodied honor, strength, and courage. Who knows, maybe you’ll be able to restore it to its former glory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Royal Guard Armor’s stats make it a great fit for any stage of the game — it can be upgraded at a work bench using the faction armor of the Order of the Seven or the Free Hunters, pushing its stats to the limit. Those who are more interested in pure profit will be able to exchange Lazar Stones for other valuable rewards as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Aside from content updates, we’ve also added various quality-of-life changes that players have been asking for.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new hairstyles (Free DLC #1).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a large new dungeon with a unique reward (Free DLC #2).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the option to activate the map from the start of the game. This setting is also available in the options menu for those who want to reveal the full map during an ongoing playthrough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added carriage drivers who will transport the hero to key points on the island for gold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a city guide who will escort the hero to specific quarters for gold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a fully-fledged glossary for tutorials, monsters, and characters you have encountered in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added quest sorting by area in the journal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed how the compass works: it now rotates based on the camera angle rather than Tristan’s rotation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability to switch targets in combat (while locked on) by moving the camera left or right while holding down the E key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the size of the scrollbar in the inventory for easier navigation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a counter for the actions required to unlock perks: hovering over a perk now displays the number of completed actions and the total amount needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a short pop-up animation for the “badges” that display the player’s progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a storage chest to the fort, taverns, and main faction bases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Picking locks now awards 100 XP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mining ore now awards 10–25 XP.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Disabled interactions with depleted ore veins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the successful digging radius of the shovel by 2.5x.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added decorations to the city arena’s arch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added MORE usable beds in the mines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a special display stand in the hero’s house for collecting monster notes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Universal Stash",
+     "items": [
+      {
+       "text": "A stash chest that you can now access not only from your house but also at faction bases and taverns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Wagoners",
+     "items": [
+      {
+       "text": "Additionally, wagoners have now appeared on Grayshaft. These enterprising folks have hitched cows to carts and now can quickly and relatively comfortably take the hero where he needs to go — for a pretty penny, of course. Keep the distance in mind, though, or that penny might turn out to be a bit too pretty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sparrows",
+     "items": [
+      {
+       "text": "In the city itself, you can also find a guide who will take you to the desired quarter. They also require a fee, naturally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quest Sorting",
+     "items": [
+      {
+       "text": "For easier navigation, the region where a quest was acquired is now displayed alongside its name, and all quests can be sorted alphabetically, by the time they were received, or by the location where you picked them up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Glossary",
+     "items": [
+      {
+       "text": "The character menu now features a Glossary, which includes three sections: Tutorials, Bestiary, and Characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the Tutorials section, you can find all the materials explaining different aspects of the game. This comes in handy if you accidentally miss something or want to refresh your memory on specific mechanics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Bestiary holds information about the monsters you have defeated on the island. After the first kill, it shows how many more enemies of this type you need to slay to unlock additional details. Once you reach that number, the Study button will appear. Click it to view the monster’s stats and vulnerabilities, and to receive a small reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Characters section accumulates information about the locations and faction affiliations of the Grayshaft denizens you meet. It will indicate whether a character is a trader or a trainer, as well as the exact skills they teach. Talking to an NPC once is enough to add them to the list. Naturally, you can also filter the list by various parameters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If your save was made before the release of patch 1.07, you’ll need to talk to previously encountered characters again for them to appear on the list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "In-Game Help Center",
+     "items": [
+      {
+       "text": "Players often ask us for help with a specific bug via in-game messages. Frequently, it’s already been fixed in our current game build, but the patch with the fix isn’t ready yet. We could suggest how to solve it using console commands, but since all such messages are anonymous, we can’t contact you to help.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "That’s why we’ve added a special Help Center inside the game. Under the Issues tab, we’ll try to outline the most common situations from bug reports and ways to solve them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "In the future, if we see positive feedback and interest from players, we plan to actively expand the other sections as well. Over time, this will let us form a comprehensive knowledge base about Of Ash and Steel and the world of the Kingdom of the Seven, right in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "A huge thank you to the players for actively using the in-game messaging system — it’s been incredibly helpful for finding and fixing various issues, as well as adding new, useful gameplay mechanics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Of course, that’s far from everything; there are tons of other fixes and improvements in the patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Fixed a bug that prevented the Steam achievement from unlocking in some playthrough variations of the “Joining the Free Hunters” quest. The achievement is now awarded correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed dialogue in the riddles given by the wandering knight Fecht.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that could cause Fecht to change his appearance every time he met the hero.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the player to be teleported to the side after the ceremony at the fort.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented the bandit from appearing during the “Lost Sword” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented the player from interacting with the story-related chest in the Gravediggers’ house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused several dialogue lines not to play in Chapter 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the completion logic for the “Handout” quest in case of failure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the journal entries for the “Joining the Free Hunters” quest regarding the encounter with Slack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Upon starting the potion-brewing objective in the “A Fragrant Explosion” quest, bell peppers will now spawn in Corodelius’s house in case the player has bought and used all the bell peppers in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused Galath and Oliver to remain in the barracks after the start of Chapter 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented the player from progressing in the “Running Errands” main quest during certain side quest playthrough variations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the dialogue with Godrank to freeze after the Order initiation ceremony.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Emir to have no dialogue for the “Bad Bread” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug in the “Alcohol Supplier” quest that allowed players to hand over homebrew to Vimon and Hugo multiple times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Duster’s location in the “Tough Teeth” quest has been adjusted to match the dialogue descriptions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prax’s location in the “Special Invitation” quest has been adjusted to match the dialogue and the journal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the “Joining the Free Hunters” quest where Robas would remain standing by the tower if the player didn’t talk to Slack after cutting the strip.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In Nerest’s “Thirst for Knowledge” quest, the names of the received books have been adjusted to match the dialogue text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The logic in the “Dance of the Ancients” puzzle has been fixed to match the text on the note.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bandits and the trader near Flavius’s camp can no longer be killed before the dialogue starts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused Norbert’s chest to become non-interactive if its lock was picked before the start of the quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Bokht’s dialogue regarding bank deposits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug in the “Impenetrable Fort (Order)” quest that caused Tristan’s ambient voice lines to overlap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The reward for winning a Ranta match against Morgan has been adjusted to match the dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The captain’s spawn location in the “Strange Crystals” quest has been changed to a more logical one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the “Big Break” quest, the pants of one of the “investors” have been changed to match the description in the journal and the dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that prevented the money paid for Melt’s debt from being transferred in the Insight variant of the dialogue with Sawyer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the journal entries for the “Customs Duty” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The reward for the “Scarecrow” quest has been adjusted to match the dialogue text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The statuettes for the “Seven Statues” quest can now be picked up without a penalty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Javek’s reward for the “Hunter’s Challenge” quest is now consistent with the dialogue text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If an extra Symbol of Blood was found, Oliver will now take it upon completion of the “Lord of the Rings” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Beating up Gaiun no longer incurs a fine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the “Preparing for the Big Hunt” quest that allowed interactions to trigger multiple times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If the hero has several hammers, the cheapest one will be handed over during the “Man’s Weapon” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the “Lost Sheep” quest that caused the sheep to survive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the dialogue lines and rewards for Pyr the blacksmith in the “Beltran’s Sword” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the dialogue lines for Gaan the mercenary in the “Beltran’s Sword” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the door opening logic in the “Strange Notes” puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made it impossible to open the cipher-locked chest in the cave near Ivarsby Village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Firs’s dialogue lines in the “Took Cover, Or Covered Up?” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that allowed players to complete the bounty hunters’ questline after joining the Smugglers or Gravediggers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed empty journal entries that appeared when interacting with expedition members in the Frozen Valley.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with the objective completion order in the “Seven Feet Below Keel” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a reward for the “Executing the Executioner” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the dialogue with Nia in the “Bonacci’s Reflection” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed Dobbs’s dialogue lines where he spoke with a female voice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the dialogue lines in conversations with Yovel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented the player from opening the door to Berta’s house while Fisher was knocked out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Olaf to initiate dialogue with the player without giving the missing sheep quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Lyra to say an ambient voice line with a male voice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused Kamal to endlessly repeat his initial greeting when meeting the hero.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "When Fox talks to the hero on the bridge, it is now possible to agree to go to the secret location to start the quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the introductory dialogue with Corodelius.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the introductory dialogue with August.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Upon successfully completing the “Hunter in Need” quest, Rump will now return to the hunters’ camp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Selma’s bow would disappear during the “Lost Bow” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Odric would take all your herbs of a single type during the “Way of the Herbalist” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where you could ask Gabriel about Irvin without having joined the Order.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the voice lines of the bandit near Tristan’s house would overlap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The swamp village now remains empty after the “Bogs and Swamps” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fish no longer speaks outside of dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused the music not to turn off during certain cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the Steam achievement to be awarded and the “Family Matters” quest to update prematurely.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed the journal entries for the “Horn for Mackie” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The “Big Break” quest can no longer be started if the “Bureaucracy” quest is active, and vice versa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that prevented the correct dialogue option from appearing for Gloria in the “Dealer” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Yorca could be killed by beasts on his way to the horse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented some bandits from appearing during the “Rats at the Customs” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused some characters to disappear in the prison.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the dialogue with the bandit by the campfire to freeze.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the final reward from Lautrec.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The color of the stranger’s hat in the “Nuances of Thieving” quest has been adjusted to match the description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the wall color by the correct cell in the “Great Escape” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug that caused the character to get stuck near the chest aboard the Stormwhisper.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Kaigar no longer repeats the dialogue about a mutual acquaintance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boon no longer grants infinite experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the “Riot Weapons” quest where weapon bundles could be obtained from Botrops twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the chest-opening event at the Alpha and Omega would progress incorrectly if you had previously spoken to the chest key merchant in the market square.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where fighting the “true landlord” near Tristan’s house would incur a fine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Eddert could be asked to transport Fish, even though the quest was no longer available story-wise.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked Leonardo’s appearance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the “Sabotaging the Ceremony” quest where Martha’s whistle could be obtained twice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Irvin wouldn’t appear during “The Long Road Home” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You can now train with Javek and Flynn regardless of how you entered the Hunters’ Camp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug in the “Hobster King’s Sword” quest where you could buy beer from Tibor before Magwo asked for it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Eremey could get lost on his way to the bridge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the “Rats at the Customs” quest could not be completed after starting the “Missing Guard” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Kaigar could get lost during “The Big Hunt”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the dialogue with Lyra would freeze in one of the endings for “Impenetrable Fort (freemen)”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The cost of the temple guard’s services has been adjusted to match the description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where Harper and his crew couldn’t get out of the water in the sewers (for new playthroughs).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the dialogue with Fox about the dagger in the Abandoned Village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed navigation issues with Pegasus and Ursa Major.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Magwo no longer comments on his surroundings in a human voice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where saving/loading or using Ancient Knowledge in the temple caused extra temple guards to spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed camera issues during Pinker’s dialogue with Skiper.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where there were no alternatives to paying the bandit in the Dark Forest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Denesh would get stuck on his way to the artifact.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented completing the dialogue with Duster in the “Strong Teeth” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where rats could open the house door by themselves during Yoho’s quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where voice lines would overlap during the “Take Me By The Hand” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed a bug where attack speed and damage values were calculated incorrectly (sometimes even dropping to negative values) if a non-stackable weapon was swapped for a stackable one (this most commonly affected Legend and Nerest’s dirk).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused items to not be added to the inventory under certain conditions when all slots were full.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crashes at traders when selling items with a full inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Significantly improved memory usage when using the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the memory usage logic when handling the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug where NPCs in the market square could get stuck in a recursive loop during their daily routines (which resulted in a crash); this could also cause several other crashes upon entering the city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an inventory bug that prevented certain items from being found during crafting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sprinting during combat no longer consumes stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disabled garbage collection when closing the inventory, as it caused stuttering on some systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed water decals on certain animals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crafted swords now move to the weapon stack rather than directly into the hand if an identical sword is already there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a storage chest uses more than the base number of slots, they are now saved correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The mountable pig no longer opens doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The city arena’s arch has been decorated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed beard rendering for certain characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the names of some Ranta fighters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stamina no longer regenerates while attacking, blocking or dodging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fortitude now increases stamina regeneration by 2.5x (30 FRT = +7.5 stamina per second on top of the base 15).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sleeping until midnight now wakes the player between 00:00 and 02:00 (used to be between 23:00 and 00:00).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the code from the chest in the crypt near Ivarsby Village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mom now allows Rohan the Dark to leave the house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed interactions in the Gravediggers’ house, the Abandoned Fort, and Capella’s Light that caused bugs with NPC behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the area inside Higrid’s tent in the Standing Camp. He will no longer kick the hero out, letting you talk to him properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug that caused the Smugglers’ Pig to behave incorrectly when entering the city or a portal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Previously opened empty chests become interactive again if an item is added to them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that caused characters to fall waist-deep into the ground in various areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the stagger calculation formula that previously allowed some enemies to stunlock the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the logic for Ancient Knowledge that could teleport the player through a wall or an object when trying to teleport behind an enemy. The same fix has been applied to enemies with this skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the arrow trajectory for NPCs to prevent their shots from hitting various obstacles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug with the arena anvil that prevented the player from exiting its interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed XP calculation modifier that could previously reach values below 1.0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Current XP is no longer reset upon reaching a new level. Previously, this made it practically impossible to reach levels beyond 20. (Oops! We never planned this.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player now gains 2 attribute points with each level. Every second level also grants 1 skill point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While walking with NPCs, their ambient voice lines will no longer play until loading is complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Daggers can now be reinforced (sharpened).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an option to disable Red Sky effects under Video settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Patched up holes in the sleeves of the knight’s armor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bandits now restore stamina gradually during the catch-breath animation rather than instantly (this animation can be interrupted by an attack).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Observers in Ranta are now displayed correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced crossbows: all crossbows have been buffed and now deal 3x their base damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the speed of the riding boar Runi by 300 units.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed a bug where certain perks would not unlock even when the requirements were met.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused the game to freeze when interacting with the ladder in the sewers at the city exit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented inventory sorting from working while trading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented the traps from dealing the intended amount of damage and immobilizing the target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the immunity value could rise above 100.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the rover would not use a basic attack on the player if the player was aiming a bow at them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that sometimes caused two-handed weapons to appear on the belt as one-handed when sheathed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "While walking with NPCs, their ambient voice lines will no longer play until loading is complete.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Added an in-game Help Center to assist with various issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "Added the ability to name save slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the display of total in-game hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Replaced the software cursor with a hardware one — this should improve mouse responsiveness.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added an option to disable Red Sky effects under Video settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Debug Console (Shift + F12)",
+     "items": [
+      {
+       "text": "Added several new commands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "editstats 1 — allows you to adjust almost all stats;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "addskill SkillID — adds a specific skill;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "removeskill SkillID — removes a specific skill;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "addperk PerkID — adds a specific perk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Improvements"
+   ],
+   "digest": {
+    "new": 28,
+    "fixed": 90,
+    "balance": 8,
+    "other": 77,
+    "ps5": 6,
+    "topNew": [
+     "Aside from content updates, we’ve also added various quality-of-life changes that players have been asking for.",
+     "Added new hairstyles (Free DLC #1).",
+     "Added a large new dungeon with a unique reward (Free DLC #2)."
+    ]
+   },
+   "headline": "Added new hairstyles (Free DLC #1)",
+   "keyChanges": [
+    "Added a large new dungeon with a unique reward (Free DLC #2)",
+    "Added carriage drivers who will transport the hero to key points on the island for gold",
+    "Added a city guide who will escort the hero to specific quarters for gold"
+   ],
+   "sourceIds": [
+    "steam-2893820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2893820/view/1830797770243220"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-27T17:13:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.701Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-27T17:13:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.702Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-04-27T17:13:04.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:36:19.322Z"
+  },
+  {
+   "id": "of-ash-and-steel-322389@1.06",
+   "gameId": "of-ash-and-steel-322389",
+   "displayName": "Patch 1.06",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-17T17:02:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re continuing to actively work on improvements and bug fixes. A huge thank you to everyone who shares feedback, comments, and bug reports with us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Feedback & Crash Reporting",
+     "items": [
+      {
+       "text": "An in-game feedback form has been added (accessible from the menu). It allows you to submit bug reports and attach your current save file. This will help us process reports more efficiently and in a more structured way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Note: The feedback form will be localized into additional languages later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The standard crash reporter has also been updated. If the game crashes and you click Send, the crash data, including the required .dmp file, will now be sent directly to us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You can also describe the situation that caused the crash in the text field at the top of the crash reporter. This information helps us identify and resolve issues faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Optimization",
+     "items": [
+      {
+       "text": "One of our biggest ongoing tasks right now is memory optimization. At the moment, this work focuses on three major areas: static models, characters, and excess data that accumulates in save files over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the current patch, we managed to optimize all static models, reducing their memory usage by 30–50% without any visual downgrade. This was achieved by disabling unused buffers. As a result, the overall game size has also been reduced by several gigabytes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The next major step will be optimizing character assets and the way memory is handled for them, which should further reduce overall memory usage. We are already actively working on a new approach, and it will be introduced soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Another important optimization area is dealing with leftover data that accumulates during long playthroughs. You may have noticed that as you play, save file sizes gradually increase and loading times become longer. In extended sessions, save files could grow from 5–6 MB up to 17 MB. The cause turned out to be “dead” character poses stored in memory. With this patch, the game now cleans up this data after the first save, bringing save file sizes back to normal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also improved inventory logic so that identical weapons, rings, and amulets can now stack properly, and the system automatically reduces the number of occupied slots where possible. Besides improving inventory organization, this change also had a positive impact on overall stability. There are still a few edge cases related to inventory handling, including some memory leaks when merchants hold extremely large amounts of items. These issues are partially mitigated by stacking and are currently being worked on.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We continue to optimize the city areas. A major source of crashes on the market square during the daytime has been resolved. Our current priority is addressing the microstutters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Reworked teleportation system",
+     "items": [
+      {
+       "text": "We have reworked the teleportation system. You can now choose your destination from already discovered teleport points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To unlock a new teleport location, simply approach and activate it once. By default, an anchor teleport in the Outskirts is available from the start.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Achievement Display in the Main Menu",
+     "items": [
+      {
+       "text": "We have finalized the achievement system in the main menu. You can now see the achievements of your hero from the most recent active save, ranging from camp-related progress to smaller details, including various side quest branches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please remember that the game automatically creates a backup of your save files whenever a new update is released. You can also roll back to a previous version of the game using the version selection menu in Steam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full List of Changes in Patch 1.06",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Fixed an issue with Gorah’s dialogue on load that could leave the player permanently locked in a cage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added the ability to deliver the package to Rogvold in the quest “Big Delivery” if Oswald was killed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Oswald’s reward for the quest “Nothing Ever Bites”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a persuasion dialogue option with Pinker in the final conversation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Boone’s dialogue after finding all the Cold Warriors’ bodies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the item ID for Aristocrat’s Clothing sold by Dillis.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rita now grants the ring reward at the correct moment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Lucio’s daily schedule after reporting to Anghel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Valdo’s dialogue related to barrel counting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a journal entry for the quest “Rotten Business”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The quest “Squibbs Is Missing” can no longer be taken before Chapter 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Squibbs now correctly takes the required items in the quest “Grand Party”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed outdated dialogue options from Fluke.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the dialogue ID for Fluke’s ingredient-related conversation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the logic of a quest-related stone in the mines that could become inactive under certain conditions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Patrice’s quest involving bandit kills if the third bandit failed to spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the quest “Stalker”, dialogue with Djuba is now available immediately after surveillance begins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Duster’s waiting window has been expanded. He now waits for the player at the port from 16:00 to 24:00.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The quest “Rotten Business” now completes correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where “Mordecai’s Sword” could be completed prematurely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Lambert did not receive damage during the quest “Strange Crystals”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pegasus can no longer be attacked, preventing players from getting locked inside the fort storage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Devin was unavailable for dialogue during “Strange Crystals”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the quest “Camp Supplies”, where required items were not counted correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the chest in “Alcohol Supplier”. The chest is now interactable only after the quest starts. Interaction has been enabled for players who had already accepted the quest but opened the chest earlier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In “Way of the Herbalist”, required herbs now match the quest description. Odric’s non-quest herb purchasing is now available only after completing the quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Erick and Johanna no longer appear before Chad’s task begins.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scarlett’s quest “Fresh Blood” is now available only from Chapter 3 to prevent Viola from entering the Upper Quarter before completing “Joining the Order of the Seven”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the lever in Grago’s house became inactive after loading a save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a fix that completes the task in “Radim’s Grand Construction” if not all deserters are spawned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where not all beetles spawned for Stipay in “Empty Plates”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in “Buns for Tibor” where Bert would run out of the house during the fight with Fisher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in “A Five-Minute Venture” where it was possible to outrun Khutsut on the road from the lighthouse and kill the bandits early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where journal entries from another quest appeared during “Troubled House”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added journal entries for “True Warrior’s Trophies”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "In accordance with dialogue, Farlaff now offers the hero a beer during their first meeting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where Chewgoon had no dialogue options for “The Information Miner” if the mace quest had not been completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Victory over Fecht now only counts after agreeing to the fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where players could flee poachers during “Give a Man a Fish...” and only continue the quest via a fine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where Marvin could not be given medicine.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The quest “Bad Neighbourhood” can now be completed independently of “Cursed Lands”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Edwin’s invulnerability is now removed when initiating combat with him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted Thorn’s position (the dude in the rock).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Optimized inventory performance and added item stacking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed teleporters that could leave the player character stuck in buffer zones",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a logic issue where guards could attack the player after fighting monsters or other NPCs if the player was nearby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Significantly reduced light intensity for notice boards and the city map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character names are no longer shown in dialogue subtitles when subtitles are disabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Auto-lockpicking requirements now depend on lock difficulty",
+     "items": [
+      {
+       "text": "30 (Easy)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "40 (Medium)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "50 (Hard)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a bed in the mines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the cost of altar prayers that grant bonuses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Doors can now only be opened by characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "All character achievements, including hidden ones, are now displayed in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the recipe for smelting gold from jewellery.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed incorrect item IDs in loot tables for some monsters (empty bottles, beer, wine, vodka, and herbs that previously did not count for crafting).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added additional versions of all health recipes that do not require mushrooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Stance switching for the sword Legend no longer causes inversion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When crafting Legend again, duplicate copies of the sword are now automatically removed (in case multiple copies were present in the inventory).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Two-handed scabbards for Legend now open and close correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the white ribbon on Legend that previously lacked physics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added animations for Legend’s two-handed scabbards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted accessory physics for Legend’s two-handed scabbards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an incorrect ingot smelting recipe for Legend that did not require the sword and could cause duplication.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where the Continue button could fail to load saves created after December 31, 2025.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed a small cart in the Arena that could be abused to exploit AI behaviour.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue that could lead to the barkbug stopping picking up items after saving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue where item pickup would not complete properly and could lead to duplication.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Master Lockpicker perk now applies to automatic lockpicking as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A broken lockpick no longer resets chest lockpicking progress if you still have additional lockpicks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Quick item sorting (using F) now works correctly in both the player inventory and storage containers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Reworked teleportation system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added the ability to craft multiple items at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Crafting now takes all weapons in the inventory into account (stacked and not stacked).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added sharpening functionality for axes and maces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "When upgrading Legend, you can now choose which weapon will be used.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated the logic for background NPC spawning in the city, which previously caused unnecessary system load even when NPCs were off-screen and sometimes crashed the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized a large number of static meshes, which should slightly improve RAM and VRAM usage, as well as location streaming. Our next priority is optimizing the memory usage by certain characters.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Any weapon except legendary ones can now be smelted at the forge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI",
+     "items": [
+      {
+       "text": "Adjusted the display of save timestamps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the display of in-game time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed aspect ratio issues when interacting with the city map (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added subtle highlighting to the city map stands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The city map no longer reacts to mouse button clicks.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Several debug commands have been updated/added",
+     "items": [
+      {
+       "text": "resetonenpc [tag] — Restarts a specific NPC.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "teleportnpc [tag] — Updated logic allowing NPCs to be teleported without affecting game performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 15,
+    "fixed": 28,
+    "balance": 27,
+    "other": 32,
+    "ps5": 0
+   },
+   "headline": "Added Oswald’s reward for the quest “Nothing Ever Bites”",
+   "keyChanges": [
+    "Added a journal entry for the quest “Rotten Business”",
+    "Added journal entries for “True Warrior’s Trophies”",
+    "Added the ability to craft multiple items at once"
+   ],
+   "sourceIds": [
+    "steam-2893820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2893820/view/1824644522848178"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-17T17:02:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.697Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-17T17:02:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.698Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-17T17:02:49.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:36:19.319Z"
+  },
+  {
+   "id": "of-ash-and-steel-322389@1.05",
+   "gameId": "of-ash-and-steel-322389",
+   "displayName": "Patch 1.05",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-19T15:01:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 1.05, featuring the updated loading system, is now available.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update took us a bit longer than we would have liked, but it was important for us to ensure full compatibility between old and new save files and to ensure everything works as intended. With this in place, we can now fully focus on tackling the next set of tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch 1.05 Overview",
+     "items": [
+      {
+       "text": "When launching version 1.05 for the first time, a backup of your saves from the previous version will be created automatically, just in case. When loading a save from an older version (prior to 1.05), several important things will happen:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A script to restore missing quest items will run in the background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "An autosave will be triggered, updating your current save to version 1.05 with the new save/load logic. All subsequent saves during that session will use the updated system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Missing Quest Items",
+     "items": [
+      {
+       "text": "On the first load in version 1.05, the script will attempt to restore all quest items that disappeared from the world by checking your inventory and other indirect conditions, such as whether a quest has been started or completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If, for any reason, the script does not fully complete, and you still do not see the required item in your inventory, you can use the spawnitem command (more on debug commands below).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This applies only to saves from version 1.04, where the items were already missing in the save file. In a new game started on version 1.05, this issue should not occur.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Killed Quest NPCs",
+     "items": [
+      {
+       "text": "If you accidentally killed a story-related NPC earlier than intended, you can use the setalivenpc command. It’s best to enter this command away from the location where the character died, or to move away and then re-enter the NPC’s spawn radius after using the command.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Below, we will include a list of characters who could have been killed earlier than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming Update Plans",
+     "items": [
+      {
+       "text": "1.05b – In-game issue reporting form and an automated crash reporter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1.06 – Crafting update: recipe adjustments, creation and upgrading of “Legends,” buffs to two-handed axes and hammers, and several improvements based on player feedback (such as the ability to craft multiple items at once).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1.07 – General patch: fixes for quests, gameplay mechanics, and logic issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1.08 – Balance update: improvements and adjustments to combat mechanics that are either not working as originally intended or causing issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Around version 1.10, we expect to begin implementing the first major optimizations affecting RAM and VRAM usage. These changes should have a positive impact on loading times and overall game stability.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Core systems",
+     "items": [
+      {
+       "text": "Completely reworked the loading logic that was causing items to disappear from the game world when loading saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the logic of certain dynamic objects that could cause objects to overlap and leave extra clutter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On the first load of a save created in version 1.04 (when running patch 1.05), a script will attempt to restore missing quest items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that allowed duplication of container-type items in the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several memory leaks related to frequent saving and loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple crashes that could occur unexpectedly while in the city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Quests",
+     "items": [
+      {
+       "text": "Shade now takes the ring correctly during the first quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved Chewgoon’s quest logic in “The Information Miner” when bypassing him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved quest logic for Chad’s armour search.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dzher now properly completes the objective when handing over recipes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Expanded the logic of Khutsut’s quest “A Five-Minute Venture”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Expanded Khutsut’s behaviour in “A Five-Minute Venture”: he can no longer die to monster attacks at the start of the quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If Khutsut dies to hostile animals but the quest compass has already been delivered, his quest now properly completes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Expanded how Mazhar’s dialogues about Rukh are triggered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted hunter Hald’s reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed quest logic in “Dregs of Society” during the dialogue with Pascal and Shay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Corodelius’ dialogue block about the Petalophore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Corodelius’ dynamic task for creating a super potion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you achieve the best outcome with the hungry woodcutters, Akim now gives the correct reward.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the pig Stipay’s name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Expanded Irji’s quest logic in the Banker’s quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug with Fox’s pouches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the reward for the quest “Best Snack Ever”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the reward for the quest “Hides for Gustav”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the rewards for the quest “The Hunters' Contest”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Brock’s condition check in the quest where his stomach growls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one of the dialogue options with Mustard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the logic of the quest \"Buns for Tibor”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being unable to attack the cultists in the cave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the placement of enemy squads in the finale.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dallar is now correctly removed from the scene after you interact with him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed one of Hogan’s dialogue branches that disabled trading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted Pinker’s position in the port.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the conditions for rescuing Skibbs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a property zone in the port that prevented talking to Rat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lambert now has a non-lethal damage tag until you confront him (New Game).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted transformation timing for Luna's Children according to their daily schedule.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted Rogue’s persuasion dialogue via the INS check.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted Irvin’s route on the road from the castle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Loaded quest interactions now correctly display interaction visual effects after loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed tutorial dialogue lines for Beltran, Irvin, and Kurt during story decisions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lucio, Godrank, Horace, and Venegas now correctly change their appearance as the story progresses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Rogue’s dialogue with an INS check.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blad can no longer be killed prematurely (New Game).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the dialogue with Zeze regarding the back scratcher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the loading of the grate in the mines in its different states.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added an animation when interacting with a dead body in the mines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a reward for the quest “Broken Bridge”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a missing journal entry for Grago’s quest “Thirst for Knowledge”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added daily schedules for Alfard’s quest-related workers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added daily schedules for Orrik and Norka.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a dialogue with Godrank that allowed you to report capturing the fort twice and return to Chapter 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Talgat’s line that could cause the player character to get stuck in dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several guards whose hair was clipping through their helmets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a small visual glitch on a rock in the mines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Closed a small shortcut into the mines through a gap above the gate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an additional way to get out of the catacombs in the valley.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the interaction with the net in the “Fish Day” quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the invulnerability tag from the mushroom hunter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "When attacking a guard, their allies will now come to their aid.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the height of newly added resting points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When using healing potions in combat, the character can now move. The animation speed has been increased by 25%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly updated lever interaction logic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Legend now correctly selects the finishing move type based on whether the weapon is one-handed or two-handed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the display of multiple Ranta fighters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the map unlock location on the Free Hunters’ tower so it no longer overlaps with the flag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed equipment item swapping (changing different slots could duplicate or overwrite items).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to change stances while drawing a weapon without having the required skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crossbows once again work as intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fine amounts have been reduced by 75% (temporary).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NPCs now correctly react to theft (they either fight you or call the guards).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Guards now have the bandit enemy tag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a collider near Nerest’s house that prevented you from jumping onto the rock with the plant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed torches being automatically equipped when purchasing them from merchants.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed headshot damage for bows and crossbows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lockpicks are now twice as durable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a post-fishing animation loop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A torch you’re using remains lit after loading a save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Storage containers and weapon racks now correctly save items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed bleed damage dealt by monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Exiting Boorma now correctly loads the outer layers of the city.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Followers now step back from the player if you stand too close, to prevent them from getting stuck in tight spaces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed how the two-handed sword “Legend” is displayed in cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the navigation mesh at the city gates that was preventing the party from entering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed several ladders that were floating in the air.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several traps that were floating in the air.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased pickpocketing range (previously, slight movement by the target could interrupt the theft too early).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Turtles are no longer raid bosses - they can now be properly damaged by heavy attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is now a bed for the player in the poorhouse.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Irvin now grants full experience for killing monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Kriggs’ health in Ranta.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "If a thrown torch on the ground is still burning, you can now pick it up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the intensity of the Red Sky effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced fog intensity in swamp weather.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly rebalanced XP for higher-tier monsters within the same class: the difference between young and regular specimens has been significantly increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the cabbage pie recipe.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when using the smugglers’ pig.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a swamp fly animation that launched it into space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The fine for fighting without cause is now applied correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the chance for NPCs to use the “latest rumours” dialogue pool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Notice boards now correctly refresh daily tasks for the Gravediggers’ Guild.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed photo mode collision.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gustav now also teaches rare trophies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Sound and music",
+     "items": [
+      {
+       "text": "The end-of-combat sound has been moved to the combat music category (the combat music slider now controls its volume).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Assigned correct classes to sounds that previously did not respond to the volume slider.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "World",
+     "items": [
+      {
+       "text": "Fixed several NPC interactions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed post-processing in the swamps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Improvements",
+     "items": [
+      {
+       "text": "Guards now display the fine amount when arresting you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The fine amount is now displayed immediately after committing a crime.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added special locations for skipping time (they allow you to fast-forward time and are available in all key locations, but they do not restore health or fatigue, and only slightly reduce hunger and thirst).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new collider for merchants, allowing you to interact with them across counters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The bulk-buy button is now highlighted in a different colour and shows the items being purchased at the top.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a detailed town map stand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "At DEX 30+, locks are now picked automatically.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX",
+     "items": [
+      {
+       "text": "Slight camera adjustments in the barber interface.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The player character now steps aside when interacting with notice boards to avoid blocking the view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spacebar can now be used to pause cutscenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quick and autosaves are now sorted by date.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a Continue button in the main menu and on the death screen, which loads the latest save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bleed damage is now displayed on enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated trade logic: empty slots now shift toward free cells to prevent item duplication.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the health bar HUD; the fatigue marker has been removed; stamina is now governed by thirst.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed arrow display in combat mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Notes from notice boards can now be taken by clicking the button with the mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Items that belong to someone are now marked in red.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character names are now displayed in dialogue subtitles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved display in Ranta mode (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved hero display in Ranta deck selection (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved map display (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved inventory display (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved journal display (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved fishing display (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved camp display (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved display of most workstations (21:9).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The time of day is now displayed on the compass.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Fixed shovel localization in multiple languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Debug Console (Shift + F12)",
+     "items": [
+      {
+       "text": "If you encounter issues with missing items or killed NPCs, the debug console can help you continue your playthrough. Use the following commands. You can find a list of character and item IDs in this table.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "spawnitem (ID) – Spawns an item in front of the player (spawnitem oldgoblinnote)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "debugsettrigger (ID) – Sets a trigger (debugsettrigger quest1done)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "debugunsettrigger (ID) – Disables a trigger (debugunsettrigger quest1done)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "forceenablespeak (ID) – Enables dialogue for an NPC (forceenablespeak Nerest)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "additemid (ID) – Adds an item to the inventory (additemid item_01)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "teleportnpc (ID) – Teleports an NPC to the player (teleportnpc Nerest)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "setalivenpc (ID) – Revives an NPC (setalivenpc Nerest)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "removelodlevels all – Disables all LOD layers if they have overlapped on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "forcefollownpc (ID) – Forces an NPC to follow the player (forcefollownpc Nerest)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "setquest (ID) – Selects a quest for use with startquest, completequest, setactivetask, or setcompletetask (setquest quest1)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "startquest (ID) – Starts a quest (startquest quest1)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "completequest (ID) – Completes a quest (completequest quest1)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "setactivetask (ID) – Sets a quest task (setactivetask task01)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "setcompletetask (ID) – Completes a quest task (setcompletetask task01)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~ The Fire & Frost Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 17,
+    "fixed": 46,
+    "balance": 12,
+    "other": 83,
+    "ps5": 0
+   },
+   "headline": "Improved Chewgoon’s quest logic in “The Information Miner” when bypassing him",
+   "keyChanges": [
+    "Improved quest logic for Chad’s armour search",
+    "Added an animation when interacting with a dead body in the mines",
+    "Added a reward for the quest “Broken Bridge”"
+   ],
+   "sourceIds": [
+    "steam-2893820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2893820/view/1819386365095612"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T15:01:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.694Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T15:01:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.695Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-19T15:01:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:54.942Z"
+  },
+  {
+   "id": "of-ash-and-steel-322389@1.04",
+   "gameId": "of-ash-and-steel-322389",
+   "displayName": "Hotfix 1.04",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-25T22:06:51.000Z",
+   "notes": [
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Fixed a critical bug where, after a specific sequence of saving and loading, items could disappear from the world.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the logic for picking up quest items (loading could sometimes render some items non-interactable).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue when some items did not appear in the inventory after being picked up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We sincerely apologize for the inconvenience. All items will be returned to their owners; to do that, we need to know which quest items you are missing. If you've been affected, let us know in this thread that also contains instructions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "UI/UX",
+     "items": [
+      {
+       "text": "• The sensitivity slider now works for controllers as well, but for now, only for gameplay. We will add controller support for UI in the next patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed the tutorial widget that could fail to close or fail to show gamepad controls hints.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added an additional check for item pickup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Added automatic switching between the controller and keyboard inputs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Sound",
+     "items": [
+      {
+       "text": "• Added the “Voice” class to all voice-over lines, and the volume slider now correctly affects voice-over volume.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "• Fixed some missing voice-over lines in the Russian voice-over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will continue to address the outstanding issues and keep you updated on our progress. Thank you for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[UPDATE] #1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are working on a hotfix for this hotfix (I know...) -- ETA is 2h or less. Sorry for the rollback on the build. The issue we unexpectedly saw was mouse sensitivity issues and it should be a straightforward fix.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "[UPDATE] #2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resolved. The patch is now live.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue when some items did not appear in the inventory after being picked up",
+   "keyChanges": [
+    "Resolved. The patch is now live",
+    "Fixed a critical bug where, after a specific sequence of saving and loading, items could disappear from the world",
+    "Fixed the logic for picking up quest items (loading could sometimes render some items non-interactable)"
+   ],
+   "sourceIds": [
+    "steam-2893820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2893820/view/1816849002024873"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-25T22:06:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.691Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-25T22:06:51.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.691Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-25T22:06:51.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-03T11:36:19.313Z"
+  },
+  {
+   "id": "of-ash-and-steel-322389@post-2025-08-25",
+   "gameId": "of-ash-and-steel-322389",
+   "displayName": "Of Ash and Steel: End of the Playtest + One Last Secret",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-08-25T13:28:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Adventurers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your passion, dedication, and feedback have been nothing short of incredible. Thanks to you, the Of Ash and Steel Playtest has reached these milestones:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "120,000+ playtesters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "300+ bugs fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "50+ quality-of-life updates delivered",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Every step of this journey was possible because of your contributions, helping us shape the game on its path to release, and for this we are truly grateful!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Of course, development doesn’t stop here. We’ll continue internal testing, with a focus on some of the most important points raised during the Playtest, such as pathfinding for AI, memory management, and several other improvements from your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Playtest will close on August 26th. But before the gates shut, we’ve added one last surprise in a small update:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"An unusual crystal has appeared within the Skeleton Fortress. Seek it out to unlock new skills, ancient knowledge, and powerful equipment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But beware, for the crystal brings its own dangers...\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Will you venture onto the Island one last time to unravel this final secret? Stay tuned for more news soon, and thanks again for the support!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Twitter",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reddit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Discord",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bluesky",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "But beware, for the crystal brings its own dangers...\"",
+   "keyChanges": [
+    "Your passion, dedication, and feedback have been nothing short of incredible. Thanks to you, the Of Ash and Steel Playtest has reached…",
+    "Every step of this journey was possible because of your contributions, helping us shape the game on its path to release, and for this we…",
+    "The Playtest will close on August 26th. But before the gates shut, we’ve added one last surprise in a small update"
+   ],
+   "sourceIds": [
+    "steam-2893820"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2893820/view/1808601382576287"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-25T13:28:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-2893820",
+      "checkedAt": "2026-12-03T12:33:31.689Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T11:36:19.311Z"
+  }
+ ],
+ "issues": []
+}

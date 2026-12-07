@@ -1,0 +1,1260 @@
+{
+ "game": {
+  "id": "spiral-99942",
+  "igdbId": 99942,
+  "name": "Spiral",
+  "cover": {
+   "imageId": "co8ps6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8ps6.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2jnr",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2jnr.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "spiral-99942@hotfix-2025-05-08",
+   "gameId": "spiral-99942",
+   "displayName": "Hotfix - May 7th 2025",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-05-08T01:05:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A tiny adjustment for the new achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "A tiny adjustment for the new achievement",
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/1799088287816136"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-08T01:05:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.592Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-08T01:05:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.592Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-05-08T01:05:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.592Z"
+  },
+  {
+   "id": "spiral-99942@post-2025-05-05",
+   "gameId": "spiral-99942",
+   "displayName": "Patch Notes - May 5th 2025",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-05-05T14:58:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scene 03",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A checkpoint was added at the end of the scene.: Scene 04",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed physics from the boxes you can push to avoid losing them all over the scene.: Scene 07",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made some adjustments to the burger mini-game: Scene 08",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that prevented Bernard's friend from being selected after being freed during a specific fight.: Scene 09",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bernard should have calmed down and stopped screaming \"You're it\" constantly.: Scene 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Danny and Hannah should now make an appearance at the end of the scene.: Scene 13: -Fixed an issue that made using the mouse more difficult when opening the menu while writing the letter.: Scene 14",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue that would make the cursor disappear when opening the menu while looking for the kite pieces.: Scene 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that would block the left mouse button when opening the menu while placing pictures.: Scene 18",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Removed a strange collision in the middle of the water.: Global",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The motion blur can now be properly turned off using the setting option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some optimization that should reduce loading times and strain on the memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added an achievement to put on every hat in the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed a bug that prevented you from moving until you clicked on the screen after drawing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the need to click twice when navigating some menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trying to click when confirming if you want to delete your save won't automatically delete it anymore!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now change the voice language without restarting the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that had the cursor stay on screen when leaving the pause menu a certain way.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Your friends won't stop following you just because you opened a menu!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple small fixes and tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Added an achievement to put on every hat in the game!",
+   "keyChanges": [
+    "Fixed a bug that prevented you from moving until you clicked on the screen after drawing",
+    "Fixed a bug that prevented Bernard's friend from being selected after being freed during a specific fight.: Scene 09",
+    "A checkpoint was added at the end of the scene.: Scene 04"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/1798454487734296"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-05T14:58:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.591Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-05-05T14:58:25.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.591Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-05-05T14:58:25.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.591Z"
+  },
+  {
+   "id": "spiral-99942@post-2025-02-17",
+   "gameId": "spiral-99942",
+   "displayName": "Patch Notes - February 17th 2025",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-02-17T15:35:14.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Micro Scene 02",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some voice lines interrupting each other.: Scene 13",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that would break the scene if you opened the menu at the wrong time.: Scene 14",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that had the wrong line play when a background voice was following standard narration.: Scene 16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that could prevent the player from interacting after picking up a torch in the lighthouse.: Scene 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the kite being stuck when opening the journal during a certain segment.: Scene 18",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that was preventing you from picking back the watering can if you put it down.: Scene 19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that would prevent any further interactions if putting the tools on the table in a certain order.: Global",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Audio balance for all voices in French",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the credits to add a few people who were missing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that could cause voices to overlap during some scenes in French",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few lines that had been mixed if you had forgotten certain characters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed some voice lines interrupting each other.: Scene 13",
+   "keyChanges": [
+    "Fixed the kite being stuck when opening the journal during a certain segment.: Scene 18",
+    "Fixed a bug that was preventing you from picking back the watering can if you put it down.: Scene 19",
+    "Fixed a bug that could cause voices to overlap during some scenes in French"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/1791580426096399"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-17T15:35:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.590Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-02-17T15:35:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.590Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-02-17T15:35:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.590Z"
+  },
+  {
+   "id": "spiral-99942@post-2024-12-22",
+   "gameId": "spiral-99942",
+   "displayName": "Patch Notes - December 22nd 2024",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-12-22T20:51:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Scene 05",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Robert shouldn't stay stuck kneeling anymore after building the chair.: Scene 07",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Danny now actually sings when Bernard mocks her singing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now hear Wren's truck not starting!: Scene 11",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bernard can now put on the Christmas Hat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bernard doesn't suddenly change clothes when hugging Luna.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a line that was repeating.: Scene 13",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We shouldn't lose some of the titles when choosing a subject anymore.: Global",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Optimization and stability work across the whole game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Fixed a line that was repeating.: Scene 13",
+   "keyChanges": [
+    "Robert shouldn't stay stuck kneeling anymore after building the chair.: Scene 07",
+    "Danny now actually sings when Bernard mocks her singing",
+    "You can now hear Wren's truck not starting!: Scene 11"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/1786573930729906"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-22T20:51:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.589Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-22T20:51:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.589Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-22T20:51:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.589Z"
+  },
+  {
+   "id": "spiral-99942@post-2024-12-11",
+   "gameId": "spiral-99942",
+   "displayName": "Patch Notes - December 10th 2024",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-12-11T04:57:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Scene 01",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Looks like Bernard still had some trouble sitting in here.: Scene 02",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blocked the path leading to Elfie when you need to talk to Mom before following Elfie. Some players were able to ignore Mom and then never learned how to sneak, which made the segment a tad bit more complex.: Scene 04",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made a timing adjustment that should help prevent a bug with the boxes in the library.: Scene 05",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made some adjustments to the chair building to prevent a few small bugs.: Scene 07",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed (once more) the ghostly hat when you get in Wren's Truck.: Scene 18",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added stickers that get crossed out when you visit the memory to help you navigate the map and figure out what you can explore.: Global",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed the system that allowed to control the cursor with a gamepad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This should hopefully fix a few bugs linked to the controller and the mouse controls!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "A few localization updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the objectives that were partially crossed out when taking more than one line.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Optimization and stability work. (Mostly in the first scenes for now)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Added stickers that get crossed out when you visit the memory to help you navigate the map and…",
+   "keyChanges": [
+    "Fixed (once more) the ghostly hat when you get in Wren's Truck.: Scene 18",
+    "Fixed the objectives that were partially crossed out when taking more than one line",
+    "Looks like Bernard still had some trouble sitting in here.: Scene 02"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/1785774543480507"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-11T04:57:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.588Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-11T04:57:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.588Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-11T04:57:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.588Z"
+  },
+  {
+   "id": "spiral-99942@major-2024-12-05",
+   "gameId": "spiral-99942",
+   "displayName": "A new price and a new update on their way",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-05T19:38:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Big news today: starting December 19th, Spiral will see its price cut permanently to 19.99$, right on time for the Winter Sale!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When we reflected on what Spiral's price should be, given the work that went into it and what we offered, we chose a price that we felt (and we still feel) was fair. However, our goal is also to have Spiral shared with as many people as possible, and we don't want the price to be an obstacle to people who wish to experience it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, if there is someone you know who is still on the fence, don't hesitate to let them know! The holiday is coming; Spiral would feel really at home in that cozy sock full of love and goodies you're giving to your loved one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're also working on a new patch at the moment, so keep your eyes peeled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you so much for being there; we love you and are really grateful for you. Take care and talk soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Big news today: starting December 19th, Spiral will see its price cut permanently to 19.99$, right…",
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/1784506359252404"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-05T19:38:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.587Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-05T19:38:37.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.587Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-12-05T19:38:37.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.587Z"
+  },
+  {
+   "id": "spiral-99942@post-2024-11-11",
+   "gameId": "spiral-99942",
+   "displayName": "Patch Notes - November 11th 2024",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-11-11T23:30:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Scene 02",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the ball when reloading from the checkpoints.: Scene 03",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that could prevent the scene from completing.: Scene 04",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that could have the throwing tutorial stuck to the screen until the end of the scene.: Scene 07",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made it impossible to acquire the \"Employee of the Month\" when playing in any language other than English.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that would show two different versions of Dany when leaving the game and reloading at a very specific time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Lighting has been improved and optimized.: Scene 08",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue that could break interactions when moving right after starting to disarm the trap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a problem that caused the friends not to have their equipment after loading a checkpoint if they missed a chest.: Scene 09",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an interaction that was never enabled.: Scene 19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Bernard has finally learned how to sit properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that slowed down Bernard when trying to run with the watering can.: Micro Scene 05",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made sure it was accessible even if you did not gain access to the previous scene.: Global",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a line that was missing the registration book.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue that could sometimes cause you to struggle to get French VO.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a few typos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted the subtitle system to help prevent some lines from sticking to the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Some general fixes and tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 10,
+    "balance": 1,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added a line that was missing the registration book",
+   "keyChanges": [
+    "Adjusted the subtitle system to help prevent some lines from sticking to the screen",
+    "Fixed an issue that could prevent the scene from completing.: Scene 04",
+    "Fixed an issue that could break interactions when moving right after starting to disarm the trap"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/6148070194801738513"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-11T23:30:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.586Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-11-11T23:30:04.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.586Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-11-11T23:30:04.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.586Z"
+  },
+  {
+   "id": "spiral-99942@post-2024-10-03",
+   "gameId": "spiral-99942",
+   "displayName": "Patch notes - October 3rd 2024",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-10-03T20:40:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Scene 05",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some collisions to prevent a risk of getting stuck behind some trees.: Scene 09",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the children's stamina, making the tag game a bit shorter.: Scene 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed an issue that made it harder to remember Elfie at the end of the game.: Scene 16",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Prevented a situation that could lead you to get stuck behind the friend you just rescued.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a collision to prevent our dedicated explorers from falling off the map!: Scene 17",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue that would sometimes lock the game into an infinite loading screen.: Scene 18",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that was giving an achievement that shouldn't be in this scene!: Scene 19",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that could have you get stuck after part of the environment was removed.: Global",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue in the way scenes were loaded that sometimes prevented acquiring certain achievements linked to events happening in the staircase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Made sure the scene state is deleted along the game state when deleting a save profile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made the achievement for remembering everyone a bit more forgiving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some collisions across the whole game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Some localization tweaks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted French font size to avoid overlapping in some contexts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Further balancing of the remembrance system.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Bernard's VO volume across the board.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Disclaimer",
+     "items": [
+      {
+       "text": "We are currently investigating an issue with the journal that seems to prevent acquiring the \"Complete, at last,\" achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 7,
+    "balance": 3,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Added some collisions to prevent a risk of getting stuck behind some trees.: Scene 09",
+   "keyChanges": [
+    "Added a collision to prevent our dedicated explorers from falling off the map!: Scene 17",
+    "Reduced the children's stamina, making the tag game a bit shorter.: Scene 10",
+    "Increased Bernard's VO volume across the board"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/6350729003495334956"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-03T20:40:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.585Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-03T20:40:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.585Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-10-03T20:40:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.585Z"
+  },
+  {
+   "id": "spiral-99942@post-2024-09-23",
+   "gameId": "spiral-99942",
+   "displayName": "Patch Notes - September 23rd 2024",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2024-09-23T23:34:00.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Scene 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where some players fell through the floor when getting caught by Sophie.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented some players from interacting with Sophie when Bernard didn't remember her enough.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the first checkpoint from the scene that prevented progression when loading the scene.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where some players fell through the floor when getting caught by Sophie",
+   "keyChanges": [
+    "Fixed the first checkpoint from the scene that prevented progression when loading the scene",
+    "Fixed an issue that prevented some players from interacting with Sophie when Bernard didn't remember her enough"
+   ],
+   "sourceIds": [
+    "steam-1579390"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1579390/view/6341720536518813854"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-23T23:34:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.583Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-23T23:34:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1579390",
+      "checkedAt": "2026-12-02T16:25:17.584Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2024-09-23T23:34:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:17.584Z"
+  }
+ ],
+ "issues": []
+}

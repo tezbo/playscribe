@@ -1,0 +1,497 @@
+{
+ "game": {
+  "id": "car-wash-simulator-113308",
+  "igdbId": 113308,
+  "name": "Car Wash Simulator",
+  "cover": {
+   "imageId": "cocmyv",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cocmyv.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6dyj",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6dyj.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "car-wash-simulator-113308@0.95.2026.08",
+   "gameId": "car-wash-simulator-113308",
+   "displayName": "Update 0.95.2026.08",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-12T16:28:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The day can now be closed whenever you want. No waiting for night, no clicking End Day and watching nothing happen, no saving and reloading to force it through.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This was the most-reported blocker in the first two days, and we said on the forums that we would look at it. Here it is.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Game Now Tells You What to Use",
+     "items": [
+      {
+       "text": "Two changes that should take a lot of the guesswork out of the moment-to-moment work:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tool selection icons. The selection UI now clearly shows which tool a step actually needs, instead of leaving you to work it out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mouse wheel prompts. Every mechanic that needs the scroll wheel now shows a mouse icon telling you so. Switching seats while collecting trash, moving between positions, all of it. A lot of people were never told the scroll wheel was involved at all, which is on us.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Rim Cleaning",
+     "items": [
+      {
+       "text": "Rim cleaning was throwing errors, which is why some of you could only clean two wheels out of four, or got no response from the spray and brush at all. That has been fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Better Pay",
+     "items": [
+      {
+       "text": "Service prices have gone up by around 20 percent across the board. The gap between what a job pays and what rent and card charges take out was too wide, and too many people ended up in debt they had no realistic way out of. This is a first pass at that, not the last word on it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Special Jobs",
+     "items": [
+      {
+       "text": "Fixed the issues with special jobs, including the timed ones that could not be completed no matter what you did.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "About the Ozone Machine",
+     "items": [
+      {
+       "text": "We want to be straight with you here, because this is the bug you have reported most.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It is not fixed in this patch. We have not been able to reproduce it reliably on our side, and shipping a guess would waste everyone's time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What this build does add is diagnostic data around the ozone machine, so that when it disappears, we can actually see what happened instead of guessing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So if it vanishes on you again, please report it. This time the report will carry real information back to us. That is what we need to close this one properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Full Changelog",
+     "items": [
+      {
+       "text": "Changed the day system so the day can be ended at any time, without waiting for night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added tool selection icons showing which tool is required",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added mouse icons for every mechanic that uses the scroll wheel",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed rim cleaning throwing errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed special jobs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Increased service prices by approximately 20 percent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added diagnostic data for the ozone machine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 3,
+    "balance": 1,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added diagnostic data for the ozone machine",
+   "keyChanges": [
+    "Increased service prices by approximately 20 percent",
+    "Fixed rim cleaning throwing errors",
+    "Fixed the issues with special jobs, including the timed ones that could not be completed no matter what you did"
+   ],
+   "sourceIds": [
+    "steam-992840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/992840/view/1840944183774472"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-12T16:28:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-992840",
+      "checkedAt": "2026-12-02T16:23:59.026Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-12T16:28:38.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-992840",
+      "checkedAt": "2026-12-02T16:23:59.026Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-12T16:28:38.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.026Z"
+  },
+  {
+   "id": "car-wash-simulator-113308@major-2026-07-16",
+   "gameId": "car-wash-simulator-113308",
+   "displayName": "Demo Update | Radeon Fix",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-16T18:21:13.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I just released an demo update that should fix performance issues on Radeon GPUs!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-992840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/992840/view/1838407329257573"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T18:21:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-992840",
+      "checkedAt": "2026-12-02T16:23:59.024Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-16T18:21:13.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-992840",
+      "checkedAt": "2026-12-02T16:23:59.024Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-16T18:21:13.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.024Z"
+  },
+  {
+   "id": "car-wash-simulator-113308@1",
+   "gameId": "car-wash-simulator-113308",
+   "displayName": "Update 1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-18T12:53:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hey everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I've uploaded a new version of the demo. If everything checks out, feel free to set it as the default, but please test it first. There are quite a few changes in this build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Patch Notes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved overall game performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced texture RAM usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a pulsing effect to the bottom hints. When you're not doing anything in a given mechanic, the hints start pulsing to draw your attention.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the size of the bottom hints by 40%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enlarged the tutorial window for better readability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a slight rotation to the trash collection to make it easier to pick up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added FSR 4.1. It's available under the DLSS options and should switch over automatically for players who don't have an Nvidia card.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Car Driving Mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lowered the drift threshold to make drifting easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added flags above the carts so they're easier to spot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a marker under the cart showing that it can be collected while you're in drift mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased the cart collection radius to make pickup easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "I am still figuring out the FPS drop on AMD Radeon GPUs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 0,
+    "balance": 4,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Improved overall game performance",
+   "keyChanges": [
+    "Added a slight rotation to the trash collection to make it easier to pick up",
+    "Added flags above the carts so they're easier to spot",
+    "Added a marker under the cart showing that it can be collected while you're in drift mode"
+   ],
+   "sourceIds": [
+    "steam-992840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/992840/view/1835871199304133"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-18T12:53:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-992840",
+      "checkedAt": "2026-12-02T16:23:59.023Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-18T12:53:06.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-992840",
+      "checkedAt": "2026-12-02T16:23:59.023Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-18T12:53:06.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.023Z"
+  }
+ ],
+ "issues": []
+}

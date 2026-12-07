@@ -1,0 +1,2565 @@
+{
+ "game": {
+  "id": "critter-cove-136987",
+  "igdbId": 136987,
+  "name": "Critter Cove",
+  "cover": {
+   "imageId": "co6m2k",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6m2k.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2ck9",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2ck9.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "critter-cove-136987@412",
+   "gameId": "critter-cove-136987",
+   "displayName": "Update 412",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-18T14:27:21.000Z",
+   "notes": [
+    {
+     "title": "Update 412 — Bug fixes",
+     "items": [
+      {
+       "text": "This update fixes several errors players ran into since the last update. Thank you to everyone whose game sent us an error report.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Saves",
+     "items": [
+      {
+       "text": "Closing the game window no longer loses your latest progress. If you quit with the X button or Alt+F4 instead of the menu, the game now finishes saving before it closes, just like Save & Exit. This usually takes about a second.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Continue skips a save that was made before the opening boat ride finished. A few players who closed an older version of the game during character creation still had a save from that moment, and continuing it left them without a character ie a corrupted save. Continue now picks your most recent good save instead (or offers New Game if that was your only one). That save is no longer listed under Load, but nothing is deleted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If the game's error box is on screen, closing the window now quits without saving, so a game that has just hit an error never writes over your last good save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Visitors and villagers can no longer shove you into the furniture. A tourist walking up behind you in a shop could push your character into the shelves and leave you stuck. Other characters now pass by you instead, and you still bump to a stop when you walk into them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error when a visitor or villager left the island, which could show the error box and make you quit without saving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error when left-clicking an item that had run out in your inventory while a shop window was open. Nothing is bought or sold by accident.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error when a character holding a tool or item was cleared away, for example while the game was closing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error when using Save & Exit or Quit while villagers were out walking. Your save was always safe; the exit is now clean.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the hotbar put-away button (X on a controller, C on the keyboard) causing an error if pressed right after a save loaded.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 6,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an error when a visitor or villager left the island, which could show the error box and make…",
+   "keyChanges": [
+    "Fixed an error when a character holding a tool or item was cleared away, for example while the game was closing",
+    "Fixed an error when using Save & Exit or Quit while villagers were out walking. Your save was always safe; the exit is now clean",
+    "If the game's error box is on screen, closing the window now quits without saving, so a game that has just hit an error never writes over…"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1846651706687086"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-18T14:27:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.611Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-18T14:27:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.611Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-18T14:27:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.611Z"
+  },
+  {
+   "id": "critter-cove-136987@major-2026-10-17",
+   "gameId": "critter-cove-136987",
+   "displayName": "The Fast Travel Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-17T08:49:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Fast Travel Update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fast Travel: Repair the docks at major locations, then ring any bell to sail straight to any dock you've fixed. Your home bell works too, so you can sail home from anywhere.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5 New Critters: Bessie, Coral, Cynthia, Eclipse and Grumble are ready to wash up as castaways or turn up as tourists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Bakery Fixed: Customers now queue at the counter, sit down on a real chair and eat food. Tourists pay once they're served.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Less Confusing Graphics Options: On first start the game picks Low, Medium or High for your machine. We've made massive improvements to how the game looks on lower end machines but also some really nice improvements to all levels. The graphics options changed so much that your graphics settings reset once to the recommended level for your PC. Your sound, controls, language and saves aren't touched.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Faster Loading: Continuing a game gets you onto the game much faster now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Render Scale with FSR: A new option that draws the island at a lower resolution and sharpens it back up, helpful for lower end machines or people who just want a little more FPS.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smoother Edges: We've continued our work on the shimmer that has been reported in the forums. Let us know how it looks, as this can be tricky to replicate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sold Out Badges: Shop icons grey out once you've bought the last one, so you can see what's left at a glance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠 Quality of Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rescued critters now board your boat wherever it's moored and ride with you all the way home.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Villagers who can't reach somewhere now find something else to do instead of popping across the island.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Villagers and tourists step past anyone blocking them instead of freezing (and wait politely if you're in the way).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When a shop worker has a new request, it goes straight onto the bulletin board and the shop stays open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shops covered by a backup worker now count as open and earn from tourists.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tourists always arrive by boat, and late-night tourists that do miss the boat get removed by morning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sick villagers now get well on time instead of staying ill for days.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bedtime save waits until everyone is home, and naps no longer pull villagers away from what they're doing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Villagers who move out can come back later as new visitors you can befriend again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Former villagers stranded by a storm can be rescued again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lantern hats now give light from your hat slot, even with another hat in your vanity slot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your tool is put away before crafting starts, with no added wait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The character creator now shows your critter in a plain shirt and trousers while you design them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All of the mushroom farmer's goods can now be bought with tickets at the farmers market.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Lost the Lost Ark treasure map? A replacement now arrives by letter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🎮 Camera & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When something blocks the view, the camera now slides in smoothly instead of jumping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The camera no longer ends up on the far side of your critter when you're against a wall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chests, crops, crafting stations, statues and street lights no longer push the camera in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smoother swimming stops, steadier footing on rocking decks, and no more jolts over stairs and kerbs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boats steer more gently on controller: the rudder follows how far you push the stick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "VSync is now on by default on PC and Steam Deck and stays the way you set it.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The Motion Sickness Helper now widens your view, turns on VSync and keeps your boat level on the waves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "\"Press to use\" prompts no longer jump around in first person.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The camera keeps your angle after conversations and upgrade screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your critter fades out when the camera gets very close.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "⚡ Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Game gets you to the character creator sooner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Medium and the sea run lighter on every quality level, with no change to how they look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Far fewer hitches when villagers change clothes, start jobs or step off the boat. The minimap stutter is gone too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Textures, icons and portraits use less graphics memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finished effects are cleaned up properly, so long sessions should stay smooth.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rocks, piers and resources are ready before you reach a new dock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🐛 Other Fixes & Adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed new outfits vanishing on reload and old clothes duplicating. (Outfits already lost in older saves can't be brought back, sorry!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed diving gear losing its bonuses after swapping outfit loadouts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed eye settings, colour changes and the preview quality in the character creator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed critters you created turning up in worlds where you never made them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed salon critters both loving and hating gross food.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed shoppers not finishing their animations, and café, salon and clinic visits getting stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tourists walking back through the café queue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a second boatload of tourists arriving when you load a save mid-visit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tavern and gym staff restarting their routines every few minutes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed museum visitors floating in front of the exhibits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed clinic patients losing their bench seats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crabs leaping onto the lighthouse bridge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Copperbottom getting stuck inside the forge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one of the robots' mouth shapes never appearing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visitors ending up inside market carts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed farmers not being able to reach the north pitcher-plant patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed villagers heading off to a donation box that isn't there.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the opening ship ride and the cruise ship juddering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed floating salvage jittering on the waves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed sinking through the ground after leaving a cave, and sea creatures swimming through the air in the Boomerang Bay cave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed thin lines and missing haze underwater on some older graphics cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing tropical grass near the port.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed villagers vanishing at the bottom of the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a thin line showing under the main menu bar and the loading banner.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed saves stuck on \"I Smell a Rat\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the mailbox handing over the wrong Lost Ark map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one piece of the world failing to load stopping all loading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed falling through the ground when it's slow to load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare crash when a piece of clothing failed to load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game saving mid-conversation, during loading or during the opening boat ride.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error that could quit the game when a villager ended up at sea.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error when saving in the background on Switch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed tent quest critters claiming the beaches are full.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Campfires, cooking stations and fabricators now show red and green placement colours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Save & Exit now shows a proper loading screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed tears and dizzy stars following villagers around all day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed food, crafted items and fish getting stuck in your hand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Crab snacks no longer look like a treasure chest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Suspicious Mission now gives one mystery crate, not two.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the otter radio duplicating itself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A second yellow berry now plays its trip again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed doors freezing open, so the bakery no longer looks open after hours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed naps ending just after 6 am skipping the start of the day.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gym gear a villager is using can't be picked up in decorating mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed items that share a name showing up as the wrong item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Rocks and trees now wiggle on every hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed shop workers' props blinking in and out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed villagers' animation props not reaching their hands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the bean costume not coming off cleanly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The old barber pole leftover now tidies itself away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Distant props now hold their detail better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 42,
+    "balance": 0,
+    "other": 51,
+    "ps5": 0
+   },
+   "headline": "New Game gets you to the character creator sooner",
+   "keyChanges": [
+    "Fixed eye settings, colour changes and the preview quality in the character creator",
+    "Fixed critters you created turning up in worlds where you never made them",
+    "Fixed salon critters both loving and hating gross food"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1846651706684115"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-17T08:49:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.608Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-17T08:49:35.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.610Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-17T08:49:35.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.609Z"
+  },
+  {
+   "id": "critter-cove-136987@311",
+   "gameId": "critter-cove-136987",
+   "displayName": "Patch 311",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-06T11:20:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added new Option to show only items in the vanity slots OR if a vanity slot is empty allow the normal equipment slot to show instead. So this allows you to always wear some pants/shirt etc outfit while being able to still show hats or whatever in your normal slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fix for duplication of clothing items when using vanity slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for allowing pants or shirt in equipment slots while also having a wetsuit, dress etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bad CPU performance bug on the new mini-map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix for duplication of clothing items when using vanity slots",
+   "keyChanges": [
+    "Fix for allowing pants or shirt in equipment slots while also having a wetsuit, dress etc",
+    "Fixed a bad CPU performance bug on the new mini-map"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1840310314341562"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-06T11:20:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.605Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-06T11:20:09.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.605Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-06T11:20:09.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.605Z"
+  },
+  {
+   "id": "critter-cove-136987@major-2026-07-31",
+   "gameId": "critter-cove-136987",
+   "displayName": "The Outfitters Update Build 309",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-31T09:46:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Great Mushroom Questline: A new multi-part questline featuring the Great Mushroom himself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Job Covers: Critters can now be assigned as backup workers who automatically step in when a shop worker is home sick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Outfit Loadouts: Dress for style without losing your stats! Save full outfits into loadout slots and swap between them right from your inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Critter Loadouts: Change your entire look by swapping out Critter loadouts on a single character via the character screen via mirrors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Minimap: The compass now doubles as a proper minimap",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6 New Critters: Six new faces are ready to move to the Cove",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New outfits in the clothing store. Rigg's Outpost will now sell you the oil rig gear once you're trading with him.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Character Creator on Controller: The salon and character creator now fully support controllers, including a rebuilt color picker with hex code entry.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠 Quality of Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Building and repairing houses can now pull materials straight from your storage chests: Hold confirmation on a required item to use everything you've stored.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Harvester Robots got smarter: Digatron now picks up marble, Chop-O-Matic picks up resin, and all robots have a better chance of finding rusty air tanks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The school now shows a countdown for how long a Critter has left to retrain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The auto-run button now acts as full throttle when you're driving the boat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Knocking on a critter's door now tells you when they're staying home sick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a confirmation when backing out of critter creation so you don't lose your work.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New accessibility option to turn off lightning flashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The journal now opens on your tracked quest each time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🖥 UI & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Switch character creator categories with LB/RB on controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now enter numbers on the on-screen keyboard when using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed UI layout issues on 16:10 displays",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Island names on the map now stay visible for longer while zooming out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed diagonal walking being slower than straight walking on the controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed dialogue text appearing behind critters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed weird mouse scrolling on the menus",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "🐛 Other Fixes & Adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a whole batch of Create-A-Critter Issues: wrong portraits and names when editing, created critters missing their photos in town screens, empty homes, matching likes/dislikes, and characters snapping to the bottom of the screen in the editor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various places where it wasn’t possible to fully complete the journal due to there not being enough of X item in the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some issues where the timing of some buildings being completed would lead to them being unable to be finished",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed hats, masks and shoes disappearing (or refusing to leave) when toggling clothes at a mirror or in the creator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"Reset Colors\" not actually resetting colors in the character creator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed hair randomly appearing on saved characters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Italian-language systems will now correctly show English instead of blank text (We don’t have an Italian translation, sorry!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the radio quest not completing correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some of emissions making buildings glow when they shouldn’t",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the school aquarium appearing gray with no fish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed decorative objects being placeable on the tourist boat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The donut tray can now be delivered in the bakery",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "No more misleading lock icon on boat upgrades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Woolington now has proper dialogue for both museum pieces.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Waterfalls now fade in slowly so they don’t stick out as much long distance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chaos Juice Quest now has the correct requirements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Extra protection against save file corruption.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 13,
+    "balance": 0,
+    "other": 26,
+    "ps5": 0
+   },
+   "headline": "Added a confirmation when backing out of critter creation so you don't lose your work",
+   "keyChanges": [
+    "New accessibility option to turn off lightning flashes",
+    "Fixed diagonal walking being slower than straight walking on the controller",
+    "Fixed dialogue text appearing behind critters"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1839676055887656"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-31T09:46:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.603Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-31T09:46:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.604Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-31T09:46:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.603Z"
+  },
+  {
+   "id": "critter-cove-136987@349",
+   "gameId": "critter-cove-136987",
+   "displayName": "Patch 349",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-28T10:07:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Final fix for the exception bug on new game. This was caused by the new feature in Options called Auto Save Frequency. If this was set to Daily it would cause a new game to fail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sorry for the issue and the delay in fixing this. Big shout out to Dylus on Discord for tracking this one down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Final fix for the exception bug on new game. This was caused by the new feature in Options called…",
+   "keyChanges": [
+    "Sorry for the issue and the delay in fixing this. Big shout out to Dylus on Discord for tracking this one down"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1833968530887643"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-28T10:07:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.601Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-28T10:07:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.602Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-28T10:07:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.602Z"
+  },
+  {
+   "id": "critter-cove-136987@348",
+   "gameId": "critter-cove-136987",
+   "displayName": "Patch 348",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-27T12:58:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added some CRC checks to make sure files are valid after steam installs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Added some CRC checks to make sure files are valid after steam installs",
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1833968530885322"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-27T12:58:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.601Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-27T12:58:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.601Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-27T12:58:29.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.601Z"
+  },
+  {
+   "id": "critter-cove-136987@347",
+   "gameId": "critter-cove-136987",
+   "displayName": "PATCH 347",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-27T07:58:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix for a few users experiencing an issue on new game where it does not load into the character creation screen and throws and exception.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If this has happened to you please update to this patch to fix the issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fix for a few users experiencing an issue on new game where it does not load into the character…",
+   "keyChanges": [
+    "If this has happened to you please update to this patch to fix the issue"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1833968530884687"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-27T07:58:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.600Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-27T07:58:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.600Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-27T07:58:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.600Z"
+  },
+  {
+   "id": "critter-cove-136987@major-2026-05-14",
+   "gameId": "critter-cove-136987",
+   "displayName": "Major Update Build 345",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-14T13:17:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "New Features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Create-A-Critter & The Salon: You can now complete the final building in the game, the Salon, and create your own custom critters!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Once created, they will arrive with the next tour boat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can continue to edit your critters, but you cannot change their personalities!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can have up to 10 custom critters, but will NOT get an additional slot if you ask them to leave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Woolington Questline: Help Woolington and the museum with some problems relating to a mysterious lost Ark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance Improvements: This is especially noticeable on the Steam Deck, which now gets a 15% performance increase and faster loading times. We've also added brand new visual effects for things like sparkling items, fire, water etc.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Salon Quest: Repeatable shop quest to earn doubloons and build your relationship with the salon shopkeeper.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please welcome Arco the boar, Katnip the plant cat, Quanta the lizard, Cobran the green heron, Ollie the opossum, Shae the ball python & Opalite the unideer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Character Creation Options: Two new heads: monkey & pony. Three new tails: monkey, opossum & gator. New nose options (located under the facial hair slot) for humans, cat, pony, monkey, seamonster, dinosaur & robot heads.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New clothing options: Dress of Embers, a black and red variation of the Dress of Darkness & a new headwrap hat, the snake headwrap.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Quality of Life & Other Updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sickness Balancing Updates: Critters will now always heal when given medicine instead of having a chance to heal, and will have a chance to visit the clinic when ill. Also added a medicine vending cabinet to the clinic where sick critters can pick up their own prescriptions if you keep it stocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Anti-Aliasing Options: In addition to the existing FXAA, we've implemented stronger - and more system intensive - options including MSAA and TAA.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Auto Save Options: Crafting Tweaks: If making an item would use up an inventory slot, you can now craft that item without \"inventory full\" messages, and you can now create multiples of slop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Other Updates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where crafted items such as bread would show as a red item in the cooking menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "You now must build the cafe before getting other blueprints, fixing a number of issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Renard is now always visible on the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can sell the starting hat now, if you hate cool hats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain fish no longer swim out of aquariums",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tourists cooking at the grill now have the proper dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Woolington incorrectly appearing outside the museum",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Donation box now properly shows up during Museum expansion",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Opening treasure maps should no longer show a duplicate you",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with bakery quests where crates would not clear up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changing texture quality no longer changes the quality of loading screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added type icons to the clothing and furniture store items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Did some work on bird spawning so they don't explode in front of the player so much",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drowning sounds no longer persist after you start drowning but put on Scuba",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player can now gain reputation with Woolington by doing quests and turning in treasures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game will now properly save fullscreen/windowed settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"2 Fast 2 Tubious\" achievement now only gets granted when you have all upgrades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New icon for game settings that makes more sense",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pressing LB at the end of a menu now wraps around to the start of that menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You should no longer be locked out of sick critters homes during the day",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some confusing text in the character creator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed duplicate Tool Crates that some players have in their inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shop payout balance pass – increased prices on several of the shops to make them more valuable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 4,
+    "balance": 0,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "New clothing options: Dress of Embers, a black and red variation of the Dress of Darkness & a new…",
+   "keyChanges": [
+    "New Anti-Aliasing Options: In addition to the existing FXAA, we've implemented stronger - and more system intensive - options including…",
+    "Fixed Woolington incorrectly appearing outside the museum",
+    "Fixed an issue with bakery quests where crates would not clear up"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1832700592789043"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-14T13:17:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.598Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-14T13:17:05.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.599Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-14T13:17:05.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.598Z"
+  },
+  {
+   "id": "critter-cove-136987@hotfix-2026-03-14",
+   "gameId": "critter-cove-136987",
+   "displayName": "Hot Fix Build 320",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-14T13:34:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a number of localization bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a number of localization bugs",
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1826992588597901"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T13:34:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.597Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-14T13:34:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.597Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-14T13:34:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.597Z"
+  },
+  {
+   "id": "critter-cove-136987@hotfix-2026-03-11",
+   "gameId": "critter-cove-136987",
+   "displayName": "HotFix Build 319",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-11T14:51:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix bug where no medicine was removed from player inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix bug where sometimes the npcs would move around the world in a sleeping pose.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix localization bug on the note in the scooter quest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix for npcs that have been kicked out of town getting sick and posting to the board.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix bug where no medicine was removed from player inventory",
+   "keyChanges": [
+    "Fix bug where sometimes the npcs would move around the world in a sleeping pose",
+    "Fix for npcs that have been kicked out of town getting sick and posting to the board",
+    "Fix localization bug on the note in the scooter quest"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1826992588590220"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-11T14:51:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.596Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-11T14:51:59.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.596Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-11T14:51:59.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.596Z"
+  },
+  {
+   "id": "critter-cove-136987@post-2026-03-10",
+   "gameId": "critter-cove-136987",
+   "displayName": "Clinic School and More Build 317",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-03-10T13:17:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "✨ New Features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clinic Building and Sickness: Critters and tourists will now get sick and hurt and can go to the clinic to be healed up, plus new repeatable quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "School Building and Education: You can now retrain critters for different jobs using the school.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam Achievements: We've added loads of achievements, with more to come.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Sea Scooters and Fins: We've added two new ways for you to get around easier underwater.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated Tourist Behaviours: In addition to responding to sickness (now we have somewhere to get healed) tourists also provide more information when leaving the town.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More Music: New music in the school, clinic and carnival rides.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Customization & Clothing: We've added pig & boar noses to all heads under the face slot options, two new patterns for bird heads, loads of new ear options for seamonsters, fun new back slot options including pixie wings and a cool new goth dress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New FX for air and cold status: It's now more obvious when you're in trouble.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "6 New Critters and 2 new homes: Hanzel, Bogo, Nova, Julie, Xolotl, Emberneigh and two new homes to house them in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠 Quality of Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wings and general 'back' items have been separated out on the character controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've added customization mirrors to the new shops so you can enjoy the character creator with the new music in the background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a prompt when you are in a position to dock the boat in town to make it much more obvious.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now climb most ladders in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🖥 UI & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now map quick saving and hiding the UI. These are not mapped by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Item tooltips no longer obscure the amount of each item you need within crafting menus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now see when sliders are selected using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix the body weight slider moving the wrong away on controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Press \"B\" in the graphics menu will now close the dropdown, not the whole menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🐛 Other Fixes & Adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some long standing animation issues including the player standing up in boat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a duplicate camera bug relating to treasure maps",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Woolington is now included in the relationships screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The notification icons for spending money are no longer random",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You'll no longer get a fertiliser request with no way to make it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further fixes for item sizes in the furniture store",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed some building textures glowing at night",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added some sound effects, and set some others to fade more naturally",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Kilns and other items that couldn't be placed in the upper workshop can now be placed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Critters will now use extra seating place in the cafe area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed problem related to battery charging, including two duplication bugs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 5,
+    "balance": 0,
+    "other": 23,
+    "ps5": 0
+   },
+   "headline": "New FX for air and cold status: It's now more obvious when you're in trouble",
+   "keyChanges": [
+    "Added a prompt when you are in a position to dock the boat in town to make it much more obvious",
+    "Added some sound effects, and set some others to fade more naturally",
+    "Fix the body weight slider moving the wrong away on controller"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1826362059932820"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-10T13:17:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.595Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-10T13:17:47.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.595Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-10T13:17:47.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.595Z"
+  },
+  {
+   "id": "critter-cove-136987@major-2025-12-17",
+   "gameId": "critter-cove-136987",
+   "displayName": "Important Bug Fix - Broken Donation Box For Room Expansion.",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-17T10:16:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixes bug where sometimes the donation box after a save for upgrading your houses new room(s) would break and show empty or another donations boxes information.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixes bug where sometimes the donation box after a save for upgrading your houses new room(s) would…",
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1819386365086130"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-17T10:16:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.593Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-17T10:16:53.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.594Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-17T10:16:53.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.594Z"
+  },
+  {
+   "id": "critter-cove-136987@0.8",
+   "gameId": "critter-cove-136987",
+   "displayName": "Patch 0.8",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-14T11:14:52.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "✨ New Features",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Housing Updates: You can now add individual rooms to your house - Talk to Renard for details",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Headtorch: Players can now obtain a headtorch to make it easier to use tools in the dark - Talk to Copperbottom for details",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Repeatable Quests: For the gym, bakery and tavern",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Barnacle Quest: Barnacle’s questline is now finished",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Museum Descriptions: Many museum items now have their own unique descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More Music: New music in the museum, tavern, furniture shop, sailing, critter cove and on the enchanted islands. Tons of new music.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Sweets Furniture Set",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "6 New Critters: Timmy, Aurelia, Ycaroo, Cookie, Mali, Ozzy & Capri",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠 Quality of Life",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now ‘swim faster’ by using the sprint button in the water – this uses up your stamina like normal sprinting!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The radio will now inform you of where new critters have washed up, providing greater detail on where to find them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🖥 UI & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now bind left CTRL, Shift and ALT as keys in controller options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a problem where players could set the same controller mapping to different tasks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "🐛 Other Fixes & Adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It’s now much easier to feed the crabs their crab snacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Furniture shop items no longer appear in miniature",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a common issue where the boat camera would lock using a controller",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Storage chest no longer resort themselves when reloading the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cooking now always allows you to pull from storage containers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes to collisions that were causing players and critters to get stuck in trees etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Critters no longer do weird rotations when seated",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue on the main menu using the controller that would cause the d-pad to stop working",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Tour boat is now appearing and leaving at correct times",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spring horse movement no longer syncs with the camera causing potential motion sickness",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Zooming into the map no longer makes the image disappear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a visual glitch when changing clothes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some character details, like Anchors mouth, showing as very lo-res",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visual bug when changing clothes showed a hard cut in the UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Arlo was not allowing player to decorate their house.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix for tour boat arriving at the wrong times showing up in the middle of the night etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sunglass stand allows sunglasses to be added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Boat camera could get stuck while running and jumping onto the boat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Many more...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 8,
+    "balance": 0,
+    "other": 23,
+    "ps5": 0
+   },
+   "headline": "New Repeatable Quests: For the gym, bakery and tavern",
+   "keyChanges": [
+    "New Barnacle Quest: Barnacle’s questline is now finished",
+    "New Museum Descriptions: Many museum items now have their own unique descriptions",
+    "Fixed a problem where players could set the same controller mapping to different tasks"
+   ],
+   "sourceIds": [
+    "steam-1631470"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1631470/view/1818752592130997"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-14T11:14:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.592Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-14T11:14:52.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1631470",
+      "checkedAt": "2026-12-02T16:24:05.592Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-14T11:14:52.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:05.592Z"
+  }
+ ],
+ "issues": []
+}
