@@ -135,6 +135,15 @@ enum FoldHost {
     }
 
     /// `settle` covers the splash (about 1.1 s) and the first layout passes.
+    /// The system tab bar, hidden in every pose (qa-harness-open-width-matches-device). Offscreen UIKit draws it as a 69 pt vertical
+    /// bar with an 88 pt safe area in every pose, Open portrait included, where the Duo draws it along the bottom; the Duo's own
+    /// window already holds the room for it in the pose's safe area. It is the system's, not the app's, so its frames are never
+    /// asserted here (TB-1, the real-hinge gate). Called on every layout pass: SwiftUI can bring the bar back when it rebuilds.
+    static func hideSystemTabBar(_ vc: UIViewController) {
+        if let t = vc as? UITabBarController, !t.isTabBarHidden { t.isTabBarHidden = true }
+        for c in vc.children { hideSystemTabBar(c) }
+    }
+
     static func render(_ pose: HarnessPose, type: UIContentSizeCategory = .large, model: AppModel = demoModel(),
                        settle: Duration = .milliseconds(1800), insetAdjust: UIEdgeInsets = .zero) async -> Rendered? {
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return nil }
@@ -184,6 +193,7 @@ enum FoldHost {
         // The window inherits a safe area from the scene's real screen (the sim's own camera side), which would add to the
         // pose's. Lay out once with none added, read what was inherited, then add only the difference.
         window.layoutIfNeeded()
+        hideSystemTabBar(hc)
         hc.view.layoutIfNeeded()
         let inherited = hc.view.safeAreaInsets
         var t = pose.safeArea
@@ -198,6 +208,7 @@ enum FoldHost {
         var passes = 0, same = 0
         var last: [CGRect] = [], lastNamed: [String: CGRect] = [:]
         while true {
+            hideSystemTabBar(hc)
             window.layoutIfNeeded()
             try? await Task.sleep(for: step)
             passes += 1
@@ -275,6 +286,7 @@ enum FoldHost {
         var same = 0, passes = 0
         var last: [CGRect] = [], lastNamed: [String: CGRect] = [:]
         while true {
+            hideSystemTabBar(hc)
             r.window.layoutIfNeeded()
             try? await Task.sleep(for: .milliseconds(150))
             passes += 1

@@ -25,11 +25,14 @@ struct HarnessPose: Identifiable, CustomStringConvertible {
     /// Insets inferred, not measured: layout rules are reported but not asserted until a sim run confirms them.
     var inferred = false
     var description: String { id }
-    /// Poses with an 84 pt trailing safe area (Closed, Open, Book): on the Duo the system's vertical tab bar lives inside that region.
-    /// Offscreen the tab view draws its own ~84 pt bar on top of an added 84 pt inset, so the harness counts it twice and every frame
-    /// came out 84 pt narrow (calibration, #360: Closed deck 262 pt with the inset added, 346 pt without). FoldHost therefore leaves
-    /// that trailing inset out and lets the tab bar supply it. Closed is verified; Open and Book are assumed the same, not yet read.
-    var tabBarSuppliesTrailingInset: Bool { safeArea.right >= 80 }
+    /// History: offscreen, the tab view draws its own vertical bar (69 pt, safe area 88) on top of an added inset, so #360 left the
+    /// 84 pt trailing inset out and let the bar supply it. That made the app's DuoReader, which sits outside the tab view, read the
+    /// whole window (951 pt in Book and Open, not 867), and in Open portrait the bar took 88 pt on the trailing side where the Duo
+    /// draws it at the bottom. Fixed-width layouts (Book's pages, the 520 pt picker) then overflowed by 88 pt and SwiftUI centred
+    /// them 44 pt to the leading side: picker x -28 against the real 16 (qa-harness-open-width-matches-device, ancestry probe run
+    /// 47933344419). FoldHost now hides the system tab bar and applies every pose's own safe area, as the Duo's window has it, so
+    /// this is false for every pose. Kept for HarnessWidthCalibrationTests' legacy variant.
+    var tabBarSuppliesTrailingInset: Bool { false }
 
     var regions: InjectedRegions { InjectedRegions(division: division, occlusions: occlusions) }
 }
