@@ -275,7 +275,7 @@ final class NotificationService: NSObject {
     static func content(for release: Release, game: CatalogGame, badge: Int) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
         c.title = game.name
-        c.body = body(for: release)
+        c.body = body(for: release, game: game.name)
         c.threadIdentifier = game.id
         // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
         // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
@@ -289,9 +289,24 @@ final class NotificationService: NSObject {
 
     /// 0.5.0 copy (handoff/0.5.0/alert-and-field-guide-copy.md): "Update 1.1: <headline>", one line of
     /// at most 60 characters, no counts (counts live in titles). Fallback when there is no headline.
-    static func body(for release: Release) -> String {
+    static func body(for release: Release, game: String = "") -> String {
         guard let head = headline(for: release) else { return countsLine(release) ?? "A new update is out" }
-        return fit("\(release.displayName): \(head)")
+        return fit("\(updateName(release.displayName, game: game)): \(head)", limit: 110)
+    }
+
+    /// The update's name without the game's name in front ("STAR WARS: Galactic Racer™ - Speed Legends Update" under the title
+    /// "Star Wars: Galactic Racer" reads "Speed Legends Update"). The same rule as the pushed alert (backend notify.ts `updateNameOf`),
+    /// so the two alerts read alike. The whole name stays when nothing would be left.
+    static func updateName(_ displayName: String, game: String) -> String {
+        let plain = { (t: String) in t.replacingOccurrences(of: "[™®©]", with: "", options: .regularExpression).split(separator: " ").joined(separator: " ").lowercased() }
+        let label = displayName.split(separator: " ").joined(separator: " ")
+        let g = plain(game)
+        guard !g.isEmpty, plain(label).hasPrefix(g) else { return label }
+        var end = label.startIndex
+        while end < label.endIndex, plain(String(label[..<end])) != g { end = label.index(after: end) }
+        guard plain(String(label[..<end])) == g else { return label }
+        let rest = label[end...].drop(while: { "™®© -–—:|·".contains($0) }).trimmingCharacters(in: .whitespaces)
+        return rest.count >= 3 ? rest : label
     }
 
     /// The editorial push line, else the headline (the feed no longer repeats it as a key change, bug-097), else the first PS5 change line; the part before any colon or semicolon.

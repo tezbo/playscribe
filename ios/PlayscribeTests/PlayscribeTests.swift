@@ -121,6 +121,17 @@ struct ModelTests {
         #expect(AppModel.bumpConsoleVersion("01.004.002", major: true) == "01.005.000")
     }
 
+    @Test("N-4: the alert names the update without the game, and no heading, lead-in or spoiler is quoted")
+    func alertNamesWhatChanged() {
+        #expect(NotificationService.updateName("STAR WARS: Galactic Racer™ - Speed Legends Update", game: "Star Wars: Galactic Racer") == "Speed Legends Update")
+        #expect(NotificationService.updateName("Update 1.1", game: "Dawnwalker") == "Update 1.1")
+        #expect(NotificationService.updateName("Dawnwalker", game: "Dawnwalker") == "Dawnwalker")
+        #expect(FeedLine.isNotAChange("Multiplayer Balance – Nik Skandaro"))
+        #expect(FeedLine.isNotAChange("In terms of other improvements and bug fixes, this update includes:"))
+        #expect(!FeedLine.isNotAChange("Power to Thrusters trait lasts for 15s (previously 10s)"))
+        #expect(!FeedLine.isNotAChange("Added New Ranked Mode"))
+    }
+
     @Test("Notification content follows N-4")
     func notificationContent() {
         let m = freshModel()
@@ -128,12 +139,12 @@ struct ModelTests {
         let c = NotificationService.content(for: r, game: m.game("dawnwalker")!, badge: 1)
         #expect(c.title == "The Blood of Dawnwalker")
         #expect(c.body.hasPrefix("Update 1.1: "))
-        #expect(c.body.count <= 60 && !c.body.contains("PS5"))
+        #expect(c.body.count <= 110 && !c.body.contains("PS5"))
         // Without an editorial line: the first key change, still one line, one colon.
         var plain = r
         plain.pushLine = nil
         let fallback = NotificationService.body(for: plain)
-        #expect(fallback.filter { $0 == ":" }.count == 1 && fallback.count <= 60)
+        #expect(fallback.filter { $0 == ":" }.count == 1 && fallback.count <= 110)
         // bug-097: the feed drops the key change the headline quotes, so the headline leads the alert when there is no push line.
         plain.keyChanges = nil
         #expect(plain.headline != nil && NotificationService.headline(for: plain) != nil, "the headline leads when no key change is left")

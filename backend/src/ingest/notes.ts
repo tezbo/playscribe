@@ -10,6 +10,10 @@ const decode = (s: string) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(Number.parseInt(n, 16)))
     .replace(/&([a-z0-9#]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m)
 
+/** Lines of their own around a span the post itself marked as a spoiler; extractNotes turns what lies between them into the items' spoiler flag. */
+const SPOILER_MARK = '\uE002'
+const SPOILER_END = '\uE003'
+
 export const toLines = (body: string) =>
   decode(
     body
@@ -24,6 +28,12 @@ export const toLines = (body: string) =>
       .replace(/(\[\*\]|<li[^>]*>)\s*(?:\[h\d\]([\s\S]*?)\[\/h\d\]|<h\d[^>]*>([\s\S]*?)<\/h\d>)/gi, (_, li, a, b) => `${li}${a ?? b}`)
       .replace(/\[\/list\]|\[\/olist\]|<\/ul>|<\/ol>/gi, '\n§end\n')
       .replace(/\[h\d\]([\s\S]*?)\[\/h\d\]/gi, '\n## $1\n')
+      // A line that is only bold ("[b]Multiplayer Balance – Nik Skandaro [/b]", with or without a colon) is the post's own sub-heading: Steam
+      // and feed posts use bold lines where other posts use heading tags. A bold lead-in to a sentence on the same line stays text.
+      .replace(/^[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\]\s*:?[ \t]*$/gim, '\n## $1\n')
+      .replace(/<p[^>]*>\s*<(b|strong)>([^<]{2,70}?)\s*:?\s*<\/\1>\s*:?\s*<\/p>/gi, '\n## $2\n')
+      // A studio's own [spoiler] span: the lines inside it are marked, so they stay behind the player's spoiler switch (R-5).
+      .replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/gi, (_, inner: string) => `\n${SPOILER_MARK}\n${inner}\n${SPOILER_END}\n`)
       .replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, '\n## $1\n')
       .replace(/\[\*\]|<li[^>]*>/gi, '\n- ')
       .replace(/<br\s*\/?>|<\/p>|<\/li>|<\/div>|\[\/?p\]|\[\/?list\]|\[\/?olist\]/gi, '\n')
@@ -174,6 +184,12 @@ const HAS_WORD = /[\p{L}\p{N}]/u
 // A line led by a diamond marker is a list item, never a plain line that describes the item above it (the run-on Stellar Blade 1.2.0 items).
 const DIAMOND_BULLET = /^[🔸🔹🔶🔷]/u
 
+/** "Be advised, the following notes contain spoilers…": a short warning line. Every line after it is a spoiler (same rule as the app, PatchData.isSpoilerWarning). */
+const SPOILER_WARNING = /^(?:be advised|spoiler warning|warning|note:|heads up|the follo)[^]{0,160}\bspoilers?\b/i
+
+/** A plain line that only introduces the lists after it. Ends with a colon, or says the update "includes" what follows. */
+export const LEAD_IN = /^(?:(?:in terms of|as for|regarding|for) (?:the )?other\b[^.!?]{0,80}|(?:this|the|today[’']s) (?:update|patch|hotfix|release) (?:also )?(?:includes?|contains?|brings?)(?: the following)?(?: changes| fixes| improvements)?|the following(?: changes| fixes| improvements| issues)?(?: (?:have|has) been (?:made|fixed|addressed))?|(?:other|additional|further) (?:changes|fixes|improvements)(?: include)?|and as follows[^.!?]{0,40}|changes include|fixes include)[^.!?]{0,60}:\s*$/i
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -190,7 +206,13 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   // Prose before the first heading of a post that goes on to list its changes under headings is the post's intro, not a change (bug-099).
   let sawHeading = false
   const intro: NoteItem[] = []
+  let inSpoilerSpan = false
+  let afterWarning = false
   for (const line of toLines(body)) {
+    if (line === SPOILER_MARK || line === SPOILER_END) {
+      inSpoilerSpan = line === SPOILER_MARK
+      continue
+    }
     if (line === '§end') {
       inList = false
       lastItem = null
@@ -211,6 +233,8 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     const bullet = line.startsWith('- ') || line === '-' || DIAMOND_BULLET.test(line)
     const text = line.replace(/^-( |$)/, '').replace(/^## /, '').trim()
     if (!text) continue
+    // "In terms of other improvements and bug fixes, this update includes:" introduces the groups below it; it is no change itself.
+    if (!bullet && LEAD_IN.test(text)) continue
     // A plain line right after an item inside a list describes that item.
     if (!bullet && inList && lastItem) {
       lastItem.text = `${lastItem.text.replace(/:$/, '')}: ${text}`
@@ -223,6 +247,9 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     const platforms = platformsFor(text, currentPlatforms, steamOnly)
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
+    // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
+    if (SPOILER_WARNING.test(text)) afterWarning = true
+    else if (inSpoilerSpan || afterWarning) item.spoiler = true
     current!.items.push(item)
     if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null

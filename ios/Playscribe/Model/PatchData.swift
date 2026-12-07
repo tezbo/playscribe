@@ -264,6 +264,11 @@ struct Release: Codable, Hashable, Identifiable {
         headline = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .headline))
         summary = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .summary))
         keyChanges = DisplayText.curly(try c.decodeIfPresent([String].self, forKey: .keyChanges))
+        // Every line the app quotes (alert, share card, What's new, search) is a change a player can read without a spoiler: a heading or
+        // lead-in that slipped in as a line, or a line the notes mark as a spoiler, is dropped here once, so no surface repeats it.
+        let spoilers = Set(notes.flatMap(\.items).filter { $0.spoiler == true }.map { FeedLine.key($0.text) })
+        if let h = headline, FeedLine.isNotAChange(h) || spoilers.contains(FeedLine.key(h)) { headline = nil }
+        if let k = keyChanges { keyChanges = k.filter { !FeedLine.isNotAChange($0) && !spoilers.contains(FeedLine.key($0)) } }
         video = try c.decodeIfPresent(ReleaseVideo.self, forKey: .video)
         videoNote = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .videoNote))
         pushLine = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .pushLine))
@@ -320,6 +325,27 @@ enum PCOnly {
     static let pattern = try! Regex(#"(?i)\b(frame ?gen\w*|dlss|fsr|xess|amd|radeon|nvidia|geforce|rtx|intel arc|steam( deck)?|mouse|keyboard|ultrawide|vram|directx|dx1[12]|vulkan)\b"#)
 
     static func matches(_ text: String) -> Bool { text.contains(pattern) }
+}
+
+/// Lines the feed quotes (headline, key changes), checked again in the app for data written before the feed learned the same rules
+/// (backend/src/digest.ts `headingLike`, notes.ts `LEAD_IN`).
+enum FeedLine {
+    static func key(_ t: String) -> String {
+        LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()
+    }
+    private static let leadIn = try! NSRegularExpression(pattern: #"(?i)(this|the) (update|patch|hotfix|release) (also )?(includes?|contains?)|^in terms of other|^the following( changes| fixes| improvements)?$"#)
+    private static let changeVerb = try! NSRegularExpression(pattern: #"(?i)^(fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)|\b(is|are|was|were|has|have|can|will|now|no longer)\b"#)
+    private static let small: Set<String> = ["and", "or", "of", "the", "for", "to", "in", "on", "a", "an", "with", "&", "–", "—", "-"]
+    /// A sub-heading ("Multiplayer Balance – Nik Skandaro") or a lead-in ("…this update includes:") is no change.
+    static func isNotAChange(_ raw: String) -> Bool {
+        let t = LinkedText.clean(raw).trimmingCharacters(in: .whitespacesAndNewlines)
+        let range = NSRange(t.startIndex..., in: t)
+        if t.hasSuffix(":") || leadIn.firstMatch(in: t, range: range) != nil { return true }
+        guard let last = t.last, !".!?,;".contains(last), changeVerb.firstMatch(in: t, range: range) == nil else { return false }
+        return t.split(separator: " ").allSatisfy { w in
+            small.contains(w.lowercased()) || (w.first.map { $0.isUppercase || $0.isNumber || "“\"‘'(".contains($0) } ?? false)
+        }
+    }
 }
 
 extension NoteItem {

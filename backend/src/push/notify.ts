@@ -32,6 +32,37 @@ export const digestCounts = (d: Digest): string | null => {
 }
 
 const MAX_HEADLINE = 60
+const MAX_BODY = 110
+
+/** Drops a trademark sign, so a post title "STAR WARS: Galactic Racer™" and the game name compare equal. */
+const plainName = (t: string) => t.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim().toLowerCase()
+
+/**
+ * What the update is called without the game name in front of it: "STAR WARS: Galactic Racer™ - Speed Legends Update" in an alert
+ * titled "Star Wars: Galactic Racer" reads "Speed Legends Update". The whole name stays when nothing would be left, or when it doesn't start
+ * with the game's name. The same rule is in the app (NotificationService.updateName), so a push and a local alert read alike.
+ */
+export const updateNameOf = (displayName: string, gameName: string): string => {
+  const label = displayName.replace(/\s+/g, ' ').trim()
+  const g = plainName(gameName)
+  if (!g || !plainName(label).startsWith(g)) return label
+  // Walk the label until its plain form has used up the game name, then drop the separator.
+  let end = 0
+  while (end < label.length && plainName(label.slice(0, end)) !== g) end++
+  const rest = label.slice(end).replace(/^[™®©\s]*[-–—:|·]*\s*/, '').trim()
+  return rest.length >= 3 ? rest : label
+}
+
+/** "<update name>: <headline>", the whole alert body, cut at a word boundary with an ellipsis only when cut (so it never ends on a half sentence). */
+export const alertBodyOf = (name: string, headline: string | null | undefined): string | null => {
+  const head = headlineOf(headline ?? undefined)
+  const line = head ? `${name}: ${head}` : null
+  if (!line) return null
+  if (line.length <= MAX_BODY) return line
+  const cut = line.slice(0, MAX_BODY - 1)
+  const at = cut.lastIndexOf(' ')
+  return `${(at > 20 ? cut.slice(0, at) : cut).replace(/[\s,;:.-]+$/, '')}…`
+}
 
 /** Text before any colon, at most 60 characters, cut at a word boundary with an ellipsis only when cut. */
 export const headlineOf = (line: string | undefined): string | null => {
@@ -47,15 +78,17 @@ export const headlineOf = (line: string | undefined): string | null => {
  * Alert copy (Iris): counts in the title, body "Update <version>: <headline>". The headline is the first clean new line
  * (digest.topNew); when it is missing, or the headings were poor, the body is the counts line, or "A new update is out" when there is nothing to count.
  */
-export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true): { title: string; body: string } => {
+export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true, headlineLine?: string | null): { title: string; body: string } => {
   // s-notes-build-seen-alert: the PS5 often has an update before any notes are posted. The alert goes out as soon as the PS5 row
   // is live and says plainly that there are no notes yet: present tense, no promise of when (N-12). The notes-arrived push follows.
-  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes found yet.` }
+  const name = updateNameOf(label, gameName)
+  if (!hasNotes) return { title: gameName, body: `${name || 'A new update'} is out on PS5. No patch notes found yet.` }
   const counts = digestCounts(d)
-  const headline = headlineOf(d.topNew?.[0])
+  // The body names what changed: the feed's headline (a real change, never a heading or a spoiler line), else the first new line, else the counts.
+  const body = alertBodyOf(name, headlineLine ?? d.topNew?.[0])
   return {
     title: counts ? `${gameName}: ${counts}` : gameName,
-    body: headline ? `${label}: ${headline}` : counts ? `${counts}.` : 'A new update is out',
+    body: body ?? (counts ? `${counts}.` : 'A new update is out'),
   }
 }
 
@@ -102,7 +135,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, release.displayName, release.digest, hasNotes),
+      alert: alertCopy(game.name, release.displayName, release.digest, hasNotes, release.headline ?? release.keyChanges?.[0]),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
@@ -169,7 +202,7 @@ export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHou
   const headline = headlineOf(release.headline ?? release.keyChanges?.[0] ?? release.digest.topNew?.[0])
   const payload = {
     aps: {
-      alert: { title: `${game.name}: patch notes added`, body: headline ? `${release.displayName}: ${headline}` : release.displayName },
+      alert: { title: `${game.name}: patch notes added`, body: alertBodyOf(updateNameOf(release.displayName, game.name), headline) ?? updateNameOf(release.displayName, game.name) },
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',

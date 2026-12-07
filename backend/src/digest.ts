@@ -32,7 +32,7 @@ export const digestOf = (notes: NoteSection[]): Digest => {
       const c: NoteCategory = i.category ?? 'other'
       d[c]++
       if (i.platforms?.includes('ps5') || i.ps5ProOnly) d.ps5++
-      if (byHeading && c === 'new' && i.text.length <= MAX_LINE && !/^(this|these|the following|below)\b/i.test(i.text)) headed.push(i.text)
+      if (byHeading && c === 'new' && !i.spoiler && i.text.length <= MAX_LINE && !/^(this|these|the following|below)\b/i.test(i.text)) headed.push(i.text)
     }
   }
   // Clean means the new lines came from named headings and most "new" lines did: otherwise the picks could be fixes in disguise.
@@ -52,10 +52,13 @@ const noteWords = (t: string) => t.split(/\s+/).filter((w) => /[a-z]/i.test(w)).
 
 // bug-102: lines that describe the post, not a change ("EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below", a
 // question asking for feedback, "Stay tuned…"), and a bare group label ("General, Audio, and Visual") never lead or list.
-const NOT_A_CHANGE = /\?(\s|$)|^an? (huge|big|massive|special) thanks?\b|\bis (now )?(live|available|out)\b.*\b(includes?|below|following)\b|\bincludes? the (updates?|changes|following|fixes)\b|^stay tuned\b|^here (are|is)\b|^that[’']?s (all|it)\b|\bplease check in-game\b|^pre-?(download|load)\b|\blet us know\b|\bit only takes\b|\b(survey|feedback form)\b|^[\u00b9\u00b2\u00b3\u2070-\u2079*†‡]|\b\d+(\.\d+)?\s?[GM]B\b/i
+const NOT_A_CHANGE = /:\s*$|\b(?:this|the) (?:update|patch|hotfix) (?:also )?includes\b|\?(\s|$)|^an? (huge|big|massive|special) thanks?\b|\bis (now )?(live|available|out)\b.*\b(includes?|below|following)\b|\bincludes? the (updates?|changes|following|fixes)\b|^stay tuned\b|^here (are|is)\b|^that[’']?s (all|it)\b|\bplease check in-game\b|^pre-?(download|load)\b|\blet us know\b|\bit only takes\b|\b(survey|feedback form)\b|^[\u00b9\u00b2\u00b3\u2070-\u2079*†‡]|\b\d+(\.\d+)?\s?[GM]B\b/i
 const LABEL = /^[A-Z0-9][\w'’&/-]*(?:,?\s+(?:and|&|[A-Z0-9][\w'’&/-]*))*$/
 /** A line fit to lead a page: a real sentence of a few words, not a greeting, a pointer to other text or a bare version. */
-const usable = (t: string) => t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
+// A line of capitalised words and no sentence ("Multiplayer Balance – Nik Skandaro", "Parts and Abilities Fixes") is a sub-heading that slipped in as a line, never a change.
+const SMALL = /^(?:and|or|of|the|for|to|in|on|a|an|with|&|[–—-])$/i
+const headingLike = (t: string) => !/[.!?,;]$/.test(t) && !/^(?:fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)/i.test(t) && !/\b(?:is|are|was|were|has|have|can|will|now|no longer)\b/i.test(t) && t.split(/\s+/).every((w) => SMALL.test(w) || /^[A-Z0-9“"‘'(]/.test(w))
+const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
 // bug-102: a line about menus, tabs, columns or other interface housekeeping is rarely what changed for a player ("Added the wage column
 // to the Contract Renewal tab" led FC 27's Update 1.3.0 over its dribbling and shooting changes), so it leads only when nothing else fits.
 // A code identifier (onNeighborChanged, minecraft:swing_sounds) marks a line for creators, not players (bug-102, Minecraft 26.60).
@@ -85,7 +88,7 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
     const heading = categoryOf(s.title)
     for (const i of s.items) {
       order++
-      if (i.pcOnly) continue
+      if (i.pcOnly || i.spoiler) continue
       // A leftover list marker or emoji from the post's own formatting is not part of the sentence.
       const t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').replace(/\s*[(\[][A-Z][A-Z0-9]{1,9}-\d{2,8}(?:[,\s]+[A-Z][A-Z0-9]{1,9}-\d{2,8})*[)\]]\.?\s*$/, '').trim()
       if (t.length > 220 || !usable(t)) continue
