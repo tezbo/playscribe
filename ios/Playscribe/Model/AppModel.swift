@@ -1540,6 +1540,30 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, bug-notes-alert-structure-spoilers): "notes-structure/<game>" opens an update whose notes have the post's own
+        // sub-headings as groups (a name with a dash, a fixes group) and one group that is all spoiler lines, which reads "Hidden for spoilers".
+        case "notes-structure" where parts.count == 1:
+            let gameID = parts[0]
+            let now = Date.now
+            let item = { (t: String, spoiler: Bool) in NoteItem(text: t, spoiler: spoiler ? true : nil) }
+            let release = Release(
+                id: "qa-notes-structure-\(gameID)", gameID: gameID,
+                displayName: "Speed Legends Update", kind: .major, kindBasis: .studio, announcedAt: now,
+                notes: [
+                    NoteSection(title: "Multiplayer Balance – Nik Skandaro", items: [item("Power to Thrusters trait lasts for 15s (previously 10s).", false), item("Keep your Cool trait now works in fourth position or lower.", false)]),
+                    NoteSection(title: "Multiplayer Improvements and Fixes", items: [item("Fixed an issue where a player could lose credits in multiplayer.", false), item("Improved the presentation of the tournament results screen.", false)]),
+                    NoteSection(title: "Story changes", items: [item("A hidden character now joins the final race.", true), item("The ending cutscene was extended.", true)]),
+                ],
+                sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: Field(value: "9.9", verification: .official, sourceID: "simulated", checkedAt: now),
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: "Power to Thrusters trait lasts for 15s (previously 10s)", summary: "QA fixture. Not a real release.", keyChanges: [],
+                simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
         case "ps4-update" where parts.count == 1:
