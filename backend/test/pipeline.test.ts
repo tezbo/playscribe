@@ -969,8 +969,15 @@ test('a PC size never lands on a PS5 row; a size written next to PS5 does, and a
   // A size an older build stored from this PC source without naming PS5 is cleared; one written next to PS5 stays.
   store.upsertPlatform(db, 'dawnwalker@1.4.1', 'ps5', { status: 'live', verification: 'official', sizeBytes: store.field(6e9, 'official', 'dawnwalker-steam') })
   assert.equal(row('dawnwalker@1.4.1')?.sizeBytes?.value, 6e9)
-  store.clearOwnPs5Size(db, 'dawnwalker@1.4.1', 'dawnwalker-steam')
+  store.repairOwnPs5Size(db, 'dawnwalker@1.4.1', 'dawnwalker-steam', null, [6e9])
   assert.equal(row('dawnwalker@1.4.1')?.sizeBytes ?? null, null)
-  store.clearOwnPs5Size(db, 'dawnwalker@1.4.2', 'other-source')
-  assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.5e9)
+  store.repairOwnPs5Size(db, 'dawnwalker@1.4.2', 'other-source', null, [2.5e9])
+  assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.5e9, "another source's size stays")
+  // A stored size that is another platform's in the same post (AC Shadows 1.1.12: Xbox 20.42 GB stored, PS5 2.3 GB) is replaced by the post's PS5 size.
+  store.upsertPlatform(db, 'dawnwalker@1.4.2', 'ps5', { status: 'live', verification: 'official', sizeBytes: store.field(20.42e9, 'official', 'dawnwalker-steam'), confirm: true })
+  store.repairOwnPs5Size(db, 'dawnwalker@1.4.2', 'dawnwalker-steam', store.field(2.3e9, 'official', 'dawnwalker-steam'), [20.42e9, 2.3e9])
+  assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.3e9)
+  // A size that is not in this post at all (another post of the release) is left alone.
+  store.repairOwnPs5Size(db, 'dawnwalker@1.4.2', 'dawnwalker-steam', null, [9e9])
+  assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.3e9)
 })

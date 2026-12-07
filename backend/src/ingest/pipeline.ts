@@ -8,7 +8,7 @@ import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
 import { isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from './claims.ts'
-import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5NamedAsCovered, ps5SizeOf, ps5StatusOf, sizeBytesOf } from './classify.ts'
+import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5NamedAsCovered, ps5SizeOf, ps5StatusOf, sizeBytesOf, allSizesOf } from './classify.ts'
 import { IGDB_REV, type Igdb } from './igdb.ts'
 import { extractNotes, mentionsPs4, mentionsPs5, ps5PageOf, isPromoTitle } from './notes.ts'
 
@@ -309,7 +309,7 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
     // A PC source's size is the PC download: only one written next to PS5 is ours.
     const pcSource = s.platforms.every((p) => p === 'pc')
     const size = ps5SizeOf(text, pcSource)
-    if (!size && pcSource && deps.repairClaims) store.clearOwnPs5Size(db, releaseId, s.id)
+    if (pcSource && deps.repairClaims) store.repairOwnPs5Size(db, releaseId, s.id, size ? store.field(size, 'official', s.id) : null, allSizesOf(text))
     const input = {
       status: stated ? ('announced' as const) : ('live' as const),
       verification: 'official' as const,
