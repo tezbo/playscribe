@@ -535,6 +535,9 @@ final class AppModel {
     var gameIssues: [String: [KnownIssue]] = [:]
     /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
     var gameTips: [String: [CompanionTip]] = [:]
+    /// QA (INTERNAL, `companion-tips/<game>`): the route's tips, kept apart from `gameTips` so a feed refresh that lands after
+    /// the route (it rewrites `gameTips` from games/<id>.json) can't drop them before the stills.
+    var qaGameTips: [String: [CompanionTip]] = [:]
 
     private func rebuildMerged() {
         let curated = Dictionary(fixtures.releases.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
@@ -852,10 +855,35 @@ final class AppModel {
         return ids.lazy.compactMap { id in self.entry(id) != nil ? self.game(id) : nil }.first
     }
 
+    /// The game's Companion entries: the hand-written ones (book.json) and the feed's tips that may show (s-07-tips-app-wire).
+    /// A tip shows only while the game's history holds its release with a live official or reported PS5 row (CompanionTip.entries).
+    func bookEntries(_ gameID: String) -> [BookEntry] {
+        fixtures.book.filter { $0.gameID == gameID } + feedTipEntries(gameID)
+    }
+
+    /// The feed's tips for the game, as Companion entries. Checked against the game's own history (reported rows included, which
+    /// `releases()` hides) and the simulated updates a QA route adds.
+    func feedTipEntries(_ gameID: String) -> [BookEntry] {
+        let tips = (gameTips[gameID] ?? []) + (qaGameTips[gameID] ?? [])
+        guard !tips.isEmpty else { return [] }
+        let history = (gameReleases[gameID] ?? []) + data.simulated.filter { $0.gameID == gameID }
+        return CompanionTip.entries(gameID: gameID, tips: tips, releases: history)
+    }
+
+    /// Every Companion entry the app can show for these games (search, bookmarks).
+    func bookEntries(in gameIDs: Set<String>) -> [BookEntry] {
+        fixtures.book.filter { gameIDs.contains($0.gameID) } + gameIDs.sorted().flatMap { feedTipEntries($0) }
+    }
+
+    /// A Companion entry by id, hand-written or a feed tip of a library game; nil once a tip is gone.
+    func bookEntry(id: String) -> BookEntry? {
+        fixtures.book.first { $0.id == id } ?? bookEntries(in: Set(data.collection.map(\.gameID))).first { $0.id == id }
+    }
+
     /// R-7 (0.5.6): what the game has, for which sections show (GameSections).
     func sectionContent(_ gameID: String) -> GameSections.Content {
         // Illustrative entries never ship (companion-scaffold); they don't count toward the section either.
-        let entries = fixtures.book.filter { $0.gameID == gameID && CompanionModel.sourceLabel(verification: $0.verification) != nil }
+        let entries = bookEntries(gameID).filter { CompanionModel.sourceLabel(verification: $0.verification) != nil }
         let news = NewsStore.shared
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
@@ -1761,6 +1789,33 @@ final class AppModel {
             data.simulated.insert(release, at: 0)
             nav.tab = .updates
         // QA (INTERNAL): the game page itself (Contents in Open portrait and Book, the Page in Closed), never a pushed release.
+        // QA (INTERNAL, s-07-tips-app-wire): "companion-tips/<game>" gives the game three feed tips on a simulated update that is live
+        // and official on PS5, plus one on an assumed row that must not show, then opens its Companion. Dawnwalker has hand-written
+        // World entries too (the World / Tips filter); any other game has tips only (no filter). The longest tip is the 160-character cap.
+        case "companion-tips" where parts.count == 1:
+            let gameID = parts[0]
+            let now = Date.now
+            func row(_ v: Verification) -> PlatformRelease {
+                PlatformRelease(platform: .ps5, status: .live, liveAt: Field(value: now, verification: v, sourceID: "simulated", checkedAt: now), verification: v)
+            }
+            func update(_ id: String, _ v: Verification) -> Release {
+                Release(id: id, gameID: gameID, displayName: "Update 2.1", kind: .patch, kindBasis: .studio, announcedAt: now,
+                        notes: [NoteSection(title: "Changes", items: [NoteItem(text: "Photo mode is in the pause menu.")])], sourceIDs: [],
+                        platforms: [row(v)], simulated: true, arrivesAt: now)
+            }
+            let shown = update("qa-tips-\(gameID)", .official), held = update("qa-tips-held-\(gameID)", .assumed)
+            data.simulated.removeAll { $0.id == shown.id || $0.id == held.id }
+            data.simulated.insert(contentsOf: [shown, held], at: 0)
+            qaGameTips[gameID] = [
+                CompanionTip(release: shown.id, text: "Photo mode is in the pause menu."),
+                CompanionTip(release: shown.id, text: "Fast travel from any campfire now keeps your horse, your companions and the current weather, so a long ride never resets the night or the storm that you chose."),
+                CompanionTip(release: shown.id, text: "Autosaves happen every ten minutes."),
+                CompanionTip(release: held.id, text: "Held back: this tip must not show (assumed PS5 row)."),
+            ]
+            openGame(gameID, chapter: .companion)
+            setCompanionKind(gameID, .companion)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
         case "gamepage" where parts.count == 1:
             openGame(parts[0], chapter: .updates)
             nav.detailReleaseID = nil

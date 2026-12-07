@@ -2,6 +2,7 @@ name: Duo scenarios (real hinge)
 
 # Quinn's cloud runs: open-game fold continuity, trailer Tabletop taps, Closed landscape at AX5, dark and light poses, and a
 # hinge-sweep video with frame gaps. Free hosted runner, sim-use, native stills. Evidence only. Input: scenarios (space list).
+# Runs by dispatch only; a push to the script syntax-checks it (job syntax).
 on:
   workflow_dispatch:
     inputs:
@@ -18,7 +19,20 @@ on:
     paths: ['.github/workflows/duo-scenarios.yml', 'ios/tools/qa/duo-ci-scenarios.sh']
 
 jobs:
+  # A push that edits the script or this file only syntax-checks the script, on a free Linux runner with no queue.
+  # It used to run the full default scenario set on a macOS runner: 25 such runs from 6 to 7 Dec held about 520
+  # runner-minutes of a pool of about 3, nobody read their stills, and Precheck and unit queued behind them
+  # (card oia-0130-08, /mnt/project-files/qa/ci/). Dispatch the scenario you changed to see it run.
+  syntax:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n ios/tools/qa/duo-ci-scenarios.sh && echo "duo-ci-scenarios.sh parses"
+
   scenarios:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: xcode-27
     timeout-minutes: 60
     steps:

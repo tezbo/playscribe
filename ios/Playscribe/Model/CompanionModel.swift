@@ -137,15 +137,22 @@ struct CompanionTip: Codable, Hashable {
     /// The tips that may show for this game, as Companion entries in the Tips group, in feed order. Each tip's release must be in
     /// `releases` with a live PS5 row that is official or reported. The entry is tagged official: its words come from the
     /// studio's own notes, so the Sources footer reads "Official game material" (V-3: no source name).
+    /// A stable id for a tip (bookmarks keep it across launches and feed runs): its release and an FNV-1a hash of its text.
+    static func id(_ release: String, _ text: String) -> String {
+        var h: UInt64 = 0xcbf29ce484222325
+        for b in text.utf8 { h = (h ^ UInt64(b)) &* 0x100000001b3 }
+        return "tip-\(release)-\(String(h, radix: 16))"
+    }
+
     static func entries(gameID: String, tips: [CompanionTip], releases: [Release]) -> [BookEntry] {
         let byID = Dictionary(releases.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         var seen = Set<String>()
-        return tips.enumerated().compactMap { n, tip in
+        return tips.compactMap { tip in
             let text = tip.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty, seen.insert(text).inserted,
                   let row = byID[tip.release]?.ps5, row.status == .live,
                   row.verification == .official || row.verification == .reported else { return nil }
-            return BookEntry(id: "tip-\(gameID)-\(n)", gameID: gameID, chapter: .companion, section: "tips",
+            return BookEntry(id: id(tip.release, text), gameID: gameID, chapter: .companion, section: "tips",
                              title: text, body: "", spoiler: false, verification: "official")
         }
     }

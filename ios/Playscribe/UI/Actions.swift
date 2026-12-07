@@ -276,7 +276,7 @@ extension AppModel {
     /// The Companion entries the page shows now (the World / Tips filter applied), in the page's order.
     func companionEntries(_ gameID: String) -> [BookEntry] {
         let kind = companionKind(gameID)
-        return fixtures.book.filter { $0.gameID == gameID && (kind == nil || $0.chapter == kind)
+        return bookEntries(gameID).filter { (kind == nil || $0.chapter == kind)
             && CompanionModel.sourceLabel(verification: $0.verification) != nil }
             .sorted { ($0.chapter == .world ? 0 : 1) < ($1.chapter == .world ? 0 : 1) }
     }

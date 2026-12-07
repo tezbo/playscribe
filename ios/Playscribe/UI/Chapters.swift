@@ -132,7 +132,8 @@ struct EntryCard: View {
             }
             if entry.spoiler {
                 SpoilerText(text: entry.body, gameID: entry.gameID, key: "entry:\(entry.id)")
-            } else {
+            } else if !entry.body.isEmpty {
+                // A feed tip is one line, all title (s-07-tips-app-wire): no empty body line under it.
                 Text(entry.body)
             }
         }
@@ -323,11 +324,11 @@ struct MyBookChapter: View {
             SectionHeader(title: "Bookmarks").id("mybook-marks")
             if marks.isEmpty { Text("Bookmark an update or an entry and it appears here.").foregroundStyle(PlayscribeRole.textSecondary) }
             ForEach(marks, id: \.id) { b in
-                let title = b.kind == .release ? model.release(gameID, b.id)?.displayName : model.fixtures.book.first { $0.id == b.id }?.title
+                let title = b.kind == .release ? model.release(gameID, b.id)?.displayName : model.bookEntry(id: b.id)?.title
                 HStack {
                     Button {
                         if b.kind == .release { model.openGame(gameID, chapter: .updates, releaseID: b.id) }
-                        else if let e = model.fixtures.book.first(where: { $0.id == b.id }) { model.openEntry(e) }
+                        else if let e = model.bookEntry(id: b.id) { model.openEntry(e) }
                     } label: {
                         Label(title ?? "Removed item", systemImage: b.kind == .release ? "list.bullet.rectangle.portrait" : "bookmark")
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
