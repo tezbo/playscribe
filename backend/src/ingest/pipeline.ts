@@ -306,7 +306,10 @@ const handlePost = (deps: IngestDeps, game: Record<string, any>, s: SourceDef, p
   const officialPs5 = (releaseId: string, ps5Only = true) => {
     db.prepare('UPDATE releases SET ps4 = 0 WHERE id = ? AND ps4 = 1').run(releaseId)
     const version = consoleVersionOf(text, { ps5Only })
-    const size = ps5SizeOf(text)
+    // A PC source's size is the PC download: only one written next to PS5 is ours.
+    const pcSource = s.platforms.every((p) => p === 'pc')
+    const size = ps5SizeOf(text, pcSource)
+    if (!size && pcSource && deps.repairClaims) store.clearOwnPs5Size(db, releaseId, s.id)
     const input = {
       status: stated ? ('announced' as const) : ('live' as const),
       verification: 'official' as const,

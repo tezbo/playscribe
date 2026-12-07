@@ -950,3 +950,27 @@ test('a Steam post whose own notes name PS5 as covered makes the PS5 row officia
   assert.notEqual(row('dawnwalker@1.3.2')?.verification, 'official', 'a PS5 fix with a later PS5 date stays unconfirmed')
   assert.notEqual(row('dawnwalker@1.3.5')?.verification, 'official', 'a PS5 line with "later" stays unconfirmed')
 })
+
+test('a PC size never lands on a PS5 row; a size written next to PS5 does, and a stored PC size is cleared on repair', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([
+      { gid: '21', title: 'Hotfix 1.4.1', date: recent(30), contents: 'Download size: 6GB on PC. [list][*]Fixed a crash on PS5 when opening the map[/list]', tags: ['patchnotes'] },
+      { gid: '22', title: 'Hotfix 1.4.2', date: recent(20), contents: '[list][*]Fixed a crash on PS5 when joining co-op[/list] PlayStation 5: 2.5 GB, PC: 6 GB', tags: ['patchnotes'] },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const row = (id: string) => getRelease(db, id)?.platforms.find((p) => p.platform === 'ps5')
+  assert.equal(row('dawnwalker@1.4.1')?.verification, 'official')
+  assert.equal(row('dawnwalker@1.4.1')?.sizeBytes ?? null, null, 'the PC download is not a PS5 size')
+  assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.5e9)
+  // A size an older build stored from this PC source without naming PS5 is cleared; one written next to PS5 stays.
+  store.upsertPlatform(db, 'dawnwalker@1.4.1', 'ps5', { status: 'live', verification: 'official', sizeBytes: store.field(6e9, 'official', 'dawnwalker-steam') })
+  assert.equal(row('dawnwalker@1.4.1')?.sizeBytes?.value, 6e9)
+  store.clearOwnPs5Size(db, 'dawnwalker@1.4.1', 'dawnwalker-steam')
+  assert.equal(row('dawnwalker@1.4.1')?.sizeBytes ?? null, null)
+  store.clearOwnPs5Size(db, 'dawnwalker@1.4.2', 'other-source')
+  assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.5e9)
+})

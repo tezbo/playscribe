@@ -106,11 +106,14 @@ export const sizeBytesOf = (text: string) => {
  * The PS5 download size in an official post: a size written next to PS5 ("PlayStation®5: 2.28 GB"), or the post's only size when
  * it names no other platform. A post that lists several platforms' sizes ("Ubisoft Connect: 12.27 GB", Assassin's Creed Valhalla
  * 1.8.0) gives no PS5 size unless PS5 is one of them: another platform's size is never shown as the PS5 one.
+ * explicitOnly (a PC post): only a size written next to PS5 counts, never the post's only size.
  */
-export const ps5SizeOf = (text: string) => {
+export const ps5SizeOf = (text: string, explicitOnly = false) => {
   const S = '(\\d+(?:[.,]\\d+)?\\s*(?:GB|MB|GiB|MiB))\\b'
   const near = text.match(new RegExp(`(?:PS5|PlayStation\\s*®?\\s*5)(?!\\s*Pro)[^\\n\\d]{0,30}${S}`, 'i'))
   if (near) return sizeBytesOf(near[1]!)
+  // A Steam or other PC post's only size is the PC download (Ready or Not 1.5.3: "6GB" from the Steam FAQ): never a PS5 size.
+  if (explicitOnly) return null
   if (/\b(?:PC|Steam|Ubisoft Connect|Epic Games|Xbox|Switch|PS4|PlayStation\s*®?\s*4|Luna|Mac)\b[^\n\d]{0,30}\d+(?:[.,]\d+)?\s*(?:GB|MB|GiB|MiB)\b/i.test(text)) return null
   return sizeBytesOf(text)
 }
