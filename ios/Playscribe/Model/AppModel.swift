@@ -1375,7 +1375,7 @@ final class AppModel {
         // hero is the no-release card ("No PS5 updates found yet", or the untracked line). The game needs a past release date.
         // QA (INTERNAL, PP-1 guard): "parity/<game>/<tracked|untracked>[/nonotes][/nofeed]" sets the library on purpose, then opens the
         // game's page. tracked = the game is in the collection; untracked = browsed, not in it. nonotes hides the update history;
-        // nofeed shows the "we don't track this game's updates yet" line.
+        // nofeed shows the "Playscribe isn’t tracking this game’s updates yet." line.
         case "parity" where parts.count >= 2:
             resetDemo()
             data = PersistedState(collection: [])

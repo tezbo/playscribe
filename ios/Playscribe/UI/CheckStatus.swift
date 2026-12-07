@@ -158,7 +158,7 @@ struct NoUpdatesLine: View {
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         } else {
-            Text("We don’t track this game’s updates yet.")
+            Text("\(Brand.name) isn’t tracking this game’s updates yet.")
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         }
     }
