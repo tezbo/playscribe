@@ -15,7 +15,7 @@ struct CopyPS5VersionTests {
         let helper = try source("CopyPS5Version.swift")
         #expect(helper.contains("Copy PS5 version"))
         #expect(helper.contains("Copied \\(n)"))
-        #expect(helper.contains("Reported, not confirmed"))
+        #expect(helper.contains("Not confirmed by the publisher."))
     }
 
     /// Closed's update page has no More, so the copy glyph sits inline at the end of the version line (Iris, #731).
@@ -27,7 +27,7 @@ struct CopyPS5VersionTests {
     }
 
     /// oia-0207-10: what is copied and what the toast says, by state. Live and official: the plain number. Build list (reported): the
-    /// number with "Reported, not confirmed". Announced, press only or pending: nothing to copy.
+    /// number with "Not confirmed by the publisher." Announced, press only or pending: nothing to copy.
     private func release(_ status: PlatformStatus, _ v: Verification, version: String?, source: String = "test") -> Release {
         let now = Date.now
         let ver = version.map { Field(value: $0, verification: v, sourceID: source, checkedAt: now) }
@@ -45,7 +45,7 @@ struct CopyPS5VersionTests {
     @Test func aBuildListNumberCopiesButSaysReported() {
         let r = release(.live, .reported, version: "01.006.000", source: PS5StatusLines.buildListSource)
         #expect(r.copyablePS5Version == "01.006.000")
-        #expect(r.copiedToastText == "Copied 01.006.000. Reported, not confirmed")
+        #expect(r.copiedToastText == "Copied 01.006.000. Not confirmed by the publisher.")
     }
 
     @Test func aNonLiveOrPressNumberOffersNoCopy() {

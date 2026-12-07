@@ -11,11 +11,11 @@ extension Release {
         return n
     }
 
-    /// What the toast says after a copy: the plain "Copied <n>" for an official live number, "Copied <n>. Reported, not confirmed"
+    /// What the toast says after a copy: the plain "Copied <n>" for an official live number, "Copied <n>. Not confirmed by the publisher."
     /// for a build-list one (oia-0207-10: a reported number is never copied as if confirmed).
     var copiedToastText: String? {
         guard let n = copyablePS5Version else { return nil }
-        return PS5StatusLines.isReportedBuild(self) ? "Copied \(n). Reported, not confirmed" : "Copied \(n)"
+        return PS5StatusLines.isReportedBuild(self) ? "Copied \(n). Not confirmed by the publisher." : "Copied \(n)"
     }
 }
 
