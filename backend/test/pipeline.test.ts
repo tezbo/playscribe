@@ -981,3 +981,19 @@ test('a PC size never lands on a PS5 row; a size written next to PS5 does, and a
   store.repairOwnPs5Size(db, 'dawnwalker@1.4.2', 'dawnwalker-steam', null, [9e9])
   assert.equal(row('dawnwalker@1.4.2')?.sizeBytes?.value, 2.3e9)
 })
+
+test('repair: two posts of one release a minute apart across midnight share one assumed row, so the earlier post still repairs its stated time', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({ 'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3751260': steamNews([{ gid: '31', title: 'Hotfix 1.5.1', date: recent(30), contents: 'Small fixes.', tags: ['patchnotes'] }]) })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps)
+  const id = 'dawnwalker@1.5.1'
+  const row = () => getRelease(db, id)?.platforms.find((p) => p.platform === 'ps5')
+  const early = '2026-09-21T23:59:30.000Z'
+  // The second post, one minute later and on the next UTC day, wrote the assumed time.
+  store.upsertPlatform(db, id, 'ps5', { status: 'live', verification: 'assumed', liveAt: store.field('2026-09-22T00:00:30.000Z', 'assumed', 'dawnwalker-steam'), confirm: true })
+  const stated = '2026-09-23T08:00:00.000Z'
+  store.repairOwnLiveAt(db, id, 'dawnwalker-steam', early, store.field(stated, 'assumed', 'dawnwalker-steam'), 'announced')
+  assert.deepEqual([row()?.status, row()?.liveAt?.value], ['announced', stated])
+})
