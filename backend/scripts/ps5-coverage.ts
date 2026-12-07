@@ -5,6 +5,10 @@
 // A game with evidence that no patch is expected (the publisher's own page shows its last patch) goes in scripts/ps5-coverage-allow.json
 // with that reason and the date it was checked, and counts as covered. Never guess. An entry checked more than 90 days ago counts as
 // 'allow expired' until someone reads the publisher's page again (Quinn, 3 Dec 2026): a game can start patching again.
+// METHOD CHANGE, 7 Dec 2026 (data-top300-index-fixes, #852): games with no release date are not measured. A top-300 game whose PS5 date is TBD with no day
+// and no PS4 date is not released on PS5, so it is left out of the denominator. 7 Dec on the same feed: 218 of 280 on the old method, 215 of 275 on the new (the
+// covered count falls 177 to 174 because three of the five, Euro Truck Simulator 2, Supermarket Simulator and Pao Pao, had been counted through assumed PS5
+// rows made from PC posts, which bug-107 removes). Compare releases like for like: old-method numbers with old-method numbers.
 // Usage: npx tsx scripts/ps5-coverage.ts <feed dir holding v1/> [--top 300] [--list] [--floor 60] [--strip 18]
 //   --floor P  exits 1 when the share is under P percent;  --strip N  exits 1 when any of the first N games (the Popular strip) is not covered.
 import { readFileSync } from 'node:fs'

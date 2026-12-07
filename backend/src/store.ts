@@ -526,6 +526,24 @@ export const DROP_PRE_LAUNCH_PS5_SQL = `DELETE FROM platform_releases WHERE plat
 export const dropPreLaunchPs5 = (db: DB) => Number(db.prepare(DROP_PRE_LAUNCH_PS5_SQL).run(PS5_LAUNCH, PS5_LAUNCH).changes)
 
 /**
+ * bug-107: a game the PS5 index gives no PS5 date and no PS4 date is not on PS5, so a PS5 row assumed from its PC posts is a
+ * claim about a platform it is not on. Drops those "assumed" rows only, and none of a game that has any official, pending or reported PS5
+ * row (Dead Age 2, Popcorn Rocket, Synth Beasts: the studio says PS5, IGDB just lacks the date). Such a row is a person's or a source's own word and stays. Safe to run every ingest.
+ */
+export const dropAssumedPs5Undated = (db: DB, igdbIds: number[]) =>
+  Number(
+    db
+      .prepare(
+        `DELETE FROM platform_releases WHERE platform = 'ps5' AND verification = 'assumed' AND EXISTS (
+           SELECT 1 FROM releases r JOIN games g ON g.id = r.game_id
+           WHERE r.id = platform_releases.release_id AND g.igdb_id IN (SELECT value FROM json_each(?))
+             AND NOT EXISTS (SELECT 1 FROM releases r2 JOIN platform_releases p2 ON p2.release_id = r2.id
+                             WHERE r2.game_id = g.id AND p2.platform = 'ps5' AND p2.verification <> 'assumed'))`,
+      )
+      .run(JSON.stringify(igdbIds)).changes,
+  )
+
+/**
  * Data trust audit (r050): a PS5 row that a press source reported for a post dated before the game's PS5 release (or
  * before the PS5 existed, when the game has no PS5 date) is a PS4-era patch when the game had a PS4 release by then
  * (`ps4Since`: IGDB id to the PS4 release day, from the bundled index's `b`). It plays on PS5 through backward
@@ -759,3 +777,9 @@ export const sourceChecks = (db: DB, limit = 500) =>
   (db.prepare('SELECT igdb_id, game_id, name, status, releases, checked_at FROM source_checks ORDER BY checked_at DESC, igdb_id LIMIT ?').all(limit) as Record<string, any>[]).map((r) => ({
     igdbId: r.igdb_id as number, gameId: (r.game_id as string | null) ?? null, status: r.status as SourceCheckStatus, releaseCount: r.releases as number, checkedAt: r.checked_at as string,
   }))
+
+/** True when a game has a PS5 row that is someone's own word (official, pending, reported): it is on PS5 whatever the index says. */
+export const hasStatedPs5 = (db: DB, gameId: string) =>
+  !!db
+    .prepare("SELECT 1 FROM releases r JOIN platform_releases p ON p.release_id = r.id WHERE r.game_id = ? AND p.platform = 'ps5' AND p.verification <> 'assumed' LIMIT 1")
+    .get(gameId)
