@@ -334,7 +334,7 @@ enum FeedLine {
         LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()
     }
     private static let leadIn = try! NSRegularExpression(pattern: #"(?i)(this|the) (update|patch|hotfix|release) (also )?(includes?|contains?)|^in terms of other|^the following( changes| fixes| improvements)?$"#)
-    private static let changeVerb = try! NSRegularExpression(pattern: #"(?i)^(fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)|\b(is|are|was|were|has|have|can|will|now|no longer)\b"#)
+    private static let changeVerb = try! NSRegularExpression(pattern: #"(?i)^(fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)|\b(is|are|was|were|has|have|can|wil{2}|now|no longer)\b"#)
     private static let small: Set<String> = ["and", "or", "of", "the", "for", "to", "in", "on", "a", "an", "with", "&", "–", "—", "-"]
     /// A sub-heading ("Multiplayer Balance – Nik Skandaro") or a lead-in ("…this update includes:") is no change.
     static func isNotAChange(_ raw: String) -> Bool {

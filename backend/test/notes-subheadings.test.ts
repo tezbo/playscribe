@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { digestOf, headlinesOf } from '../src/digest.ts'
-import { alertCopy, updateNameOf } from '../src/push/notify.ts'
+import { headlinesOf } from '../src/digest.ts'
+import { alertCopy } from '../src/push/notify.ts'
 
 // Terry 7 Dec 2026, STAR WARS: Galactic Racer "Speed Legends Update": bold-only lines were bullets inside the group above.
 const POST = `[b]Multiplayer Balance - Fola Kanjen:[/b]
@@ -32,20 +32,11 @@ test('a bold lead-in to a sentence on the same line stays text', () => {
   assert.equal(n[0]!.items.length, 2)
 })
 
-test('headline, key changes and alert body are real changes, not headings or lead-ins', () => {
+test('headline and key changes are real changes, not headings or lead-ins; the alert quotes nothing', () => {
   const n = extractNotes(POST)
   const h = headlinesOf(n, '')
   assert.ok(![h.headline, ...(h.keyChanges ?? [])].some((t) => /Nik Skandaro|includes|Improvements and Fixes/.test(t ?? '')))
-  const body = alertCopy('Star Wars: Galactic Racer', 'STAR WARS: Galactic Racer™ - Speed Legends Update', digestOf(n), true, h.headline).body
-  assert.match(body, /^Speed Legends Update: /)
-  assert.ok(body.length <= 110)
-})
-
-test('the update name drops the game name; other titles stay whole', () => {
-  assert.equal(updateNameOf('STAR WARS: Galactic Racer™ - Speed Legends Update', 'Star Wars: Galactic Racer'), 'Speed Legends Update')
-  assert.equal(updateNameOf('Update 1.1', 'Dawnwalker'), 'Update 1.1')
-  assert.equal(updateNameOf('Dawnwalker', 'Dawnwalker'), 'Dawnwalker')
-  assert.equal(updateNameOf('Dawnwalker: Update 2', 'Dawnwalker'), 'Update 2')
+  assert.equal(alertCopy('Star Wars: Galactic Racer').body, 'There\u2019s a new PS5 update. See what changed.')
 })
 
 test('spoilers: a [spoiler] span and lines after a spoiler warning are flagged, and never lead an alert', () => {

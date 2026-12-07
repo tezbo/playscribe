@@ -121,11 +121,8 @@ struct ModelTests {
         #expect(AppModel.bumpConsoleVersion("01.004.002", major: true) == "01.005.000")
     }
 
-    @Test("N-4: the alert names the update without the game, and no heading, lead-in or spoiler is quoted")
-    func alertNamesWhatChanged() {
-        #expect(NotificationService.updateName("STAR WARS: Galactic Racer™ - Speed Legends Update", game: "Star Wars: Galactic Racer") == "Speed Legends Update")
-        #expect(NotificationService.updateName("Update 1.1", game: "Dawnwalker") == "Update 1.1")
-        #expect(NotificationService.updateName("Dawnwalker", game: "Dawnwalker") == "Dawnwalker")
+    @Test("FeedLine: a sub-heading or a lead-in is no change")
+    func feedLines() {
         #expect(FeedLine.isNotAChange("Multiplayer Balance – Nik Skandaro"))
         #expect(FeedLine.isNotAChange("In terms of other improvements and bug fixes, this update includes:"))
         #expect(!FeedLine.isNotAChange("Power to Thrusters trait lasts for 15s (previously 10s)"))
@@ -138,24 +135,12 @@ struct ModelTests {
         let r = m.release("dawnwalker", "dawnwalker@1.1")!
         let c = NotificationService.content(for: r, game: m.game("dawnwalker")!, badge: 1)
         #expect(c.title == "The Blood of Dawnwalker")
-        #expect(c.body.hasPrefix("Update 1.1: "))
-        #expect(c.body.count <= 110 && !c.body.contains("PS5"))
-        // Without an editorial line: the first key change, still one line, one colon.
-        var plain = r
-        plain.pushLine = nil
-        let fallback = NotificationService.body(for: plain)
-        #expect(fallback.filter { $0 == ":" }.count == 1 && fallback.count <= 110)
-        // bug-097: the feed drops the key change the headline quotes, so the headline leads the alert when there is no push line.
-        plain.keyChanges = nil
-        #expect(plain.headline != nil && NotificationService.headline(for: plain) != nil, "the headline leads when no key change is left")
-        // Nothing to say: the plain fallback.
-        plain.headline = nil
-        plain.digest = nil
-        #expect(NotificationService.body(for: plain) == "A new update is out")
-        plain.digest = .init(new: 3, fixed: 5, ps5: 2)
-        #expect(NotificationService.body(for: plain) == "3 new, 5 fixes, 2 PS5 only")
-        plain.digest = nil
-        #expect(NotificationService.latestBody(for: plain) == "New updates are out")
+        // Terry 7 Dec 2026: plain and generic, nothing quoted from the notes; one string with notes, one without.
+        #expect(c.body == "There\u{2019}s a new PS5 update. See what changed.")
+        var bare = r
+        bare.notes = []
+        #expect(NotificationService.body(for: bare) == "There\u{2019}s a new PS5 update. No patch notes yet.")
+        #expect(NotificationService.latestBody(for: bare) == "There\u{2019}s a new PS5 update. See what changed.")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "The Blood of Dawnwalker, 3 new updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)

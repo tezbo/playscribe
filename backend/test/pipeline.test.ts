@@ -83,13 +83,13 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run(t)
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
   const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
-  assert.deepEqual([bare.aps.alert.body, bare.notesPending], [`${getRelease(db, 'dawnwalker@1.1.1')!.displayName} is out on PS5. No patch notes found yet.`, true])
+  assert.deepEqual([bare.aps.alert.body, bare.notesPending], ['There\u2019s a new PS5 update. No patch notes yet.', true])
   // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
   db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
   db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
   await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
   const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
-  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes found yet.'), pcOnly.notesPending], [true, true])
+  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes yet.'), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -157,7 +157,7 @@ test('an official PS5 post is pending until a person confirms; push fires once',
   assert.equal(first.sent, 2)
   assert.deepEqual(sent.map((s) => s.token).sort(), ['a'.repeat(64), 'b'.repeat(64)])
   assert.equal(sent[0]!.payload.releaseId, id)
-  assert.match(sent[0]!.payload.aps.alert.body, /^Update 1\.6/)
+  assert.equal(sent[0]!.payload.aps.alert.body, 'There\u2019s a new PS5 update. See what changed.')
   assert.equal(sent[0]!.payload.aps['interruption-level'], 'active')
   assert.equal(getRelease(db, id)!.platforms.find((p) => p.platform === 'ps5')!.alert?.style, 'standard')
   assert.equal((await pushPs5Release(db, apns, id, { maxAgeHours: 72 })).skipped, 'alreadyPushed')
@@ -180,7 +180,7 @@ test('every update live on PS5 earns one standard alert; a press-only report ear
   assert.equal(getRelease(db, (db.prepare("SELECT release_id FROM platform_releases WHERE release_id LIKE 'yotei@%' AND platform = 'ps5'").get() as { release_id: string }).release_id)!.platforms.find((p) => p.platform === 'ps5')!.alert, undefined)
   assert.ok(out.filter((o) => !o.releaseId.startsWith('yotei@')).every((o) => o.style === 'standard'))
   const p = sent.find((x) => x.releaseId === id)
-  assert.match(p.aps.alert.body, /^Update /)
+  assert.equal(p.aps.alert.body, 'There\u2019s a new PS5 update. See what changed.')
   assert.ok(p.digest && typeof p.digest.new === 'number', 'payload carries digest counts')
   assert.equal(p.aps['interruption-level'], 'active')
   assert.equal((await pushNewPs5(db, apns, { maxAgeHours: 1e6 })).length, 0)
@@ -501,15 +501,10 @@ test('core-pc-only-13: a version number reused over a year later is a new patch,
   assert.equal(store.recycledVersionKey(db, 'dawnwalker', '3', '2026-07-28T10:00:00.000Z', 365), '3', 'an unused number is unchanged')
 })
 
-test('richer alerts (r050): counts in the title, headline body, counts fallback', () => {
-  const d = { new: 3, fixed: 12, balance: 0, other: 1, ps5: 2 }
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { ...d, topNew: ['New skill tree'] }), { title: 'Dawnwalker: 3 new, 12 fixed, 2 PS5-only', body: 'Update 1.1: New skill tree' })
-  assert.equal(alertCopy('Dawnwalker', 'Update 1.1', d).body, '3 new, 12 fixed, 2 PS5-only.')
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 1, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker: 1 new', body: '1 new.' })
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 0, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker', body: 'A new update is out' })
+test('plain alerts (Terry 7 Dec 2026): the game name as title, one of three generic bodies, nothing quoted from the notes', () => {
+  assert.deepEqual(alertCopy('Dawnwalker'), { title: 'Dawnwalker', body: 'There\u2019s a new PS5 update. See what changed.' })
   // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.3', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false), { title: 'Dawnwalker', body: 'Update 1.3 is out on PS5. No patch notes found yet.' })
-  assert.equal(alertCopy('Dawnwalker', ' ', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false).body, 'A new update is out on PS5. No patch notes found yet.')
+  assert.deepEqual(alertCopy('Dawnwalker', false), { title: 'Dawnwalker', body: 'There\u2019s a new PS5 update. No patch notes yet.' })
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {
@@ -912,8 +907,8 @@ test('notes arrived: one more alert when notes first appear after a no-notes ale
   const job = q.jobs.find((j) => j.job.releaseId === id && j.outcome.kind === 'notes-arrived')!.job
   const p = job.payload as { aps: { alert: { title: string; body: string }; sound?: string; 'interruption-level': string }; kind: string; digest?: unknown }
   const r = getRelease(db, id)!
-  assert.equal(p.aps.alert.title, `${db.prepare("SELECT name FROM games WHERE id = 'dawnwalker'").get()!.name}: patch notes added`)
-  assert.ok(p.aps.alert.body.startsWith(`${r.displayName}`))
+  assert.equal(p.aps.alert.title, db.prepare("SELECT name FROM games WHERE id = 'dawnwalker'").get()!.name)
+  assert.equal(p.aps.alert.body, 'Patch notes for the latest PS5 update are here. See what changed.')
   assert.deepEqual([p.kind, p.digest, p.aps.sound, p.aps['interruption-level']], ['notes-arrived', undefined, 'default', 'active'])
   assert.equal(job.collapseId, `${id}#notes`)
   assert.equal(job.targets[0]!.quiet?.from, 0, 'quiet hours travel with the job, so delivery sends it passive inside them')
