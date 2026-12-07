@@ -2,8 +2,8 @@ import Foundation
 import Testing
 @testable import Playscribe
 
-/// s-07-in-app-browser plumbing: off until Iris signs the design; when on, web pages open in the sheet, everything else
-/// (YouTube, other schemes, Tabletop) keeps its current route.
+/// s-07-in-app-browser (Iris, 29 Nov): web pages open in the app, full screen in Closed and as a form sheet in Open. Book and
+/// Tabletop hand them to the default browser. YouTube links and other schemes keep their current routes.
 @MainActor
 struct InAppBrowserTests {
     private let page = URL(string: "https://www.playstation.com/en-us/games/")!
@@ -12,45 +12,85 @@ struct InAppBrowserTests {
         AppModel(storeURL: URL.temporaryDirectory.appending(path: "browser-\(UUID().uuidString).json"))
     }
 
-    @Test func offByDefault() {
-        #expect(!InAppBrowser.isOn(internalTools: true, flag: false), "no switch set: off, on every build")
+    @Test func closedOpensFullScreen() {
+        let m = model()
+        m.livePose = .closed
+        #expect(m.openLink(page))
+        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
+    }
+
+    @Test func openOpensAFormSheet() {
         let m = model()
         m.livePose = .flat
-        #expect(!m.openLink(page, inAppBrowser: false), "off: the system opens the page, as before")
-        #expect(m.browserPage == nil)
+        #expect(m.openLink(page))
+        #expect(m.browserPage == BrowserPage(url: page, fullScreen: false))
     }
 
-    @Test func distributionBuildsNeverTurnItOn() {
-        #expect(!InAppBrowser.isOn(internalTools: false, flag: true), "TestFlight and the App Store never get the unsigned design")
-        #expect(InAppBrowser.isOn(internalTools: true, flag: true))
-    }
-
-    @Test(arguments: [Pose.closed, .flat, .book])
-    func webPagesOpenInTheSheet(pose: Pose) {
+    @Test(arguments: [Pose.book, .tabletop])
+    func bookAndTabletopHandOffToTheDefaultBrowser(pose: Pose) {
         let m = model()
         m.livePose = pose
-        #expect(m.openLink(page, inAppBrowser: true))
-        #expect(m.browserPage == BrowserPage(url: page))
-    }
-
-    @Test func tabletopKeepsTheSystemBrowser() {
-        let m = model()
-        m.livePose = .tabletop
-        #expect(!m.openLink(page, inAppBrowser: true), "the sheet's controls would sit above the fold")
+        #expect(!m.openLink(page), "Book: a full-screen page would cross the hinge; Tabletop: its controls would sit above the fold")
         #expect(m.browserPage == nil)
     }
 
     @Test func otherSchemesKeepTheirApps() {
         for s in ["mailto:support@example.com", "tel:123", "itms-apps://apps.apple.com/app/id1", "https:///nohost"] {
-            #expect(!InAppBrowser.opens(URL(string: s)!, pose: .flat, on: true), "\(s)")
+            #expect(!InAppBrowser.opens(URL(string: s)!, pose: .flat), "\(s)")
         }
-        #expect(InAppBrowser.opens(URL(string: "http://example.com/")!, pose: .flat, on: true))
+        #expect(InAppBrowser.opens(URL(string: "http://example.com/")!, pose: .flat))
     }
 
     @Test func youTubeStillPlaysInOurPlayer() {
         let m = model()
         m.livePose = .flat
-        #expect(m.openLink(URL(string: "https://www.youtube.com/watch?v=dQw4w9WgXcQ")!, inAppBrowser: true))
+        #expect(m.openLink(URL(string: "https://www.youtube.com/watch?v=dQw4w9WgXcQ")!))
         #expect(m.trailer != nil && m.browserPage == nil, "R-11 comes first")
+    }
+
+    @Test(arguments: [Pose.closed, .flat])
+    func settlingInTabletopClosesTheBrowser(from start: Pose) async {
+        let m = model()
+        m.browserHandOffSettle = .milliseconds(10)
+        m.livePose = start
+        #expect(m.openLink(page))
+        m.livePose = .tabletop
+        for _ in 0..<100 where m.browserPage != nil { try? await Task.sleep(for: .milliseconds(10)) }
+        #expect(m.browserPage == nil, "the page goes to the default browser instead")
+    }
+
+    /// Book keeps an open page full screen: a handoff could only send the first URL, so the reader would lose their place.
+    @Test(arguments: [Pose.closed, .flat])
+    func settlingInBookKeepsTheBrowser(from start: Pose) async {
+        let m = model()
+        m.browserHandOffSettle = .milliseconds(10)
+        m.livePose = start
+        #expect(m.openLink(page))
+        let kept = m.browserPage
+        m.livePose = .book
+        try? await Task.sleep(for: .milliseconds(200))
+        #expect(m.browserPage == kept)
+    }
+
+    /// Unfolding Closed to Open passes the hinge through Tabletop and Book; those passing poses keep the page.
+    @Test func passingThroughTabletopAndBookOnTheWayToOpenKeepsTheBrowser() async {
+        let m = model()
+        m.browserHandOffSettle = .milliseconds(200)
+        m.livePose = .closed
+        #expect(m.openLink(page))
+        m.livePose = .tabletop
+        m.livePose = .book
+        m.livePose = .flat
+        try? await Task.sleep(for: .milliseconds(400))
+        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
+    }
+
+    @Test func closedToOpenKeepsTheBrowser() async {
+        let m = model()
+        m.livePose = .closed
+        #expect(m.openLink(page))
+        m.livePose = .flat
+        for _ in 0..<5 { await Task.yield() }
+        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
     }
 }

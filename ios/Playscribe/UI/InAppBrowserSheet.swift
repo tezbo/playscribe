@@ -2,7 +2,7 @@ import SafariServices
 import SwiftUI
 
 /// s-07-in-app-browser: the system web view controller in a sheet. Its toolbar already carries Done and "Open in Safari"
-/// (the default-browser button, AC 2), so the app adds no chrome of its own. Shown only while `InAppBrowser.isOn`.
+/// (the default-browser button, AC 2), so the app adds no chrome of its own. System tint (Iris, 29 Nov).
 struct InAppBrowserSheet: UIViewControllerRepresentable {
     let url: URL
 
@@ -12,7 +12,6 @@ struct InAppBrowserSheet: UIViewControllerRepresentable {
         config.barCollapsingEnabled = true
         let vc = SFSafariViewController(url: url, configuration: config)
         vc.dismissButtonStyle = .done
-        vc.preferredControlTintColor = UIColor(PlayscribeRole.action)
         return vc
     }
 

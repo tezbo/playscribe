@@ -599,7 +599,7 @@ final class JourneyTests: XCTestCase {
 /// 0.2.0 review fixes (Terry): links, single game links, version, scrolling.
 @MainActor
 final class ReviewFixUITests: XCTestCase {
-    /// Bare links in notes are tappable and open in the default browser.
+    /// Bare links in notes are tappable and open the page: in the app in Closed and Open, in the default browser in Book.
     func testNoteLinkOpensBrowser() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-qaRoute", "release/dawnwalker/dawnwalker@1.0.5"]
@@ -621,9 +621,21 @@ final class ReviewFixUITests: XCTestCase {
         Self.scrollTo(link, in: app)
         XCTAssertTrue(link.exists && link.isHittable, "a bare Steam link in the notes is a link")
         link.tap()
-        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 10), "opens in the default browser")
-        app.activate()
+        // s-07-in-app-browser (Iris, 29 Nov): Closed and Open keep the page in the app (the system web view, its own Done and
+        // Open in Safari, AC 1 and 2); Book hands it to the default browser.
+        if ReleaseRowTests.pose(app).contains("book") {
+            let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 10), "Book: opens in the default browser")
+            app.activate()
+            return
+        }
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "the page opens in the app, with the system Done button")
+        XCTAssertEqual(app.state, .runningForeground, "the app stays in front")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Safari' OR label CONTAINS[c] 'browser'")).firstMatch.exists,
+                      "a button opens the page in the default browser")
+        done.tap()
+        XCTAssertTrue(link.waitForExistence(timeout: 5), "Done returns to the notes")
     }
 
     /// Scrolls the page (either way) until the element is on screen.

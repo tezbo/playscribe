@@ -416,9 +416,44 @@ final class AppModel {
     }
     /// The pose being laid out right now, written by RootView as it renders. Lets navigation
     /// bindings tell a user's Back from a container being torn down by a pose change. Not observed.
-    @ObservationIgnored var livePose: Pose = .closed
+    @ObservationIgnored var livePose: Pose = .closed {
+        didSet { if livePose != oldValue { handBrowserOffIfPoseDisallows() } }
+    }
     /// s-07-in-app-browser: the web page in the in-app browser sheet, nil when none is shown.
     var browserPage: BrowserPage?
+    /// A page opened in Closed or Open stays in the app through any pose but Tabletop (V-3a). Settling in Tabletop with it open
+    /// closes it and hands the page to the default browser, because its controls would sit above the fold (G-4). Book keeps it
+    /// full screen (Iris, 6 Dec): the handoff can only send the first URL, so the reader would lose their place. RootView writes
+    /// livePose while rendering, so this runs later, and only once the pose has settled: unfolding Closed to Open passes the
+    /// hinge through Tabletop angles, and a passing pose must not take the page away. Tests shorten the settle time.
+    @ObservationIgnored var browserHandOffSettle: Duration = AppModel.defaultHandOffSettle
+    /// One line per open, handoff check and handoff, so a QA run can tell which pose sent a page to the system.
+    static let browserLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "browser")
+    /// 0.8 s. QA (internal builds, `-qaHandOffSettle <seconds>`): a longer settle, because the simulator's fold helper can rest
+    /// in a wrong orientation for 5 s before it corrects it, and that passing pose must not count in a still.
+    static var defaultHandOffSettle: Duration {
+        #if INTERNAL
+        let qa = UserDefaults.standard.double(forKey: "qaHandOffSettle")
+        if qa > 0 { return .milliseconds(Int(qa * 1000)) }
+        #endif
+        return .milliseconds(800)
+    }
+    private func handBrowserOffIfPoseDisallows() {
+        guard let page = browserPage, !InAppBrowser.keepsOpenPage(in: livePose) else { return }
+        let settle = browserHandOffSettle
+        Self.browserLog.notice("browser: \(self.livePose.rawValue, privacy: .public) with a page open, checking again in \(settle.description, privacy: .public)")
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: settle)
+            guard let self, self.browserPage == page else { return }
+            guard !InAppBrowser.keepsOpenPage(in: self.livePose) else {
+                Self.browserLog.notice("browser: settled in \(self.livePose.rawValue, privacy: .public), page kept")
+                return
+            }
+            Self.browserLog.notice("browser: settled in \(self.livePose.rawValue, privacy: .public), handing the page to the system")
+            self.browserPage = nil
+            await UIApplication.shared.open(page.url)
+        }
+    }
     /// Book, or Open in landscape: two pages side by side, so the Add sheet is a right-page panel, not a system sheet.
     @ObservationIgnored var liveRightPage = false
     /// Tabletop Reader: the section shown per game (TT-2). Transient.
@@ -865,12 +900,17 @@ final class AppModel {
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
     /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
-    /// browser sheet when that is on and the pose allows it. True when the app handled it; false hands it to the system.
+    /// browser when the pose allows it (full screen in Closed, a form sheet in Open). True when the app handled it; false hands
+    /// it to the system.
     @discardableResult
-    func openLink(_ url: URL, inAppBrowser on: Bool = InAppBrowser.isOn) -> Bool {
+    func openLink(_ url: URL) -> Bool {
         if playVideoLink(url) { return true }
-        guard InAppBrowser.opens(url, pose: livePose, on: on) else { return false }
-        browserPage = BrowserPage(url: url)
+        guard InAppBrowser.opens(url, pose: livePose) else {
+            Self.browserLog.notice("browser: \(self.livePose.rawValue, privacy: .public) sends the page to the system")
+            return false
+        }
+        browserPage = BrowserPage(url: url, fullScreen: livePose == .closed)
+        Self.browserLog.notice("browser: opened in the app in \(self.livePose.rawValue, privacy: .public)")
         return true
     }
 
@@ -930,7 +970,17 @@ final class AppModel {
             n.gameTrail = nil
         }
         n.tab = .library
-        if !sameGame { n.detailReleaseID = nil }
+        if !sameGame {
+            n.detailReleaseID = nil
+            // bug-106 (Iris): each opening lands at the top of the newest update. A game opened afresh keeps none of its reading
+            // places from an earlier visit (the page, the update list, a pushed update); only the Library keeps its place (#696),
+            // and Back within a visit never comes through here (closeGame, bug-070).
+            let sections = Chapter.allCases.map(\.rawValue)
+            var mine: Set<String> = ["list-\(gameID)"]
+            for c in sections { mine.formUnion(["column-\(gameID)-\(c)", "page-\(gameID)-\(c)", "page-\(gameID)-\(c)#y", "book-\(gameID)-\(c)"]) }
+            for id in releases(gameID).map(\.id) { mine.formUnion(["detail-\(id)", "detail-restore-\(id)"]) }
+            n.anchors = n.anchors.filter { !mine.contains($0.key) }
+        }
         n.gameID = gameID
         n.lastGameID = gameID
         // bug-072 (Terry, 25 Nov): opening a game afresh lands on its newest update (R-1), never on the section it was left on in an
@@ -1381,10 +1431,14 @@ final class AppModel {
         case "plus": nav.tab = .library; nav.gameID = nil; PlusStore.shared.setQA(parts.first ?? "3")
         case "spoiler-demo": openSpoilerDemo(shown: parts.first == "shown")
         case "overlay": showDebugOverlay.toggle(); FoldAuditSwitch.enabled = true
-        // QA (INTERNAL, s-07-in-app-browser): "browser" turns the in-app browser on and opens a page in it.
+        // QA (INTERNAL, s-07-in-app-browser): "browser" opens a page 30 s after launch, as a link row would, so a script can fold
+        // the device first and see that pose's route (full screen, form sheet, or the default browser).
         case "browser":
-            UserDefaults.standard.set(true, forKey: InAppBrowser.key)
-            if let url = URL(string: "https://example.com/") { openLink(url, inAppBrowser: true) }
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(30))
+                // Book and Tabletop: openLink declines, so hand the page to the system, as a row's OpenURLAction does.
+                if let url = URL(string: "https://example.com/"), self?.openLink(url) == false { await UIApplication.shared.open(url) }
+            }
         case "simulate" where parts.count == 2:
             Task {
                 // Never wait on the permission prompt for good: f526773, a fresh sim, locked screen: no prompt was presented, the
