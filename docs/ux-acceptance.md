@@ -180,7 +180,7 @@ Decision: the native launch screen is a plain background colour matching the Lib
   - Tapping it opens the release as N-6, showing its Reported tag.
   - Acceptance: after confirm, Notification Center holds exactly one entry for the release (`getDeliveredNotifications`). Its text is the On PS5 text. No sound and no screen wake happen on either post.
 - **N-12 Notes on the way** (s-notes-alert-app-copy, Ezra and Iris). Two alerts per PS5 update for a followed game: "update out" when the row goes live (N-3) and "patch notes added" when notes first appear (api.md, s-notes-arrived). The app says so where the player looks.
-  - Update page, a live official PS5 update with no notes, in the 72 hours after it went live: "No patch notes yet. Playscribe looks for them every time it checks for updates." Present tense, a fact about what the app does, no promise and no alert mention. After 72 hours it is the plain "No patch notes found for this update yet." The Checked line stays below either. One element for VoiceOver, read as written. Same in every pose; in Tabletop it is the lower half's first line (the stage is view only).
+  - Update page, a live official PS5 update with no notes, in the 72 hours after it went live: "No patch notes found yet. Playscribe looks for them every time it checks for updates." Present tense, a fact about what the app does, no promise and no alert mention. After 72 hours it is the plain "No patch notes found for this update yet." The Checked line stays below either. One element for VoiceOver, read as written. Same in every pose; in Tabletop it is the lower half's first line (the stage is view only).
   - Settings > Notifications footer: "For games you follow, you get one alert when a PS5 update is out and another when its patch notes are added. Change a single game from the bell on its page." When iOS notifications are denied the footer is only the denied line.
   - QA: `no-notes-update/<game>` shows the first; `no-notes-update/<game>/old` shows the plain line (live four days ago).
 
@@ -197,7 +197,7 @@ Decision: the native launch screen is a plain background colour matching the Lib
 - **E-3** A game's notes fail to load (no cache): inline "Can’t load updates" plus Retry, in the reading pane.
 - **E-4** Image failure: a placeholder cover with the game title in the display font. Layout never shifts.
 - **E-5** Errors that block a user action (for example, adding a game fails) use a system alert with one action.
-- **E-6** Stale data: if a release was checked more than 24 h ago, its facts show "Checked <date>" in the secondary text style.
+- **E-6** Stale data: if a release was checked more than 24 h ago, its facts show "Checked <date>" in the secondary text style. One Checked format everywhere (bug-104, Ezra): under 24 h relative ("Checked just now", "Checked 27 min ago", "Checked 3 hours ago"), otherwise the date with its year and no clock time ("Checked 5 Dec 2026"); VoiceOver reads "Checked 27 minutes ago" and "Checked 5 December 2026" (`AppModel.checkedLabel`, `HonestMissCheckedTests`; copy-lint C5 and C6).
 
 ## 9. Open pose ("the Spread") and pose transitions — SUPERSEDED by section 11 (v2.0). Kept for history: O-1..O-6 and T-6..T-9 no longer apply. TT-0, TT-2, TT-4, VB-1..VB-3, T-2..T-5 and T-10 still apply.
 
@@ -260,7 +260,7 @@ Source: the gamer review of 2026-10-25, ranked. Apple basis, fetched 2026-10-25:
   - If no PS5 release is known at all, show the PS5 launch date ("Out on PS5 since 4 Feb 2025", or "Out 19 Nov" for a future game) plus the watching line.
   - Library rows (B-2) show the latest known PS5 version and date with "No notes", not "No PS5 notes yet".
   - Acceptance: no game in the demo set renders an empty Updates chapter.
-  - A game outside the feed's tracked set (not listed in `index.json`) says "We don’t track this game’s updates yet." with no Checked line. A tracked game with no notes keeps "No updates yet." and the Checked line. Until an index has been seen, the app treats every game as tracked.
+  - A game outside the feed's tracked set (not listed in `index.json`) says "We don’t track this game’s updates yet." with no Checked line. A tracked game with no notes says "No PS5 updates found yet." and shows the Checked line (bug-104: it is about what Playscribe has found, not a claim that the game has had no patch; the game page and the Library hero use the same words). Until an index has been seen, the app treats every game as tracked.
   - Tabletop, a game with no notes (tracked or not): the lower half shows the same line under the release line, and does not draw search, the A to Z strip or Previous/Next, which would have nothing to act on.
 - **GR-2 PS5 pages show PS5 content only.** On a console page, these use only items that apply to PS5:
   - the headline, the summary, the key changes, push text (N-4), and Help / known issues.

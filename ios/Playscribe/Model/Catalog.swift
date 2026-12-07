@@ -357,8 +357,9 @@ struct PS5Index {
         return String(mapped).split(separator: " ").joined(separator: " ")
     }
 
-    /// Best matches, most relevant first: whole name, prefix, word prefix, substring; ties keep popularity order.
-    func search(_ query: String, limit: Int = 30) -> [CatalogGame] {
+    /// Best matches, most relevant first: whole name, prefix, word prefix, substring; ties keep popularity order, except that
+    /// the editions of one yearly series in the same tier take their slots newest released first (bug-105).
+    func search(_ query: String, limit: Int = 30, now: Date = .now) -> [CatalogGame] {
         let q = Self.fold(query)
         guard q.count >= 2 else { return [] }
         var scored: [(Int, Int)] = []
@@ -375,7 +376,51 @@ struct PS5Index {
             if score >= 0 { scored.append((score, k)) }
         }
         scored.sort { $0.0 != $1.0 ? $0.0 < $1.0 : $0.1 < $1.1 }
-        return scored.prefix(limit).map { game(entries[$0.1]) }
+        return newestEditionFirst(scored, now: now).prefix(limit).map { game(entries[$0.1]) }
+    }
+
+    /// The series a yearly edition belongs to: its folded name without the trailing year ("ea sports fc" for EA Sports FC 27,
+    /// "nba 2k" for NBA 2K27, "football manager" for Football Manager 2024). Only a final
+    /// 2-digit or 4-digit year from 2000 to 2040, optionally after "2k", counts, so numbered sequels (Resident Evil 4, Grand Theft Auto V, UFC 6) keep their popularity order.
+    static func yearlySeries(_ folded: String) -> String? {
+        let words = folded.split(separator: " ")
+        guard words.count > 1, var last = words.last else { return nil }
+        var prefix = ""
+        if last.hasPrefix("2k") { prefix = "2k"; last = last.dropFirst(2) }
+        guard last.count == 2 || last.count == 4, last.allSatisfy(\.isASCII), let n = Int(last) else { return nil }
+        let year = n < 100 ? 2000 + n : n
+        guard (2000...2040).contains(year) else { return nil }
+        return (words.dropLast().joined(separator: " ") + " " + prefix).trimmingCharacters(in: .whitespaces)
+    }
+
+    /// Within one relevance tier, the hits from one yearly series keep the tier's slots but fill them newest released first
+    /// (by release day), then editions not out yet by date, then undated ones. Players of FC, NBA 2K, Madden, MLB The Show, F1
+    /// or NHL want this year's game (bug-105, Jun as Takashi: "ea sports fc" listed FC 26 above FC 27).
+    private func newestEditionFirst(_ scored: [(Int, Int)], now: Date) -> [(Int, Int)] {
+        let today = now.formatted(Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day())
+        var groups: [String: [Int]] = [:]
+        for (pos, hit) in scored.enumerated() {
+            if let series = Self.yearlySeries(folded[hit.1]) { groups["\(hit.0) \(series)", default: []].append(pos) }
+        }
+        /// 0 = out by today (exact day), 1 = coming or only a month, quarter or year known, 2 = no date.
+        func rank(_ k: Int) -> (bucket: Int, day: String) {
+            let e = entries[k]
+            guard let d = (e.f ?? e.d).map({ String($0.prefix(10)) }) else { return (2, "") }
+            let exact = e.f != nil || (e.q ?? "day") == "day"
+            return (exact && d <= today ? 0 : 1, d)
+        }
+        func before(_ a: Int, _ b: Int) -> Bool {
+            let ra = rank(a), rb = rank(b)
+            if ra.bucket != rb.bucket { return ra.bucket < rb.bucket }
+            if ra.day != rb.day { return ra.bucket == 0 ? ra.day > rb.day : ra.day < rb.day }
+            return a < b
+        }
+        var out = scored
+        for slots in groups.values where slots.count > 1 {
+            let ordered = slots.map { scored[$0].1 }.sorted(by: before)
+            for (slot, k) in zip(slots, ordered) { out[slot].1 = k }
+        }
+        return out
     }
 
     /// Titles that start with `letter` ("A" to "Z", or "#" for digits and symbols), in popularity order.

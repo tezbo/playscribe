@@ -18,7 +18,7 @@ enum HonestMiss {
 
     /// s-notes-alert-app-copy: the first 72 hours after a PS5 update goes live (the window the "patch notes added" alert uses), the
     /// page says what the app does, present tense, no promise (Ezra). After that it is `pageNoNotes`.
-    static let pageNotesOnTheWay = "No patch notes yet. \(Brand.name) looks for them every time it checks for updates."
+    static let pageNotesOnTheWay = "No patch notes found yet. \(Brand.name) looks for them every time it checks for updates."
     static let notesWindow: TimeInterval = 72 * 3600
 
     /// True while a live, official PS5 update with no notes is inside the window.

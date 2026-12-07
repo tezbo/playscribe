@@ -7,8 +7,8 @@ import Testing
 /// follow say so, in the Page's own words.
 @MainActor
 struct DeckNoReleaseLineTests {
-    @Test func aTrackedGameWithNoReleaseSaysNoPatchNotesYet() {
-        #expect(DeckCard.noReleaseLine(tracked: true) == "No patch notes yet")
+    @Test func aTrackedGameWithNoReleaseSaysNoPS5UpdatesFoundYet() {
+        #expect(DeckCard.noReleaseLine(tracked: true) == "No PS5 updates found yet")
     }
 
     @Test func anUntrackedGameSaysWeDoNotTrackIt() {

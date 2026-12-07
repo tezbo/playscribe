@@ -22,12 +22,13 @@ extension AppModel {
     /// "3 Nov, 14:20"
     static func checkedStamp(_ d: Date) -> String { "\(d.localDayMonth), \(d.formatted(date: .omitted, time: .shortened))" }
 
-    /// Honest-miss state 4: "12 min ago", "3 h ago" under 24 h, else a day and month ("28 Nov"). Local time. Plain facts, no promises.
+    /// bug-104 (Ezra): one Checked format everywhere. "just now", "12 min ago", "3 hours ago" under 24 h, else the date with its year
+    /// ("5 Dec 2026"), never a clock time. Local time. Plain facts, no promises.
     static func checkedAgo(_ d: Date, now: Date = .now) -> String {
         let s = max(0, now.timeIntervalSince(d))
         if s < 60 { return "just now" }
         if s < 3600 { return "\(Int(s / 60)) min ago" }
-        if s < 86_400 { return "\(Int(s / 3600)) h ago" }
+        if s < 86_400 { let h = Int(s / 3600); return "\(h) hour\(h == 1 ? "" : "s") ago" }
         return d.localShortDay   // "22 Oct 2026": the list's own form, so no screen mixes two (Iris)
     }
 
@@ -41,6 +42,10 @@ extension AppModel {
         return d.formatted(Date.FormatStyle(locale: Locale(identifier: "en_GB")).day().month(.wide).year())
     }
 
+    /// The Checked line as one phrase, no full stop: "Checked 27 min ago", "Checked 5 Dec 2026" (the game page, the Library's bar and the toast).
+    static func checkedLabel(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgo(d, now: now))" }
+    static func checkedLabelSpoken(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgoSpoken(d, now: now))" }
+
     static func checkedSentenceSpoken(_ d: Date, now: Date = .now) -> String { "Checked \(checkedAgoSpoken(d, now: now))." }
 
     /// "Checked 12 min ago." or "Checked 28 Nov." (spec: every game page and update page shows it, always).
@@ -51,7 +56,7 @@ extension AppModel {
         await refreshFeed()
         let text: String
         switch checkState {
-        case .checked(let d): text = "Checked \(Self.checkedStamp(d))"
+        case .checked(let d): text = Self.checkedLabelSpoken(d)
         case .failed(let offline): text = offline ? "Couldn’t check. Offline" : "Couldn’t check"
         case .notChecked: text = "Not checked yet"
         }
@@ -82,7 +87,7 @@ extension AppModel {
     static func checkResult(_ state: CheckState, newUpdates: Int, at now: Date) -> String {
         switch state {
         case .checked:
-            newUpdates > 0 ? "\(newUpdates) new update\(newUpdates == 1 ? "" : "s")" : "No new updates. Checked \(boundStamp(now))"
+            newUpdates > 0 ? "\(newUpdates) new update\(newUpdates == 1 ? "" : "s")" : "No new updates. \(checkedLabel(now, now: now))"
         case .failed(let offline): offline ? "Couldn’t check. You’re offline" : "Couldn’t check. Try again later"
         case .notChecked: "Couldn’t check. Try again later"
         }
@@ -101,7 +106,7 @@ struct CheckedLine: View {
         HStack(spacing: 8) {
             switch model.checkState {
             case .checked(let d):
-                Text("Checked \(AppModel.checkedStamp(d))")
+                Text(AppModel.checkedLabel(d)).accessibilityLabel(AppModel.checkedLabelSpoken(d))
             case .failed(let offline):
                 Text(offline ? "Couldn’t check. Offline" : "Couldn’t check")
                 RetryButton()
@@ -137,7 +142,7 @@ struct NoUpdatesLine: View {
     /// The "checked, nothing yet" line. Only a game in the library promises to tell the reader (Tabletop's lower half, Iris): a game
     /// that is only being browsed has no alert to promise, so it says the plain fact.
     static func checkedCopy(tabletop: Bool, inLibrary: Bool) -> String {
-        tabletop && inLibrary ? "No updates yet." : "No updates yet."
+        "No PS5 updates found yet."   // bug-104 (Ezra): about what Playscribe has found, not a claim about the game
     }
     var body: some View {
         if model.sourceSearchShown(gameID) {

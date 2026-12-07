@@ -9,12 +9,24 @@ struct HonestMissCheckedTests {
     @Test func relativeUnder24Hours() {
         #expect(AppModel.checkedAgo(now.addingTimeInterval(-30), now: now) == "just now")
         #expect(AppModel.checkedAgo(now.addingTimeInterval(-12 * 60), now: now) == "12 min ago")
-        #expect(AppModel.checkedAgo(now.addingTimeInterval(-3 * 3600 - 20), now: now) == "3 h ago")
+        #expect(AppModel.checkedAgo(now.addingTimeInterval(-3 * 3600 - 20), now: now) == "3 hours ago")
+        #expect(AppModel.checkedAgo(now.addingTimeInterval(-3600 - 5), now: now) == "1 hour ago")
     }
 
     @Test func aDateAtOrPast24Hours() {
         let d = now.addingTimeInterval(-86_400)
         #expect(AppModel.checkedAgo(d, now: now) == d.localShortDay)
+    }
+
+    /// bug-104: one format on the game page, the Library's bar and the toast; never a clock time.
+    @Test func oneFormatWithNoClockTime() {
+        #expect(AppModel.checkedLabel(now.addingTimeInterval(-27 * 60), now: now) == "Checked 27 min ago")
+        #expect(AppModel.checkedLabelSpoken(now.addingTimeInterval(-27 * 60), now: now) == "Checked 27 minutes ago")
+        let old = now.addingTimeInterval(-3 * 86_400)
+        let label = AppModel.checkedLabel(old, now: now)
+        #expect(label == "Checked \(old.localShortDay)")
+        #expect(!label.contains(":"), "no clock time")
+        #expect(label.contains("2027") || label.contains("2026") || label.contains("2025") || label.contains("2024"), "the year is there")
     }
 
     @Test func sentenceHasNoPromiseAndCurlyFreeCopy() {

@@ -50,7 +50,7 @@ export const headlineOf = (line: string | undefined): string | null => {
 export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true): { title: string; body: string } => {
   // s-notes-build-seen-alert: the PS5 often has an update before any notes are posted. The alert goes out as soon as the PS5 row
   // is live and says plainly that there are no notes yet: present tense, no promise of when (N-12). The notes-arrived push follows.
-  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes yet.` }
+  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes found yet.` }
   const counts = digestCounts(d)
   const headline = headlineOf(d.topNew?.[0])
   return {
@@ -113,7 +113,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     kind: release.kind,
     digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5 },
     verification: row.verification,
-    // The app shows "No patch notes yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).
+    // The app shows "No patch notes found yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).
     ...(hasNotes ? {} : { notesPending: true }),
   }
   return {
