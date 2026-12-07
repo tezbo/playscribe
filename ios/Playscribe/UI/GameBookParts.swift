@@ -1153,15 +1153,20 @@ struct ReleaseTimeline: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     var gameID: String
+    /// bug-106b: the update shown in place above the list; its row is left out, and "Checked" sits under that page.
+    var skipping: String? = nil
 
     var body: some View {
         let selected = model.selectedRelease(gameID)?.id
-        let ps5 = model.ps5Releases(gameID)
+        let ps5All = model.ps5Releases(gameID)
+        let ps5 = ps5All.filter { $0.id != skipping }
         let pc = model.pcOnlyReleases(gameID)
         VStack(alignment: .leading, spacing: 0) {
+            if skipping != nil, duo.pose != .tabletop { checkedLine }
+            if skipping == nil || !(ps5.isEmpty && pc.isEmpty) {
             Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
                 .padding(.bottom, 4)
-            if ps5.isEmpty, let g = model.game(gameID) {
+            if ps5All.isEmpty, let g = model.game(gameID) {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
                 // is nothing (untracked: "We don't track this game's updates yet."; tracked: "No updates yet." and Checked).
@@ -1181,9 +1186,10 @@ struct ReleaseTimeline: View {
             ForEach(ps5) { r in
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
-                if r.id == ps5.first?.id, duo.pose != .tabletop { checkedLine }
+                if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
             }
             ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
+            }
         }
     }
 

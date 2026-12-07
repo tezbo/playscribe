@@ -536,6 +536,13 @@ final class ReleaseRowTests: XCTestCase {
         let app = XCUIApplication()
         Self.openBluePrince(app)
         for name in ["Hotfix 1.7.2", "Patch 1.4"] {
+            // bug-106b: in one column the newest update is shown in place (its notes lead What's new), so it has no row to tap.
+            let inPlace = app.staticTexts.matching(identifier: "releaseTitle").matching(NSPredicate(format: "label == %@", name)).firstMatch
+            if name == "Hotfix 1.7.2", Self.pose(app).contains("pose: closed") || Self.pose(app).contains("pose: flat") {
+                XCTAssertTrue(inPlace.waitForExistence(timeout: 10), "\(name), the newest, is shown in place")
+                XCTAssertFalse(app.buttons["releaseRow-\(name)"].exists, "\(name) has no row of its own in one column")
+                continue
+            }
             let row = app.buttons["releaseRow-\(name)"]
             Self.reveal(row, in: app)
             XCTAssertTrue(row.waitForExistence(timeout: 10) && row.isHittable, "\(name) row reachable")
