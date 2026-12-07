@@ -123,6 +123,7 @@ struct ModelTests {
 
     @Test("FeedLine: a sub-heading or a lead-in is no change")
     func feedLines() {
+        #expect(FeedLine.isNotAChange("Multiplayer Balance – Nik Skandaro"))
         #expect(!FeedLine.isNotAChange("Available on PC, PlayStation 5 and Xbox Series X|S"))
         #expect(!FeedLine.isNotAChange("Version 1.0.21.23831"))
         #expect(FeedLine.isNotAChange("In terms of other improvements and bug fixes, this update includes:"))

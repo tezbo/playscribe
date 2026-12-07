@@ -88,7 +88,15 @@ test('a hedged spoiler warning flags nothing; a definite one flags the lines aft
   assert.equal(definite.flatMap((s) => s.items).filter((i) => i.spoiler).length, 1)
 })
 
-test('a real line that happens to be capitalised is not taken for a sub-heading (Launch: "Available on PC, PlayStation 5 and Xbox")', () => {
-  const n = [{ title: 'Launch', items: [{ text: 'Available on PC, PlayStation 5 and Xbox Series X|S', ps5ProOnly: false, pcOnly: false, category: 'other' as const }] }]
-  assert.equal(headlinesOf(n, '').headline, 'Available on PC, PlayStation 5 and Xbox Series X|S')
+test('credit and spec lines never lead a release (Priya, 7 Dec 2026: Ys IX, Trails, Primal Planet)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const n = [{ title: 'Changes', items: [it('Translator: Du Zhao, GAME KING'), it('Graphics: Intel HD Graphics 620 (Integrated)'), it('Tested on Ubuntu 16.04: 1.b) Mac OS X'), it('Fixed a crash when loading a save file.')] }]
+  assert.equal(headlinesOf(n, '').headline, 'Fixed a crash when loading a save file')
+})
+
+test('a real line that begins "Available" or "Version" is not taken for a sub-heading (Launch rows)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  assert.equal(headlinesOf([{ title: 'Launch', items: [it('Available on PC, PlayStation 5 and Xbox Series X|S')] }], '').headline, 'Available on PC, PlayStation 5 and Xbox Series X|S')
+  // and a capitalised sub-heading still is one
+  assert.equal(headlinesOf([{ title: 'Changes', items: [it('Multiplayer Balance – Nik Skandaro')] }], '').headline, undefined)
 })
