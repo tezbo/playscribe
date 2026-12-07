@@ -478,7 +478,9 @@
           ],
           "trust": "official",
           "fetch": "auto",
-          "ps5Signal": "explicit"
+          "ps5Signal": "explicit",
+          "patchOnly": true,
+          "titleMatch": "^(?!.*(?:Remastered|Patch 5\\.|Hotfix 5\\.))"
         }
       ]
     },
