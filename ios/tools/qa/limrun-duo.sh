@@ -43,7 +43,17 @@ if [ -n "${PUSH:-}" ]; then
   B=co.codeconnectors.playscribe; QA=tools/qa
   shot() { $LIM screenshot "$OUT/$1.png" --display outer --format png --size full --id "$ID" | tail -1
            $LIM element-tree --visible-only --json --id "$ID" > "$OUT/$1-tree.json" 2>/dev/null || true; }
-  push() { $LIM simctl --id "$ID" -- push booted $B - < "$QA/$1" | tail -1 || echo "push $1: simctl push failed"; }
+  # simctl's stdin is not forwarded by lim (run 47739355856: "data isn't in the correct format"), so the payload goes up first and
+  # simctl pushes the uploaded file by the path push-file reports.
+  push() { local j r; j=$($LIM push-file "$QA/$1" "$(basename "$1")" --json --id "$ID"); echo "push-file: $j" | tail -1
+           r=$(printf '%s' "$j" | python3 -c '
+import json,sys
+def walk(v):
+    if isinstance(v,dict): [walk(x) for x in v.values()]
+    elif isinstance(v,list): [walk(x) for x in v]
+    elif isinstance(v,str) and v.endswith(sys.argv[1]) and "/" in v: print(v); sys.exit()
+walk(json.loads(sys.stdin.read().strip().splitlines()[-1]))' "$(basename "$1")")
+           echo "push $1 via $r"; $LIM simctl --id "$ID" -- push booted $B "$r" | tail -1 || echo "push $1: simctl push failed"; }
   launch() { $LIM terminate-app $B --id "$ID" >/dev/null 2>&1 || true; sleep 1; $LIM simctl --id "$ID" -- launch booted $B "$@" | tail -1; }
   $LIM fold 0 --orientation portrait --id "$ID" | tail -1; sleep 3
   launch -qaRoute ask-notifications; sleep 5; shot push-00-ask
@@ -56,7 +66,8 @@ if [ -n "${PUSH:-}" ]; then
     launch; sleep 5; push "$p"; sleep 1; shot "push-$n-$name-1-foreground"
     $LIM terminate-app $B --id "$ID" >/dev/null 2>&1 || true; sleep 3
     push "$p"; sleep 1; shot "push-$n-$name-2-banner"
-    $LIM tap-element --ax-label-contains "$title" --id "$ID" | tail -1 || $LIM tap 233 60 --id "$ID" | tail -1
+    # By the banner's text only: a blind tap at the top lands on the home screen and opens another app (run 47739355856).
+    $LIM tap-element --ax-label-contains "${title%%:*}" --id "$ID" | tail -1 || echo "push $name: no banner element"
     sleep 8; shot "push-$n-$name-3-opened"
     if $LIM pull-file Documents/qa-last-response.txt "$OUT/push-$n-$name-response.txt" --bundle-id $B --container-type data --id "$ID" >/dev/null 2>&1
     then echo "push $name: the tap delivered $(cat "$OUT/push-$n-$name-response.txt")"; else echo "push $name: no qa-last-response.txt"; fi
