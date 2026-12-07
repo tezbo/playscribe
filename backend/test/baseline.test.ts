@@ -18,3 +18,16 @@ test('baseline coverage: a game with every required part passes, one missing Abo
   assert.deepEqual(required.filter((f) => !rows.get('thin')![f.key]).map((f) => f.key), ['hero', 'about'])
   assert.equal(rows.get('good')!.story, false, 'Story is an honest empty state, not a failure')
 })
+
+test('baseline coverage: counts games with no info record and hand-checked trophy and map links', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'base-'))
+  for (const d of ['v1/info', 'v1/games']) mkdirSync(join(dir, d), { recursive: true })
+  const game = (id: string, igdbId: number) => ({ id, igdbId, cover: 'c1', artwork: 'a1', squareCover: null, ps5Release: '2026-01-01', releaseCount: 0, ps5TitleIds: [] })
+  writeFileSync(join(dir, 'v1/index.json'), JSON.stringify({ games: [game('a', 1), game('b', 2), game('c', 3)] }))
+  writeFileSync(join(dir, 'v1/info/0.json'), JSON.stringify({ games: { 1: { links: { trophies: 'https://t.test', maps: 'https://m.test' } }, 2: { summary: 's' } } }))
+  const r = coverage(dir)
+  assert.equal(r.noInfo, 1)
+  assert.equal(r.infoRecords, 2)
+  assert.equal(r.trophies, 1)
+  assert.equal(r.maps, 1)
+})
