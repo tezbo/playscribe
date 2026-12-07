@@ -487,3 +487,8 @@ test('ps5SizeOf for a PC post: a size not written next to PS5 is the PC download
   assert.equal(ps5SizeOf('PlayStation®5: 2.28 GB', true), 2.28e9)
   assert.equal(ps5SizeOf('Fixed on PS5 (update is 6GB)', true), null)
 })
+
+test('ps5SizeOf: a storage figure next to PS5 is not a download size', () => {
+  assert.equal(ps5SizeOf('Added: Workshop enabled for PS5 (25GB of storage allocated for mods).', true), null)
+  assert.equal(ps5SizeOf('PS5 – 5 GB', true), 5e9)
+})

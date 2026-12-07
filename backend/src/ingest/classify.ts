@@ -114,7 +114,8 @@ export const sizeBytesOf = (text: string) => {
 export const ps5SizeOf = (text: string, explicitOnly = false) => {
   const S = '(\\d+(?:[.,]\\d+)?\\s*(?:GB|MB|GiB|MiB))\\b'
   // A PC post (explicitOnly) needs the size right after PS5 ("PS5: 2.5 GB", within 8 characters), not "Fixed on PS5 (update is 6GB)".
-  const near = text.match(new RegExp(`(?:PS5|PlayStation\\s*®?\\s*5)(?!\\s*Pro)[^\\n\\d]{0,${explicitOnly ? 8 : 30}}${S}`, 'i'))
+  // Not a storage figure ("Workshop enabled for PS5 (25GB of storage allocated)", Arma Reforger 1.4).
+  const near = text.match(new RegExp(`(?:PS5|PlayStation\\s*®?\\s*5)(?!\\s*Pro)[^\\n\\d]{0,${explicitOnly ? 8 : 30}}${S}(?!\\s*(?:of\\s+)?(?:storage|space|disk|memory|RAM|VRAM|allocat))`, 'i'))
   if (near) return sizeBytesOf(near[1]!)
   // A Steam or other PC post's only size is the PC download (Ready or Not 1.5.3: "6GB" from the Steam FAQ): never a PS5 size.
   if (explicitOnly) return null
