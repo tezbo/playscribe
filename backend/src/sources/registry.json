@@ -478,7 +478,33 @@
           ],
           "trust": "official",
           "fetch": "auto",
-          "ps5Signal": "explicit"
+          "ps5Signal": "explicit",
+          "patchOnly": true,
+          "titleMatch": "^(?!.*(?:Remastered|Patch 5\\.|Hotfix 5\\.))"
+        }
+      ]
+    },
+    "witcher-3-remastered": {
+      "name": "The Witcher 3: Wild Hunt Remastered",
+      "aliases": [
+        "The Witcher 3: Wild Hunt \u2014 Remastered",
+        "Witcher 3 Remastered"
+      ],
+      "igdbId": 415005,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "witcher-3-remastered-steam",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/292030/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit",
+          "patchOnly": true,
+          "titleMatch": "Remastered|Patch 5\\.|Hotfix 5\\."
         }
       ]
     },

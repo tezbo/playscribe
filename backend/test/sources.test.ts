@@ -267,6 +267,24 @@ test("No Man's Sky: the release log's PS5 badge makes the PS5 row official, and 
   if (old) assert.equal(ps5Of(db, old), undefined, 'a PC-only patch has no PS5 row')
 })
 
+// gap-queue (The Witcher 3 Remastered, no feed file): CD Projekt's Steam posts for the 2026 Remastered carry patch notes; the game now has its own entry
+// that reads only those patch posts, so its updates are no longer lost under the original game.
+test('The Witcher 3 Remastered: its patch posts make PS5 updates with notes under its own game, and a sale post makes none', async () => {
+  const at = (n: number) => new Date(Date.now() - n * 3600e3).toISOString()
+  const { db } = await ingest({
+    'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=292030&': steamNews([
+      { gid: 'w1', title: 'Patch 5.02 for The Witcher 3: Wild Hunt \u2014 Remastered is live!', date: at(20), contents: 'Gameplay\nFixed an issue where merchants could not be used.\nFixed a crash on load.\nUI\nFixed a progress bar.', tags: ['patchnotes'] },
+      { gid: 'w2', title: 'Remastered is on sale this weekend', date: at(10), contents: 'Save 20% on the Remastered.' },
+    ]),
+  })
+  const ids = releasesOf(db, 'witcher-3-remastered')
+  assert.equal(ids.length, 1, `one patch release (${ids})`)
+  assert.ok(store.getRelease(db, ids[0]!)!.notes.some((n) => n.items.length >= 2), 'the patch notes are kept')
+  assert.ok(ps5Of(db, ids[0]!), 'it is a PS5 update row')
+  // Quinn, #847: both Witcher 3 entries read one Steam feed; the original game must not also carry the Remastered patches.
+  assert.deepEqual(releasesOf(db, 'witcher-3'), [], 'no Remastered release lands under the original witcher-3')
+})
+
 // Quinn, #601: a Steam patch is taken as out on PS5 unless the game is marked steamIsPcPort, so the older Ubisoft games (no PS5 build
 // of their own, PC installer and launcher updates) are marked, and the live-service ones only make releases from patch-note titles.
 test('Steam posts of the old Ubisoft games make PC rows and no PS5 row; live-service games make PS5 rows from patch posts only', async () => {
