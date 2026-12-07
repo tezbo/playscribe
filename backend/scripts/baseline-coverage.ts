@@ -34,8 +34,12 @@ export const coverage = (dir: string) => {
   const info = new Map<number, any>()
   for (const f of readdirSync(`${dir}/v1/info`).filter((f) => f.endsWith('.json'))) for (const [id, e] of Object.entries(read(`${dir}/v1/info/${f}`).games as Record<string, any>)) info.set(Number(id), e)
   const rows = new Map<string, Row>()
+  let noInfo = 0, trophies = 0, maps = 0
   for (const g of index) {
+    if (!info.has(g.igdbId)) noInfo++
     const i = info.get(g.igdbId) ?? {}
+    if (i.links?.trophies) trophies++
+    if (i.links?.maps) maps++
     let ps5row = false
     if (g.releaseCount > 0) {
       try { ps5row = (read(`${dir}/v1/games/${g.id}.json`).releases[0]?.platforms ?? []).some((p: any) => p.platform === 'ps5') } catch { ps5row = false }
@@ -46,13 +50,13 @@ export const coverage = (dir: string) => {
       update: g.releaseCount > 0, ps5row,
     })
   }
-  return { index, rows }
+  return { index, rows, noInfo, trophies, maps, infoRecords: info.size }
 }
 
 if (process.argv[1]?.endsWith('baseline-coverage.ts')) {
   const dir = process.argv[2]!
   const md = process.argv.includes('--md') ? process.argv[process.argv.indexOf('--md') + 1] : undefined
-  const { index, rows } = coverage(dir)
+  const { index, rows, noInfo, trophies, maps, infoRecords } = coverage(dir)
   const n = rows.size
   const base = rows.get('dawnwalker')
   const lines = [`# Baseline coverage`, '', `${n} published games checked against ${FIELDS.length} feed fields. Dawnwalker has ${base ? FIELDS.filter((f) => base[f.key]).length : 0} of ${FIELDS.length}.`, '', '| Field | Needed | Filled | Missing | Share |', '|---|---|---:|---:|---:|']
@@ -61,6 +65,7 @@ if (process.argv[1]?.endsWith('baseline-coverage.ts')) {
     lines.push(`| ${f.label} (${f.need}) | ${f.required ? 'required' : 'honest empty state'} | ${have} | ${n - have} | ${((100 * have) / n).toFixed(1)}% |`)
   }
   const full = [...rows.values()].filter((r) => FIELDS.every((f) => !f.required || r[f.key])).length
+  lines.push('', `Info records: ${infoRecords}. Published games with no info record: ${noInfo} of ${n}. Games with a hand-checked trophies link: ${trophies}, maps link: ${maps}.`)
   lines.push('', `Games with every required field: ${full} of ${n} (${((100 * full) / n).toFixed(1)}%).`)
   lines.push('', '## Games missing a required field', '')
   const out = [...rows.entries()].filter(([, r]) => !FIELDS.every((f) => !f.required || r[f.key]))
