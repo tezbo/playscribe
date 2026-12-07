@@ -61,3 +61,13 @@ test('a re-read that only regroups replaces the stored notes; one that drops wor
   assert.equal(onlyRegroups(old, [{ title: 'Balance', items: [item('Fix A.')] }, { title: 'Multiplayer Fixes', items: [item('Fix B.')] }]), true)
   assert.equal(onlyRegroups(old, [{ title: 'Balance', items: [item('Fix A.')] }, { title: 'Multiplayer Fixes', items: [] }]), false)
 })
+
+// Priya's feed-wide diff (7 Dec 2026): Hades II had 397 items become 512 because an inline [spoiler] span split its line.
+test('an inline [spoiler] span flags its whole line and never splits it', () => {
+  const post = '[list]\n[*]Fixed the boss [spoiler]Typhon[/spoiler] not appearing after the third phase.\n[*]Added a new weapon aspect, [spoiler]Aspect of Zagreus[/spoiler], to the arsenal.\n[*]Fixed a crash on the map screen.\n[/list]'
+  const items = extractNotes(post).flatMap((s) => s.items)
+  assert.equal(items.length, 3)
+  assert.equal(items[0]!.text, 'Fixed the boss Typhon not appearing after the third phase.')
+  assert.deepEqual(items.map((i) => i.spoiler === true), [true, true, false])
+  assert.equal(items[1]!.text, 'Added a new weapon aspect, Aspect of Zagreus, to the arsenal.')
+})

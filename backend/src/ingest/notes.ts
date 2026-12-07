@@ -13,6 +13,8 @@ const decode = (s: string) =>
 /** Lines of their own around a span the post itself marked as a spoiler; extractNotes turns what lies between them into the items' spoiler flag. */
 const SPOILER_MARK = '\uE002'
 const SPOILER_END = '\uE003'
+/** In front of words the post marked inline ([spoiler]…[/spoiler] inside a line): the whole line is flagged and stays one line, never split. */
+const SPOILER_INLINE = '\uE004'
 
 export const toLines = (body: string) =>
   decode(
@@ -33,7 +35,7 @@ export const toLines = (body: string) =>
       .replace(/^[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\]\s*:?[ \t]*$/gim, '\n## $1\n')
       .replace(/<p[^>]*>\s*<(b|strong)>([^<]{2,70}?)\s*:?\s*<\/\1>\s*:?\s*<\/p>/gi, '\n## $2\n')
       // A studio's own [spoiler] span: the lines inside it are marked, so they stay behind the player's spoiler switch (R-5).
-      .replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/gi, (_, inner: string) => `\n${SPOILER_MARK}\n${inner}\n${SPOILER_END}\n`)
+      .replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/gi, (_, inner: string) => (inner.includes('\n') ? `\n${SPOILER_MARK}\n${inner}\n${SPOILER_END}\n` : `${SPOILER_INLINE}${inner}`))
       .replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, '\n## $1\n')
       .replace(/\[\*\]|<li[^>]*>/gi, '\n- ')
       .replace(/<br\s*\/?>|<\/p>|<\/li>|<\/div>|\[\/?p\]|\[\/?list\]|\[\/?olist\]/gi, '\n')
@@ -208,11 +210,15 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   const intro: NoteItem[] = []
   let inSpoilerSpan = false
   let afterWarning = false
-  for (const line of toLines(body)) {
-    if (line === SPOILER_MARK || line === SPOILER_END) {
-      inSpoilerSpan = line === SPOILER_MARK
+  for (const rawLine of toLines(body)) {
+    if (rawLine === SPOILER_MARK || rawLine === SPOILER_END) {
+      inSpoilerSpan = rawLine === SPOILER_MARK
       continue
     }
+    let line = rawLine
+    const inlineSpoiler = line.includes(SPOILER_INLINE)
+    if (inlineSpoiler) line = line.replaceAll(SPOILER_INLINE, '').replace(/\s+/g, ' ').trim()
+    if (!line) continue
     if (line === '§end') {
       inList = false
       lastItem = null
@@ -238,6 +244,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     // A plain line right after an item inside a list describes that item.
     if (!bullet && inList && lastItem) {
       lastItem.text = `${lastItem.text.replace(/:$/, '')}: ${text}`
+      if (inlineSpoiler) lastItem.spoiler = true
       continue
     }
     if (bullet) inList = true
@@ -249,7 +256,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     item.pcOnly = isPcOnly(platforms)
     // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
     if (SPOILER_WARNING.test(text)) afterWarning = true
-    else if (inSpoilerSpan || afterWarning) item.spoiler = true
+    else if (inSpoilerSpan || afterWarning || inlineSpoiler) item.spoiler = true
     current!.items.push(item)
     if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null

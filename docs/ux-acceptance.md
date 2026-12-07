@@ -161,7 +161,7 @@ Decision: the native launch screen is a plain background colour matching the Lib
 - **N-3** A push is sent only when a release reaches On PS5 for a followed game whose level allows it. "Major only" covers `major` and `dayOne`. Every PS5 update alert, hotfix, patch, major and dayOne, goes out with interruption level `.active` and a sound (s-notes-alerts-never-quiet: a player with notifications on wants to know at once). Only the player's own quiet hours make it `.passive` and silent. Never Time Sensitive. There is one push per release, ever.
 - **N-4** Content (Terry 7 Dec 2026, words by Iris: title is the game's name; body "There’s a new PS5 update. See what changed.", or "There’s a new PS5 update. No patch notes yet." without notes; "Patch notes for the latest PS5 update are here. See what changed." when notes arrive; nothing is quoted from the notes):
   - title = game name
-  - body = "<Display name>: <first PS5 change>". Sentence case, no app name, no emoji.
+  - body = the plain line above (Terry 7 Dec 2026). Sentence case, no app name, no emoji, never a quote from the notes.
   - `threadIdentifier` = game id
   - `hiddenPreviewsBodyPlaceholder` = "A game you follow has an update".
 - **N-5** If 3 or more games update within 10 minutes, they are summarised by the system thread grouping. No custom digest.
