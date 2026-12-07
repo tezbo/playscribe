@@ -469,8 +469,12 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     # and the still is taken the moment the pill's words are in it.
     launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
     seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New on PS5|Patch notes added' | head -1)
-      [ -n "$l" ] && { seen="after ${n} reads: $l"; break; }; sleep 0.5; done
-    snap personapush "$p-1-foreground-pill"; echo "personapush $p foreground pill: ${seen:-not seen in 6 s}"
+      # Shoot the outer display straight away: snap's pose lookup first took long enough for the pill to go (47751312754).
+      [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-personapush-$p-1-pill-outer-shot.png" >/dev/null 2>&1
+        seen="after ${n} reads: $l"; break; }; sleep 0.5; done
+    snap personapush "$p-1-foreground-after"; echo "personapush $p foreground pill: ${seen:-not seen in 6 s}"
+    # bug-108: no pill for a game added from search is a failure, not a log line (Quinn, #860).
+    [ -n "$seen" ] || { echo "FAIL personapush $p: no foreground pill in 6 s"; FAILED="$FAILED personapush-$p-pill"; }
     xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 4; banner "persona/$p"; snap personapush "$p-2-opened"
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
