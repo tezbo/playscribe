@@ -970,7 +970,17 @@ final class AppModel {
             n.gameTrail = nil
         }
         n.tab = .library
-        if !sameGame { n.detailReleaseID = nil }
+        if !sameGame {
+            n.detailReleaseID = nil
+            // bug-106 (Iris): each opening lands at the top of the newest update. A game opened afresh keeps none of its reading
+            // places from an earlier visit (the page, the update list, a pushed update); only the Library keeps its place (#696),
+            // and Back within a visit never comes through here (closeGame, bug-070).
+            let sections = Chapter.allCases.map(\.rawValue)
+            var mine: Set<String> = ["list-\(gameID)"]
+            for c in sections { mine.formUnion(["column-\(gameID)-\(c)", "page-\(gameID)-\(c)", "page-\(gameID)-\(c)#y", "book-\(gameID)-\(c)"]) }
+            for id in releases(gameID).map(\.id) { mine.formUnion(["detail-\(id)", "detail-restore-\(id)"]) }
+            n.anchors = n.anchors.filter { !mine.contains($0.key) }
+        }
         n.gameID = gameID
         n.lastGameID = gameID
         // bug-072 (Terry, 25 Nov): opening a game afresh lands on its newest update (R-1), never on the section it was left on in an
