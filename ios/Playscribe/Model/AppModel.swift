@@ -595,6 +595,8 @@ final class AppModel {
     /// match on the id's words in the PS5 index (never a near miss). nil: nothing known, the id stands.
     func canonicalGameID(_ gameID: String) -> String? {
         var igdb = feedIndexGames?.first(where: { $0.id == gameID })?.igdbId
+        // A shared link (or widget row) from a device that kept the game as "igdb-N" names it that way (bug-108).
+        if igdb == nil, gameID.hasPrefix("igdb-") { igdb = Int(gameID.dropFirst(5)) }
         if igdb == nil {
             let name = gameID.replacingOccurrences(of: "-", with: " ")
             igdb = PlusCard.resolve(PlusMonth.Game(name: name, gameId: nil), tracked: { _ in nil })?.igdbID
@@ -1183,6 +1185,7 @@ final class AppModel {
 
     /// Deep link from a notification or URL (N-6, N-9).
     func openRelease(gameID: String, releaseID: String) {
+        let gameID = alertGameID(gameID)
         tick()
         player = nil
         addSheetOpen = false
@@ -2324,17 +2327,35 @@ final class AppModel {
     }
 
     /// N-7: a release that arrived while the app is open: no banner, insert and show a pill.
+    /// The id the app keeps an alert's game under. A push names the game by its feed id ("apex-legends"), but a game added from
+    /// search is kept as "igdb-N", so the foreground pill found no game and never showed for it (jun-alert-test-push, run
+    /// 47742824058: both alerts opened the update when tapped, but no pill showed while the app was open). Same rule as openGame.
+    func alertGameID(_ gameID: String) -> String { game(gameID) == nil ? (canonicalGameID(gameID) ?? gameID) : gameID }
+
     func releaseArrivedInForeground(gameID: String, releaseID: String) {
+        let gameID = alertGameID(gameID)
         tick()
         highlight = releaseID
         // N-7: shown on every page except the exact update it points to, other pages of the same game included.
-        if !isViewing(gameID, releaseID) { showPill(gameID: gameID, releaseID: releaseID) }
         NotificationService.shared.updateBadge(badgeCount)
+        // The pill needs the update itself: a release the history doesn't hold yet is fetched first, then the pill shows (one
+        // pill, so its 4 s timer starts when it can be seen).
+        if release(gameID, releaseID) != nil {
+            if !isViewing(gameID, releaseID) { showPill(gameID: gameID, releaseID: releaseID) }
+        } else {
+            Task { [weak self] in
+                await self?.refreshHistories([gameID])
+                guard let self, self.release(gameID, releaseID) != nil else { return }
+                if !self.isViewing(gameID, releaseID) { self.showPill(gameID: gameID, releaseID: releaseID) }
+                NotificationService.shared.updateBadge(self.badgeCount)
+            }
+        }
     }
 
     /// s-notes-arrived (N-7): the notes of a release that is already out arrived while the app is open. No banner; the history is
     /// fetched so the page has them, and a pill says so unless that update is on screen. It never changes read state or the badge.
     func notesArrivedInForeground(gameID: String, releaseID: String) {
+        let gameID = alertGameID(gameID)
         tick()
         Task { [weak self] in
             await self?.refreshHistories([gameID])
