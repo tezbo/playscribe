@@ -465,7 +465,12 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
   launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
   launch -qaRoute add-via-search/114795/library; sleep 10; snap personapush 0-library
   for p in apex-out apex-notes-added; do
-    launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null; sleep 1; snap personapush "$p-1-foreground-pill"
+    # The pill shows for 4 s; the first run's still came after it went (47739998088), so the outline is read every 0.5 s for 6 s
+    # and the still is taken the moment the pill's words are in it.
+    launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New on PS5|Patch notes added' | head -1)
+      [ -n "$l" ] && { seen="after ${n} reads: $l"; break; }; sleep 0.5; done
+    snap personapush "$p-1-foreground-pill"; echo "personapush $p foreground pill: ${seen:-not seen in 6 s}"
     xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 4; banner "persona/$p"; snap personapush "$p-2-opened"
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
