@@ -13,6 +13,7 @@ fold() {
     sim-use ios rotate "${2:-portrait}" --device "$UDID" >/dev/null 2>&1; sim-use ios fold "$1" --device "$UDID" >/dev/null 2>&1; sleep 5
     local d o; read -r d o <<<"$(sim-use ios fold --json --device "$UDID" 2>/dev/null | python3 -c 'import json,sys;a=json.load(sys.stdin)["data"]["posture"]["activeDisplay"];print(a["id"],a["orientation"])' 2>/dev/null || echo "1 ?")"
     # inner display must also report the requested orientation (portrait above 0 deg is Tabletop below 140, landscape is Book)
+    LASTFOLD="$1 ${2:-portrait}"
     { [ "$1" = 0 ] && [ "$d" = 1 ]; } || { [ "$1" != 0 ] && [ "$d" = 3 ] && [ "$o" = "${2:-portrait}" ]; } && return 0
     echo "fold $1 ${2:-portrait}: display $d orientation $o is wrong, retry $try"
   done
@@ -58,7 +59,12 @@ snap() { # scenario step
   done
   [ "$(wc -c < "$f-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f"; FAILED="$FAILED black:$1-$2"; }
   sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1; echo "$f: $(head -1 "$f-ui.txt" | cut -c1-80) | $(grep -o 'pose: [a-z]*[^"]*' "$f-ui.txt" | head -1)"; }
-launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
+# A turn left over from an open pose can keep the Closed scene in landscape-right even after "fold 0 portrait" (tour ax5 Closed
+# portrait and schemes light-1 on 3909126, as c46af75 and 39d2937 found for blocked and companion): when the last fold was not
+# Closed portrait, rotate the closed Duo away and back before the launch.
+launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
+  [ "${LASTFOLD:-0 portrait}" = "0 portrait" ] || { fold 0 landscape-left; sleep 2; }
+  fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
   xcrun simctl launch "$UDID" $B "$@" >/dev/null; LAUNCHED="$*"; sleep 8
   # Beta 8 gate: a still could catch the launch splash, because slower launches (AX5) are not drawn after 8 s. Wait up to 12 s more
   # until the outline lists a control, so the first still is of the app.
