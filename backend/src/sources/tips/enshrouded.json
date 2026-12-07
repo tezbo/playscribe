@@ -14,7 +14,8 @@
   {
    "release": "enshrouded@2-2026-12-01",
    "line": "The Counter node puts out a signal when it detects a configu",
-   "text": "Sparkworks has a new Counter node that signals after a set number of inputs."
+   "text": "Sparkworks has a new Counter node that signals after a set number of inputs.",
+   "condition": "\"when\" only describes the node firing"
   },
   {
    "release": "enshrouded@2-2026-12-01",
@@ -24,7 +25,8 @@
   {
    "release": "enshrouded@7-2026-12-03",
    "line": "Fixed a crash that could occur when 16 players played togeth",
-   "text": "A crash in 16-player sessions is fixed."
+   "text": "A crash in 16-player sessions is fixed.",
+   "condition": "\"when 16 players played together\" is the text itself"
   }
  ]
 }

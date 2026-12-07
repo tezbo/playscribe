@@ -9,7 +9,8 @@
   {
    "release": "expedition-33@1.5.6",
    "line": "Fixed an issue where applying burn after an enemy has been s",
-   "text": "Burn applied to a stunned enemy no longer lets it act the moment it recovers."
+   "text": "Burn applied to a stunned enemy no longer lets it act the moment it recovers.",
+   "condition": "\"after\" is the burn-after-stun sequence the text names"
   },
   {
    "release": "expedition-33@1.5.6",
@@ -19,7 +20,8 @@
   {
    "release": "expedition-33@1.5.6",
    "line": "Fixed Martenon’s Lumina effects that do not work if Sciel do",
-   "text": "Martenon’s Lumina effects now work when Sciel doesn’t get two turns in a row."
+   "text": "Martenon’s Lumina effects now work when Sciel doesn’t get two turns in a row.",
+   "condition": "\"if\" is the condition the text names: Sciel without two consecutive turns"
   }
  ]
 }

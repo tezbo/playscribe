@@ -9,6 +9,8 @@ export interface Tip {
   release: string
   /** The official note line it cites: the start of that item's text, at least 20 characters (or all of it when shorter), matching exactly one line. */
   line: string
+  /** Only when the cited line holds a condition (if, when, after, only...) the tip text does not repeat: say in a few words how the tip handles it. */
+  condition?: string
   /** The tip as the player reads it: plain, present tense, no 'we', no promise. */
   text: string
 }
@@ -18,6 +20,12 @@ interface FeedItem { text: string; pcOnly?: boolean }
 interface FeedRelease { id: string; kindBasis?: string; notes?: { title: string; items: FeedItem[] }[] }
 
 const MIN_LINE = 20
+
+// Ezra, 7 Dec: every named thing in a tip (a DLC, quest, character, item) must appear in the cited release's own text, and a tip may not drop
+// a condition from its line. Both are approximations a person still reads: a name is a capitalised word after the first, and a condition is one of these words.
+const CONDITION = /\b(if|unless|only|when|while|after|before|once|until|requires?|must)\b/gi
+const NAME_OK = new Set(['PS5', 'PS4', 'PC', 'DLC', 'I', 'A', 'The'])
+const names = (text: string) => (text.replace(/[“”"‘’()]/g, ' ').split(/\s+/).slice(1).filter((w) => /^[A-Z][\p{L}\p{N}'’-]*/u.test(w) && !NAME_OK.has(w.replace(/[^\p{L}\p{N}]+$/u, ''))).map((w) => w.replace(/[^\p{L}\p{N}'’-]+$/u, '')).filter(Boolean))
 
 const PROMISE = /\b(we|our|soon|will|coming|later|stay tuned)\b/i
 const MAX_TEXT = 160
@@ -39,6 +47,13 @@ export const checkTips = (file: TipFile, releases: FeedRelease[]): string[] => {
     if (hits.length !== 1) problems.push(`${at}: the cited line matches ${hits.length} lines of ${tip.release}; it must match exactly one`)
     else if (hits[0]!.pcOnly) problems.push(`${at}: the cited line is PC-only`)
     const text = (tip.text ?? '').trim()
+    if (hits.length === 1) {
+      const releaseText = [...(release.notes ?? []).flatMap((g) => [g.title, ...g.items.map((i) => i.text)])].join('\n').toLowerCase()
+      for (const name of names(text)) if (!releaseText.includes(name.toLowerCase())) problems.push(`${at}: "${name}" is not in the text of ${tip.release}`)
+      const lineConditions = new Set((hits[0]!.text.match(CONDITION) ?? []).map((w) => w.toLowerCase()))
+      const kept = (text.match(CONDITION) ?? []).some((w) => lineConditions.has(w.toLowerCase()))
+      if (lineConditions.size && !kept && !(tip.condition ?? '').trim()) problems.push(`${at}: the line has a condition (${[...lineConditions].join(', ')}) the tip drops; keep it in the text, or say in the condition field why it does not apply`)
+    }
     if (!text) problems.push(`${at}: empty text`)
     if (text.length > MAX_TEXT) problems.push(`${at}: text is ${text.length} characters, over ${MAX_TEXT}`)
     const word = text.match(PROMISE)

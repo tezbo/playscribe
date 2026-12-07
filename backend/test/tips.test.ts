@@ -6,7 +6,7 @@ const releases = [
   {
     id: 'g@1', kindBasis: 'studio',
     notes: [{ title: 'Changes', items: [
-      { text: 'Added a new side quest, Clampdown, set before the events of the show.' },
+      { text: 'Added a new side quest, Clampdown, set in Night City.' },
       { text: 'Added support for DLSS 4.5 on PC.', pcOnly: true },
       { text: 'Fixed some minor issues.' },
       { text: 'Fixed some minor issues.' },
@@ -45,4 +45,13 @@ test('tips: one tip cites one line, so the same line twice fails; promises and "
   assert.match(run(tip({}), tip({ text: 'Another word for the same line.' })).join('|'), /cited twice/)
   assert.match(run(tip({ text: 'We will add more Clampdown soon.' }))[0] ?? '', /promise/)
   assert.match(run(tip({ text: 'x'.repeat(161) }))[0] ?? '', /over 160/)
+})
+
+test('tips: every named thing must be in the cited release, and a condition may not be dropped (Ezra 7 Dec)', () => {
+  const r = [{ id: 'g@1', kindBasis: 'studio', notes: [{ title: 'Pack', items: [{ text: 'Added the Idus Knight class, which unlocks after you finish Gate Quest.' }] }] }]
+  const base = { release: 'g@1', line: 'Added the Idus Knight class' }
+  assert.deepEqual(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class unlocks after you finish Gate Quest.' }] }, r), [])
+  assert.match(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added in the Tarnished Pack.' }] }, r).join('|'), /"Tarnished" is not in the text/)
+  assert.match(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added.' }] }, r).join('|'), /condition \(after\)/)
+  assert.deepEqual(checkTips({ game: 'g', tips: [{ ...base, text: 'The Idus Knight class is added.', condition: 'the unlock is not shown here' }] }, r), [])
 })
