@@ -230,9 +230,9 @@ enum FoldHost {
         func walk(_ v: UIView, _ depth: Int) {
             let f = v.convert(v.bounds, to: hc.view)
             if let sv = v as? UIScrollView, sv.bounds.width > 100, scrolls.count < 10 {
-                scrolls.append("\(type(of: sv)) f \(f.integral) off \(sv.contentOffset) adj \(sv.adjustedContentInset) size \(sv.contentSize)")
+                scrolls.append("\(Swift.type(of: sv)) f \(f.integral) off \(sv.contentOffset) adj \(sv.adjustedContentInset) size \(sv.contentSize)")
             }
-            if f.minX < -1, f.width > 40, negatives.count < 10 { negatives.append("d\(depth) \(type(of: v)) \(f.integral)") }
+            if f.minX < -1, f.width > 40, negatives.count < 10 { negatives.append("d\(depth) \(Swift.type(of: v)) \(f.integral)") }
             for c in v.subviews { walk(c, depth + 1) }
         }
         walk(hc.view, 0)
