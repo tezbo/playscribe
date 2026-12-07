@@ -141,7 +141,9 @@ extension NoteHit {
     /// The matching text in bold ember (A5).
     static func bolded(_ line: String, query: String) -> AttributedString {
         var a = AttributedString(line)
-        if let r = a.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) {
+        // The notes have curly apostrophes (DisplayText), so a typed straight one is tried in its curly form too.
+        if let r = a.range(of: query, options: [.caseInsensitive, .diacriticInsensitive])
+            ?? a.range(of: DisplayText.curly(query), options: [.caseInsensitive, .diacriticInsensitive]) {
             a[r].font = PlayscribeFont.subheadline.bold()
             a[r].foregroundColor = PlayscribeRole.action
         }

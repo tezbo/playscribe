@@ -74,7 +74,7 @@ struct NoteItem: Codable, Hashable {
     }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        text = try c.decode(String.self, forKey: .text)
+        text = DisplayText.curly(try c.decode(String.self, forKey: .text))
         platforms = try c.decodeIfPresent([Platform].self, forKey: .platforms)
         ps5ProOnly = try c.decodeIfPresent(Bool.self, forKey: .ps5ProOnly) ?? false
         spoiler = try c.decodeIfPresent(Bool.self, forKey: .spoiler)
@@ -117,7 +117,7 @@ struct NoteSection: Codable, Hashable {
     }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        title = try c.decode(String.self, forKey: .title)
+        title = DisplayText.curly(try c.decode(String.self, forKey: .title))
         items = Self.hidingSpoilers(try c.decode([NoteItem].self, forKey: .items))
     }
     private enum CodingKeys: String, CodingKey { case title, items }
@@ -218,7 +218,7 @@ struct Release: Codable, Hashable, Identifiable {
             balance = try c.decodeIfPresent(Int.self, forKey: .balance) ?? 0
             other = try c.decodeIfPresent(Int.self, forKey: .other) ?? 0
             ps5 = try c.decodeIfPresent(Int.self, forKey: .ps5) ?? 0
-            topNew = try c.decodeIfPresent([String].self, forKey: .topNew)
+            topNew = DisplayText.curly(try c.decodeIfPresent([String].self, forKey: .topNew))
         }
     }
     var digest: Digest?
@@ -253,19 +253,20 @@ struct Release: Codable, Hashable, Identifiable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
         gameID = try c.decode(String.self, forKey: .gameID)
-        displayName = try c.decode(String.self, forKey: .displayName)
+        displayName = DisplayText.curly(try c.decode(String.self, forKey: .displayName))
         kind = try c.decode(ReleaseKind.self, forKey: .kind)
         kindBasis = try c.decodeIfPresent(KindBasis.self, forKey: .kindBasis) ?? .inferred
         announcedAt = try c.decode(Date.self, forKey: .announcedAt)
         notes = try c.decodeIfPresent([NoteSection].self, forKey: .notes) ?? []
         sourceIDs = try c.decodeIfPresent([String].self, forKey: .sourceIDs) ?? []
         platforms = try c.decodeIfPresent([PlatformRelease].self, forKey: .platforms) ?? []
-        headline = try c.decodeIfPresent(String.self, forKey: .headline)
-        summary = try c.decodeIfPresent(String.self, forKey: .summary)
-        keyChanges = try c.decodeIfPresent([String].self, forKey: .keyChanges)
+        // Text from data reads like text in code: curly apostrophes (copy-lint-feed-strings).
+        headline = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .headline))
+        summary = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .summary))
+        keyChanges = DisplayText.curly(try c.decodeIfPresent([String].self, forKey: .keyChanges))
         video = try c.decodeIfPresent(ReleaseVideo.self, forKey: .video)
-        videoNote = try c.decodeIfPresent(String.self, forKey: .videoNote)
-        pushLine = try c.decodeIfPresent(String.self, forKey: .pushLine)
+        videoNote = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .videoNote))
+        pushLine = DisplayText.curly(try c.decodeIfPresent(String.self, forKey: .pushLine))
         links = try c.decodeIfPresent(Links.self, forKey: .links)
         simulated = try c.decodeIfPresent(Bool.self, forKey: .simulated)
         arrivesAt = try c.decodeIfPresent(Date.self, forKey: .arrivesAt)
