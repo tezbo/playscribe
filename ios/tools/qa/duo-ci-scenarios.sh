@@ -202,6 +202,18 @@ lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), 
     launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; fold 90 portrait; snap lane "$n-3-tabletop"
     [ "${LANE_SCROLL:-no}" = yes ] && { scroll_end 300,900 300,520 tabletop; snap lane "$n-3b-tabletop-end"; }
   done ;;
+glance) # companion-igdb-base-b: Companion's At a glance in six poses, std and AX5, with all four facts and with Modes only (-qaCompanionFacts all|modes)
+  for v in all modes; do for sz in std AX5; do
+    size=UICTContentSizeCategoryL; [ $sz = AX5 ] && size=$AX5
+    open() { launch -qaRoute companion-tips/dawnwalker -qaCompanionFacts $v -UIPreferredContentSizeCategoryName $size "$@"; }
+    n="$v-$sz"
+    open; snap glance "$n-1-closed-portrait"
+    open -qaOrientation landscape; snap glance "$n-2-closed-landscape"
+    open; fold 90 portrait; snap glance "$n-3-tabletop"
+    open; fold 90 landscape-left; snap glance "$n-4-book"
+    open; fold 180 landscape-left; snap glance "$n-5-open-landscape"
+    open; fold 180 portrait; snap glance "$n-6-open-portrait"
+  done; done ;;
 axchips) # bug-closed-landscape-ax5-no-games + r060-filter-pills-grid-ax5: overlay off, first screen then scrolled (chips in view)
   for ax in AX3:UICTContentSizeCategoryAccessibilityL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute library/playing -qaOrientation landscape -UIPreferredContentSizeCategoryName $c
