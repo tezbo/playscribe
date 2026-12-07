@@ -17,7 +17,7 @@ export type CoverageState = 'covered' | 'allowed' | 'allow expired' | 'no feed f
 
 export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOString().slice(0, 10)) => {
   const cutoff = new Date(Date.parse(today) - 365 * 86400_000).toISOString().slice(0, 10)
-  const index = (read(here('../../ios/Playscribe/Resources/Data/ps5-index.json')).games as { i: number; n: string; d?: string | null }[]).slice(0, top)
+  const index = (read(here('../../ios/Playscribe/Resources/Data/ps5-index.json')).games as { i: number; n: string; d?: string | null; b?: string | null; q?: string }[]).slice(0, top)
   const allow = new Map((read(here('./ps5-coverage-allow.json')) as { igdbId: number; reason: string; checked: string }[]).map((a) => [a.igdbId, a]))
   const recheckBy = new Date(Date.parse(today) - 90 * 86400_000).toISOString().slice(0, 10)
   const feed = read(`${dir}/v1/index.json`).games as { id: string; igdbId: number; name: string }[]
@@ -26,6 +26,8 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
   const rows: { rank: number; name: string; igdbId: number; state: CoverageState }[] = []
   index.forEach((g, n) => {
     if (g.d && g.d > today) return
+    // A game IGDB has no PS5 date for (precision TBD, no day: Euro Truck Simulator 2, Phantom Blade: Executioners, Rideshare "Stimulator") is not out on PS5, so it is not a gap (data-top300-index-fixes, 7 Dec 2026).
+    if (!g.d && !g.b && g.q === 'tbd') return
     const f = byIgdb.get(g.i) ?? byName.get(key(g.n))
     let state: CoverageState
     if (!f) state = 'no feed file'
