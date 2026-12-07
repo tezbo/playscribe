@@ -236,7 +236,21 @@ enum FoldHost {
             for c in v.subviews { walk(c, depth + 1) }
         }
         walk(hc.view, 0)
-        print("harness error: [info, diag2] \(pose.id) scrolls \(scrolls) negatives \(negatives) hcFrame \(hc.view.frame) hcSafe \(hc.view.safeAreaInsets) sizeClass \(hc.traitCollection.horizontalSizeClass.rawValue)")
+        // Try 3 of the diagnostic: the ancestors of the first scroll view that starts left of the pose, from it up to the hosting view.
+        var chain: [String] = []
+        var first: UIScrollView?
+        func find(_ v: UIView) {
+            if first == nil, let sv = v as? UIScrollView, sv.bounds.width > 600 || pose.container.width < 700, v.convert(v.bounds, to: hc.view).minX < -1 { first = sv }
+            for c in v.subviews where first == nil { find(c) }
+        }
+        find(hc.view)
+        var up: UIView? = first
+        while let v = up, chain.count < 14 {
+            let f = v.convert(v.bounds, to: hc.view)
+            chain.append("\(Swift.type(of: v)) \(f.integral) safe \(v.safeAreaInsets) margins \(v.layoutMargins) ctl \(Swift.type(of: v.next as Any))")
+            up = v === hc.view ? nil : v.superview
+        }
+        print("harness error: [info, diag2] \(pose.id) scrolls \(scrolls) negatives \(negatives) chain \(chain) hcFrame \(hc.view.frame) hcSafe \(hc.view.safeAreaInsets) sizeClass \(hc.traitCollection.horizontalSizeClass.rawValue)")
         return r
     }
 
