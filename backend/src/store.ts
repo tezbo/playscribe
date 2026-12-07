@@ -456,6 +456,14 @@ export const repairOwnLiveAt = (db: DB, releaseId: string, sourceId: string, pub
   db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), releaseId)
 }
 
+/** Backfill repair: a PS5 download size this PC source gave the row without naming PS5 (a PC size) is removed; other sources' sizes stay. */
+export const clearOwnPs5Size = (db: DB, releaseId: string, sourceId: string) => {
+  const row = getPlatformRow(db, releaseId, 'ps5')
+  if (json<Field<number> | null>(row?.size_bytes, null)?.sourceId !== sourceId) return
+  db.prepare("UPDATE platform_releases SET size_bytes = 'null', updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(now(), releaseId)
+  db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), releaseId)
+}
+
 /** Backfill repair: a PS5 row that a test build or a PC-only post made is removed. */
 export const dropOwnPs5Row = (db: DB, releaseId: string, sourceId: string, publishedAt: string) => {
   if (!ownPs5Row(db, releaseId, sourceId, publishedAt)) return

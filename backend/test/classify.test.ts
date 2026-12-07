@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { classify, consoleVersionOf, nameRelease, ps5LiveStated, ps5NamedAsCovered, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
+import { classify, consoleVersionOf, nameRelease, ps5SizeOf, ps5LiveStated, ps5NamedAsCovered, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
 import type { NoteSection } from '../src/types.ts'
 import { cleanText, extractNotes, isPromoLine, isPromoTitle, isSocialLine, platformsFor, ps5PageOf, tagNotes, withoutSocialCalls } from '../src/ingest/notes.ts'
 
@@ -478,4 +478,12 @@ test('ps5NamedAsCovered: only a note line that says PS5 is covered, with no late
   assert.ok(!ps5NamedAsCovered('We are aware of an issue on PS5 and are working on a fix.'))
   assert.ok(!ps5NamedAsCovered('Fixed a crash on PC when using a PS5 DualSense controller.'))
   assert.ok(!ps5NamedAsCovered('Blue Prince 1.7.3 is live on Steam. Xbox, PlayStation and Nintendo Switch 2 players soon.'))
+})
+
+test('ps5SizeOf for a PC post: a size not written next to PS5 is the PC download, never PS5', () => {
+  assert.equal(ps5SizeOf('Download size: 6GB. Fixed a crash on PS5.', true), null)
+  assert.equal(ps5SizeOf('Download size: 6GB. Fixed a crash on PS5.'), 6e9)
+  assert.equal(ps5SizeOf('PS5: 2.5 GB. PC: 6GB.', true), 2.5e9)
+  assert.equal(ps5SizeOf('PlayStation®5: 2.28 GB', true), 2.28e9)
+  assert.equal(ps5SizeOf('Fixed on PS5 (update is 6GB)', true), null)
 })
