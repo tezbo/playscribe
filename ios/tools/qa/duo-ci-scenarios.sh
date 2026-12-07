@@ -299,10 +299,12 @@ plusend) # bug-psplus-card-missing-cover-empty-grid + r060-psplus-compact-ax3: t
   to_plus() { # fromX,fromY toX,toY label
     local i k
     for i in $(seq 1 25); do
-      sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Monster Train 2' && { for k in 1 2; do sim-use swipe --from "$1" --to "$2" --duration 0.3 --device "$UDID" >/dev/null 2>&1; sleep 1; done; break; }
+      # Stop on the card's heading, not a month's titles: a title list went stale when the lineup changed (3909126: every pose
+      # hit 25 swipes and the run timed out twice, though the card was there).
+      sim-use ui --device "$UDID" 2>/dev/null | grep -q 'PS Plus, this month' && { for k in 1 2; do sim-use swipe --from "$1" --to "$2" --duration 0.3 --device "$UDID" >/dev/null 2>&1; sleep 1; done; break; }
       sim-use swipe --from "$1" --to "$2" --duration 0.3 --device "$UDID" >/dev/null 2>&1; sleep 1
     done; echo "to plus ($3): $i swipes; $(sim-use ui --device "$UDID" 2>/dev/null | head -1)"; }
-  plus() { snap plusend "$1"; echo "plus titles $1: $(grep -E 'Tomb Raider|Dead Island|Monster Train' "$OUT/$SHA-plusend-$1-$( [ "$(did)" = 3 ] && echo inner || echo outer)-ui.txt" | sed -E 's/^ *@[0-9]+ +//' | cut -c1-70 | tr '\n' ';')"; }
+  plus() { snap plusend "$1"; echo "plus titles $1: $(f="$OUT/$SHA-plusend-$1-$( [ "$(did)" = 3 ] && echo inner || echo outer)-ui.txt"; awk '/PS Plus, this month/{p=1;next} p&&/^ *@[0-9]+ +(Button|StaticText) /&&!/#/' "$f" | grep -vE '"(Add game|View|Not now|Turn on alerts)"|"[0-9]+:[0-9]+ [AP]M"' | head -6 | sed -E 's/^ *@[0-9]+ +//' | cut -c1-70 | tr '\n' ';')"; }
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $c; pose 0 portrait
     to_plus 300,600 300,150 closed-portrait; plus $n-1-closed-portrait
