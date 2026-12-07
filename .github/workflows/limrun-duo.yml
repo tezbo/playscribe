@@ -8,6 +8,8 @@ on:
     inputs:
       steps: { description: 'angle[:orientation] list', default: '0 180 90:landscape-left' }
       record: { description: 'Record video (1 = yes)', default: '' }
+      push: { description: 'Simulated alerts: .apns paths under ios/tools/qa/, space-separated (jun-alert-test-push)', default: '' }
+      push_game: { description: 'IGDB id to add before the alerts, e.g. 114795 Apex Legends', default: '' }
 
 jobs:
   duo:
@@ -31,6 +33,8 @@ jobs:
         env:
           RECORD: ${{ inputs.record }}
           STEPS: ${{ inputs.steps }}
+          PUSH: ${{ inputs.push }}
+          PUSH_GAME: ${{ inputs.push_game }}
         run: ios/tools/qa/limrun-duo.sh out library/playing "$STEPS"
       - uses: actions/upload-artifact@v4
         if: always() && steps.gate.outputs.run == 'yes'

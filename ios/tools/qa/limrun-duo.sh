@@ -7,7 +7,7 @@
 #   e.g. ios/tools/qa/limrun-duo.sh /tmp/shots gamepage/dawnwalker "0 180 90:landscape-left" -qaAppearance dark
 #
 # Per step it saves NN-<angle>-<orientation>-<display>.png (full resolution) and the active displays.
-# Record motion with RECORD=1 (one mp4 for the whole run).
+# Record motion with RECORD=1 (one mp4 for the whole run). Simulated alerts with PUSH and PUSH_GAME (see the end).
 set -euo pipefail
 OUT=${1:?outdir}; ROUTE=${2:?route}; STEPS=${3:?steps}; shift 3 || true
 : "${LIM_API_KEY:?set LIM_API_KEY}"
@@ -34,4 +34,32 @@ for s in $STEPS; do
   act=$($LIM fold --json --id "$ID" | python3 -c 'import json,sys;d=json.load(sys.stdin);print([x["id"] for x in d["displays"] if x["active"]][0])')
   $LIM screenshot "$OUT/$(printf %02d $n)-$ang-$ori-$act.png" --display "$act" --format png --size full --id "$ID" | tail -1
 done
+# PUSH="persona/apex-out.apns ..." (paths under ios/tools/qa/): simulated alerts, the way Jun's persona sessions use them
+# (jun-alert-test-push, /mnt/project-files/jun/alert-test-push.md). The app asks for alert permission under -qaRoute
+# ask-notifications and Allow is tapped; PUSH_GAME (an IGDB id) is then added through the real search path. Each payload is
+# pushed twice: with the app in front (no banner, N-7: the in-app pill), then with the app closed (a banner, tapped: the update
+# opens, and the app's qa-last-response.txt says what the tap delivered).
+if [ -n "${PUSH:-}" ]; then
+  B=co.codeconnectors.playscribe; QA=tools/qa
+  shot() { $LIM screenshot "$OUT/$1.png" --display outer --format png --size full --id "$ID" | tail -1
+           $LIM element-tree --visible-only --json --id "$ID" > "$OUT/$1-tree.json" 2>/dev/null || true; }
+  push() { $LIM simctl --id "$ID" -- push booted $B - < "$QA/$1" | tail -1 || echo "push $1: simctl push failed"; }
+  launch() { $LIM terminate-app $B --id "$ID" >/dev/null 2>&1 || true; sleep 1; $LIM simctl --id "$ID" -- launch booted $B "$@" | tail -1; }
+  $LIM fold 0 --orientation portrait --id "$ID" | tail -1; sleep 3
+  launch -qaRoute ask-notifications; sleep 5; shot push-00-ask
+  $LIM tap-element --ax-label Allow --id "$ID" | tail -1 || echo "push: no Allow button"; sleep 2
+  [ -n "${PUSH_GAME:-}" ] && { launch -qaRoute "add-via-search/$PUSH_GAME/library"; sleep 12; shot push-01-library; }
+  n=0
+  for p in $PUSH; do
+    n=$((n+1)); name=$(basename "$p" .apns)
+    title=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["aps"]["alert"]["title"])' "$QA/$p")
+    launch; sleep 5; push "$p"; sleep 1; shot "push-$n-$name-1-foreground"
+    $LIM terminate-app $B --id "$ID" >/dev/null 2>&1 || true; sleep 3
+    push "$p"; sleep 1; shot "push-$n-$name-2-banner"
+    $LIM tap-element --ax-label-contains "$title" --id "$ID" | tail -1 || $LIM tap 233 60 --id "$ID" | tail -1
+    sleep 8; shot "push-$n-$name-3-opened"
+    if $LIM pull-file Documents/qa-last-response.txt "$OUT/push-$n-$name-response.txt" --bundle-id $B --container-type data --id "$ID" >/dev/null 2>&1
+    then echo "push $name: the tap delivered $(cat "$OUT/push-$n-$name-response.txt")"; else echo "push $name: no qa-last-response.txt"; fi
+  done
+fi
 [ -n "${RECORD:-}" ] && $LIM record stop --output "$OUT/run.mp4" --id "$ID" || true
