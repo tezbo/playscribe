@@ -456,11 +456,16 @@ export const repairOwnLiveAt = (db: DB, releaseId: string, sourceId: string, pub
   db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), releaseId)
 }
 
-/** Backfill repair: a PS5 download size this PC source gave the row without naming PS5 (a PC size) is removed; other sources' sizes stay. */
-export const clearOwnPs5Size = (db: DB, releaseId: string, sourceId: string) => {
+/**
+ * Backfill repair: a PS5 download size this PC source stored that is not the PS5 size its post gives. The stored value must be one of the sizes
+ * the post carries (postSizes), so a size from another post of the release, or from another source, is never touched. next is the post's own
+ * PS5 size, or null when it names none (then the stored size was another platform's, or the PC download, and goes).
+ */
+export const repairOwnPs5Size = (db: DB, releaseId: string, sourceId: string, next: Field<number> | null, postSizes: number[]) => {
   const row = getPlatformRow(db, releaseId, 'ps5')
-  if (json<Field<number> | null>(row?.size_bytes, null)?.sourceId !== sourceId) return
-  db.prepare("UPDATE platform_releases SET size_bytes = 'null', updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(now(), releaseId)
+  const old = json<Field<number> | null>(row?.size_bytes, null)
+  if (!old || old.sourceId !== sourceId || !postSizes.includes(old.value) || old.value === next?.value) return
+  db.prepare("UPDATE platform_releases SET size_bytes = ?, updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(JSON.stringify(next), now(), releaseId)
   db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), releaseId)
 }
 

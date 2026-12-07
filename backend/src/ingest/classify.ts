@@ -93,6 +93,9 @@ export const consoleVersionOf = (text: string, opts: { ps5Only?: boolean } = {})
   return `${major.padStart(2, '0')}.${minor}.${patch}`
 }
 
+/** Every download size a text carries, in bytes. */
+export const allSizesOf = (text: string) => [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(GB|MB|GiB|MiB)\b/gi)].map((m) => Math.round(Number(m[1]!.replace(',', '.')) * (m[2]!.toUpperCase().startsWith('G') ? 1e9 : 1e6)))
+
 /** A download size near the word size/download/GB, in bytes. */
 export const sizeBytesOf = (text: string) => {
   const m = text.match(/(\d+(?:[.,]\d+)?)\s*(GB|MB|GiB|MiB)\b/i)
