@@ -127,6 +127,9 @@ struct ModelTests {
         #expect(FeedLine.isNotAChange("In terms of other improvements and bug fixes, this update includes:"))
         #expect(!FeedLine.isNotAChange("Power to Thrusters trait lasts for 15s (previously 10s)"))
         #expect(!FeedLine.isNotAChange("Added New Ranked Mode"))
+        // Quinn 7 Dec 2026: a hedged warning hides nothing; a definite one does.
+        #expect(!NoteItem.isSpoilerWarning("SPOILER WARNING - Please keep in mind that some of the descriptions below may contain spoilers. Proceed at your own risk!"))
+        #expect(NoteItem.isSpoilerWarning("Be advised, the following notes contain spoilers."))
     }
 
     @Test("Notification content follows N-4")

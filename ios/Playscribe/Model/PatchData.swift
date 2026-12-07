@@ -85,7 +85,9 @@ struct NoteItem: Codable, Hashable {
     /// "Be advised, the following notes contain spoilers..."
     static func isSpoilerWarning(_ text: String) -> Bool {
         let t = Self.plain(text)
-        return t.count < 200 && t.contains("spoiler") && (t.hasPrefix("be advised") || t.hasPrefix("spoiler warning") || t.hasPrefix("warning") || t.hasPrefix("note:") || t.hasPrefix("heads up") || t.hasPrefix("the following"))
+        // A hedged warning ("some of the descriptions below may contain spoilers") hides nothing: only a definite one does (Quinn, 7 Dec 2026).
+        let hedged = [" some ", " may ", " might ", " could ", " certain ", " a few ", " possibly ", " potentially "].contains { " \(t) ".contains($0) }
+        return t.count < 200 && !hedged && t.contains("spoiler") && (t.hasPrefix("be advised") || t.hasPrefix("spoiler warning") || t.hasPrefix("warning") || t.hasPrefix("note:") || t.hasPrefix("heads up") || t.hasPrefix("the following"))
     }
     /// A developer's greeting, such as "Hello!".
     static func isGreeting(_ text: String) -> Bool {

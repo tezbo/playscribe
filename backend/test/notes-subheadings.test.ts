@@ -80,3 +80,10 @@ test('a re-read that only adds spoiler flags replaces the stored notes; one that
   assert.equal(onlyAddsSpoilerFlags(old, [{ title: 'Fixes', items: [item('Fixed the boss Typhon!', true), item('Fixed a crash.')] }]), false)
   assert.equal(onlyAddsSpoilerFlags(old, old), false)
 })
+
+test('a hedged spoiler warning flags nothing; a definite one flags the lines after it (AC Shadows 1.0.2)', () => {
+  const hedged = extractNotes('[h2]LIST OF BUG FIXES[/h2]\nSPOILER WARNING - Please keep in mind that some of the descriptions below may contain spoilers. Proceed at your own risk!\n- Fixed a crash in the opening mission.\n- Fixed a stuck door in the castle.')
+  assert.equal(hedged.flatMap((s) => s.items).filter((i) => i.spoiler).length, 0)
+  const definite = extractNotes('[h2]Fixes[/h2]\nBe advised, the following notes contain spoilers.\n- Fixed a crash in the opening mission.')
+  assert.equal(definite.flatMap((s) => s.items).filter((i) => i.spoiler).length, 1)
+})

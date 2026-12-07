@@ -192,6 +192,10 @@ const SPOILER_WARNING = /^(?:be advised|spoiler warning|warning|note:|heads up|t
 /** A plain line that only introduces the lists after it. Ends with a colon, or says the update "includes" what follows. */
 export const LEAD_IN = /^(?:(?:in terms of|as for|regarding|for) (?:the )?other\b[^.!?]{0,80}|(?:this|the|today[’']s) (?:update|patch|hotfix|release) (?:also )?(?:includes?|contains?|brings?)(?: the following)?(?: changes| fixes| improvements)?|the following(?: changes| fixes| improvements| issues)?(?: (?:have|has) been (?:made|fixed|addressed))?|(?:other|additional|further) (?:changes|fixes|improvements)(?: include)?|and as follows[^.!?]{0,40}|changes include|fixes include)[^.!?]{0,60}:\s*$/i
 
+/** Hedged warnings ("some of the descriptions below may contain spoilers", AC Shadows 1.0.2) flag nothing: only a definite warning does (Quinn, 7 Dec 2026). */
+const HEDGED = /\b(?:some|may|might|could|certain|a few|possibly|potentially|occasionally)\b/i
+export const isSpoilerWarning = (text: string) => SPOILER_WARNING.test(text) && !HEDGED.test(text)
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -255,7 +259,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
     // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
-    if (SPOILER_WARNING.test(text)) afterWarning = true
+    if (isSpoilerWarning(text)) afterWarning = true
     else if (inSpoilerSpan || afterWarning || inlineSpoiler) item.spoiler = true
     current!.items.push(item)
     if (!bullet && !sawHeading) intro.push(item)
