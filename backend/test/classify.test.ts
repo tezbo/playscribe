@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { classify, consoleVersionOf, nameRelease, ps5LiveStated, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
+import { classify, consoleVersionOf, nameRelease, ps5LiveStated, ps5NamedAsCovered, ps5StatusOf, sizeBytesOf, studioKindOf } from '../src/ingest/classify.ts'
 import type { NoteSection } from '../src/types.ts'
 import { cleanText, extractNotes, isPromoLine, isPromoTitle, isSocialLine, platformsFor, ps5PageOf, tagNotes, withoutSocialCalls } from '../src/ingest/notes.ts'
 
@@ -464,4 +464,18 @@ test('a line keeps every sentence that is not a pointer, and a change that names
   // Trailmakers: a Markdown-escaped bracket before the address.
   assert.equal(shown('Added various quaternion operations such as normalize, addition, subtraction, multiply with scalar \\(https://discord.com/channels/296562030624899072/1441204155137130648/1441204155137130648)'), 'Added various quaternion operations such as normalize, addition, subtraction, multiply with scalar')
   assert.equal(shown('Enabled dynamic weather in multiplayer server configuration, see updates in https://www.assettocorsa.net/forum/server-configuration.54830/'), 'Enabled dynamic weather in multiplayer server configuration.')
+})
+
+test('ps5NamedAsCovered: only a note line that says PS5 is covered, with no later date anywhere', () => {
+  assert.ok(ps5NamedAsCovered('Fixed a crash on PS5 when opening the map.'))
+  assert.ok(ps5NamedAsCovered('PlayStation®5: The TV output no longer switches from 120 Hz to 60 Hz in the home menu.'))
+  assert.ok(ps5NamedAsCovered('Fixed audio drops by increasing audio streaming memory on PC, PlayStation 5, and Xbox Series X|S.'))
+  assert.ok(!ps5NamedAsCovered('Starting today It Takes Two supports cross-play between PC, Xbox Series X|S, PlayStation 5 and Nintendo Switch 2.'))
+  assert.ok(!ps5NamedAsCovered('Cross-play between PC, PS5 and Xbox'))
+  assert.ok(!ps5NamedAsCovered('Fixed a crash on PC.\nFixed a freeze on PS5 when joining co-op.\nThe PS5 version is coming soon after certification.'))
+  assert.ok(!ps5NamedAsCovered('Fixed a crash on PC and Xbox.\nFixed a PS5 crash that ships later today.'))
+  assert.ok(!ps5NamedAsCovered('Fixed a crash on PC and Xbox Series X.\nFixed a freeze on PS5.\nStatus: PC and Xbox only for now, console versions to follow shortly.'))
+  assert.ok(!ps5NamedAsCovered('We are aware of an issue on PS5 and are working on a fix.'))
+  assert.ok(!ps5NamedAsCovered('Fixed a crash on PC when using a PS5 DualSense controller.'))
+  assert.ok(!ps5NamedAsCovered('Blue Prince 1.7.3 is live on Steam. Xbox, PlayStation and Nintendo Switch 2 players soon.'))
 })
