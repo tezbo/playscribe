@@ -11,6 +11,7 @@ import { similarOf, type SimilarGame } from '../src/similar.ts'
 import { isUrl } from '../src/contract.ts'
 import { mergeInfoLinks, type InfoLinks } from '../src/infoLinks.ts'
 import { registry, steamAppIdOf } from '../src/registry.ts'
+import { basicsOf, type IgdbBasics } from '../src/igdbBasics.ts'
 
 const { TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET } = process.env
 const outDir = process.argv[2]
@@ -33,6 +34,11 @@ export interface GameInfo {
   links?: InfoLinks
   /** IGDB similar_games, at most 8, for the "Similar games" row. */
   similar?: SimilarGame[]
+  /** IGDB game modes, themes, franchise names and time to beat (hours), as IGDB has them. Absent where IGDB has nothing. */
+  modes?: IgdbBasics['modes']
+  themes?: IgdbBasics['themes']
+  franchises?: IgdbBasics['franchises']
+  timeToBeat?: IgdbBasics['timeToBeat']
 }
 
 // Patch notes page: the registry's official PS5 news page (a web page, not a feed), else the game's Steam news.
@@ -69,9 +75,20 @@ let n = 0
 for (let offset = 0; ; offset += 500) {
   const page = await igdb.query<any>(
     'games',
-    'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id;' +
+    'fields summary,storyline,genres.name,first_release_date,videos.video_id,videos.name,websites.url,websites.type,similar_games.name,similar_games.cover.image_id,game_modes.name,themes.name,franchises.name,collections.name;' +
       `where platforms = (${ps5.id}) & game_type = (${typeIds.join(',')}) & version_parent = null; sort id asc; limit 500; offset ${offset};`,
   )
+  // Time to beat is its own IGDB endpoint, keyed by game id.
+  const ttb = new Map<number, any>()
+  for (let i = 0; i < page.length; i += 500) {
+    const ids = page.slice(i, i + 500).map((g: any) => g.id)
+    // An IGDB error here costs only the time to beat for these games; it never stops the weekly run.
+    try {
+      for (const row of await igdb.query<any>('game_time_to_beats', `fields game_id,hastily,normally,completely; where game_id = (${ids.join(',')}); limit 500;`)) ttb.set(row.game_id, row)
+    } catch (e) {
+      console.error(`game-info: time to beat skipped for page at offset ${offset}: ${(e as Error).message}`)
+    }
+  }
   for (const g of page) {
     const videos = (g.videos ?? [])
       .filter((v: any) => v.video_id)
@@ -87,6 +104,7 @@ for (let offset = 0; ; offset += 500) {
       videos: videos.length ? videos : undefined,
       links: linksOf(g),
       similar: similarOf(g.similar_games, g.id),
+      ...basicsOf(g, ttb.get(g.id)),
     }
     shards[g.id % SHARDS]![g.id] = JSON.parse(JSON.stringify(info))
     n++
