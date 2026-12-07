@@ -71,3 +71,12 @@ test('an inline [spoiler] span flags its whole line and never splits it', () => 
   assert.deepEqual(items.map((i) => i.spoiler === true), [true, true, false])
   assert.equal(items[1]!.text, 'Added a new weapon aspect, Aspect of Zagreus, to the arsenal.')
 })
+
+test('a re-read that only adds spoiler flags replaces the stored notes; one that changes a word does not', async () => {
+  const { onlyAddsSpoilerFlags } = await import('../src/store.ts')
+  const item = (text: string, spoiler?: boolean) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const, ...(spoiler ? { spoiler } : {}) })
+  const old = [{ title: 'Fixes', items: [item('Fixed the boss Typhon.'), item('Fixed a crash.')] }]
+  assert.equal(onlyAddsSpoilerFlags(old, [{ title: 'Fixes', items: [item('Fixed the boss Typhon.', true), item('Fixed a crash.')] }]), true)
+  assert.equal(onlyAddsSpoilerFlags(old, [{ title: 'Fixes', items: [item('Fixed the boss Typhon!', true), item('Fixed a crash.')] }]), false)
+  assert.equal(onlyAddsSpoilerFlags(old, old), false)
+})
