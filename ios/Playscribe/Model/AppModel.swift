@@ -1369,7 +1369,7 @@ final class AppModel {
             if let r = libraryRows.first(where: { $0.unread == 0 && $0.latest != nil && $0.status != .wishlist }) { setStatus(r.id, .wishlist) }
             nav.tab = .library; nav.gameID = nil
         // QA (INTERNAL): "no-notes/<game>": only that game in the Library with its update history hidden from the deck, so the
-        // hero is the no-release card ("No patch notes yet", or the untracked line). The game needs a past release date.
+        // hero is the no-release card ("No PS5 updates found yet", or the untracked line). The game needs a past release date.
         // QA (INTERNAL, PP-1 guard): "parity/<game>/<tracked|untracked>[/nonotes][/nofeed]" sets the library on purpose, then opens the
         // game's page. tracked = the game is in the collection; untracked = browsed, not in it. nonotes hides the update history;
         // nofeed shows the "we don't track this game's updates yet" line.
