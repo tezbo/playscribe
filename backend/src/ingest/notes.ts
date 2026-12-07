@@ -34,6 +34,9 @@ export const toLines = (body: string) =>
   )
     .replace(/\uE000/g, '[')
     .replace(/\uE001/g, ']')
+    // A diamond marker ("🔸 Fixed …") starts a list item even mid-line: several such items run together on one line are split
+    // apart, so each is its own note item (Stellar Blade 1.2.0, Knock on the Coffin Lid; Ezra's tips read, 7 Dec 2026).
+    .replace(/[ \t]+(?=[🔸🔹🔶🔷]\uFE0F?[ \t]*\S)/gu, '\n')
     .split('\n')
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter(Boolean)
@@ -168,6 +171,8 @@ export const isPromoTitle = (title: string) => {
 export const isPromoLine = (text: string) => /^\s*https?:\/\/\S+\s*$/i.test(text) || (PROMO_LINE.test(text) && !CHANGE_WORD.test(text) && !GAME_ECONOMY.test(text))
 
 const HAS_WORD = /[\p{L}\p{N}]/u
+// A line led by a diamond marker is a list item, never a plain line that describes the item above it (the run-on Stellar Blade 1.2.0 items).
+const DIAMOND_BULLET = /^[🔸🔹🔶🔷]/u
 
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
@@ -203,7 +208,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
       open(heading.replace(/:$/, ''))
       continue
     }
-    const bullet = line.startsWith('- ') || line === '-'
+    const bullet = line.startsWith('- ') || line === '-' || DIAMOND_BULLET.test(line)
     const text = line.replace(/^-( |$)/, '').replace(/^## /, '').trim()
     if (!text) continue
     // A plain line right after an item inside a list describes that item.
