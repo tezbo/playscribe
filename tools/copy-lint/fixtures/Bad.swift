@@ -9,3 +9,7 @@ Text("Couldn’t check for new PS5 updates.") // fine
 Text("Latest update 22 Oct 2026 is PC only") // fine
 Text("Couldn't ever") // copy-lint: ok
 let u = "https://example.com/it's a page"
+Text("Videos start as soon as they open.")
+Text("Checked 5 Dec, 12:23")
+Text("No updates yet.")
+Text("Checked 27 min ago")
