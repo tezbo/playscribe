@@ -64,9 +64,10 @@ struct GameOpensOnNewestTests {
         let m = seeded(url())
         let other = "other-game"
         m.openGame(game)
+        let rid = m.releases(game).first?.id ?? "\(game)@none"
         let kept = [
             "column-\(game)-updates", "list-\(game)", "page-\(game)-updates", "page-\(game)-updates#y",
-            AppModel.bookKey(game, .updates), "detail-\(game)@1.0", "detail-restore-\(game)@1.0",
+            AppModel.bookKey(game, .updates), "detail-\(rid)", "detail-restore-\(rid)",
         ]
         let elsewhere = ["library", "column-\(other)-updates", "list-\(other)"]
         for k in kept + elsewhere { m.nav.anchors[k] = "120" }
