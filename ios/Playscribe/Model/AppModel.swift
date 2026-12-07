@@ -535,6 +535,9 @@ final class AppModel {
     var gameIssues: [String: [KnownIssue]] = [:]
     /// Companion tips per game from games/<id>.json, as the feed sent them; CompanionTip.entries filters them for showing.
     var gameTips: [String: [CompanionTip]] = [:]
+    /// QA (INTERNAL, `companion-tips/<game>`): the route's tips, kept apart from `gameTips` so a feed refresh that lands after
+    /// the route (it rewrites `gameTips` from games/<id>.json) can't drop them before the stills.
+    var qaGameTips: [String: [CompanionTip]] = [:]
 
     private func rebuildMerged() {
         let curated = Dictionary(fixtures.releases.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
@@ -861,7 +864,8 @@ final class AppModel {
     /// The feed's tips for the game, as Companion entries. Checked against the game's own history (reported rows included, which
     /// `releases()` hides) and the simulated updates a QA route adds.
     func feedTipEntries(_ gameID: String) -> [BookEntry] {
-        guard let tips = gameTips[gameID], !tips.isEmpty else { return [] }
+        let tips = (gameTips[gameID] ?? []) + (qaGameTips[gameID] ?? [])
+        guard !tips.isEmpty else { return [] }
         let history = (gameReleases[gameID] ?? []) + data.simulated.filter { $0.gameID == gameID }
         return CompanionTip.entries(gameID: gameID, tips: tips, releases: history)
     }
@@ -1778,7 +1782,7 @@ final class AppModel {
             let shown = update("qa-tips-\(gameID)", .official), held = update("qa-tips-held-\(gameID)", .assumed)
             data.simulated.removeAll { $0.id == shown.id || $0.id == held.id }
             data.simulated.insert(contentsOf: [shown, held], at: 0)
-            gameTips[gameID] = [
+            qaGameTips[gameID] = [
                 CompanionTip(release: shown.id, text: "Photo mode is in the pause menu."),
                 CompanionTip(release: shown.id, text: "Fast travel from any campfire now keeps your horse, your companions and the current weather, so a long ride never resets the night or the storm that you chose."),
                 CompanionTip(release: shown.id, text: "Autosaves happen every ten minutes."),

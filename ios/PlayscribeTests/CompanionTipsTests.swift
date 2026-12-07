@@ -116,4 +116,13 @@ struct CompanionTipsTests {
         let tip = m.feedTipEntries(game)[0]
         #expect(m.bookEntry(id: tip.id) == tip)
     }
+
+    @Test("The companion-tips route's tips survive a feed refresh that rewrites the game's tips")
+    func qaTipsSurviveRefresh() {
+        let m = model()
+        seed(m, "dawnwalker")
+        m.qaGameTips["dawnwalker"] = m.gameTips["dawnwalker"]
+        m.gameTips["dawnwalker"] = []   // what refreshHistories writes for a game whose feed file has no tips
+        #expect(m.feedTipEntries("dawnwalker").map(\.title) == ["Photo mode is in the pause menu."])
+    }
 }
