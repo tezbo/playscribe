@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -76,6 +76,38 @@ rail() {
   sim-use swipe --from 330,$cy --to 40,$cy --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2
   snap rails "$1-scrolled"
 }
+# Notification helpers (bug-079 notify, jun-alert-test-push personapush).
+# The app writes what the tap delivered to Documents/qa-last-response.txt (INTERNAL). That file, not sim-use's tree, says
+# whether the tap reached the app: after a relaunch the tree can still show the home screen (run 46149163927), and a retry
+# then tapped inside the app.
+qresp() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && cat "$c/Documents/qa-last-response.txt" 2>/dev/null; }
+qclear() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && rm -f "$c/Documents/qa-last-response.txt"; }
+banner() {
+  # Three pushes at most: in each of the last two runs one push of 24 never got a tap through (a different case each time).
+  local try n t; qclear; for try in 1 2 3; do
+    # sim-use tracks the app it last drove; once that process is gone its tree warns "has not relaunched since it
+    # disappeared" and the banner never showed in it, so taps fell back to a blind position (run 46160156530). Re-baseline
+    # it so the tree is SpringBoard's (or Settings'), banner included.
+    sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
+    xcrun simctl push "$UDID" $B "$(dirname "$0")/$1.apns" >/dev/null
+    # Tap the banner by its element (#NotificationShortLookView, run 46135595243) once it shows; tap again while it is
+    # still showing, up to 3 taps (a tap mid-slide was ignored, run 46154680084), never once it is gone, as the next tap
+    # would land inside the app. If it never shows, one tap at the top centre.
+    if sim-use tap "#NotificationShortLookView" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; then echo "banner $1 tapped"
+      for t in 1 2 3; do
+        for n in 1 2 3; do sleep 1; [ -n "$(qresp)" ] && break 3; done
+        sim-use ui --device "$UDID" 2>/dev/null | grep -q '#NotificationShortLookView' || break
+        echo "notify $1: banner still showing after tap $t"
+        sim-use tap "#NotificationShortLookView" --device "$UDID" >/dev/null 2>&1
+      done
+    else echo "banner $1 not seen"; sim-use tap -x "${BX:-233}" -y 60 --device "$UDID" >/dev/null 2>&1; fi
+    # Wait up to 12 s for the app to report the response (a cold launch is slow).
+    for n in 1 2 3 4 5 6; do sleep 2; [ -n "$(qresp)" ] && break 2; done
+    echo "notify $1: after try $try: $(sim-use ui --device "$UDID" 2>/dev/null | head -1)"
+    echo "notify $1: banner missed on try $try"
+  done
+  # Give the screen time to settle and sim-use time to see the app before the still.
+  for n in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | head -2 | grep -q 'App: Playscribe' && break; sleep 1; done; sleep 3; }
 for s in $SCEN; do echo "##### $s"; case $s in
 continuity) # row 8: open game scrolled mid-update, fold 0, 90, 180, 120, 0
   launch -qaRoute gamepage/dawnwalker -qaOverlay YES
@@ -389,37 +421,7 @@ notify) # bug-079: every notification type opens its own screen, cold (app not r
   # The banner shows for a few seconds and the tap sometimes came after it went (run 46120429490: Settings still in front). When
   # Playscribe is not in front 5 s after the tap, the banner was missed, not mis-routed: the same payload is pushed and tapped once more.
   # What the tap opened is still checked below either way.
-  # The app writes what the tap delivered to Documents/qa-last-response.txt (INTERNAL). That file, not sim-use's tree, says
-  # whether the tap reached the app: after a relaunch the tree can still show the home screen (run 46149163927), and a retry
-  # then tapped inside the app.
-  qresp() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && cat "$c/Documents/qa-last-response.txt" 2>/dev/null; }
-  qclear() { local c; c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null) && rm -f "$c/Documents/qa-last-response.txt"; }
-  banner() {
-    # Three pushes at most: in each of the last two runs one push of 24 never got a tap through (a different case each time).
-    local try n t; qclear; for try in 1 2 3; do
-      # sim-use tracks the app it last drove; once that process is gone its tree warns "has not relaunched since it
-      # disappeared" and the banner never showed in it, so taps fell back to a blind position (run 46160156530). Re-baseline
-      # it so the tree is SpringBoard's (or Settings'), banner included.
-      sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
-      xcrun simctl push "$UDID" $B "$(dirname "$0")/$1.apns" >/dev/null
-      # Tap the banner by its element (#NotificationShortLookView, run 46135595243) once it shows; tap again while it is
-      # still showing, up to 3 taps (a tap mid-slide was ignored, run 46154680084), never once it is gone, as the next tap
-      # would land inside the app. If it never shows, one tap at the top centre.
-      if sim-use tap "#NotificationShortLookView" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; then echo "banner $1 tapped"
-        for t in 1 2 3; do
-          for n in 1 2 3; do sleep 1; [ -n "$(qresp)" ] && break 3; done
-          sim-use ui --device "$UDID" 2>/dev/null | grep -q '#NotificationShortLookView' || break
-          echo "notify $1: banner still showing after tap $t"
-          sim-use tap "#NotificationShortLookView" --device "$UDID" >/dev/null 2>&1
-        done
-      else echo "banner $1 not seen"; sim-use tap -x "${BX:-233}" -y 60 --device "$UDID" >/dev/null 2>&1; fi
-      # Wait up to 12 s for the app to report the response (a cold launch is slow).
-      for n in 1 2 3 4 5 6; do sleep 2; [ -n "$(qresp)" ] && break 2; done
-      echo "notify $1: after try $try: $(sim-use ui --device "$UDID" 2>/dev/null | head -1)"
-      echo "notify $1: banner missed on try $try"
-    done
-    # Give the screen time to settle and sim-use time to see the app before the still.
-    for n in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | head -2 | grep -q 'App: Playscribe' && break; sleep 1; done; sleep 3; }
+  # qresp, qclear and banner are defined above the scenarios (shared with personapush).
   # Warm-up, not checked: the run's first banner tap brought nothing up in 3 runs in a row (46165471106: "tapped" twice,
   # still SpringBoard), whatever the kind; every later one landed. One throwaway team alert first, then all 12 are checked.
   launch -qaRoute settings; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 5; banner team; echo "notify warm-up: $(qresp)"
@@ -457,6 +459,17 @@ notify) # bug-079: every notification type opens its own screen, cold (app not r
     done
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait ;;
+personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona/ (Apex Legends, worded as the relay words them) for a
+  # game added through the real search path, with the live feed. Each alert in the foreground (no banner, the app's own pill) and
+  # from a closed app (banner tapped: that update opens). The same pushes Jun makes on Limrun (/mnt/project-files/jun/alert-test-push.md).
+  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  launch -qaRoute add-via-search/114795/library; sleep 10; snap personapush 0-library
+  for p in apex-out apex-notes-added; do
+    launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null; sleep 1; snap personapush "$p-1-foreground-pill"
+    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 4; banner "persona/$p"; snap personapush "$p-2-opened"
+    r="qa-response: $(qresp)"; echo "personapush $p: $r"
+    echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
+  done ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
