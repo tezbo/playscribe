@@ -5,20 +5,23 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 starts with finding your games faster. The Library can now be sorted four ways, with the sort in use always shown in words, and filtered by genre. This beta also fixes issues found in 0.6.0. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. This beta adds notes-arrived alerts, a front cover for your Library, and fixes for what you reported in beta 1. On the 7 December feed, 220 of the 275 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 1
-1. In the Library, tap "Sorted by: Recently updated" and pick Date added, then Release date, then Name. The list reorders each time, the button shows the new choice, and each tile’s date line matches it (such as "Added 3 Nov 2026").
-2. Pick a sort, close the app fully and open it again. The same sort is still on.
-3. In Playing, tap "Genre: All" and pick a genre. Only those games show, and the button reads that genre. Then tap Owned: if none match, you see "No <genre> games in Owned" with Show all genres. On a game page, tap one of its genres: the Library opens filtered to it.
-4. Tabletop, at your usual text size and at the largest: open the sort and genre choices. They open as a list in the lower half, every choice fully on screen, nothing above the fold.
-5. Open Upcoming with the Duo fully open, upright and sideways. The title and its "Sorted by: Release date, soonest first" line show in full, not cut off at the left.
-6. Add a game you haven’t added before. The top of the Library says "Looking for PS5 updates…", then shows its newest update, never "No patch notes yet" when its page has notes.
-7. Open a game, then unfold the Duo. The "Press and hold a game" tip never appears over the notes.
-8. Open five games you play. Each lands on its newest update with what changed, or says plainly that no notes were found yet. No notes show a web address or a social handle.
+Your Duo checks for 0.7.0 beta 2
+1. When a game’s notes arrive after its update, you get an alert. Tap it: that update’s notes open on the inner display, and the app badge clears as you read the update.
+2. Add a game from search, then wait for a "New on PS5" alert with the app open. The "New on PS5" pill shows at the top.
+3. In the Add sheet, search twice. "Add N games" stays on the keyboard toolbar in Closed, Tabletop and Book, also at the largest text size.
+4. Library, Closed: the front cover settles into place when you scroll back to it. Tap its peek edge to open the game. VoiceOver reads the game’s name and what the tap does.
+5. Closed: open a link from a game. Unfold to Book. The page stays full screen, and Safari’s controls stay clear of the hinge.
+6. Swipe the hero slowly across its cards. The dots follow your finger.
+7. Fresh install, then unfold into a stage-above pose and the two-page pose. No "Press and hold a game" tip shows over the notes.
+8. Open the Upcoming list with the Duo fully open. Every row fits on screen.
+9. Tabletop at the largest text size: open Sort, then Genre. Every choice is on screen, none above the fold.
+10. On a game page with VoiceOver on, each genre capsule reads as a button that opens the Library filtered to that genre.
 
 Optional, if you have a minute
-9. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
+11. In Closed landscape, search ten times. Each search opens and closes cleanly. Try "Say it" with your real voice.
+12. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
