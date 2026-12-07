@@ -22,6 +22,12 @@ struct GameBasics: Codable, Hashable {
     struct Similar: Codable, Hashable { var igdbId: Int; var name: String; var coverId: String? }
     /// Up to 8 related games (feed `similar`); nil on older data.
     var similar: [Similar]?
+    /// Companion base info (docs/api.md `info/<n>.json`, companion-igdb-base): IGDB's own names for game modes, themes and franchises, and
+    /// the time to beat in hours to the nearest tenth. Each is absent where the feed has nothing, so older data decodes as before.
+    var modes: [String]?
+    var themes: [String]?
+    var franchises: [String]?
+    var timeToBeat: Double?
 }
 
 @MainActor @Observable

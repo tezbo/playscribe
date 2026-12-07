@@ -115,6 +115,32 @@ enum CompanionModel {
         return slots
     }
 
+    /// One line of a game's base facts: a label and its value, as the Companion's "At a glance" block would show them.
+    struct Fact: Hashable { var label: String; var value: String }
+
+    /// The base facts the feed carries for every game, in a fixed order: Modes, Themes, Franchise, Time to beat. A fact with no data is
+    /// left out, so a game with none gives an empty list (the block then renders nothing; never blank, never a placeholder).
+    static func facts(_ info: GameBasics?) -> [Fact] {
+        guard let info else { return [] }
+        func list(_ v: [String]?) -> String? {
+            let names = (v ?? []).map { DisplayText.curly($0.trimmingCharacters(in: .whitespaces)) }.filter { !$0.isEmpty }
+            return names.isEmpty ? nil : names.joined(separator: ", ")
+        }
+        var out: [Fact] = []
+        if let m = list(info.modes) { out.append(Fact(label: "Modes", value: m)) }
+        if let t = list(info.themes) { out.append(Fact(label: "Themes", value: t)) }
+        if let f = list(info.franchises) { out.append(Fact(label: info.franchises?.count == 1 ? "Franchise" : "Franchises", value: f)) }
+        if let h = info.timeToBeat, h > 0 { out.append(Fact(label: "Time to beat", value: timeToBeat(h))) }
+        return out
+    }
+
+    /// "About 12 hours", "About 1 hour", "About 7.5 hours": whole hours without a decimal; never a false precision.
+    static func timeToBeat(_ hours: Double) -> String {
+        let tenth = (hours * 10).rounded() / 10
+        if tenth == tenth.rounded() { let n = Int(tenth); return "About \(n) \(n == 1 ? "hour" : "hours")" }
+        return "About \(tenth) hours"
+    }
+
     /// Tier 1 (our own), else tier 2 (a confirmed link to a site we can name), else skipped. A link to a host we can't
     /// name by brand is skipped, never shown as an address or as "the developer's site".
     static func tier(own: URL?, link: URL?, title: String) -> Tier {

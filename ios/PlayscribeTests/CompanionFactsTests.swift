@@ -1,0 +1,35 @@
+import Foundation
+import Testing
+@testable import Playscribe
+
+/// companion-igdb-base: the base facts every game's Companion can show, from the feed's `info/<n>.json`.
+struct CompanionFactsTests {
+    private func info(_ json: String) throws -> GameBasics {
+        try JSONDecoder().decode(GameBasics.self, from: Data(json.utf8))
+    }
+
+    @Test func olderDataWithoutTheNewKeysStillDecodesAndGivesNoFacts() throws {
+        let i = try info(#"{"summary":"A game."}"#)
+        #expect(i.modes == nil && i.timeToBeat == nil)
+        #expect(CompanionModel.facts(i).isEmpty)
+        #expect(CompanionModel.facts(nil).isEmpty)
+    }
+
+    @Test func factsComeInAFixedOrderAndOnlyWhereTheFeedHasThem() throws {
+        let i = try info(#"{"modes":["Single player","Co-operative"],"themes":["Fantasy"],"franchises":["Witcher"],"timeToBeat":51.5}"#)
+        #expect(CompanionModel.facts(i) == [
+            .init(label: "Modes", value: "Single player, Co-operative"),
+            .init(label: "Themes", value: "Fantasy"),
+            .init(label: "Franchise", value: "Witcher"),
+            .init(label: "Time to beat", value: "About 51.5 hours"),
+        ])
+        let partial = try info(#"{"themes":[],"franchises":["Souls","Elden Ring"],"timeToBeat":0}"#)
+        #expect(CompanionModel.facts(partial) == [.init(label: "Franchises", value: "Souls, Elden Ring")])
+    }
+
+    @Test func timeToBeatReadsAsAboutAndNeverFalselyPrecise() {
+        #expect(CompanionModel.timeToBeat(12) == "About 12 hours")
+        #expect(CompanionModel.timeToBeat(1) == "About 1 hour")
+        #expect(CompanionModel.timeToBeat(7.5) == "About 7.5 hours")
+    }
+}
