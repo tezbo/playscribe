@@ -48,9 +48,6 @@ struct PlayscribeApp: App {
                     FeedClient.scheduleRefresh()
                 }
                 .onOpenURL { model.handle(url: $0) }
-                #if INTERNAL
-                .outerDisplayProbe()   // QA: -qaOuterProbe YES (docs/cover-motion-open.md); throwaway
-                #endif
                 .onChange(of: phase) { _, p in
                     if p == .active {
                         model.tick()
