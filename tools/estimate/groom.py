@@ -94,15 +94,14 @@ CARD_LINE = re.compile(r'^\s*card\s*:\s*`?([A-Za-z0-9][A-Za-z0-9._-]*)`?\s*$', r
 
 def stale_rows(cards, prs, now, idle_hours=48):
     """Pure check. cards: card dicts with `_id` and `col`; prs: {number, state, merged_at, created_at, updated_at, title, body}.
-    Returns (stale_cards, old_prs): an open card (col not done) that a merged PR names by its `Card:` line or whose id is in the
-    PR title; and every open PR with no update for more than `idle_hours`."""
+    Returns (stale_cards, old_prs): an open card (col not done) that a merged PR names on its body's `Card:` line (the only match used;
+    an id in a title or body text does not count); and every open PR with no update for more than `idle_hours`."""
     open_cards = {c['_id']: c for c in cards if c.get('col') != 'done'}
     stale = {}
     for p in prs:
         if not p.get('merged_at'):
             continue
         ids = set(CARD_LINE.findall(p.get('body') or ''))
-        ids |= {i for i in open_cards if i in (p.get('title') or '')}
         for i in ids & set(open_cards):
             stale.setdefault(i, []).append(p['number'])
     old = []
@@ -137,7 +136,7 @@ def stale(a):
     prs = json.load(open(a.prs)) if a.prs else gh_prs(a.since)
     st, old = stale_rows(list(load(a.cards)), prs, datetime.datetime.now(datetime.timezone.utc))
     for i, col, ns in st:
-        print(f"STALE {i}: still {col}, merged in " + ', '.join(f'#{n}' for n in ns))
+        print(f"STALE {i}: still {col}, merged in " + ', '.join(f'#{n}' for n in ns) + ' (matched on the PR body Card: line)')
     for n, h in old:
         print(f'IDLE PR #{n}: open, no update for {h} h')
     print(f'{len(st)} open cards with a merged PR, {len(old)} open PRs idle over 48 h')

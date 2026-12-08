@@ -15,9 +15,9 @@ class Stale(unittest.TestCase):
         prs = [{'number': 1, 'merged_at': 'x', 'title': 't', 'body': 'Card: b-2'}]
         self.assertEqual(stale_rows(CARDS, prs, NOW)[0], [])
 
-    def test_card_id_in_title_counts(self):
-        prs = [{'number': 2, 'merged_at': 'x', 'title': 'fix c-3 now', 'body': ''}]
-        self.assertEqual(stale_rows(CARDS, prs, NOW)[0], [('c-3', 'todo', [2])])
+    def test_card_id_in_title_or_text_does_not_count(self):
+        prs = [{'number': 2, 'merged_at': 'x', 'title': 'fix c-3 now', 'body': 'see also c-3 and Card: a-1b'}]
+        self.assertEqual(stale_rows(CARDS, prs, NOW)[0], [])
 
     def test_open_pr_idle_over_48h(self):
         prs = [{'number': 5, 'state': 'open', 'updated_at': '2026-12-06T09:00:00Z'}, {'number': 6, 'state': 'open', 'updated_at': '2026-12-08T09:00:00Z'}]
