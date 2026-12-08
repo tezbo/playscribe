@@ -88,13 +88,13 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
   const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
   assert.deepEqual([bare.aps.alert.title, bare.aps.alert.body, bare.notesPending],
-    ['New PS5 update', `${updateLabel(gameName(db, 'dawnwalker'), getRelease(db, 'dawnwalker@1.1.1')!.displayName)} is out on PS5. No patch notes found yet.`, true])
+    ['New PS5 update', `No patch notes found yet for ${updateLabel(gameName(db, 'dawnwalker'), getRelease(db, 'dawnwalker@1.1.1')!.displayName)}.`, true])
   // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
   db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
   db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
   await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
   const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
-  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes found yet.'), pcOnly.notesPending], [true, true])
+  assert.deepEqual([pcOnly.aps.alert.body.startsWith('No patch notes found yet for '), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -509,7 +509,7 @@ test('core-pc-only-13: a version number reused over a year later is a new patch,
 test('alert copy, Terry\'s pick (8 Dec 2026): a title saying what happened, the game named once in the body, nothing quoted', () => {
   assert.deepEqual(alertCopy('Dawnwalker'), { title: 'New PS5 update', body: 'Dawnwalker has a new PS5 update.' })
   assert.deepEqual(alertCopy('Assassin\'s Creed Valhalla', false, 'Update 1.8.0'),
-    { title: 'New PS5 update', body: 'Assassin\u2019s Creed Valhalla Update 1.8.0 is out on PS5. No patch notes found yet.' })
+    { title: 'New PS5 update', body: 'No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0.' })
   assert.deepEqual(notesAddedCopy('The Blood of Dawnwalker', 'Update 1.1'), { title: 'Patch notes added', body: 'The Blood of Dawnwalker Update 1.1 now has patch notes.' })
   // A display name that starts with the game's name is not doubled; an empty one leaves just the game.
   assert.equal(notesAddedCopy('Elden Ring', 'Elden Ring Patch 1.17').body, 'Elden Ring Patch 1.17 now has patch notes.')
@@ -519,7 +519,7 @@ test('alert copy, Terry\'s pick (8 Dec 2026): a title saying what happened, the 
   // Iris (8 Dec 2026): a long game name is never cut by us. Over 110 characters the update's name is dropped, never the game's.
   const longName = 'Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway'
   assert.equal(alertCopy(longName).body, `${longName} has a new PS5 update.`)
-  assert.equal(alertCopy(longName, false, 'Update 1.0.4').body, `${longName} has a new PS5 update. No patch notes found yet.`)
+  assert.equal(alertCopy(longName, false, 'Update 1.0.4').body, `No patch notes found yet for ${longName}.`)
   assert.equal(notesAddedCopy(longName, 'Update 1.0.4').body, `Patch notes for ${longName} are here.`)
   assert.ok(notesAddedCopy('Assassin\'s Creed Valhalla', 'Update 1.8.0').body.length <= MAX_ALERT_BODY)
 })

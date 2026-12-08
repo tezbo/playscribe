@@ -58,9 +58,9 @@ const fit = (body: string, fallback: string) => (body.length <= MAX_ALERT_BODY ?
 export const ALERT_BODY = {
   /** Update out with notes already there (A-short). */
   update: (game: string) => `${curly(game)} has a new PS5 update.`,
-  /** Update out before any notes (#818's signed line, with the game named). */
+  /** Update out before any notes: the missing notes lead, so a banner cut to two lines still says it (Iris and Nadia, 8 Dec). */
   noNotes: (game: string, update = '') =>
-    fit(`${updateLabel(game, update)} is out on PS5. No patch notes found yet.`, `${curly(game)} has a new PS5 update. No patch notes found yet.`),
+    fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
   /** Notes arrived for an update that alerted without them. */
   notesAdded: (game: string, update = '') => fit(`${updateLabel(game, update)} now has patch notes.`, `Patch notes for ${curly(game)} are here.`),
 }
