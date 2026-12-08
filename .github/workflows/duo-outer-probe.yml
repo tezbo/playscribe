@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/duo-outer-probe.yml', 'ios/tools/qa/outer-probe/**']
+    paths: ['.github/workflows/duo-outer-probe.yml', 'ios/tools/qa/outer-probe/**', 'ios/Playscribe/QA/OuterProbe.swift']
 
 jobs:
   api:
@@ -23,3 +23,36 @@ jobs:
           grep -rn "ExternalDisplayNonInteractive" "$SDK/System/Library/Frameworks/UIKit.framework/Headers" 2>/dev/null | head
       - name: Simulator displays
         run: xcrun simctl list devices available | grep -i duo | head; xcrun simctl list runtimes | grep -i 27
+
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode_27.1.app && brew install xcodegen && (cd ios && xcodegen generate)
+      - name: Accessory initialisers (diagnostic, never fails)
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          F="$SDK/System/Library/Frameworks/SwiftUI.framework/Modules/SwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftinterface"
+          L=$(grep -n "struct ExternalNonInteractiveAccessory" "$F" | head -1 | cut -d: -f1); sed -n "$((L-3)),$((L+42))p" "$F" || true
+      - name: Install sim-use
+        run: |
+          brew tap lycorp-jp/tap
+          brew trust lycorp-jp/tap || true
+          brew install lycorp-jp/tap/sim-use
+      - name: Boot the Duo and build the app
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          print(next(x['udid'] for k in d if 'iOS-27-1' in k for x in d[k] if 'Duo' in x['name']))")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcodebuild build -project ios/Playscribe.xcodeproj -scheme Playscribe -destination "id=$UDID" \
+            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|OuterProbe" build.log | head -30; exit 1; }
+          xcrun simctl install "$UDID" "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+      - name: Fold open and shoot both displays
+        run: ios/tools/qa/outer-probe/shoot.sh "$UDID" out 2>&1 | tee out.log; mkdir -p out; cp out.log out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: outer-probe, path: out }
