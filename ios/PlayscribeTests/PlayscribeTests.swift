@@ -140,12 +140,13 @@ struct ModelTests {
         let r = m.release("dawnwalker", "dawnwalker@1.1")!
         let c = NotificationService.content(for: r, game: m.game("dawnwalker")!, badge: 1)
         #expect(c.title == "The Blood of Dawnwalker")
-        // Terry 7 Dec 2026: plain and generic, nothing quoted from the notes; one string with notes, one without.
-        #expect(c.body == "There\u{2019}s a new PS5 update. See what changed.")
+        // Terry 7 and 8 Dec 2026: plain and generic, names the game, nothing quoted from the notes; one string with notes, one without.
+        #expect(c.body == "The Blood of Dawnwalker has a new PS5 update. See what changed.")
         var bare = r
         bare.notes = []
-        #expect(NotificationService.body(for: bare) == "There\u{2019}s a new PS5 update. No patch notes yet.")
-        #expect(NotificationService.latestBody(for: bare) == "There\u{2019}s a new PS5 update. See what changed.")
+        #expect(NotificationService.body(for: bare, game: "Star Wars: Galactic Racer") == "Star Wars: Galactic Racer has a new PS5 update. No patch notes yet.")
+        #expect(NotificationService.latestBody(for: bare, game: "Elden Ring") == "Elden Ring has a new PS5 update. See what changed.")
+        #expect(NotificationService.notesAddedBody(game: "Elden Ring") == "Patch notes for the latest Elden Ring update are here. See what changed.")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "The Blood of Dawnwalker, 3 new updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
@@ -225,7 +226,7 @@ struct PS5ContentTests {
         for g in m.fixtures.games {
             for r in m.releases(g.id) where r.isPS5Listed {
                 var lines = [r.ps5Headline, r.ps5Summary, r.pushLine].compactMap { $0 } + r.ps5KeyChanges
-                lines.append(NotificationService.body(for: r))
+                lines.append(NotificationService.body(for: r, game: g.name))
                 lines += r.notes.flatMap(\.items).filter { !$0.isPCOnly }.map(\.text)
                 for line in lines { #expect(!PCOnly.matches(line), "\(r.id): \(line)") }
             }

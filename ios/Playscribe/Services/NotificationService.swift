@@ -275,7 +275,7 @@ final class NotificationService: NSObject {
     static func content(for release: Release, game: CatalogGame, badge: Int) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
         c.title = game.name
-        c.body = body(for: release)
+        c.body = body(for: release, game: game.name)
         c.threadIdentifier = game.id
         // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
         // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
@@ -287,19 +287,20 @@ final class NotificationService: NSObject {
         return c
     }
 
-    /// Terry 7 Dec 2026: alerts are plain and generic, and quote nothing from the notes, so no heading, spoiler or half sentence can reach a
-    /// banner. Words by Iris (ux-copy); the pushed alert uses the same strings (backend notify.ts `ALERT_BODY`), so the two installs read alike.
-    static let updateBody = "There\u{2019}s a new PS5 update. See what changed."
-    static let noNotesBody = "There\u{2019}s a new PS5 update. No patch notes yet."
-    static let notesAddedBody = "Patch notes for the latest PS5 update are here. See what changed."
+    /// Terry 7 and 8 Dec 2026: alerts are plain and generic, name the game, and quote nothing from the notes, so no heading, spoiler or half
+    /// sentence can reach a banner. Words by Iris (ux-copy); the pushed alert uses the same strings (backend notify.ts `ALERT_BODY`), so the two
+    /// installs read alike. The game's name is used whole.
+    static func updateBody(game: String) -> String { "\(game) has a new PS5 update. See what changed." }
+    static func noNotesBody(game: String) -> String { "\(game) has a new PS5 update. No patch notes yet." }
+    static func notesAddedBody(game: String) -> String { "Patch notes for the latest \(game) update are here. See what changed." }
 
-    static func body(for release: Release) -> String { release.noteCount == 0 ? noNotesBody : updateBody }
+    static func body(for release: Release, game: String) -> String { release.noteCount == 0 ? noNotesBody(game: game) : updateBody(game: game) }
 
     /// "<Game>, 3 new updates" when several arrive at once; the game name otherwise.
     static func title(game: CatalogGame, count: Int) -> String { count > 1 ? "\(game.name), \(count) new updates" : game.name }
 
     /// Several at once: the same plain line.
-    static func latestBody(for release: Release) -> String { updateBody }
+    static func latestBody(for release: Release, game: String) -> String { updateBody(game: game) }
 
     /// Registers the category so hidden previews read "A game you follow has an update".
     func registerCategories() {

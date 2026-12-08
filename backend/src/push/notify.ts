@@ -33,12 +33,15 @@ export const digestCounts = (d: Digest): string | null => {
 
 const MAX_HEADLINE = 60
 
-/** Terry 7 Dec 2026: alerts are plain and generic, with no quote from the notes (so no heading, spoiler or half sentence can reach a banner). Words by Iris (ux-copy). The app uses the same strings (NotificationService). */
+/**
+ * Terry 7 and 8 Dec 2026: alerts are plain and generic, name the game, and quote nothing from the notes (so no heading, spoiler or half
+ * sentence can reach a banner). Words by Iris (ux-copy). The app uses the same strings (NotificationService). The game's name is used whole.
+ */
 export const ALERT_BODY = {
-  update: 'There\u2019s a new PS5 update. See what changed.',
-  notesAdded: 'Patch notes for the latest PS5 update are here. See what changed.',
-  noNotes: 'There\u2019s a new PS5 update. No patch notes yet.',
-} as const
+  update: (game: string) => `${game} has a new PS5 update. See what changed.`,
+  notesAdded: (game: string) => `Patch notes for the latest ${game} update are here. See what changed.`,
+  noNotes: (game: string) => `${game} has a new PS5 update. No patch notes yet.`,
+}
 
 /** Text before any colon, at most 60 characters, cut at a word boundary with an ellipsis only when cut. */
 export const headlineOf = (line: string | undefined): string | null => {
@@ -50,10 +53,10 @@ export const headlineOf = (line: string | undefined): string | null => {
   return `${(at > 20 ? cut.slice(0, at) : cut).replace(/[\s,;.-]+$/, '')}…`
 }
 
-/** Alert copy: the title is the game's name, the body one of ALERT_BODY. The notes are never quoted. */
+/** Alert copy: the title is the game's name, the body one of ALERT_BODY (which names it too). The notes are never quoted. */
 export const alertCopy = (gameName: string, hasNotes = true): { title: string; body: string } => ({
   title: gameName,
-  body: hasNotes ? ALERT_BODY.update : ALERT_BODY.noNotes,
+  body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName),
 })
 
 /** What one release's alert needs to be sent: the payload and the devices, with nothing left to read from the database. */
@@ -165,7 +168,7 @@ export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHou
   const game = db.prepare('SELECT name FROM games WHERE id = ?').get(release.gameId) as { name: string }
   const payload = {
     aps: {
-      alert: { title: game.name, body: ALERT_BODY.notesAdded },
+      alert: { title: game.name, body: ALERT_BODY.notesAdded(game.name) },
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
