@@ -23,12 +23,15 @@ Cover motion setting. The row is hidden when the accessory is unavailable (iPhon
 - **OC-6** It is never tappable by design and never inside the Tabletop upper-half rule: it is not on the inner display (G-4 unaffected).
 - **OC-7** Privacy: the room can see it. A game name and art only; never notes, wishlist state or alerts.
 
-## Probe verdict (fill from the stills)
-Question: does a scene accessory (`ExternalNonInteractiveAccessory`, iOS 27.0, or `CameraCaptureAccessory` only with a camera session) draw on the outer display while the app is open?
-Verdict: **PENDING**. Stage 1 prints the SDK API shape; stage 2 captures `simctl io screenshot --display=1` (outer) with the device open.
+## Probe verdict (8 Dec 2026, run 48157584698, SHA 48bce99, Duo simulator iOS 27.1 on the xcode-27 runner)
+Question: does a scene accessory draw on the outer display while the app is open?
+- **`CameraCaptureAccessory`: YES in the simulator.** With the device open (hinge 180, 130, 90, 120) display 1 (outer) shows the accessory's content full bleed while display 3 (inner) shows the app. Log: `camera available=true`, content appeared, the moment the device opened. No camera session was running.
+- **`ExternalNonInteractiveAccessory`: NO.** `external available=false` throughout; it never drew. It targets a connected external screen, not the Duo's outer display.
+- Simulator only. Apple's docs say presentation needs "an active capture session" on a device and DTS says a session started only to host accessory content is unsupported (forum thread 847993). So the simulator may be more permissive than hardware, and a shipping cover built on the camera accessory would be outside Apple's stated use. Needs a real-Duo check before anything is promised.
+- Evidence: `/mnt/project-files/cover/probe/` (sheet, outer and inner stills, accessory log). Probe code: `ios/Playscribe/QA/OuterProbe.swift` behind `-qaOuterProbe YES` (internal builds), `ios/tools/qa/outer-probe/shoot.sh`, `.github/workflows/duo-outer-probe.yml`. Throwaway; remove or keep behind the internal toggle per Terry.
 
-### If PASS
-Ship OC-1 to OC-7 as a card after Nadia and Iris weigh in; est by playscribe-estimate; real-Duo check on a TestFlight build before it is called done (the simulator may differ from hardware).
+### If a real Duo agrees with the simulator (PASS)
+Still not a plain yes: the only mechanism is the camera accessory, which Apple scopes to camera apps (App Review and an unsupported hosting session are the risks). Decide that with Terry first, then OC-1 to OC-7 as a card after Nadia and Iris weigh in; est by playscribe-estimate; real-Duo check on a TestFlight build before it is called done (the simulator may differ from hardware).
 
-### If FAIL or simulator-only unknown
+### If the real Duo disagrees (FAIL)
 Say so plainly to Terry with the stills. Put the probe behind an internal test toggle in the next beta so it is checked on a real Duo. Closed-pose cover (docs/cover-motion.md) is unaffected. Apple's DTS on 22 Sep: camera is "the only supported and intended use case for dual display at present".
