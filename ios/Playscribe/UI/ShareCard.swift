@@ -46,7 +46,7 @@ struct ShareCard: View {
                 Text(updateLine).font(.custom("Literata24pt-SemiBold", size: 44))
                     .foregroundStyle(PlayscribeColor.ember300)
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(changes.prefix(3), id: \.self) { Text($0).font(.system(size: 36)).lineLimit(2) }
+                    ForEach(changes.prefix(3), id: \.self) { Text($0).font(.system(size: 36)).lineLimit(2) } // wholeword-known: bug-111 (rendered offscreen in one pass)
                 }
                 .padding(.top, 8)
             }
