@@ -210,6 +210,9 @@ glance) # companion-igdb-base-b: Companion's At a glance in six poses, std and A
     open; snap glance "$n-1-closed-portrait"
     open -qaOrientation landscape; snap glance "$n-2-closed-landscape"
     open; fold 90 portrait; snap glance "$n-3-tabletop"
+    # Tabletop's lower panel carries the block (the stage cannot scroll): the top of its scroll, then its end, so every row is shown
+    sim-use swipe --from 233,420 --to 233,640 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap glance "$n-3b-tabletop-top"
+    scroll_end 233,640 233,420 "glance $n tabletop"; snap glance "$n-3c-tabletop-end"
     open; fold 90 landscape-left; snap glance "$n-4-book"
     open; fold 180 landscape-left; snap glance "$n-5-open-landscape"
     open; fold 180 portrait; snap glance "$n-6-open-portrait"
