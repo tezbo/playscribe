@@ -615,11 +615,11 @@ export const dayMonthDates = (name: string, announcedAt: string | null | undefin
   const year = (t: string) => (t.length === 2 ? 2000 + Number(t) : Number(t))
   return name.replace(/(?<![\d./-])(?:(\d{4})([/.-])(\d{1,2})\2(\d{1,2})|(\d{1,2})([/.-])(\d{1,2})\6(\d{4}|\d{2}))(?![\w]|\.\d)/g, (whole, y4, s1, m1, d1, a, sep, b, yr) => {
     const cands: number[] = []
-    // "2026.4.1" is as likely a calendar version as a date: dotted year-first counts only when it lands on the post's day.
+    // "2026.4.1" is as likely a calendar version as a date: a dotted date counts only when it lands near the post's day.
     if (y4) cands.push(valid(Number(y4), Number(m1), Number(d1)))
-    else if (sep === '.') cands.push(yr.length === 4 ? valid(year(yr), Number(b), Number(a)) : NaN) // "1.2.25" is a version, not a date
+    else if (sep === '.') cands.push(...(yr.length === 4 ? [valid(year(yr), Number(b), Number(a)), valid(year(yr), Number(a), Number(b))] : [NaN])) // "1.2.25" is a version, not a date; dd.mm.yyyy and mm.dd.yyyy both occur
     else cands.push(valid(year(yr), Number(a), Number(b)), valid(year(yr), Number(b), Number(a)))
-    const ok = cands.filter((t) => !Number.isNaN(t) && Math.abs(t - at) <= (y4 && s1 === '.' ? 3 : 370) * DAY)
+    const ok = cands.filter((t) => !Number.isNaN(t) && Math.abs(t - at) <= (s1 === '.' || sep === '.' ? 3 : 370) * DAY)
     const distinct = [...new Set(ok)]
     const near = distinct.filter((t) => Math.abs(t - at) <= 3 * DAY)
     const pick = distinct.length === 1 ? distinct[0]! : near.length === 1 ? near[0]! : NaN

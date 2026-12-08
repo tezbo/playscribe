@@ -122,7 +122,8 @@ test('bug-update-name-us-date-format: a date typed in an update name reads day m
   assert.equal(dayMonthDates('Hotfix 01/09/23', at('2023-09-01')), 'Hotfix 1 Sep 2023')
   assert.equal(dayMonthDates('Patch Notes - 09/12/23', at('2023-09-11')), 'Patch Notes - 12 Sep 2023')
   // Neither order lands near the post, or it is a version or a stat: left as written.
-  assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-01-20')), 'Hotfix 1.20.2024')
+  assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-01-20')), 'Hotfix 20 Jan 2024') // month.day.year, on the post's day
+  assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-06-20')), 'Hotfix 1.20.2024')
   assert.equal(dayMonthDates('Cooldown 30/28/26', at('2026-05-01')), 'Cooldown 30/28/26')
   assert.equal(dayMonthDates('Update 1.0.114', at('2026-05-01')), 'Update 1.0.114')
   // Calendar-style versions are not dates, and a letter after the digits means it is not one either.
@@ -130,6 +131,10 @@ test('bug-update-name-us-date-format: a date typed in an update name reads day m
   assert.equal(dayMonthDates('Hotfix 2026.3.1', at('2026-10-30')), 'Hotfix 2026.3.1')
   assert.equal(dayMonthDates('Patch 2022.2.8s', at('2022-02-08')), 'Patch 2022.2.8s')
   assert.equal(dayMonthDates('Update 2026.12.1', at('2026-12-01')), 'Update 1 Dec 2026')
+  // Dotted dates come day.month or month.day: the order that lands on the post wins, else the text stays.
+  assert.equal(dayMonthDates('Hotfix 07.09.2026', at('2026-07-09')), 'Hotfix 9 Jul 2026')
+  assert.equal(dayMonthDates('Update 27.11.2024', at('2024-11-27')), 'Update 27 Nov 2024')
+  assert.equal(dayMonthDates('Update 13.02.2025', at('2025-07-13')), 'Update 13.02.2025')
   assert.equal(dayMonthDates('Update 1.2.25', at('2025-02-01')), 'Update 1.2.25')
   assert.equal(dayMonthDates('Patch 03/04/2026', at('2025-01-01')), 'Patch 03/04/2026')
 })
