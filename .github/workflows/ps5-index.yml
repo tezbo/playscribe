@@ -9,6 +9,10 @@ on:
         description: 'Optional IGDB ids to print PS5 release rows for, e.g. 1020,17269'
         required: false
         default: '1020,17269'
+      plus_names:
+        description: 'Read-only: PS Plus titles (separated by |) to look up in IGDB with their covers and platforms'
+        required: false
+        default: ''
       diagnose:
         description: 'Read-only: list games whose earliest PS5 row is before the index date (no rebuild, no push)'
         type: boolean
@@ -42,16 +46,22 @@ jobs:
         if: inputs.diagnose
         working-directory: backend
         run: npm run ps5-index --silent -- --early-diagnostic
+      - name: PS Plus cover lookup
+        if: inputs.plus_names
+        working-directory: backend
+        env:
+          PLUS_NAMES: ${{ inputs.plus_names }}
+        run: npm run ps5-index --silent -- --plus-covers "$PLUS_NAMES"
       - name: Inspect
-        if: inputs.inspect
+        if: ${{ inputs.inspect && !inputs.plus_names }}
         working-directory: backend
         run: npm run ps5-index --silent -- --inspect "${{ inputs.inspect }}"
       - name: Rebuild
-        if: ${{ !inputs.diagnose }}
+        if: ${{ !inputs.diagnose && !inputs.plus_names }}
         working-directory: backend
         run: npm run ps5-index --silent
       - name: Push for review
-        if: ${{ !inputs.diagnose }}
+        if: ${{ !inputs.diagnose && !inputs.plus_names }}
         run: |
           git diff --quiet && { echo "No change"; exit 0; }
           git switch -c ps5-index-update
