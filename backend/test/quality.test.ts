@@ -79,3 +79,21 @@ test('notes never name a source: a quoting line is dropped, a heading becomes Ch
   assert.deepEqual(out.map((s) => [s.title, s.items.map((i) => i.text)]), [['Fixes', ['Fixed a crash']], ['Changes', ['Added a lobby']]])
   assert.deepEqual(releaseProblems({ id: 'x@1', displayName: 'Update 1', notes: out, platforms: [] }), [])
 })
+
+test('bug-123: a stored group labelled with a whole sentence is read as the post’s intro, not a group', async () => {
+  const { tagNotes } = await import('../src/ingest/notes.ts')
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const sentence = 'Patch 1.17 has been released for ELDEN RING. This patch aims to bring support the Tarnished Pack DLC, scheduled for release on Friday, August 28, 2026.'
+  const out = tagNotes([
+    { title: sentence, items: [item('Please apply the latest update before playing.')] },
+    { title: 'Tarnished Pack Additional Content', items: [item('Added a new weapon.')] },
+  ])
+  assert.deepEqual(out.map((s) => s.title), ['Changes', 'Tarnished Pack Additional Content'])
+  assert.equal(out[0]!.items.length, 1)
+  // A sentence that is a change itself, or one that is the only group, keeps its words as the first note.
+  const only = tagNotes([{ title: 'Fixed a crash when loading a save that was made before the last patch.', items: [item('Also fixed a hang.')] }])
+  assert.deepEqual(only.map((s) => s.title), ['Changes'])
+  assert.equal(only[0]!.items[0]!.text, 'Fixed a crash when loading a save that was made before the last patch.')
+  // A short label stays a label.
+  assert.equal(tagNotes([{ title: 'Bug fixes', items: [item('Fixed a thing.')] }])[0]!.title, 'Bug fixes')
+})
