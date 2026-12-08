@@ -196,6 +196,9 @@ export const LEAD_IN = /^(?:(?:in terms of|as for|regarding|for) (?:the )?other\
 const HEDGED = /\b(?:some|may|might|could|certain|a few|possibly|potentially|occasionally)\b/i
 export const isSpoilerWarning = (text: string) => SPOILER_WARNING.test(text) && !HEDGED.test(text)
 
+/** A heading is a short label: more than 70 characters, or six words ending in a full stop, is a sentence of the post's text. */
+export const isSentenceHeading = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -230,7 +233,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     }
     // A heading is a short label. A whole sentence in a heading tag ("[h2]The new patch 1.0.5 has been released to fix some issues.[/h2]") is the
     // post's text, so it is an item: otherwise a post that is only such headings reads as having no notes at all.
-    const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+    const sentence = isSentenceHeading
     const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
     // A heading of symbols only ("________", an emoji) is a divider line, not a group: its items stay in the group above.
     if (heading && !HAS_WORD.test(heading)) continue
@@ -486,8 +489,23 @@ const cleanTitle = (title: string) => cleanText(title) || 'Changes'
  * a heading that names one becomes "Changes", and a section left empty goes.
  */
 
+/**
+ * bug-123: notes stored before extractNotes treated a sentence in a heading tag as text still carry it as a group label (Elden Ring 1.17:
+ * "Patch 1.17 has been released for ELDEN RING. This patch aims to bring…"). On read it is the post's intro, as in bug-099: dropped when
+ * it leads, other groups follow and it names no change, otherwise it is the group's first note under "Changes".
+ */
+const INTRO_CHANGE = /^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i
+const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
+  sections.map((s, n) => {
+    const t = s.title.trim()
+    // A question ("Will there be any giraffes in the game?") is a heading whose items answer it: it stays a label.
+    if (!isSentenceHeading(t) || /\?$/.test(t)) return s
+    if (n === 0 && sections.length > 1 && !INTRO_CHANGE.test(t) && !PS5.test(t) && !CHANGE_WORD.test(t)) return { ...s, title: 'Changes' }
+    return { ...s, title: 'Changes', items: [{ text: t, ps5ProOnly: false, pcOnly: false, category: 'other' } as NoteItem, ...s.items] }
+  })
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  sections.map((s0) => {
+  demoteSentenceTitles(sections).map((s0) => {
     const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
