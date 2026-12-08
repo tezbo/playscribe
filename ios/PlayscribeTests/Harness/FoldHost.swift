@@ -145,7 +145,8 @@ enum FoldHost {
         if let t = vc as? UITabBarController {
             let portraitOpen = !pose.landscape && !pose.compactWidth && pose.division == nil
             if t.isTabBarHidden != portraitOpen { t.isTabBarHidden = portraitOpen }
-            for c in t.viewControllers ?? [] {
+            // SwiftUI's Tab API leaves `viewControllers` empty (probe run 47955427274: selected additional still 0), so use children.
+            for c in t.children {
                 let had = c.additionalSafeAreaInsets.right
                 let extra = c.view.safeAreaInsets.right - had - pose.safeArea.right
                 if abs(extra + had) > 0.5 { c.additionalSafeAreaInsets.right = -extra }

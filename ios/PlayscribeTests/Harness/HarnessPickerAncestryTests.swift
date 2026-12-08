@@ -60,7 +60,7 @@ struct HarnessPickerAncestryTests {
         findTBC(r.controller)
         if let t = tbc {
             let tc = t.traitCollection
-            print("harness error: [info, ancestry2] \(id) tabController mode \(t.mode.rawValue) h \(tc.horizontalSizeClass.rawValue) v \(tc.verticalSizeClass.rawValue) idiom \(tc.userInterfaceIdiom.rawValue) tabBar \(box(t.tabBar.convert(t.tabBar.bounds, to: r.window))) hidden \(t.isTabBarHidden) viewSafe \(ins(t.view.safeAreaInsets)) additional \(ins(t.additionalSafeAreaInsets)) selectedSafe \(ins(t.selectedViewController?.view.safeAreaInsets ?? .zero)) selectedAdditional \(ins(t.selectedViewController?.additionalSafeAreaInsets ?? .zero))")
+            print("harness error: [info, ancestry2] \(id) tabController mode \(t.mode.rawValue) h \(tc.horizontalSizeClass.rawValue) v \(tc.verticalSizeClass.rawValue) idiom \(tc.userInterfaceIdiom.rawValue) tabBar \(box(t.tabBar.convert(t.tabBar.bounds, to: r.window))) hidden \(t.isTabBarHidden) viewSafe \(ins(t.view.safeAreaInsets)) additional \(ins(t.additionalSafeAreaInsets)) selectedSafe \(ins(t.selectedViewController?.view.safeAreaInsets ?? .zero)) selectedAdditional \(ins(t.selectedViewController?.additionalSafeAreaInsets ?? .zero)) viewControllers \(t.viewControllers?.count ?? -1) children \(t.children.count) childAdditional \(t.children.map { Int($0.additionalSafeAreaInsets.right) })")
         } else {
             print("harness error: [info, ancestry2] \(id) no UITabBarController under the host")
         }
