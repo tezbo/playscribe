@@ -22,6 +22,8 @@ struct SettingsView: View {
     @Environment(\.colorScheme) private var scheme
     @AppStorage(YouTubeController.autoplayKey) private var autoplayVideos = false
     @AppStorage(VideoReflection.key) private var reflectionMode = VideoReflection.defaultOn
+    @AppStorage(OuterCoverMode.key) private var outerCover = OuterCoverMode.animated.rawValue
+    private var outerAvail = OuterCoverAvailability.shared
     @AppStorage(PushRegistrar.teamKey) private var teamAlerts = false
     @AppStorage(VideoReflection.idleKey) private var tallIdleReflection = false
     @State private var simGame: String = ""
@@ -227,6 +229,20 @@ struct SettingsView: View {
                         Text("Video")
                     } footer: {
                         Text("Trailers and update videos start as soon as they open. Reflection mode mirrors the playing video under the controls when the Duo stands folded like a laptop. With Reduce Motion on, videos never start on their own and there’s no mirror.")
+                    }
+
+                    if outerAvail.seen {
+                        Section {
+                            Picker("Outer display", selection: $outerCover) {
+                                ForEach(OuterCoverMode.allCases) { Text($0.title).tag($0.rawValue) }
+                            }
+                            .frame(minHeight: 52)
+                            .accessibilityIdentifier("outerCover")
+                        } header: {
+                            Text("While the Duo is open")
+                        } footer: {
+                            Text("Shows the game you’re reading, with the Playscribe mark, on the outside screen. Animated moves slowly. It’s always still when Reduce Motion or Low Power Mode is on, and your Duo can turn it off at any time.")
+                        }
                     }
 
                     #if INTERNAL

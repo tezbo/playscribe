@@ -64,6 +64,7 @@ struct PlayscribeApp: App {
                 }
                 #endif
                 .onOpenURL { model.handle(url: $0) }
+                .outerDisplayCover(model: model)
                 // G-11: System, Light or Dark (Settings > Appearance), on the windows themselves. preferredColorScheme(nil)
                 // does not hand a window back to the system once it has forced a scheme, so the window style carries it.
                 .onChange(of: AppAppearance.effective(model.data.appearance), initial: true) { _, a in AppAppearance.apply(a) }
