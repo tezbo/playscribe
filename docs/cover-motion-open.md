@@ -35,3 +35,7 @@ Still not a plain yes: the only mechanism is the camera accessory, which Apple s
 
 ### If the real Duo disagrees (FAIL)
 Say so plainly to Terry with the stills. Put the probe behind an internal test toggle in the next beta so it is checked on a real Duo. Closed-pose cover (docs/cover-motion.md) is unaffected. Apple's DTS on 22 Sep: camera is "the only supported and intended use case for dual display at present".
+
+## Camera route before App Store submission (coordinator, 8 Dec)
+
+Beta 3 (TestFlight only) registers both the external non-interactive and the camera accessory, so a real Duo shows which one the system draws. Apple DTS says camera accessories are for camera use only, so the camera route must be resolved before any App Store submission (card `s-08-outer-cover-drop-camera-route`): removed, unless a real Duo shows it is the only one that works and Nadia and Terry accept that. Beta 3 must-check: no camera permission prompt and no camera-in-use indicator while reading.
