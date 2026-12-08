@@ -84,14 +84,31 @@ export const fetchPlus = async (db: DB, fetchFn: FetchFn, log: (m: string) => vo
 
 const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10' }
 /** A title for comparing: lower case, no punctuation, roman numerals as digits ("IV-VI" and "4-6" match). */
-export const plusTitleKey = (name: string) =>
-  name
+export const plusTitleKey = (name: string) => {
+  const tokens = name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
     .split(' ')
     .map((t) => ROMAN[t] ?? t)
-    .join(' ')
+  // A run of consecutive numbers is its two ends ("IV•V•VI" and "4-6" are both "4 6"; "3 + 4" stays "3 4").
+  const num = (t?: string) => (t !== undefined && /^\d{1,2}$/.test(t) ? Number(t) : NaN)
+  const out: string[] = []
+  for (let i = 0; i < tokens.length; i++) {
+    let j = i
+    while (num(tokens[j + 1]) === num(tokens[j]) + 1) j++
+    out.push(tokens[i]!)
+    if (j > i) out.push(tokens[j]!)
+    i = j
+  }
+  return out.join(' ')
+}
+
+/** Ways to ask IGDB for one title: IGDB spells "3 + 4" as "3+4", "’" as "'", and drops or swaps punctuation. */
+export const plusSearchVariants = (name: string): string[] => {
+  const plain = name.replace(/[’‘]/g, "'")
+  return [...new Set([name, plain, plain.replace(/\s*\+\s*/g, '+'), plain.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()])]
+}
 
 const COVER_RETRY_MS = 7 * 86400e3
 
@@ -105,14 +122,24 @@ export const resolvePlusCovers = async (db: DB, igdb: Pick<Igdb, 'query'> | null
   for (const m of [...storedPlusMonths(db), ...manual]) for (const g of m.games) if (!g.coverId) names.add(g.name)
   let found = 0
   let ps5: { id: number } | undefined
+  let ps4: { id: number } | undefined
   for (const name of names) {
     const row = db.prepare('SELECT cover_id, checked_at FROM plus_covers WHERE name = ?').get(name) as { cover_id: string | null; checked_at: string } | undefined
     if (row && (row.cover_id || Date.now() - Date.parse(row.checked_at) < COVER_RETRY_MS)) continue
     try {
       ps5 ??= (await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps5"; limit 1;'))[0]
-      const safe = name.replace(/["\\]/g, ' ').slice(0, 80)
-      const rows = await igdb.query<{ name: string; cover?: { image_id: string } }>('games', `fields name,cover.image_id; search "${safe}"; where platforms = (${ps5!.id}) & cover != null; limit 10;`)
-      const hit = rows.find((r) => plusTitleKey(r.name) === plusTitleKey(name))?.cover?.image_id
+      // A PS Plus game plays on PS5 whatever IGDB lists (Amnesia: The Bunker is PS4 only there), and a bundle is the product ("Tomb Raider IV•V•VI
+      // Remastered"), so look on PS5 first, then PS4, and under each spelling of the title. The title must still match exactly.
+      ps4 ??= (await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps4--1"; limit 1;'))[0]
+      let hit: string | undefined
+      for (const platform of [ps5!.id, ps4?.id]) {
+        for (const variant of plusSearchVariants(name)) {
+          if (hit || !platform) break
+          const safe = variant.replace(/["\\]/g, ' ').slice(0, 80)
+          const rows = await igdb.query<{ name: string; cover?: { image_id: string } }>('games', `fields name,cover.image_id; search "${safe}"; where platforms = (${platform}) & cover != null; limit 10;`)
+          hit = rows.find((r) => plusTitleKey(r.name) === plusTitleKey(name))?.cover?.image_id
+        }
+      }
       db.prepare('INSERT OR REPLACE INTO plus_covers (name, cover_id, checked_at) VALUES (?, ?, ?)').run(name, hit ?? null, new Date().toISOString())
       if (hit) found++
       else log(`plus: no IGDB cover found for "${name}"`)

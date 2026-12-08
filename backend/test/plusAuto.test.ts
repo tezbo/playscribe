@@ -92,3 +92,41 @@ test('plusMissingCovers lists every lineup game left without art, so the Feed jo
   db.prepare('INSERT INTO plus_covers (name, cover_id, checked_at) VALUES (?, ?, ?)').run('Tomb Raider 4-6 Remastered', 'co1abc', new Date().toISOString())
   assert.deepEqual(plusMissingCovers(db), [])
 })
+
+test('bug-psplus-games-missing-covers: IGDB spellings, PS4-only listings and number runs still match the exact title', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const { resolvePlusCovers, withPlusCovers, plusTitleKey, plusSearchVariants } = await import('../src/plusAuto.ts')
+  assert.equal(plusTitleKey('Tomb Raider IV•V•VI Remastered'), plusTitleKey('Tomb Raider 4-6 Remastered'))
+  assert.equal(plusTitleKey('Tony Hawk’s Pro Skater 3 + 4'), plusTitleKey('Tony Hawk\'s Pro Skater 3+4'))
+  assert.notEqual(plusTitleKey('Tony Hawk’s Pro Skater 3 + 4'), plusTitleKey('Tony Hawk’s Pro Skater 3'))
+  assert.ok(plusSearchVariants('Tony Hawk’s Pro Skater 3 + 4').includes("Tony Hawk's Pro Skater 3+4"))
+  const db = openDb(':memory:')
+  const month = { month: '2026-12', from: '2026-12-01', until: '2027-01-04', games: [{ name: 'Tony Hawk’s Pro Skater 3 + 4' }, { name: 'Amnesia: The Bunker' }, { name: 'Tomb Raider 4-6 Remastered' }] }
+  db.prepare('INSERT INTO plus_months (month, data, fetched_at) VALUES (?, ?, ?)').run(month.month, JSON.stringify(month), new Date().toISOString())
+  const igdb = {
+    async query(endpoint: string, body: string) {
+      if (endpoint === 'platforms') return [{ id: body.includes('"ps5"') ? 167 : 48 }]
+      const ps5 = body.includes('(167)')
+      if (body.includes('search "Tony Hawk\'s Pro Skater 3+4"') && ps5) return [{ name: 'Tony Hawk\'s Pro Skater 3+4', cover: { image_id: 'co9hou' } }]
+      if (body.includes('Tony Hawk')) return ps5 ? [{ name: 'Tony Hawk\'s Pro Skater 3 + 4: Digital Deluxe Edition', cover: { image_id: 'co9hxo' } }] : []
+      if (body.includes('Amnesia')) return ps5 ? [] : [{ name: 'Amnesia: The Bunker', cover: { image_id: 'co5us3' } }]
+      if (body.includes('Tomb Raider')) return ps5 ? [{ name: 'Tomb Raider IV•V•VI Remastered', cover: { image_id: 'co8xtf' } }] : []
+      return []
+    },
+  } as never
+  assert.equal(await resolvePlusCovers(db, igdb), 3)
+  assert.deepEqual(withPlusCovers(db, [month])[0]!.games.map((g) => g.coverId), ['co9hou', 'co5us3', 'co8xtf'])
+})
+
+test('bug-psplus-games-missing-covers: the quality check fails with the names of lineup games that have no cover anywhere', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { plusCoverProblems } = await import('../src/quality.ts')
+  const root = mkdtempSync(join(tmpdir(), 'plus-'))
+  mkdirSync(join(root, 'v1'))
+  writeFileSync(join(root, 'v1', 'plus.json'), JSON.stringify({ version: 1, months: [{ month: '2026-12', from: '2026-12-01', until: '2027-01-04', games: [{ name: 'Amnesia: The Bunker' }, { name: 'Has One', coverId: 'abcd1' }, { name: 'In The Index' }] }] }))
+  const index = join(root, 'index.json')
+  writeFileSync(index, JSON.stringify({ games: [{ n: 'In the Index', c: 'cov123' }] }))
+  assert.deepEqual(plusCoverProblems(root, index), ['PS Plus games with no cover art: 2026-12 Amnesia: The Bunker'])
+})
