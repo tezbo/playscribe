@@ -487,6 +487,22 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
+sharecard) # imp-share-card-version-line-labels (#921): the share card as written by the share-card route, for a very long update
+  # name (long-title, PS5 9.9 official), a reported build (ps5-state live-reported, 01.006.000) and an official PS5 number
+  # (live-version, 01.004.000), on the longest catalogue name (kcd2) and Dawnwalker. Each fixture route opens its simulated
+  # update, then the share-card URL writes Documents/share-cards/<game>-<release>.png at 1080 x 1350, copied to $OUT.
+  for g in kcd2 dawnwalker; do
+    for r in long-title ps5-state/live-reported ps5-state/live-version; do
+      case $r in long-title) route="long-title/$g"; rid="qa-long-title-$g";;
+        ps5-state/*) st=${r#ps5-state/}; route="ps5-state/$g/$st"; rid="qa-ps5-state-$g-$st";; esac
+      launch -qaDemo YES -qaRoute "$route"; sleep 2
+      xcrun simctl openurl "$UDID" "playscribe://share-card/$g/$rid"; sleep 5
+    done
+  done
+  d=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null)/Documents/share-cards
+  ls "$d" 2>/dev/null | sed 's/^/sharecard wrote /'
+  for f in "$d"/*.png; do [ -f "$f" ] && cp "$f" "$OUT/$SHA-sharecard-$(basename "$f")"; done
+  [ "$(ls "$d" 2>/dev/null | wc -l)" -ge 6 ] || { echo "FAIL sharecard: wanted 6 cards"; FAILED="$FAILED sharecard"; } ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
