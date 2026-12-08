@@ -130,6 +130,10 @@ covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover a
   for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"
     launch -qaRoute library/playing -qaOverlay YES -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "2-closed-portrait-${sz%%:*}-overlay"
+  done
+  # the widest caption: Star Wars: Galactic Racer (a long name) at AX3 to AX5
+  for sz in AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
+    launch -qaRoute hero-art/381248 -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "3-galacticracer-${sz%%:*}"
   done ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
