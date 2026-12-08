@@ -476,7 +476,7 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     # The pill shows for 4 s; the first run's still came after it went (47739998088), so the outline is read every 0.5 s for 6 s
     # and the still is taken the moment the pill's words are in it.
     launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
-    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New on PS5|Patch notes added' | head -1)
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Patch notes added' | head -1)
       # Shoot the outer display straight away: snap's pose lookup first took long enough for the pill to go (47751312754).
       [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-personapush-$p-1-pill-outer-shot.png" >/dev/null 2>&1
         seen="after ${n} reads: $l"; break; }; sleep 0.5; done
