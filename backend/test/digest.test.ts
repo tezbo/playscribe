@@ -174,3 +174,16 @@ test('bug-116: a group of trophies or achievements never leads or lists (Valhall
   const fix = headlinesOf([{ title: 'Fixed', items: [item('Fixed the Reflective Revenge trophy not unlocking on PS5', 'fixed')] }] as never, '')
   assert.match(fix.headline ?? '', /Reflective Revenge trophy/)
 })
+
+test('bug-116 follow-up: a group of achievement fixes, a car-class trophy and a store item are not a checklist and keep their place', async () => {
+  const { headlinesOf } = await import('../src/digest.ts')
+  const item = (text: string) => ({ text, category: 'fixed', pcOnly: false, ps5ProOnly: false })
+  for (const title of ['Achievement Fixes', '964 Trophy', 'MX-5 Trophy', 'Trophy Lodge UI']) {
+    const h = headlinesOf([{ title, items: [item('Fixed the finish line check so a lap counts once on every track')] }] as never, '')
+    assert.match(h.headline ?? '', /finish line/, title)
+  }
+  for (const title of ['Achievements', 'New Achievements', 'Trophies & Achievements', '🏆 Steam Achievements']) {
+    const h = headlinesOf([{ title, items: [item('Ivaldi\u2019s Heir: Fully upgrade a Divine Gear to the top level')] }] as never, '')
+    assert.equal(h.headline, undefined, title)
+  }
+})
