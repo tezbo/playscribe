@@ -111,8 +111,8 @@ struct FeedRow: View {
                     }
                     if let h = release.headline {
                         // Whole words only: a capped summary ends "…" at a word boundary (Iris, AX3).
-                        if typeSize.isAccessibilitySize { WholeWordText(text: h, font: PlayscribeFont.footnote, lines: 4) }
-                        else { Text(h).font(PlayscribeFont.footnote).lineLimit(2) }
+                        // At every size: a plain two-line Text cut "Overencumberme…" inside a word at std (bug-110).
+                        WholeWordText(text: h, font: PlayscribeFont.footnote, lines: typeSize.isAccessibilitySize ? 4 : 2)
                     }
                 }
                 Spacer(minLength: 0)

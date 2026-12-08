@@ -20,7 +20,7 @@ struct CatchUpCard: View {
                 }
                 if let top = items.lazy.compactMap({ $0.release.digest?.topNew }).first(where: { !$0.isEmpty }) {
                     VStack(alignment: .leading, spacing: 2) {
-                        ForEach(top.prefix(3), id: \.self) { Text($0).font(PlayscribeFont.footnote).lineLimit(2) }
+                        ForEach(top.prefix(3), id: \.self) { WholeWordText(text: $0, font: PlayscribeFont.footnote, lines: 2) }
                     }
                 }
                 ForEach(items.prefix(3), id: \.release.id) { item in
