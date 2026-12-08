@@ -187,9 +187,11 @@ struct SideBySideUntilAX<Content: View>: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: spacing))
-        layout { content }
+        let ax = typeSize.isAccessibilitySize
+        let layout = ax ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: spacing))
+        // Stacked, every line takes the height it needs: offered less, a VStack cut the name to "Hotfix 3 (Q…" on the
+        // catch-up card (harness still, Closed AX5).
+        layout { content }.fixedSize(horizontal: false, vertical: ax)
     }
 }
 
