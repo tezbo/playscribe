@@ -487,25 +487,34 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
-notesbanner) # bug-117: how the stock alerts read on the closed display, banner untapped. Each payload is pushed with the app
-  # closed; the outline is read every 0.5 s for 6 s and the outer display shot the moment the banner is in it, with its words logged.
+notesbanner) # bug-117: how the alerts read on the closed display, banner untapped, at standard and AX5 (Ezra asked for Valhalla and
+  # Dawnwalker, the two long names). The stock payloads plus two Valhalla ones written here with the feed's words (notify.ts
+  # alertCopy / notesAddedCopy; nothing is tapped, so no ids are needed). App closed; the outline is read every 0.5 s for 6 s and
+  # the outer display shot the moment the banner shows, with its words logged. A miss shoots the screen and dumps the tree.
   fold 0 portrait; sleep 2
   launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
-  for p in persona/apex-out notes-arrived release persona/apex-notes-added; do
-    n=$(basename "$p"); xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
-    sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
-    echo "notesbanner $n push: $(xcrun simctl push "$UDID" $B "$(dirname "$0")/$p.apns" 2>&1 | tail -1)"
-    seen=""; for k in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
-      [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot.png" >/dev/null 2>&1
-        sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
-    echo "notesbanner $n: ${seen:-no banner in 6 s}"
-    # Diagnostic for a miss (apex-out in run 48162549232): what the closed display shows instead, and what is in the tree.
-    [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
-      sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
-      echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"; }
-    [ -n "$seen" ] || { echo "FAIL notesbanner $n: no banner"; FAILED="$FAILED notesbanner-$n"; }
-    sleep 8
-  done ;;
+  vh() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"%s","body":"%s"},"sound":"default","interruption-level":"active"}}' "$B" "$1" "$2"; }
+  vh "New PS5 update" "Assassin\u2019s Creed Valhalla Update 1.8.0 is out on PS5. No patch notes found yet." > "$OUT/valhalla-out.apns"
+  vh "Patch notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; sz=${size%%-*}
+    for p in "$OUT/valhalla-out" "$OUT/valhalla-notes-added" "$(dirname "$0")/notes-arrived" "$(dirname "$0")/release" \
+             "$(dirname "$0")/persona/apex-out" "$(dirname "$0")/persona/apex-notes-added"; do
+      n=$(basename "$p")-$sz; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
+      sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
+      echo "notesbanner $n push: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
+      seen=""; for k in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
+        [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot.png" >/dev/null 2>&1
+          sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
+      echo "notesbanner $n: ${seen:-no banner in 6 s}"
+      [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
+        sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
+        echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"
+        echo "FAIL notesbanner $n: no banner"; FAILED="$FAILED notesbanner-$n"; }
+      sleep 8
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
