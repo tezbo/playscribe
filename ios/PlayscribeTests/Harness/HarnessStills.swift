@@ -84,6 +84,16 @@ struct HarnessStillsTests {
                 let card = VStack { CatchUpCard(); Spacer(minLength: 0) }.padding(16)
                 rendered = try #require(await FoldHost.renderView(card, pose: HarnessPose.named(id), type: category, model: model, heightScale: CGFloat(tall)),
                                         "catchup did not render")
+            case "sharecard":
+                // bug-111 evidence: the share card with long change lines and a long name, scaled to fit the pose.
+                let card = ShareCard(gameName: "The Elder Scrolls IV: Oblivion Remastered Deluxe Anniversary Collection", updateName: "Update 1.4.2", version: "01.004.002",
+                                     changes: ["Fixed an issue where the Overencumbered status could persist after dropping items from your saddlebags, horse inventory and camp stash",
+                                               "Improved performance in the Imperial City Marketplace when many characters gather during festivals and weather changes",
+                                               "Short line"],
+                                     art: UIImage(named: "default-header-tall") ?? UIImage(), hasArt: false)
+                    .scaleEffect(0.42, anchor: .topLeading).frame(width: 454, height: 567, alignment: .topLeading)
+                rendered = try #require(await FoldHost.renderView(card, pose: HarnessPose.named(id), type: category, model: model, heightScale: CGFloat(tall)),
+                                        "sharecard did not render")
             default: throw HarnessStillError.unknownView(which)
             }
         } else {
