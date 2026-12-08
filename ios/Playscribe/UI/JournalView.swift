@@ -448,6 +448,13 @@ struct NoteSectionView: View {
     var section: NoteSection
     @State private var showPC = false
 
+    /// The count beside a group name. When the name itself already reads "Hidden for spoilers", the count is just the number,
+    /// so the row never says it twice ("Hidden for spoilers / 2, 2 hidden for spoilers", bug-114, R-5).
+    static func countLine(total: Int, hidden: Int, spoilersShown: Bool, titleHidden: Bool) -> String {
+        guard hidden > 0, !spoilersShown, !titleHidden else { return "\(total)" }
+        return "\(total), \(hidden) hidden for spoilers"
+    }
+
     var body: some View {
         let key = "cat:\(release.id):\(section.title)"
         let open = model.isExpanded(key)
@@ -463,7 +470,7 @@ struct NoteSectionView: View {
                 // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
                 let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
                 let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
-                let count = "\(ps5Items.count)\(hidden > 0 && !model.spoilersShown(release.gameID) ? ", \(hidden) hidden for spoilers" : "")"
+                let count = Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden)
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {
                     // Stacked (Iris, r054 Closed AX5): the name on its own full-width lines in whole words, the count and the

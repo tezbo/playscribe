@@ -1339,3 +1339,18 @@ struct ReaderStageTitleTests {
         #expect(overview(name: "Update 1.1", headline: "Update 1.1")?.subtitle == nil)
     }
 }
+
+@Suite("Spoiler group count line")
+struct SpoilerCountLineTests {
+    @Test("R-5, bug-114: a group already named Hidden for spoilers shows only its count")
+    func hiddenTitleShowsOnlyTheCount() {
+        #expect(NoteSectionView.countLine(total: 2, hidden: 2, spoilersShown: false, titleHidden: true) == "2")
+    }
+
+    @Test("R-5: a named group with some spoiler lines still says how many are hidden")
+    func namedGroupSaysHowManyAreHidden() {
+        #expect(NoteSectionView.countLine(total: 5, hidden: 2, spoilersShown: false, titleHidden: false) == "5, 2 hidden for spoilers")
+        #expect(NoteSectionView.countLine(total: 5, hidden: 2, spoilersShown: true, titleHidden: false) == "5")
+        #expect(NoteSectionView.countLine(total: 5, hidden: 0, spoilersShown: false, titleHidden: false) == "5")
+    }
+}
