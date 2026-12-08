@@ -48,8 +48,9 @@ const checked = igdbArg ? await checkOneGame(deps, igdbArg) : null
 if (checked) console.log('source check:', JSON.stringify(checked))
 const summary = igdbArg ? { polled: [], errors: [], skipped: [] } as unknown as Awaited<ReturnType<typeof runIngest>> : await runIngest(deps, { force: args.includes('--force') || !!until, until, hot: args.includes('--hot'), noNewReleases: args.includes('--repair-only'), games: args.includes('--games') ? args[args.indexOf('--games') + 1]!.split(',').filter(Boolean) : undefined, autoSlice, autoBudgetMs: Number(process.env.AUTO_BUDGET_MS ?? 9 * 60_000) })
 console.log(JSON.stringify(summary, null, 2))
-if (!args.includes('--hot') && !igdbArg) {
-  await fetchPlus(db, fetch, console.log)
+if (!args.includes('--hot') && !igdbArg) await fetchPlus(db, fetch, console.log)
+// Hot runs too: the feed check fails on a lineup game with no cover, and the answers are cached, so this costs nothing once they are known.
+if (!igdbArg) {
   await resolvePlusCovers(db, igdb, console.log, loadPlus().months)
   for (const m of plusMissingCovers(db, loadPlus().months)) console.log(`::warning title=PS Plus entry without cover art::${m}`)
 }
