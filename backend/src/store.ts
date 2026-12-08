@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, hasWordGap, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
+import { cleanText, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -217,6 +217,27 @@ const bracketCount = (notes: NoteSection[]) => notes.reduce((n, s) => n + (s.tit
 export const onlyRestoresBrackets = (oldNotes: NoteSection[], newNotes: NoteSection[]) =>
   countItems(newNotes) > 0 && bracketCount(newNotes) > bracketCount(oldNotes) && plainWords(tagNotes(newNotes, false, true)) === plainWords(tagNotes(oldNotes, false, true))
 
+/**
+ * A re-read that only regroups: sub-headings the old parser kept as bullets are now group titles, and a lead-in line ("In terms of
+ * other improvements and bug fixes, this update includes:") is gone. Every other word is the same, in the same order, so the
+ * new notes replace the old ones even though they hold fewer items (Terry's 7 Dec 2026 Galactic Racer notes).
+ */
+export const onlyRegroups = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
+  const withoutLeadIns = oldNotes.map((s) => ({ ...s, items: s.items.filter((i) => !LEAD_IN.test(i.text)) }))
+  return newNotes.length > oldNotes.length && countItems(newNotes) > 0 && plainWords(newNotes) === plainWords(withoutLeadIns)
+}
+
+/**
+ * A re-read that only adds spoiler flags (R-5): every item has the same text in the same group, and at least one more line is flagged
+ * (Blue Prince 1.2, 7 Dec 2026). Without this the stored notes, which have no flags, would be kept for good.
+ */
+export const onlyAddsSpoilerFlags = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
+  const flat = (n: NoteSection[]) => n.flatMap((s) => s.items.map((i) => ({ t: `${s.title}\u0000${i.text}`, f: i.spoiler === true })))
+  const a = flat(oldNotes)
+  const b = flat(newNotes)
+  return a.length > 0 && a.length === b.length && a.every((x, k) => x.t === b[k]!.t && (!x.f || b[k]!.f)) && b.filter((x) => x.f).length > a.filter((x) => x.f).length
+}
+
 const WEB_ADDRESS = /https?:\/\/|\bwww\.[a-z0-9-]+\./i
 /**
  * A re-read that only drops items holding a web address (a sign-off's social links, "[X](https://x.com/…)" read as text), every
@@ -251,7 +272,7 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const oldNotes = json<NoteSection[]>(existing.notes, [])
   const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
   const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
-  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) ? input.notes : oldNotes
+  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) || onlyRegroups(oldNotes, input.notes) || onlyAddsSpoilerFlags(oldNotes, input.notes) ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis
