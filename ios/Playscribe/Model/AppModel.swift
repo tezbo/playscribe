@@ -1570,7 +1570,7 @@ final class AppModel {
             openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, bug-notes-alert-structure-spoilers): "notes-structure/<game>" opens an update whose notes have the post's own
         // sub-headings as groups (a name with a dash, a fixes group) and one group that is all spoiler lines, which reads "Hidden for spoilers".
-        case "notes-structure" where parts.count == 1:
+        case "notes-structure" where parts.count == 1 || (parts.count == 2 && parts[1] == "scrolled"):
             let gameID = parts[0]
             let now = Date.now
             let item = { (t: String, spoiler: Bool) in NoteItem(text: t, spoiler: spoiler ? true : nil) }
@@ -1591,6 +1591,9 @@ final class AppModel {
                 simulated: true, arrivesAt: now)
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
+            // "/scrolled": the page opens at its first change group, so the sub-headed groups and "Hidden for spoilers" are on screen
+            // at every size (the reading place the page restores, as after a pose change).
+            if parts.count == 2 { nav.anchors["page-\(gameID)-\(section(gameID).rawValue)"] = ReadingPlace.encode("mark-\(release.id)-\(ChangeKind.fixed.rawValue)") }
             openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
