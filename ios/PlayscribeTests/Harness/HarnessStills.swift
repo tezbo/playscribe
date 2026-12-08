@@ -77,6 +77,13 @@ struct HarnessStillsTests {
             case "settings":
                 rendered = try #require(await FoldHost.renderView(SettingsView(), pose: HarnessPose.named(id), type: category, model: model, heightScale: CGFloat(tall)),
                                         "settings did not render")
+            case "catchup":
+                // The catch-up card alone (A6), as if the last open was long ago, so its update lines show (bug-113 evidence).
+                // Pair it with a route that leaves recent unread updates, e.g. add-game-3-updates.
+                model.catchUpSince = .distantPast
+                let card = VStack { CatchUpCard(); Spacer(minLength: 0) }.padding(16)
+                rendered = try #require(await FoldHost.renderView(card, pose: HarnessPose.named(id), type: category, model: model, heightScale: CGFloat(tall)),
+                                        "catchup did not render")
             default: throw HarnessStillError.unknownView(which)
             }
         } else {
