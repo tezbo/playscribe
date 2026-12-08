@@ -17,7 +17,7 @@ struct HarnessRealWidthDriftTests {
 
     /// real x and width, and the known harness difference (dx, dw). nil = not read on the real device yet (printed only).
     static let ledger: [String: Real] = [
-        "closed": Real(x: 16, width: 350, dx: 0, dw: -4),
+        "closed": Real(x: 16, width: 350, dx: 0, dw: 0),
         "closedLandscape": Real(x: 16, width: 220, dx: 0, dw: 0),
         "book": Real(x: 16, width: 416, dx: 0, dw: 0),
         "open": Real(x: 16, width: 520, dx: 0, dw: 0),
@@ -64,8 +64,8 @@ struct HarnessRealWidthDriftTests {
     /// real page width there. Ledger as above: harness minus real; move it only by fixing FoldHost.
     struct UpcomingReal { var pickerX: CGFloat; var tile: CGFloat; var dx: CGFloat; var dtile: CGFloat }
     static let upcoming: [String: UpcomingReal] = [
-        "open": UpcomingReal(pickerX: 16, tile: 126, dx: -44, dtile: 14),
-        "openPortrait": UpcomingReal(pickerX: 16, tile: 147, dx: -44, dtile: 0),
+        "open": UpcomingReal(pickerX: 16, tile: 126, dx: 0, dtile: 0),
+        "openPortrait": UpcomingReal(pickerX: 16, tile: 147, dx: 0, dtile: 0),
     ]
 
     @Test(.timeLimit(.minutes(3)), arguments: ["open", "openPortrait"])

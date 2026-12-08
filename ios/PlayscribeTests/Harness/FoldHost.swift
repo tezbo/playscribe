@@ -135,13 +135,23 @@ enum FoldHost {
     }
 
     /// `settle` covers the splash (about 1.1 s) and the first layout passes.
-    /// The system tab bar, hidden in every pose (qa-harness-open-width-matches-device). Offscreen UIKit draws it as a 69 pt vertical
-    /// bar with an 88 pt safe area in every pose, Open portrait included, where the Duo draws it along the bottom; the Duo's own
-    /// window already holds the room for it in the pose's safe area. It is the system's, not the app's, so its frames are never
-    /// asserted here (TB-1, the real-hinge gate). Called on every layout pass: SwiftUI can bring the bar back when it rebuilds.
-    static func hideSystemTabBar(_ vc: UIViewController) {
-        if let t = vc as? UITabBarController, !t.isTabBarHidden { t.isTabBarHidden = true }
-        for c in vc.children { hideSystemTabBar(c) }
+    /// The tab view's content gets the pose's own trailing inset, no more (qa-harness-open-width-matches-device). Offscreen, UIKit
+    /// draws the tab bar as a 69 pt vertical bar inside a floating bar container that adds 88 pt of trailing safe area in every pose,
+    /// even with the bar hidden (probe run 47950355726: hidden, selected safe area r172 = the pose's 84 + 88). On the Duo the bar sits
+    /// inside the window's own 84 pt (Closed, Open, Book) or along the bottom (Open portrait, right 0). So each tab's controller
+    /// takes off what the bar adds beyond the pose's trailing inset. Open portrait also hides the bar: the Duo has no trailing bar
+    /// there. Called on every layout pass: SwiftUI can rebuild the tab controllers. The bar is the system's; never asserted (TB-1).
+    static func fitTabContent(_ vc: UIViewController, pose: HarnessPose) {
+        if let t = vc as? UITabBarController {
+            let portraitOpen = !pose.landscape && !pose.compactWidth && pose.division == nil
+            if t.isTabBarHidden != portraitOpen { t.isTabBarHidden = portraitOpen }
+            for c in t.viewControllers ?? [] {
+                let had = c.additionalSafeAreaInsets.right
+                let extra = c.view.safeAreaInsets.right - had - pose.safeArea.right
+                if abs(extra + had) > 0.5 { c.additionalSafeAreaInsets.right = -extra }
+            }
+        }
+        for c in vc.children { fitTabContent(c, pose: pose) }
     }
 
     static func render(_ pose: HarnessPose, type: UIContentSizeCategory = .large, model: AppModel = demoModel(),
@@ -193,7 +203,7 @@ enum FoldHost {
         // The window inherits a safe area from the scene's real screen (the sim's own camera side), which would add to the
         // pose's. Lay out once with none added, read what was inherited, then add only the difference.
         window.layoutIfNeeded()
-        hideSystemTabBar(hc)
+        fitTabContent(hc, pose: pose)
         hc.view.layoutIfNeeded()
         let inherited = hc.view.safeAreaInsets
         var t = pose.safeArea
@@ -208,7 +218,7 @@ enum FoldHost {
         var passes = 0, same = 0
         var last: [CGRect] = [], lastNamed: [String: CGRect] = [:]
         while true {
-            hideSystemTabBar(hc)
+            fitTabContent(hc, pose: pose)
             window.layoutIfNeeded()
             try? await Task.sleep(for: step)
             passes += 1
@@ -286,7 +296,7 @@ enum FoldHost {
         var same = 0, passes = 0
         var last: [CGRect] = [], lastNamed: [String: CGRect] = [:]
         while true {
-            hideSystemTabBar(hc)
+            fitTabContent(hc, pose: pose)
             r.window.layoutIfNeeded()
             try? await Task.sleep(for: .milliseconds(150))
             passes += 1
