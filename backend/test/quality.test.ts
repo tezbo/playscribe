@@ -125,6 +125,11 @@ test('bug-update-name-us-date-format: a date typed in an update name reads day m
   assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-01-20')), 'Hotfix 1.20.2024')
   assert.equal(dayMonthDates('Cooldown 30/28/26', at('2026-05-01')), 'Cooldown 30/28/26')
   assert.equal(dayMonthDates('Update 1.0.114', at('2026-05-01')), 'Update 1.0.114')
+  // Calendar-style versions are not dates, and a letter after the digits means it is not one either.
+  assert.equal(dayMonthDates('Update 2026.4.1', at('2026-12-01')), 'Update 2026.4.1')
+  assert.equal(dayMonthDates('Hotfix 2026.3.1', at('2026-10-30')), 'Hotfix 2026.3.1')
+  assert.equal(dayMonthDates('Patch 2022.2.8s', at('2022-02-08')), 'Patch 2022.2.8s')
+  assert.equal(dayMonthDates('Update 2026.12.1', at('2026-12-01')), 'Update 1 Dec 2026')
   assert.equal(dayMonthDates('Update 1.2.25', at('2025-02-01')), 'Update 1.2.25')
   assert.equal(dayMonthDates('Patch 03/04/2026', at('2025-01-01')), 'Patch 03/04/2026')
 })
