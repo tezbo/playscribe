@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, kineticIndex, kineticArticle, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
+import { fetchPosts, looksLikePatch, bodyAnnouncesPatch, kineticIndex, kineticArticle, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -915,4 +915,13 @@ test('kineticNews reads Kinetic Games\' index and a patch-notes article (Phasmop
   assert.match(body, /Console Specific Fixes\nFixed an issue where PS5 players/)
   assert.doesNotMatch(body, /Privacy/)
   assert.equal(kineticArticle('<main>nothing</main>'), '')
+})
+
+test('a "FIX 1.55" title and "we have just released a small update" are patch posts; "fix" alone and a sale are not (Dying Light, 19 Mar 2026)', () => {
+  assert.equal(looksLikePatch('DYING LIGHT FIX 1.55'), true)
+  assert.equal(looksLikePatch('Hotfix 2.1.3 is live'), true)
+  assert.equal(looksLikePatch('Quick fix for the bundle'), false)
+  assert.equal(looksLikePatch('Dying Light anniversary sale'), false)
+  assert.equal(bodyAnnouncesPatch('Survivors! We have just released a small update for Dying Light, which addresses an issue that occurred when loading saves. Download the latest version - 1.55.'), true)
+  assert.equal(bodyAnnouncesPatch('We have just released a trailer for the next season.'), false)
 })
