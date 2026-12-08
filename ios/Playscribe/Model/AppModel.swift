@@ -1596,14 +1596,16 @@ final class AppModel {
             // "/scrolled": the page opens at its first change group, so the sub-headed groups and "Hidden for spoilers" are on screen
             // at every size (the reading place the page restores, as after a pose change).
             // The pushed update page (Closed, Tabletop) restores from `detail-restore-<id>` once; the Page (Open, Book) from `page-<game>-<section>`.
+            tick()
+            NotificationService.shared.qaScheduleLog += "; notes-structure: found \(self.release(gameID, release.id) != nil)"
+            openRelease(gameID: gameID, releaseID: release.id)
+            // Set after the open: opening a game afresh drops that game's reading places (bug-106), which is why the keys set before
+            // it never reached the page (diagnostic "restore none").
             if parts.count == 2 {
                 let place = ReadingPlace.encode("mark-\(release.id)-\(ChangeKind.fixed.rawValue)")
                 nav.anchors[ReleaseDetailView.restoreKey(release.id)] = place
                 nav.anchors["page-\(gameID)-\(section(gameID).rawValue)"] = place
             }
-            tick()
-            NotificationService.shared.qaScheduleLog += "; notes-structure: found \(self.release(gameID, release.id) != nil)"
-            openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
         case "ps4-update" where parts.count == 1:
