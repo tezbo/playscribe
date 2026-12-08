@@ -504,6 +504,11 @@ test('core-pc-only-13: a version number reused over a year later is a new patch,
 test('plain alerts (Terry 7 Dec 2026): the game name as title, one of three generic bodies, nothing quoted from the notes', () => {
   assert.deepEqual(alertCopy('Dawnwalker'), { title: 'Dawnwalker', body: 'Dawnwalker has a new PS5 update. See what changed.' })
   assert.equal(alertCopy('Star Wars: Galactic Racer').body, 'Star Wars: Galactic Racer has a new PS5 update. See what changed.')
+  // Iris (8 Dec 2026): a long game name is never cut by us. The banner wraps, and any cut is the system's, on a whole word; the title carries the name too.
+  const longName = 'Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway'
+  assert.equal(alertCopy(longName).body, `${longName} has a new PS5 update. See what changed.`)
+  assert.equal(alertCopy(longName, false).body, `${longName} has a new PS5 update. No patch notes yet.`)
+  assert.equal(alertCopy(longName).title, longName)
   // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
   assert.deepEqual(alertCopy('Dawnwalker', false), { title: 'Dawnwalker', body: 'Dawnwalker has a new PS5 update. No patch notes yet.' })
 })

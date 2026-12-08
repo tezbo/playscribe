@@ -146,6 +146,9 @@ struct ModelTests {
         bare.notes = []
         #expect(NotificationService.body(for: bare, game: "Star Wars: Galactic Racer") == "Star Wars: Galactic Racer has a new PS5 update. No patch notes yet.")
         #expect(NotificationService.latestBody(for: bare, game: "Elden Ring") == "Elden Ring has a new PS5 update. See what changed.")
+        // Iris (8 Dec 2026): a long name is never cut by the app; the banner wraps and the system cuts on a whole word.
+        let long = "Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway"
+        #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update. See what changed.")
         #expect(NotificationService.notesAddedBody(game: "Elden Ring") == "Patch notes for the latest Elden Ring update are here. See what changed.")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "The Blood of Dawnwalker, 3 new updates")
         #expect(c.threadIdentifier == "dawnwalker")
