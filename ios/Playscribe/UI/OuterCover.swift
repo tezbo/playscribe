@@ -15,6 +15,8 @@ enum OuterCoverMode: String, CaseIterable, Identifiable {
 @Observable final class OuterCoverAvailability {
     static let shared = OuterCoverAvailability()
     var available = false
+    /// QA only (`-qaRoute settings/outer`): lead Settings with the row so a still of the top of the form shows it.
+    var leadsSettings = false
     var seen = UserDefaults.standard.bool(forKey: OuterCoverMode.seenKey)
     func report(_ value: Bool) {
         available = value

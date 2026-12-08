@@ -61,6 +61,22 @@ struct SettingsView: View {
         .accessibilityHint(title == "From" ? "Sets when quiet hours start" : "Sets when quiet hours end")
     }
 
+    @ViewBuilder private var outerCoverSection: some View {
+        if outerAvail.seen {
+            Section {
+                Picker("Outer display", selection: $outerCover) {
+                    ForEach(OuterCoverMode.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                .frame(minHeight: 52)
+                .accessibilityIdentifier("outerCover")
+            } header: {
+                Text("While the Duo is open")
+            } footer: {
+                Text("Shows the game you’re reading, with the Playscribe mark, on the outside screen. Animated moves slowly. It’s always still when Reduce Motion or Low Power Mode is on, and your Duo can turn it off at any time.")
+            }
+        }
+    }
+
     var body: some View {
         @Bindable var model = model
         NavigationStack {
@@ -74,6 +90,7 @@ struct SettingsView: View {
             Form {
                 // Light: the app's cream (bg) behind surface cards, not the system grey and white (Iris, beta 4). Dark is unchanged.
                 CardSections(rowFill: scheme == .light ? PlayscribeRole.surface : nil) {
+                    if outerAvail.leadsSettings { outerCoverSection }
                     // Tabletop's panel is half a screen: the build version leads, so it is on screen
                     // without scrolling (Terry checks it to verify the build).
                     if duo.pose == .tabletop {
@@ -231,19 +248,7 @@ struct SettingsView: View {
                         Text("Trailers and update videos start as soon as they open. Reflection mode mirrors the playing video under the controls when the Duo stands folded like a laptop. With Reduce Motion on, videos never start on their own and there’s no mirror.")
                     }
 
-                    if outerAvail.seen {
-                        Section {
-                            Picker("Outer display", selection: $outerCover) {
-                                ForEach(OuterCoverMode.allCases) { Text($0.title).tag($0.rawValue) }
-                            }
-                            .frame(minHeight: 52)
-                            .accessibilityIdentifier("outerCover")
-                        } header: {
-                            Text("While the Duo is open")
-                        } footer: {
-                            Text("Shows the game you’re reading, with the Playscribe mark, on the outside screen. Animated moves slowly. It’s always still when Reduce Motion or Low Power Mode is on, and your Duo can turn it off at any time.")
-                        }
-                    }
+                    if !outerAvail.leadsSettings { outerCoverSection }
 
                     #if INTERNAL
                     // Next to Video, so it is a short scroll at the default size (Mac at 6bc9f703: below the team sections it was

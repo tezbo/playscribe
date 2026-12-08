@@ -1334,6 +1334,8 @@ final class AppModel {
         case "settings":
             settingsOpen = true
             if parts.first == "quiet" { data.quietHours = QuietHours() }
+            // `settings/outer`: shows the Outer display row, which a real Duo shows only once the system offers the display.
+            if parts.first == "outer" { OuterCoverAvailability.shared.seen = true; OuterCoverAvailability.shared.leadsSettings = true }
         case "tag" where parts.count == 1: if let v = Verification(rawValue: parts[0]) { tagExplainer = v }
         case "library":
             nav.tab = .library; nav.gameID = nil
