@@ -1,0 +1,25 @@
+name: Duo outer-display probe
+
+# Diagnostic for docs/cover-motion.md scene 2: does a scene accessory draw on the Duo's OUTER display while the device is open?
+# Stage 1 (this file): print the real SDK API shape. Evidence only; not a required check. Throwaway: remove before #465 merges.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/duo-outer-probe.yml', 'ios/tools/qa/outer-probe/**']
+
+jobs:
+  api:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - run: sudo xcode-select -s /Applications/Xcode_27.1.app && xcodebuild -version
+      - name: SDK API shape
+        run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path); echo "SDK=$SDK"
+          for f in $(find "$SDK/System/Library/Frameworks/SwiftUI.framework" "$SDK/System/Library/Frameworks/UIKit.framework" -name '*.swiftinterface' -not -name '*private*' 2>/dev/null | head -8); do
+            echo "=== $f"; grep -nE "ExternalNonInteractive|CameraCaptureAccessory|SceneAccessory|sceneAccessory|ExternalDisplayNonInteractive|AccessoryAvailab|onAvailabilityChange" "$f" | head -60
+          done
+          grep -rn "ExternalDisplayNonInteractive" "$SDK/System/Library/Frameworks/UIKit.framework/Headers" 2>/dev/null | head
+      - name: Simulator displays
+        run: xcrun simctl list devices available | grep -i duo | head; xcrun simctl list runtimes | grep -i 27
