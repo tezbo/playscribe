@@ -31,3 +31,13 @@ test('baseline coverage: counts games with no info record and hand-checked troph
   assert.equal(r.trophies, 1)
   assert.equal(r.maps, 1)
 })
+
+test('baseline coverage: counts games with no PS5 date that have updates apart', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'base-'))
+  for (const d of ['v1/info', 'v1/games']) mkdirSync(join(dir, d), { recursive: true })
+  const game = (id: string, igdbId: number, ps5Release: string | null, releaseCount: number) => ({ id, igdbId, cover: 'c1', artwork: 'a1', squareCover: null, ps5Release, releaseCount, ps5TitleIds: [] })
+  writeFileSync(join(dir, 'v1/index.json'), JSON.stringify({ games: [game('ps4-on-ps5', 1, null, 3), game('dated', 2, '2026-01-01', 3), game('nothing', 3, null, 0)] }))
+  writeFileSync(join(dir, 'v1/info/0.json'), JSON.stringify({ games: {} }))
+  for (const id of ['ps4-on-ps5', 'dated']) writeFileSync(join(dir, `v1/games/${id}.json`), JSON.stringify({ releases: [{ platforms: [{ platform: 'ps5' }] }] }))
+  assert.equal(coverage(dir).noPs5DateWithUpdates, 1)
+})
