@@ -67,7 +67,7 @@ struct CompanionGlance: View {
                 .fixedSize(horizontal: false, vertical: true)
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
-                Text(f.value).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeColor.textPrimary)
+                Text(f.value).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textPrimary)
                     .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
                     .fixedSize(horizontal: false, vertical: true)
                 if let d = f.detail {
