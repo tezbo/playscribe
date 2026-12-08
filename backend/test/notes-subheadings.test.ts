@@ -1,0 +1,102 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { extractNotes } from '../src/ingest/notes.ts'
+import { headlinesOf } from '../src/digest.ts'
+import { alertCopy } from '../src/push/notify.ts'
+
+// Terry 7 Dec 2026, STAR WARS: Galactic Racer "Speed Legends Update": bold-only lines were bullets inside the group above.
+const POST = `[b]Multiplayer Balance - Fola Kanjen:[/b]
+[list]
+[*]The Bounce Back trait now permanently increases Speed rather than granting Surging.
+[/list]
+[b]Multiplayer Balance – Nik Skandaro [/b]
+[list]
+[*]Power to Thrusters trait lasts for 15s (previously 10s).
+[/list]
+In terms of other improvements and bug fixes, this update includes:
+
+[b]Multiplayer Improvements and Fixes[/b]
+[list]
+[*]Fixed an issue where a player could lose credits in Multiplayer.
+[/list]`
+
+test('a bold-only line is a sub-heading, and a lead-in line is not a change', () => {
+  const n = extractNotes(POST)
+  assert.deepEqual(n.map((s) => [s.title, s.items.length]), [['Multiplayer Balance - Fola Kanjen', 1], ['Multiplayer Balance – Nik Skandaro', 1], ['Multiplayer Improvements and Fixes', 1]])
+  assert.ok(!n.flatMap((s) => s.items).some((i) => /other improvements|Nik Skandaro/.test(i.text)))
+})
+
+test('a bold lead-in to a sentence on the same line stays text', () => {
+  const n = extractNotes('[b]Fixed:[/b] the menu crash on start.\n[b]Note[/b] this is a longer sentence about things.')
+  assert.equal(n.length, 1)
+  assert.equal(n[0]!.items.length, 2)
+})
+
+test('headline and key changes are real changes, not headings or lead-ins; the alert quotes nothing', () => {
+  const n = extractNotes(POST)
+  const h = headlinesOf(n, '')
+  assert.ok(![h.headline, ...(h.keyChanges ?? [])].some((t) => /Nik Skandaro|includes|Improvements and Fixes/.test(t ?? '')))
+  assert.equal(alertCopy('Star Wars: Galactic Racer').body, 'Star Wars: Galactic Racer has a new PS5 update. See what changed.')
+})
+
+test('spoilers: a [spoiler] span and lines after a spoiler warning are flagged, and never lead an alert', () => {
+  const n = extractNotes('[h2]Story[/h2]\n[list]\n[*]Added a long fight with the secret boss Vorrak at the end.\n[/list]\n[spoiler][list][*]Vorrak now drops the Crown of Ash when defeated.[/list][/spoiler]\n[list][*]Fixed a crash when opening the map screen.[/list]')
+  const items = n.flatMap((s) => s.items)
+  assert.equal(items.find((i) => /Crown/.test(i.text))?.spoiler, true)
+  assert.equal(items.find((i) => /crash/.test(i.text))?.spoiler, undefined)
+  const w = extractNotes('Be advised, the following notes contain spoilers.\n- Vorrak was moved to the final act of the game story.\n- Another story change that follows.')
+  assert.deepEqual(w.flatMap((s) => s.items.map((i) => i.spoiler === true)), [false, true, true])
+  assert.ok(!(headlinesOf(w).headline ?? '').includes('Vorrak'))
+})
+
+test('negative cases: Windows paths and emoji stay as they were', () => {
+  const n = extractNotes('- Moved saves to C:\\Users\\Name\\Saves folder.\n- Fixed save handling in mods.\n- 👨‍👩‍👧 Family badge added.')
+  assert.deepEqual(n[0]!.items.map((i) => i.text), ['Moved saves to C:\\Users\\Name\\Saves folder.', 'Fixed save handling in mods.', '👨‍👩‍👧 Family badge added.'])
+})
+
+test('a re-read that only regroups replaces the stored notes; one that drops words does not', async () => {
+  const { onlyRegroups } = await import('../src/store.ts')
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const old = [{ title: 'Balance', items: [item('Fix A.'), item('Multiplayer Fixes'), item('Fix B.'), item('In terms of other fixes, this update includes:')] }]
+  assert.equal(onlyRegroups(old, [{ title: 'Balance', items: [item('Fix A.')] }, { title: 'Multiplayer Fixes', items: [item('Fix B.')] }]), true)
+  assert.equal(onlyRegroups(old, [{ title: 'Balance', items: [item('Fix A.')] }, { title: 'Multiplayer Fixes', items: [] }]), false)
+})
+
+// Priya's feed-wide diff (7 Dec 2026): Hades II had 397 items become 512 because an inline [spoiler] span split its line.
+test('an inline [spoiler] span flags its whole line and never splits it', () => {
+  const post = '[list]\n[*]Fixed the boss [spoiler]Typhon[/spoiler] not appearing after the third phase.\n[*]Added a new weapon aspect, [spoiler]Aspect of Zagreus[/spoiler], to the arsenal.\n[*]Fixed a crash on the map screen.\n[/list]'
+  const items = extractNotes(post).flatMap((s) => s.items)
+  assert.equal(items.length, 3)
+  assert.equal(items[0]!.text, 'Fixed the boss Typhon not appearing after the third phase.')
+  assert.deepEqual(items.map((i) => i.spoiler === true), [true, true, false])
+  assert.equal(items[1]!.text, 'Added a new weapon aspect, Aspect of Zagreus, to the arsenal.')
+})
+
+test('a re-read that only adds spoiler flags replaces the stored notes; one that changes a word does not', async () => {
+  const { onlyAddsSpoilerFlags } = await import('../src/store.ts')
+  const item = (text: string, spoiler?: boolean) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const, ...(spoiler ? { spoiler } : {}) })
+  const old = [{ title: 'Fixes', items: [item('Fixed the boss Typhon.'), item('Fixed a crash.')] }]
+  assert.equal(onlyAddsSpoilerFlags(old, [{ title: 'Fixes', items: [item('Fixed the boss Typhon.', true), item('Fixed a crash.')] }]), true)
+  assert.equal(onlyAddsSpoilerFlags(old, [{ title: 'Fixes', items: [item('Fixed the boss Typhon!', true), item('Fixed a crash.')] }]), false)
+  assert.equal(onlyAddsSpoilerFlags(old, old), false)
+})
+
+test('a hedged spoiler warning flags nothing; a definite one flags the lines after it (AC Shadows 1.0.2)', () => {
+  const hedged = extractNotes('[h2]LIST OF BUG FIXES[/h2]\nSPOILER WARNING - Please keep in mind that some of the descriptions below may contain spoilers. Proceed at your own risk!\n- Fixed a crash in the opening mission.\n- Fixed a stuck door in the castle.')
+  assert.equal(hedged.flatMap((s) => s.items).filter((i) => i.spoiler).length, 0)
+  const definite = extractNotes('[h2]Fixes[/h2]\nBe advised, the following notes contain spoilers.\n- Fixed a crash in the opening mission.')
+  assert.equal(definite.flatMap((s) => s.items).filter((i) => i.spoiler).length, 1)
+})
+
+test('credit and spec lines never lead a release (Priya, 7 Dec 2026: Ys IX, Trails, Primal Planet)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const n = [{ title: 'Changes', items: [it('Translator: Du Zhao, GAME KING'), it('Graphics: Intel HD Graphics 620 (Integrated)'), it('Tested on Ubuntu 16.04: 1.b) Mac OS X'), it('Fixed a crash when loading a save file.')] }]
+  assert.equal(headlinesOf(n, '').headline, 'Fixed a crash when loading a save file')
+})
+
+test('a real line that begins "Available" or "Version" is not taken for a sub-heading (Launch rows)', () => {
+  const it = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  assert.equal(headlinesOf([{ title: 'Launch', items: [it('Available on PC, PlayStation 5 and Xbox Series X|S')] }], '').headline, 'Available on PC, PlayStation 5 and Xbox Series X|S')
+  // and a capitalised sub-heading still is one
+  assert.equal(headlinesOf([{ title: 'Changes', items: [it('Multiplayer Balance – Nik Skandaro')] }], '').headline, undefined)
+})

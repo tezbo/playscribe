@@ -2940,6 +2940,40 @@
       "links": {
         "official": "https://blackdesert.pearlabyss.com/Console/"
       }
+    },
+    "phasmophobia-132516": {
+      "name": "Phasmophobia",
+      "igdbId": 132516,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "phasmophobia-kinetic-news",
+          "kind": "kineticNews",
+          "url": "https://kineticgames.co.uk/news",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit",
+          "mentions": [
+            "Phasmophobia"
+          ]
+        },
+        {
+          "id": "phasmophobia-132516-steam",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/739630/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ]
     }
   }
 }

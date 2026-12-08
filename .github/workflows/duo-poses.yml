@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       route: { description: 'qaRoute to launch', default: 'library/playing' }
+      size: { description: 'Dynamic Type size for simctl ui content_size, e.g. accessibility-extra-extra-extra-large (AX5); empty = default', default: '' }
   push:
     branches: ['claude/**']
     paths: ['.github/workflows/duo-poses.yml']
@@ -18,6 +19,7 @@ jobs:
     timeout-minutes: 45
     env:
       ROUTE: ${{ inputs.route || 'library/playing' }}
+      SIZE: ${{ inputs.size }}
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/Xcode_27.1.app && brew install xcodegen && (cd ios && xcodegen generate)
@@ -37,6 +39,9 @@ jobs:
           xcodebuild build -project ios/Playscribe.xcodeproj -scheme Playscribe -destination "id=$UDID" \
             -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep error: build.log | head; exit 1; }
           xcrun simctl install "$UDID" "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+      - name: Text size
+        if: env.SIZE != ''
+        run: xcrun simctl ui "$UDID" content_size "$SIZE"
       - name: Fold through the poses (3 runs; Quinn's Tabletop sweep)
         run: |
           mkdir -p out

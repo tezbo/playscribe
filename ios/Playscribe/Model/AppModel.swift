@@ -1568,6 +1568,44 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, bug-notes-alert-structure-spoilers): "notes-structure/<game>" opens an update whose notes have the post's own
+        // sub-headings as groups (a name with a dash, a fixes group) and one group that is all spoiler lines, which reads "Hidden for spoilers".
+        case "notes-structure" where parts.count == 1 || (parts.count == 2 && parts[1] == "scrolled"):
+            let gameID = parts[0]
+            let now = Date.now
+            // Already due: an update that arrives a second later is not found by openRelease, which pushes the Missing page first and eats the restore place.
+            let due = now.addingTimeInterval(-60)
+            let item = { (t: String, spoiler: Bool) in NoteItem(text: t, spoiler: spoiler ? true : nil) }
+            let release = Release(
+                id: "qa-notes-structure-\(gameID)", gameID: gameID,
+                displayName: "Speed Legends Update", kind: .major, kindBasis: .studio, announcedAt: now,
+                notes: [
+                    NoteSection(title: "Multiplayer Balance – Nik Skandaro", items: [item("Power to Thrusters trait lasts for 15s (previously 10s).", false), item("Keep your Cool trait now works in fourth position or lower.", false)]),
+                    NoteSection(title: "Multiplayer Improvements and Fixes", items: [item("Fixed an issue where a player could lose credits in multiplayer.", false), item("Improved the presentation of the tournament results screen.", false)]),
+                    NoteSection(title: "Story changes", items: [item("A hidden character now joins the final race.", true), item("The ending cutscene was extended.", true)]),
+                ],
+                sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: Field(value: "9.9", verification: .official, sourceID: "simulated", checkedAt: now),
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: "Power to Thrusters trait lasts for 15s (previously 10s)", summary: "QA fixture. Not a real release.", keyChanges: [],
+                simulated: true, arrivesAt: due)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            // "/scrolled": the page opens at its first change group, so the sub-headed groups and "Hidden for spoilers" are on screen
+            // at every size (the reading place the page restores, as after a pose change).
+            // The pushed update page (Closed, Tabletop) restores from `detail-restore-<id>` once; the Page (Open, Book) from `page-<game>-<section>`.
+            tick()
+            NotificationService.shared.qaScheduleLog += "; notes-structure: found \(self.release(gameID, release.id) != nil)"
+            openRelease(gameID: gameID, releaseID: release.id)
+            // Set after the open: opening a game afresh drops that game's reading places (bug-106), which is why the keys set before
+            // it never reached the page (diagnostic "restore none").
+            if parts.count == 2 {
+                let place = ReadingPlace.encode("mark-\(release.id)-\(ChangeKind.fixed.rawValue)")
+                nav.anchors[ReleaseDetailView.restoreKey(release.id)] = place
+                nav.anchors["page-\(gameID)-\(section(gameID).rawValue)"] = place
+            }
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
         case "ps4-update" where parts.count == 1:

@@ -1,5 +1,15 @@
 [
  {
+  "id": "audit-hidden-previews",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Audit: every approved feature still switched off for testers",
+  "est": null,
+  "act": 0.4,
+  "est_wait": null,
+  "act_wait": 0.0
+ },
+ {
   "id": "bug-055-feed-steam-announcements",
   "shape": "backend",
   "sprint": null,
@@ -180,6 +190,126 @@
   "act_wait": 3.0
  },
  {
+  "id": "bug-096-tabletop-ax5-sort-menu-offscreen",
+  "shape": "ui_fix",
+  "sprint": "S1",
+  "title": "At AX5 in Tabletop, the sort menu's Name item starts past the screen edge",
+  "est": null,
+  "act": 0.6,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
+  "id": "bug-097-same-note-line-repeated",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "The same note line shows up to five times on one update",
+  "est": 1.4,
+  "act": 1.6,
+  "est_wait": 0.7,
+  "act_wait": 0.2
+ },
+ {
+  "id": "bug-098-note-groups-regressed",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Duplicate and jargon note groups are back (Minecraft 26.60)",
+  "est": 3.5,
+  "act": 4.0,
+  "est_wait": 1.0,
+  "act_wait": 1.0
+ },
+ {
+  "id": "bug-099-unfold-stage-above-loses-place",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Unfolding to stage-above loses the reading place (third build in a row)",
+  "est": null,
+  "act": 1.5,
+  "est_wait": null,
+  "act_wait": 1.1
+ },
+ {
+  "id": "bug-100-live-service-notes-not-patches",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Live-service games show maintenance notices, trailers and news as their updates",
+  "est": 5.0,
+  "act": 5.0,
+  "est_wait": 2.0,
+  "act_wait": 2.0
+ },
+ {
+  "id": "bug-101-new-releases-no-updates",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Big new releases show no updates weeks after launch (Modern Warfare 4)",
+  "est": 2.6,
+  "act": 1.2,
+  "est_wait": 0.7,
+  "act_wait": 0.2
+ },
+ {
+  "id": "bug-102-headline-picks-minor-line",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "The update headline is the first note line, even when it's a minor one",
+  "est": 0.9,
+  "act": 0.8,
+  "est_wait": 0.7,
+  "act_wait": 0.1
+ },
+ {
+  "id": "bug-103-add-button-covers-search-result",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "\"Add 1 game\" covers the only search result above the keyboard",
+  "est": null,
+  "act": 3.0,
+  "est_wait": null,
+  "act_wait": 2.5
+ },
+ {
+  "id": "bug-105-search-older-edition-first",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Search lists last year's edition first (FC 26 above FC 27)",
+  "est": 0.8,
+  "act": 0.6,
+  "est_wait": 1.0,
+  "act_wait": 0.5
+ },
+ {
+  "id": "bug-108-pill-missing-for-searched-games",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "No in-app alert pill for games added from search",
+  "est": 0.6,
+  "act": 0.8,
+  "est_wait": 1.0,
+  "act_wait": 0.8
+ },
+ {
+  "id": "bug-108-symbol-only-note-headings",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "A note group titled with symbols only ('________', an emoji) shows as its own group",
+  "est": 1.0,
+  "act": 1.2,
+  "est_wait": 0.5,
+  "act_wait": 0.5
+ },
+ {
+  "id": "bug-109-aniimo-preview-row",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Aniimo shows an update preview as a PC-only update",
+  "est": 0.5,
+  "act": 0.4,
+  "est_wait": null,
+  "act_wait": null
+ },
+ {
   "id": "bug-blocked-video-tap-targets",
   "shape": "ui_fix",
   "sprint": null,
@@ -208,6 +338,16 @@
   "act": 1.5,
   "est_wait": 1.5,
   "act_wait": 2.0
+ },
+ {
+  "id": "bug-long-word-ax5-closed-overwide-scale",
+  "shape": "ui_fix",
+  "sprint": "S3",
+  "title": "A very long single word scales down before it breaks by letter (AX5 Closed column)",
+  "est": 0.7,
+  "act": 0.8,
+  "est_wait": 1.0,
+  "act_wait": 0.4
  },
  {
   "id": "bug-playing-upcoming-switch-ax5-small",
@@ -250,6 +390,66 @@
   "act_wait": 6.0
  },
  {
+  "id": "ci-ios-ui-main-watch",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "iOS UI runs on main after app changes, so a red test can't sit unseen",
+  "est": 0.6,
+  "act": 0.7,
+  "est_wait": 0.7,
+  "act_wait": 0.4
+ },
+ {
+  "id": "ci-sign-gate-startup-failure",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "Sign gate fails to start on every new PR push (startup_failure since 2 Dec)",
+  "est": null,
+  "act": 0.4,
+  "est_wait": null,
+  "act_wait": 0.6
+ },
+ {
+  "id": "ci-sign-gate-test-only-lane",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "Sign gate: test-only PRs skip the design sign",
+  "est": 0.3,
+  "act": 0.3,
+  "est_wait": 0.5,
+  "act_wait": 0.1
+ },
+ {
+  "id": "ci-ui-tests-hidden-failures",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "UI test failures show as a green check in CI",
+  "est": 1.0,
+  "act": 1.5,
+  "est_wait": 0.7,
+  "act_wait": 2.3
+ },
+ {
+  "id": "companion-igdb-base-a",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Companion IGDB basics, part A: feed fields",
+  "est": 0.5,
+  "act": 1.2,
+  "est_wait": 0.6,
+  "act_wait": null
+ },
+ {
+  "id": "companion-igdb-base-b",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Companion IGDB basics, part B: link rows and no-blank fallback",
+  "est": 0.5,
+  "act": 0.7,
+  "est_wait": 0.6,
+  "act_wait": null
+ },
+ {
   "id": "companion-scaffold",
   "shape": "feature",
   "sprint": null,
@@ -258,6 +458,16 @@
   "act": 5.0,
   "est_wait": null,
   "act_wait": 4.0
+ },
+ {
+  "id": "copy-lint-feed-strings",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "Copy checks cover text that comes from data, not only from code",
+  "est": 0.6,
+  "act": 1.4,
+  "est_wait": 0.7,
+  "act_wait": 0.9
  },
  {
   "id": "copy-update-list-year-and-reported",
@@ -290,6 +500,16 @@
   "act_wait": 4.0
  },
  {
+  "id": "core-s3-assumed-rows-studio-source",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Top-100 assumed PS5 rows: find a studio source per game, 10 games first",
+  "est": 1.2,
+  "act": 2.0,
+  "est_wait": 0.6,
+  "act_wait": null
+ },
+ {
   "id": "core-stale-14-source-fixes",
   "shape": "backend",
   "sprint": "S1",
@@ -320,6 +540,26 @@
   "act_wait": 0.4
  },
  {
+  "id": "core-valorant-riot-notes",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Valorant: read Riot's patch-notes articles so PS5 gets its weekly updates",
+  "est": 3.0,
+  "act": 2.0,
+  "est_wait": 0.5,
+  "act_wait": 0.3333333333333333
+ },
+ {
+  "id": "data-jun-beta1-findings",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Re-check Jun's beta 1 data findings on the live feed: Fortnite source, Destiny 2 stopping at 9 June, FC 26 above FC 27 i",
+  "est": 1.1,
+  "act": 0.6,
+  "est_wait": 0.6,
+  "act_wait": null
+ },
+ {
   "id": "data-pc-only-titles-as-ps5",
   "shape": "backend",
   "sprint": "S1",
@@ -328,6 +568,16 @@
   "act": 0.3,
   "est_wait": 0.75,
   "act_wait": 0.1
+ },
+ {
+  "id": "feed-health-weekly-summary",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Weekly feed-health summary: info field counts and gaps in the run summary",
+  "est": 0.4,
+  "act": 0.4,
+  "est_wait": 0.6,
+  "act_wait": null
  },
  {
   "id": "feed-log-lines-to-step",
@@ -358,6 +608,26 @@
   "act": 2.0,
   "est_wait": null,
   "act_wait": 24.0
+ },
+ {
+  "id": "jun-alert-test-push",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "Simulated alert pushes for Jun's persona sessions",
+  "est": 1.4,
+  "act": 1.3,
+  "est_wait": 0.8,
+  "act_wait": 1.1
+ },
+ {
+  "id": "oia-0207-12-no-card-no-merge",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "No card, no merge: every PR links its board card, and the card has an estimate",
+  "est": 0.7,
+  "act": 1.0,
+  "est_wait": 1.0,
+  "act_wait": null
  },
  {
   "id": "pill-clear-of-hero-open-landscape",
@@ -400,6 +670,36 @@
   "act_wait": 0.3333333333333333
  },
  {
+  "id": "qa-harness-open-width-matches-device",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "Fold harness lays Open out 84 pt wider than the real page",
+  "est": null,
+  "act": 3.5,
+  "est_wait": null,
+  "act_wait": 2.5
+ },
+ {
+  "id": "qa-harness-rotation-carryover",
+  "shape": "qa_tooling",
+  "sprint": "S2",
+  "title": "Duo scenarios: the turn from an open pose carries into the next Closed portrait shot",
+  "est": 0.5,
+  "act": 0.4,
+  "est_wait": 1.5,
+  "act_wait": 1.0
+ },
+ {
+  "id": "qa-onscreen-scroll-rows",
+  "shape": "qa_tooling",
+  "sprint": "S3",
+  "title": "On-screen check skips sideways-scrolling rows but still catches a fixed chip off screen",
+  "est": 0.5,
+  "act": 0.6,
+  "est_wait": 1.0,
+  "act_wait": 0.5
+ },
+ {
   "id": "qa-screen-diffs-branch-reset",
   "shape": "tooling",
   "sprint": null,
@@ -418,6 +718,16 @@
   "act": 4.5,
   "est_wait": null,
   "act_wait": 1.5
+ },
+ {
+  "id": "qa-shoot-wrong-ref-fails-closed",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "QA shoot workflow builds the old branch when it can't fetch the tag; it must fail instead",
+  "est": 0.5,
+  "act": 0.5,
+  "est_wait": 3.05,
+  "act_wait": 0.5
  },
  {
   "id": "r052-harness-png-matrix",
@@ -540,6 +850,36 @@
   "act_wait": null
  },
  {
+  "id": "s-07-cover-go-live",
+  "shape": "feature",
+  "sprint": "S2",
+  "title": "Duo outside cover goes live: the Library's Closed first page",
+  "est": 3.5,
+  "act": 4.5,
+  "est_wait": 3.0,
+  "act_wait": 4.0
+ },
+ {
+  "id": "s-07-in-app-browser",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Links open in an in-app browser sheet",
+  "est": 1.1,
+  "act": 4.0,
+  "est_wait": 3.0,
+  "act_wait": 6.0
+ },
+ {
+  "id": "s-07-iphone-audit",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Normal iPhone, step 1: SDK check and layout audit",
+  "est": 2.9,
+  "act": 8.0,
+  "est_wait": 1.5,
+  "act_wait": 13.0
+ },
+ {
   "id": "s-07-library-sorts",
   "shape": "feature",
   "sprint": "S2",
@@ -548,6 +888,16 @@
   "act": 5.0,
   "est_wait": 5.0,
   "act_wait": 14.0
+ },
+ {
+  "id": "s-07-tips-app-wire",
+  "shape": "ui_feature",
+  "sprint": "S3",
+  "title": "App reads Companion tips from the feed and shows only official or reported ones",
+  "est": 2.2,
+  "act": 3.0,
+  "est_wait": 5.0,
+  "act_wait": 7.5
  },
  {
   "id": "s-08-genre-filter-spec",
@@ -560,6 +910,56 @@
   "act_wait": 0.0
  },
  {
+  "id": "s-08-library-genre-filter",
+  "shape": "feature",
+  "sprint": "S2",
+  "title": "Library genre filter, with genre chips that link into it",
+  "est": 5.0,
+  "act": 3.5,
+  "est_wait": 12.0,
+  "act_wait": 9.0
+ },
+ {
+  "id": "s-notes-alert-app-copy-and-stills",
+  "shape": "ui_fix",
+  "sprint": "S2",
+  "title": "Alert copy and the update page while notes are on the way",
+  "est": 1.3,
+  "act": 2.2,
+  "est_wait": 14.75,
+  "act_wait": 7.0
+ },
+ {
+  "id": "s-notes-alert-lag-headline",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Measure how long players wait for notes",
+  "est": 1.0,
+  "act": 0.5,
+  "est_wait": 4.05,
+  "act_wait": 0.2
+ },
+ {
+  "id": "s-notes-alerts-never-quiet",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Patch alerts are never quiet for players who turned alerts on",
+  "est": 0.9,
+  "act": 0.3,
+  "est_wait": 4.05,
+  "act_wait": 1.0
+ },
+ {
+  "id": "s-notes-arrived-alert",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "A full alert the moment notes arrive (push side)",
+  "est": 1.5,
+  "act": 0.6,
+  "est_wait": 4.05,
+  "act_wait": 0.2
+ },
+ {
   "id": "s-notes-arrived-app",
   "shape": "ui_fix",
   "sprint": "S2",
@@ -568,6 +968,36 @@
   "act": 2.5,
   "est_wait": 14.75,
   "act_wait": 2.0
+ },
+ {
+  "id": "s-notes-build-seen-alert",
+  "shape": "backend",
+  "sprint": "S2",
+  "title": "Alert when a new PS5 build appears, before the notes",
+  "est": 1.2,
+  "act": 0.5,
+  "est_wait": 4.05,
+  "act_wait": 0.1
+ },
+ {
+  "id": "s-notes-faster-checks-library",
+  "shape": "tooling",
+  "sprint": "S2",
+  "title": "Check followed games every few minutes",
+  "est": 1.7,
+  "act": 0.3,
+  "est_wait": 3.05,
+  "act_wait": 0.0
+ },
+ {
+  "id": "s-notes-offer-alerts-early",
+  "shape": "ui_feature",
+  "sprint": "S2",
+  "title": "Offer alerts right after the first games are added",
+  "est": null,
+  "act": 5.0,
+  "est_wait": null,
+  "act_wait": 3.5
  },
  {
   "id": "tech-library-tile-ids-by-game",
