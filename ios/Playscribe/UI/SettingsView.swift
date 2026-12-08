@@ -70,9 +70,9 @@ struct SettingsView: View {
                 .frame(minHeight: 52)
                 .accessibilityIdentifier("outerCover")
             } header: {
-                Text("While the Duo is open")
+                Text("When iPhone Duo is open")
             } footer: {
-                Text("Shows the game you’re reading, with the Playscribe mark, on the outside screen. Animated moves slowly. It’s always still when Reduce Motion or Low Power Mode is on, and your Duo can turn it off at any time.")
+                Text("Shows the game you’re reading on the outer display, with the Playscribe mark. Animated moves slowly. It stays still with Reduce Motion or Low Power Mode on. iPhone can hide it at any time.")
             }
         }
     }
