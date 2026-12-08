@@ -16,13 +16,21 @@ struct HarnessRealWidthDriftTests {
     struct Real { var x: CGFloat; var width: CGFloat; var dx: CGFloat; var dw: CGFloat }
 
     /// real x and width, and the known harness difference (dx, dw). nil = not read on the real device yet (printed only).
+    ///
+    /// Book and Open portrait dx -44 are documented harness offsets, not app bugs: in the harness only, the Library picker sits at
+    /// x -28 instead of 16. Offscreen, SwiftUI's per-tab hosting (below the tab controller's child) adds the 88 pt floating vertical
+    /// tab bar inset to the trailing safe area, and the Library's ScrollView splits it 44 pt a side. Three test-side inset fixes did
+    /// not reach that layer (probe runs 47933344419 and 47960358175, drift run 47958328146; findings in
+    /// /mnt/project-files/qa/ci/harness-open-width-ancestry-7dec.md, probe code at eab3d80 on claude/harness-open-width). So harness
+    /// stills of the Library picker or edge content in Book and Open portrait are not evidence of position or clipping: check those
+    /// on a real device. Revisit if a harness change touches the tab view.
     static let ledger: [String: Real] = [
         "closed": Real(x: 16, width: 350, dx: 0, dw: -4),
         "closedLandscape": Real(x: 16, width: 220, dx: 0, dw: 0),
-        "book": Real(x: 16, width: 416, dx: -44, dw: 0),
+        "book": Real(x: 16, width: 416, dx: -44, dw: 0), // harness only, see above
         "open": Real(x: 16, width: 520, dx: 0, dw: 0),
         "tabletop": Real(x: 16, width: 520, dx: 0, dw: -23),
-        "openPortrait": Real(x: 16, width: 520, dx: -44, dw: 0),
+        "openPortrait": Real(x: 16, width: 520, dx: -44, dw: 0), // harness only, see above
     ]
 
     /// The picker: the topmost frame that is at least 200 pt wide and 40 to 50 pt tall, below the system navigation band. Offscreen,
