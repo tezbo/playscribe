@@ -27,7 +27,7 @@ export const bodyAnnouncesPatch = (body: string) => {
     // "This update is now available on PC, Consoles & Mobile" (Balatro, Friends of Jimbo 4).
     /\b(?:this|the)\s+(?:free\s+)?(?:update|patch)\s+is\s+(?:now\s+)?(?:available|live|out)\b/i.test(text.slice(0, 400)) ||
     // "We have just released a small update for Dying Light, which addresses an issue ..." (FIX 1.55).
-    /\bwe(?:['\u2019]ve|\s+have)?\s+(?:just\s+)?released\s+a\s+(?:small|minor|quick|new)\s+(?:update|patch|hot\s*-?fix)\b/i.test(text.slice(0, 400)) ||
+    /\bwe(?:['\u2019]ve|\s+have)?\s+(?:just\s+)?released\s+a\s+(?:small|minor|quick)\s+(?:update|patch|hot\s*-?fix)\b(?!\s+(?:announcement|trailer|teaser))/i.test(text.slice(0, 400)) ||
     /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text) ||
     // An expansion's launch post that ships a numbered update with its patch notes ("DayZ Badlands is bringing exciting things to
     // the base game with Update 1.30 … you can find the patch notes here (Steam, Xbox, PlayStation)", 15 Oct 2026).

@@ -924,4 +924,7 @@ test('a "FIX 1.55" title and "we have just released a small update" are patch po
   assert.equal(looksLikePatch('Dying Light anniversary sale'), false)
   assert.equal(bodyAnnouncesPatch('Survivors! We have just released a small update for Dying Light, which addresses an issue that occurred when loading saves. Download the latest version - 1.55.'), true)
   assert.equal(bodyAnnouncesPatch('We have just released a trailer for the next season.'), false)
+  // Palworld, 4 Dec 2026: an announcement trailer for an update coming on 15 Dec is not a patch.
+  assert.equal(bodyAnnouncesPatch("Palworld's upcoming v1.1 update is coming on December 15! We've released a new update announcement trailer featuring Zoe."), false)
+  assert.equal(bodyAnnouncesPatch('We have just released a small update announcement trailer.'), false)
 })
