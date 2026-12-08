@@ -244,7 +244,7 @@ struct ReleaseBody: View {
                     }
                     // GR-3: a truncated summary always says how to read the rest.
                     if summary.count > 120 {
-                        Button(summaryOpen ? "Less" : "More") { withAnimation(.snappy) { summaryOpen.toggle() } }
+                        Button(summaryOpen ? "Less" : "More") { withAnimation(Motion.moving(.snappy)) { summaryOpen.toggle() } }
                             .font(PlayscribeFont.subheadline.weight(.semibold))
                             .frame(minWidth: 44, minHeight: 44)
                             .contentShape(Rectangle())
@@ -275,7 +275,7 @@ struct ReleaseBody: View {
             }
             // Honest-miss state 1: no Details group on a no-notes page (spec; Iris, #718).
             if marginReleaseID != r.id && !HonestMiss.hasNoNotes(r) {
-                Button { withAnimation(.snappy) { factsOpen.toggle() } } label: {
+                Button { withAnimation(Motion.moving(.snappy)) { factsOpen.toggle() } } label: {
                     let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(factsOpen ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                     // Card A (Iris, #529): the collapsed row says only "Details" and the chevron. The date and status are in the
                     // header above; a bare version beside "Released" read as a PC version.
