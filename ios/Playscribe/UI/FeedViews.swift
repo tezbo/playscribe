@@ -85,7 +85,7 @@ struct FeedRow: View {
                     // The dot hangs in the gutter left of the text (12 pt clear of the first letter, centred on the title's first
                     // line), so read and unread rows share one title edge (Iris, Quinn).
                     TitleWithTags(release: release) {
-                        Text(release.displayName).font(PlayscribeFont.subheadline.weight(unread ? .bold : .semibold))
+                        Text(versionsTogether: release.displayName).font(PlayscribeFont.subheadline.weight(unread ? .bold : .semibold))
                     }
                     .overlay(alignment: Alignment(horizontal: .leading, vertical: .firstTextBaseline)) {
                         if unread {
@@ -98,7 +98,8 @@ struct FeedRow: View {
                     }
                     if typeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(model.game(release.gameID)?.name ?? "").fixedSize(horizontal: false, vertical: true)
+                            // A name word wider than the Closed column steps the size down instead of breaking by letter (bug-112).
+                            WordFitText(text: (model.game(release.gameID)?.name ?? "").gluingTrailingNumeral, font: PlayscribeFont.caption)
                             Text(release.ps5Date.shortDay).foregroundStyle(PlayscribeRole.textSecondary).fixedSize()
                         }
                         .font(PlayscribeFont.caption)
@@ -310,8 +311,8 @@ struct SearchView: View {
                     ForEach(Array(noteHits.prefix(12).enumerated()), id: \.offset) { _, hit in
                         Button { model.openGame(hit.0.gameID, chapter: .updates, releaseID: hit.0.id) } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text(hit.0.displayName).font(PlayscribeFont.subheadline.weight(.semibold))
+                                SideBySideUntilAX(spacing: 6) {
+                                    Text(versionsTogether: hit.0.displayName).font(PlayscribeFont.subheadline.weight(.semibold))
                                     Text(model.game(hit.0.gameID)?.name ?? "").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                                 }
                                 Text(hit.1).font(PlayscribeFont.footnote).lineLimit(2)

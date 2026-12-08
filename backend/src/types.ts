@@ -27,6 +27,8 @@ export interface NoteItem {
   pcOnly: boolean
   /** Roadmap: what kind of change the line is, from its section title ("New Features", "Bug Fixes", "Balance"…). Absent in older data: treat as other. */
   category: NoteCategory
+  /** The studio marked the line as a spoiler (a [spoiler] span, or it follows a spoiler warning). The app hides it until the player shows spoilers (R-5). */
+  spoiler?: boolean
 }
 
 export interface NoteSection {

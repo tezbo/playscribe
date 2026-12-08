@@ -502,7 +502,7 @@ struct OnboardingView: View {
         guard now else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(80))   // after the inset has laid out
-            withAnimation(.snappy) { scroll.scrollTo(edge: .bottom) }
+            withAnimation(Motion.moving(.snappy)) { scroll.scrollTo(edge: .bottom) }
         }
     }
 
@@ -510,7 +510,7 @@ struct OnboardingView: View {
     /// Added toast sat over "PlayStation account import is planned..."). Not tappable, and zero when no toast shows.
     private var toastRoom: some View {
         Color.clear.frame(height: model.toast == nil ? 0 : model.messageInset).allowsHitTesting(false)
-            .animation(.snappy, value: model.toast == nil)
+            .animation(Motion.moving(.snappy), value: model.toast == nil)
     }
 
     var body: some View {

@@ -10,7 +10,8 @@ import { isNewsOnlyTitle, isTestBuildPost, pcTitledPost } from './claims.ts'
 // Update" posts are newsletters, not patches.
 // A title that opens with a version number and a separator is that version's notes (core-stale-14: Sker Ritual "1.3.1 | Bug Fixes &
 // New Modifiers", Palworld "v0.7.3: Balance adjustments and bug fixes", Dead by Daylight "10.2.0 | Mid-Chapter").
-export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one)\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b|^\s*(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+){1,3}[a-z]?\s*(?:[|:\-\u2013\u2014]|$)/i
+// A "FIX 1.55" title is a fix release (Dying Light, 19 Mar 2026).
+export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one)\b|\bfix(?:es)?\s+v?\d+(?:\.\d+)+\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b|^\s*(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+){1,3}[a-z]?\s*(?:[|:\-\u2013\u2014]|$)/i
 const NOT_PATCH = /community update|dev(eloper)? update|roadmap|sale\b|discount|giveaway|anti-?cheat|an update (from|on)\b|patch delay|release schedule|matchmaking test|survey/i
 export const looksLikePatch = (title: string) => PATCH_TITLE.test(title) && !NOT_PATCH.test(title)
 
@@ -25,6 +26,8 @@ export const bodyAnnouncesPatch = (body: string) => {
     /\b(?:a|our|the|this|today['\u2019]s)\s+(?:new|latest)\s+(?:update|patch|hot\s*-?fix)\b[^.!?]{0,60}?\b(?:is\s+)?(?:out(?:\s+now)?|now\s+live|live\s+now|is\s+live|(?:has\s+been\s+)?released|now\s+available)\b/i.test(text.slice(0, 300)) ||
     // "This update is now available on PC, Consoles & Mobile" (Balatro, Friends of Jimbo 4).
     /\b(?:this|the)\s+(?:free\s+)?(?:update|patch)\s+is\s+(?:now\s+)?(?:available|live|out)\b/i.test(text.slice(0, 400)) ||
+    // "We have just released a small update for Dying Light, which addresses an issue ..." (FIX 1.55).
+    /\bwe(?:['\u2019]ve|\s+have)?\s+(?:just\s+)?released\s+a\s+(?:small|minor|quick)\s+(?:update|patch|hot\s*-?fix)\b(?!\s+(?:announcement|trailer|teaser))/i.test(text.slice(0, 400)) ||
     /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text) ||
     // An expansion's launch post that ships a numbered update with its patch notes ("DayZ Badlands is bringing exciting things to
     // the base game with Update 1.30 … you can find the patch notes here (Steam, Xbox, PlayStation)", 15 Oct 2026).

@@ -71,14 +71,15 @@ extension AppModel {
     /// Up to three lines: the release's key changes, else the first lines of its PS5 notes.
     func shareChanges(_ r: Release) -> [String] {
         let raw: [String]
-        if let top = r.digest?.topNew, !top.isEmpty { raw = top }
+        if let top = r.digest?.topNew?.filter({ !FeedLine.isNotAChange($0) }), !top.isEmpty { raw = top }
         else if let k = r.keyChanges, !k.isEmpty {
             // bug-097: the feed leaves out the key change the headline quotes, so the headline leads.
             raw = [r.headline].compactMap { $0 }.filter { !PCOnly.matches($0) } + k
         }
         else {
-            raw = r.notes.flatMap(\.items).filter { !$0.isPCOnly }.map(\.text)
-                .filter { ShareText.line($0).count <= 120 }
+            // Real changes only: never a spoiler line, a sub-heading or a lead-in that is shown as a line.
+            raw = r.notes.flatMap(\.items).filter { !$0.isPCOnly && $0.spoiler != true }.map(\.text)
+                .filter { ShareText.line($0).count <= 120 && !FeedLine.isNotAChange($0) }
         }
         var seen = Set<String>()
         return Array(raw.map(ShareText.line).filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }.prefix(3))

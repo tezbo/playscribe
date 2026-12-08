@@ -122,12 +122,16 @@ def score(pairs, floor=0.05):
 def backtest(sprint=None):
     rows = load()
     sub = [r for r in rows if r['act'] and r['est'] and (sprint is None or r['sprint'] == sprint)]
-    cli = {'backend': 52 / 60, 'tooling': 21 / 60, 'ui_fix': 101 / 60, 'feature': 101 / 60, 'copy': 26 / 60}
+    cli = {'backend': 52 / 60, 'tooling': 21 / 60, 'ui_fix': 101 / 60, 'feature': 101 / 60, 'copy': 26 / 60, 'qa_tooling': 21 / 60, 'ui_feature': 101 / 60}
     comp = lambda r: pert([q['act'] for q in comparables(rows, r['shape'], r['id'] + ' ' + r['title'], exclude=r['id'])])[3]
     print(f'Work, {len(sub)} cards' + (f' in {sprint}' if sprint else ''))
     print('  agent-estimate prior alone:  ', score([(cli[r['shape']], r['act']) for r in sub]))
     print('  comparables alone:           ', score([(comp(r), r['act']) for r in sub]))
     print('  estimate on the card:        ', score([(r['est'], r['act']) for r in sub]))
+    print('  by shape, estimate on the card (n, median actual/estimate, median x off):')
+    for sh in sorted({r['shape'] for r in sub}):
+        g = [r for r in sub if r['shape'] == sh]
+        print(f"    {sh}: n={len(g)}, actual/est {st.median([r['act'] / r['est'] for r in g]):.2f}, {score([(r['est'], r['act']) for r in g])}")
     sw = [r for r in rows if r['act_wait'] is not None and (sprint is None or r['sprint'] == sprint)]
     inside = [r for r in sw if (w := wait_range(rows, r['shape'], r['id'])) and w[0] <= r['act_wait'] <= w[2]]
     print(f'Wait, {len(sw)} cards: card estimate', score([(r['est_wait'], r['act_wait']) for r in sw if r['est_wait'] is not None]),

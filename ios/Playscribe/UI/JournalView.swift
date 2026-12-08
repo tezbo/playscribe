@@ -83,7 +83,7 @@ struct ReleaseEntry: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
                         if unread { UnreadDot() }
-                        TitleWithTags(release: r) { Text(r.displayName).font(PlayscribeFont.headline) }
+                        TitleWithTags(release: r) { Text(versionsTogether: r.displayName).font(PlayscribeFont.headline) }
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                     }
@@ -166,7 +166,9 @@ struct TitleWithTags<Title: View>: View {
 
     var body: some View {
         if typeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 4) { title; ReleaseTag(release: release) }
+            // The title takes all the lines it needs: in a List row a VStack can be offered less height than the
+            // title wants and cut it to one line inside a version number ("Hotfix 1.…", bug-113).
+            VStack(alignment: .leading, spacing: 4) { title.fixedSize(horizontal: false, vertical: true); ReleaseTag(release: release) }
         } else {
             // The title never truncates: when the tags don't fit beside it they drop under it.
             ViewThatFits(in: .horizontal) {
@@ -174,6 +176,22 @@ struct TitleWithTags<Title: View>: View {
                 VStack(alignment: .leading, spacing: 4) { title; ReleaseTag(release: release) }
             }
         }
+    }
+}
+
+/// Short facts that sit side by side at standard sizes (an update's name, its game, its date) and stack at accessibility
+/// sizes, so none is squeezed until it is cut inside a word or a version number (bug-113).
+struct SideBySideUntilAX<Content: View>: View {
+    var spacing: CGFloat
+    @ViewBuilder var content: Content
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let ax = typeSize.isAccessibilitySize
+        let layout = ax ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: spacing))
+        // Stacked, every line takes the height it needs: offered less, a VStack cut the name to "Hotfix 3 (Q…" on the
+        // catch-up card (harness still, Closed AX5).
+        layout { content }.fixedSize(horizontal: false, vertical: ax)
     }
 }
 
@@ -226,7 +244,7 @@ struct ReleaseBody: View {
                     }
                     // GR-3: a truncated summary always says how to read the rest.
                     if summary.count > 120 {
-                        Button(summaryOpen ? "Less" : "More") { withAnimation(.snappy) { summaryOpen.toggle() } }
+                        Button(summaryOpen ? "Less" : "More") { withAnimation(Motion.moving(.snappy)) { summaryOpen.toggle() } }
                             .font(PlayscribeFont.subheadline.weight(.semibold))
                             .frame(minWidth: 44, minHeight: 44)
                             .contentShape(Rectangle())
@@ -257,7 +275,7 @@ struct ReleaseBody: View {
             }
             // Honest-miss state 1: no Details group on a no-notes page (spec; Iris, #718).
             if marginReleaseID != r.id && !HonestMiss.hasNoNotes(r) {
-                Button { withAnimation(.snappy) { factsOpen.toggle() } } label: {
+                Button { withAnimation(Motion.moving(.snappy)) { factsOpen.toggle() } } label: {
                     let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(factsOpen ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                     // Card A (Iris, #529): the collapsed row says only "Details" and the chevron. The date and status are in the
                     // header above; a bare version beside "Released" read as a PC version.
@@ -460,7 +478,9 @@ struct NoteSectionView: View {
         let hidden = ps5Items.filter { $0.spoiler == true }.count
         VStack(alignment: .leading, spacing: 8) {
             Button { model.setExpanded(key, !open) } label: {
-                let title = LinkedText.clean(section.title)
+                // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
+                let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
+                let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
                 let count = "\(ps5Items.count)\(hidden > 0 && !model.spoilersShown(release.gameID) ? ", \(hidden) hidden for spoilers" : "")"
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {
