@@ -855,7 +855,8 @@ struct LibraryShelf: View {
         // the "What is sent" sheet. Not in other poses: a soft-edge mask there hid the Open portrait title (see below).
         // Open portrait too (bug-open-library-top-edge-slice): the top edge under the floating toolbar cut chips and headlines at full
         // brightness. The overlay shows only once scrolled, so the large title is never touched (not a mask: 354d15c, 9914a80).
-        .modifier(ScrolledTopEdge(active: duo.pose == .tabletop || (duo.pose == .flat && !duo.isLandscape), ink: PlayscribeRole.bg))
+        .modifier(ScrolledTopEdge(active: duo.pose == .tabletop || (duo.pose == .flat && !duo.isLandscape), ink: PlayscribeRole.bg,
+                                  fixedFade: duo.pose == .flat ? 26 : nil))
         // bug-library-tabbar-edge-fade (R-7): tiles fade out where the page ends above the floating tab bar, as on the game page.
         // Not in Tabletop: its lower half keeps its own edges.
         .fadesAtBottomEdge(active: duo.pose != .tabletop,
@@ -1998,12 +1999,16 @@ extension View {
 struct ScrolledTopEdge: ViewModifier {
     var active: Bool
     var ink: Color
+    /// A fixed fade at every text size and no opaque band (R-7's 26 pt): the Open portrait edge (bug-open-library-top-edge-slice, Iris:
+    /// the scaled band hid 90 to 100 pt of the page at AX5). Nil keeps the scaled band and fade of Tabletop and the sheets.
+    var fixedFade: CGFloat? = nil
     @ScaledMetric(relativeTo: .body) private var edgeBand: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var edgeFade: CGFloat = 24
     @State private var scrolled = false
     @State private var visibleHeight: CGFloat = 0
 
     private var heights: (band: CGFloat, fade: CGFloat) {
+        if let fixedFade { return (0, fixedFade) }
         guard visibleHeight > 0 else { return (edgeBand, edgeFade) }
         let k = min(1, visibleHeight * 0.15 / (edgeBand + edgeFade))
         return (edgeBand * k, edgeFade * k)
@@ -2018,7 +2023,7 @@ struct ScrolledTopEdge: ViewModifier {
                     if scrolled {
                         VStack(spacing: 0) {
                             Rectangle().fill(PlayscribeRole.textSecondary.opacity(0.25)).frame(height: 0.5).background(ink)
-                            ink.frame(height: heights.band)
+                            if heights.band > 0 { ink.frame(height: heights.band) }
                             LinearGradient(stops: [.init(color: ink, location: 0), .init(color: ink.opacity(0.85), location: 0.35),
                                                    .init(color: ink.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
                                 .frame(height: heights.fade)

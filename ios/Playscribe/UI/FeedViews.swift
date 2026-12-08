@@ -46,7 +46,7 @@ struct UpdatesView: View {
                 }
                 // Open portrait: a top edge once scrolled and a bottom fade above the tab bar, so no row is cut at full brightness
                 // (R-7, bug-open-library-top-edge-slice). Overlays, not masks.
-                .modifier(ScrolledTopEdge(active: openPortrait, ink: PlayscribeRole.bg))
+                .modifier(ScrolledTopEdge(active: openPortrait, ink: PlayscribeRole.bg, fixedFade: 26))
                 .fadesAtBottomEdge(active: openPortrait)
                 // The inset is on the list itself: row backgrounds, separators and tap frames all stop at the
                 // rail and the time/Wi-Fi badge; scroll-content margins left them running underneath.
