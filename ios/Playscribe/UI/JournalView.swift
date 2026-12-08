@@ -101,7 +101,7 @@ struct ReleaseEntry: View {
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     if !open, let h = r.isPS5Listed ? r.ps5Headline : r.headline {
                         // Whole words at every size, never a cut inside a word (bug-110).
-                        WholeWordText(text: h, font: PlayscribeFont.subheadline, lines: typeSize.isAccessibilitySize ? 4 : 2)
+                        WholeWordText(text: h, font: PlayscribeFont.subheadline, lines: typeSize.isAccessibilitySize ? 4 : 2, color: PlayscribeRole.textPrimary)
                     }
                 }
                 .contentShape(Rectangle())
