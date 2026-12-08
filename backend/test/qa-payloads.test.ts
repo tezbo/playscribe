@@ -16,7 +16,7 @@ test('persona/apex-out.apns carries the no-notes release copy', () => {
 })
 
 test('notes-arrived alert payloads carry the notes-added copy', () => {
-  for (const [path, game] of [['notes-arrived.apns', 'The Blood of Dawnwalker'], ['persona/apex-notes-added.apns', 'Apex Legends']]) {
+  for (const [path, game] of [['notes-arrived.apns', 'The Blood of Dawnwalker'], ['persona/apex-notes-added.apns', 'Apex Legends']] as const) {
     assert.deepEqual(payload(path), { title: game, body: ALERT_BODY.notesAdded(game) }, path)
   }
 })
