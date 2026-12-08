@@ -3,11 +3,12 @@
 
   groom.py ready --cards DIR [--col backlog,todo] [--sprint S2]   Definition of Ready: flags cards that lack a field
   groom.py size  --cards DIR --sprint S2 [--capacity 72]         sprint sizing: est_work and est_wait per owner against capacity
+  groom.py stale --cards DIR --since 2026-12-01 [--prs FILE]     open cards whose PR already merged, and open PRs idle over 48 h
 
 Ready = acceptance criteria (ac), a reason (why or epic), a shape, est_work and est_wait (a number, or n/e with a basis).
 Sizing: work is serial per owner, so the sum of est_work is held against the capacity (default 72 h); the sum of
 est_work+est_wait is the worst case if every wait blocks the owner. Cards without est_work are listed, not guessed."""
-import argparse, glob, json, os, re, sys
+import argparse, datetime, glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from estimate import hours
 
@@ -88,13 +89,70 @@ def size(a):
     return 1 if over else 0
 
 
+CARD_LINE = re.compile(r'^\s*card\s*:\s*`?([A-Za-z0-9][A-Za-z0-9._-]*)`?\s*$', re.I | re.M)
+
+
+def stale_rows(cards, prs, now, idle_hours=48):
+    """Pure check. cards: card dicts with `_id` and `col`; prs: {number, state, merged_at, created_at, updated_at, title, body}.
+    Returns (stale_cards, old_prs): an open card (col not done) that a merged PR names by its `Card:` line or whose id is in the
+    PR title; and every open PR with no update for more than `idle_hours`."""
+    open_cards = {c['_id']: c for c in cards if c.get('col') != 'done'}
+    stale = {}
+    for p in prs:
+        if not p.get('merged_at'):
+            continue
+        ids = set(CARD_LINE.findall(p.get('body') or ''))
+        ids |= {i for i in open_cards if i in (p.get('title') or '')}
+        for i in ids & set(open_cards):
+            stale.setdefault(i, []).append(p['number'])
+    old = []
+    for p in prs:
+        if p.get('merged_at') or p.get('state') != 'open':
+            continue
+        t = datetime.datetime.fromisoformat(p['updated_at'].replace('Z', '+00:00'))
+        h = (now - t).total_seconds() / 3600
+        if h > idle_hours:
+            old.append((p['number'], round(h)))
+    return ([(i, open_cards[i].get('col'), sorted(set(n))) for i, n in sorted(stale.items())], sorted(old))
+
+
+def gh_prs(since):
+    out = []
+    for state in ('open', 'closed'):
+        page = 1
+        while True:
+            r = subprocess.run(['gh', 'api', '-X', 'GET', 'repos/tezbo/playscribe/pulls', '-f', f'state={state}', '-f', 'base=main', '-f', 'sort=updated',
+                                '-f', 'direction=desc', '-f', 'per_page=100', '-f', f'page={page}'], capture_output=True, text=True, check=True)
+            b = json.loads(r.stdout)
+            if not b:
+                break
+            out += b
+            if b[-1]['updated_at'][:10] < since:
+                break
+            page += 1
+    return out
+
+
+def stale(a):
+    prs = json.load(open(a.prs)) if a.prs else gh_prs(a.since)
+    st, old = stale_rows(list(load(a.cards)), prs, datetime.datetime.now(datetime.timezone.utc))
+    for i, col, ns in st:
+        print(f"STALE {i}: still {col}, merged in " + ', '.join(f'#{n}' for n in ns))
+    for n, h in old:
+        print(f'IDLE PR #{n}: open, no update for {h} h')
+    print(f'{len(st)} open cards with a merged PR, {len(old)} open PRs idle over 48 h')
+    return 1 if st or old else 0
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['ready', 'size'])
+    ap.add_argument('cmd', choices=['ready', 'size', 'stale'])
     ap.add_argument('--cards', required=True)
     ap.add_argument('--col')
     ap.add_argument('--sprint')
     ap.add_argument('--capacity', type=float, default=72)
     ap.add_argument('--include-done', action='store_true')
+    ap.add_argument('--since', default='2026-12-01')
+    ap.add_argument('--prs')
     a = ap.parse_args()
-    sys.exit(ready(a) if a.cmd == 'ready' else size(a))
+    sys.exit({'ready': ready, 'size': size, 'stale': stale}[a.cmd](a))
