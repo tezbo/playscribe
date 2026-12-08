@@ -134,6 +134,13 @@ topband) # bug-118 + Terry's black bar: the Library in every pose, light and dar
     launch -qaRoute library/playing -qaAppearance $ap; fold 180 landscape-left; sleep 4; snap topband "4-open-landscape-$ap"
     launch -qaRoute library/playing -qaAppearance $ap; fold 90 portrait; sleep 4; snap topband "5-tabletop-$ap"
   done ;;
+topband2) # Terry's black bar: Book Library scrolled, light, genre chosen, left page and right page
+  launch -qaRoute genre/Adventure -qaAppearance light; fold 120 landscape-left; sleep 4; snap topband2 1-book-light-genre-rest
+  sim-use swipe --from 200,500 --to 200,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband2 2-book-light-left-swipe1
+  sim-use swipe --from 600,500 --to 600,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband2 3-book-light-right-swipe1
+  scroll_end 200,500 200,150 landscape; snap topband2 4-book-light-left-end
+  launch -qaRoute library/playing -qaAppearance light; fold 120 landscape-left; sleep 4
+  sim-use swipe --from 600,500 --to 600,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband2 5-book-light-hero-scrolled ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
