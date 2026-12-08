@@ -305,8 +305,8 @@ final class NotificationService: NSObject {
 
     static func updateBody(game: String) -> String { "\(DisplayText.curly(game)) has a new PS5 update." }
     static func noNotesBody(game: String, update: String = "") -> String {
-        fit("\(updateLabel(game: game, update: update)) is out on PS5. No patch notes found yet.",
-            else: "\(DisplayText.curly(game)) has a new PS5 update. No patch notes found yet.")
+        fit("No patch notes found yet for \(updateLabel(game: game, update: update)).",
+            else: "No patch notes found yet for \(DisplayText.curly(game)).")
     }
     static func notesAddedBody(game: String, update: String = "") -> String {
         fit("\(updateLabel(game: game, update: update)) now has patch notes.", else: "Patch notes for \(DisplayText.curly(game)) are here.")
