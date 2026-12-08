@@ -13,11 +13,20 @@ struct ShareCard: View {
     /// title block instead of an empty top half.
     var hasArt = true
 
-    /// "Patch 9.9", not "Patch 9.9 9.9": the version is appended only when the update's name does not already carry it.
-    var updateLine: String {
-        guard let version, !updateName.contains(version) else { return updateName }
-        // Non-breaking space: the version never sits alone on a line (Iris, #441 follow-up).
-        return "\(updateName)\u{00A0}\(version)"
+    /// True when the PS5 number is a build-list one, not the publisher's ("Reported as", Iris on #619).
+    var versionReported = false
+
+    var updateLine: String { Self.updateLine(updateName, version: version, reported: versionReported) }
+
+    /// "Patch 9.9", not "Patch 9.9 9.9": the version is added only when the update's name does not already carry it.
+    /// When it is added it says it is the PS5 number, so a name with its own version never sits beside a bare second one
+    /// ("Update 1.4.2, PS5 version 01.004.002", Iris on #909). `version` is only ever the PS5 row's number, never a PC one.
+    static func updateLine(_ updateName: String, version: String?, reported: Bool) -> String {
+        guard let version = version?.trimmingCharacters(in: .whitespaces), !version.isEmpty,
+              !updateName.contains(version) else { return updateName }
+        // Non-breaking spaces: the number never sits alone on a line (Iris, #441 follow-up).
+        let number = reported ? "reported as PS5\u{00A0}version\u{00A0}\(version)" : "PS5\u{00A0}version\u{00A0}\(version)"
+        return updateName.isEmpty ? number : "\(updateName), \(number)"
     }
 
     /// The text column: the card's 1080 pt width less 72 pt padding a side.
@@ -89,8 +98,9 @@ extension AppModel {
         let game = game(r.gameID)
         let own = game?.keyArtAsset.flatMap { UIImage(named: $0) }
         guard let art = own ?? UIImage(named: "default-header-tall") else { return nil }
-        let card = ShareCard(gameName: gameDisplayName(r.gameID), updateName: r.displayName, version: r.ps5Version,
+        var card = ShareCard(gameName: gameDisplayName(r.gameID), updateName: r.displayName, version: r.ps5Version,
                              changes: shareChanges(r), art: art, hasArt: own != nil)
+        card.versionReported = PS5StatusLines.isReportedBuild(r)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 1
         return renderer.uiImage
@@ -100,7 +110,10 @@ extension AppModel {
     /// Playscribe (universal link, with a web fallback page). No blank gaps, no doubled full stops.
     func shareText(_ r: Release) -> String {
         let name = gameDisplayName(r.gameID)
-        var lines = ["\(name) \(r.ps5Version ?? r.displayName)".trimmingCharacters(in: .whitespaces)]
+        // The same update line as the card, so the message never shows a bare second number either.
+        let update = ShareCard.updateLine(r.displayName, version: r.ps5Version, reported: PS5StatusLines.isReportedBuild(r))
+            .replacingOccurrences(of: "\u{00A0}", with: " ")
+        var lines = ["\(name) \(update)".trimmingCharacters(in: .whitespaces)]
         if let first = shareChanges(r).first { lines.append(first.hasSuffix(".") || first.hasSuffix("!") || first.hasSuffix("?") ? first : first + ".") }
         if let url = ShareText.link(gameID: r.gameID, releaseID: r.id) { lines.append(url.absoluteString) }
         return lines.joined(separator: "\n")
