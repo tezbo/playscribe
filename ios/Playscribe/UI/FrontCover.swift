@@ -112,6 +112,8 @@ struct FrontCoverPage: View {
     @State private var plateTop: CGFloat = 0
     @State private var pageHeight: CGFloat = 0
     @State private var pageWide = false
+    /// The bottom edge of the top controls as the window draws them (CoverControls.bottom), nil until measured.
+    @State private var controlsBottom: CGFloat?
 
     var body: some View {
         Button {
@@ -145,7 +147,10 @@ struct FrontCoverPage: View {
             .onGeometryChange(for: CGSize.self) { $0.size } action: { s in
                 if abs(s.height - pageHeight) > 0.5 { pageHeight = s.height }
                 if (s.width > s.height) != pageWide { pageWide = s.width > s.height }
+                remeasureControls()
             }
+            // The bar draws after the first layout, and a text size change moves its buttons: measure again then.
+            .task(id: typeSize) { for ms in [0, 250, 800] { try? await Task.sleep(for: .milliseconds(ms)); remeasureControls() } }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -176,10 +181,17 @@ struct FrontCoverPage: View {
         }
     }
 
-    /// The page's height under the top controls (the window's top inset, the 44 pt buttons and a 16 pt gap) and above the foot's padding.
+    private func remeasureControls() {
+        let b = CoverControls.bottom()
+        if b != controlsBottom { controlsBottom = b }
+    }
+
+    /// The page's height under the top controls and above the foot's padding. The controls' bottom edge is measured from the window
+    /// (imp-cover-measure-controls-bottom, Iris on #817: step down only on a true collision); until it is, or where no control
+    /// is found, the old assumption holds: the window's top inset and the 44 pt buttons, plus the 16 pt gap.
     private var plateRoom: CGFloat? {
         guard pageHeight > 0 else { return nil }
-        let top = safeArea.top + 60 + 16
+        let top = (controlsBottom ?? safeArea.top + 60) + 16
         let bottom = 28 + safeArea.bottom
         return max(120, pageHeight - top - bottom)
     }
@@ -425,6 +437,26 @@ struct CoverLockup: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Brand.name)
+    }
+}
+
+/// Where the top controls end, read from the window the way UIKit drew them (the bar's buttons are the system's, so SwiftUI has no
+/// frame for them). Nil when none is found.
+enum CoverControls {
+    /// The largest bottom edge, in window points, of any bar button in the window's top 140 pt.
+    static func bottom() -> CGFloat? {
+        guard let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            .flatMap(\.windows).first(where: \.isKeyWindow) else { return nil }
+        var bottom: CGFloat?
+        func walk(_ v: UIView) {
+            if !v.isHidden, v.alpha > 0.01, String(describing: type(of: v)).contains("BarButton") {
+                let f = v.convert(v.bounds, to: window)
+                if f.height > 0, f.minY < 140 { bottom = max(bottom ?? 0, f.maxY) }
+            }
+            v.subviews.forEach(walk)
+        }
+        walk(window)
+        return bottom
     }
 }
 
