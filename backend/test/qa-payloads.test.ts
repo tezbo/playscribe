@@ -11,6 +11,10 @@ test('release.apns carries the release alert copy', () => {
   assert.deepEqual(payload('release.apns'), alertCopy('The Blood of Dawnwalker'))
 })
 
+test('persona/apex-out.apns carries the no-notes release copy', () => {
+  assert.deepEqual(payload('persona/apex-out.apns'), alertCopy('Apex Legends', false))
+})
+
 test('notes-arrived alert payloads carry the notes-added copy', () => {
   for (const [path, game] of [['notes-arrived.apns', 'The Blood of Dawnwalker'], ['persona/apex-notes-added.apns', 'Apex Legends']]) {
     assert.deepEqual(payload(path), { title: game, body: ALERT_BODY.notesAdded(game) }, path)
