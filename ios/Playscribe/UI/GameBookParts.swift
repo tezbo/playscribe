@@ -1425,6 +1425,9 @@ struct ReleaseDetailView: View {
                 ?? (liveOffset > 0 ? String(Int(liveOffset)) : nil)
         }
         .onAppear {
+            #if INTERNAL
+            NotificationService.shared.qaScheduleLog += "; detail appeared \(releaseID), found \(model.release(gameID, releaseID) != nil), restore \(model.nav.anchors[Self.restoreKey(releaseID)] ?? "none")"
+            #endif
             guard let saved = model.nav.anchors[Self.restoreKey(releaseID)] else { return }
             model.nav.anchors[Self.restoreKey(releaseID)] = nil
             let mark = ReadingPlace.mark(saved)
