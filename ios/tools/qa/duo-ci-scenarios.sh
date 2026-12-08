@@ -491,14 +491,18 @@ notesbanner) # bug-117: how the stock alerts read on the closed display, banner 
   # closed; the outline is read every 0.5 s for 6 s and the outer display shot the moment the banner is in it, with its words logged.
   fold 0 portrait; sleep 2
   launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
-  for p in notes-arrived release persona/apex-notes-added persona/apex-out; do
+  for p in persona/apex-out notes-arrived release persona/apex-notes-added; do
     n=$(basename "$p"); xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
     sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
-    xcrun simctl push "$UDID" $B "$(dirname "$0")/$p.apns" >/dev/null
+    echo "notesbanner $n push: $(xcrun simctl push "$UDID" $B "$(dirname "$0")/$p.apns" 2>&1 | tail -1)"
     seen=""; for k in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
       [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot.png" >/dev/null 2>&1
         sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
     echo "notesbanner $n: ${seen:-no banner in 6 s}"
+    # Diagnostic for a miss (apex-out in run 48162549232): what the closed display shows instead, and what is in the tree.
+    [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
+      sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
+      echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"; }
     [ -n "$seen" ] || { echo "FAIL notesbanner $n: no banner"; FAILED="$FAILED notesbanner-$n"; }
     sleep 8
   done ;;
