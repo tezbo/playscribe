@@ -1141,8 +1141,8 @@ struct InlineNoteResults: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(NoteHit.bolded(h.line, query: model.noteQuery)).font(PlayscribeFont.subheadline).lineLimit(3)
-                        HStack(spacing: 6) {
-                            Text(h.release.displayName).font(PlayscribeFont.caption)
+                        SideBySideUntilAX(spacing: 6) {
+                            Text(versionsTogether: h.release.displayName).font(PlayscribeFont.caption)
                             Text(h.pcOnly ? "PC only" : h.section).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                         }
                     }
