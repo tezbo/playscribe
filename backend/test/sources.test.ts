@@ -916,3 +916,17 @@ test('kineticNews reads Kinetic Games\' index and a patch-notes article (Phasmop
   assert.doesNotMatch(body, /Privacy/)
   assert.equal(kineticArticle('<main>nothing</main>'), '')
 })
+
+test('Bungie news (Destiny 2): the public RSS gives numbered updates with absolute links and no body; updates of other Bungie games and community posts are left out', async () => {
+  const rss = `<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Destiny 2 Update 9.7.0.6</title><link>/7/en/News/Article/destiny_2_update_9_7_0_6</link><pubDate>Tue, 20 Oct 2026 17:00:00 GMT</pubDate><guid isPermaLink="false">blt46ddf</guid><description>The one with just an Eververse fix</description></item>
+<item><title>Marathon Update 1.1.9.7</title><link>/7/en/News/Article/marathon_update_1_1_9_7</link><pubDate>Tue, 10 Nov 2026 17:00:00 GMT</pubDate><guid isPermaLink="false">blt1</guid><description>Marathon</description></item>
+<item><title>Bungie Community Update – October 2026</title><link>/7/en/News/Article/bungiecommunityupdate_10_27</link><pubDate>Thu, 29 Oct 2026 16:00:00 GMT</pubDate><guid isPermaLink="false">blt2</guid><description>Destiny 2 and Marathon</description></item>
+</channel></rss>`
+  const s: SourceDef = { id: 'destiny-2-bungie-news', kind: 'rss', url: 'https://www.bungie.net/en/rss/News', platforms: ['ps5', 'xboxSeries', 'pc'], trust: 'official', fetch: 'auto', ps5Signal: 'always', mentions: ['Destiny 2'], patchOnly: true, titleMatch: 'Update \\d', alwaysPending: true, titleOnly: true }
+  const fetchFn = (async () => new Response(rss, { status: 200, headers: { 'content-type': 'application/rss+xml' } })) as unknown as FetchFn
+  const posts = await fetchPosts(fetchFn, s)
+  assert.deepEqual(posts.map((p) => [p.title, p.url, p.body, !!p.news]), [
+    ['Destiny 2 Update 9.7.0.6', 'https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_6', '', false],
+  ])
+})
