@@ -1321,6 +1321,14 @@ final class AppModel {
             addSheetOpen = true
             if parts.first == "scan" { addSheetMethod = .camera; simulatedScan = true }
             if parts.first == "keyboard" { addSheetMethod = .typeIt; addSearchFocus = true }
+            // add/picked[/<query>] (bug-121, Jun beta 2): Type it with one game already picked and a second search typed (`+` for a space,
+            // default "elden ring"), keyboard up: the "Add 1 game" button rides the keyboard's toolbar over the results.
+            if parts.first == "picked", let g = fixtures.games.first {
+                addSheetMethod = .typeIt; addSearchFocus = true; addKeyboardWanted = true
+                let q = (parts.count > 1 ? parts[1] : "elden+ring").replacingOccurrences(of: "+", with: " ")
+                addDraft = AddDraft(status: .owned, query: q, picked: [g.id: g], pickOrder: [g.id], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil)
+            }
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }

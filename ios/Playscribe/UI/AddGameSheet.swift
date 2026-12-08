@@ -363,6 +363,10 @@ struct AddGameSheet: View {
         // Tabletop: compact section spacing and a 4 pt top margin, so the third result clears the panel bottom (gate #597).
         .listSectionSpacing(duo.pose == .tabletop ? .compact : .default)
         .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
+        // bug-121 (Jun, beta 2): the "Add N games" button on the keyboard's toolbar floats over the list and the system does not inset
+        // for it, so it sat on the second line of the last visible result. While it shows, the list's own frame ends 56 pt higher (the 44 pt
+        // button and 12 pt of air), so no row is ever drawn under it and the rest scroll up into view.
+        .padding(.bottom, !picked.isEmpty && !custom && keyboardHeight > 0 ? 56 : 0)
         // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
         .dismissesKeyboardOnOutsideTap()
     }

@@ -126,6 +126,13 @@ trailer) # row 3: reflection element + 3 taps in the upper half, portrait Tablet
   fold 90 portrait; snap trailer 1-tabletop-before
   for y in 60 200 330; do sim-use tap -x 335 -y $y --device "$UDID" >/dev/null 2>&1; sleep 1; done
   snap trailer 2-tabletop-after-3-upper-taps ;;
+addpicked) # bug-121: Type it with a game picked and a second search typed, keyboard up, so "Add 1 game" rides the keyboard over the results; Closed, Book and Open portrait, std and AX5
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute add/picked/astro+bot -UIPreferredContentSizeCategoryName $c; sleep 4; snap addpicked "1-closed-portrait-$n"
+    launch -qaRoute add/picked/astro+bot -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 4; snap addpicked "2-book-$n"
+    launch -qaRoute add/picked/astro+bot -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 4; snap addpicked "3-open-portrait-$n"
+  done ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
