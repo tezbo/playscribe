@@ -79,3 +79,62 @@ test('notes never name a source: a quoting line is dropped, a heading becomes Ch
   assert.deepEqual(out.map((s) => [s.title, s.items.map((i) => i.text)]), [['Fixes', ['Fixed a crash']], ['Changes', ['Added a lobby']]])
   assert.deepEqual(releaseProblems({ id: 'x@1', displayName: 'Update 1', notes: out, platforms: [] }), [])
 })
+
+test('bug-123: a stored group labelled with a whole sentence is read as the post’s intro, not a group', async () => {
+  const { tagNotes } = await import('../src/ingest/notes.ts')
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const sentence = 'Patch 1.17 has been released for ELDEN RING. This patch aims to bring support the Tarnished Pack DLC, scheduled for release on Friday, August 28, 2026.'
+  const out = tagNotes([
+    { title: sentence, items: [item('Please apply the latest update before playing.')] },
+    { title: 'Tarnished Pack Additional Content', items: [item('Added a new weapon.')] },
+  ])
+  assert.deepEqual(out.map((s) => s.title), ['Changes', 'Tarnished Pack Additional Content'])
+  assert.equal(out[0]!.items.length, 1)
+  // A sentence that is a change itself, or one that is the only group, keeps its words as the first note.
+  const only = tagNotes([{ title: 'Fixed a crash when loading a save that was made before the last patch.', items: [item('Also fixed a hang.')] }])
+  assert.deepEqual(only.map((s) => s.title), ['Changes'])
+  assert.equal(only[0]!.items[0]!.text, 'Fixed a crash when loading a save that was made before the last patch.')
+  // A short label stays a label.
+  assert.equal(tagNotes([{ title: 'Bug fixes', items: [item('Fixed a thing.')] }])[0]!.title, 'Bug fixes')
+})
+
+test('bug-123 follow-up: a leading sentence that is a notice to players stays as the first note', async () => {
+  const { tagNotes } = await import('../src/ingest/notes.ts')
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  for (const t of ['Alert: Mods need to be updated for this version of the game, or they will not load.', 'NOTE: We are performing a Server Maintenance until August 3rd. Please read the details below.']) {
+    const out = tagNotes([{ title: t, items: [item('Fixed a crash.')] }, { title: 'Fixes', items: [item('Fixed a hang.')] }])
+    assert.deepEqual(out.map((s) => s.title), ['Changes', 'Fixes'])
+    assert.equal(out[0]!.items[0]!.text, t)
+  }
+  const dropped = tagNotes([{ title: 'Join the Autopsy Simulator Discord server and get the news first!', items: [item('Fixed a crash.')] }, { title: 'Fixes', items: [item('Fixed a hang.')] }])
+  assert.equal(dropped[0]!.items.length, 1)
+})
+
+test('bug-update-name-us-date-format: a date typed in an update name reads day month year, in whatever order the studio wrote it', async () => {
+  const { dayMonthDates } = await import('../src/ingest/notes.ts')
+  const at = (d: string) => `${d}T18:02:15.000Z`
+  assert.equal(dayMonthDates('Apex Legends: Latest Update 11/25/2026', at('2026-11-25')), 'Apex Legends: Latest Update 25 Nov 2026')
+  assert.equal(dayMonthDates('Apex Legends: Latest Update 11/4/26', at('2026-11-05')), 'Apex Legends: Latest Update 4 Nov 2026')
+  assert.equal(dayMonthDates('Latest Apex Legends Update: 2025/10/09', at('2025-10-09')), 'Latest Apex Legends Update: 9 Oct 2025')
+  assert.equal(dayMonthDates('Update 27.11.2024', at('2024-11-27')), 'Update 27 Nov 2024')
+  assert.equal(dayMonthDates('Patch Notes for 08/15/24', at('2024-08-15')), 'Patch Notes for 15 Aug 2024')
+  // Month and day could swap: the order that lands near the post wins.
+  assert.equal(dayMonthDates('Hotfix 01/09/23', at('2023-09-01')), 'Hotfix 1 Sep 2023')
+  assert.equal(dayMonthDates('Patch Notes - 09/12/23', at('2023-09-11')), 'Patch Notes - 12 Sep 2023')
+  // Neither order lands near the post, or it is a version or a stat: left as written.
+  assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-01-20')), 'Hotfix 20 Jan 2024') // month.day.year, on the post's day
+  assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-06-20')), 'Hotfix 1.20.2024')
+  assert.equal(dayMonthDates('Cooldown 30/28/26', at('2026-05-01')), 'Cooldown 30/28/26')
+  assert.equal(dayMonthDates('Update 1.0.114', at('2026-05-01')), 'Update 1.0.114')
+  // Calendar-style versions are not dates, and a letter after the digits means it is not one either.
+  assert.equal(dayMonthDates('Update 2026.4.1', at('2026-12-01')), 'Update 2026.4.1')
+  assert.equal(dayMonthDates('Hotfix 2026.3.1', at('2026-10-30')), 'Hotfix 2026.3.1')
+  assert.equal(dayMonthDates('Patch 2022.2.8s', at('2022-02-08')), 'Patch 2022.2.8s')
+  assert.equal(dayMonthDates('Update 2026.12.1', at('2026-12-01')), 'Update 1 Dec 2026')
+  // Dotted dates come day.month or month.day: the order that lands on the post wins, else the text stays.
+  assert.equal(dayMonthDates('Hotfix 07.09.2026', at('2026-07-09')), 'Hotfix 9 Jul 2026')
+  assert.equal(dayMonthDates('Update 27.11.2024', at('2024-11-27')), 'Update 27 Nov 2024')
+  assert.equal(dayMonthDates('Update 13.02.2025', at('2025-07-13')), 'Update 13.02.2025')
+  assert.equal(dayMonthDates('Update 1.2.25', at('2025-02-01')), 'Update 1.2.25')
+  assert.equal(dayMonthDates('Patch 03/04/2026', at('2025-01-01')), 'Patch 03/04/2026')
+})

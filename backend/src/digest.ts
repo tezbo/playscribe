@@ -48,6 +48,12 @@ const HEADLINE_MAX = 100
 const KEY_MAX = 3
 const LEAD = /^(this|these|the following|below|please|we |we'|we’|today|the game has been|hi\b|hello|hey\b|greetings|welcome|thank|thanks|dear|note\b|notes?:|patch notes?\b|known issues?\b|read more|see |click|for more|full (patch )?notes|\[?update\b|version\b|v?\d+(\.\d+)+\b)/i
 const SHOP = /\b(bundle|skin|outfit|costume|cosmetic|emote|spray|nameplate|store|shop|price|purchase|\$\d)\b/i
+// bug-116: a trophy, achievement or challenge line is a checklist for completionists, never what changed ("Ivaldi's Heir: Fully upgrade a
+// Divine Gear" led Valhalla 1.8.0 over New Game+). A group whose title says so never leads or lists (a fix to an achievement stays a fix).
+const ACHIEVEMENT = /\b(achievements?|trophies|platinum|gamerscore)\b/i
+// Not a checklist: a group of fixes to achievements, a car-class trophy ("964 Trophy", "MX-5 Trophy") or a store item ("Trophy Lodge UI") keeps its place.
+const ACHIEVEMENT_FIXES = /\b(fix(?:es|ed)?|tweaks?|corrected|bugs?)\b/i
+const achievementGroup = (title: string) => ACHIEVEMENT.test(title) && !ACHIEVEMENT_FIXES.test(title)
 const noteWords = (t: string) => t.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length
 
 // bug-102: lines that describe the post, not a change ("EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below", a
@@ -84,7 +90,7 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
   const picks: { text: string; r: number; order: number }[] = []
   let order = 0
   for (const s of notes) {
-    if (s.title === CREATOR_GROUP) continue
+    if (s.title === CREATOR_GROUP || achievementGroup(s.title)) continue
     const heading = categoryOf(s.title)
     for (const i of s.items) {
       order++
