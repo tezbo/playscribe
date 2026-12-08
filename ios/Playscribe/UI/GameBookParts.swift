@@ -1211,6 +1211,8 @@ struct ReleaseTimeline: View {
         Button {
             // J-1: Book (and Tabletop, where the Page is the standing half) the Page shows it; the one-column poses (Closed, Open
             // both ways) push it as its own screen without selecting it, so Back returns to the update underneath (0.5.6 hotfix).
+            // A turn the player chose gets one soft tap in Book, where the page slides in (m-motion-haptics-1-touch).
+            if duo.pose == .book, !selected { Haptics.pageTurn() }
             model.listTap(gameID, releaseID: r.id, pushes: duo.oneColumn)
         } label: {
             // s-06: patch name first, headline second, then the date and the PS5 line (UpdateRow.swift).
