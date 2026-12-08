@@ -17,7 +17,13 @@ enum OuterCoverMode: String, CaseIterable, Identifiable {
     var available = false
     /// QA only (`-qaRoute settings/outer`): lead Settings with the row so a still of the top of the form shows it.
     var leadsSettings = false
+    #if targetEnvironment(simulator)
+    // The simulator never says whether the Duo's outer display is offered, so Settings always shows the row there: design and
+    // QA stills (screen diffs, harness stills) can see it. A device shows it only once the system has offered the display.
+    var seen = true
+    #else
     var seen = UserDefaults.standard.bool(forKey: OuterCoverMode.seenKey)
+    #endif
     func report(_ value: Bool) {
         available = value
         if value && !seen { seen = true; UserDefaults.standard.set(true, forKey: OuterCoverMode.seenKey) }
