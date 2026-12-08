@@ -109,3 +109,22 @@ test('bug-123 follow-up: a leading sentence that is a notice to players stays as
   const dropped = tagNotes([{ title: 'Join the Autopsy Simulator Discord server and get the news first!', items: [item('Fixed a crash.')] }, { title: 'Fixes', items: [item('Fixed a hang.')] }])
   assert.equal(dropped[0]!.items.length, 1)
 })
+
+test('bug-update-name-us-date-format: a date typed in an update name reads day month year, in whatever order the studio wrote it', async () => {
+  const { dayMonthDates } = await import('../src/ingest/notes.ts')
+  const at = (d: string) => `${d}T18:02:15.000Z`
+  assert.equal(dayMonthDates('Apex Legends: Latest Update 11/25/2026', at('2026-11-25')), 'Apex Legends: Latest Update 25 Nov 2026')
+  assert.equal(dayMonthDates('Apex Legends: Latest Update 11/4/26', at('2026-11-05')), 'Apex Legends: Latest Update 4 Nov 2026')
+  assert.equal(dayMonthDates('Latest Apex Legends Update: 2025/10/09', at('2025-10-09')), 'Latest Apex Legends Update: 9 Oct 2025')
+  assert.equal(dayMonthDates('Update 27.11.2024', at('2024-11-27')), 'Update 27 Nov 2024')
+  assert.equal(dayMonthDates('Patch Notes for 08/15/24', at('2024-08-15')), 'Patch Notes for 15 Aug 2024')
+  // Month and day could swap: the order that lands near the post wins.
+  assert.equal(dayMonthDates('Hotfix 01/09/23', at('2023-09-01')), 'Hotfix 1 Sep 2023')
+  assert.equal(dayMonthDates('Patch Notes - 09/12/23', at('2023-09-11')), 'Patch Notes - 12 Sep 2023')
+  // Neither order lands near the post, or it is a version or a stat: left as written.
+  assert.equal(dayMonthDates('Hotfix 1.20.2024', at('2024-01-20')), 'Hotfix 1.20.2024')
+  assert.equal(dayMonthDates('Cooldown 30/28/26', at('2026-05-01')), 'Cooldown 30/28/26')
+  assert.equal(dayMonthDates('Update 1.0.114', at('2026-05-01')), 'Update 1.0.114')
+  assert.equal(dayMonthDates('Update 1.2.25', at('2025-02-01')), 'Update 1.2.25')
+  assert.equal(dayMonthDates('Patch 03/04/2026', at('2025-01-01')), 'Patch 03/04/2026')
+})

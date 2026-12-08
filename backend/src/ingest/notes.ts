@@ -595,3 +595,35 @@ export const ps5PageOf = (body: string): string | null => {
   }
   return null
 }
+
+const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/**
+ * bug-update-name-us-date-format: a date a studio typed into an update name ("Apex Legends: Latest Update 11/25/2026", "Patch Notes for
+ * 08/15/24", "Update 27.11.2024", "Latest Update: 2025/10/10") reads day month year in words, whatever order the studio used ("25 Nov 2026").
+ * A date whose month and day could swap ("09/12/23") is read as the order that lands within 3 days of the post's own date; when neither does,
+ * or the date is not within a year of the post (a version like "1.20.2024", a stat like "30/28/26"), the text stays as written.
+ */
+export const dayMonthDates = (name: string, announcedAt: string | null | undefined): string => {
+  const at = announcedAt ? Date.parse(announcedAt) : NaN
+  if (Number.isNaN(at)) return name
+  const DAY = 86400e3
+  const valid = (y: number, m: number, d: number) => {
+    const t = Date.UTC(y, m - 1, d)
+    const back = new Date(t)
+    return m >= 1 && m <= 12 && back.getUTCMonth() === m - 1 && back.getUTCDate() === d ? t : NaN
+  }
+  const year = (t: string) => (t.length === 2 ? 2000 + Number(t) : Number(t))
+  return name.replace(/(?<![\d./-])(?:(\d{4})([/.-])(\d{1,2})\2(\d{1,2})|(\d{1,2})([/.-])(\d{1,2})\6(\d{4}|\d{2}))(?![\d]|\.\d)/g, (whole, y4, _s1, m1, d1, a, sep, b, yr) => {
+    const cands: number[] = []
+    if (y4) cands.push(valid(Number(y4), Number(m1), Number(d1)))
+    else if (sep === '.') cands.push(yr.length === 4 ? valid(year(yr), Number(b), Number(a)) : NaN) // "1.2.25" is a version, not a date
+    else cands.push(valid(year(yr), Number(a), Number(b)), valid(year(yr), Number(b), Number(a)))
+    const ok = cands.filter((t) => !Number.isNaN(t) && Math.abs(t - at) <= 370 * DAY)
+    const distinct = [...new Set(ok)]
+    const near = distinct.filter((t) => Math.abs(t - at) <= 3 * DAY)
+    const pick = distinct.length === 1 ? distinct[0]! : near.length === 1 ? near[0]! : NaN
+    if (Number.isNaN(pick)) return whole
+    const d = new Date(pick)
+    return `${d.getUTCDate()} ${MONTH_ABBR[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+  })
+}
