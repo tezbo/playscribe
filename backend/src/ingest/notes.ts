@@ -495,12 +495,14 @@ const cleanTitle = (title: string) => cleanText(title) || 'Changes'
  * it leads, other groups follow and it names no change, otherwise it is the group's first note under "Changes".
  */
 const INTRO_CHANGE = /^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i
+// A notice to players ("Alert: Mods need to be updated…", "WARNING! The Sawmill event is bugged", server maintenance, a rollback) is a note, never an intro.
+const PLAYER_NOTICE = /^(?:alert|warning|important|attention|note|edit|update\b[ :\d-]*:)|\b(?:maintenance|downtime|roll(?:ed)? ?back|known issues?|out of date|apolog\w+|bugged|we(?:'|’)re (?:looking|investigating)|looking into|need(?:s)? to be updated|please (?:update|re-?download|back ?up))\b/i
 const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
   sections.map((s, n) => {
     const t = s.title.trim()
     // A question ("Will there be any giraffes in the game?") is a heading whose items answer it: it stays a label.
     if (!isSentenceHeading(t) || /\?$/.test(t)) return s
-    if (n === 0 && sections.length > 1 && !INTRO_CHANGE.test(t) && !PS5.test(t) && !CHANGE_WORD.test(t)) return { ...s, title: 'Changes' }
+    if (n === 0 && sections.length > 1 && !INTRO_CHANGE.test(t) && !PS5.test(t) && !CHANGE_WORD.test(t) && !PLAYER_NOTICE.test(t)) return { ...s, title: 'Changes' }
     return { ...s, title: 'Changes', items: [{ text: t, ps5ProOnly: false, pcOnly: false, category: 'other' } as NoteItem, ...s.items] }
   })
 

@@ -97,3 +97,15 @@ test('bug-123: a stored group labelled with a whole sentence is read as the post
   // A short label stays a label.
   assert.equal(tagNotes([{ title: 'Bug fixes', items: [item('Fixed a thing.')] }])[0]!.title, 'Bug fixes')
 })
+
+test('bug-123 follow-up: a leading sentence that is a notice to players stays as the first note', async () => {
+  const { tagNotes } = await import('../src/ingest/notes.ts')
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  for (const t of ['Alert: Mods need to be updated for this version of the game, or they will not load.', 'NOTE: We are performing a Server Maintenance until August 3rd. Please read the details below.']) {
+    const out = tagNotes([{ title: t, items: [item('Fixed a crash.')] }, { title: 'Fixes', items: [item('Fixed a hang.')] }])
+    assert.deepEqual(out.map((s) => s.title), ['Changes', 'Fixes'])
+    assert.equal(out[0]!.items[0]!.text, t)
+  }
+  const dropped = tagNotes([{ title: 'Join the Autopsy Simulator Discord server and get the news first!', items: [item('Fixed a crash.')] }, { title: 'Fixes', items: [item('Fixed a hang.')] }])
+  assert.equal(dropped[0]!.items.length, 1)
+})
