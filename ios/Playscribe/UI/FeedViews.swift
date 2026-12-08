@@ -98,7 +98,8 @@ struct FeedRow: View {
                     }
                     if typeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(model.game(release.gameID)?.name ?? "").fixedSize(horizontal: false, vertical: true)
+                            // A name word wider than the Closed column steps the size down instead of breaking by letter (bug-112).
+                            WordFitText(text: (model.game(release.gameID)?.name ?? "").gluingTrailingNumeral, font: PlayscribeFont.caption)
                             Text(release.ps5Date.shortDay).foregroundStyle(PlayscribeRole.textSecondary).fixedSize()
                         }
                         .font(PlayscribeFont.caption)
