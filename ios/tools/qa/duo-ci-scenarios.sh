@@ -126,6 +126,14 @@ trailer) # row 3: reflection element + 3 taps in the upper half, portrait Tablet
   fold 90 portrait; snap trailer 1-tabletop-before
   for y in 60 200 330; do sim-use tap -x 335 -y $y --device "$UDID" >/dev/null 2>&1; sleep 1; done
   snap trailer 2-tabletop-after-3-upper-taps ;;
+topband) # bug-118 + Terry's black bar: the Library in every pose, light and dark, to see the top band and the status bar glyphs
+  for ap in light dark; do
+    launch -qaRoute library/playing -qaAppearance $ap; snap topband "1-closed-portrait-$ap"
+    launch -qaRoute library/playing -qaAppearance $ap; fold 120 landscape-left; sleep 4; snap topband "2-book-$ap"
+    launch -qaRoute library/playing -qaAppearance $ap; fold 180 portrait; sleep 4; snap topband "3-open-portrait-$ap"
+    launch -qaRoute library/playing -qaAppearance $ap; fold 180 landscape-left; sleep 4; snap topband "4-open-landscape-$ap"
+    launch -qaRoute library/playing -qaAppearance $ap; fold 90 portrait; sleep 4; snap topband "5-tabletop-$ap"
+  done ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
