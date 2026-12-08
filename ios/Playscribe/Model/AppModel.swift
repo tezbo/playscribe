@@ -1593,7 +1593,12 @@ final class AppModel {
             data.simulated.insert(release, at: 0)
             // "/scrolled": the page opens at its first change group, so the sub-headed groups and "Hidden for spoilers" are on screen
             // at every size (the reading place the page restores, as after a pose change).
-            if parts.count == 2 { nav.anchors["page-\(gameID)-\(section(gameID).rawValue)"] = ReadingPlace.encode("mark-\(release.id)-\(ChangeKind.fixed.rawValue)") }
+            // The pushed update page (Closed, Tabletop) restores from `detail-restore-<id>` once; the Page (Open, Book) from `page-<game>-<section>`.
+            if parts.count == 2 {
+                let place = ReadingPlace.encode("mark-\(release.id)-\(ChangeKind.fixed.rawValue)")
+                nav.anchors[ReleaseDetailView.restoreKey(release.id)] = place
+                nav.anchors["page-\(gameID)-\(section(gameID).rawValue)"] = place
+            }
             openRelease(gameID: gameID, releaseID: release.id)
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
