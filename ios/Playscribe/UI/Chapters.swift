@@ -15,8 +15,11 @@ struct EntriesChapter: View {
         let slots = CompanionModel.build(entries: model.companionEntries(gameID), links: links, info: info)
         return VStack(alignment: .leading, spacing: 14) {
             // At a glance is the first block, above the World / Tips filter, in every pose (Iris, 7 Dec). Not tappable: on Tabletop's stage too.
-            ForEach(slots, id: \.self) { slot in
-                if case .glance(let facts) = slot { CompanionGlance(facts: facts) }
+            // Tabletop: the stage can't scroll, so a fact the fold cuts is lost; the lower panel carries the block instead (CompanionGlanceRows).
+            if duo.pose != .tabletop {
+                ForEach(slots, id: \.self) { slot in
+                    if case .glance(let facts) = slot { CompanionGlance(facts: facts) }
+                }
             }
             if duo.pose != .tabletop { CompanionFilter(gameID: gameID) }
             ForEach(slots, id: \.self) { slot in
@@ -116,6 +119,20 @@ struct CompanionLinkRow: View {
 
 extension CompanionModel.Slot {
     var isTrophies: Bool { if case .trophies = self { true } else { false } }
+}
+
+/// Tabletop's lower panel: Companion's At a glance, first in its scroll, so every fact can be reached at any text size (the stage above
+/// the fold is view only and cannot scroll). Not tappable.
+struct CompanionGlanceRows: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if model.section(gameID) == .companion {
+            let facts = CompanionModel.facts(model.game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] })
+            if !facts.isEmpty { CompanionGlance(facts: facts) }
+        }
+    }
 }
 
 /// Tabletop's lower half, under the section bar: Companion's Trophies and Maps rows, which can't sit on the view-only stage.
