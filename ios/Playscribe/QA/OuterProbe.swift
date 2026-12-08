@@ -35,7 +35,7 @@ struct OuterProbeCover: View {
 }
 
 extension View {
-    @ViewBuilder func outerDisplayProbe() -> some View {
+    @ViewBuilder func outerDisplayProbe(model: AppModel) -> some View {
         if UserDefaults.standard.bool(forKey: "qaOuterProbe") {
             self.sceneAccessory {
                 ExternalNonInteractiveAccessory { OuterProbeCover(label: "EXTERNAL NON-INTERACTIVE", color: .red) }
@@ -44,7 +44,7 @@ extension View {
                     .onAvailabilityChange { OuterProbeLog.write("camera available=\($0)") }
             }
         } else {
-            self
+            self.outerDisplayCover(model: model)
         }
     }
 }

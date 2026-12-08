@@ -49,7 +49,9 @@ struct PlayscribeApp: App {
                 }
                 .onOpenURL { model.handle(url: $0) }
                 #if INTERNAL
-                .outerDisplayProbe()   // QA: -qaOuterProbe YES (docs/cover-motion-open.md); throwaway
+                .outerDisplayProbe(model: model)   // QA only: -qaOuterProbe YES swaps in the loud probe colours
+                #else
+                .outerDisplayCover(model: model)
                 #endif
                 .onChange(of: phase) { _, p in
                     if p == .active {
