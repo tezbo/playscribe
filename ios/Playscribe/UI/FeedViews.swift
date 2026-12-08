@@ -7,6 +7,7 @@ struct UpdatesView: View {
     @Environment(\.duo) private var duo
 
     var body: some View {
+        let openPortrait = duo.pose == .flat && !duo.isLandscape
         let ids = model.data.collection.map(\.gameID)
         let items = ids.flatMap { model.ps5Releases($0) }.sorted { $0.ps5Date > $1.ps5Date }
         let badgeExtra = duo.occlusions.filter { $0.minY < 190 && $0.maxY > 40 }
@@ -40,8 +41,13 @@ struct UpdatesView: View {
             } else {
                 List {
                     ForEach(items) { r in FeedRow(release: r) }
-
+                    // Open portrait: the end of the list comes clear of the bottom fade (bug-open-library-top-edge-slice).
+                    if openPortrait { EdgeFadeClearance().listRowBackground(Color.clear).listRowSeparator(.hidden) }
                 }
+                // Open portrait: a top edge once scrolled and a bottom fade above the tab bar, so no row is cut at full brightness
+                // (R-7, bug-open-library-top-edge-slice). Overlays, not masks.
+                .modifier(ScrolledTopEdge(active: openPortrait, ink: PlayscribeRole.bg))
+                .fadesAtBottomEdge(active: openPortrait)
                 // The inset is on the list itself: row backgrounds, separators and tap frames all stop at the
                 // rail and the time/Wi-Fi badge; scroll-content margins left them running underneath.
                 // The list's own ground is the page's bg (Iris on #563: the system grouped grey met the cream stage at the fold).

@@ -853,7 +853,9 @@ struct LibraryShelf: View {
         }
         // Tabletop only (Quinn, a8859d3): scrolled, the lower half's top edge cut a headline through its glyphs. The same edge as
         // the "What is sent" sheet. Not in other poses: a soft-edge mask there hid the Open portrait title (see below).
-        .modifier(ScrolledTopEdge(active: duo.pose == .tabletop, ink: PlayscribeRole.bg))
+        // Open portrait too (bug-open-library-top-edge-slice): the top edge under the floating toolbar cut chips and headlines at full
+        // brightness. The overlay shows only once scrolled, so the large title is never touched (not a mask: 354d15c, 9914a80).
+        .modifier(ScrolledTopEdge(active: duo.pose == .tabletop || (duo.pose == .flat && !duo.isLandscape), ink: PlayscribeRole.bg))
         // bug-library-tabbar-edge-fade (R-7): tiles fade out where the page ends above the floating tab bar, as on the game page.
         // Not in Tabletop: its lower half keeps its own edges.
         .fadesAtBottomEdge(active: duo.pose != .tabletop,
