@@ -141,6 +141,15 @@ topband2) # Terry's black bar: Book Library scrolled, light, genre chosen, left 
   scroll_end 200,500 200,150 landscape; snap topband2 4-book-light-left-end
   launch -qaRoute library/playing -qaAppearance light; fold 120 landscape-left; sleep 4
   sim-use swipe --from 600,500 --to 600,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband2 5-book-light-hero-scrolled ;;
+topband3) # Terry's black bar: the phone's own appearance is dark, the app's Appearance is Light (G-11); then the reverse
+  for sys in dark light; do
+    xcrun simctl ui "$UDID" appearance $sys; sleep 2
+    for ap in light dark; do
+      launch -qaRoute genre/Adventure -qaAppearance $ap; fold 120 landscape-left; sleep 4; snap topband3 "1-book-sys-$sys-app-$ap"
+      launch -qaRoute genre/Adventure -qaAppearance $ap; sleep 2; snap topband3 "2-closed-sys-$sys-app-$ap"
+    done
+  done
+  xcrun simctl ui "$UDID" appearance light ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
