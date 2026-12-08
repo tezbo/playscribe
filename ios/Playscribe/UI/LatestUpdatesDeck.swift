@@ -88,6 +88,8 @@ struct LatestUpdatesDeck: View {
     var moreCount: Int = 0
     @State private var current: String?
     @State private var swiping = false
+    /// The card under the player's finger when a swipe began; a tick plays only if the swipe ends on another card.
+    @State private var swipeStart: String?
     /// Accessibility sizes: each card's measured height. The deck's frame grows to the tallest, so a long headline
     /// grows the card instead of overflowing it upwards.
     @State private var captionH: CGFloat = 0
@@ -288,7 +290,16 @@ struct LatestUpdatesDeck: View {
             .fixedSize(horizontal: false, vertical: wideAX)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if scrollHeight != nil, abs($0 - pagerWidth) > 0.5 { pagerWidth = $0 } }
             .scrollPosition(id: $current)
-            .onScrollPhaseChange { _, phase in swiping = phase != .idle }
+            .onScrollPhaseChange { old, phase in
+                swiping = phase != .idle
+                // Only the player's own swipe ticks, once, when it settles on a new card: never mid-drag, never when the
+                // selection moves from code (launch, an alert, mark read) (m-motion-haptics-1-touch).
+                if old == .idle, phase == .tracking || phase == .interacting { swipeStart = current }
+                if phase == .idle {
+                    if HapticThrottle.swipeLanded(from: swipeStart, on: current) { Haptics.cardSettled() }
+                    swipeStart = nil
+                }
+            }
             .environment(\.deckSwiping, swiping)
             .onScrollGeometryChange(for: Bool.self, of: { g in
                 g.contentSize.width > g.containerSize.width + 1

@@ -11,6 +11,9 @@ struct HapticThrottle {
         last = now
         return true
     }
+    /// A deck swipe the player began (`from` is the card when the drag started; nil when the scroll came from code) that came
+    /// to rest on another card.
+    static func swipeLanded(from: String?, on: String?) -> Bool { from != nil && from != on }
 }
 
 @MainActor
@@ -39,6 +42,17 @@ enum Haptics {
         guard enabled, Date.now.timeIntervalSince(lastPop) >= (first ? 0 : 0.12) else { return }
         lastPop = .now
         UIImpactFeedbackGenerator(style: first ? .light : .soft).impactOccurred()
+    }
+    private static var turns = HapticThrottle(minGap: 0.12)
+    /// A page turn in Book that the player chose (m-motion-haptics-1-touch): one soft tap, at most every 120 ms.
+    static func pageTurn() {
+        guard enabled, turns.allow() else { return }
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.7)
+    }
+    /// A hero deck card settling after the player's own swipe: one selection tick, at most every 120 ms (shares the turn throttle).
+    static func cardSettled() {
+        guard enabled, turns.allow() else { return }
+        UISelectionFeedbackGenerator().selectionChanged()
     }
     static func success() {
         guard enabled else { return }
