@@ -223,6 +223,11 @@ struct RootView: View {
                 Text("qa-schedule: \(NotificationService.shared.qaScheduleLog)")
                     .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaScheduleLog")
                     .allowsHitTesting(false)
+                // The Duo poses dumper cuts labels at about 60 characters but prints an identifier whole.
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement().accessibilityLabel("qa-log")
+                    .accessibilityIdentifier("qaLogFull \(NotificationService.shared.qaScheduleLog)")
+                    .allowsHitTesting(false)
                 #endif
             }
             // The sheets hang inside the DuoReader, so their content reads the real pose and placement (Open: the Add sheet's
