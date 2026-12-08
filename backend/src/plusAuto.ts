@@ -111,6 +111,8 @@ export const plusSearchVariants = (name: string): string[] => {
 }
 
 const COVER_RETRY_MS = 7 * 86400e3
+/** A "no cover" answer from before the lookup learnt IGDB's other spellings (8 Dec 2026) is asked again at once. */
+const COVER_LOOKUP_REVISED = '2026-12-08T21:30:00Z'
 
 /**
  * Looks up the IGDB cover of every lineup title that has none (coverId in plus.json wins), by name, PS5 games only, and
@@ -125,7 +127,7 @@ export const resolvePlusCovers = async (db: DB, igdb: Pick<Igdb, 'query'> | null
   let ps4: { id: number } | undefined
   for (const name of names) {
     const row = db.prepare('SELECT cover_id, checked_at FROM plus_covers WHERE name = ?').get(name) as { cover_id: string | null; checked_at: string } | undefined
-    if (row && (row.cover_id || Date.now() - Date.parse(row.checked_at) < COVER_RETRY_MS)) continue
+    if (row && (row.cover_id || (Date.now() - Date.parse(row.checked_at) < COVER_RETRY_MS && row.checked_at >= COVER_LOOKUP_REVISED))) continue
     try {
       ps5 ??= (await igdb.query<{ id: number }>('platforms', 'fields id; where slug = "ps5"; limit 1;'))[0]
       // A PS Plus game plays on PS5 whatever IGDB lists (Amnesia: The Bunker is PS4 only there), and a bundle is the product ("Tomb Raider IV•V•VI

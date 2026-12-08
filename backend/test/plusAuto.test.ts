@@ -130,3 +130,16 @@ test('bug-psplus-games-missing-covers: the quality check fails with the names of
   writeFileSync(index, JSON.stringify({ games: [{ n: 'In the Index', c: 'cov123' }] }))
   assert.deepEqual(plusCoverProblems(root, index), ['PS Plus games with no cover art: 2026-12 Amnesia: The Bunker'])
 })
+
+test('bug-psplus-games-missing-covers: a no-cover answer from before the lookup was revised is asked again', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const { resolvePlusCovers } = await import('../src/plusAuto.ts')
+  const db = openDb(':memory:')
+  const month = { month: '2026-12', from: '2026-12-01', until: '2027-01-04', games: [{ name: 'Amnesia: The Bunker' }] }
+  db.prepare('INSERT INTO plus_months (month, data, fetched_at) VALUES (?, ?, ?)').run(month.month, JSON.stringify(month), new Date().toISOString())
+  db.prepare('INSERT INTO plus_covers (name, cover_id, checked_at) VALUES (?, ?, ?)').run('Amnesia: The Bunker', null, '2026-12-07T10:00:00Z')
+  let asked = 0
+  const igdb = { async query(endpoint: string) { if (endpoint === 'platforms') return [{ id: 1 }]; asked++; return [{ name: 'Amnesia: The Bunker', cover: { image_id: 'co5us3' } }] } } as never
+  assert.equal(await resolvePlusCovers(db, igdb), 1)
+  assert.ok(asked > 0)
+})
