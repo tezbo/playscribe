@@ -743,11 +743,17 @@ final class AppModel {
         return a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending
     }
 
+    /// A Library name matches what was typed with or without its punctuation and spaces ("assassins creed", "spiderman", bug-115).
+    static func nameMatches(_ name: String, _ key: String) -> Bool {
+        let n = DisplayText.searchKey(name)
+        return n.contains(key) || (key.count >= 4 && PS5Index.squashed(n).contains(PS5Index.squashed(key)))
+    }
+
     func shownRows() -> [LibraryRow] {
         let q = DisplayText.searchKey(libraryQuery.trimmingCharacters(in: .whitespaces))
         let genre = activeGenre
         let rows = libraryRows.filter { r in
-            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || DisplayText.searchKey(r.game.name).contains(q))
+            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || Self.nameMatches(r.game.name, q))
                 && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
         return Self.sortedRows(rows, by: nav.sort)
