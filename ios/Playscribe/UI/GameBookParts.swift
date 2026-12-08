@@ -614,7 +614,7 @@ struct GameBasicsView: View {
                 // Collapsed: four lines ending on a whole word (G-8), never "conflicts swe…". Open: the full text with its links.
                 if storyOpen { LinkedTextView(text: story).font(PlayscribeFont.body) }
                 else { WholeWordText(text: LinkedText.clean(story), font: PlayscribeFont.body, lines: 4, color: nil) }
-                Button(storyOpen ? "Less" : "More") { withAnimation(.snappy) { storyOpen.toggle() } }
+                Button(storyOpen ? "Less" : "More") { withAnimation(Motion.moving(.snappy)) { storyOpen.toggle() } }
                     .font(PlayscribeFont.subheadline.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()).tappableFrame()
             }
             // A game with no details is never blank: one line says more is coming.

@@ -1,7 +1,8 @@
 import UIKit
 
 /// Scan and Add feedback (handoff/0.5.0-scan-haptics.md). Light touches only, no sound, nothing on a loop.
-/// All of it is off under Reduce Motion. `Throttle` is split out so the 400 ms rule is unit-testable.
+/// Reduce Motion does not silence haptics: it is about movement on screen, and the system Haptics switch (Settings > Sounds
+/// & Haptics) already turns them all off (m-motion-haptics-2-reduce-motion). `Throttle` is split out so the 400 ms rule is unit-testable.
 struct HapticThrottle {
     var minGap: TimeInterval = 0.4
     private var last: Date?
@@ -16,7 +17,7 @@ struct HapticThrottle {
 @MainActor
 enum Haptics {
     private static var recognised = HapticThrottle()
-    private static var enabled: Bool { !UIAccessibility.isReduceMotionEnabled }
+    private static let enabled = true
 
     /// A newly recognised title in the camera: light impact, at most one per 400 ms.
     static func recognisedTitle() {

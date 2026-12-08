@@ -514,7 +514,7 @@ struct LibraryShelf: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id("library-title")
                             // The 40 pt peek under the cover: a tap scrolls to the Library (Iris, cover-wrap spec 4).
-                            .onTapGesture { if coverShown { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("library-title", anchor: .top) } } }
+                            .onTapGesture { if coverShown { withAnimation(Motion.moving(.easeOut(duration: 0.25))) { proxy.scrollTo("library-title", anchor: .top) } } }
                             .accessibilityAddTraits(coverShown ? .isButton : [])
                         if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                     }
@@ -800,7 +800,7 @@ struct LibraryShelf: View {
         .onChange(of: model.libraryListOpenTick) { _, _ in
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(200))
-                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("libraryListControls", anchor: .top) }
+                withAnimation(Motion.moving(.easeOut(duration: 0.25))) { proxy.scrollTo("libraryListControls", anchor: .top) }
             }
         }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
@@ -1030,14 +1030,14 @@ struct LibraryListControls: View {
 
     private func toggle(_ k: Kind) {
         let opening = openList != k
-        withAnimation(.easeOut(duration: 0.15)) { openList = opening ? k : nil }
+        withAnimation(Motion.moving(.easeOut(duration: 0.15))) { openList = opening ? k : nil }
         if opening { model.libraryListOpenTick += 1 }
     }
 
     private func choiceRow(_ title: String, subtitle: String? = nil, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
         Button {
             action()
-            withAnimation(.easeOut(duration: 0.15)) { openList = nil }
+            withAnimation(Motion.moving(.easeOut(duration: 0.15))) { openList = nil }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Image(systemName: "checkmark").opacity(selected ? 1 : 0).accessibilityHidden(true)

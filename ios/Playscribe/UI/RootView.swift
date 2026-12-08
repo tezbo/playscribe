@@ -48,7 +48,7 @@ struct BookPagePanel: View {
                     .clipShape(UnevenRoundedRectangle(bottomTrailingRadius: 20, topTrailingRadius: 20))
                     .accessibilityAddTraits(.isModal)
             }
-            .transition(.move(edge: .leading))
+            .slideTransition(.leading)
             .zIndex(5)
         }
     }
@@ -87,7 +87,7 @@ struct RightPagePanel: View {
             // The panel is placed against the whole container, not the safe area: the trailing rail's inset is applied
             // once, by hand, so it is not counted twice (the sheet sat about 84 pt too far left, over the hinge).
             .ignoresSafeArea(.container)
-            .transition(.move(edge: .trailing))
+            .slideTransition(.trailing)
             .zIndex(5)
         }
     }
@@ -131,7 +131,7 @@ struct LowerHalfPanel: View {
             // in the strip below it. A solid filler hangs below the panel's bottom edge (outside the
             // clip) to cover it; the panel itself still starts exactly at the fold.
             .overlay(alignment: .bottomLeading) { PlayscribeRole.bg.frame(width: width, height: 120).offset(y: 120) }
-            .transition(.move(edge: .bottom))
+            .slideTransition(.bottom)
             .zIndex(5)
         }
     }
@@ -621,7 +621,7 @@ struct LowerMessages: View {
                 .accessibilityIdentifier("newOnPS5Pill")
                 .highPriorityGesture(DragGesture(minimumDistance: 20).onEnded { _ in model.pill = nil })
                 .accessibilityAction(named: "Dismiss") { model.pill = nil }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .slideTransition(.bottom, fading: true)
             }
             if let toast = model.toast {
                 HStack(spacing: 12) {
@@ -675,8 +675,9 @@ struct LowerMessages: View {
         // Book: the pill and toasts stay on the left page; they never straddle the fold.
         .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - 8) : .infinity)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .animation(.snappy, value: model.toast)
-        .animation(.snappy, value: model.pill?.releaseID)
+        // Under Reduce Motion the pill and toast cross-fade (slideTransition), on a plain ease.
+        .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.toast)
+        .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.pill?.releaseID)
     }
 }
 
