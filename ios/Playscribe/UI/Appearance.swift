@@ -37,7 +37,19 @@ nonisolated enum AppAppearance: String, Codable, CaseIterable, Identifiable, Sen
     @MainActor static func apply(_ appearance: AppAppearance) {
         for scene in UIApplication.shared.connectedScenes {
             guard let windows = (scene as? UIWindowScene)?.windows else { continue }
-            for window in windows { window.overrideUserInterfaceStyle = appearance.style }
+            for window in windows {
+                window.overrideUserInterfaceStyle = appearance.style
+                paintGround(window)
+            }
         }
+    }
+
+    /// The page colour behind everything, on the app's own window (bug-118, Terry on beta 2: a black bar across the top of the Library
+    /// whenever it scrolled). Wherever the page does not draw, such as the status strip above a scrolled page, the window shows through;
+    /// with no colour of its own that was the system's dark ground. The role colour is dynamic, so the window follows the scheme.
+    /// Not the tone window above it, which stays clear.
+    @MainActor static func paintGround(_ window: UIWindow) {
+        guard window.windowLevel == .normal else { return }
+        window.backgroundColor = PlayscribeRole.uiColor(PlayscribeRole.bgSpec)
     }
 }
