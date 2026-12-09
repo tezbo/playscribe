@@ -145,7 +145,7 @@ struct ModelTests {
         var bare = r
         bare.notes = []
         bare.displayName = "Update 1.8.0"
-        #expect(NotificationService.body(for: bare, game: "Assassin's Creed Valhalla") == "Assassin\u{2019}s Creed Valhalla Update 1.8.0 is out on PS5. No patch notes found yet.")
+        #expect(NotificationService.body(for: bare, game: "Assassin's Creed Valhalla") == "No patch notes found yet for Assassin\u{2019}s Creed Valhalla Update 1.8.0.")
         #expect(NotificationService.latestBody(for: bare, game: "Elden Ring") == "Elden Ring has a new PS5 update.")
         #expect(NotificationService.notesAddedBody(game: "The Blood of Dawnwalker", update: "Update 1.1") == "The Blood of Dawnwalker Update 1.1 now has patch notes.")
         #expect(NotificationService.notesAddedBody(game: "Elden Ring", update: "Elden Ring Patch 1.17") == "Elden Ring Patch 1.17 now has patch notes.")
@@ -153,7 +153,7 @@ struct ModelTests {
         let long = "Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway"
         #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update.")
         #expect(NotificationService.notesAddedBody(game: long, update: "Update 1.0.4") == "Patch notes for \(long) are here.")
-        #expect(NotificationService.noNotesBody(game: long, update: "Update 1.0.4") == "\(long) has a new PS5 update. No patch notes found yet.")
+        #expect(NotificationService.noNotesBody(game: long, update: "Update 1.0.4") == "No patch notes found yet for \(long).")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "New PS5 updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
