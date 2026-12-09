@@ -205,6 +205,7 @@ enum HarnessRules {
         let r = await FoldHost.render(pose, type: type, model: model)
         let d = ContinuousClock.now - start
         let secs = Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18
+        print("harness error: [info, timing] \(pose.id) at \(type.rawValue): \(Int(secs)) s")
         if secs > renderBudget {
             fail("\(pose.id) at \(type.rawValue): rendering took \(Int(secs)) s, over the \(Int(renderBudget)) s budget (layout loop or hang?)", sourceLocation: sourceLocation)
         }
