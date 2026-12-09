@@ -121,7 +121,7 @@ struct SectionBar: View {
                 }
             }
             .onAppear { proxy.scrollTo("section-\(current.rawValue)", anchor: .center) }
-            .onChange(of: current) { withAnimation { proxy.scrollTo("section-\(current.rawValue)", anchor: .center) } }
+            .onChange(of: current) { withAnimation(Motion.moving(.default)) { proxy.scrollTo("section-\(current.rawValue)", anchor: .center) } }
         }
     }
 

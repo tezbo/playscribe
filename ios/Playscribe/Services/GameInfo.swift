@@ -22,6 +22,14 @@ struct GameBasics: Codable, Hashable {
     struct Similar: Codable, Hashable { var igdbId: Int; var name: String; var coverId: String? }
     /// Up to 8 related games (feed `similar`); nil on older data.
     var similar: [Similar]?
+    /// Companion base info (docs/api.md `info/<n>.json`, companion-igdb-base): IGDB's own names for game modes, themes and franchises, and
+    /// the time to beat in hours to the nearest tenth. Each is absent where the feed has nothing, so older data decodes as before.
+    var modes: [String]?
+    var themes: [String]?
+    var franchises: [String]?
+    /// IGDB's time to beat, hours to the nearest tenth; each key only where IGDB has it ("hastily" is the rushed run).
+    struct TimeToBeat: Codable, Hashable { var hastily: Double?; var normally: Double?; var completely: Double? }
+    var timeToBeat: TimeToBeat?
 }
 
 @MainActor @Observable
@@ -62,8 +70,14 @@ final class GameInfoStore {
     /// per-game page), so Companion's link rows can be shot. Real rows come only from the registry.
     private static func qaLinks(_ b: GameBasics) -> GameBasics {
         #if INTERNAL
-        guard UserDefaults.standard.bool(forKey: "qaCompanionLinks") else { return b }
         var b = b
+        // `-qaCompanionFacts all|modes`: invented base facts for every game (all four, or only Modes), so At a glance can be shot with no network.
+        switch UserDefaults.standard.string(forKey: "qaCompanionFacts") {
+        case "all": b.timeToBeat = .init(hastily: 14.6, normally: 21.6, completely: 60.2); b.modes = ["Single player", "Co-operative"]; b.franchises = ["The Dawnwalker"]; b.themes = ["Fantasy", "Action", "Open world"]
+        case "modes": b.timeToBeat = nil; b.modes = ["Single player"]; b.franchises = nil; b.themes = nil
+        default: break
+        }
+        guard UserDefaults.standard.bool(forKey: "qaCompanionLinks") else { return b }
         var links = b.links ?? GameBasics.Links()
         links.trophies = URL(string: "https://www.playstationtrophies.org/")
         links.maps = URL(string: "https://mapgenie.io/")

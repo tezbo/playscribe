@@ -614,7 +614,7 @@ struct GameBasicsView: View {
                 // Collapsed: four lines ending on a whole word (G-8), never "conflicts swe…". Open: the full text with its links.
                 if storyOpen { LinkedTextView(text: story).font(PlayscribeFont.body) }
                 else { WholeWordText(text: LinkedText.clean(story), font: PlayscribeFont.body, lines: 4, color: nil) }
-                Button(storyOpen ? "Less" : "More") { withAnimation(.snappy) { storyOpen.toggle() } }
+                Button(storyOpen ? "Less" : "More") { withAnimation(Motion.moving(.snappy)) { storyOpen.toggle() } }
                     .font(PlayscribeFont.subheadline.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()).tappableFrame()
             }
             // A game with no details is never blank: one line says more is coming.
@@ -853,6 +853,7 @@ struct ContentsView: View {
                     }
                     // Tabletop, Companion: the Trophies and Maps rows first in the lower panel's scroll, so a row that wraps at
                     // AX5 grows and pushes the rest down. Pinned under the bar they were held to 44 pt and overlapped (Quinn, 3c8ed67).
+                    if duo.pose == .tabletop { CompanionGlanceRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
@@ -1141,8 +1142,8 @@ struct InlineNoteResults: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(NoteHit.bolded(h.line, query: model.noteQuery)).font(PlayscribeFont.subheadline).lineLimit(3)
-                        HStack(spacing: 6) {
-                            Text(h.release.displayName).font(PlayscribeFont.caption)
+                        SideBySideUntilAX(spacing: 6) {
+                            Text(versionsTogether: h.release.displayName).font(PlayscribeFont.caption)
                             Text(h.pcOnly ? "PC only" : h.section).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                         }
                     }
@@ -1211,6 +1212,8 @@ struct ReleaseTimeline: View {
         Button {
             // J-1: Book (and Tabletop, where the Page is the standing half) the Page shows it; the one-column poses (Closed, Open
             // both ways) push it as its own screen without selecting it, so Back returns to the update underneath (0.5.6 hotfix).
+            // A turn the player chose gets one soft tap in Book, where the page slides in (m-motion-haptics-1-touch).
+            if duo.pose == .book, !selected { Haptics.pageTurn() }
             model.listTap(gameID, releaseID: r.id, pushes: duo.oneColumn)
         } label: {
             // s-06: patch name first, headline second, then the date and the PS5 line (UpdateRow.swift).

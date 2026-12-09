@@ -743,11 +743,17 @@ final class AppModel {
         return a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending
     }
 
+    /// A Library name matches what was typed with or without its punctuation and spaces ("assassins creed", "spiderman", bug-115).
+    static func nameMatches(_ name: String, _ key: String) -> Bool {
+        let n = DisplayText.searchKey(name)
+        return n.contains(key) || (key.count >= 4 && PS5Index.squashed(n).contains(PS5Index.squashed(key)))
+    }
+
     func shownRows() -> [LibraryRow] {
         let q = DisplayText.searchKey(libraryQuery.trimmingCharacters(in: .whitespaces))
         let genre = activeGenre
         let rows = libraryRows.filter { r in
-            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || DisplayText.searchKey(r.game.name).contains(q))
+            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || Self.nameMatches(r.game.name, q))
                 && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
         return Self.sortedRows(rows, by: nav.sort)
@@ -888,7 +894,7 @@ final class AppModel {
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
-            companionLinks: companionLinkSlots(gameID).count,
+            companionLinks: companionLinkSlots(gameID).count + (CompanionModel.facts(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }).isEmpty ? 0 : 1),
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
     }
@@ -2459,9 +2465,10 @@ final class AppModel {
         }
     }
 
-    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
+    /// banner read alike. "New PS5 update: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
     static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
+        "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
     }
 
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
