@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// R-7 (0.5.6 redesign, Card C; spec.md "Game page", s3.png, poses-g1.png): the game page in the one-column poses (Closed, and
-/// the open display in both orientations). Top to bottom: the art band and the title (with Add to library for a browsed game),
+/// Open portrait; Open held upright reads as Book since bug-125). Top to bottom: the art band and the title (with Add to library for a browsed game),
 /// which scroll away, then the section bar, pinned, then the current section. What's new is the list of updates: search first,
 /// Mark n read, every update, then About. An update opens as a pushed page (D-1, J-1); Back returns here at the same scroll.
 /// On the open display the column keeps a 600 pt reading width; the art stays full width.

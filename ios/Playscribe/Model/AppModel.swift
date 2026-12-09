@@ -1173,7 +1173,7 @@ final class AppModel {
         if nav.tab == .updates, pushesReleases { nav.updatesRelease = ref }
     }
 
-    /// J-1, T-5 (0.5.7 gate, Mac walk step 5): back to one column (Closed, Open both ways), the update that folding moved onto
+    /// J-1, T-5 (0.5.7 gate, Mac walk step 5): back to one column (Closed, Open portrait), the update that folding moved onto
     /// the Page is pushed again where it was, so every pose shows the same content. Only while the Page still shows it: a
     /// different pick, section or game, or Back, in Book or Tabletop is the reader's own move and stands.
     func enterOneColumn() {
@@ -1226,9 +1226,9 @@ final class AppModel {
         return "Back to \((nav.returnTab ?? .library).title)"
     }
 
-    /// J-1, R-7 (0.5.6): the one-column poses (Closed, Open both ways) push an update as its own page; Book and Tabletop show it
-    /// in place on the Page.
-    var pushesReleases: Bool { livePose == .closed || livePose == .flat }
+    /// J-1, R-7: the one-column poses (Closed, Open portrait) push an update as its own page; Book, Open held upright (two pages,
+    /// bug-125) and Tabletop show it in place on the Page.
+    var pushesReleases: Bool { livePose == .closed || (livePose == .flat && !liveRightPage) }
 
     /// Deep link from a notification or URL (N-6, N-9).
     func openRelease(gameID: String, releaseID: String) {
