@@ -497,7 +497,9 @@ sharecard) # imp-share-card-version-line-labels (#921): the share card as writte
         ps5-state/*) st=${r#ps5-state/}; route="ps5-state/$g/$st"; rid="qa-ps5-state-$g-$st";; esac
       launch -qaDemo YES -qaRoute "$route"; sleep 2
       echo "sharecard $route before: $(sim-use ui --device "$UDID" 2>/dev/null | grep -oE '#releaseTitle|"[^"]{0,60}"' | head -3 | tr '\n' ' ')"
-      xcrun simctl openurl "$UDID" "playscribe://share-card/$g/$rid" 2>&1 | tail -1; sleep 5
+      # c93fe21: the URL stops at the system's "Open in “Playscribe”?" prompt (no card was written); tap Open.
+      xcrun simctl openurl "$UDID" "playscribe://share-card/$g/$rid" 2>&1 | tail -1; sleep 2
+      sim-use tap --label "Open" --device "$UDID" >/dev/null 2>&1; sleep 5
       xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-sharecard-$g-${r//\//-}-after.png" >/dev/null 2>&1
       echo "sharecard $route after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -oE '#[A-Za-z.]+|"[^"]{0,60}"' | head -6 | tr '\n' ' ')"
     done
