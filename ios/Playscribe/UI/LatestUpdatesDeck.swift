@@ -54,14 +54,13 @@ extension AppModel {
         }
         // QA (route one-update): only the one fresh update, so the deck is a single hero.
         if qaSingleUpdate { cards = cards.filter(\.unread) }
-        cards.sort { a, b in
-            a.unread != b.unread ? a.unread : (a.date ?? .distantPast) > (b.date ?? .distantPast)
-        }
-        // One card per game (bug-hero-deck-one-per-game, Iris 13 Nov): the sort above puts a game's unread updates first, newest
-        // first, then its read ones, so the first card seen for a game is its newest unread update, or its newest if none is unread.
-        // Older hotfixes of the same game never take a card, and the page dots equal the games shown.
+        // One card per game (bug-hero-deck-one-per-game, Iris 13 Nov): the game's NEWEST update, so the hero's date matches the
+        // tile's (bug-119: an older unread 22 Oct led while the tile said 17 Nov). Games with any unread update still lead the deck.
+        let unreadGames = Set(cards.filter(\.unread).map(\.game.id))
+        cards.sort { a, b in (a.date ?? .distantPast) > (b.date ?? .distantPast) }
         var seen = Set<String>()
-        let spread = cards.filter { seen.insert($0.game.id).inserted }
+        var spread = cards.filter { seen.insert($0.game.id).inserted }
+        spread = spread.filter { unreadGames.contains($0.game.id) } + spread.filter { !unreadGames.contains($0.game.id) }
         guard qaPadDeck, !spread.isEmpty else { return spread }
         var padded = spread, n = 0
         while padded.count < 12 {
