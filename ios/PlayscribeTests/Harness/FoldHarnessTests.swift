@@ -205,6 +205,9 @@ enum HarnessRules {
         let r = await FoldHost.render(pose, type: type, model: model)
         let d = ContinuousClock.now - start
         let secs = Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18
+        // bug-128: every render's wall time goes in the log, so a probe that fails its 2 minute limit shows which pose and size ran
+        // long and what the others cost on the same runner (gamePageOverlapProbe timed out on Book twice on 9 Dec).
+        print("harness error: [info, render-time] \(pose.id) at \(type.rawValue): \(String(format: "%.1f", secs)) s")
         if secs > renderBudget {
             fail("\(pose.id) at \(type.rawValue): rendering took \(Int(secs)) s, over the \(Int(renderBudget)) s budget (layout loop or hang?)", sourceLocation: sourceLocation)
         }
