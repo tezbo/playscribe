@@ -342,6 +342,33 @@ plusend) # bug-psplus-card-missing-cover-empty-grid + r060-psplus-compact-ax3: t
     pose 90 portrait; to_plus 450,800 450,520 tabletop; plus $n-5-tabletop
     pose 180 portrait; to_plus 500,850 500,150 open-portrait; plus $n-6-open-portrait
   done ;;
+presstip) # bug-120: the hold tip as a line under the Library tiles, PS Plus card below, in Closed, Book, Tabletop and Open
+  # (landscape and portrait), std and AX5. The app starts in each pose, because a pose change ends the tip (bug-094). Each pose:
+  # a still at rest, then swiped until the tip's line shows (tip-1), then one more swipe so the card under it shows (tip-2).
+  inpose() { local a=$1 o=$2; shift 2; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold "$a" "$o"
+    xcrun simctl launch "$UDID" $B "$@" >/dev/null; LAUNCHED="$*"; sleep 10; }
+  totip() { local i; for i in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Press and hold a game' && break
+      sim-use swipe --from "$1" --to "$2" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "to tip ($3): $i swipes; $(sim-use ui --device "$UDID" 2>/dev/null | grep 'Press and hold a game' | head -1 | cut -c1-160)"; }
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    for p in "1-closed-portrait 0 portrait 300,600 300,250" "2-book 90 landscape-left 700,600 700,250" "3-tabletop 90 portrait 450,820 450,560" \
+             "4-open-landscape 180 landscape-left 200,560 200,240" "5-open-portrait 180 portrait 500,850 500,450"; do
+      set -- $p; name=$1; ang=$2; ori=$3; from=$4; to=$5
+      inpose "$ang" "$ori" -qaRoute plus-demo -qaTips YES -UIPreferredContentSizeCategoryName $c
+      snap presstip "$n-$name-0-rest"; totip "$from" "$to" "$n-$name"; sleep 1; snap presstip "$n-$name-1-tip"
+      sim-use swipe --from "$from" --to "$to" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap presstip "$n-$name-2-below"
+    done
+  done
+  # The tip goes on the first press and hold: Closed portrait std, hold the first tile, shoot the menu, dismiss, shoot again.
+  inpose 0 portrait -qaRoute plus-demo -qaTips YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL
+  totip 300,600 300,250 hold; snap presstip "std-6-hold-0-before"
+  t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button .*Kingdom Come' | head -1); echo "hold tile: $t"
+  read -r x y w h <<<"$(echo "$t" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+  if [ -n "${x:-}" ]; then cx=$(python3 -c "print(int($x+$w/2))"); cy=$(python3 -c "print(int($y+$h/2))")
+    sim-use swipe --from $cx,$cy --to $((cx+1)),$cy --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap presstip "std-6-hold-1-menu"
+    sim-use tap --label "Dismiss context menu" --device "$UDID" >/dev/null 2>&1 || sim-use tap -x 233 -y 60 --device "$UDID" >/dev/null 2>&1; sleep 2
+    snap presstip "std-6-hold-2-after"; sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Press and hold a game' && echo "HOLD: tip still shown" || echo "HOLD: tip gone"
+  fi ;;
 crashrow) # r070: the Send a crash report row under Version (a seeded sample report), Closed portrait and Book, std and AX5,
   # light and dark; then the same screen with no report (row absent). The bottom of Settings is reached by swiping up.
   # Settings at AX5 is several times longer: 8 swipes stopped at the Video section (run 46195233021), so swipe until the
