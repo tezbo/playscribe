@@ -287,7 +287,7 @@ struct ReleasePage: View {
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
-        let status = PS5StatusLines(r)
+        let status = inPlace ? PS5StatusLines.inPlace(r) : PS5StatusLines(r)
         VStack(alignment: .leading, spacing: 12) {
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
@@ -435,6 +435,7 @@ struct NoNotesPage<Contents: View>: View {
 /// The game's official website and patch notes (info links); Link opens the default browser.
 /// In the Contents, so in Tabletop they're on the flat half.
 struct GameLinks: View {
+    @Environment(AppModel.self) private var model
     var game: CatalogGame
     /// The row's available width and the width both links need side by side. FlowLayout reported one row's height
     /// when asked with no width and then wrapped when placed, so the second link landed under the chip row
@@ -466,7 +467,7 @@ struct GameLinks: View {
             Link(destination: url) { Label("Official website", systemImage: "arrow.up.right.square").frame(minHeight: 44).contentShape(Rectangle()) }.tappableFrame()
         }
         if let url = links?.patchNotes {
-            Link(destination: url) { Label(LinkHost.label("All patch notes", url), systemImage: "arrow.up.right.square").frame(minHeight: 44).contentShape(Rectangle()) }.tappableFrame().accessibilityHint("Opens in browser")
+            Link(destination: url) { Label(LinkHost.patchNotesLabel(url, steamHasPS5Notes: model.steamHasPS5Notes(game.id)), systemImage: "arrow.up.right.square").frame(minHeight: 44).contentShape(Rectangle()) }.tappableFrame().accessibilityHint("Opens in browser")
         }
     }
 }
@@ -1543,7 +1544,7 @@ struct LinksSheet: View {
         if let game = model.game(gameID) {
             let links = game.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
             if let u = links?.official { out.append(Row(id: "official", title: "Official website", url: u)) }
-            if let u = links?.patchNotes { out.append(Row(id: "notes", title: LinkHost.label("All patch notes", u), url: u)) }
+            if let u = links?.patchNotes { out.append(Row(id: "notes", title: LinkHost.patchNotesLabel(u, steamHasPS5Notes: model.steamHasPS5Notes(gameID)), url: u)) }
         }
         if let r = model.readerRelease(gameID), let u = r.links?.steamNotes { out.append(Row(id: "steam", title: LinkHost.label("Read full notes", u), url: u)) }
         return out

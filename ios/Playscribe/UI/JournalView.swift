@@ -706,4 +706,11 @@ enum LinkHost {
         guard url.host()?.isEmpty == false else { return base }
         return "\(base) on \(name(url) ?? unknown)"
     }
+
+    /// The game page's patch-notes link row (bug-126, Iris and Ezra 9 Dec). Steam's news is the PS5 notes only when one of the game's
+    /// PS5 updates links a Steam post; otherwise it is the PC port's news, and the row says so: "PC patch notes on Steam", never
+    /// "All patch notes on Steam" on a game whose PS5 notes come from elsewhere (God of War Ragnarök, Jun beta 2).
+    static func patchNotesLabel(_ url: URL, steamHasPS5Notes: Bool) -> String {
+        name(url) == "Steam" && !steamHasPS5Notes ? "PC patch notes on Steam" : label("All patch notes", url)
+    }
 }

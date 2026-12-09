@@ -666,6 +666,11 @@ final class AppModel {
         return releases(gameID).filter(\.isPS5Listed).sorted { Self.newer($0, $1, by: \.ps5Date) }
     }
 
+    /// True when one of the game's PS5 updates links a Steam post, so Steam's news carries its PS5 notes (bug-126).
+    func steamHasPS5Notes(_ gameID: String) -> Bool {
+        ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }

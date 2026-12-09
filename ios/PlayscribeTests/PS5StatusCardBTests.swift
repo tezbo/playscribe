@@ -41,10 +41,36 @@ struct PS5StatusCardBTests {
             r.platforms[i].version = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: day)
         }
         let s = PS5StatusLines(r)
-        #expect(s.version?.replacingOccurrences(of: "\u{2060}", with: "") == "Reported as 01.006.000 on PS5")
+        // bug-127 (Iris, 9 Dec): the chip's words under "Out on PS5", no repeated "on PS5".
+        #expect(s.version?.replacingOccurrences(of: "\u{2060}", with: "") == "Reported as 01.006.000")
         // Ezra, 2 Dec (#744): the reported number carries "Version number not confirmed by the publisher." on screen and to VoiceOver.
         #expect(s.note == "Version number not confirmed by the publisher.")
-        #expect(s.spoken == "Out on PS5. Reported as 01.006.000 on PS5. Version number not confirmed by the publisher.")
+        #expect(s.spoken == "Out on PS5. Reported as 01.006.000. Version number not confirmed by the publisher.")
+    }
+
+    @Test("bug-127: the in-place update on the game page drops a reported number and its note, and keeps an official one (Iris, 9 Dec)")
+    func inPlaceDropsReportedOnly() {
+        var r = release(ps5: .live, ps5Version: "01.006.000")
+        if let i = r.platforms.firstIndex(where: { $0.platform == .ps5 }) {
+            r.platforms[i].version = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: day)
+        }
+        let placed = PS5StatusLines.inPlace(r)
+        #expect(placed.primary == "Out on PS5")
+        #expect(placed.version == nil)
+        #expect(placed.note == nil)
+        #expect(placed.spoken == "Out on PS5")
+        // The update page keeps both.
+        #expect(PS5StatusLines(r).note == "Version number not confirmed by the publisher.")
+        let official = release(ps5: .live, ps5Version: "01.004.000")
+        #expect(PS5StatusLines.inPlace(official) == PS5StatusLines(official))
+        #expect(PS5StatusLines.inPlace(official).version?.replacingOccurrences(of: "\u{2060}", with: "") == "This update is 01.004.000 on PS5")
+    }
+
+    @Test("bug-127: the game page's in-place update uses the in-place lines")
+    func inPlaceWired() throws {
+        let src = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Playscribe/UI/GameBookParts.swift"), encoding: .utf8)
+        #expect(src.contains("let status = inPlace ? PS5StatusLines.inPlace(r) : PS5StatusLines(r)"))
     }
 
     @Test("Live without a PS5 number: one line, a PC number is never shown")
