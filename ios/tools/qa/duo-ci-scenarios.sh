@@ -150,6 +150,14 @@ topband3) # Terry's black bar: the phone's own appearance is dark, the app's App
     done
   done
   xcrun simctl ui "$UDID" appearance light ;;
+topband4) # Terry's black bar: close a video or trailer cover (they pin dark) in light mode, then fold to Book; and Closed cover to Book
+  for r in video/dawnwalker/dawnwalker@1.1 trailer/dQw4w9WgXcQ/dawnwalker; do
+    n=${r%%/*}
+    launch -qaRoute $r -qaAppearance light; sleep 5; snap topband4 "1-$n-open"
+    echo "close: $(sim-use tap --label Close --device "$UDID" 2>&1 | head -2)"; sleep 3; snap topband4 "2-$n-closed-closed-portrait"
+    fold 120 landscape-left; sleep 5; snap topband4 "3-$n-then-book"
+    fold 0 portrait; sleep 4; snap topband4 "4-$n-then-closed"
+  done ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
