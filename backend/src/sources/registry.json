@@ -487,7 +487,7 @@
     "witcher-3-remastered": {
       "name": "The Witcher 3: Wild Hunt Remastered",
       "aliases": [
-        "The Witcher 3: Wild Hunt \u2014 Remastered",
+        "The Witcher 3: Wild Hunt — Remastered",
         "Witcher 3 Remastered"
       ],
       "igdbId": 415005,
@@ -820,6 +820,18 @@
       "ps5TitleIds": [],
       "steamIsPcPort": true,
       "sources": [
+        {
+          "id": "spider-man-2-insomniac-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.insomniac.games/hc/en-us/sections/46619340671891-Release-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
         {
           "id": "spider-man-2-steam",
           "kind": "steamNews",
@@ -1394,6 +1406,18 @@
       "igdbId": 168667,
       "ps5TitleIds": [],
       "sources": [
+        {
+          "id": "wolverine-insomniac-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.insomniac.games/hc/en-us/sections/55420144191763-Game-Updates",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
         {
           "id": "wolverine-insomniac-bluesky",
           "kind": "bluesky",
@@ -2974,6 +2998,144 @@
           "ps5Signal": "explicit"
         }
       ]
+    },
+    "god-of-war-ragnar-k-112875": {
+      "name": "God of War Ragnarök",
+      "aliases": [
+        "God of War Ragnarok"
+      ],
+      "igdbId": 112875,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "god-of-war-ragnarok-sms-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.sms.playstation.com/hc/en-us/sections/10344846669325-Patch-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
+          "id": "steam-2322010",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2322010/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/",
+        "patchNotes": "https://support.sms.playstation.com/hc/en-us/sections/10344846669325-Patch-Notes"
+      }
+    },
+    "the-last-of-us-part-i-204350": {
+      "name": "The Last of Us Part I",
+      "igdbId": 204350,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "the-last-of-us-part-i-naughty-dog-help",
+          "kind": "zendeskHelp",
+          "url": "https://feedback.naughtydog.com/hc/en-us/sections/9450556006932-PS5-Patch-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
+          "id": "steam-1888930",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/1888930/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
+        "patchNotes": "https://feedback.naughtydog.com/hc/en-us/sections/9450556006932-PS5-Patch-Notes"
+      }
+    },
+    "the-last-of-us-part-ii-remastered-277143": {
+      "name": "The Last of Us Part II Remastered",
+      "aliases": [
+        "The Last of Us Part II"
+      ],
+      "igdbId": 277143,
+      "ps5TitleIds": [],
+      "steamIsPcPort": true,
+      "sources": [
+        {
+          "id": "the-last-of-us-part-ii-naughty-dog-help",
+          "kind": "zendeskHelp",
+          "url": "https://feedback.naughtydog.com/hc/en-us/sections/22880505994644-Patch-Notes",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true
+        },
+        {
+          "id": "steam-2531310",
+          "kind": "steamNews",
+          "url": "https://store.steampowered.com/feeds/news/app/2531310/",
+          "platforms": [
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "explicit"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/the-last-of-us-part-ii-remastered/",
+        "patchNotes": "https://feedback.naughtydog.com/hc/en-us/sections/22880505994644-Patch-Notes"
+      }
+    },
+    "days-gone-19561": {
+      "name": "Days Gone",
+      "aliases": [
+        "Days Gone Remastered"
+      ],
+      "igdbId": 19561,
+      "ps5TitleIds": [],
+      "sources": [
+        {
+          "id": "days-gone-bend-help",
+          "kind": "zendeskHelp",
+          "url": "https://support.bendstudio.com/hc/en-us/sections/40704167501843-PlayStation-5",
+          "platforms": [
+            "ps5"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "publishedIsLive": true,
+          "patchOnly": true,
+          "titleMatch": "^patch\\b"
+        }
+      ],
+      "links": {
+        "official": "https://www.playstation.com/en-us/games/days-gone-remastered/"
+      }
     }
   }
 }

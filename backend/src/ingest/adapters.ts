@@ -893,11 +893,48 @@ const forGame = (s: SourceDef, posts: Post[]): Post[] =>
         })
     : posts
 
+/**
+ * A studio's Zendesk help center, read through its public API (Santa Monica Studio, Naughty Dog and Insomniac publish their PS5 patch
+ * notes this way). The source url is a section or category page; its articles, newest first, are the posts. Drafts are skipped.
+ */
+export interface ZendeskArticle { id: number; title: string; html_url: string; created_at: string; body?: string | null; draft?: boolean }
+export const zendeskTarget = (url: string) => {
+  const u = new URL(url)
+  const m = u.pathname.match(/\/hc\/([a-z]{2}(?:-[a-z]{2})?)\/(sections|categories)\/(\d+)/i)
+  if (!m) throw new Error(`not a help center section or category url: ${url}`)
+  return { api: `${u.origin}/api/v2/help_center/${m[1]}/${m[2]}/${m[3]}/articles.json?per_page=100&sort_by=created_at&sort_order=desc` }
+}
+/** A title that names its own release day ("Patch 1.036.178 (July 21, 2025)") says when the patch came out; the article may have been written days before. */
+const titleDay = (title: string): string | null => {
+  const m = title.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/i)
+  const t = m ? Date.parse(`${m[1]} ${m[2]}, ${m[3]} 12:00:00 UTC`) : NaN
+  return Number.isNaN(t) ? null : new Date(t).toISOString()
+}
+/** An article whose title names a day still ahead is the announcement of a patch that is not out yet: it is skipped until that day arrives. */
+export const parseZendeskArticles = (sourceId: string, articles: ZendeskArticle[], now = Date.now()): Post[] =>
+  articles
+    .filter((a) => !a.draft && a.body)
+    .filter((a) => { const d = titleDay(a.title); return !d || Date.parse(d) <= now })
+    .map((a) => ({ sourceId, postId: String(a.id), url: a.html_url, title: a.title, publishedAt: titleDay(a.title) ?? new Date(a.created_at).toISOString(), body: a.body! }))
+
+const zendeskHelp = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts): Promise<Post[]> => {
+  const out: ZendeskArticle[] = []
+  let next: string | null = zendeskTarget(s.url).api
+  for (let page = 1; next && page <= (opts.until ? 20 : (opts.maxPages ?? 1)); page++) {
+    const d: { articles: ZendeskArticle[]; next_page?: string | null } = await getJson(fetchFn, next)
+    out.push(...d.articles)
+    next = d.next_page ?? null
+    if (opts.until && d.articles.every((a) => a.created_at < opts.until!)) break
+  }
+  return parseZendeskArticles(s.id, out)
+}
+
 export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
   if (s.kind === 'steamNews') return forGame(s, await steam(fetchFn, s, opts.until ? 100 : 20, opts.until))
   if (s.kind === 'pressIndex') return pressIndex(fetchFn, s, opts)
   if (s.kind === 'bluesky') return forGame(s, await bluesky(fetchFn, s, opts.until))
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
+  if (s.kind === 'zendeskHelp') return forGame(s, await zendeskHelp(fetchFn, s, opts))
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
   if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
   if (s.kind === 'kineticNews') return forGame(s, await kineticNews(fetchFn, s, opts))

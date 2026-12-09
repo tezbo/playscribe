@@ -928,3 +928,25 @@ test('a "FIX 1.55" title and "we have just released a small update" are patch po
   assert.equal(bodyAnnouncesPatch("Palworld's upcoming v1.1 update is coming on December 15! We've released a new update announcement trailer featuring Zoe."), false)
   assert.equal(bodyAnnouncesPatch('We have just released a small update announcement trailer.'), false)
 })
+
+test('zendeskHelp: a studio help center section becomes posts, newest first, drafts skipped', async () => {
+  const { parseZendeskArticles, zendeskTarget } = await import('../src/ingest/adapters.ts')
+  assert.equal(zendeskTarget('https://support.sms.playstation.com/hc/en-us/sections/10344846669325-Patch-Notes').api, 'https://support.sms.playstation.com/api/v2/help_center/en-us/sections/10344846669325/articles.json?per_page=100&sort_by=created_at&sort_order=desc')
+  assert.equal(zendeskTarget('https://support.insomniac.games/hc/en-us/categories/46479267149715-Marvel-s-Spider-Man-2').api.includes('/categories/46479267149715/articles.json'), true)
+  assert.throws(() => zendeskTarget('https://support.sms.playstation.com/hc/en-us/articles/1-x'))
+  const posts = parseZendeskArticles('sms-help', [
+    { id: 42678578786829, title: 'Patch Notes [v. 06.06]', html_url: 'https://support.sms.playstation.com/hc/en-us/articles/42678578786829', created_at: '2026-01-14T10:00:00Z', body: '<p><em>[Game Version 06.06]</em></p><h2>Updates</h2><ul><li>Adds compatibility for Power Saver mode on PS5</li></ul>' },
+    { id: 2, title: 'Draft', html_url: 'x', created_at: '2026-01-15T10:00:00Z', body: '<p>x</p>', draft: true },
+    { id: 3, title: 'Empty', html_url: 'y', created_at: '2026-01-16T10:00:00Z', body: '' },
+  ])
+  assert.deepEqual(posts.map((p) => [p.postId, p.title, p.publishedAt]), [['42678578786829', 'Patch Notes [v. 06.06]', '2026-01-14T10:00:00.000Z']])
+  assert.match(posts[0]!.body, /Power Saver/)
+  // A title that names its own release day wins over the day the article was written.
+  assert.equal(parseZendeskArticles('b', [{ id: 9, title: 'Patch 1.036.178 (July 21, 2025)', html_url: 'z', created_at: '2025-07-18T09:00:00Z', body: '<p>x</p>' }])[0]!.publishedAt, '2025-07-21T12:00:00.000Z')
+  // A title that names a day still ahead is not a patch that is out: skipped until that day arrives.
+  const week = (d: number) => new Date(Date.now() + d * 86400_000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  const future = { id: 10, title: `Patch 1.040 (${week(7)})`, html_url: 'f', created_at: new Date().toISOString(), body: '<p>x</p>' }
+  const past = { id: 11, title: `Patch 1.039 (${week(-7)})`, html_url: 'p', created_at: new Date(Date.now() - 12 * 86400_000).toISOString(), body: '<p>x</p>' }
+  assert.deepEqual(parseZendeskArticles('b', [future, past]).map((p) => p.postId), ['11'])
+  assert.equal(Date.parse(parseZendeskArticles('b', [past])[0]!.publishedAt) > Date.now() - 8 * 86400_000, true, 'the title day wins over created_at')
+})
