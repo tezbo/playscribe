@@ -126,6 +126,14 @@ trailer) # row 3: reflection element + 3 taps in the upper half, portrait Tablet
   fold 90 portrait; snap trailer 1-tabletop-before
   for y in 60 200 330; do sim-use tap -x 335 -y $y --device "$UDID" >/dev/null 2>&1; sleep 1; done
   snap trailer 2-tabletop-after-3-upper-taps ;;
+addpicked) # bug-121: Type it with a game picked and a second search typed, keyboard up, so "Add 1 game" rides the keyboard over the results; Closed, Book and Open portrait, std and AX5
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; sleep 9; snap addpicked "1-closed-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 9; snap addpicked "2-book-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
+  done ;;
 covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover at std, AX1 to AX5 (the caption steps down only where it collides with the top controls)
   for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"

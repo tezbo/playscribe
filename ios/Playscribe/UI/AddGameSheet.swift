@@ -128,7 +128,7 @@ struct AddGameSheet: View {
             .toolbar(duo.pose == .tabletop && !custom ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
-                    if !picked.isEmpty && !custom { addPickedButton(height: 44).frame(maxWidth: .infinity) }
+                    if !picked.isEmpty && !custom && duo.pose == .tabletop { addPickedButton(height: 44).frame(maxWidth: .infinity) }
                 }
             }
             .toolbar {
@@ -149,9 +149,10 @@ struct AddGameSheet: View {
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {
-                // While the keyboard is up the same button rides the keyboard's toolbar instead (Iris, J-6c): the system lays the list out
-                // above it, so no result can sit under it. When the keyboard goes it returns to this pinned bar.
-                if !picked.isEmpty && !custom && keyboardHeight == 0 { addPickedBar }
+                // bug-121 (Jun, beta 2): outside Tabletop the pinned bar stays while the keyboard is up. The system lifts it above the
+                // keyboard and lays the list out above it, so no result sits under the button. The keyboard toolbar's button floated over the list and
+                // sat on a row's second line. Tabletop keeps the keyboard toolbar's button (#810): its lower half has no room for a 72 pt bar.
+                if !picked.isEmpty && !custom && (keyboardHeight == 0 || duo.pose != .tabletop) { addPickedBar }
             }
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
