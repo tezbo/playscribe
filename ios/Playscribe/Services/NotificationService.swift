@@ -274,7 +274,7 @@ final class NotificationService: NSObject {
 
     static func content(for release: Release, game: CatalogGame, badge: Int) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
-        c.title = game.name
+        c.title = alertTitle
         c.body = body(for: release, game: game.name)
         c.threadIdentifier = game.id
         // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
@@ -287,17 +287,37 @@ final class NotificationService: NSObject {
         return c
     }
 
-    /// Terry 7 and 8 Dec 2026: alerts are plain and generic, name the game, and quote nothing from the notes, so no heading, spoiler or half
-    /// sentence can reach a banner. Words by Iris (ux-copy); the pushed alert uses the same strings (backend notify.ts `ALERT_BODY`), so the two
-    /// installs read alike. The game's name is used whole.
-    static func updateBody(game: String) -> String { "\(game) has a new PS5 update. See what changed." }
-    static func noNotesBody(game: String) -> String { "\(game) has a new PS5 update. No patch notes yet." }
-    static func notesAddedBody(game: String) -> String { "Patch notes for the latest \(game) update are here. See what changed." }
+    /// Terry's pick (8 Dec 2026, checked by Ezra, design/alert-wording-options.md): the title says what happened, the body names the game once
+    /// with the update's name, nothing is quoted from the notes and there is no "See what changed." The pushed alert uses the same words
+    /// (backend notify.ts `ALERT_TITLE`, `ALERT_BODY`), and so does the in-app pill (`AppModel.pillText`). The game's name is used whole;
+    /// past 110 characters the update's name is dropped, never the game's.
+    static let alertTitle = "New PS5 update"
+    static let notesAddedTitle = "Notes added"
+    static let maxBody = 110
 
-    static func body(for release: Release, game: String) -> String { release.noteCount == 0 ? noNotesBody(game: game) : updateBody(game: game) }
+    /// "<Game> <update name>", without the update's name when it is empty or repeats the game's.
+    static func updateLabel(game: String, update: String) -> String {
+        var u = update.trimmingCharacters(in: .whitespaces)
+        if u.lowercased().hasPrefix(game.lowercased()) { u = String(u.dropFirst(game.count)).trimmingCharacters(in: CharacterSet(charactersIn: " :\u{2013}-")) }
+        return DisplayText.curly(u.isEmpty ? game : "\(game) \(u)")
+    }
+    private static func fit(_ body: String, else fallback: String) -> String { body.count <= maxBody ? body : fallback }
 
-    /// "<Game>, 3 new updates" when several arrive at once; the game name otherwise.
-    static func title(game: CatalogGame, count: Int) -> String { count > 1 ? "\(game.name), \(count) new updates" : game.name }
+    static func updateBody(game: String) -> String { "\(DisplayText.curly(game)) has a new PS5 update." }
+    static func noNotesBody(game: String, update: String = "") -> String {
+        fit("No patch notes found yet for \(updateLabel(game: game, update: update)).",
+            else: "No patch notes found yet for \(DisplayText.curly(game)).")
+    }
+    static func notesAddedBody(game: String, update: String = "") -> String {
+        fit("\(updateLabel(game: game, update: update)) now has patch notes.", else: "Patch notes for \(DisplayText.curly(game)) are here.")
+    }
+
+    static func body(for release: Release, game: String) -> String {
+        release.noteCount == 0 ? noNotesBody(game: game, update: release.displayName) : updateBody(game: game)
+    }
+
+    /// "New PS5 updates" when several arrive at once, "New PS5 update" otherwise; the body names the game.
+    static func title(game: CatalogGame, count: Int) -> String { count > 1 ? "New PS5 updates" : alertTitle }
 
     /// Several at once: the same plain line.
     static func latestBody(for release: Release, game: String) -> String { updateBody(game: game) }

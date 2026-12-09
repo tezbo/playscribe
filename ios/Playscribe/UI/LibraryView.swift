@@ -111,10 +111,7 @@ struct LibraryStage: View {
                 if let game {
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.title2.bold()).lineLimit(3)
                     if let c = model.continueItem, c.game.id == game.id {
-                        Text("New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                    if let c = model.continueItem, c.game.id == game.id {
-                        Text("New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        Text(versionsTogether: "New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 }
                 if !model.data.collection.isEmpty {
@@ -514,7 +511,7 @@ struct LibraryShelf: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id("library-title")
                             // The 40 pt peek under the cover: a tap scrolls to the Library (Iris, cover-wrap spec 4).
-                            .onTapGesture { if coverShown { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("library-title", anchor: .top) } } }
+                            .onTapGesture { if coverShown { withAnimation(Motion.moving(.easeOut(duration: 0.25))) { proxy.scrollTo("library-title", anchor: .top) } } }
                             .accessibilityAddTraits(coverShown ? .isButton : [])
                         if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                     }
@@ -800,7 +797,7 @@ struct LibraryShelf: View {
         .onChange(of: model.libraryListOpenTick) { _, _ in
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(200))
-                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("libraryListControls", anchor: .top) }
+                withAnimation(Motion.moving(.easeOut(duration: 0.25))) { proxy.scrollTo("libraryListControls", anchor: .top) }
             }
         }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
@@ -1030,14 +1027,14 @@ struct LibraryListControls: View {
 
     private func toggle(_ k: Kind) {
         let opening = openList != k
-        withAnimation(.easeOut(duration: 0.15)) { openList = opening ? k : nil }
+        withAnimation(Motion.moving(.easeOut(duration: 0.15))) { openList = opening ? k : nil }
         if opening { model.libraryListOpenTick += 1 }
     }
 
     private func choiceRow(_ title: String, subtitle: String? = nil, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
         Button {
             action()
-            withAnimation(.easeOut(duration: 0.15)) { openList = nil }
+            withAnimation(Motion.moving(.easeOut(duration: 0.15))) { openList = nil }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Image(systemName: "checkmark").opacity(selected ? 1 : 0).accessibilityHidden(true)
@@ -1272,7 +1269,7 @@ struct ContinueText: View {
             }
             Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.textPrimary)
                 .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-            Text(fresh ? "\(release.displayName) is here. Catch up, then jump back in." : release.displayName)
+            Text(versionsTogether: fresh ? "\(release.displayName) is here. Catch up, then jump back in." : release.displayName)
                 .font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textSecondary)
         }
         .padding(.horizontal, 4)
@@ -1758,7 +1755,7 @@ struct NotificationInviteCard: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 // Two lines, whole words: in Tabletop the rail narrows the card and one line cut it to "…patch d…" (#816).
-                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true) // wholeword-ok: our own two short lines, no feed text
                     .accessibilityAddTraits(.isHeader)
                 HStack(spacing: 12) { buttons }
             }
@@ -1875,7 +1872,7 @@ struct ContinueTile: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(fresh ? (model.freshLabel(release) ?? FreshCopy.newUpdate).uppercased() : "CONTINUE").font(PlayscribeFont.caption2).tracking(1).foregroundStyle(PlayscribeRole.action)
                         Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold)).lineLimit(2)
-                        Text(release.displayName).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                        Text(versionsTogether: release.displayName).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                     .padding(10)
                 }

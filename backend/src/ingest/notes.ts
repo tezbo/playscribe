@@ -196,6 +196,9 @@ export const LEAD_IN = /^(?:(?:in terms of|as for|regarding|for) (?:the )?other\
 const HEDGED = /\b(?:some|may|might|could|certain|a few|possibly|potentially|occasionally)\b/i
 export const isSpoilerWarning = (text: string) => SPOILER_WARNING.test(text) && !HEDGED.test(text)
 
+/** A heading is a short label: more than 70 characters, or six words ending in a full stop, is a sentence of the post's text. */
+export const isSentenceHeading = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -230,7 +233,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     }
     // A heading is a short label. A whole sentence in a heading tag ("[h2]The new patch 1.0.5 has been released to fix some issues.[/h2]") is the
     // post's text, so it is an item: otherwise a post that is only such headings reads as having no notes at all.
-    const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+    const sentence = isSentenceHeading
     const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
     // A heading of symbols only ("________", an emoji) is a divider line, not a group: its items stay in the group above.
     if (heading && !HAS_WORD.test(heading)) continue
@@ -486,8 +489,25 @@ const cleanTitle = (title: string) => cleanText(title) || 'Changes'
  * a heading that names one becomes "Changes", and a section left empty goes.
  */
 
+/**
+ * bug-123: notes stored before extractNotes treated a sentence in a heading tag as text still carry it as a group label (Elden Ring 1.17:
+ * "Patch 1.17 has been released for ELDEN RING. This patch aims to bring…"). On read it is the post's intro, as in bug-099: dropped when
+ * it leads, other groups follow and it names no change, otherwise it is the group's first note under "Changes".
+ */
+const INTRO_CHANGE = /^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i
+// A notice to players ("Alert: Mods need to be updated…", "WARNING! The Sawmill event is bugged", server maintenance, a rollback) is a note, never an intro.
+const PLAYER_NOTICE = /^(?:alert|warning|important|attention|note|edit|update\b[ :\d-]*:)|\b(?:maintenance|downtime|roll(?:ed)? ?back|known issues?|out of date|apolog\w+|bugged|we(?:'|’)re (?:looking|investigating)|looking into|need(?:s)? to be updated|please (?:update|re-?download|back ?up))\b/i
+const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
+  sections.map((s, n) => {
+    const t = s.title.trim()
+    // A question ("Will there be any giraffes in the game?") is a heading whose items answer it: it stays a label.
+    if (!isSentenceHeading(t) || /\?$/.test(t)) return s
+    if (n === 0 && sections.length > 1 && !INTRO_CHANGE.test(t) && !PS5.test(t) && !CHANGE_WORD.test(t) && !PLAYER_NOTICE.test(t)) return { ...s, title: 'Changes' }
+    return { ...s, title: 'Changes', items: [{ text: t, ps5ProOnly: false, pcOnly: false, category: 'other' } as NoteItem, ...s.items] }
+  })
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  sections.map((s0) => {
+  demoteSentenceTitles(sections).map((s0) => {
     const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
@@ -574,4 +594,37 @@ export const ps5PageOf = (body: string): string | null => {
     if (/ps5|playstation|console/i.test(`${url} ${text.replace(/<[^>]+>/g, ' ')}`)) return url
   }
   return null
+}
+
+const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/**
+ * bug-update-name-us-date-format: a date a studio typed into an update name ("Apex Legends: Latest Update 11/25/2026", "Patch Notes for
+ * 08/15/24", "Update 27.11.2024", "Latest Update: 2025/10/10") reads day month year in words, whatever order the studio used ("25 Nov 2026").
+ * A date whose month and day could swap ("09/12/23") is read as the order that lands within 3 days of the post's own date; when neither does,
+ * or the date is not within a year of the post (a version like "1.20.2024", a stat like "30/28/26"), the text stays as written.
+ */
+export const dayMonthDates = (name: string, announcedAt: string | null | undefined): string => {
+  const at = announcedAt ? Date.parse(announcedAt) : NaN
+  if (Number.isNaN(at)) return name
+  const DAY = 86400e3
+  const valid = (y: number, m: number, d: number) => {
+    const t = Date.UTC(y, m - 1, d)
+    const back = new Date(t)
+    return m >= 1 && m <= 12 && back.getUTCMonth() === m - 1 && back.getUTCDate() === d ? t : NaN
+  }
+  const year = (t: string) => (t.length === 2 ? 2000 + Number(t) : Number(t))
+  return name.replace(/(?<![\d./-])(?:(\d{4})([/.-])(\d{1,2})\2(\d{1,2})|(\d{1,2})([/.-])(\d{1,2})\6(\d{4}|\d{2}))(?![\w]|\.\d)/g, (whole, y4, s1, m1, d1, a, sep, b, yr) => {
+    const cands: number[] = []
+    // "2026.4.1" is as likely a calendar version as a date: a dotted date counts only when it lands near the post's day.
+    if (y4) cands.push(valid(Number(y4), Number(m1), Number(d1)))
+    else if (sep === '.') cands.push(...(yr.length === 4 ? [valid(year(yr), Number(b), Number(a)), valid(year(yr), Number(a), Number(b))] : [NaN])) // "1.2.25" is a version, not a date; dd.mm.yyyy and mm.dd.yyyy both occur
+    else cands.push(valid(year(yr), Number(a), Number(b)), valid(year(yr), Number(b), Number(a)))
+    const ok = cands.filter((t) => !Number.isNaN(t) && Math.abs(t - at) <= (s1 === '.' || sep === '.' ? 3 : 370) * DAY)
+    const distinct = [...new Set(ok)]
+    const near = distinct.filter((t) => Math.abs(t - at) <= 3 * DAY)
+    const pick = distinct.length === 1 ? distinct[0]! : near.length === 1 ? near[0]! : NaN
+    if (Number.isNaN(pick)) return whole
+    const d = new Date(pick)
+    return `${d.getUTCDate()} ${MONTH_ABBR[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+  })
 }

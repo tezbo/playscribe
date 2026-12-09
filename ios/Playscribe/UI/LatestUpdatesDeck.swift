@@ -88,6 +88,8 @@ struct LatestUpdatesDeck: View {
     var moreCount: Int = 0
     @State private var current: String?
     @State private var swiping = false
+    /// The card under the player's finger when a swipe began; a tick plays only if the swipe ends on another card.
+    @State private var swipeStart: String?
     /// Accessibility sizes: each card's measured height. The deck's frame grows to the tallest, so a long headline
     /// grows the card instead of overflowing it upwards.
     @State private var captionH: CGFloat = 0
@@ -288,7 +290,16 @@ struct LatestUpdatesDeck: View {
             .fixedSize(horizontal: false, vertical: wideAX)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if scrollHeight != nil, abs($0 - pagerWidth) > 0.5 { pagerWidth = $0 } }
             .scrollPosition(id: $current)
-            .onScrollPhaseChange { _, phase in swiping = phase != .idle }
+            .onScrollPhaseChange { old, phase in
+                swiping = phase != .idle
+                // Only the player's own swipe ticks, once, when it settles on a new card: never mid-drag, never when the
+                // selection moves from code (launch, an alert, mark read) (m-motion-haptics-1-touch).
+                if old == .idle, phase == .tracking || phase == .interacting { swipeStart = current }
+                if phase == .idle {
+                    if HapticThrottle.swipeLanded(from: swipeStart, on: current) { Haptics.cardSettled() }
+                    swipeStart = nil
+                }
+            }
             .environment(\.deckSwiping, swiping)
             .onScrollGeometryChange(for: Bool.self, of: { g in
                 g.contentSize.width > g.containerSize.width + 1
@@ -375,9 +386,8 @@ struct DeckCardView: View {
             } else {
             VStack(alignment: .leading, spacing: 8) {
                 DeckCardArt(card: card, height: artHeight)
-                Text(card.release.map { $0.ps5Headline ?? $0.displayName } ?? game.name.gluingTrailingNumeral)
-                    .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary)
-                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 2).fixedSize(horizontal: false, vertical: true)
+                WholeWordText(text: card.release.map { $0.ps5Headline ?? $0.displayName } ?? game.name.gluingTrailingNumeral,
+                              font: PlayscribeFont.title3, lines: typeSize.isAccessibilitySize ? 3 : 2, color: PlayscribeColor.textPrimary)
                 DeckByline(card: card, dateText: dateText)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -541,9 +551,7 @@ struct CompactCaption: View {
                 WholeWordText(text: headline, font: PlayscribeFont.title3, lines: headlineLines, color: PlayscribeColor.textPrimary)
                     .layoutPriority(1)
             } else {
-                Text(headline)
-                    .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary)
-                    .lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                WholeWordText(text: headline, font: PlayscribeFont.title3, lines: 3, color: PlayscribeColor.textPrimary)
                     .layoutPriority(1)
             }
             // One-line summary under the headline: whole words, at most 2 lines, dropped at accessibility sizes (its
@@ -693,10 +701,8 @@ struct DeckByline: View {
                 // Whole-word cut, trailing punctuation trimmed before the ellipsis (never mid-word).
                 WholeWordText(text: line, font: PlayscribeFont.subheadline, lines: tight ? 2 : 3, color: PlayscribeColor.textPrimary.opacity(0.9))
             } else {
-                Text(line)
-                    .foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)).shadow(color: .black.opacity(0.5), radius: 2)
-                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                    .font(PlayscribeFont.subheadline)
+                WholeWordText(text: line, font: PlayscribeFont.subheadline, lines: 2, color: PlayscribeColor.textPrimary.opacity(0.9))
+                    .shadow(color: .black.opacity(0.5), radius: 2)
             }
         } else if typeSize.isAccessibilitySize {
             // One text, name then date, so the date shares the name's last line: a line less than name and date
@@ -1074,9 +1080,7 @@ struct DeckStage: View {
                 }
                 .font(PlayscribeFont.caption)
                 .shadow(color: .black.opacity(0.6), radius: 3)
-                Text(headline)
-                    .font(PlayscribeFont.title3).foregroundStyle(PlayscribeColor.textPrimary).lineLimit(4)
-                    .fixedSize(horizontal: false, vertical: true)
+                WholeWordText(text: headline, font: PlayscribeFont.title3, lines: 4, color: PlayscribeColor.textPrimary)
                     .layoutPriority(1)
                 // One wrapping text (name, then date), so a long name wraps on whole words instead of cutting.
                 // The date is vellum 100, not grey, so it reads over bright art (Iris, Quinn: stage legibility).

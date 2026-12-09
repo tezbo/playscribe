@@ -83,6 +83,14 @@ extension View {
     }
 }
 
+extension Text {
+    /// An update's name or a line that carries one, with each version number kept whole when it wraps ("Hotfix" then "1.4.2",
+    /// never "Hotfix 1." then "4.2", bug-113). VoiceOver and UI tests read the plain string, without the word joiners.
+    init(versionsTogether s: String) {
+        self = Text(verbatim: s.keepingVersionsTogether).accessibilityLabel(s)
+    }
+}
+
 extension Date {
     /// Playscribe writes dates day-first ("19 Nov 2026") in every locale, so copy reads the same
     /// everywhere and tests don't depend on the runner's region.

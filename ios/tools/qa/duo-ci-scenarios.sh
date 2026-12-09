@@ -134,6 +134,15 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover at std, AX1 to AX5 (the caption steps down only where it collides with the top controls)
+  for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
+    launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"
+    launch -qaRoute library/playing -qaOverlay YES -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "2-closed-portrait-${sz%%:*}-overlay"
+  done
+  # the widest caption: Star Wars: Galactic Racer (a long name) at AX3 to AX5
+  for sz in AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
+    launch -qaRoute hero-art/381248 -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "3-galacticracer-${sz%%:*}"
+  done ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
@@ -210,6 +219,23 @@ lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), 
     launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; fold 90 portrait; snap lane "$n-3-tabletop"
     [ "${LANE_SCROLL:-no}" = yes ] && { scroll_end 300,900 300,520 tabletop; snap lane "$n-3b-tabletop-end"; }
   done ;;
+glance) # companion-igdb-base-b: Companion's At a glance in six poses, std and AX5, with all four facts and with Modes only (-qaCompanionFacts all|modes)
+  for v in all modes; do for sz in std AX5; do
+    size=UICTContentSizeCategoryL; [ $sz = AX5 ] && size=$AX5
+    open() { launch -qaRoute companion-tips/dawnwalker -qaCompanionFacts $v -UIPreferredContentSizeCategoryName $size "$@"; }
+    n="$v-$sz"
+    open; snap glance "$n-1-closed-portrait"
+    open -qaOrientation landscape; snap glance "$n-2-closed-landscape"
+    open; fold 90 portrait; snap glance "$n-3-tabletop"
+    # Tabletop's lower panel carries the block (the stage cannot scroll): the top of its scroll, then its end, so every row is shown
+    sim-use swipe --from 233,420 --to 233,640 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap glance "$n-3b-tabletop-top"
+    # one 200 pt step at a time, so every row (Modes, Franchise, Themes at AX5) shows in some still, then the end
+    for k in 1 2 3 4; do sim-use swipe --from 233,640 --to 233,440 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap glance "$n-3c-tabletop-step$k"; done
+    scroll_end 233,640 233,420 "glance $n tabletop"; snap glance "$n-3d-tabletop-end"
+    open; fold 90 landscape-left; snap glance "$n-4-book"
+    open; fold 180 landscape-left; snap glance "$n-5-open-landscape"
+    open; fold 180 portrait; snap glance "$n-6-open-portrait"
+  done; done ;;
 axchips) # bug-closed-landscape-ax5-no-games + r060-filter-pills-grid-ax5: overlay off, first screen then scrolled (chips in view)
   for ax in AX3:UICTContentSizeCategoryAccessibilityL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute library/playing -qaOrientation landscape -UIPreferredContentSizeCategoryName $c
@@ -484,7 +510,7 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     # The pill shows for 4 s; the first run's still came after it went (47739998088), so the outline is read every 0.5 s for 6 s
     # and the still is taken the moment the pill's words are in it.
     launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
-    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New on PS5|Patch notes added' | head -1)
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Notes added' | head -1)
       # Shoot the outer display straight away: snap's pose lookup first took long enough for the pill to go (47751312754).
       [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-personapush-$p-1-pill-outer-shot.png" >/dev/null 2>&1
         seen="after ${n} reads: $l"; break; }; sleep 0.5; done
@@ -495,6 +521,42 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
+notesbanner) # bug-117: how the alerts read on the closed display, banner untapped, at standard and AX5 (Ezra asked for Valhalla and
+  # Dawnwalker, the two long names). The stock payloads plus two Valhalla ones written here with the feed's words (notify.ts
+  # alertCopy / notesAddedCopy; nothing is tapped, so no ids are needed). App closed; the outline is read every 0.5 s for 6 s and
+  # the outer display shot the moment the banner shows, with its words logged. A miss shoots the screen and dumps the tree.
+  fold 0 portrait; sleep 2
+  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  vh() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"%s","body":"%s"},"sound":"default","interruption-level":"active"}}' "$B" "$1" "$2"; }
+  vh "New PS5 update" "No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0." > "$OUT/valhalla-out.apns"
+  vh "Notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; sz=${size%%-*}
+    for p in "$OUT/valhalla-out" "$OUT/valhalla-notes-added" "$(dirname "$0")/notes-arrived" "$(dirname "$0")/release" \
+             "$(dirname "$0")/persona/apex-out" "$(dirname "$0")/persona/apex-notes-added"; do
+      n=$(basename "$p")-$sz; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
+      sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
+      # 123377d missed 2 of 12 AX5 banners although both pushes were delivered (badge "1 new item"): the shot came after the
+      # tree read, too late for the tall AX5 banner. Now each poll shoots first and keeps that frame when the tree shows the
+      # banner, the poll runs 10 s, and a miss pushes once more before it fails.
+      seen=""; for try in 1 2; do
+        echo "notesbanner $n push $try: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
+        for k in $(seq 1 20); do xcrun simctl io "$UDID" screenshot --display=1 "$OUT/nb-frame.png" >/dev/null 2>&1
+          l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
+          [ -n "$l" ] && { mv "$OUT/nb-frame.png" "$OUT/$SHA-notesbanner-$n-outer-shot.png"
+            xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot-2.png" >/dev/null 2>&1
+            sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
+        [ -n "$seen" ] && break; sleep 8
+      done; rm -f "$OUT/nb-frame.png"
+      echo "notesbanner $n: ${seen:-no banner in two pushes of 10 s}"
+      [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
+        sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
+        echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"
+        echo "FAIL notesbanner $n: no banner"; FAILED="$FAILED notesbanner-$n"; }
+      sleep 8
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
