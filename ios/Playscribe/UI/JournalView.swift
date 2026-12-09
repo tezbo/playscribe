@@ -460,7 +460,9 @@ struct NoteSectionView: View {
         let hidden = ps5Items.filter { $0.spoiler == true }.count
         VStack(alignment: .leading, spacing: 8) {
             Button { model.setExpanded(key, !open) } label: {
-                let title = LinkedText.clean(section.title)
+                // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
+                let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
+                let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
                 let count = "\(ps5Items.count)\(hidden > 0 && !model.spoilersShown(release.gameID) ? ", \(hidden) hidden for spoilers" : "")"
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {

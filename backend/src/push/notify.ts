@@ -33,6 +33,16 @@ export const digestCounts = (d: Digest): string | null => {
 
 const MAX_HEADLINE = 60
 
+/**
+ * Terry 7 and 8 Dec 2026: alerts are plain and generic, name the game, and quote nothing from the notes (so no heading, spoiler or half
+ * sentence can reach a banner). Words by Iris (ux-copy). The app uses the same strings (NotificationService). The game's name is used whole.
+ */
+export const ALERT_BODY = {
+  update: (game: string) => `${game} has a new PS5 update. See what changed.`,
+  notesAdded: (game: string) => `Patch notes for the latest ${game} update are here. See what changed.`,
+  noNotes: (game: string) => `${game} has a new PS5 update. No patch notes yet.`,
+}
+
 /** Text before any colon, at most 60 characters, cut at a word boundary with an ellipsis only when cut. */
 export const headlineOf = (line: string | undefined): string | null => {
   const text = (line ?? '').split(':')[0]!.replace(/\s+/g, ' ').trim()
@@ -43,21 +53,11 @@ export const headlineOf = (line: string | undefined): string | null => {
   return `${(at > 20 ? cut.slice(0, at) : cut).replace(/[\s,;.-]+$/, '')}…`
 }
 
-/**
- * Alert copy (Iris): counts in the title, body "Update <version>: <headline>". The headline is the first clean new line
- * (digest.topNew); when it is missing, or the headings were poor, the body is the counts line, or "A new update is out" when there is nothing to count.
- */
-export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true): { title: string; body: string } => {
-  // s-notes-build-seen-alert: the PS5 often has an update before any notes are posted. The alert goes out as soon as the PS5 row
-  // is live and says plainly that there are no notes yet: present tense, no promise of when (N-12). The notes-arrived push follows.
-  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes found yet.` }
-  const counts = digestCounts(d)
-  const headline = headlineOf(d.topNew?.[0])
-  return {
-    title: counts ? `${gameName}: ${counts}` : gameName,
-    body: headline ? `${label}: ${headline}` : counts ? `${counts}.` : 'A new update is out',
-  }
-}
+/** Alert copy: the title is the game's name, the body one of ALERT_BODY (which names it too). The notes are never quoted. */
+export const alertCopy = (gameName: string, hasNotes = true): { title: string; body: string } => ({
+  title: gameName,
+  body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName),
+})
 
 /** What one release's alert needs to be sent: the payload and the devices, with nothing left to read from the database. */
 export interface PushJob {
@@ -102,7 +102,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, release.displayName, release.digest, hasNotes),
+      alert: alertCopy(game.name, hasNotes),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
@@ -166,10 +166,9 @@ export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHou
   if (Date.now() - Date.parse(liveAt) > opts.maxAgeHours * 3600_000) return { outcome: { ...out, skipped: 'tooOld' } }
   if (opts.hasApns === false) return { outcome: { ...out, skipped: 'noApns' } }
   const game = db.prepare('SELECT name FROM games WHERE id = ?').get(release.gameId) as { name: string }
-  const headline = headlineOf(release.headline ?? release.keyChanges?.[0] ?? release.digest.topNew?.[0])
   const payload = {
     aps: {
-      alert: { title: `${game.name}: patch notes added`, body: headline ? `${release.displayName}: ${headline}` : release.displayName },
+      alert: { title: game.name, body: ALERT_BODY.notesAdded(game.name) },
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',

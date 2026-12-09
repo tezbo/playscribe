@@ -121,30 +121,35 @@ struct ModelTests {
         #expect(AppModel.bumpConsoleVersion("01.004.002", major: true) == "01.005.000")
     }
 
+    @Test("FeedLine: a sub-heading or a lead-in is no change")
+    func feedLines() {
+        #expect(FeedLine.isNotAChange("Multiplayer Balance – Nik Skandaro"))
+        #expect(!FeedLine.isNotAChange("Available on PC, PlayStation 5 and Xbox Series X|S"))
+        #expect(!FeedLine.isNotAChange("Version 1.0.21.23831"))
+        #expect(FeedLine.isNotAChange("In terms of other improvements and bug fixes, this update includes:"))
+        #expect(!FeedLine.isNotAChange("Power to Thrusters trait lasts for 15s (previously 10s)"))
+        #expect(!FeedLine.isNotAChange("Added New Ranked Mode"))
+        // Quinn 7 Dec 2026: a hedged warning hides nothing; a definite one does.
+        #expect(!NoteItem.isSpoilerWarning("SPOILER WARNING - Please keep in mind that some of the descriptions below may contain spoilers. Proceed at your own risk!"))
+        #expect(NoteItem.isSpoilerWarning("Be advised, the following notes contain spoilers."))
+    }
+
     @Test("Notification content follows N-4")
     func notificationContent() {
         let m = freshModel()
         let r = m.release("dawnwalker", "dawnwalker@1.1")!
         let c = NotificationService.content(for: r, game: m.game("dawnwalker")!, badge: 1)
         #expect(c.title == "The Blood of Dawnwalker")
-        #expect(c.body.hasPrefix("Update 1.1: "))
-        #expect(c.body.count <= 60 && !c.body.contains("PS5"))
-        // Without an editorial line: the first key change, still one line, one colon.
-        var plain = r
-        plain.pushLine = nil
-        let fallback = NotificationService.body(for: plain)
-        #expect(fallback.filter { $0 == ":" }.count == 1 && fallback.count <= 60)
-        // bug-097: the feed drops the key change the headline quotes, so the headline leads the alert when there is no push line.
-        plain.keyChanges = nil
-        #expect(plain.headline != nil && NotificationService.headline(for: plain) != nil, "the headline leads when no key change is left")
-        // Nothing to say: the plain fallback.
-        plain.headline = nil
-        plain.digest = nil
-        #expect(NotificationService.body(for: plain) == "A new update is out")
-        plain.digest = .init(new: 3, fixed: 5, ps5: 2)
-        #expect(NotificationService.body(for: plain) == "3 new, 5 fixes, 2 PS5 only")
-        plain.digest = nil
-        #expect(NotificationService.latestBody(for: plain) == "New updates are out")
+        // Terry 7 and 8 Dec 2026: plain and generic, names the game, nothing quoted from the notes; one string with notes, one without.
+        #expect(c.body == "The Blood of Dawnwalker has a new PS5 update. See what changed.")
+        var bare = r
+        bare.notes = []
+        #expect(NotificationService.body(for: bare, game: "Star Wars: Galactic Racer") == "Star Wars: Galactic Racer has a new PS5 update. No patch notes yet.")
+        #expect(NotificationService.latestBody(for: bare, game: "Elden Ring") == "Elden Ring has a new PS5 update. See what changed.")
+        // Iris (8 Dec 2026): a long name is never cut by the app; the banner wraps and the system cuts on a whole word.
+        let long = "Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway"
+        #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update. See what changed.")
+        #expect(NotificationService.notesAddedBody(game: "Elden Ring") == "Patch notes for the latest Elden Ring update are here. See what changed.")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "The Blood of Dawnwalker, 3 new updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
@@ -224,7 +229,7 @@ struct PS5ContentTests {
         for g in m.fixtures.games {
             for r in m.releases(g.id) where r.isPS5Listed {
                 var lines = [r.ps5Headline, r.ps5Summary, r.pushLine].compactMap { $0 } + r.ps5KeyChanges
-                lines.append(NotificationService.body(for: r))
+                lines.append(NotificationService.body(for: r, game: g.name))
                 lines += r.notes.flatMap(\.items).filter { !$0.isPCOnly }.map(\.text)
                 for line in lines { #expect(!PCOnly.matches(line), "\(r.id): \(line)") }
             }
