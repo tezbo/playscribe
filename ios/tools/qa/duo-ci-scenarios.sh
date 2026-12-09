@@ -502,11 +502,19 @@ notesbanner) # bug-117: how the alerts read on the closed display, banner untapp
              "$(dirname "$0")/persona/apex-out" "$(dirname "$0")/persona/apex-notes-added"; do
       n=$(basename "$p")-$sz; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
       sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
-      echo "notesbanner $n push: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
-      seen=""; for k in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
-        [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot.png" >/dev/null 2>&1
-          sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
-      echo "notesbanner $n: ${seen:-no banner in 6 s}"
+      # 123377d missed 2 of 12 AX5 banners although both pushes were delivered (badge "1 new item"): the shot came after the
+      # tree read, too late for the tall AX5 banner. Now each poll shoots first and keeps that frame when the tree shows the
+      # banner, the poll runs 10 s, and a miss pushes once more before it fails.
+      seen=""; for try in 1 2; do
+        echo "notesbanner $n push $try: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
+        for k in $(seq 1 20); do xcrun simctl io "$UDID" screenshot --display=1 "$OUT/nb-frame.png" >/dev/null 2>&1
+          l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
+          [ -n "$l" ] && { mv "$OUT/nb-frame.png" "$OUT/$SHA-notesbanner-$n-outer-shot.png"
+            xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot-2.png" >/dev/null 2>&1
+            sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
+        [ -n "$seen" ] && break; sleep 8
+      done; rm -f "$OUT/nb-frame.png"
+      echo "notesbanner $n: ${seen:-no banner in two pushes of 10 s}"
       [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
         sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
         echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"
