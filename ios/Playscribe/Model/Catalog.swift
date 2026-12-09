@@ -386,7 +386,28 @@ struct PS5Index {
             if score >= 0 { scored.append((score, k)) }
         }
         scored.sort { $0.0 != $1.0 ? $0.0 < $1.0 : $0.1 < $1.1 }
-        return newestEditionFirst(scored, now: now).prefix(limit).map { game(entries[$0.1]) }
+        return releasedFirst(newestEditionFirst(scored, now: now), now: now).prefix(limit).map { game(entries[$0.1]) }
+    }
+
+    /// Within one relevance tier a game that is out keeps its popularity slot ahead of one not out yet, for every title and
+    /// not only yearly editions (bug-122: "god of war" listed the unreleased God of War Laufey above Ragnarök). Undated games
+    /// count as out, since the index leaves old games undated. Order inside each group is unchanged.
+    private func releasedFirst(_ scored: [(Int, Int)], now: Date) -> [(Int, Int)] {
+        let today = now.formatted(Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day())
+        func notOut(_ k: Int) -> Bool {
+            guard let d = (entries[k].f ?? entries[k].d).map({ String($0.prefix(10)) }) else { return false }
+            return d > today
+        }
+        var out: [(Int, Int)] = []
+        var i = 0
+        while i < scored.count {
+            var j = i
+            while j < scored.count, scored[j].0 == scored[i].0 { j += 1 }
+            let tier = scored[i..<j]
+            out += tier.filter { !notOut($0.1) } + tier.filter { notOut($0.1) }
+            i = j
+        }
+        return out
     }
 
     /// The series a yearly edition belongs to: its folded name without the trailing year ("ea sports fc" for EA Sports FC 27,

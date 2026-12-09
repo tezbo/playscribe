@@ -666,6 +666,11 @@ final class AppModel {
         return releases(gameID).filter(\.isPS5Listed).sorted { Self.newer($0, $1, by: \.ps5Date) }
     }
 
+    /// True when one of the game's PS5 updates links a Steam post, so Steam's news carries its PS5 notes (bug-126).
+    func steamHasPS5Notes(_ gameID: String) -> Bool {
+        ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }
@@ -1333,6 +1338,14 @@ final class AppModel {
             addSheetOpen = true
             if parts.first == "scan" { addSheetMethod = .camera; simulatedScan = true }
             if parts.first == "keyboard" { addSheetMethod = .typeIt; addSearchFocus = true }
+            // add/picked[/<query>] (bug-121, Jun beta 2): Type it with one game already picked and a second search typed (`+` for a space,
+            // default "elden ring"), keyboard up: the "Add 1 game" button rides the keyboard's toolbar over the results.
+            if parts.first == "picked", let g = fixtures.games.first {
+                addSheetMethod = .typeIt; addSearchFocus = true; addKeyboardWanted = true
+                let q = (parts.count > 1 ? parts[1] : "elden+ring").replacingOccurrences(of: "+", with: " ")
+                addDraft = AddDraft(status: .owned, query: q, picked: [g.id: g], pickOrder: [g.id], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil)
+            }
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
@@ -1346,6 +1359,8 @@ final class AppModel {
         case "settings":
             settingsOpen = true
             if parts.first == "quiet" { data.quietHours = QuietHours() }
+            // `settings/outer`: shows the Outer display row, which a real Duo shows only once the system offers the display.
+            if parts.first == "outer" { OuterCoverAvailability.shared.seen = true; OuterCoverAvailability.shared.leadsSettings = true }
         case "tag" where parts.count == 1: if let v = Verification(rawValue: parts[0]) { tagExplainer = v }
         case "library":
             nav.tab = .library; nav.gameID = nil
