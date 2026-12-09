@@ -58,6 +58,10 @@ struct PressTipInlineTests {
         #expect(actions.contains("ActionMenuContent(sections: sections).onAppear { model.pressTipUsed() }"))
         let library = try String(contentsOfFile: base + "LibraryView.swift", encoding: .utf8)
         #expect(library.contains(".onChange(of: duo.pose) { old, new in model.pressTipPoseChanged("))
-        #expect(library.contains("if model.pressTipVisible && !all.isEmpty { PressTipLine()"))
+        #expect(library.contains("if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine()"))
+        // Where the chips follow the tiles (Closed and Tabletop at AX sizes, B-12), the tip comes before them, right under the tiles.
+        let chips = try #require(library.range(of: "if chipsAfterTiles && all.count >= 2 && layout == .tiles {\n                    FilterBar()"))
+        let tipLine = try #require(library.range(of: "if tipAboveChips(all) && model.pressTipVisible { PressTipLine()"))
+        #expect(tipLine.lowerBound < chips.lowerBound)
     }
 }

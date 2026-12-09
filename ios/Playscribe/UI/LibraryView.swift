@@ -307,6 +307,8 @@ struct LibraryShelf: View {
         accessibilitySize && (pose == .closed || pose == .tabletop)
     }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
+    /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
+    private func tipAboveChips(_ all: [AppModel.LibraryRow]) -> Bool { chipsAfterTiles && all.count >= 2 && layout == .tiles }
 
     /// Book with any recent update: the hero carousel takes the right page's top; the left page keeps the controls, chips and grid.
     private var heroOnRightPage: Bool {
@@ -327,7 +329,7 @@ struct LibraryShelf: View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
             // bug-120 (Iris, option A): the quick-actions tip sits right under the tiles, first of the cards, in every pose.
-            if tip && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
+            if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
             if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
@@ -745,6 +747,7 @@ struct LibraryShelf: View {
                 // filled the first screen and no game showed until a scroll (bug-closed-landscape-ax5-no-games, cloud run db9f478),
                 // and in Closed portrait at AX5 the deck and the pills did the same (Quinn on #635). The tiles, then the chips; no
                 // chip is dropped, and nothing else moves.
+                if tipAboveChips(all) && model.pressTipVisible { PressTipLine().transition(.opacity) }
                 if chipsAfterTiles && all.count >= 2 && layout == .tiles {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
@@ -755,7 +758,7 @@ struct LibraryShelf: View {
                 if portraitTilesFirst && closedWide {
                     // Closed landscape (Iris, v0.5.3): switch and search, chips, tiles, then the deck, the PS Plus card.
                     // bug-120: the hold tip goes right under the tiles, so here it comes before the deck.
-                    if model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
+                    if !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
                     if !model.latestDeck.isEmpty {
                         LatestUpdatesDeck(cards: model.latestDeck).frame(maxWidth: .infinity, alignment: .leading)
                     } else if !model.data.collection.isEmpty {
