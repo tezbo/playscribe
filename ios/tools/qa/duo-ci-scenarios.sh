@@ -215,7 +215,8 @@ wording) # bug-126/127 (Iris 9 Dec): Dawnwalker in place (official number), an u
     for r in gamepage/dawnwalker ps5-state/dawnwalker/live-reported index-game/112875 index-game/250616; do n="$(echo "$r" | tr '/' '_')-$sz"
       launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; sleep 6; snap wording "$n-1-closed"
       case $r in index-game/*) scroll_end 233,560 233,120 portrait; snap wording "$n-1b-closed-end" ;; esac
-      launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; fold 90 landscape-left; sleep 6; snap wording "$n-2-book"
+      # No -qaOrientation here: it pins the app portrait, so fold 90 landscape-left never reached Book (run 48367384512).
+      launch -qaRoute "$r" -UIPreferredContentSizeCategoryName $size; fold 90 landscape-left; sleep 6; snap wording "$n-2-book"
       case $r in index-game/*) scroll_end 240,560 240,160 book; snap wording "$n-2b-book-end" ;; esac
     done
   done ;;
