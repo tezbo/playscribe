@@ -112,6 +112,11 @@ struct FrontCoverPage: View {
     @State private var plateTop: CGFloat = 0
     @State private var pageHeight: CGFloat = 0
     @State private var pageWide = false
+    /// The frames of the top controls as the window draws them (CoverControls.frames), and the caption's own frame, both in window space.
+    @State private var controls: [CGRect] = []
+    @State private var plateFrame: CGRect = .zero
+    /// How many sizes the caption has stepped down at accessibility sizes: only while its box intersects a control (CoverCaptionFit).
+    @State private var capStep = 0
 
     var body: some View {
         Button {
@@ -145,7 +150,11 @@ struct FrontCoverPage: View {
             .onGeometryChange(for: CGSize.self) { $0.size } action: { s in
                 if abs(s.height - pageHeight) > 0.5 { pageHeight = s.height }
                 if (s.width > s.height) != pageWide { pageWide = s.width > s.height }
+                remeasureControls()
             }
+            // The bar draws after the first layout, and a text size change moves its buttons: measure again then.
+            .task(id: typeSize) { capStep = 0; for ms in [0, 250, 800] { try? await Task.sleep(for: .milliseconds(ms)); remeasureControls() } }
+            .onChange(of: controls) { capStep = 0 }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -159,16 +168,17 @@ struct FrontCoverPage: View {
     }
 
     @ViewBuilder private var captionBlock: some View {
-        // Cover content starts below the bottom edge of the top controls at every size (Iris on #817): at accessibility sizes the
-        // caption steps down a size until it fits the room under them, instead of running up beneath Settings.
-        // AX3 and below stay as signed (the caption is already capped at AX3); AX4 and AX5 are where it ran under the controls.
+        // Cover content never runs under a control (Iris on #817). At accessibility sizes the caption starts at the largest size that
+        // fits the page and steps down only while its box really intersects a measured control frame (imp-cover-measure-controls-bottom,
+        // Iris 8 Dec, option B): the trailing pad already keeps it clear of the rail, so it usually keeps its size. AX3 and below stay as signed.
         if typeSize > .accessibility3 {
+            let limit = CoverCaptionFit.caps[min(capStep, CoverCaptionFit.caps.count - 1)]
             ViewThatFits(in: .vertical) {
-                plateStack(cap: .accessibility3)
-                plateStack(cap: .accessibility2)
-                plateStack(cap: .accessibility1)
-                plateStack(cap: .xxxLarge)
-                plateStack(cap: .large)
+                plateStack(cap: min(CoverCaptionFit.caps[0], limit))
+                plateStack(cap: min(CoverCaptionFit.caps[1], limit))
+                plateStack(cap: min(CoverCaptionFit.caps[2], limit))
+                plateStack(cap: min(CoverCaptionFit.caps[3], limit))
+                plateStack(cap: min(CoverCaptionFit.caps[4], limit))
             }
             .frame(maxHeight: plateRoom ?? .infinity, alignment: .bottomLeading)
         } else {
@@ -176,10 +186,16 @@ struct FrontCoverPage: View {
         }
     }
 
-    /// The page's height under the top controls (the window's top inset, the 44 pt buttons and a 16 pt gap) and above the foot's padding.
+    private func remeasureControls() {
+        let f = CoverControls.frames()
+        if f != controls { controls = f }
+    }
+
+    /// The page's height under the status bar and above the foot's padding. The controls are not in it: a collision with one is
+    /// CoverCaptionFit's call, from measured frames, not a fixed allowance.
     private var plateRoom: CGFloat? {
         guard pageHeight > 0 else { return nil }
-        let top = safeArea.top + 60 + 16
+        let top = safeArea.top + 8
         let bottom = 28 + safeArea.bottom
         return max(120, pageHeight - top - bottom)
     }
@@ -193,6 +209,10 @@ struct FrontCoverPage: View {
         // Where the plate starts (the eyebrow's top edge), for the scrim at accessibility sizes.
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("coverPage")).minY } action: { y in
             if abs(y - plateTop) > 0.5 { plateTop = y }
+        }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { f in
+            plateFrame = f
+            if typeSize > .accessibility3, CoverCaptionFit.collides(plate: f, controls: controls), capStep < CoverCaptionFit.caps.count - 1 { capStep += 1 }
         }
     }
 
@@ -425,6 +445,38 @@ struct CoverLockup: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Brand.name)
+    }
+}
+
+/// The caption's step-down rule (imp-cover-measure-controls-bottom): the caption keeps the largest size whose box does not intersect a control.
+enum CoverCaptionFit {
+    /// The sizes the caption may take at accessibility sizes, largest first.
+    static let caps: [DynamicTypeSize] = [.accessibility3, .accessibility2, .accessibility1, .xxxLarge, .large]
+    /// True when the caption's box overlaps any control's frame by more than a hairline (touching edges is not a collision).
+    static func collides(plate: CGRect, controls: [CGRect]) -> Bool {
+        controls.contains { c in
+            let i = plate.intersection(c)
+            return !i.isNull && i.width > 1 && i.height > 1
+        }
+    }
+}
+
+/// Where the top controls are, read from the window the way UIKit drew them (the bar's buttons are the system's, so SwiftUI has no
+/// frame for them), in window points.
+enum CoverControls {
+    static func frames() -> [CGRect] {
+        guard let window = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            .flatMap(\.windows).first(where: \.isKeyWindow) else { return [] }
+        var out: [CGRect] = []
+        func walk(_ v: UIView) {
+            if !v.isHidden, v.alpha > 0.01, String(describing: type(of: v)).contains("BarButton") {
+                let f = v.convert(v.bounds, to: window)
+                if f.width > 0, f.height > 0 { out.append(f) }
+            }
+            v.subviews.forEach(walk)
+        }
+        walk(window)
+        return out
     }
 }
 
