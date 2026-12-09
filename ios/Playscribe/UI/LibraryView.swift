@@ -1780,7 +1780,9 @@ struct NotificationInviteCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PlayscribeRole.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .gesture(SideSwipe { snooze() })
-        .accessibilityAction(named: "Not now") { snooze() }
+        // No card-level "Not now" action here (bug-129): with it, the element list of the early offer at standard sizes had
+        // "Turn on alerts" but no "Not now" button (offera11y dump, run 48329381084), so VoiceOver could not reach it. The
+        // button itself is the swipe's equivalent.
         .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
     }
 
