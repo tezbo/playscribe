@@ -54,7 +54,14 @@ struct LibraryView: View {
             model.showPressTipIfNeeded()
         }
         // bug-094 kept with the inline tip (bug-120): a pose change ends it, so an unfold never brings it onto the new layout.
-        .onChange(of: duo.pose) { model.pressTipUsed() }
+        .onChange(of: duo.pose) { old, new in model.pressTipUsed("pose \(old.rawValue) to \(new.rawValue)") }
+        .overlay(alignment: .topLeading) {
+            if AppModel.qaTipsOn {
+                Text("t").font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("qaPressTip")
+                    .accessibilityLabel("tip visible=\(model.pressTipVisible) pose=\(duo.pose.rawValue); " + model.qaPressTipTrail.suffix(6).joined(separator: "; "))
+            }
+        }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
         // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of

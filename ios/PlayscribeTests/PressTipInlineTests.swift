@@ -46,7 +46,7 @@ struct PressTipInlineTests {
         let actions = try String(contentsOfFile: base + "Actions.swift", encoding: .utf8)
         #expect(actions.contains("ActionMenuContent(sections: sections).onAppear { model.pressTipUsed() }"))
         let library = try String(contentsOfFile: base + "LibraryView.swift", encoding: .utf8)
-        #expect(library.contains(".onChange(of: duo.pose) { model.pressTipUsed() }"))
+        #expect(library.contains(".onChange(of: duo.pose) { old, new in model.pressTipUsed("))
         #expect(library.contains("if model.pressTipVisible && !all.isEmpty { PressTipLine()"))
     }
 }

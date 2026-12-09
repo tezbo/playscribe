@@ -396,6 +396,8 @@ final class AppModel {
     @ObservationIgnored var pressTipOffered = false
     /// bug-120: the tip shows as a line under the Library tiles while this is on (set where the toast used to show).
     var pressTipVisible = false
+    /// QA (INTERNAL, `-qaTips YES`): what asked for the tip and what ended it, read from the outline as #qaPressTip (bug-120 stills).
+    var qaPressTipTrail: [String] = []
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -2081,6 +2083,9 @@ final class AppModel {
     static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
 
     func showPressTipIfNeeded(force: Bool = false) {
+        if Self.qaTipsOn {
+            qaPressTipTrail.append("ask force=\(force) shows=\(data.pressTipShows ?? 0) offered=\(pressTipOffered) toast=\(toast != nil) pill=\(pill != nil) game=\(nav.gameID != nil) audit=\(FoldAuditSwitch.enabled) vo=\(UIAccessibility.isVoiceOverRunning)")
+        }
         guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
               toast == nil || force, pill == nil, force || nav.gameID == nil,
               force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
@@ -2095,7 +2100,8 @@ final class AppModel {
 
     /// bug-120: the player pressed and held a game, so the tip has done its job: it goes at once (a fade, or plainly under
     /// Reduce Motion). Also called on a pose change, so an unfold never carries it onto a new layout (bug-094).
-    func pressTipUsed() {
+    func pressTipUsed(_ why: String = "hold") {
+        if Self.qaTipsOn { qaPressTipTrail.append("used \(why) visible=\(pressTipVisible)") }
         guard pressTipVisible else { return }
         if UIAccessibility.isReduceMotionEnabled { pressTipVisible = false }
         else { withAnimation(.easeOut(duration: 0.25)) { pressTipVisible = false } }
