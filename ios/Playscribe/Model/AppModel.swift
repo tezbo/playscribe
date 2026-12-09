@@ -894,7 +894,7 @@ final class AppModel {
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
-            companionLinks: companionLinkSlots(gameID).count,
+            companionLinks: companionLinkSlots(gameID).count + (CompanionModel.facts(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }).isEmpty ? 0 : 1),
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
     }
