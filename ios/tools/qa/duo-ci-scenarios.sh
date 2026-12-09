@@ -345,13 +345,16 @@ plusend) # bug-psplus-card-missing-cover-empty-grid + r060-psplus-compact-ax3: t
 presstip) # bug-120: the hold tip as a line under the Library tiles, PS Plus card below, in Closed, Book, Tabletop and Open
   # (landscape and portrait), std and AX5. The app starts in each pose, because a pose change ends the tip (bug-094). Each pose:
   # a still at rest, then swiped until the tip's line shows (tip-1), then one more swipe so the card under it shows (tip-2).
-  inpose() { local a=$1 o=$2; shift 2; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold "$a" "$o"
+  inpose() { local a=$1 o=$2; shift 2
+    # Closed: the launch helper (it turns a closed Duo left over in landscape back to portrait); -qaOrientation turns it after.
+    [ "$a" = 0 ] && { if [ "$o" = portrait ]; then launch "$@"; else launch -qaOrientation landscape "$@"; fi; return; }
+    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; fold "$a" "$o"
     xcrun simctl launch "$UDID" $B "$@" >/dev/null; LAUNCHED="$*"; sleep 10; }
   totip() { local i; for i in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Press and hold a game' && break
       sim-use swipe --from "$1" --to "$2" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
     echo "to tip ($3): $i swipes; $(sim-use ui --device "$UDID" 2>/dev/null | grep 'Press and hold a game' | head -1 | cut -c1-160)"; }
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
-    for p in "1-closed-portrait 0 portrait 300,600 300,250" "2-book 90 landscape-left 700,600 700,250" "3-tabletop 90 portrait 450,820 450,560" \
+    for p in "1-closed-portrait 0 portrait 300,600 300,250" "1b-closed-landscape 0 landscape 400,400 400,150" "2-book 90 landscape-left 700,600 700,250" "3-tabletop 90 portrait 450,820 450,560" \
              "4-open-landscape 180 landscape-left 200,560 200,240" "5-open-portrait 180 portrait 500,850 500,450"; do
       set -- $p; name=$1; ang=$2; ori=$3; from=$4; to=$5
       inpose "$ang" "$ori" -qaRoute plus-demo -qaTips YES -UIPreferredContentSizeCategoryName $c
