@@ -394,6 +394,8 @@ final class AppModel {
     /// bug-094: the quick-actions tip is offered once per launch. A pose change (an unfold) rebuilds the Library and re-runs its
     /// task, which showed the tip again over the content the player was reading. Not persisted.
     @ObservationIgnored var pressTipOffered = false
+    /// bug-120: the tip shows as a line under the Library tiles while this is on (set where the toast used to show).
+    var pressTipVisible = false
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -2084,7 +2086,19 @@ final class AppModel {
               force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
         pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
-        show(Toast(text: "Press and hold a game to change or remove it"))
+        // bug-120: inline under the tiles, not a floating toast (it covered the PS Plus card in Book). Iris, option A.
+        pressTipVisible = true
+    }
+
+    /// bug-120: the quick-actions tip's words, shown inline under the Library tiles.
+    static let pressTipText = "Press and hold a game to change or remove it"
+
+    /// bug-120: the player pressed and held a game, so the tip has done its job: it goes at once (a fade, or plainly under
+    /// Reduce Motion). Also called on a pose change, so an unfold never carries it onto a new layout (bug-094).
+    func pressTipUsed() {
+        guard pressTipVisible else { return }
+        if UIAccessibility.isReduceMotionEnabled { pressTipVisible = false }
+        else { withAnimation(.easeOut(duration: 0.25)) { pressTipVisible = false } }
     }
 
     /// nil: use the default.
