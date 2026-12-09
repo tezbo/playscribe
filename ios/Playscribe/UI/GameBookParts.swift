@@ -810,7 +810,8 @@ struct ContentsView: View {
     /// polish-pose-change-scroll-anchor (Jun, beta 7: unfolding to Tabletop landed the list at the top of the page): the update list
     /// comes back at the row and the distance into it that the one-column page saved, the way GamePageColumn restores it.
     private func restoreList() {
-        guard model.section(gameID) == .updates, duo.pose == .tabletop,
+        // Tabletop, and Book (bug-125: folding between Book and Open held upright keeps the list where the reader left it, Iris).
+        guard model.section(gameID) == .updates, duo.pose == .tabletop || duo.pose == .book,
               let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(150))
@@ -887,7 +888,7 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
             .onChange(of: duo.pose) { restoreList() }
-            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
+            // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
