@@ -342,6 +342,14 @@ plusend) # bug-psplus-card-missing-cover-empty-grid + r060-psplus-compact-ax3: t
     pose 90 portrait; to_plus 450,800 450,520 tabletop; plus $n-5-tabletop
     pose 180 portrait; to_plus 500,850 500,150 open-portrait; plus $n-6-open-portrait
   done ;;
+offera11y) # bug-129: the element list with the pinned alerts offer showing (add-game-offer), Closed portrait and Book, std and AX5.
+  # Prints every line from the offer's group to the next 8, so the dump shows whether its two buttons are separate items.
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute add-game-offer -UIPreferredContentSizeCategoryName $c; sleep 3; snap offera11y "$n-1-closed"
+    echo "offer $n closed:"; grep -n -A8 'alertsOffer' "$OUT/$SHA-offera11y-$n-1-closed-outer-ui.txt" | cut -c1-150
+    fold 90 landscape-left; sleep 4; snap offera11y "$n-2-book"
+    echo "offer $n book:"; grep -n -A8 'alertsOffer' "$OUT/$SHA-offera11y-$n-2-book-inner-ui.txt" | cut -c1-150
+  done ;;
 crashrow) # r070: the Send a crash report row under Version (a seeded sample report), Closed portrait and Book, std and AX5,
   # light and dark; then the same screen with no report (row absent). The bottom of Settings is reached by swiping up.
   # Settings at AX5 is several times longer: 8 swipes stopped at the Video section (run 46195233021), so swipe until the
