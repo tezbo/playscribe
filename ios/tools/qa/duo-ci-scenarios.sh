@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane wording fullscreen blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -208,6 +208,17 @@ removemenu) # s-06-remove-row-ax5-wrap + r060-version-chip-spoken: the game's st
   sim-use swipe --from 200,500 --to 200,200 --device "$UDID" >/dev/null 2>&1; sleep 2; snap removemenu 1b-closed-portrait-AX5-scrolled-to-remove
   launch -qaRoute gamepage/dawnwalker -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; tapRail status; snap removemenu 2-closed-landscape-AX5
   launch -qaRoute gamepage/dawnwalker -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; tapRail status; snap removemenu 3-tabletop-AX5 ;;
+wording) # bug-126/127 (Iris 9 Dec): Dawnwalker in place (official number), an update page with a reported number, and the patch-notes
+  # link row on God of War Ragnarok (112875, Steam is the PC port) and Helldivers 2 (250616, Steam carries PS5 notes); std and AX5,
+  # Closed portrait (top, then scrolled to the end for the link row) and Book (fold 90 landscape-left, top and end).
+  for sz in std AX5; do size=UICTContentSizeCategoryL; [ $sz = AX5 ] && size=$AX5
+    for r in gamepage/dawnwalker ps5-state/dawnwalker/live-reported index-game/112875 index-game/250616; do n="$(echo "$r" | tr '/' '_')-$sz"
+      launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; sleep 6; snap wording "$n-1-closed"
+      case $r in index-game/*) scroll_end 233,560 233,120 portrait; snap wording "$n-1b-closed-end" ;; esac
+      launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; fold 90 landscape-left; sleep 6; snap wording "$n-2-book"
+      case $r in index-game/*) scroll_end 240,560 240,160 book; snap wording "$n-2b-book-end" ;; esac
+    done
+  done ;;
 lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), each at AX5 in Closed portrait, Closed landscape and Tabletop;
   # first screen then scrolled to the end, so a baseline on main and the PR share one matrix. LANE_AX (AX5|std) picks the text size.
   size=$AX5; [ "${LANE_AX:-AX5}" = std ] && size=UICTContentSizeCategoryL
