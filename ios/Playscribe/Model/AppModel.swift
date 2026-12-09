@@ -2085,9 +2085,7 @@ final class AppModel {
     static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
 
     func showPressTipIfNeeded(force: Bool = false) {
-        if Self.qaTipsOn {
-            qaPressTipTrail.append("ask force=\(force) shows=\(data.pressTipShows ?? 0) offered=\(pressTipOffered) toast=\(toast != nil) pill=\(pill != nil) game=\(nav.gameID != nil) audit=\(FoldAuditSwitch.enabled) vo=\(UIAccessibility.isVoiceOverRunning)")
-        }
+        if Self.qaTipsOn { qaTraceTipAsk(force) }
         guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
               toast == nil || force, pill == nil, force || nav.gameID == nil,
               force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
@@ -2112,6 +2110,11 @@ final class AppModel {
             return
         }
         pressTipUsed(why)
+    }
+
+    /// QA (INTERNAL, `-qaTips YES`): each gate input when the Library asks for the tip, for the #qaPressTip trail.
+    private func qaTraceTipAsk(_ force: Bool) {
+        qaPressTipTrail.append("ask force=\(force) shows=\(data.pressTipShows ?? 0) offered=\(pressTipOffered) toast=\(toast != nil) pill=\(pill != nil) game=\(nav.gameID != nil) audit=\(FoldAuditSwitch.enabled) vo=\(UIAccessibility.isVoiceOverRunning)")
     }
 
     /// bug-120: the quick-actions tip's words, shown inline under the Library tiles.
