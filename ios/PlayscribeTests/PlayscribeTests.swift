@@ -139,18 +139,22 @@ struct ModelTests {
         let m = freshModel()
         let r = m.release("dawnwalker", "dawnwalker@1.1")!
         let c = NotificationService.content(for: r, game: m.game("dawnwalker")!, badge: 1)
-        #expect(c.title == "The Blood of Dawnwalker")
-        // Terry 7 and 8 Dec 2026: plain and generic, names the game, nothing quoted from the notes; one string with notes, one without.
-        #expect(c.body == "The Blood of Dawnwalker has a new PS5 update. See what changed.")
+        // Terry's pick (8 Dec 2026): the title says what happened, the body names the game once, nothing quoted, no "See what changed."
+        #expect(c.title == "New PS5 update")
+        #expect(c.body == "The Blood of Dawnwalker has a new PS5 update.")
         var bare = r
         bare.notes = []
-        #expect(NotificationService.body(for: bare, game: "Star Wars: Galactic Racer") == "Star Wars: Galactic Racer has a new PS5 update. No patch notes yet.")
-        #expect(NotificationService.latestBody(for: bare, game: "Elden Ring") == "Elden Ring has a new PS5 update. See what changed.")
-        // Iris (8 Dec 2026): a long name is never cut by the app; the banner wraps and the system cuts on a whole word.
+        bare.displayName = "Update 1.8.0"
+        #expect(NotificationService.body(for: bare, game: "Assassin's Creed Valhalla") == "Assassin\u{2019}s Creed Valhalla Update 1.8.0 is out on PS5. No patch notes found yet.")
+        #expect(NotificationService.latestBody(for: bare, game: "Elden Ring") == "Elden Ring has a new PS5 update.")
+        #expect(NotificationService.notesAddedBody(game: "The Blood of Dawnwalker", update: "Update 1.1") == "The Blood of Dawnwalker Update 1.1 now has patch notes.")
+        #expect(NotificationService.notesAddedBody(game: "Elden Ring", update: "Elden Ring Patch 1.17") == "Elden Ring Patch 1.17 now has patch notes.")
+        // Iris (8 Dec 2026): a long name is never cut by the app. Past 110 characters the update's name is dropped, never the game's.
         let long = "Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway"
-        #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update. See what changed.")
-        #expect(NotificationService.notesAddedBody(game: "Elden Ring") == "Patch notes for the latest Elden Ring update are here. See what changed.")
-        #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "The Blood of Dawnwalker, 3 new updates")
+        #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update.")
+        #expect(NotificationService.notesAddedBody(game: long, update: "Update 1.0.4") == "Patch notes for \(long) are here.")
+        #expect(NotificationService.noNotesBody(game: long, update: "Update 1.0.4") == "\(long) has a new PS5 update. No patch notes found yet.")
+        #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "New PS5 updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
         #expect(c.userInfo["releaseId"] as? String == "dawnwalker@1.1")

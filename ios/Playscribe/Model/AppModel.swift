@@ -2465,9 +2465,10 @@ final class AppModel {
         }
     }
 
-    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
+    /// banner read alike. "New PS5 update: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
     static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
+        "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
     }
 
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
