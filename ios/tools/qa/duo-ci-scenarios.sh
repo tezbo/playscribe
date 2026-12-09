@@ -365,7 +365,8 @@ presstip) # bug-120: the hold tip as a line under the Library tiles, PS Plus car
   # The tip goes on the first press and hold: Closed portrait std, hold the first tile, shoot the menu, dismiss, shoot again.
   inpose 0 portrait -qaRoute plus-demo -qaTips YES -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL
   totip 300,600 300,250 hold; snap presstip "std-6-hold-0-before"
-  t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E ' Button .*Kingdom Come' | head -1); echo "hold tile: $t"
+  # A tile wholly on screen (its frame's y at or below 0 means it is scrolled up under the top edge).
+  t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#tile-' | grep -vE '\([0-9.]+,-' | head -1); echo "hold tile: $t"
   read -r x y w h <<<"$(echo "$t" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
   if [ -n "${x:-}" ]; then cx=$(python3 -c "print(int($x+$w/2))"); cy=$(python3 -c "print(int($y+$h/2))")
     sim-use swipe --from $cx,$cy --to $((cx+1)),$cy --duration 1.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap presstip "std-6-hold-1-menu"
