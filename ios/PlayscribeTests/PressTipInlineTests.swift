@@ -40,13 +40,24 @@ struct PressTipInlineTests {
         #expect(m.data.pressTipShows == 1)
     }
 
+    @Test("A launch into Book or Tabletop settles from Open: that change keeps the tip; a fold after it ends the tip (bug-120, bug-094)")
+    func settleKeepsFoldEnds() throws {
+        let m = model()
+        m.showPressTipIfNeeded(force: true)
+        let shown = try #require(m.pressTipShownAt)
+        m.pressTipPoseChanged("pose flat to book", now: shown.addingTimeInterval(3.5))
+        #expect(m.pressTipVisible, "the launch pose settling is not a fold")
+        m.pressTipPoseChanged("pose book to closed", now: shown.addingTimeInterval(AppModel.pressTipSettle + 1))
+        #expect(!m.pressTipVisible, "a real fold ends it")
+    }
+
     @Test("The menu opening and a pose change both end the tip (bug-120, bug-094)")
     func hooksInSource() throws {
         let base = #filePath.replacingOccurrences(of: "PlayscribeTests/PressTipInlineTests.swift", with: "Playscribe/UI/")
         let actions = try String(contentsOfFile: base + "Actions.swift", encoding: .utf8)
         #expect(actions.contains("ActionMenuContent(sections: sections).onAppear { model.pressTipUsed() }"))
         let library = try String(contentsOfFile: base + "LibraryView.swift", encoding: .utf8)
-        #expect(library.contains(".onChange(of: duo.pose) { model.pressTipUsed() }"))
+        #expect(library.contains(".onChange(of: duo.pose) { old, new in model.pressTipPoseChanged("))
         #expect(library.contains("if model.pressTipVisible && !all.isEmpty { PressTipLine()"))
     }
 }

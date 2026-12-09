@@ -54,7 +54,14 @@ struct LibraryView: View {
             model.showPressTipIfNeeded()
         }
         // bug-094 kept with the inline tip (bug-120): a pose change ends it, so an unfold never brings it onto the new layout.
-        .onChange(of: duo.pose) { model.pressTipUsed() }
+        .onChange(of: duo.pose) { old, new in model.pressTipPoseChanged("pose \(old.rawValue) to \(new.rawValue)") }
+        .overlay(alignment: .topLeading) {
+            if AppModel.qaTipsOn {
+                Text("t").font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("qaPressTip")
+                    .accessibilityLabel("tip visible=\(model.pressTipVisible) pose=\(duo.pose.rawValue); " + model.qaPressTipTrail.suffix(6).reversed().joined(separator: "; "))
+            }
+        }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
         // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
@@ -316,11 +323,11 @@ struct LibraryShelf: View {
 
     /// Catch-up, PS Plus and notification cards, after the tiles in every pose. In Book they are one page wide and never cross the fold (G-4).
     @ViewBuilder
-    private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
+    private func topCards(_ all: [AppModel.LibraryRow], tip: Bool = true) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
             // bug-120 (Iris, option A): the quick-actions tip sits right under the tiles, first of the cards, in every pose.
-            if model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
+            if tip && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
             if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
@@ -747,12 +754,14 @@ struct LibraryShelf: View {
                 // Open and Closed portrait (Iris, v0.5.3): the PS Plus cards and search come after the tiles.
                 if portraitTilesFirst && closedWide {
                     // Closed landscape (Iris, v0.5.3): switch and search, chips, tiles, then the deck, the PS Plus card.
+                    // bug-120: the hold tip goes right under the tiles, so here it comes before the deck.
+                    if model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
                     if !model.latestDeck.isEmpty {
                         LatestUpdatesDeck(cards: model.latestDeck).frame(maxWidth: .infinity, alignment: .leading)
                     } else if !model.data.collection.isEmpty {
                         CaughtUpCard().frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    topCards(all)
+                    topCards(all, tip: false)
                 } else if portraitTilesFirst {
                     // While the field is focused or has text, News and the alerts / PS Plus cards step aside (not in the tree, so
                     // hidden from VoiceOver too, and no animation to reduce): deck, chips, tiles, then the field, so the matching
