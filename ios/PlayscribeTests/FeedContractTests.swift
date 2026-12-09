@@ -85,10 +85,24 @@ struct FeedContractTests {
         #expect(LinkHost.label("PS5 update page", URL(string: "https://www.playstation.com/en-gb/games/x")!) == "PS5 update page on PlayStation")
         // Known studio hosts map to brands; an unknown host never shows as a raw domain word.
         #expect(LinkHost.label("All patch notes", URL(string: "https://www.remedygames.com/news")!) == "All patch notes on Remedy")
+        // bug-126 (Iris and Ezra, 9 Dec): Steam is named as the PC port's news unless one of the game's PS5 updates links a Steam post.
+        #expect(LinkHost.patchNotesLabel(steam, steamHasPS5Notes: false) == "PC patch notes on Steam")
+        #expect(LinkHost.patchNotesLabel(community, steamHasPS5Notes: false) == "PC patch notes on Steam")
+        #expect(LinkHost.patchNotesLabel(steam, steamHasPS5Notes: true) == "All patch notes on Steam")
+        #expect(LinkHost.patchNotesLabel(studio, steamHasPS5Notes: false) == "All patch notes on Ubisoft")
+        #expect(LinkHost.patchNotesLabel(studio, steamHasPS5Notes: true) == "All patch notes on Ubisoft")
         #expect(LinkHost.label("All patch notes", URL(string: "https://deepsilver.com/x")!) == "All patch notes on Deep Silver")
         #expect(LinkHost.label("All patch notes", URL(string: "https://www.gamesci.cn/x")!) == "All patch notes on Game Science")
         #expect(LinkHost.label("All patch notes", URL(string: "https://www.example.co.uk/a")!) == "All patch notes on the developer’s site")
         #expect(LinkHost.label("Read", URL(string: "mailto:x")!) == "Read")
+    }
+
+    @Test("bug-126: both game-page link rows (inline and Tabletop's sheet) label patch notes with the Steam rule")
+    func patchNotesRowsUseSteamRule() throws {
+        let src = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Playscribe/UI/GameBookParts.swift"), encoding: .utf8)
+        #expect(!src.contains("LinkHost.label(\"All patch notes\""))
+        #expect(src.components(separatedBy: "LinkHost.patchNotesLabel(").count - 1 == 2)
     }
 
     @Test("R-2: a PS4 patch decodes with ps4 and is labelled 'PS4 update', never with a version")
