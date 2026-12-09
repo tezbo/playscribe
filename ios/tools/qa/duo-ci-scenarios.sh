@@ -476,7 +476,7 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     # The pill shows for 4 s; the first run's still came after it went (47739998088), so the outline is read every 0.5 s for 6 s
     # and the still is taken the moment the pill's words are in it.
     launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
-    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Patch notes added' | head -1)
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Notes added' | head -1)
       # Shoot the outer display straight away: snap's pose lookup first took long enough for the pill to go (47751312754).
       [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-personapush-$p-1-pill-outer-shot.png" >/dev/null 2>&1
         seen="after ${n} reads: $l"; break; }; sleep 0.5; done
@@ -495,7 +495,7 @@ notesbanner) # bug-117: how the alerts read on the closed display, banner untapp
   launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
   vh() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"%s","body":"%s"},"sound":"default","interruption-level":"active"}}' "$B" "$1" "$2"; }
   vh "New PS5 update" "No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0." > "$OUT/valhalla-out.apns"
-  vh "Patch notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
+  vh "Notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; sz=${size%%-*}
     for p in "$OUT/valhalla-out" "$OUT/valhalla-notes-added" "$(dirname "$0")/notes-arrived" "$(dirname "$0")/release" \

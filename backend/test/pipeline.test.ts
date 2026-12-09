@@ -510,7 +510,7 @@ test('alert copy, Terry\'s pick (8 Dec 2026): a title saying what happened, the 
   assert.deepEqual(alertCopy('Dawnwalker'), { title: 'New PS5 update', body: 'Dawnwalker has a new PS5 update.' })
   assert.deepEqual(alertCopy('Assassin\'s Creed Valhalla', false, 'Update 1.8.0'),
     { title: 'New PS5 update', body: 'No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0.' })
-  assert.deepEqual(notesAddedCopy('The Blood of Dawnwalker', 'Update 1.1'), { title: 'Patch notes added', body: 'The Blood of Dawnwalker Update 1.1 now has patch notes.' })
+  assert.deepEqual(notesAddedCopy('The Blood of Dawnwalker', 'Update 1.1'), { title: 'Notes added', body: 'The Blood of Dawnwalker Update 1.1 now has patch notes.' })
   // A display name that starts with the game's name is not doubled; an empty one leaves just the game.
   assert.equal(notesAddedCopy('Elden Ring', 'Elden Ring Patch 1.17').body, 'Elden Ring Patch 1.17 now has patch notes.')
   assert.equal(notesAddedCopy('Elden Ring').body, 'Elden Ring now has patch notes.')
@@ -925,7 +925,7 @@ test('notes arrived: one more alert when notes first appear after a no-notes ale
   const p = job.payload as { aps: { alert: { title: string; body: string }; sound?: string; 'interruption-level': string }; kind: string; digest?: unknown }
   const r = getRelease(db, id)!
   assert.deepEqual(p.aps.alert, notesAddedCopy(gameName(db, 'dawnwalker'), r.displayName))
-  assert.equal(p.aps.alert.title, 'Patch notes added')
+  assert.equal(p.aps.alert.title, 'Notes added')
   assert.deepEqual([p.kind, p.digest, p.aps.sound, p.aps['interruption-level']], ['notes-arrived', undefined, 'default', 'active'])
   assert.equal(job.collapseId, `${id}#notes`)
   assert.equal(job.targets[0]!.quiet?.from, 0, 'quiet hours travel with the job, so delivery sends it passive inside them')

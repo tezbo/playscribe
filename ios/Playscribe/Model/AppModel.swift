@@ -270,7 +270,7 @@ final class AppModel {
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
     var pill: (gameID: String, releaseID: String)?
-    /// s-notes-arrived: the pill says "Patch notes added" instead of "New on PS5".
+    /// s-notes-arrived: the pill says "Notes added" instead of "New on PS5".
     var pillIsNotesArrived = false
     var addSheetOpen = false {
         didSet {
@@ -2466,7 +2466,7 @@ final class AppModel {
     }
 
     /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
-    /// banner read alike. "New PS5 update: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    /// banner read alike. "New PS5 update: Game Update 1.1", or "Notes added: Game Update 1.1" for a notes-arrived alert.
     static func pillText(game: String, release: String, notesArrived: Bool) -> String {
         "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
     }

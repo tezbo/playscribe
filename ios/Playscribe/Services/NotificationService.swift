@@ -292,7 +292,7 @@ final class NotificationService: NSObject {
     /// (backend notify.ts `ALERT_TITLE`, `ALERT_BODY`), and so does the in-app pill (`AppModel.pillText`). The game's name is used whole;
     /// past 110 characters the update's name is dropped, never the game's.
     static let alertTitle = "New PS5 update"
-    static let notesAddedTitle = "Patch notes added"
+    static let notesAddedTitle = "Notes added"
     static let maxBody = 110
 
     /// "<Game> <update name>", without the update's name when it is empty or repeats the game's.

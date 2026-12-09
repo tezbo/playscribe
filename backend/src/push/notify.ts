@@ -39,7 +39,7 @@ const MAX_HEADLINE = 60
  * No "See what changed." (HIG: no task instructions). Curly apostrophes in what we write; the game's name is used whole. The app's own
  * alerts and its in-app pill use the same words (NotificationService, AppModel.pillText).
  */
-export const ALERT_TITLE = { update: 'New PS5 update', notesAdded: 'Patch notes added' } as const
+export const ALERT_TITLE = { update: 'New PS5 update', notesAdded: 'Notes added' } as const
 
 /** A body past this falls back to the short form without the update's name (Ezra's 110-character cap). */
 export const MAX_ALERT_BODY = 110
@@ -179,7 +179,7 @@ export const notesCollapseId = (releaseId: string) => {
 
 /**
  * s-notes-arrived-alert: a release whose push went out with no notes (notes_pending) earns one more full alert when its notes first
- * appear: title "Patch notes added", body "<Game> <display name> now has patch notes." (notesAddedCopy). Claimed once (notes_pushed_at), the same 72 h guard counted
+ * appear: title "Notes added", body "<Game> <display name> now has patch notes." (notesAddedCopy). Claimed once (notes_pushed_at), the same 72 h guard counted
  * from the release alert, same followers and quiet-hours path. A release that alerted with notes never gets it, so two alerts at most.
  */
 export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHours: number; allow?: boolean; hasApns?: boolean }): { outcome: PushOutcome; job?: PushJob } => {

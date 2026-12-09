@@ -142,16 +142,16 @@ Sent once per release, when notes first appear for a release whose PS5 row alrea
 ```json
 {
   "aps": {
-    "alert": { "title": "Patch notes added", "body": "The Blood of Dawnwalker Update 1.1 now has patch notes." },
+    "alert": { "title": "Notes added", "body": "The Blood of Dawnwalker Update 1.1 now has patch notes." },
     "sound": "default", "thread-id": "dawnwalker", "interruption-level": "active", "relevance-score": 1
   },
   "gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "notes-arrived", "verification": "official"
 }
 ```
 
-- Same `gameId` and `releaseId` as the release push, plus `kind: "notes-arrived"`. Title "Patch notes added"; the body is "{Game} {update name} now has patch notes." (Terry's pick, 8 Dec 2026: alerts are plain and quote nothing from the notes). No counts and no `digest` object. Sound is the release push's (`default`); inside a device's quiet hours the same delivery path sends it passive and silent, and outside them it is a full alert.
+- Same `gameId` and `releaseId` as the release push, plus `kind: "notes-arrived"`. Title "Notes added"; the body is "{Game} {update name} now has patch notes." (Terry's pick, 8 Dec 2026: alerts are plain and quote nothing from the notes). No counts and no `digest` object. Sound is the release push's (`default`); inside a device's quiet hours the same delivery path sends it passive and silent, and outside them it is a full alert.
 - `apns-collapse-id` is `<releaseId>#notes` (the release id cut to 58 bytes first, so the 64-byte cap never drops the suffix), so it never replaces the release push, and a second send for the same release replaces itself. The app never sees it.
-- The app routes it like any release alert (N-6): the update page, in whatever pose. Foreground (N-7): no banner; the pill reads "Patch notes added: <Game> <display name>" and the history is refreshed. It never marks a release unread, so the badge (N-8) is unchanged: an unread release was already counted when it went live, and a read one stays read.
+- The app routes it like any release alert (N-6): the update page, in whatever pose. Foreground (N-7): no banner; the pill reads "Notes added: <Game> <display name>" and the history is refreshed. It never marks a release unread, so the badge (N-8) is unchanged: an unread release was already counted when it went live, and a read one stays read.
 - Sample for the simulator: `xcrun simctl push booted co.codeconnectors.playscribe ios/tools/qa/notes-arrived.apns`.
 
 ## Admin (review queue)
@@ -216,7 +216,7 @@ Each `upcoming/<n>.json` entry also carries, when IGDB has them: `summary` (cut 
 
 ### Push alert payload: digest counts (r050-richer-alerts)
 
-Alert copy (Terry's pick, 8 Dec 2026, checked by Ezra): the title says what happened ("New PS5 update", or "Patch notes added" for notes-arrived) and the body names the game once: "{Game} has a new PS5 update.", "No patch notes found yet for {Game} {update name}.", or "{Game} {update name} now has patch notes." No "See what changed." Over 110 characters the update's name is dropped ("{Game} has a new PS5 update. No patch notes found yet.", "Patch notes for {Game} are here."), never the game's. Nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner. The app's own alert uses the same strings.
+Alert copy (Terry's pick, 8 Dec 2026, checked by Ezra): the title says what happened ("New PS5 update", or "Notes added" for notes-arrived) and the body names the game once: "{Game} has a new PS5 update.", "No patch notes found yet for {Game} {update name}.", or "{Game} {update name} now has patch notes." No "See what changed." Over 110 characters the update's name is dropped ("{Game} has a new PS5 update. No patch notes found yet.", "Patch notes for {Game} are here."), never the game's. Nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner. The app's own alert uses the same strings.
 
 ### Quiet hours on the relay (r050-quiet-hours-push)
 
