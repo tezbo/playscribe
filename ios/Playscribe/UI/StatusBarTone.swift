@@ -195,6 +195,7 @@ struct StatusBarToneAnchor: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
+            if let window { AppAppearance.paintGround(window) }   // bug-118: the page colour behind the page, from the first frame
             if let scene = window?.windowScene { StatusBarTone.shared.attach(to: scene) }
             report()
         }
