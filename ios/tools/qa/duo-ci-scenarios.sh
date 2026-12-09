@@ -158,6 +158,17 @@ topband4) # Terry's black bar: close a video or trailer cover (they pin dark) in
     fold 120 landscape-left; sleep 5; snap topband4 "3-$n-then-book"
     fold 0 portrait; sleep 4; snap topband4 "4-$n-then-closed"
   done ;;
+topband5) # Terry (9 Dec): the black bar appears whenever the main Library scrolls down. Phone dark with app Light, and phone light, scrolled
+  for sys in dark light; do
+    xcrun simctl ui "$UDID" appearance $sys; sleep 2
+    launch -qaRoute library/playing -qaAppearance light; fold 120 landscape-left; sleep 4
+    sim-use swipe --from 200,500 --to 200,200 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband5 "1-book-sys-$sys-scrolled"
+    launch -qaRoute library/playing -qaAppearance light; sleep 2
+    sim-use swipe --from 233,560 --to 233,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband5 "2-closed-sys-$sys-scrolled"
+    launch -qaRoute library/playing -qaAppearance light; fold 180 portrait; sleep 4
+    sim-use swipe --from 300,700 --to 300,250 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap topband5 "3-open-portrait-sys-$sys-scrolled"
+  done
+  xcrun simctl ui "$UDID" appearance light ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
