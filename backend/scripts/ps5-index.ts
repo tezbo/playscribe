@@ -76,6 +76,18 @@ const firstRelease = (g: { first_release_date?: number; release_dates?: ReleaseD
 const datesOf = (id: number, rows: ReleaseDate[] | undefined) =>
   ps5DatesOf(rows, { ps5: ps5.id, ps4: ps4.id }, (i) => statusName.get(i!), overrides[String(id)], (i) => formatName.get(i!))
 
+// bug-psplus-games-missing-covers: what IGDB holds for PS Plus lineup titles the cover lookup could not match. Read-only.
+//   npm run ps5-index -- --plus-covers "Amnesia: The Bunker|Tony Hawk's Pro Skater 3 + 4"
+if (args.includes('--plus-covers')) {
+  for (const name of args[args.indexOf('--plus-covers') + 1]!.split('|')) {
+    const safe = name.replace(/["\\]/g, ' ').slice(0, 80)
+    const rows = await igdb.query<any>('games', `fields name,game_type.type,cover.image_id,platforms.slug,first_release_date,version_parent; search "${safe}"; limit 12;`)
+    console.log(`== ${name}`)
+    for (const g of rows) console.log(`  ${g.id} ${g.name} | type=${g.game_type?.type ?? '-'} | cover=${g.cover?.image_id ?? 'none'} | platforms=${(g.platforms ?? []).map((p: any) => p.slug).join(',') || '-'} | first=${day(g.first_release_date) ?? '-'}${g.version_parent ? ' | version_parent=' + g.version_parent : ''}`)
+  }
+  process.exit(0)
+}
+
 if (args.includes('--inspect')) {
   const ids = args[args.indexOf('--inspect') + 1]!.split(',').map(Number)
   const rows = await igdb.query<any>('games', `fields name,first_release_date,release_dates.date,release_dates.platform,release_dates.status,release_dates.human,release_dates.release_region,release_dates.date_format,${artworkFields(artworkType)}; where id = (${ids.join(',')});`)

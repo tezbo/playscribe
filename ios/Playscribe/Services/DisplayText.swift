@@ -48,7 +48,7 @@ enum DisplayText {
     static func curly(_ a: [String]?) -> [String]? { a?.map { curly($0) } }
 
     /// Search text with apostrophes folded, so "assassin's" finds "Assassin’s" and the other way round.
-    static func searchKey(_ s: String) -> String {
-        s.lowercased().replacingOccurrences(of: "\u{2019}", with: "'").replacingOccurrences(of: "\u{2018}", with: "'")
-    }
+    /// The form every in-app search compares: case, accents and apostrophes dropped, other marks as spaces, so a name typed
+    /// without its punctuation still matches ("assassins creed", "pokemon", "marvels spider man", bug-115). Same as the catalogue's.
+    static func searchKey(_ s: String) -> String { PS5Index.fold(s) }
 }

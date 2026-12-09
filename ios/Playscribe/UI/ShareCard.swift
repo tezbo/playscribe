@@ -13,12 +13,26 @@ struct ShareCard: View {
     /// title block instead of an empty top half.
     var hasArt = true
 
-    /// "Patch 9.9", not "Patch 9.9 9.9": the version is appended only when the update's name does not already carry it.
-    var updateLine: String {
-        guard let version, !updateName.contains(version) else { return updateName }
-        // Non-breaking space: the version never sits alone on a line (Iris, #441 follow-up).
-        return "\(updateName)\u{00A0}\(version)"
+    /// True when the PS5 number is a build-list one, not the publisher's ("Reported as", Iris on #619).
+    var versionReported = false
+
+    var updateLine: String { Self.updateLine(updateName, version: version, reported: versionReported) }
+
+    /// "Patch 9.9", not "Patch 9.9 9.9": the version is added only when the update's name does not already carry it.
+    /// When it is added it says it is the PS5 number, so a name with its own version never sits beside a bare second one
+    /// ("Update 1.4.2, PS5 version 01.004.002", Iris on #909). `version` is only ever the PS5 row's number, never a PC one.
+    static func updateLine(_ updateName: String, version: String?, reported: Bool) -> String {
+        guard let version = version?.trimmingCharacters(in: .whitespaces), !version.isEmpty,
+              !updateName.contains(version) else { return updateName }
+        // Non-breaking spaces: the number never sits alone on a line (Iris, #441 follow-up).
+        let number = reported ? "reported as PS5\u{00A0}version\u{00A0}\(version)" : "PS5\u{00A0}version\u{00A0}\(version)"
+        return updateName.isEmpty ? number : "\(updateName), \(number)"
     }
+
+    /// The text column: the card's 1080 pt width less 72 pt padding a side.
+    static let column: CGFloat = 1080 - 2 * 72
+    private static let nameFont = UIFont(name: "Literata24pt-SemiBold", size: 76) ?? .systemFont(ofSize: 76, weight: .semibold)
+    private static let changeFont = UIFont.systemFont(ofSize: 36)
 
     /// The placeholder's own colour around its baked-in mark (sampled from default-header-tall), so the veil is invisible.
     private let groundTone = Color(red: 57 / 255, green: 47 / 255, blue: 41 / 255)
@@ -42,11 +56,16 @@ struct ShareCard: View {
             LinearGradient(colors: [.black.opacity(0.1), .black.opacity(0.55), .black.opacity(0.92)],
                            startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 20) {
-                Text(gameName).font(.custom("Literata24pt-SemiBold", size: 76)).lineLimit(3)
+                // Trimmed to whole words before drawing (bug-111): the card is rendered offscreen in one pass, so a capped Text
+                // would cut inside a word and WholeWordText (measured by a state update) has no second pass to settle.
+                Text(ShareText.wholeWords(gameName, lines: 3, width: Self.column, font: Self.nameFont))
+                    .font(.custom("Literata24pt-SemiBold", size: 76)).lineLimit(3)
                 Text(updateLine).font(.custom("Literata24pt-SemiBold", size: 44))
                     .foregroundStyle(PlayscribeColor.ember300)
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(changes.prefix(3), id: \.self) { Text($0).font(.system(size: 36)).lineLimit(2) } // wholeword-known: bug-111 (rendered offscreen in one pass)
+                    ForEach(changes.prefix(3), id: \.self) {
+                        Text(ShareText.wholeWords($0, lines: 2, width: Self.column, font: Self.changeFont)).font(.system(size: 36)).lineLimit(2) // wholeword-ok: trimmed to whole words above
+                    }
                 }
                 .padding(.top, 8)
             }
@@ -79,8 +98,9 @@ extension AppModel {
         let game = game(r.gameID)
         let own = game?.keyArtAsset.flatMap { UIImage(named: $0) }
         guard let art = own ?? UIImage(named: "default-header-tall") else { return nil }
-        let card = ShareCard(gameName: gameDisplayName(r.gameID), updateName: r.displayName, version: r.ps5Version,
+        var card = ShareCard(gameName: gameDisplayName(r.gameID), updateName: r.displayName, version: r.ps5Version,
                              changes: shareChanges(r), art: art, hasArt: own != nil)
+        card.versionReported = PS5StatusLines.isReportedBuild(r)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 1
         return renderer.uiImage
@@ -90,7 +110,10 @@ extension AppModel {
     /// Playscribe (universal link, with a web fallback page). No blank gaps, no doubled full stops.
     func shareText(_ r: Release) -> String {
         let name = gameDisplayName(r.gameID)
-        var lines = ["\(name) \(r.ps5Version ?? r.displayName)".trimmingCharacters(in: .whitespaces)]
+        // The same update line as the card, so the message never shows a bare second number either.
+        let update = ShareCard.updateLine(r.displayName, version: r.ps5Version, reported: PS5StatusLines.isReportedBuild(r))
+            .replacingOccurrences(of: "\u{00A0}", with: " ")
+        var lines = ["\(name) \(update)".trimmingCharacters(in: .whitespaces)]
         if let first = shareChanges(r).first { lines.append(first.hasSuffix(".") || first.hasSuffix("!") || first.hasSuffix("?") ? first : first + ".") }
         if let url = ShareText.link(gameID: r.gameID, releaseID: r.id) { lines.append(url.absoluteString) }
         return lines.joined(separator: "\n")
@@ -151,6 +174,35 @@ enum ShareText {
         s = s.replacingOccurrences(of: #"([.!?])\.+"#, with: "$1", options: .regularExpression)
         s = s.replacingOccurrences(of: #"\.{2,}"#, with: ".", options: .regularExpression)
         return s.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// `text` cut to at most `lines` lines of `width`, on whole words, ending "…" when anything was left out (bug-111). Wraps
+    /// greedily as Text does, with 4% of the width spare so SwiftUI's own wrap never needs one more line than counted here.
+    /// A single word wider than the line is the one thing broken by letter, as Text would.
+    static func wholeWords(_ text: String, lines: Int, width: CGFloat, measure: (String) -> CGFloat) -> String {
+        let words = text.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
+        guard lines > 0, !words.isEmpty else { return text }
+        let room = width * 0.96
+        var rows: [String] = []
+        var current = ""
+        for word in words {
+            let candidate = current.isEmpty ? word : current + " " + word
+            if measure(candidate) <= room { current = candidate; continue }
+            if !current.isEmpty { rows.append(current) }
+            current = word
+            if rows.count == lines {
+                // Out of lines: the last row keeps as many whole words as fit with "…" after them.
+                var last = rows.removeLast().split(separator: " ").map(String.init)
+                while last.count > 1, measure(last.joined(separator: " ") + "…") > room { last.removeLast() }
+                rows.append(last.joined(separator: " ") + "…")
+                return rows.joined(separator: " ")
+            }
+        }
+        return text
+    }
+
+    static func wholeWords(_ text: String, lines: Int, width: CGFloat, font: UIFont) -> String {
+        wholeWords(text, lines: lines, width: width) { ($0 as NSString).size(withAttributes: [.font: font]).width }
     }
 
     static func link(gameID: String, releaseID: String) -> URL? {

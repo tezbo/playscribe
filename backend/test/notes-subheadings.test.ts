@@ -36,7 +36,7 @@ test('headline and key changes are real changes, not headings or lead-ins; the a
   const n = extractNotes(POST)
   const h = headlinesOf(n, '')
   assert.ok(![h.headline, ...(h.keyChanges ?? [])].some((t) => /Nik Skandaro|includes|Improvements and Fixes/.test(t ?? '')))
-  assert.equal(alertCopy('Star Wars: Galactic Racer').body, 'Star Wars: Galactic Racer has a new PS5 update. See what changed.')
+  assert.equal(alertCopy('Star Wars: Galactic Racer').body, 'Star Wars: Galactic Racer has a new PS5 update.')
 })
 
 test('spoilers: a [spoiler] span and lines after a spoiler warning are flagged, and never lead an alert', () => {

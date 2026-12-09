@@ -270,7 +270,7 @@ final class AppModel {
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
     var pill: (gameID: String, releaseID: String)?
-    /// s-notes-arrived: the pill says "Patch notes added" instead of "New on PS5".
+    /// s-notes-arrived: the pill says "Notes added" instead of "New on PS5".
     var pillIsNotesArrived = false
     var addSheetOpen = false {
         didSet {
@@ -394,6 +394,12 @@ final class AppModel {
     /// bug-094: the quick-actions tip is offered once per launch. A pose change (an unfold) rebuilds the Library and re-runs its
     /// task, which showed the tip again over the content the player was reading. Not persisted.
     @ObservationIgnored var pressTipOffered = false
+    /// bug-120: the tip shows as a line under the Library tiles while this is on (set where the toast used to show).
+    var pressTipVisible = false
+    /// QA (INTERNAL, `-qaTips YES`): what asked for the tip and what ended it, read from the outline as #qaPressTip (bug-120 stills).
+    var qaPressTipTrail: [String] = []
+    /// bug-120: when the tip last showed, so a pose change in the launch settle does not end it.
+    @ObservationIgnored var pressTipShownAt: Date?
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -743,11 +749,17 @@ final class AppModel {
         return a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending
     }
 
+    /// A Library name matches what was typed with or without its punctuation and spaces ("assassins creed", "spiderman", bug-115).
+    static func nameMatches(_ name: String, _ key: String) -> Bool {
+        let n = DisplayText.searchKey(name)
+        return n.contains(key) || (key.count >= 4 && PS5Index.squashed(n).contains(PS5Index.squashed(key)))
+    }
+
     func shownRows() -> [LibraryRow] {
         let q = DisplayText.searchKey(libraryQuery.trimmingCharacters(in: .whitespaces))
         let genre = activeGenre
         let rows = libraryRows.filter { r in
-            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || DisplayText.searchKey(r.game.name).contains(q))
+            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || Self.nameMatches(r.game.name, q))
                 && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
         return Self.sortedRows(rows, by: nav.sort)
@@ -888,7 +900,7 @@ final class AppModel {
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
-            companionLinks: companionLinkSlots(gameID).count,
+            companionLinks: companionLinkSlots(gameID).count + (CompanionModel.facts(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }).isEmpty ? 0 : 1),
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
     }
@@ -1321,6 +1333,14 @@ final class AppModel {
             addSheetOpen = true
             if parts.first == "scan" { addSheetMethod = .camera; simulatedScan = true }
             if parts.first == "keyboard" { addSheetMethod = .typeIt; addSearchFocus = true }
+            // add/picked[/<query>] (bug-121, Jun beta 2): Type it with one game already picked and a second search typed (`+` for a space,
+            // default "elden ring"), keyboard up: the "Add 1 game" button rides the keyboard's toolbar over the results.
+            if parts.first == "picked", let g = fixtures.games.first {
+                addSheetMethod = .typeIt; addSearchFocus = true; addKeyboardWanted = true
+                let q = (parts.count > 1 ? parts[1] : "elden+ring").replacingOccurrences(of: "+", with: " ")
+                addDraft = AddDraft(status: .owned, query: q, picked: [g.id: g], pickOrder: [g.id], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil)
+            }
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
@@ -2075,12 +2095,48 @@ final class AppModel {
     static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
 
     func showPressTipIfNeeded(force: Bool = false) {
+        if Self.qaTipsOn { qaTraceTipAsk(force) }
         guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
               toast == nil || force, pill == nil, force || nav.gameID == nil,
               force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
         pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
-        show(Toast(text: "Press and hold a game to change or remove it"))
+        // bug-120: inline under the tiles, not a floating toast (it covered the PS Plus card in Book). Iris, option A.
+        pressTipVisible = true
+        pressTipShownAt = .now
+    }
+
+    /// bug-120: how long after the tip shows a pose change is still the launch settling, not a fold. A launch in Book or Tabletop
+    /// reads Open (flat) for its first seconds, about 5 s by the add sheet's measure (RootView), and only then its real pose;
+    /// the tip shows at 1.5 s, so ending it on that change hid it in every launch into Book or Tabletop (presstip run 48249698126:
+    /// visible in Closed and Open, never in Book or Tabletop).
+    static let pressTipSettle: TimeInterval = 6
+
+    /// bug-094 with the inline tip: a fold ends it, so an unfold never carries it onto the new layout. A change while the launch
+    /// pose is still settling does not.
+    func pressTipPoseChanged(_ why: String, now: Date = .now) {
+        if let at = pressTipShownAt, now.timeIntervalSince(at) < Self.pressTipSettle {
+            if Self.qaTipsOn { qaPressTipTrail.append("kept \(why), settling") }
+            return
+        }
+        pressTipUsed(why)
+    }
+
+    /// QA (INTERNAL, `-qaTips YES`): each gate input when the Library asks for the tip, for the #qaPressTip trail.
+    private func qaTraceTipAsk(_ force: Bool) {
+        qaPressTipTrail.append("ask force=\(force) shows=\(data.pressTipShows ?? 0) offered=\(pressTipOffered) toast=\(toast != nil) pill=\(pill != nil) game=\(nav.gameID != nil) audit=\(FoldAuditSwitch.enabled) vo=\(UIAccessibility.isVoiceOverRunning)")
+    }
+
+    /// bug-120: the quick-actions tip's words, shown inline under the Library tiles.
+    static let pressTipText = "Press and hold a game to change or remove it"
+
+    /// bug-120: the player pressed and held a game, so the tip has done its job: it goes at once (a fade, or plainly under
+    /// Reduce Motion). Also called on a pose change, so an unfold never carries it onto a new layout (bug-094).
+    func pressTipUsed(_ why: String = "hold") {
+        if Self.qaTipsOn { qaPressTipTrail.append("used \(why) visible=\(pressTipVisible)") }
+        guard pressTipVisible else { return }
+        if UIAccessibility.isReduceMotionEnabled { pressTipVisible = false }
+        else { withAnimation(.easeOut(duration: 0.25)) { pressTipVisible = false } }
     }
 
     /// nil: use the default.
@@ -2461,9 +2517,10 @@ final class AppModel {
         }
     }
 
-    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
+    /// banner read alike. "New PS5 update: Game Update 1.1", or "Notes added: Game Update 1.1" for a notes-arrived alert.
     static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
+        "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
     }
 
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.

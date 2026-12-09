@@ -57,17 +57,19 @@ walk(json.loads(sys.stdin.read().strip().splitlines()[-1]))' "$(basename "$1")")
   launch() { $LIM terminate-app $B --id "$ID" >/dev/null 2>&1 || true; sleep 1; $LIM simctl --id "$ID" -- launch booted $B "$@" | tail -1; }
   $LIM fold 0 --orientation portrait --id "$ID" | tail -1; sleep 3
   launch -qaRoute ask-notifications; sleep 5; shot push-00-ask
-  $LIM tap-element --ax-label Allow --id "$ID" | tail -1 || echo "push: no Allow button"; sleep 2
+  allowed=1; $LIM tap-element --ax-label Allow --id "$ID" | tail -1 || { allowed=0; echo "push: no Allow button"; }; sleep 2
   [ -n "${PUSH_GAME:-}" ] && { launch -qaRoute "add-via-search/$PUSH_GAME/library"; sleep 12; shot push-01-library; }
   n=0
   for p in $PUSH; do
     n=$((n+1)); name=$(basename "$p" .apns)
-    title=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["aps"]["alert"]["title"])' "$QA/$p")
     launch; sleep 5; push "$p"; sleep 1; shot "push-$n-$name-1-foreground"
     $LIM terminate-app $B --id "$ID" >/dev/null 2>&1 || true; sleep 3
-    push "$p"; sleep 1; shot "push-$n-$name-2-banner"
-    # By the banner's text only: a blind tap at the top lands on the home screen and opens another app (run 47739355856).
-    $LIM tap-element --ax-label-contains "${title%%:*}" --id "$ID" | tail -1 || echo "push $name: no banner element"
+    push "$p"; sleep 1
+    # tap-element never finds the banner (Jun, beta 2), but it shows on the closed display about 1.5 s after the push with its
+    # centre near (200, 62) pt, so tap there at once, then shoot. Only after Allow: without it no banner comes and that point is
+    # a home-screen icon (run 47739355856 opened another app).
+    if [ "$allowed" = 1 ]; then $LIM tap 200 62 --id "$ID" | tail -1; else echo "push $name: alerts not allowed, no banner to tap"; fi
+    shot "push-$n-$name-2-after-tap"
     sleep 8; shot "push-$n-$name-3-opened"
     if $LIM pull-file Documents/qa-last-response.txt "$OUT/push-$n-$name-response.txt" --bundle-id $B --container-type data --id "$ID" >/dev/null 2>&1
     then echo "push $name: the tap delivered $(cat "$OUT/push-$n-$name-response.txt")"; else echo "push $name: no qa-last-response.txt"; fi
