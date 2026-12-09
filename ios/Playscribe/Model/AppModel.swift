@@ -394,6 +394,12 @@ final class AppModel {
     /// bug-094: the quick-actions tip is offered once per launch. A pose change (an unfold) rebuilds the Library and re-runs its
     /// task, which showed the tip again over the content the player was reading. Not persisted.
     @ObservationIgnored var pressTipOffered = false
+    /// bug-120: the tip shows as a line under the Library tiles while this is on (set where the toast used to show).
+    var pressTipVisible = false
+    /// QA (INTERNAL, `-qaTips YES`): what asked for the tip and what ended it, read from the outline as #qaPressTip (bug-120 stills).
+    var qaPressTipTrail: [String] = []
+    /// bug-120: when the tip last showed, so a pose change in the launch settle does not end it.
+    @ObservationIgnored var pressTipShownAt: Date?
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -2079,12 +2085,48 @@ final class AppModel {
     static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
 
     func showPressTipIfNeeded(force: Bool = false) {
+        if Self.qaTipsOn { qaTraceTipAsk(force) }
         guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
               toast == nil || force, pill == nil, force || nav.gameID == nil,
               force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
         pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
-        show(Toast(text: "Press and hold a game to change or remove it"))
+        // bug-120: inline under the tiles, not a floating toast (it covered the PS Plus card in Book). Iris, option A.
+        pressTipVisible = true
+        pressTipShownAt = .now
+    }
+
+    /// bug-120: how long after the tip shows a pose change is still the launch settling, not a fold. A launch in Book or Tabletop
+    /// reads Open (flat) for its first seconds, about 5 s by the add sheet's measure (RootView), and only then its real pose;
+    /// the tip shows at 1.5 s, so ending it on that change hid it in every launch into Book or Tabletop (presstip run 48249698126:
+    /// visible in Closed and Open, never in Book or Tabletop).
+    static let pressTipSettle: TimeInterval = 6
+
+    /// bug-094 with the inline tip: a fold ends it, so an unfold never carries it onto the new layout. A change while the launch
+    /// pose is still settling does not.
+    func pressTipPoseChanged(_ why: String, now: Date = .now) {
+        if let at = pressTipShownAt, now.timeIntervalSince(at) < Self.pressTipSettle {
+            if Self.qaTipsOn { qaPressTipTrail.append("kept \(why), settling") }
+            return
+        }
+        pressTipUsed(why)
+    }
+
+    /// QA (INTERNAL, `-qaTips YES`): each gate input when the Library asks for the tip, for the #qaPressTip trail.
+    private func qaTraceTipAsk(_ force: Bool) {
+        qaPressTipTrail.append("ask force=\(force) shows=\(data.pressTipShows ?? 0) offered=\(pressTipOffered) toast=\(toast != nil) pill=\(pill != nil) game=\(nav.gameID != nil) audit=\(FoldAuditSwitch.enabled) vo=\(UIAccessibility.isVoiceOverRunning)")
+    }
+
+    /// bug-120: the quick-actions tip's words, shown inline under the Library tiles.
+    static let pressTipText = "Press and hold a game to change or remove it"
+
+    /// bug-120: the player pressed and held a game, so the tip has done its job: it goes at once (a fade, or plainly under
+    /// Reduce Motion). Also called on a pose change, so an unfold never carries it onto a new layout (bug-094).
+    func pressTipUsed(_ why: String = "hold") {
+        if Self.qaTipsOn { qaPressTipTrail.append("used \(why) visible=\(pressTipVisible)") }
+        guard pressTipVisible else { return }
+        if UIAccessibility.isReduceMotionEnabled { pressTipVisible = false }
+        else { withAnimation(.easeOut(duration: 0.25)) { pressTipVisible = false } }
     }
 
     /// nil: use the default.
