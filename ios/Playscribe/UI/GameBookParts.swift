@@ -861,7 +861,7 @@ struct ContentsView: View {
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {
                             Color.clear.frame(height: 0)
-                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { anchorY = $0 }
+                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(PinnedSectionHeader.contentSpace)).minY } action: { anchorY = $0 }
                         }
                     Section {
                         ContentsBody(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
@@ -869,7 +869,8 @@ struct ContentsView: View {
                         if duo.pose == .book {
                             // Pinned, the list fades out under it as in one column (Quinn, #521: "Patch 1.7" was sliced).
                             PinnedSectionHeader(gameID: gameID, ink: PlayscribeRole.bg, inset: 0, style: .contents, vertical: 6,
-                                                anchorY: anchorY, gap: 14, pinned: $tocPinned)
+                                                anchorY: anchorY, gap: 14, pinned: $tocPinned,
+                                                space: .named(PinnedSectionHeader.contentSpace))
                                 .padding(.leading, leading).padding(.trailing, trailing)
                                 .background(PlayscribeRole.bg)
                         }
@@ -877,6 +878,8 @@ struct ContentsView: View {
                 }
                 .padding(.top, duo.pose == .book ? 0 : 14)
                 .padding(.bottom, 14)
+                // The header and its anchor are measured here, where the anchor's place survives the list dropping it (bug-125).
+                .coordinateSpace(.named(PinnedSectionHeader.contentSpace))
             }
             // Tabletop only, as the Library shelf (#487): scrolled, the list's top edge cut a Contents row through its glyphs at
             // AX5 (Iris, 21efef8 still: "Better targeting, look-on…"). The panel is the surface role, so the edge is too.

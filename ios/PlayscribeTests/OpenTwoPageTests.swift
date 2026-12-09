@@ -40,4 +40,21 @@ struct OpenTwoPageTests {
                                          division: CGRect(x: 0, y: 455.5, width: 669, height: 40), occlusions: [])
         #expect(tabletop.pose == .tabletop && tabletop.gamePageContext() == tabletop)
     }
+
+    private func source(_ name: String) throws -> String {
+        let ui = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Playscribe/UI").appendingPathComponent(name)
+        return try String(contentsOf: ui, encoding: .utf8)
+    }
+
+    /// AX5 Book after Open upright (stills at e4ddc15): the restored list jumped past the bar's anchor, the lazy list dropped it,
+    /// and its stale place in the scroll view's space read the bar as at rest, so rows were cut under it with no fade. Both pages
+    /// now measure the bar and its anchor in the list's own content space, where the anchor's place does not move.
+    @Test(arguments: ["GameBookParts.swift", "GamePageColumn.swift"])
+    func pinnedBarMeasuresInContentSpace(file: String) throws {
+        let s = try source(file)
+        #expect(s.contains(".coordinateSpace(.named(PinnedSectionHeader.contentSpace))"))
+        #expect(s.contains("space: .named(PinnedSectionHeader.contentSpace))"))
+        #expect(s.contains("$0.frame(in: .named(PinnedSectionHeader.contentSpace)).minY } action: { anchorY = $0 }"))
+    }
 }
