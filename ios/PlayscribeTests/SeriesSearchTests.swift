@@ -61,4 +61,28 @@ struct SeriesSearchTests {
         #expect(names.first == "Resident Evil Requiem", "\(names)")
         #expect(PS5Index.shared.search("dawnwalker", limit: 5, now: Self.now).first?.name.localizedCaseInsensitiveContains("dawnwalker") == true)
     }
+
+    /// bug-122 (Jun, beta 2): "god of war" listed the unreleased God of War Laufey above Ragnarök. For any series query, among the
+    /// hits whose names start with the query (one relevance tier), no game that is not out sits before one that is.
+    @Test("A released game ranks above a not-yet-out one with a similar name, for ten series (bug-122)")
+    func releasedBeforeUnreleasedInATier() {
+        let today = "2026-12-07"
+        for query in ["god of war", "assassin", "ea sports fc", "call of duty", "resident evil", "grand theft auto", "spider", "final fantasy", "the witcher", "dragon"] {
+            let hits = PS5Index.shared.search(query, limit: 40, now: Self.now).filter { PS5Index.fold($0.name).hasPrefix(PS5Index.fold(query)) }
+            var sawNotOut = false
+            for g in hits {
+                let notOut = g.releaseDate.map { String($0.prefix(10)) > today } ?? false
+                #expect(!(sawNotOut && !notOut), "\(query): \(g.name) is out but follows one that is not: \(hits.map(\.name))")
+                sawNotOut = sawNotOut || notOut
+            }
+        }
+    }
+
+    @Test("God of War: a released game leads and the unreleased Laufey follows it (bug-122)")
+    func godOfWar() {
+        let names = PS5Index.shared.search("god of war", limit: 12, now: Self.now).map(\.name)
+        if let laufey = names.firstIndex(where: { $0.contains("Laufey") }), let rag = names.firstIndex(where: { $0.contains("Ragnar") }) {
+            #expect(rag < laufey, "\(names)")
+        }
+    }
 }
