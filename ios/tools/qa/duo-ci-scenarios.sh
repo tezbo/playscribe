@@ -355,7 +355,7 @@ presstip) # bug-120: the hold tip as a line under the Library tiles, PS Plus car
              "4-open-landscape 180 landscape-left 200,560 200,240" "5-open-portrait 180 portrait 500,850 500,450"; do
       set -- $p; name=$1; ang=$2; ori=$3; from=$4; to=$5
       inpose "$ang" "$ori" -qaRoute plus-demo -qaTips YES -UIPreferredContentSizeCategoryName $c
-      snap presstip "$n-$name-0-rest"; totip "$from" "$to" "$n-$name"; sleep 1; snap presstip "$n-$name-1-tip"
+      snap presstip "$n-$name-0-rest"; echo "trail $n-$name: $(sim-use ui --device "$UDID" 2>/dev/null | grep -o 'tip visible=[^"]*' | head -1)"; totip "$from" "$to" "$n-$name"; sleep 1; snap presstip "$n-$name-1-tip"
       sim-use swipe --from "$from" --to "$to" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap presstip "$n-$name-2-below"
     done
   done
