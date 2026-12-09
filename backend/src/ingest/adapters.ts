@@ -914,6 +914,8 @@ const titleDay = (title: string): string | null => {
 export const parseZendeskArticles = (sourceId: string, articles: ZendeskArticle[], now = Date.now()): Post[] =>
   articles
     .filter((a) => !a.draft && a.body)
+    // These sections are PS5 patch notes, but a studio's help center can carry a PC article too: one that names PC, Steam or Windows in its title and not PS5 is not PS5's.
+    .filter((a) => !/\b(PC|Steam|Windows)\b/i.test(a.title) || /\b(PS5|PlayStation ?5)\b/i.test(a.title))
     .filter((a) => { const d = titleDay(a.title); return !d || Date.parse(d) <= now })
     .map((a) => ({ sourceId, postId: String(a.id), url: a.html_url, title: a.title, publishedAt: titleDay(a.title) ?? new Date(a.created_at).toISOString(), body: a.body! }))
 

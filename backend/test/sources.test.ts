@@ -950,3 +950,14 @@ test('zendeskHelp: a studio help center section becomes posts, newest first, dra
   assert.deepEqual(parseZendeskArticles('b', [future, past]).map((p) => p.postId), ['11'])
   assert.equal(Date.parse(parseZendeskArticles('b', [past])[0]!.publishedAt) > Date.now() - 8 * 86400_000, true, 'the title day wins over created_at')
 })
+
+test('zendeskHelp: an article that names PC, Steam or Windows in its title and not PS5 is not read as a PS5 patch', async () => {
+  const { parseZendeskArticles } = await import('../src/ingest/adapters.ts')
+  const a = (id: number, title: string) => ({ id, title, html_url: `u${id}`, created_at: '2025-03-01T10:00:00Z', body: '<p>Fixed a crash.</p>' })
+  // Titles as the three sections publish them (saved fixtures above): kept.
+  const kept = parseZendeskArticles('b', [a(1, 'Patch Notes [v. 06.06]'), a(2, 'Release notes v1.006.000 - QSSR Update'), a(3, 'The Last of Us Part II Remastered PS5 Patch 2.1.1')])
+  assert.equal(kept.length, 3)
+  // Invented PC titles (the saved sections hold none): dropped; naming PS5 as well keeps it.
+  const dropped = parseZendeskArticles('b', [a(4, 'PC Patch Notes [v. 1.2]'), a(5, 'Steam Release notes v1.4.0'), a(6, 'Patch 2.1.0 for Windows'), a(7, 'Patch 2.1.0 (PS5 and PC)')])
+  assert.deepEqual(dropped.map((p) => p.postId), ['7'])
+})
