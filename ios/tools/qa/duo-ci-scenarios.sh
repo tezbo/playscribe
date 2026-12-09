@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane wording fullscreen blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane wording flatopen fullscreen blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -208,6 +208,16 @@ removemenu) # s-06-remove-row-ax5-wrap + r060-version-chip-spoken: the game's st
   sim-use swipe --from 200,500 --to 200,200 --device "$UDID" >/dev/null 2>&1; sleep 2; snap removemenu 1b-closed-portrait-AX5-scrolled-to-remove
   launch -qaRoute gamepage/dawnwalker -qaOrientation landscape -UIPreferredContentSizeCategoryName $AX5; tapRail status; snap removemenu 2-closed-landscape-AX5
   launch -qaRoute gamepage/dawnwalker -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; tapRail status; snap removemenu 3-tabletop-AX5 ;;
+flatopen) # bug-125 (Iris 9 Dec): Open held upright reads as Book on the game page. Dawnwalker with its newest update open, std and
+  # AX5: Book, then unfold to flat (180, same orientation), then back to Book, then Closed; each step's -ui.txt carries the probe
+  # (frames plus openHinge in flat) for the hinge-band frame check.
+  for sz in std AX5; do size=UICTContentSizeCategoryL; [ $sz = AX5 ] && size=$AX5
+    launch -qaRoute gamepage/dawnwalker -UIPreferredContentSizeCategoryName $size; fold 90 landscape-left; sleep 6; snap flatopen "$sz-1-book"
+    fold 180 landscape-left; sleep 6; snap flatopen "$sz-2-flat"
+    scroll_end 240,560 240,160 "flatopen $sz left"; snap flatopen "$sz-2b-flat-left-end"
+    fold 90 landscape-left; sleep 6; snap flatopen "$sz-3-book-again"
+    fold 180 landscape-left; sleep 6; snap flatopen "$sz-4-flat-again"
+  done ;;
 wording) # bug-126/127 (Iris 9 Dec): Dawnwalker in place (official number), an update page with a reported number, and the patch-notes
   # link row on God of War Ragnarok (112875, Steam is the PC port) and Helldivers 2 (250616, Steam carries PS5 notes); std and AX5,
   # Closed portrait (top, then scrolled to the end for the link row) and Book (fold 90 landscape-left, top and end).
