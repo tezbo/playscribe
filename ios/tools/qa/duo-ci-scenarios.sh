@@ -132,6 +132,7 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; sleep 9; snap addpicked "1-closed-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 9; snap addpicked "2-book-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5

@@ -128,7 +128,7 @@ struct AddGameSheet: View {
             .toolbar(duo.pose == .tabletop && !custom ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
-                    if !picked.isEmpty && !custom { addPickedButton(height: 44).frame(maxWidth: .infinity) }
+                    if !picked.isEmpty && !custom && duo.pose == .tabletop { addPickedButton(height: 44).frame(maxWidth: .infinity) }
                 }
             }
             .toolbar {
@@ -149,9 +149,10 @@ struct AddGameSheet: View {
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {
-                // While the keyboard is up the same button rides the keyboard's toolbar instead (Iris, J-6c): the system lays the list out
-                // above it, so no result can sit under it. When the keyboard goes it returns to this pinned bar.
-                if !picked.isEmpty && !custom && keyboardHeight == 0 { addPickedBar }
+                // bug-121 (Jun, beta 2): outside Tabletop the pinned bar stays while the keyboard is up. The system lifts it above the
+                // keyboard and lays the list out above it, so no result sits under the button. The keyboard toolbar's button floated over the list and
+                // sat on a row's second line. Tabletop keeps the keyboard toolbar's button (#810): its lower half has no room for a 72 pt bar.
+                if !picked.isEmpty && !custom && (keyboardHeight == 0 || duo.pose != .tabletop) { addPickedBar }
             }
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
@@ -363,11 +364,6 @@ struct AddGameSheet: View {
         // Tabletop: compact section spacing and a 4 pt top margin, so the third result clears the panel bottom (gate #597).
         .listSectionSpacing(duo.pose == .tabletop ? .compact : .default)
         .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
-        // bug-121 (Jun, beta 2): the "Add N games" button on the keyboard's toolbar floats over the list and the system does not inset
-        // for it (the sheet ignores the keyboard's safe area, so the list runs on behind the keyboard), so it sat on the second line of the
-        // last visible result. While it shows, the list's frame ends above the keyboard and the button: the keyboard's height plus 56 pt
-        // (the 44 pt button and 12 pt of air). No row is drawn under the button; the rest scroll up into view.
-        .padding(.bottom, !picked.isEmpty && !custom && keyboardHeight > 0 ? keyboardHeight + 56 : 0)
         // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
         .dismissesKeyboardOnOutsideTap()
     }
