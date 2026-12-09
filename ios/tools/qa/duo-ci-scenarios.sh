@@ -496,13 +496,20 @@ sharecard) # imp-share-card-version-line-labels (#921): the share card as writte
       case $r in long-title) route="long-title/$g"; rid="qa-long-title-$g";;
         ps5-state/*) st=${r#ps5-state/}; route="ps5-state/$g/$st"; rid="qa-ps5-state-$g-$st";; esac
       launch -qaDemo YES -qaRoute "$route"; sleep 2
-      xcrun simctl openurl "$UDID" "playscribe://share-card/$g/$rid"; sleep 5
+      echo "sharecard $route before: $(sim-use ui --device "$UDID" 2>/dev/null | grep -oE '#releaseTitle|"[^"]{0,60}"' | head -3 | tr '\n' ' ')"
+      xcrun simctl openurl "$UDID" "playscribe://share-card/$g/$rid" 2>&1 | tail -1; sleep 5
+      xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-sharecard-$g-${r//\//-}-after.png" >/dev/null 2>&1
+      echo "sharecard $route after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -oE '#[A-Za-z.]+|"[^"]{0,60}"' | head -6 | tr '\n' ' ')"
     done
   done
-  d=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null)/Documents/share-cards
+  # Control (first run wrote no card at all): a real bundled release through the launch route, as the Mac used it.
+  launch -qaDemo YES -qaRoute share-card/dawnwalker/dawnwalker@1.1; sleep 6
+  c=$(xcrun simctl get_app_container "$UDID" $B data 2>/dev/null); echo "sharecard container: $c"
+  find "$c/Documents" -maxdepth 2 2>/dev/null | head -20 | sed 's/^/sharecard file /'
+  d=$c/Documents/share-cards
   ls "$d" 2>/dev/null | sed 's/^/sharecard wrote /'
   for f in "$d"/*.png; do [ -f "$f" ] && cp "$f" "$OUT/$SHA-sharecard-$(basename "$f")"; done
-  [ "$(ls "$d" 2>/dev/null | wc -l)" -ge 6 ] || { echo "FAIL sharecard: wanted 6 cards"; FAILED="$FAILED sharecard"; } ;;
+  [ "$(ls "$d" 2>/dev/null | wc -l)" -ge 7 ] || { echo "FAIL sharecard: wanted 7 cards"; FAILED="$FAILED sharecard"; } ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
