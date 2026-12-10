@@ -96,7 +96,7 @@ final class GameToGameTests: XCTestCase {
             let t1 = Date()
             w.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
                 .press(forDuration: 0.1, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)),
-                       withVelocity: 800, thenHoldForDuration: 0.2)
+                       withVelocity: 250, thenHoldForDuration: 0.2)
             let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.buttons["addToLibrary"])
             let popped = XCTWaiter().wait(for: [gone], timeout: 5) == .completed
             let key = delay > 0 ? "late" : "early"
