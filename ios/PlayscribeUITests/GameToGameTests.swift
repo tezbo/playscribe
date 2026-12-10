@@ -86,7 +86,7 @@ final class GameToGameTests: XCTestCase {
         if ReleaseRowTests.pose(app).contains("tabletop") { app.terminate(); throw XCTSkip("one-column page only") }
         var tally: [String: (ok: Int, n: Int)] = [:]
         for i in 0..<6 {
-            let delay: Double = i % 3 == 2 ? 1.5 : 0
+            let delay: Double = 2.5  // bug-pop-start-stall: let earlier query work drain first
             app.open(URL(string: "playscribe://index-game/134597")!)
             let t0 = Date()
             guard app.buttons["addToLibrary"].waitForExistence(timeout: 10) else { print("EDGEDIAG \(i): second game did not open"); continue }
@@ -97,6 +97,10 @@ final class GameToGameTests: XCTestCase {
             w.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
                 .press(forDuration: 0.1, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)),
                        withVelocity: 250, thenHoldForDuration: 0.2)
+            // bug-pop-start-stall: no XCUITest query for 3 s after the swipe, so the app's hang log during the pop is the app's own
+            // work, not accessibility snapshots served on the main thread for the test.
+            print("EDGEDIAG quiet \(ISO8601DateFormatter.diag.string(from: Date())) \(i)")
+            Thread.sleep(forTimeInterval: 3)
             let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.buttons["addToLibrary"])
             let popped = XCTWaiter().wait(for: [gone], timeout: 5) == .completed
             let key = delay > 0 ? "late" : "early"
