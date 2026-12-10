@@ -6,7 +6,7 @@ private let swipeLog = Logger(subsystem: "co.codeconnectors.playscribe", categor
 
 /// bug-pop-start-stall DIAGNOSTIC (not for merge): a background thread pings the main queue every 20 ms and logs any wait
 /// over 100 ms, so the stall at pop start gets a number.
-nonisolated private let hangLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "swipeback")
+nonisolated let hangLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "swipeback")
 nonisolated enum MainHangWatch {
     nonisolated(unsafe) static var started = false
     static func start() {

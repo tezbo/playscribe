@@ -1,3 +1,4 @@
+import os
 import Foundation
 
 /// Each library game's full history (docs/api.md `games/<id>.json`). `latest.json` only holds the
@@ -57,7 +58,10 @@ extension FeedClient {
         request.cachePolicy = .reloadRevalidatingCacheData
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return (try JSONCoding.decoder.decode(T.self, from: data), data)
+        let d0 = DispatchTime.now().uptimeNanoseconds
+        let value = try JSONCoding.decoder.decode(T.self, from: data)
+        hangLog.notice("EDGEAPP decode \(path, privacy: .public) \(data.count) bytes main=\(Thread.isMainThread) took \((DispatchTime.now().uptimeNanoseconds - d0) / 1_000_000) ms")
+        return (value, data)
     }
 
     static func historyCacheURL(_ gameID: String) -> URL { URL.applicationSupportDirectory.appending(path: "feed-game-\(gameID).json") }
@@ -89,9 +93,14 @@ extension AppModel {
     /// Fetches the full history of these library games (all of them when nil), skipping any whose
     /// index entry hasn't changed since the last fetch.
     func refreshHistories(_ gameIDs: [String]? = nil) async {
+        hangLog.notice("EDGEAPP refresh start \(gameIDs?.joined(separator: ",") ?? "all", privacy: .public)")
         guard let (index, rawIndex) = try? await FeedClient.fetch("index.json", as: FeedClient.Index.self) else { return }
+        let w0 = DispatchTime.now().uptimeNanoseconds
         try? rawIndex.write(to: FeedClient.indexCacheURL, options: .atomic)
+        let w1 = DispatchTime.now().uptimeNanoseconds
         if feedIndexGames != index.games { feedIndexGames = index.games }
+        hangLog.notice("EDGEAPP refresh index write \((w1 - w0) / 1_000_000) ms, compare+set \((DispatchTime.now().uptimeNanoseconds - w1) / 1_000_000) ms, \(index.games.count) games")
+        defer { hangLog.notice("EDGEAPP refresh end") }
         let ids = gameIDs ?? data.collection.map(\.gameID)
         for gameID in ids {
             let igdb = game(gameID)?.igdbID
