@@ -77,6 +77,9 @@ struct HarnessStillsTests {
             case "settings":
                 rendered = try #require(await FoldHost.renderView(SettingsView(), pose: HarnessPose.named(id), type: category, model: model, heightScale: CGFloat(tall)),
                                         "settings did not render")
+                // bug-harness-settings-narrow-column: the hosted Form drew in a ~275 pt column inside the 466 pt Closed view at AX5.
+                // Print the UIKit views it laid out (class and frame in the hosting view), so the log names which one narrows it.
+                Self.logWidths(rendered.controller.view, in: rendered.controller.view, label: "\(id) \(size)")
             default: throw HarnessStillError.unknownView(which)
             }
         } else {
@@ -117,6 +120,24 @@ struct HarnessStillsTests {
         dump += rendered.named.sorted { $0.key < $1.key }.map { "\($0.key) \(Self.rect($0.value))" }
         dump += rendered.frames.sorted { ($0.minY, $0.minX) < ($1.minY, $1.minX) }.map { "frame \(Self.rect($0))" }
         try (dump.joined(separator: "\n") + "\n").write(to: URL(fileURLWithPath: dir).appending(path: "\(file)-frames.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// Views at least 100 pt wide, depth first, to 14 levels and 60 lines: where a hosted screen's width is decided.
+    private static func logWidths(_ v: UIView, in root: UIView, label: String, depth: Int = 0, count: inout Int) {
+        guard depth < 14, count < 60 else { return }
+        let f = v.convert(v.bounds, to: root)
+        if f.width >= 100 {
+            count += 1
+            let margins = v.layoutMargins
+            print("harness error: [info, widths] \(label) \(String(repeating: ".", count: depth))\(type(of: v)) \(rect(f))"
+                  + " margins \(Int(margins.left)),\(Int(margins.right)) readable \(Int(v.readableContentGuide.layoutFrame.width))")
+        }
+        for s in v.subviews { logWidths(s, in: root, label: label, depth: depth + 1, count: &count) }
+    }
+
+    private static func logWidths(_ v: UIView, in root: UIView, label: String) {
+        var count = 0
+        logWidths(v, in: root, label: label, count: &count)
     }
 
     enum HarnessStillError: Error { case unknownView(String) }
