@@ -1,5 +1,8 @@
 import SwiftUI
 import UIKit
+import os
+
+private let swipeLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "swipeback")
 
 /// Keeps the edge-swipe back gesture on a screen that hides the system back button (r053-tap-opens-tick-adds, Iris).
 /// UIKit turns the gesture off when the back button is hidden; this gives it a delegate that lets it begin whenever there
@@ -21,6 +24,18 @@ private struct SwipeBackEnabler: UIViewControllerRepresentable {
             }
             gesture.delegate = self
             gesture.isEnabled = true
+            swipeLog.notice("EDGEAPP didAppear host=\(ObjectIdentifier(self).hashValue) count=\(nav.viewControllers.count)")
+            if !observing { gesture.addTarget(self, action: #selector(popState(_:))); observing = true }
+        }
+
+        private var observing = false
+        @objc private func popState(_ g: UIGestureRecognizer) {
+            swipeLog.notice("EDGEAPP pop state=\(g.state.rawValue) x=\(g.location(in: nil).x) delegateIsMe=\(g.delegate === self) host=\(ObjectIdentifier(self).hashValue)")
+        }
+
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            swipeLog.notice("EDGEAPP shouldReceive x=\(touch.location(in: nil).x) enabled=\(g.isEnabled) count=\(self.navigationController?.viewControllers.count ?? -1) host=\(ObjectIdentifier(self).hashValue)")
+            return true
         }
 
         override func viewWillDisappear(_ animated: Bool) {
@@ -28,10 +43,13 @@ private struct SwipeBackEnabler: UIViewControllerRepresentable {
             if let gesture = configured?.interactivePopGestureRecognizer, gesture.delegate === self {
                 gesture.delegate = previousDelegate
             }
+            swipeLog.notice("EDGEAPP willDisappear host=\(ObjectIdentifier(self).hashValue) delegate now \(String(describing: self.configured?.interactivePopGestureRecognizer?.delegate.map { type(of: $0) }), privacy: .public)")
         }
 
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-            (navigationController?.viewControllers.count ?? 0) > 1
+            let ok = (navigationController?.viewControllers.count ?? 0) > 1
+            swipeLog.notice("EDGEAPP shouldBegin \(ok) count=\(self.navigationController?.viewControllers.count ?? -1) host=\(ObjectIdentifier(self).hashValue)")
+            return ok
         }
     }
 }

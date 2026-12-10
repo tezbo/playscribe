@@ -85,8 +85,8 @@ final class GameToGameTests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 30), "the game page did not load")
         if ReleaseRowTests.pose(app).contains("tabletop") { app.terminate(); throw XCTSkip("one-column page only") }
         var tally: [String: (ok: Int, n: Int)] = [:]
-        for i in 0..<16 {
-            let delay: Double = i % 2 == 0 ? 0 : 1.5
+        for i in 0..<24 {
+            let delay: Double = i % 3 == 2 ? 1.5 : 0
             app.open(URL(string: "playscribe://index-game/134597")!)
             let t0 = Date()
             guard app.buttons["addToLibrary"].waitForExistence(timeout: 10) else { print("EDGEDIAG \(i): second game did not open"); continue }
@@ -102,10 +102,14 @@ final class GameToGameTests: XCTestCase {
             let key = delay > 0 ? "late" : "early"
             tally[key, default: (0, 0)].n += 1
             if popped { tally[key]!.ok += 1 }
-            print("EDGEDIAG \(i) \(key): page seen after \(String(format: "%.2f", seen)) s, swipe started \(String(format: "%.2f", t1.timeIntervalSince(t0))) s after open, popped \(popped), back now \(back.exists ? back.label : "-")")
+            print("EDGEDIAG \(ISO8601DateFormatter.diag.string(from: t1)) \(i) \(key): page seen after \(String(format: "%.2f", seen)) s, swipe started \(String(format: "%.2f", t1.timeIntervalSince(t0))) s after open, popped \(popped), back now \(back.exists ? back.label : "-")")
             if !popped { back.tap(); _ = back.waitForExistence(timeout: 5) }
         }
         print("EDGEDIAG summary: early \(tally["early"].map { "\($0.ok)/\($0.n)" } ?? "-"), late \(tally["late"].map { "\($0.ok)/\($0.n)" } ?? "-") in \(ReleaseRowTests.pose(app))")
         app.terminate()
     }
+}
+
+extension ISO8601DateFormatter {
+    nonisolated(unsafe) static let diag: ISO8601DateFormatter = { let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]; return f }()
 }
