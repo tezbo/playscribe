@@ -26,7 +26,7 @@ final class GameToGameTests: XCTestCase {
         shot.name = "game-to-game-first-frame"
         shot.lifetime = .keepAlways
         add(shot)
-        let window = app.windows.firstMatch.frame
+        let window = app.mainWindow.frame
         let note = "\(ReleaseRowTests.pose(app)); title control exists \(shown), frame \(addButton.frame), hittable \(shown && addButton.isHittable), window \(window)"
         print("GameToGame: \(note)")
         XCTContext.runActivity(named: note) { _ in }
@@ -57,7 +57,7 @@ final class GameToGameTests: XCTestCase {
             } else {
                 // A steady drag at a set speed with a short hold at the end, not press-then-fling: on slow runners (25 Nov, #645 and
                 // #646 heads) the fling left the page where it was while the same build passed on main (run 45583465960).
-                let w = app.windows.firstMatch
+                let w = app.mainWindow
                 w.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
                     .press(forDuration: 0.1, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)),
                            withVelocity: 800, thenHoldForDuration: 0.2)

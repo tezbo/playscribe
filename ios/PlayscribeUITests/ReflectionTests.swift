@@ -51,7 +51,7 @@ final class ReflectionTests: XCTestCase {
     private func measureMirror(_ audit: XCUIElement, pose: String) {
         let g = (audit.value as? String ?? "").split(separator: " ").compactMap { Double($0) }
         guard g.count == 6, g[2] > 0, g[3] > 0, g[5] > 0 else { return XCTFail("mirror geometry missing: \(audit.value ?? "nil") [\(pose)]") }
-        let w = XCUIApplication().windows.firstMatch.frame
+        let w = XCUIApplication().mainWindow.frame
         print("MIRROR_GEOMETRY window \(Int(w.width)) \(Int(w.height)) video \(g[0]) \(g[1]) \(g[2]) \(g[3]) band \(g[4]) \(g[5])")
         sleep(15)
         print("MIRROR_GEOMETRY done")

@@ -18,7 +18,7 @@ final class SectionBarTests: XCTestCase {
         for _ in 0..<14 { list.swipeUp(velocity: .fast) }
         sleep(1)
 
-        let window = app.windows.firstMatch.frame
+        let window = app.mainWindow.frame
         XCTAssertTrue(bar.exists, "bar still in the tree at the end of the list")
         XCTAssertTrue(window.contains(bar.frame), "bar on screen at the end: \(bar.frame) in \(window)")
         XCTAssertTrue(bar.buttons.firstMatch.isHittable, "a section is tappable at the end of the list [\(ReleaseRowTests.pose(app))]")

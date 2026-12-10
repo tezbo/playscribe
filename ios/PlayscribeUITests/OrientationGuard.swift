@@ -10,13 +10,13 @@ extension XCUIApplication {
         XCUIDevice.shared.orientation = orientation
         let wantWide = orientation.isLandscape
         func matches() -> Bool {
-            let f = windows.firstMatch.frame
+            let f = mainWindow.frame
             return f.width > 0 && (f.width > f.height) == wantWide
         }
         let deadline = Date().addingTimeInterval(15)
         while !matches() && Date() < deadline { sleep(1) }
         guard matches() else {
-            XCTFail("the window did not turn \(wantWide ? "landscape" : "portrait") within 15 s (\(windows.firstMatch.frame)); this run measures nothing",
+            XCTFail("the window did not turn \(wantWide ? "landscape" : "portrait") within 15 s (\(mainWindow.frame)); this run measures nothing",
                     file: file, line: line)
             return false
         }

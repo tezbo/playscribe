@@ -1278,7 +1278,7 @@ final class Release050Tests: XCTestCase {
             let size = ax5 ? "AX5" : "std"
             let pose = ReleaseRowTests.pose(app)
             XCTAssertTrue(pose.contains("pose: tabletop"), "runs in Tabletop [\(size), \(pose)]")
-            let window = app.windows.firstMatch.frame
+            let window = app.mainWindow.frame
             let play = app.buttons["playTrailer"]
             // The basics arrive after launch on a fresh install: wait for the row before scrolling (Mac, #486 at 89fcce0).
             XCTAssertTrue(play.waitForExistence(timeout: 30), "Play trailer appears once the basics load [\(size), \(pose)]")
@@ -1310,7 +1310,7 @@ final class Release050Tests: XCTestCase {
             let pose = ReleaseRowTests.pose(app)
             XCTAssertTrue(pose.contains("pose: tabletop"), "runs in Tabletop [\(size), \(pose)]")
             XCTAssertTrue(app.buttons["gameBack"].waitForExistence(timeout: 30), "the game page is up [\(size)]")
-            let window = app.windows.firstMatch.frame
+            let window = app.mainWindow.frame
             var unlabelled: [String] = []
             for b in app.buttons.allElementsBoundByIndex where b.exists && b.frame.minX > window.width * 0.8 && b.frame.width > 1 {
                 if b.label.trimmingCharacters(in: .whitespaces).isEmpty { unlabelled.append("\(b.frame)") }
@@ -1329,7 +1329,7 @@ final class Release050Tests: XCTestCase {
                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         XCTAssertTrue(app.buttons["gameBack"].waitForExistence(timeout: 30), "the game page is up")
-        let window = app.windows.firstMatch.frame
+        let window = app.mainWindow.frame
         for prefix in ["Notifications", "Status"] {
             let opener = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
             XCTAssertTrue(opener.waitForExistence(timeout: 10), "\(prefix) is on the rail")
@@ -1352,7 +1352,7 @@ final class Release050Tests: XCTestCase {
             XCTAssertTrue(rows.element(boundBy: 0).frame.height >= 43.5, "\(prefix): rows are at least 44 pt")
             XCTAssertTrue(last.isHittable, "\(prefix): the last row is reachable")
             XCTAssertGreaterThanOrEqual(last.frame.height, 43.5, "\(prefix): rows are at least 44 pt")
-            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.1)).tap()
+            app.mainWindow.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.1)).tap()
         }
         app.terminate()
     }

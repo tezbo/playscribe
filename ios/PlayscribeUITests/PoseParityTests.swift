@@ -53,7 +53,7 @@ final class PoseParityTests: XCTestCase {
             .trimmingCharacters(in: .whitespaces) ?? "unknown"
         let tabletop = base == "tabletop"
         // Both Open orientations report pose=flat; the window's shape tells them apart so the dumps do not merge.
-        let win = app.windows.firstMatch.frame
+        let win = app.mainWindow.frame
         let poseName = base == "flat" ? (win.width > win.height ? "openLandscape" : "openPortrait") : base
         let foldBottom = tabletop ? tabletopFoldBottom(app) : 0
         sleep(3) // the page's details load asynchronously (GameInfoStore)
