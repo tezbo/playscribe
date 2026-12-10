@@ -36,7 +36,7 @@ jobs:
     # The app targets iOS 27.1 (the Duo APIs need it). macos-latest only has Xcode 26, so this uses
     # GitHub's free Xcode 27 image (public preview, label xcode-27) and pins the stable 27.1.
     runs-on: xcode-27
-    timeout-minutes: ${{ fromJSON(inputs.iterations || '1') > 1 && 120 || 30 }}
+    timeout-minutes: ${{ fromJSON(inputs.iterations || '1') > 1 && 120 || 45 }}
     steps:
       - uses: actions/checkout@v4
       - name: Generate the project (XcodeGen)
