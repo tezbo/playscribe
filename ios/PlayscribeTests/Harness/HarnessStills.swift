@@ -77,9 +77,6 @@ struct HarnessStillsTests {
             case "settings":
                 rendered = try #require(await FoldHost.renderView(SettingsView(), pose: HarnessPose.named(id), type: category, model: model, heightScale: CGFloat(tall)),
                                         "settings did not render")
-                // bug-harness-settings-narrow-column: the hosted Form drew in a ~275 pt column inside the 466 pt Closed view at AX5.
-                // Print the UIKit views it laid out (class and frame in the hosting view), so the log names which one narrows it.
-                Self.logWidths(rendered.controller.view, in: rendered.controller.view, label: "\(id) \(size)")
             default: throw HarnessStillError.unknownView(which)
             }
         } else {
@@ -105,42 +102,38 @@ struct HarnessStillsTests {
         // band without the Mac (Iris, #457 review); "live" is the pose the app itself derived from the injected regions.
         let p = rendered.pose
         let split = ProcessInfo.processInfo.environment["HARNESS_SPLIT"] == "1"
+        // bug-harness-settings-narrow-column: a hosted view's navigation bar is drawn down the trailing edge here as a pocket that
+        // leaves the page 172 pt of trailing safe area, wider than the Duo's (about 84 pt: run 48465022719 against duo-scenarios
+        // 48343474477), whatever inset the pose adds (run 48466182147). Settings at AX5 then drew a 254 pt column where the Duo
+        // shows about 350. The real pocket depends on the scene, which the harness does not have, so such a still is marked, not
+        // corrected: its width is not what the Duo shows, and signers ask for duo-scenarios stills instead.
+        let pocket = view.map { !$0.isEmpty } == true ? Self.deepestTrailingInset(rendered.controller.view) : 0
+        let widthNote = pocket > p.safeArea.right + 40
+            ? " WIDTH NOT REPRESENTATIVE: trailing inset \(Int(pocket)) pt, Duo about 84 (use duo-scenarios stills)" : ""
+        if !widthNote.isEmpty { print("harness error: [info, not asserted] \(file):\(widthNote)") }
         let line = "\(file).png \(Int(p.windowSize.width))x\(Int(p.windowSize.height)) pose \(p.id) expected \(p.expected) live \(rendered.livePose)"
             + " safe \(Int(p.safeArea.top)),\(Int(p.safeArea.left)),\(Int(p.safeArea.bottom)),\(Int(p.safeArea.right))"
             + " fold \(p.division.map(Self.rect) ?? "none") occlusions \(p.occlusions.isEmpty ? "none" : p.occlusions.map(Self.rect).joined(separator: ";"))"
             + " render \(secs(t1 - t0))s png \(secs(t2 - t1))s"
             + " split \(split ? 1 : 0) settled \(rendered.settled) after \(rendered.passes) passes route \(route ?? "-") view \(view ?? "-")"
+            + widthNote
         print("harness still: \(line)")
         Self.append(line, toIndexIn: dir)
         // A frame dump beside the PNG, like the Mac's tile dumps: every tappable frame the app reports (named ones by their
         // accessibility identifier), in container points, so hinge keep-out and the Tabletop above-fold rule (TB-1, TT-0) can be read
         // from the artifact. The container's origin sits at safe-area left,top in the PNG.
-        var dump = ["# \(file): tappable frames in container points (x,y wxh); add safe left \(Int(p.safeArea.left)) top \(Int(p.safeArea.top)) for PNG px",
+        var dump = widthNote.isEmpty ? [] : ["#\(widthNote)"]
+        dump += ["# \(file): tappable frames in container points (x,y wxh); add safe left \(Int(p.safeArea.left)) top \(Int(p.safeArea.top)) for PNG px",
                     "# fold \(p.division.map(Self.rect) ?? "none"); frames the harness does not capture (Updates rows, system sheets) are absent, see docs/fold-harness.md"]
         dump += rendered.named.sorted { $0.key < $1.key }.map { "\($0.key) \(Self.rect($0.value))" }
         dump += rendered.frames.sorted { ($0.minY, $0.minX) < ($1.minY, $1.minX) }.map { "frame \(Self.rect($0))" }
         try (dump.joined(separator: "\n") + "\n").write(to: URL(fileURLWithPath: dir).appending(path: "\(file)-frames.txt"), atomically: true, encoding: .utf8)
     }
 
-    /// Views at least 100 pt wide, depth first, to 14 levels and 60 lines: where a hosted screen's width is decided.
-    private static func logWidths(_ v: UIView, in root: UIView, label: String, depth: Int = 0, count: inout Int) {
-        guard depth < 9, count < 14 else { return }
-        let f = v.convert(v.bounds, to: root)
-        if f.width >= 100 {
-            count += 1
-            let margins = v.layoutMargins
-            print("harness error: [info, widths] \(label) \(String(repeating: ".", count: depth))\(type(of: v)) \(rect(f))"
-                  + " margins \(Int(margins.left)),\(Int(margins.right)) readable \(Int(v.readableContentGuide.layoutFrame.width))"
-                  + " safe \(Int(v.safeAreaInsets.left)),\(Int(v.safeAreaInsets.right))"
-                  + " size \(v.traitCollection.horizontalSizeClass.rawValue)\(v.traitCollection.verticalSizeClass.rawValue)"
-                  + (v.next is UIViewController ? " vc \(type(of: v.next!)) additional \(Int((v.next as! UIViewController).additionalSafeAreaInsets.right))" : ""))
-        }
-        for s in v.subviews { logWidths(s, in: root, label: label, depth: depth + 1, count: &count) }
-    }
-
-    private static func logWidths(_ v: UIView, in root: UIView, label: String) {
-        var count = 0
-        logWidths(v, in: root, label: label, count: &count)
+    /// The largest trailing safe-area inset of any view under `view`, to 12 levels: where a hosted page's content really ends.
+    static func deepestTrailingInset(_ view: UIView, depth: Int = 0) -> CGFloat {
+        guard depth < 12 else { return view.safeAreaInsets.right }
+        return view.subviews.reduce(view.safeAreaInsets.right) { max($0, deepestTrailingInset($1, depth: depth + 1)) }
     }
 
     enum HarnessStillError: Error { case unknownView(String) }

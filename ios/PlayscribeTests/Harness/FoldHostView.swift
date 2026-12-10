@@ -54,29 +54,10 @@ extension FoldHost {
             window.layoutIfNeeded()
             try? await Task.sleep(for: .milliseconds(150))
         }
-        // A navigation bar in Closed is drawn down the trailing camera strip (a vertical bar pocket, 88 pt), as the tab bar is in
-        // FoldHost.render: the bar supplies the trailing inset there. Added to the pose's 84 pt it made 172, and Settings at AX5
-        // drew in a 254 pt column where the Duo shows about 350 (bug-harness-settings-narrow-column, harness run 48465022719:
-        // safe right 84 on the navigation controller, 172 on its root page). So when a descendant's trailing safe area runs
-        // past the pose's by a bar's width, drop the pose's trailing inset and lay out again.
-        if t.right >= 80, Self.deepestTrailingInset(hc.view) >= t.right + 40 {
-            hc.additionalSafeAreaInsets.right -= t.right
-            let again = ContinuousClock.now
-            while ContinuousClock.now - again < settle {
-                window.layoutIfNeeded()
-                try? await Task.sleep(for: .milliseconds(150))
-            }
-        }
         var r = Rendered(pose: tall, livePose: tall.expected, frames: [], named: [:], window: window, controller: hc)
         r.viewSize = hc.view.bounds.size
         r.appliedInsets = hc.view.safeAreaInsets
         r.inheritedInsets = inherited
         return r
-    }
-
-    /// The largest trailing safe-area inset of any view under `view`, to 12 levels.
-    static func deepestTrailingInset(_ view: UIView, depth: Int = 0) -> CGFloat {
-        guard depth < 12 else { return view.safeAreaInsets.right }
-        return view.subviews.reduce(view.safeAreaInsets.right) { max($0, deepestTrailingInset($1, depth: depth + 1)) }
     }
 }
