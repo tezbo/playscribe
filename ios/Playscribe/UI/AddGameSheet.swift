@@ -176,11 +176,13 @@ struct AddGameSheet: View {
         .accessibilityIdentifier("addPicked")
     }
 
-    /// The pinned confirm bar: a 56 pt button in a 72 pt strip (Tabletop, Iris).
+    /// The pinned confirm bar: a 56 pt button in a 72 pt strip, slimmed to a 44 pt button in a 52 pt strip while the keyboard is
+    /// up, so it covers less of the results (Iris on #924; 44 pt is the HIG minimum target).
     private var addPickedBar: some View {
-        addPickedButton(height: 56)
+        let slim = keyboardHeight > 0
+        return addPickedButton(height: slim ? 44 : 56)
             .padding(.horizontal, 16)
-            .frame(minHeight: 72)
+            .frame(minHeight: slim ? 52 : 72)
             .background(.bar)
             .tappableFrame()
     }
