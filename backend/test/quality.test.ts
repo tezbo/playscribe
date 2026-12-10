@@ -138,3 +138,15 @@ test('bug-update-name-us-date-format: a date typed in an update name reads day m
   assert.equal(dayMonthDates('Update 1.2.25', at('2025-02-01')), 'Update 1.2.25')
   assert.equal(dayMonthDates('Patch 03/04/2026', at('2025-01-01')), 'Patch 03/04/2026')
 })
+
+test('data quality: a registry game with no cover art fails with its name; index-only games and covered games pass (bug-psplus-games-missing-covers)', async () => {
+  const { registryCoverProblems } = await import('../src/quality.ts')
+  const cover = { imageId: 'co1', url: 'https://images.igdb.com/x.jpg' }
+  const index = { games: [
+    { id: 'dawnwalker', name: 'The Blood of Dawnwalker', cover },
+    { id: 'minecraft', name: 'Minecraft', cover: null },
+    { id: 'some-index-game-123', name: 'Index Only', cover: null },
+  ] }
+  assert.deepEqual(registryCoverProblems(index), ['Registry games with no cover art: Minecraft (minecraft)'])
+  assert.deepEqual(registryCoverProblems({ games: index.games.filter((g) => g.cover) }), [])
+})
