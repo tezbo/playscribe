@@ -150,6 +150,9 @@ covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover a
   for sz in AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute hero-art/381248 -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "3-galacticracer-${sz%%:*}"
   done ;;
+navtitle) # bug-update-navtitle-midword-ax5: the update page with a very long patch name at AX5, Closed and Open portrait; the bar carries no title, so nothing is cut mid-word
+  launch -qaRoute long-title/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap navtitle 1-closed-ax5
+  launch -qaRoute long-title/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 4; snap navtitle 2-open-portrait-ax5 ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
