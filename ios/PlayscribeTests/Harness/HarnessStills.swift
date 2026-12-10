@@ -124,13 +124,16 @@ struct HarnessStillsTests {
 
     /// Views at least 100 pt wide, depth first, to 14 levels and 60 lines: where a hosted screen's width is decided.
     private static func logWidths(_ v: UIView, in root: UIView, label: String, depth: Int = 0, count: inout Int) {
-        guard depth < 14, count < 60 else { return }
+        guard depth < 9, count < 14 else { return }
         let f = v.convert(v.bounds, to: root)
         if f.width >= 100 {
             count += 1
             let margins = v.layoutMargins
             print("harness error: [info, widths] \(label) \(String(repeating: ".", count: depth))\(type(of: v)) \(rect(f))"
-                  + " margins \(Int(margins.left)),\(Int(margins.right)) readable \(Int(v.readableContentGuide.layoutFrame.width))")
+                  + " margins \(Int(margins.left)),\(Int(margins.right)) readable \(Int(v.readableContentGuide.layoutFrame.width))"
+                  + " safe \(Int(v.safeAreaInsets.left)),\(Int(v.safeAreaInsets.right))"
+                  + " size \(v.traitCollection.horizontalSizeClass.rawValue)\(v.traitCollection.verticalSizeClass.rawValue)"
+                  + (v.next is UIViewController ? " vc \(type(of: v.next!)) additional \(Int((v.next as! UIViewController).additionalSafeAreaInsets.right))" : ""))
         }
         for s in v.subviews { logWidths(s, in: root, label: label, depth: depth + 1, count: &count) }
     }
