@@ -37,8 +37,12 @@ final class NewsStore {
 
     private static func cacheURL(_ id: String) -> URL { URL.cachesDirectory.appending(path: "news-\(id).json") }
 
+    /// QA (route `news-error/<game>`): every load fails, so the "Couldn’t load news" line shows whatever the network does.
+    var qaAlwaysFail = false
+
     func load(gameID: String, igdbID: Int?) async {
         failed.remove(gameID)
+        if qaAlwaysFail { failed.insert(gameID); loaded.insert(gameID); return }
         if items[gameID] == nil, let raw = try? Data(contentsOf: Self.cacheURL(gameID)),
            let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items }
         if index == nil { index = (try? await FeedClient.fetch("index.json", as: FeedClient.Index.self))?.0 }

@@ -1866,6 +1866,12 @@ final class AppModel {
             openGame(parts[0], chapter: Chapter(rawValue: parts[1]) ?? .updates)
             nav.detailReleaseID = nil
             linksSheetOpen = false
+        // QA (INTERNAL): `news-error/<game>` opens that game's News section with every news load failing, for the error line at AX5 (R-7 whole words).
+        case "news-error" where parts.count == 1:
+            NewsStore.shared.qaAlwaysFail = true
+            openGame(parts[0], chapter: .news)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
         case "close": player = nil; addSheetOpen = false; simulatedScan = false; simulatedSay = nil; settingsOpen = false; linksSheetOpen = false; tagExplainer = nil; keepCurrentDetailsOpen = false; addSearchFocus = false
         case "fill-library" where parts.count == 1:
             // QA: a library of N games (the demo set plus popular PS5 games), for layout tests.

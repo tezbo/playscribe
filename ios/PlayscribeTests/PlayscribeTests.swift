@@ -512,6 +512,18 @@ struct UnconfirmedTests {
         #expect(SwapSidesButton.value(pageOnLeft: false) == "Reading on right")
         #expect(UIImage(named: "swap-sides.left") != nil && UIImage(named: "swap-sides.right") != nil)
     }
+
+    /// bug-book-more-menu-no-swap-sides (Quinn, #724 shoot): D-10 puts Swap sides in More whenever Contents and Page are side by side
+    /// (Book, flat Open landscape), after Share, and nowhere else.
+    @Test("D-10: More lists Swap sides after Share when side by side, and not otherwise")
+    func moreMenuSwapSides() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "more-\(UUID().uuidString).json"))
+        let ids: (Bool) -> [String] = { side in m.moreMenu("dawnwalker", sideBySide: side).flatMap(\.items).map(\.id) }
+        let book = ids(true), closed = ids(false)
+        #expect(book.contains("swap"), "Book: \(book)")
+        if let swap = book.firstIndex(of: "swap"), let share = book.firstIndex(of: "share") { #expect(share < swap, "after Share: \(book)") }
+        #expect(!closed.contains("swap"), "Closed: \(closed)")
+    }
 }
 
 @MainActor

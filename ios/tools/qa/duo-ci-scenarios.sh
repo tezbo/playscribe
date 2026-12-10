@@ -150,6 +150,21 @@ covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover a
   for sz in AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute hero-art/381248 -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "3-galacticracer-${sz%%:*}"
   done ;;
+navtitle) # bug-update-navtitle-midword-ax5: the update page with a very long patch name at AX5, Closed and Open portrait; the bar carries no title, so nothing is cut mid-word
+  launch -qaRoute long-title/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap navtitle 1-closed-ax5
+  launch -qaRoute long-title/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 4; snap navtitle 2-open-portrait-ax5 ;;
+newserr) # bug-book-news-error-midword-ax5: a game's News section with every news load failing (its "Couldn't load news" line) in Book and Open landscape at AX5 and std; no word may break across lines
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute news-error/dawnwalker -UIPreferredContentSizeCategoryName ${sz#*:}; fold 120 landscape-left; sleep 6; snap newserr "1-book-${sz%%:*}"
+    launch -qaRoute news-error/dawnwalker -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 landscape-left; sleep 6; snap newserr "2-open-landscape-${sz%%:*}"
+  done ;;
+bookmore) # bug-book-more-menu-no-swap-sides: the game page's More menu in Book and Open landscape (Swap sides belongs after Share, D-10) and in Closed (no Swap sides)
+  launch -qaRoute gamepage/dawnwalker; fold 120 landscape-left; sleep 5
+  echo "tap More: $(sim-use tap "#rail.more" --wait-timeout 5 --device "$UDID" 2>&1 | head -2)"; sleep 2; snap bookmore 1-book-more
+  launch -qaRoute gamepage/dawnwalker; fold 180 landscape-left; sleep 5
+  echo "tap More: $(sim-use tap "#rail.more" --wait-timeout 5 --device "$UDID" 2>&1 | head -2)"; sleep 2; snap bookmore 2-open-landscape-more
+  launch -qaRoute gamepage/dawnwalker; sleep 4
+  echo "tap More: $(sim-use tap "#rail.more" --wait-timeout 5 --device "$UDID" 2>&1 | head -2)"; sleep 2; snap bookmore 3-closed-more ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
