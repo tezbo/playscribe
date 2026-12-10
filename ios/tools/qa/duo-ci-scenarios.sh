@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -579,6 +579,29 @@ notesbanner) # bug-117: how the alerts read on the closed display, banner untapp
     done
   done
   xcrun simctl ui "$UDID" content_size large ;;
+inline) # bug-inline-video-voiceover-stray-iframe: the inline player, playing, in Closed portrait, Closed landscape and Book. VoiceOver
+  # gets one player element; fails the job. The trailer player only: the one update video in the fixtures (dawnwalker@1.1) is
+  # refused by YouTube (error 150, run 46049181536), and both players use the same InlineVideoSurface. Each pose starts fresh, so
+  # the trailer never reaches its end (it had at 213 s in Book).
+  tapl() { echo "tap $1: $(perl -e 'alarm shift; exec @ARGV' 60 sim-use tap --label "$1" --device "$UDID" 2>&1 | head -1)"; sleep "${2:-4}"; }
+  # Diagnostic (run 48503182975: attempt 1 found the simulator shut down, attempt 2 hung until the 60-min job limit with no log):
+  # every step logs the time and the simulator's state, and is capped at 4 min so the log and trees always upload.
+  st() { echo "[$(date -u +%H:%M:%S)] $1: sim $(xcrun simctl list devices 2>/dev/null | grep "$UDID" | grep -oE '\((Booted|Shutdown|Shutting Down|Booting)\)')"; }
+  cap() { export OUT SHA B AX5; perl -e 'alarm shift; exec @ARGV' 240 bash -c "$(declare -f); $*" || echo "[$(date -u +%H:%M:%S)] step '$*' ended with $? (240 s cap or error)"; }
+  st start
+  for p in 0:portrait:1-closed-portrait 0:landscape-left:2-closed-landscape 90:landscape-left:3-book; do
+    a=${p%%:*}; rest=${p#*:}; o=${rest%%:*}; n=${rest#*:}
+    # Launch, then fold (lessons-qa, 1 Dec: a fold set before launch lands on the outer display); the pose line in -ui.txt is checked.
+    fold 0 portrait; sleep 2; st "$n closed"
+    launch -qaRoute trailer/dQw4w9WgXcQ/dawnwalker -qaOverlay YES -qaVideoTime YES; sleep 8; st "$n launched"
+    fold "$a" "$o"; sleep 4; st "$n folded"
+    tapl Play 8; st "$n played"
+    cap snap inline trailer-$n; st "$n shot"
+  done
+  fold 0 portrait
+  # snap ran in a capped subshell, so its black-frame mark did not reach FAILED: check the stills here.
+  for f in "$OUT/$SHA"-inline-*-shot.png; do [ "$(wc -c < "$f" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f"; FAILED="$FAILED black:$(basename "$f")"; }; done
+  "$(dirname "$0")/check-inline-player.sh" "$OUT/$SHA"-inline-*-ui.txt || FAILED="$FAILED inline-player" ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
