@@ -335,7 +335,7 @@ struct TabRoot: View {
                 NavigationStack { SearchView().tabletopChrome(duo) }.auditActive(model.nav.tab == .search).underLowerPanel(duo)
             }
         }
-        // J-1: a pushed update only exists where pushing is the layout (one column: Closed, Open both ways). Folding to Book or
+        // J-1: a pushed update only exists where pushing is the layout (one column: Closed, Open portrait). Folding to Book or
         // Tabletop moves it onto the game's Page; unfolding back to one column pushes it again (AppModel). Here, once for both
         // stacks, not in the game book, which is hidden under the push.
         .onChange(of: duo.oneColumn, initial: true) { _, one in

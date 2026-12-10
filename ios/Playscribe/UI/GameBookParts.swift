@@ -810,7 +810,8 @@ struct ContentsView: View {
     /// polish-pose-change-scroll-anchor (Jun, beta 7: unfolding to Tabletop landed the list at the top of the page): the update list
     /// comes back at the row and the distance into it that the one-column page saved, the way GamePageColumn restores it.
     private func restoreList() {
-        guard model.section(gameID) == .updates, duo.pose == .tabletop,
+        // Tabletop, and Book (bug-125: folding between Book and Open held upright keeps the list where the reader left it, Iris).
+        guard model.section(gameID) == .updates, duo.pose == .tabletop || duo.pose == .book,
               let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(150))
@@ -860,7 +861,7 @@ struct ContentsView: View {
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {
                             Color.clear.frame(height: 0)
-                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { anchorY = $0 }
+                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(PinnedSectionHeader.contentSpace)).minY } action: { anchorY = $0 }
                         }
                     Section {
                         ContentsBody(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
@@ -868,7 +869,8 @@ struct ContentsView: View {
                         if duo.pose == .book {
                             // Pinned, the list fades out under it as in one column (Quinn, #521: "Patch 1.7" was sliced).
                             PinnedSectionHeader(gameID: gameID, ink: PlayscribeRole.bg, inset: 0, style: .contents, vertical: 6,
-                                                anchorY: anchorY, gap: 14, pinned: $tocPinned)
+                                                anchorY: anchorY, gap: 14, pinned: $tocPinned,
+                                                space: .named(PinnedSectionHeader.contentSpace))
                                 .padding(.leading, leading).padding(.trailing, trailing)
                                 .background(PlayscribeRole.bg)
                         }
@@ -876,6 +878,8 @@ struct ContentsView: View {
                 }
                 .padding(.top, duo.pose == .book ? 0 : 14)
                 .padding(.bottom, 14)
+                // The header and its anchor are measured here, where the anchor's place survives the list dropping it (bug-125).
+                .coordinateSpace(.named(PinnedSectionHeader.contentSpace))
             }
             // Tabletop only, as the Library shelf (#487): scrolled, the list's top edge cut a Contents row through its glyphs at
             // AX5 (Iris, 21efef8 still: "Better targeting, look-on…"). The panel is the surface role, so the edge is too.
@@ -887,7 +891,7 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
             .onChange(of: duo.pose) { restoreList() }
-            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
+            // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
