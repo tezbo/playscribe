@@ -48,10 +48,30 @@ struct DuoContext: Equatable {
         return s.width > s.height
     }
     var isFolded: Bool { division != nil }
-    /// R-7 (0.5.6, Card C): the game page is one column, with the section bar pinned and updates pushed, in Closed and on the
-    /// open inner display in both orientations (spec: "Open and Open portrait: same column, reading width capped at 600 pt").
-    /// Book and Tabletop split on the fold.
-    var oneColumn: Bool { pose == .closed || pose == .flat }
+    /// R-7: the game page is one column, with the section bar pinned and updates pushed, in Closed and in Open portrait. Book,
+    /// Open held upright (wide, bug-125) and Tabletop split on the fold.
+    var oneColumn: Bool { pose == .closed || (pose == .flat && !isLandscape) }
+    /// bug-125 (Iris, 9 Dec): Open held upright, the inner display wider than tall with no fold, reads as Book: the game on the
+    /// left page, the open update on the right. Jun (beta 2) found one 600 pt column with about 134 pt empty on each side.
+    var openTwoPage: Bool { pose == .flat && isLandscape }
+    /// The hinge band of the open, unfolded inner display. No division is reported there, so the band sits where Book's does:
+    /// 40 pt wide around the centre of the whole window (container plus the trailing rail), as RightPagePanel already places
+    /// its edge in Open (Iris, #306). Container-based, no device checks.
+    var openHinge: CGRect {
+        let centre = (size.width + safeArea.leading + safeArea.trailing) / 2
+        return CGRect(x: centre - Self.hingeBand / 2, y: 0, width: Self.hingeBand, height: size.height)
+    }
+    /// Book's division band on the Duo is 40 pt (455 to 495).
+    static let hingeBand: CGFloat = 40
+    /// The game page's context in Open held upright: Book's, split at `openHinge`, so its pages, hinge insets and fold audit
+    /// behave as Book's and folding between the two moves nothing (Iris: no reflow jump). Unchanged in every other pose.
+    func gamePageContext() -> DuoContext {
+        guard openTwoPage else { return self }
+        var c = self
+        c.pose = .book
+        c.division = openHinge
+        return c
+    }
     func withStableSize(_ s: CGSize) -> DuoContext { var c = self; c.stableSize = s; return c }
 
     /// Tabletop: how far content whose bottom edge is at `bottom` (screen coordinates) must be
@@ -294,6 +314,8 @@ struct FoldAudit: View {
             "named": named.mapValues { box(rel($0)) },
         ]
         if let d = duo.division { obj["division"] = box(d) }
+        // bug-125: Open held upright splits the game page at a stand-in band; dumped so a frame check can test it (Iris's sign).
+        if duo.openTwoPage { obj["openHinge"] = box(duo.openHinge) }
         let data = (try? JSONSerialization.data(withJSONObject: obj, options: [.sortedKeys])) ?? Data()
         return String(decoding: data, as: UTF8.self)
     }
@@ -378,6 +400,8 @@ extension EnvironmentValues {
 struct SplitArrangement<Primary: View, Secondary: View>: View {
     @Environment(\.harnessSplit) private var standIn
     @Environment(\.injectedRegions) private var injected
+    @Environment(\.openTwoPage) private var openTwoPage
+    @Environment(\.duo) private var duo
     @ViewBuilder var primary: () -> Primary
     @ViewBuilder var secondary: () -> Secondary
 
@@ -386,7 +410,19 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
     private static var railReserveTrim: CGFloat { 9 }
 
     var body: some View {
-        if standIn, let d = injected?.division {
+        if openTwoPage, let d = duo.division {
+            // bug-125: Open held upright has no division for ArrangementView to split on, so the pages meet the stand-in hinge
+            // band (DuoContext.openHinge) exactly as Book's meet the real one.
+            // The band is in the container's space; this view may start right of its edge, so it is measured from here.
+            GeometryReader { proxy in
+                let x0 = proxy.frame(in: .named(DuoContext.space)).minX
+                HStack(spacing: 0) {
+                    primary().frame(width: max(0, d.minX - x0))
+                    Color.clear.frame(width: d.width).accessibilityHidden(true)
+                    secondary().frame(width: max(0, proxy.size.width - (d.maxX - x0)))
+                }
+            }
+        } else if standIn, let d = injected?.division {
             GeometryReader { proxy in
                 if d.height > d.width { // vertical bar: primary left, secondary right (Book, Open landscape)
                     HStack(spacing: 0) {
@@ -406,6 +442,15 @@ struct SplitArrangement<Primary: View, Secondary: View>: View {
             ArrangementView { primary() } secondary: { secondary() }
                 .arrangementViewStyle(.split)
         }
+    }
+}
+
+/// bug-125: true inside the game page while Open is held upright and read as two pages (DuoContext.gamePageContext).
+private struct OpenTwoPageKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var openTwoPage: Bool {
+        get { self[OpenTwoPageKey.self] }
+        set { self[OpenTwoPageKey.self] = newValue }
     }
 }
 

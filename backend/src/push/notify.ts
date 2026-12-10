@@ -39,7 +39,7 @@ const MAX_HEADLINE = 60
  * No "See what changed." (HIG: no task instructions). Curly apostrophes in what we write; the game's name is used whole. The app's own
  * alerts and its in-app pill use the same words (NotificationService, AppModel.pillText).
  */
-export const ALERT_TITLE = { update: 'New PS5 update', notesAdded: 'Patch notes added' } as const
+export const ALERT_TITLE = { update: 'New PS5 update', notesAdded: 'Notes added' } as const
 
 /** A body past this falls back to the short form without the update's name (Ezra's 110-character cap). */
 export const MAX_ALERT_BODY = 110
@@ -58,9 +58,9 @@ const fit = (body: string, fallback: string) => (body.length <= MAX_ALERT_BODY ?
 export const ALERT_BODY = {
   /** Update out with notes already there (A-short). */
   update: (game: string) => `${curly(game)} has a new PS5 update.`,
-  /** Update out before any notes (#818's signed line, with the game named). */
+  /** Update out before any notes: the missing notes lead, so a banner cut to two lines still says it (Iris and Nadia, 8 Dec). */
   noNotes: (game: string, update = '') =>
-    fit(`${updateLabel(game, update)} is out on PS5. No patch notes found yet.`, `${curly(game)} has a new PS5 update. No patch notes found yet.`),
+    fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
   /** Notes arrived for an update that alerted without them. */
   notesAdded: (game: string, update = '') => fit(`${updateLabel(game, update)} now has patch notes.`, `Patch notes for ${curly(game)} are here.`),
 }
@@ -179,7 +179,7 @@ export const notesCollapseId = (releaseId: string) => {
 
 /**
  * s-notes-arrived-alert: a release whose push went out with no notes (notes_pending) earns one more full alert when its notes first
- * appear: title "Patch notes added", body "<Game> <display name> now has patch notes." (notesAddedCopy). Claimed once (notes_pushed_at), the same 72 h guard counted
+ * appear: title "Notes added", body "<Game> <display name> now has patch notes." (notesAddedCopy). Claimed once (notes_pushed_at), the same 72 h guard counted
  * from the release alert, same followers and quiet-hours path. A release that alerted with notes never gets it, so two alerts at most.
  */
 export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHours: number; allow?: boolean; hasApns?: boolean }): { outcome: PushOutcome; job?: PushJob } => {

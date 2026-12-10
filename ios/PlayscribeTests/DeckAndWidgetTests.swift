@@ -45,7 +45,7 @@ struct DeckAndWidgetTests {
         }
     }
 
-    /// bug-hero-deck-one-per-game, criteria 1 to 3: a game with three recent updates takes one card (its newest unread),
+    /// bug-hero-deck-one-per-game, criteria 1 to 3: a game with three recent updates takes one card (its newest update, bug-119),
     /// an unread game sorts before the read games, the deck never passes 5 cards, and no game appears twice.
     @Test func deckHasOneCardPerGameUnreadGameFirst() throws {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "one-\(UUID().uuidString).json"))
@@ -57,6 +57,17 @@ struct DeckAndWidgetTests {
         #expect(deck.first?.release?.id == "qa-add3-\(id)-3", "its newest update is the card")
         #expect(deck.filter { $0.game.id == id }.count == 1, "three updates, one card")
         #expect(deck.dropFirst().allSatisfy { !$0.unread })
+    }
+
+    /// bug-119 (Jun, beta 2): a game's hero card is its newest On PS5 update, the date its tile shows, never an older unread one.
+    @Test func deckCardIsTheGamesNewestUpdate() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "newest-\(UUID().uuidString).json"))
+        _ = try #require(m.resetToAddGameDemo())
+        for card in m.latestDeck {
+            guard let r = card.release else { continue }
+            let newest = m.ps5Releases(card.game.id).filter { $0.ps5State == .onPS5 && $0.launch != true }.map(\.ps5Date).max()
+            #expect(r.ps5Date == newest, "\(card.game.name) leads with its newest update")
+        }
     }
 
     /// Criterion 5: reading the update moves the game down the order the next time the deck is built; the deck never reorders on its own.

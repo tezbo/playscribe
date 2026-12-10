@@ -133,6 +133,14 @@ openedge) # bug-open-library-top-edge-slice: Open portrait Library and Updates, 
     launch -qaRoute two-update/updates -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 portrait; snap openedge "3-updates-${sz%%:*}-rest"
     for k in 1 2; do sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap openedge "4-updates-${sz%%:*}-scroll$k"; done
   done ;;
+addpicked) # bug-121: Type it with a game picked and a second search typed, keyboard up, so "Add 1 game" rides the keyboard over the results; Closed, Book and Open portrait, std and AX5
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; sleep 9; snap addpicked "1-closed-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 9; snap addpicked "2-book-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
+  done ;;
 covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover at std, AX1 to AX5 (the caption steps down only where it collides with the top controls)
   for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"
@@ -509,7 +517,7 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     # The pill shows for 4 s; the first run's still came after it went (47739998088), so the outline is read every 0.5 s for 6 s
     # and the still is taken the moment the pill's words are in it.
     launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
-    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Patch notes added' | head -1)
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Notes added' | head -1)
       # Shoot the outer display straight away: snap's pose lookup first took long enough for the pill to go (47751312754).
       [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-personapush-$p-1-pill-outer-shot.png" >/dev/null 2>&1
         seen="after ${n} reads: $l"; break; }; sleep 0.5; done
@@ -527,19 +535,27 @@ notesbanner) # bug-117: how the alerts read on the closed display, banner untapp
   fold 0 portrait; sleep 2
   launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
   vh() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"%s","body":"%s"},"sound":"default","interruption-level":"active"}}' "$B" "$1" "$2"; }
-  vh "New PS5 update" "Assassin\u2019s Creed Valhalla Update 1.8.0 is out on PS5. No patch notes found yet." > "$OUT/valhalla-out.apns"
-  vh "Patch notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
+  vh "New PS5 update" "No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0." > "$OUT/valhalla-out.apns"
+  vh "Notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
   for size in large accessibility-extra-extra-extra-large; do
     xcrun simctl ui "$UDID" content_size $size; sz=${size%%-*}
     for p in "$OUT/valhalla-out" "$OUT/valhalla-notes-added" "$(dirname "$0")/notes-arrived" "$(dirname "$0")/release" \
              "$(dirname "$0")/persona/apex-out" "$(dirname "$0")/persona/apex-notes-added"; do
       n=$(basename "$p")-$sz; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
       sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
-      echo "notesbanner $n push: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
-      seen=""; for k in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
-        [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot.png" >/dev/null 2>&1
-          sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
-      echo "notesbanner $n: ${seen:-no banner in 6 s}"
+      # 123377d missed 2 of 12 AX5 banners although both pushes were delivered (badge "1 new item"): the shot came after the
+      # tree read, too late for the tall AX5 banner. Now each poll shoots first and keeps that frame when the tree shows the
+      # banner, the poll runs 10 s, and a miss pushes once more before it fails.
+      seen=""; for try in 1 2; do
+        echo "notesbanner $n push $try: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
+        for k in $(seq 1 20); do xcrun simctl io "$UDID" screenshot --display=1 "$OUT/nb-frame.png" >/dev/null 2>&1
+          l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
+          [ -n "$l" ] && { mv "$OUT/nb-frame.png" "$OUT/$SHA-notesbanner-$n-outer-shot.png"
+            xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot-2.png" >/dev/null 2>&1
+            sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
+        [ -n "$seen" ] && break; sleep 8
+      done; rm -f "$OUT/nb-frame.png"
+      echo "notesbanner $n: ${seen:-no banner in two pushes of 10 s}"
       [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
         sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
         echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"

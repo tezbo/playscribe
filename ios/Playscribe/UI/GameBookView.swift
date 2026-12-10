@@ -1,8 +1,20 @@
 import SwiftUI
 
-/// The game book (D-3, D-4, R-7). One column (GamePageColumn) in Closed and Open; in Book and Tabletop, Contents and Page in
-/// one ArrangementView(.split), so the system places them on the fold.
+/// The game book (D-3, D-4, R-7). One column (GamePageColumn) in Closed and Open portrait; in Book and Tabletop, Contents and
+/// Page in one ArrangementView(.split), so the system places them on the fold. Open held upright reads as Book (bug-125): the
+/// pages below see Book's context, split at the stand-in hinge (DuoContext.gamePageContext).
 struct GameBookView: View {
+    @Environment(\.duo) private var duo
+    var gameID: String
+
+    var body: some View {
+        GameBookPages(gameID: gameID)
+            .environment(\.duo, duo.gamePageContext())
+            .environment(\.openTwoPage, duo.openTwoPage)
+    }
+}
+
+private struct GameBookPages: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @AppStorage(ReadingSide.key) private var pageOnLeft = false
@@ -13,7 +25,7 @@ struct GameBookView: View {
         let game = model.game(gameID)
         Group {
             if duo.oneColumn {
-                // R-7 (0.5.6, Card C): Closed and the open display in both orientations: one column, art and title scrolling
+                // R-7 (0.5.6, Card C; bug-125): Closed and Open portrait: one column, art and title scrolling
                 // away, the section bar pinned, an update pushed as its own page.
                 GamePageColumn(gameID: gameID)
             } else if duo.pose == .book {
@@ -83,7 +95,8 @@ struct GameBookView: View {
 
     private var closedLandscape: Bool { duo.pose == .closed && duo.isLandscape }
 
-    /// Book, the one pose with Contents and Page side by side (D-11; Open landscape is one column since 0.5.6, R-7).
+    /// Book, and Open held upright read as Book (bug-125): Contents and Page side by side (D-11). The context here is the game
+    /// page's own, so Open upright arrives as .book.
     private var sideBySide: Bool { duo.pose == .book }
 
     /// TT-2: in Tabletop the Page is the paged, display-only reader.

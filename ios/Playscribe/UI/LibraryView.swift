@@ -53,6 +53,15 @@ struct LibraryView: View {
             try? await Task.sleep(for: .seconds(1.5))
             model.showPressTipIfNeeded()
         }
+        // bug-094 kept with the inline tip (bug-120): a pose change ends it, so an unfold never brings it onto the new layout.
+        .onChange(of: duo.pose) { old, new in model.pressTipPoseChanged("pose \(old.rawValue) to \(new.rawValue)") }
+        .overlay(alignment: .topLeading) {
+            if AppModel.qaTipsOn {
+                Text("t").font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("qaPressTip")
+                    .accessibilityLabel("tip visible=\(model.pressTipVisible) pose=\(duo.pose.rawValue); " + model.qaPressTipTrail.suffix(6).reversed().joined(separator: "; "))
+            }
+        }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
         // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
@@ -298,6 +307,8 @@ struct LibraryShelf: View {
         accessibilitySize && (pose == .closed || pose == .tabletop)
     }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
+    /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
+    private func tipAboveChips(_ all: [AppModel.LibraryRow]) -> Bool { chipsAfterTiles && all.count >= 2 && layout == .tiles }
 
     /// Book with any recent update: the hero carousel takes the right page's top; the left page keeps the controls, chips and grid.
     private var heroOnRightPage: Bool {
@@ -314,9 +325,11 @@ struct LibraryShelf: View {
 
     /// Catch-up, PS Plus and notification cards, after the tiles in every pose. In Book they are one page wide and never cross the fold (G-4).
     @ViewBuilder
-    private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
+    private func topCards(_ all: [AppModel.LibraryRow], tip: Bool = true) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
+            // bug-120 (Iris, option A): the quick-actions tip sits right under the tiles, first of the cards, in every pose.
+            if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
             if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
@@ -734,6 +747,7 @@ struct LibraryShelf: View {
                 // filled the first screen and no game showed until a scroll (bug-closed-landscape-ax5-no-games, cloud run db9f478),
                 // and in Closed portrait at AX5 the deck and the pills did the same (Quinn on #635). The tiles, then the chips; no
                 // chip is dropped, and nothing else moves.
+                if tipAboveChips(all) && model.pressTipVisible { PressTipLine().transition(.opacity) }
                 if chipsAfterTiles && all.count >= 2 && layout == .tiles {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
@@ -743,12 +757,14 @@ struct LibraryShelf: View {
                 // Open and Closed portrait (Iris, v0.5.3): the PS Plus cards and search come after the tiles.
                 if portraitTilesFirst && closedWide {
                     // Closed landscape (Iris, v0.5.3): switch and search, chips, tiles, then the deck, the PS Plus card.
+                    // bug-120: the hold tip goes right under the tiles, so here it comes before the deck.
+                    if !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
                     if !model.latestDeck.isEmpty {
                         LatestUpdatesDeck(cards: model.latestDeck).frame(maxWidth: .infinity, alignment: .leading)
                     } else if !model.data.collection.isEmpty {
                         CaughtUpCard().frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    topCards(all)
+                    topCards(all, tip: false)
                 } else if portraitTilesFirst {
                     // While the field is focused or has text, News and the alerts / PS Plus cards step aside (not in the tree, so
                     // hidden from VoiceOver too, and no animation to reduce): deck, chips, tiles, then the field, so the matching
@@ -2151,5 +2167,25 @@ struct CoverSettle: ScrollTargetBehavior {
     }
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
         target.rect.origin.y = Self.rest(target.rect.minY, coverEnd: coverEnd)
+    }
+}
+
+/// bug-120 (Iris, option A): the quick-actions tip as one line of secondary text under the Library tiles. No card, no fill,
+/// nothing tappable (G-4 holds if the tiles ever sit on a Tabletop stage). Wraps on whole words and never truncates. VoiceOver
+/// reads it as plain text in reading order, with no traits or hint.
+struct PressTipLine: View {
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "hand.tap").accessibilityHidden(true)
+            Text(AppModel.pressTipText).fixedSize(horizontal: false, vertical: true)
+        }
+        .font(PlayscribeFont.subheadline)
+        .foregroundStyle(PlayscribeRole.textSecondary)
+        // 12 pt above and below: the stack around it already spaces 14 pt.
+        .padding(.vertical, -2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .combine)
+        .namedFrame("pressTip")
     }
 }

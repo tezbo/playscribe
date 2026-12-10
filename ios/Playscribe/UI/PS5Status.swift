@@ -12,7 +12,7 @@ struct PS5StatusLines: Equatable {
 
     static let reportedVersionNote = "Version number not confirmed by the publisher."
 
-    /// The note under "Reported as 01.006.000 on PS5"; nil for every other status, an official number, or no number.
+    /// The note under "Reported as 01.006.000"; nil for every other status, an official number, or no number.
     static func note(_ r: Release) -> String? {
         r.ps5State == .onPS5 && isReportedBuild(r) && r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false ? reportedVersionNote : nil
     }
@@ -34,7 +34,8 @@ struct PS5StatusLines: Equatable {
                 let n = v.trimmingCharacters(in: .whitespaces)
                 // A word joiner after each dot: a version number never breaks at its dots (Redesign rule). Stripped for VoiceOver.
                 let shown = n.replacingOccurrences(of: ".", with: ".\u{2060}")
-                return n.isEmpty ? nil : reported ? "Reported as \(shown) on PS5" : "This update is \(shown) on PS5"
+                // Reported: the chip's words, "Reported as 01.006.000", with no "on PS5": it sits right under "Out on PS5" (bug-127, Iris 9 Dec).
+                return n.isEmpty ? nil : reported ? "Reported as \(shown)" : "This update is \(shown) on PS5"
             }
         case .announced: primary = "Announced for PS5"
         case .reported: primary = r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
@@ -43,6 +44,15 @@ struct PS5StatusLines: Equatable {
         case .pending: primary = "Not on PS5 yet"
         }
         note = Self.note(r)
+    }
+
+    /// The lines as the in-place update on the game page shows them (bug-127, Iris 9 Dec): a reported number and its note are left to
+    /// the update page and the Tabletop stage, so they never sit in the middle of the notes on the game page (Jun, beta 2). An
+    /// official number stays.
+    static func inPlace(_ r: Release) -> PS5StatusLines {
+        var s = PS5StatusLines(r)
+        if isReportedBuild(r) { s.version = nil; s.note = nil }
+        return s
     }
 
     /// True when the PS5 number came from the PS5 build list (reported, not official).

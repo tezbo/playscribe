@@ -81,7 +81,8 @@ struct GameQuickActions: ViewModifier {
         let sections = model.quickMenu(game)
         let inLibrary = model.entry(game.id) != nil
         content
-            .contextMenu { ActionMenuContent(sections: sections) }
+            // bug-120: the menu showing means the player found press and hold, so the Library's inline tip goes.
+            .contextMenu { ActionMenuContent(sections: sections).onAppear { model.pressTipUsed() } }
             .accessibilityActions {
                 ForEach(sections.flatMap(\.items)) { item in
                     if !item.checked {

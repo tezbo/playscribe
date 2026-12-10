@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// R-7 (0.5.6 redesign, Card C; spec.md "Game page", s3.png, poses-g1.png): the game page in the one-column poses (Closed, and
-/// the open display in both orientations). Top to bottom: the art band and the title (with Add to library for a browsed game),
+/// Open portrait; Open held upright reads as Book since bug-125). Top to bottom: the art band and the title (with Add to library for a browsed game),
 /// which scroll away, then the section bar, pinned, then the current section. What's new is the list of updates: search first,
 /// Mark n read, every update, then About. An update opens as a pushed page (D-1, J-1); Back returns here at the same scroll.
 /// On the open display the column keeps a 600 pt reading width; the art stays full width.
@@ -19,7 +19,7 @@ struct GamePageColumn: View {
     #endif
     /// True once the bar has reached the top and is pinned.
     @State private var barPinned = false
-    /// Where the zero-height anchor above the Section sits in the scroll view; the header compares itself with it.
+    /// Where the zero-height anchor above the Section sits in the list's content space; the header compares itself with it.
     @State private var anchorY: CGFloat = 0
     var gameID: String
     /// bug-076: the title starts 20 pt under the art in Closed, scaled with text size (it was a fixed 4 pt, tight to the art).
@@ -43,7 +43,7 @@ struct GamePageColumn: View {
                 .frame(maxWidth: Self.readingWidth + 40, alignment: .leading)
                 .frame(maxWidth: .infinity)
                 Color.clear.frame(height: 0).id("sectionTop")
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { anchorY = $0 }
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(PinnedSectionHeader.contentSpace)).minY } action: { anchorY = $0 }
                 Section {
                     content(section)
                         .padding(.top, 16)
@@ -51,9 +51,12 @@ struct GamePageColumn: View {
                         .frame(maxWidth: Self.readingWidth + 40, alignment: .leading)
                         .frame(maxWidth: .infinity)
                 } header: {
-                    PinnedSectionHeader(gameID: gameID, ink: PlayscribeRole.bg, maxWidth: Self.readingWidth, anchorY: anchorY, pinned: $barPinned)
+                    PinnedSectionHeader(gameID: gameID, ink: PlayscribeRole.bg, maxWidth: Self.readingWidth, anchorY: anchorY, pinned: $barPinned,
+                                        space: .named(PinnedSectionHeader.contentSpace))
                 }
             }
+            // The bar and its anchor are measured here, where the anchor's place survives the list dropping it (bug-125).
+            .coordinateSpace(.named(PinnedSectionHeader.contentSpace))
             EdgeFadeClearance()
         }
         .environment(\.readingMarks, marks)
