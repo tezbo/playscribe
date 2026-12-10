@@ -27,6 +27,7 @@ the same ones the fold audit and debug overlay use.
 | Frames of every tappable control, fold crossings, above-the-fold, named containers (deck) | Hardware: camera occlusion shape, true screen scale, status bar and Dynamic Island content |
 | UIKit navigation bar and toolbar item dropping (a real `UINavigationBar` at the pose's width) | Sheets/presentations that size to the screen (they size to the window here) |
 | Size classes and Dynamic Type through trait overrides | Anything that needs a real scene: Duo-only APIs that read the display |
+| | Where a hosted view's navigation bar sits: it is drawn as a trailing pocket that leaves the page 172 pt of trailing inset (Closed) where the Duo leaves about 84, so `VIEW=settings` stills at AX sizes are narrower than the device. Those stills carry "WIDTH NOT REPRESENTATIVE" in `index.txt` and their frame dump; use duo-scenarios stills for them |
 
 **Accuracy is a measured claim, not an assumption.** `PoseCatalog.swift` marks each pose `provisional` (read off the Mac
 stills: sizes exactly, folds to about 1 pt, safe area assumed zero) until `tools/qa/compare_harness.py` proves it equal
