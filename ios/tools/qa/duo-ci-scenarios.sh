@@ -126,6 +126,13 @@ trailer) # row 3: reflection element + 3 taps in the upper half, portrait Tablet
   fold 90 portrait; snap trailer 1-tabletop-before
   for y in 60 200 330; do sim-use tap -x 335 -y $y --device "$UDID" >/dev/null 2>&1; sleep 1; done
   snap trailer 2-tabletop-after-3-upper-taps ;;
+openedge) # bug-open-library-top-edge-slice: Open portrait Library and Updates, std and AX5, at rest and mid-scroll (top and bottom edges)
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 portrait; snap openedge "1-library-${sz%%:*}-rest"
+    for k in 1 2 3; do sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap openedge "2-library-${sz%%:*}-scroll$k"; done
+    launch -qaRoute two-update/updates -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 portrait; snap openedge "3-updates-${sz%%:*}-rest"
+    for k in 1 2; do sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap openedge "4-updates-${sz%%:*}-scroll$k"; done
+  done ;;
 addpicked) # bug-121: Type it with a game picked and a second search typed, keyboard up, so "Add 1 game" rides the keyboard over the results; Closed, Book and Open portrait, std and AX5
   for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
     n=${sz%%:*}; c=${sz#*:}
