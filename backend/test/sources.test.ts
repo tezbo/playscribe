@@ -127,6 +127,9 @@ test('a PS5-only official post promising a patch ("will be live soon") does not 
 test('a livestream promo that says "update" is not a patch post; a version number keeps it one', () => {
   assert.equal(isStreamPromo("Let's play the latest update for Marvel's Wolverine! Join us on Twitch to see how far Insomniacs can go in the Endless Gauntlet, live now: insom.games/live"), true)
   assert.equal(isStreamPromo('Patch 1.4.2 is out now for Marvel\u2019s Wolverine. We are streaming it on Twitch at 6pm.'), false)
+  assert.equal(isStreamPromo('The latest update is live now!'), false)
+  assert.equal(isStreamPromo('Update 7 is live now'), false)
+  assert.equal(isStreamPromo('Fixes texture streaming hitches on PS5 in the latest update.'), false)
   assert.equal(isStreamPromo('We just deployed a new update for Marvel\u2019s Wolverine. It fixes things.'), false)
 })
 
