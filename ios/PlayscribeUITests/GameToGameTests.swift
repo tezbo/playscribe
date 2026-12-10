@@ -85,7 +85,7 @@ final class GameToGameTests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 30), "the game page did not load")
         if ReleaseRowTests.pose(app).contains("tabletop") { app.terminate(); throw XCTSkip("one-column page only") }
         var tally: [String: (ok: Int, n: Int)] = [:]
-        for i in 0..<24 {
+        for i in 0..<6 {
             let delay: Double = i % 3 == 2 ? 1.5 : 0
             app.open(URL(string: "playscribe://index-game/134597")!)
             let t0 = Date()

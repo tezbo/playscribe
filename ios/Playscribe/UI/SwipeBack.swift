@@ -4,6 +4,28 @@ import os
 
 private let swipeLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "swipeback")
 
+/// bug-pop-start-stall DIAGNOSTIC (not for merge): a background thread pings the main queue every 20 ms and logs any wait
+/// over 100 ms, so the stall at pop start gets a number.
+nonisolated private let hangLog = Logger(subsystem: "co.codeconnectors.playscribe", category: "swipeback")
+nonisolated enum MainHangWatch {
+    nonisolated(unsafe) static var started = false
+    static func start() {
+        guard !started else { return }
+        started = true
+        Thread.detachNewThread {
+            while true {
+                let sem = DispatchSemaphore(value: 0)
+                let t0 = DispatchTime.now().uptimeNanoseconds
+                DispatchQueue.main.async { sem.signal() }
+                sem.wait()
+                let ms = Int((DispatchTime.now().uptimeNanoseconds - t0) / 1_000_000)
+                if ms > 100 { hangLog.notice("EDGEAPP hang \(ms) ms") }
+                Thread.sleep(forTimeInterval: 0.02)
+            }
+        }
+    }
+}
+
 /// Keeps the edge-swipe back gesture on a screen that hides the system back button (r053-tap-opens-tick-adds, Iris).
 /// UIKit turns the gesture off when the back button is hidden; this gives it a delegate that lets it begin whenever there
 /// is a screen to go back to, and puts the previous delegate back when the screen goes away.
@@ -17,6 +39,7 @@ private struct SwipeBackEnabler: UIViewControllerRepresentable {
 
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
+            MainHangWatch.start()
             guard let nav = navigationController, let gesture = nav.interactivePopGestureRecognizer else { return }
             if configured !== nav {
                 previousDelegate = gesture.delegate
