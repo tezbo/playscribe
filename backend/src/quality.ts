@@ -48,6 +48,16 @@ export const plusCoverProblems = (root: string, indexPath = fileURLToPath(new UR
   return missing.length ? [`PS Plus games with no cover art: ${missing.join('; ')}`] : []
 }
 
+/**
+ * bug-psplus-games-missing-covers (registry half): every registry game in the exported index has cover art, so no game we cover
+ * ships as a plate. Fails with the names. Run only when IGDB is configured: covers come from IGDB and are kept once found
+ * (store.ts COALESCE), so a run without keys (tests, local) can't tell a missing cover from one it never looked up.
+ */
+export const registryCoverProblems = (index: { games: { id: string; name?: string; cover?: unknown }[] }, reg: Registry = defaultRegistry): string[] => {
+  const missing = index.games.filter((g) => reg.games[g.id] && !g.cover).map((g) => `${g.name ?? g.id} (${g.id})`)
+  return missing.length ? [`Registry games with no cover art: ${missing.join('; ')}`] : []
+}
+
 /** Reads v1/games/*.json under a feed root. */
 export const feedProblems = (root: string): string[] => {
   const dir = join(root, 'v1', 'games')
