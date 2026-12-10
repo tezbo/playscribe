@@ -73,4 +73,39 @@ final class GameToGameTests: XCTestCase {
         XCTAssertFalse(back.waitForExistence(timeout: 3), "Back from the first game should leave for the Library")
         app.terminate()
     }
+
+    /// bug-edge-swipe-test-flake DIAGNOSTIC (not for merge): the edge swipe right after the second game's page appears, against the
+    /// same swipe 1.5 s later. If only the early swipes fail, the pop gesture is not ready when the page first shows (the swipe-back
+    /// delegate is set in viewDidAppear, after the push animation), not a slow drag. Prints one line per try; asserts nothing.
+    func testEdgeSwipeTimingDiagnostic() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaRoute", "gamepage/dawnwalker"]
+        app.launch()
+        let back = app.descendants(matching: .any)["gameBack"]
+        XCTAssertTrue(back.waitForExistence(timeout: 30), "the game page did not load")
+        if ReleaseRowTests.pose(app).contains("tabletop") { app.terminate(); throw XCTSkip("one-column page only") }
+        var tally: [String: (ok: Int, n: Int)] = [:]
+        for i in 0..<16 {
+            let delay: Double = i % 2 == 0 ? 0 : 1.5
+            app.open(URL(string: "playscribe://index-game/134597")!)
+            let t0 = Date()
+            guard app.buttons["addToLibrary"].waitForExistence(timeout: 10) else { print("EDGEDIAG \(i): second game did not open"); continue }
+            let seen = Date().timeIntervalSince(t0)
+            if delay > 0 { Thread.sleep(forTimeInterval: delay) }
+            let w = app.mainWindow
+            let t1 = Date()
+            w.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
+                .press(forDuration: 0.1, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)),
+                       withVelocity: 800, thenHoldForDuration: 0.2)
+            let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.buttons["addToLibrary"])
+            let popped = XCTWaiter().wait(for: [gone], timeout: 5) == .completed
+            let key = delay > 0 ? "late" : "early"
+            tally[key, default: (0, 0)].n += 1
+            if popped { tally[key]!.ok += 1 }
+            print("EDGEDIAG \(i) \(key): page seen after \(String(format: "%.2f", seen)) s, swipe started \(String(format: "%.2f", t1.timeIntervalSince(t0))) s after open, popped \(popped), back now \(back.exists ? back.label : "-")")
+            if !popped { back.tap(); _ = back.waitForExistence(timeout: 5) }
+        }
+        print("EDGEDIAG summary: early \(tally["early"].map { "\($0.ok)/\($0.n)" } ?? "-"), late \(tally["late"].map { "\($0.ok)/\($0.n)" } ?? "-") in \(ReleaseRowTests.pose(app))")
+        app.terminate()
+    }
 }
