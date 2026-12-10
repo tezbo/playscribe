@@ -58,11 +58,11 @@ final class RailSetTests: XCTestCase {
             // (38 pt items beside a tab column at x 396.5 in a 466 pt window) as if it were the landscape rail, while a hand check at
             // 328d564 found the rail right once the window had turned (44 pt buttons at x 544, tab column at 608, window 678 wide).
             XCUIDevice.shared.orientation = .landscapeLeft
-            func turned() -> Bool { let f = app.windows.firstMatch.frame; return f.width > f.height }
+            func turned() -> Bool { let f = app.mainWindow.frame; return f.width > f.height }
             let deadline = Date().addingTimeInterval(15)
             while !turned() && Date() < deadline { sleep(1) }
             guard turned() else {
-                XCTFail("the window did not turn to landscape within 15 s (\(app.windows.firstMatch.frame)); this run measures nothing")
+                XCTFail("the window did not turn to landscape within 15 s (\(app.mainWindow.frame)); this run measures nothing")
                 XCUIDevice.shared.orientation = .portrait
                 app.terminate()
                 return
@@ -71,7 +71,7 @@ final class RailSetTests: XCTestCase {
         }
         defer { if landscape { XCUIDevice.shared.orientation = .portrait } }
         let tag = "\(pose ?? "closed")\(landscape ? " landscape" : "") \(ax5 ? "AX5" : "std") \(tracked ? "tracked" : "untracked")"
-        let window = app.windows.firstMatch.frame
+        let window = app.mainWindow.frame
         let ids = tracked ? ["gameBack", "rail.notify", "rail.status", "rail.more"] : ["gameBack", "rail.notify", "rail.more"]
         var frames: [CGRect] = []
         for id in ids {
@@ -166,7 +166,7 @@ final class RailSetTests: XCTestCase {
     /// display. CI folds open with sim-use first: expect ~951 x 669 (Book, landscape) or 669 x 951 (Tabletop, portrait).
     private func onInnerDisplay(_ app: XCUIApplication, pose: String?, tag: String) -> Bool {
         guard let pose else { return true }
-        let w = app.windows.firstMatch.frame
+        let w = app.mainWindow.frame
         print("innerWindow \(pose) \(tag): \(w)")
         guard min(w.width, w.height) >= 600 else {
             XCTFail("\(pose): the synthetic fold needs the inner display; this window is \(w), the outer display, so this run measures nothing")

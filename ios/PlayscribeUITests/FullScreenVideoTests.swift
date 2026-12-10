@@ -28,7 +28,7 @@ final class FullScreenVideoTests: XCTestCase {
         sleep(1)
         let probe = any["qaFullScreen"], bands = any["qaBands"]
         print("qaFullScreen entered: \(probe.value ?? "-")")
-        print("videoExitFullScreen frame: \(exit.frame) window: \(app.windows.firstMatch.frame)")
+        print("videoExitFullScreen frame: \(exit.frame) window: \(app.mainWindow.frame)")
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "fullscreen-entered"
         shot.lifetime = .keepAlways
@@ -37,7 +37,7 @@ final class FullScreenVideoTests: XCTestCase {
         // While playing the controls fade after 3 s; a tap in the top band is ours and shows them again.
         sleep(5)
         print("qaBands after 5 s: \(bands.value ?? "-") time \(any["qaVideoTime"].value ?? "-")")
-        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0)).withOffset(CGVector(dx: 0, dy: 30)).tap()
+        app.mainWindow.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0)).withOffset(CGVector(dx: 0, dy: 30)).tap()
         sleep(1)
         let after = (bands.value as? String) ?? ""
         print("qaBands after band tap: \(after)")
@@ -82,7 +82,7 @@ final class FullScreenVideoTests: XCTestCase {
         let exitPoint = CGVector(dx: safe[1] + 12 + 22, dy: exitY)
         XCTAssertGreaterThanOrEqual(exitPoint.dx - 22, 92, "Exit would sit in the camera housing")
         sleep(4)
-        let point = app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(exitPoint)
+        let point = app.mainWindow.coordinate(withNormalizedOffset: .zero).withOffset(exitPoint)
         point.tap()
         point.tap()
         XCTAssertTrue(enter.waitForExistence(timeout: 10), "Exit full screen did not leave full screen")
@@ -105,7 +105,7 @@ final class FullScreenVideoTests: XCTestCase {
         // it is set again once the app is up, and the start is checked before anything is tapped.
         XCUIDevice.shared.orientation = startLandscape ? .landscapeLeft : .portrait
         sleep(2)
-        let start = app.windows.firstMatch.frame
+        let start = app.mainWindow.frame
         XCTAssertEqual(start.width > start.height, startLandscape, "the app did not start in the asked orientation: \(start)")
         let any = app.descendants(matching: .any)
         let play = any["videoPlay"]
@@ -166,7 +166,7 @@ final class FullScreenVideoTests: XCTestCase {
         }
         XCTAssertTrue(enter.waitForExistence(timeout: 5), "Exit full screen did not leave full screen after a picture tap")
         sleep(2)   // the device never turned, so the window's shape is the app's own turn back
-        let after = app.windows.firstMatch.frame
+        let after = app.mainWindow.frame
         print("window after Exit: \(after)")
         XCTAssertEqual(after.width > after.height, startLandscape, "Exit did not return to the starting orientation: \(after)")
         app.terminate()

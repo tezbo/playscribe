@@ -28,7 +28,7 @@ final class PageBottomFadeTests: XCTestCase {
                 sleep(1)
             }
             let shot = app.screenshot()
-            let window = app.windows.firstMatch.frame
+            let window = app.mainWindow.frame
             let f = page.frame
             var x0 = f.minX + 20, x1 = f.minX + 20 + min(160, f.width * 0.4)
             // Leave out anything drawn over the page's foot on purpose: tab bar items, the pill.

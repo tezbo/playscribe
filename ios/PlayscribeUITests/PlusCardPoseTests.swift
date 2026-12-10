@@ -23,11 +23,11 @@ final class PlusCardPoseTests: XCTestCase {
         if !inner && landscape {
             XCUIDevice.shared.orientation = .landscapeLeft
             let deadline = Date().addingTimeInterval(15)
-            while app.windows.firstMatch.frame.width <= app.windows.firstMatch.frame.height && Date() < deadline { sleep(1) }
+            while app.mainWindow.frame.width <= app.mainWindow.frame.height && Date() < deadline { sleep(1) }
             sleep(2)
         }
         defer { if !inner && landscape { XCUIDevice.shared.orientation = .portrait } }
-        let window = app.windows.firstMatch.frame
+        let window = app.mainWindow.frame
         print("plusWindow \(tag): \(window)")
         guard (min(window.width, window.height) >= 600) == inner, (window.width > window.height) == landscape else {
             XCTFail("\(tag): needs the \(inner ? "inner" : "outer") display in \(landscape ? "landscape" : "portrait"); the window is \(window), so this run measures nothing")
@@ -39,7 +39,7 @@ final class PlusCardPoseTests: XCTestCase {
         func button(_ t: String) -> XCUIElement { card.buttons[t] }
         // Whole, not just hittable: Open landscape AX5 stopped with the covers half under the window edge (ui run 45572488568).
         func reached() -> Bool {
-            let w = app.windows.firstMatch.frame
+            let w = app.mainWindow.frame
             return Self.titles.allSatisfy { button($0).exists && button($0).isHittable && w.contains(button($0).frame) }
         }
         // Swipe the lowest scroll view (Tabletop's lower half; the one page elsewhere) until both titles are tappable.
