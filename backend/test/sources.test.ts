@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { readFileSync } from 'node:fs'
 import { extractNotes } from '../src/ingest/notes.ts'
-import { fetchPosts, looksLikePatch, bodyAnnouncesPatch, kineticIndex, kineticArticle, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
+import { fetchPosts, looksLikePatch, bodyAnnouncesPatch, kineticIndex, kineticArticle, ubisoftArticleMarkdown, ubisoftNewsItems, bandaiUpdateLinks, codPatchLinks, parseBandaiArticle, parseCodPatchNotes, parseStatuspage, blueskyTitle, isStreamPromo, parseMojangNotes, parseRiotNews, riotArticleHtml, nmsReleaseLog, nmsArticle, poeForumLinks, parsePoeThread, zonedTime ,pubgPosts,pubgArticleHtml } from '../src/ingest/adapters.ts'
 import { pcNumberIsTitled, runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5SizeOf } from '../src/ingest/classify.ts'
 import { isTestBuildPost } from '../src/ingest/claims.ts'
@@ -122,6 +122,12 @@ test('a PS5-only official post promising a patch ("will be live soon") does not 
   const ids = releasesOf(db, 'yotei')
   assert.ok(ids.length > 0, 'the post is a release, so the check below ran')
   for (const id of ids) assert.notEqual(ps5Of(db, id)!.verification, 'official', id)
+})
+
+test('a livestream promo that says "update" is not a patch post; a version number keeps it one', () => {
+  assert.equal(isStreamPromo("Let's play the latest update for Marvel's Wolverine! Join us on Twitch to see how far Insomniacs can go in the Endless Gauntlet, live now: insom.games/live"), true)
+  assert.equal(isStreamPromo('Patch 1.4.2 is out now for Marvel\u2019s Wolverine. We are streaming it on Twitch at 6pm.'), false)
+  assert.equal(isStreamPromo('We just deployed a new update for Marvel\u2019s Wolverine. It fixes things.'), false)
 })
 
 test('blueskyTitle names the patch the studio names, else the first sentence', () => {

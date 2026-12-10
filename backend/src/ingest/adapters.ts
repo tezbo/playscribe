@@ -241,6 +241,9 @@ export const blueskyTitle = (text: string) => {
   return first.length > 120 ? `${first.slice(0, 117)}...` : first
 }
 
+/** A livestream promo ("Let's play the latest update ... live now on Twitch") is not a patch post, even though it says "update". A version number keeps it a patch. */
+export const isStreamPromo = (text: string) => /\b(twitch|live ?stream|streaming|live now|going live)\b|insom\.games\/live|twitch\.tv/i.test(text) && !/\b\d+\.\d+(?:\.\d+)*\b/.test(text)
+
 /**
  * A studio's own Bluesky account, read through Bluesky's public API (no sign-in, no scraping): the posts the account itself wrote,
  * newest first. Reposts and replies are skipped. A backfill pages back until `until`.
@@ -265,6 +268,7 @@ const bluesky = async (fetchFn: FetchFn, s: SourceDef, until?: string): Promise<
         title: blueskyTitle(text),
         publishedAt: new Date(f.post.record.createdAt).toISOString(),
         body: text,
+        ...(isStreamPromo(text) ? { news: true } : {}),
       })
     }
     cursor = d.cursor
