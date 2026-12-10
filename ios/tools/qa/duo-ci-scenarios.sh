@@ -584,6 +584,8 @@ inline) # bug-inline-video-voiceover-stray-iframe: the inline player, playing, i
     cap snap inline trailer-$n; st "$n shot"
   done
   fold 0 portrait
+  # snap ran in a capped subshell, so its black-frame mark did not reach FAILED: check the stills here.
+  for f in "$OUT/$SHA"-inline-*-shot.png; do [ "$(wc -c < "$f" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f"; FAILED="$FAILED black:$(basename "$f")"; }; done
   "$(dirname "$0")/check-inline-player.sh" "$OUT/$SHA"-inline-*-ui.txt || FAILED="$FAILED inline-player" ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
