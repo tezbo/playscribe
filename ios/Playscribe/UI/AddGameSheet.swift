@@ -42,6 +42,13 @@ struct AddGameSheet: View {
     /// Keyboard height while it is up (Iris, 0.5.0 Tabletop sheets: if the lower half minus the
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
+    /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
+    /// results lead. They return the moment the keyboard goes away; nothing is dropped from the sheet.
+    private var typingCompact: Bool {
+        duo.pose == .closed && typeSize.isAccessibilitySize && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
+    }
     @FocusState private var searchFocused: Bool
     private var draftKey: String {
         "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")"
@@ -105,7 +112,7 @@ struct AddGameSheet: View {
                     }
                 }
             }
-            .navigationTitle(titleHidden || duo.pose == .tabletop ? "" : sheetTitle)
+            .navigationTitle(titleHidden || typingCompact || duo.pose == .tabletop ? "" : sheetTitle)
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
@@ -308,7 +315,7 @@ struct AddGameSheet: View {
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                     } else {
-                        statusPicker
+                        if !typingCompact { statusPicker }
                         // The whole row takes focus, not just the UITextField's own frame: a tap in the row padding did nothing once the
                         // field lost its tap gesture (86f771c Mac log: taps at x=20 and x=36 outside the field frame never focused it).
                         // The tap gesture is on a clear view BEHIND the field, not on the field: a tap on the field itself goes to the
@@ -344,12 +351,16 @@ struct AddGameSheet: View {
                     }
                 }
                 let rows = results
-                Section(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5") {
+                Section {
                     if rows.isEmpty {
                         Text("No PS5 game matches ‘\(debounced)’").foregroundStyle(PlayscribeRole.textSecondary)
                         Button("Add ‘\(debounced)’ yourself") { customName = debounced; custom = true }.hitTarget()
                     }
                     ForEach(rows) { g in AddRow(game: g, status: status, selected: picked[g.id] != nil) { tap(g) } }
+                } header: {
+                    if !typingCompact {
+                        Text(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5")
+                    }
                 }
                 Section {
                     Button { customName = query; custom = true } label: {
