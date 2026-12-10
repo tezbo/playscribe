@@ -5,7 +5,6 @@ import XCTest
 /// inner display active (iOS UI on main at 4bbca33, run 48460541368: "the synthetic fold needs the inner display; this window is
 /// 678x466"). The app's own window is the largest one: the inner display while open, the only one while closed.
 extension XCUIApplication {
-    @MainActor
     var mainWindow: XCUIElement {
         let all = windows.allElementsBoundByIndex
         guard all.count > 1 else { return windows.firstMatch }
