@@ -5,14 +5,14 @@ Times are estimates (durations) from the 80-minute Mac gate and a typical hosted
 
 ## Where the time goes today
 
-GitHub CI is already about 4 min. The slow part is the Mac gate.
+GitHub CI is already about 4 min. The old slow part, the Mac gate, is retired: nothing runs on or depends on Terry's Mac. Poses run in the cloud (CI and Limrun).
 
 | Stage | Where | Now |
 |---|---|---|
 | Build and unit tests | GitHub, `ios.yml` on main (measured: run #224, 4 min) | ~4 min |
-| Five-pose gate (`gate.sh`, 5 to 6 poses serial, ~17 min each with stills) | Terry's Mac, one Device Hub window | ~80 min |
+| Five-pose gate (`gate.sh`, 5 to 6 poses serial, ~17 min each with stills) | Retired (was Terry's Mac). Poses now run headless in CI and on Limrun | n/a |
 
-The gate is slow because a pose is set by pressing Device Hub through Accessibility, which is one GUI, so poses cannot overlap
+The retired Mac gate was slow because a pose is set by pressing Device Hub through Accessibility, which is one GUI, so poses cannot overlap
 on the Mac. Hosted runners are headless, so they cannot press it either.
 
 ## Plan
@@ -31,7 +31,7 @@ on the Mac. Hosted runners are headless, so they cannot press it either.
 ## Not worth doing
 - Caching DerivedData: the project has no SPM packages, and a fresh checkout changes every file's mtime, so Xcode rebuilds the
   Swift modules anyway. Revisit if packages are added.
-- Parallel simulator clones on the Mac for poses: Terry's notes say the Duo sim already overloads the Mac (load 800+).
+- Parallel simulator clones on a Mac for poses: retired with the Mac gate.
 
 ## Runner queue (measured 7 Nov)
 
