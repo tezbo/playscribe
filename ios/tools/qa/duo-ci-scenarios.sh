@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tourgate-std tourgate-ax5 tourgate-std-closed tourgate-ax5-closed bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -686,7 +686,7 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
   launch -qaRoute browser; fold 180 landscape-left; sleep 25; snap browser-unfold 3-open-sheet
   fold 0 portrait; sleep 6; snap browser-unfold 4-folded-back-to-closed
   fold 0 portrait ;;
-tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
+tourgate-std|tourgate-ax5|tourgate-std-closed|tourgate-ax5-closed) # 0.6.0 gate (-closed: only the last two calls, Closed portrait replay and Skip, about 8 min; launch() folds to 0 portrait first): Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
     sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
@@ -732,15 +732,18 @@ tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses
     sleep 3
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-welcome"
     else sim-use tap --label "Skip tour" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-tour"; fi; }
-  if [ "$s" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  if [ "${s%-closed}" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
   # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
-  gate2 "$z-book" 90 landscape-left
-  gate2 "$z-open-landscape" 180 landscape-left
-  gate2 "$z-tabletop" 120 portrait
-  gate2 "$z-open-portrait" 180 portrait
-  TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  # tourgate-*-closed skips to the last two calls (the full sweep can hit the 60-minute job cap before Closed portrait, runs 48878697500, 48878693606).
+  if [ "${s%-closed}" = "$s" ]; then
+    gate2 "$z-book" 90 landscape-left
+    gate2 "$z-open-landscape" 180 landscape-left
+    gate2 "$z-tabletop" 120 portrait
+    gate2 "$z-open-portrait" 180 portrait
+    TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  fi
   gate2 "$z-closed-portrait"
-  skipgate "$z-tabletop" 120 portrait
+  [ "${s%-closed}" = "$s" ] && skipgate "$z-tabletop" 120 portrait
   skipgate "$z-closed-portrait" ;;
 welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/welcome) in six poses, then Skip. Fold poses first, with a settle before each fold.
   if [ "$s" = welcomegate-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
