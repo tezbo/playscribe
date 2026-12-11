@@ -22,15 +22,13 @@ final class GameOpensOnNewestUITests: XCTestCase {
         // The Library tile by its id, scrolled into view. A label match ("The Blood of Dawnwalker…") also finds the front cover's
         // card for the game, and once another game's newer update leads the cover (CONTROL Resonant 1.5, 10 Dec) Dawnwalker's card
         // is the pager's second page, off screen at x 466 in Closed, so tapping it failed "Activation point invalid" (iOS UI on
-        // main at 07b6d7f4, run 48780759122).
+        // main at 07b6d7f4, run 48780759122). The tiles sit below the cover's 506 pt and are not built until scrolled to, so wait
+        // for the Library itself (the cover or any tile), then scroll to the tile (run 48815266783: no tile in 15 s unscrolled).
         let tile = app.mainWindow.buttons["tile-dawnwalker"]
-        if !app.descendants(matching: .any)["sectionBar"].waitForExistence(timeout: 8),
-           app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch.waitForExistence(timeout: 15) {
+        let library = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'frontCover' OR identifier BEGINSWITH 'tile-'")).firstMatch
+        if !app.descendants(matching: .any)["sectionBar"].waitForExistence(timeout: 8), library.waitForExistence(timeout: 15) {
             XCTAssertTrue(app.scrollUntilHittable(tile), "the Dawnwalker tile never came into view")
-            print("RELAUNCHDIAG tile \(tile.frame) window \(app.mainWindow.frame) label \(tile.label)")
             tile.tap()
-            sleep(4)
-            print("RELAUNCHDIAG after tap:\n\(app.mainWindow.debugDescription)")
         }
         let bar2 = app.descendants(matching: .any)["sectionBar"]
         XCTAssertTrue(bar2.waitForExistence(timeout: 20), "the game page did not open")
