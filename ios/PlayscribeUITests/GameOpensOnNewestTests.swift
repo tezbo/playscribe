@@ -27,7 +27,10 @@ final class GameOpensOnNewestUITests: XCTestCase {
         if !app.descendants(matching: .any)["sectionBar"].waitForExistence(timeout: 8),
            app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tile-'")).firstMatch.waitForExistence(timeout: 15) {
             XCTAssertTrue(app.scrollUntilHittable(tile), "the Dawnwalker tile never came into view")
+            print("RELAUNCHDIAG tile \(tile.frame) window \(app.mainWindow.frame) label \(tile.label)")
             tile.tap()
+            sleep(4)
+            print("RELAUNCHDIAG after tap:\n\(app.mainWindow.debugDescription)")
         }
         let bar2 = app.descendants(matching: .any)["sectionBar"]
         XCTAssertTrue(bar2.waitForExistence(timeout: 20), "the game page did not open")
