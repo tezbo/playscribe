@@ -114,7 +114,15 @@ banner() {
   done
   # Give the screen time to settle and sim-use time to see the app before the still.
   for n in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | head -2 | grep -q 'App: Playscribe' && break; sleep 1; done; sleep 3; }
-for s in $SCEN; do echo "##### $s"; case $s in
+# The window size from a `sim-use ui` outline, as "W H": its "App: … WxH" line, never line 1. sim-use can print an "[i] Screen
+# orientation could not be confirmed" note first (flat 180 landscape-left), and that note in $((H - 40)) was an arithmetic error
+# that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
+appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
+  if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
+# Every scenario sets LOOP_OK=1 only after its case returns. A shell error inside a scenario abandons the rest of the loop; without
+# this the line after the loop saw no FAILED and exited 0, so a shoot that stopped early read as a pass.
+LOOP_OK=1
+for s in $SCEN; do echo "##### $s"; LOOP_OK=0; case $s in
 continuity) # row 8: open game scrolled mid-update, fold 0, 90, 180, 120, 0
   launch -qaRoute gamepage/dawnwalker -qaOverlay YES
   sim-use swipe --from 233,520 --to 233,220 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
@@ -195,7 +203,7 @@ ax5landscape) # row 1 repeat: alternate swipe origin, then try to reach "Turn on
 alertscard) # row 1: Closed landscape AX5, scroll by element until "Turn on alerts" and "Not now" are whole on screen, then shoot
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap alertscard 1-before
-  H=$(sim-use ui --device "$UDID" 2>/dev/null | head -1 | sed -E 's/.* ([0-9]+)x([0-9]+) .*/\2/')
+  read -r _ H <<<"$(appsize "$(sim-use ui --device "$UDID" 2>/dev/null)" 400 678)"
   for i in $(seq 1 25); do
     ui=$(sim-use ui --device "$UDID" 2>/dev/null)
     verdict=$(echo "$ui" | python3 -c '
@@ -693,7 +701,7 @@ tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
-      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      read -r W H <<<"$(appsize "$ui")"
       if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
       hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
       sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
@@ -716,7 +724,7 @@ tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
-      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      read -r W H <<<"$(appsize "$ui")"
       if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
       hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
       sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
@@ -913,5 +921,6 @@ video) # row 9: hinge sweep recording with frame timing
     | python3 -c 'import sys;t=[float(x) for x in sys.stdin if x.strip()];g=[(b-a)*1000 for a,b in zip(t,t[1:])];print("frames",len(t),"(frames are emitted only when the screen changes: gaps are NOT hitches; row 9 needs the app frame log) max gap ms",round(max(g),1) if g else 0,"gaps>100ms",sum(x>100 for x in g))' | tee "$OUT/$SHA-video-frame-gaps.txt"; fi ;;
   *) # qa-shoot-wrong-ref-fails-closed: a scenario this ref does not have used to match nothing and the run still passed, with no output.
     echo "FAIL unknown scenario '$s' on this ref: nothing was shot (dispatch from, or with the scripts of, the branch that has it)"; FAILED="$FAILED unknown:$s" ;;
-esac; done
+esac; LOOP_OK=1; done
+[ "$LOOP_OK" = 1 ] || { echo "FAILED: scenario '$s' stopped on a shell error (see the line above); later steps and scenarios never ran, so the stills are incomplete"; exit 1; }
 [ -z "${FAILED:-}" ] || { echo "FAILED:$FAILED"; exit 1; }
