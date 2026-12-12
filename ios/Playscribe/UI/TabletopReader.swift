@@ -125,9 +125,14 @@ enum ReaderBody {
     }
     /// The headline: at most `titleLimit` characters, cut at a word boundary with an ellipsis, so it never ends mid-word.
     static let titleLimit = 56
-    static func title(_ t: String) -> String {
-        guard t.count > titleLimit else { return t }
-        let head = String(t.prefix(titleLimit))
+    /// The overview's headline sits in the plate's own two lines at standard sizes (one at accessibility sizes, cut on a whole word
+    /// by WholeWordText), about 70 characters a line in the stage's width. Cutting it at the patch name's 56 left a line
+    /// half empty ("Introduced Brittle Ice, a fragile ice block that cracks…" with room beside it, Jun beta 3 still 17), so
+    /// its character ceiling is the two lines and the line cap does the rest.
+    static let headlineLimit = 130
+    static func title(_ t: String, limit: Int = titleLimit) -> String {
+        guard t.count > limit else { return t }
+        let head = String(t.prefix(limit))
         let cut = head.lastIndex(of: " ").map { String(head[..<$0]) } ?? head
         return cut.trimmingCharacters(in: .punctuationCharacters.union(.whitespaces)) + "…"
     }
@@ -255,7 +260,7 @@ struct TabletopReaderStage: View {
             }
             // The overview's headline, secondary: smaller than the patch name, never larger (Iris, 0.5.6).
             if let sub = section.subtitle {
-                WholeWordText(text: ReaderBody.title(sub), font: PlayscribeFont.headline, lines: subtitleLines, color: PlayscribeColor.textPrimary.opacity(0.92))
+                WholeWordText(text: ReaderBody.title(sub, limit: ReaderBody.headlineLimit), font: PlayscribeFont.headline, lines: subtitleLines, color: PlayscribeColor.textPrimary.opacity(0.92))
                     .accessibilityLabel(sub)
                     .accessibilityIdentifier("readerHeadline")
             }
