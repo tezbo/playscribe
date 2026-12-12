@@ -551,6 +551,18 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
+ttlib) # bug-135: the Tabletop Library's lower half at std and AX5, with the alerts offer pinned (add-game-offer) and without
+  # (library/playing): at rest, then one swipe up inside the lower half to the chips and Sort/Genre. Closed with the offer for comparison.
+  for size in std ax5; do
+    if [ $size = ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; else ex=""; fi
+    for c in "add-game-offer/dawnwalker offer" "library/playing no-offer"; do
+      read -r route name <<<"$c"
+      launch -qaRoute "$route" $ex; fold 120 portrait; sleep 5; snap ttlib "$size-$name-0-rest"
+      echo "ttlib $size $name: $(grep -E '#alertsOffer|#tile-' "$OUT/$SHA-ttlib-$size-$name-0-rest-inner-ui.txt" 2>/dev/null | grep -oE '#[A-Za-z0-9-]+ +\([0-9.,]+ [0-9.x]+\)' | tr '\n' ' ')"
+      sim-use swipe --from "300,900" --to "300,700" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ttlib "$size-$name-1-scrolled"
+    done
+    launch -qaRoute add-game-offer/dawnwalker $ex; sleep 5; snap ttlib "$size-closed-offer"
+  done ;;
 notesbanner) # bug-117: how the alerts read on the closed display, banner untapped, at standard and AX5 (Ezra asked for Valhalla and
   # Dawnwalker, the two long names). The stock payloads plus two Valhalla ones written here with the feed's words (notify.ts
   # alertCopy / notesAddedCopy; nothing is tapped, so no ids are needed). App closed; the outline is read every 0.5 s for 6 s and
