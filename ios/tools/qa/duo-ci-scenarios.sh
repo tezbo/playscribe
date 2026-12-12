@@ -149,6 +149,22 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+addrowtap) # bug-add-bar (Quinn): at Book AX5 one result row is taller than the space above the "Add 1 game" bar. A tap on its visible part must toggle that row ("Add 1 game" becomes "Add 2 games"), and the whole name must be readable once the keyboard is down. Run 1: keyboard fresh. Run 2: keyboard already up from run 1 (as in addpicked).
+  for run in fresh warm; do
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9
+    ui=$(sim-use ui --device "$UDID" 2>/dev/null); echo "addrowtap $run pose: $(echo "$ui" | grep -o 'pose: [a-z]*' | head -1) $(echo "$ui" | head -1 | cut -c1-80)"
+    echo "addrowtap $run before: $(echo "$ui" | grep -E 'addPicked|addRow|addSearchField' | cut -c1-150 | tr '\n' '|')"
+    pt=$(echo "$ui" | python3 -c 'import re,sys
+t=sys.stdin.read()
+r=re.search(r"#addRow\s+\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",t); b=re.search(r"#addPicked\s+\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",t)
+if r and b:
+  x=float(r[1])+float(r[3])/2; y0=float(r[2]); yb=float(b[2])
+  print("%d,%d"%(x,(y0+min(yb,y0+200))/2) if y0<yb-20 else "none")
+else: print("none")' 2>/dev/null); echo "addrowtap $run tap point: $pt"
+    snap addrowtap "1-$run-before"
+    [ "$pt" != none ] && [ -n "$pt" ] && sim-use tap -x ${pt%,*} -y ${pt#*,} --device "$UDID" >/dev/null 2>&1; sleep 2; snap addrowtap "2-$run-after-tap"
+    echo "addrowtap $run after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addPicked|addRow' | cut -c1-150 | tr '\n' '|')"
+  done ;;
 covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover at std, AX1 to AX5 (the caption steps down only where it collides with the top controls)
   for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"

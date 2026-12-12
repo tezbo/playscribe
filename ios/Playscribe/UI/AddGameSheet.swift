@@ -46,10 +46,11 @@ struct AddGameSheet: View {
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
     /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
     /// results lead. They return the moment the keyboard goes away; nothing is dropped from the sheet.
+    /// Book too (bug-add-bar-covers-result-closed-ax5-book, Quinn on #947): its trailing panel is about as short above the keyboard.
     /// bug-131 (Jun, beta 3): the same at standard size once a game is picked. The "Add N games" bar then rides the keyboard and the
     /// header still left only the top of the first result above it, so a tap in that row's middle landed on the bar. Same rule, any size.
     private var typingCompact: Bool {
-        duo.pose == .closed && (typeSize.isAccessibilitySize || !picked.isEmpty) && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
+        (duo.pose == .closed || duo.pose == .book) && (typeSize.isAccessibilitySize || !picked.isEmpty) && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
     }
     @FocusState private var searchFocused: Bool
     private var draftKey: String {
