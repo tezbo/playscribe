@@ -57,6 +57,15 @@ struct StatusBarToneTests {
         }
     }
 
+    @Test("Art on the leading page does not hold the clock on the trailing page light (bug-137, still 21)")
+    func leadingPageArtIsNotUnderTheClock() {
+        let leftPageHero = CGRect(x: 0, y: -4, width: 330, height: 300)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [leftPageHero], coverUp: false))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [leftPageHero], coverUp: false, clockMinX: 669 - 110))
+        let fullWidth = CGRect(x: 0, y: -4, width: 669, height: 300)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [fullWidth], coverUp: false, clockMinX: 669 - 110))
+    }
+
     @Test("A full-height sheet's pale surface is under the clock, so the art behind it does not hold it light (bug-137)")
     func aSheetOverArtGivesDarkGlyphs() {
         let cover = CGRect(x: 0, y: -15, width: 495, height: 536)

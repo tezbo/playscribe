@@ -106,6 +106,11 @@ final class StatusBarTone {
         recompute()
     }
 
+    /// Where the clock and Wi-Fi start: they sit in the status bar's trailing 110 pt (the Duo's pocket on the cover display, the
+    /// trailing corner on the inner display). Art that ends before this x is not under them.
+    nonisolated static let clockZone: CGFloat = 110
+    var clockMinX: CGFloat { width > 0 ? width - Self.clockZone : -.infinity }
+
     /// The window's width, for telling wide art from a tile.
     var width: CGFloat { scene?.coordinateSpace.bounds.width ?? 0 }
 
@@ -117,10 +122,13 @@ final class StatusBarTone {
     nonisolated static let tourSliver: CGFloat = 24
 
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
-                                    tour: Bool = false, sheetUp: Bool = false) -> Bool {
+                                    tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity) -> Bool {
         if coverUp || !pageLight { return true }
         if sheetUp { return false }
         guard bar > 0 else { return false }
+        // bug-137 (still 21): the clock sits at the trailing edge, over the trailing page. Art on the leading page (Open, Book) is
+        // not under it, so it cannot hold the glyphs light over the cream page beside it.
+        let art = art.filter { $0.maxX > clockMinX }
         let needed = (current ? bar : bar + hysteresis) + (tour ? tourSliver : 0)
         return art.contains { $0.minY < bar && $0.maxY > needed }
     }
@@ -129,10 +137,10 @@ final class StatusBarTone {
     private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
 
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0)
+        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX)
         // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
         if Self.logDecisions {
-        let frames = art.values.map { "\(Int($0.minY))..\(Int($0.maxY)) w\(Int($0.width))" }.sorted().joined(separator: ", ")
+        let frames = art.values.map { "x\(Int($0.minX))..\(Int($0.maxX)) y\(Int($0.minY))..\(Int($0.maxY))" }.sorted().joined(separator: ", ")
         Logger(subsystem: "co.codeconnectors.playscribe", category: "tone").info("tone: light=\(next, privacy: .public) was=\(self.light, privacy: .public) bar=\(Int(self.barBottom), privacy: .public) pageLight=\(self.pageLight, privacy: .public) cover=\(self.coverUp, privacy: .public) sheets=\(self.sheets, privacy: .public) tour=\(self.tourUp, privacy: .public) art=[\(frames, privacy: .public)]")
         }
         guard next != light else { return }
