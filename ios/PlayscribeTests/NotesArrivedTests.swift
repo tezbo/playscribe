@@ -105,6 +105,32 @@ struct NotesArrivedTests {
         #expect(m.addDraft == nil, "an ordinary close and open starts clean")
     }
 
+    @Test("bug-136 (Iris): over Add the pill waits while the keyboard is up, then shows when it goes down or Add closes")
+    @MainActor
+    func pillWaitsForAddKeyboard() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.addSheetOpen = true
+        m.addKeyboardUp = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill == nil, "held while the keyboard is up")
+        m.addKeyboardUp = false
+        #expect(m.pill?.releaseID == r.id, "shown once the keyboard goes down")
+
+        m.pill = nil
+        m.addKeyboardUp = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id, notesArrived: true)
+        #expect(m.pill == nil)
+        m.addSheetOpen = false
+        #expect(m.pill?.releaseID == r.id, "shown on the page when Add closes with the keyboard up")
+        #expect(m.pillIsNotesArrived)
+
+        m.pill = nil
+        m.settingsOpen = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill?.releaseID == r.id, "Settings has no keyboard hold")
+    }
+
     @Test("The sample push and the doc carry the same kind (api.md)")
     func sampleMatchesTheDoc() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
