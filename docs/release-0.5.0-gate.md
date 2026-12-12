@@ -1,4 +1,4 @@
-# 0.5.0 release candidate: Mac gate checklist
+# 0.5.0 release candidate: Mac gate checklist (historic: the Mac gate is retired; poses now run in CI and Limrun, see docs/ci.md)
 
 Run on the exact SHA being signed off, in all five poses (Closed portrait, Closed landscape, Open/Flat, Book, Tabletop).
 UI tests: `xcodebuild -scheme PlayscribeUI -destination 'platform=iOS Simulator,name=iPhone Duo' test`. For each row,
