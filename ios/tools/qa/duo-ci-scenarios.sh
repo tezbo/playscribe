@@ -551,6 +551,25 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
+pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (line, no pill), (b) the pill over Settings and over Add with
+  # the keyboard up. Tabletop and Closed, std and AX5. The outline is read every 0.5 s for 6 s; the still is taken when the words show.
+  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  waitfor() { local n l; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); [ -n "$l" ] && { echo "after $n reads: $l"; return 0; }; sleep 0.5; done; echo "not seen in 6 s"; }
+  for size in std ax5; do
+    if [ $size = ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; else ex=""; fi
+    for p in "120 portrait tabletop" "0 portrait closed"; do
+      read -r ang ori pname <<<"$p"
+      launch -qaRoute release/dawnwalker/dawnwalker@1.1 $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-a0-before"
+      xcrun simctl push "$UDID" $B "$(dirname "$0")/notes-arrived.apns" >/dev/null
+      echo "pillsheets $size $pname a: $(waitfor 'Patch notes added just now|newOnPS5Pill')"; sleep 1; snap pillsheets "$size-$pname-a1-after"
+      for c in "settings settings" "add/picked add-keyboard"; do
+        read -r route name <<<"$c"
+        launch -qaRoute "$route" $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-b-$name-0-before"
+        xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null
+        echo "pillsheets $size $pname $name: $(waitfor 'newOnPS5Pill')"; snap pillsheets "$size-$pname-b-$name-1-pill"
+      done
+    done
+  done ;;
 notesbanner) # bug-117: how the alerts read on the closed display, banner untapped, at standard and AX5 (Ezra asked for Valhalla and
   # Dawnwalker, the two long names). The stock payloads plus two Valhalla ones written here with the feed's words (notify.ts
   # alertCopy / notesAddedCopy; nothing is tapped, so no ids are needed). App closed; the outline is read every 0.5 s for 6 s and
