@@ -1546,7 +1546,14 @@ struct TileCaption: View {
             if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else {
-                if let status = parts.status { Text(status).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: false, vertical: true) }
+                // A status word that does not fit its column whole is left out ("Watc…" cut mid-word at AX5): the circle on the art and
+                // VoiceOver still say it (Iris, bug-134).
+                if let status = parts.status {
+                    ViewThatFits(in: .horizontal) {
+                        Text(status).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+                        EmptyView()
+                    }
+                }
                 if parts.newUpdate && !parts.newUpdateInline { Self.word(parts.newUpdateText, action: true) }
                 dateLine(parts)
             }
