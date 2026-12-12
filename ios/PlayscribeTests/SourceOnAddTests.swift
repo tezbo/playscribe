@@ -117,4 +117,23 @@ struct HistoryLoadOnAddTests {
         #expect(m.sourceSearchShown("minecraft"))
         #expect(m.isSearchingSource("minecraft"))
     }
+
+    @Test("A search ends at its deadline even when the polling loop never returns (bug-133)")
+    @MainActor func theDeadlineEndsAHungSearch() async throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "hist-\(UUID().uuidString).json"))
+        m.sourceSearches["gt7"] = SourceSearch(startedAt: .now, phase: .searching)
+        m.armSourceDeadline("gt7", after: .milliseconds(50))
+        try await Task.sleep(for: .milliseconds(400))
+        if case .nothingFound = m.sourceSearches["gt7"]?.phase {} else { Issue.record("still \(String(describing: m.sourceSearches["gt7"]?.phase))") }
+    }
+
+    @Test("A Retry's new search is not cut short by the old search's deadline (bug-133)")
+    @MainActor func anOldDeadlineLeavesARetryAlone() async throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "hist-\(UUID().uuidString).json"))
+        m.sourceSearches["gt7"] = SourceSearch(startedAt: .now.addingTimeInterval(-60), phase: .searching)
+        m.armSourceDeadline("gt7", after: .milliseconds(100))
+        m.sourceSearches["gt7"] = SourceSearch(startedAt: .now, phase: .searching)
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(m.isSearchingSource("gt7"))
+    }
 }

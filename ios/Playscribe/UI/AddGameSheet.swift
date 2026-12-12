@@ -615,7 +615,7 @@ struct OnboardingStage: View {
             LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .center, endPoint: .bottom)
             // The stage is dark art in both modes, so the headline keeps the light ink: the role turned it dark on dark in light mode
             // (Mac at c4b07144, first run).
-            let headline = welcomeDone ? "Follow a game to get its PS5 patch notes in one place." : "Add your games to see every update"
+            let headline = welcomeDone ? "Follow a game to get its PS5 patch notes in one place." : "Add your games to see their PS5 updates"
             Group {
                 // AX: at most four lines, and any ellipsis lands at a word boundary, never mid-word ("Follow a game to g...", Quinn, 6a31718).
                 if typeSize.isAccessibilitySize {
@@ -656,7 +656,7 @@ struct OnboardingActions: View {
     /// 0.5.0 guided welcome (first run only): the four ways to add, then Skip for now.
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Tell Playscribe what you play and it keeps every update in one place.")
+            Text("Tell Playscribe what you play and it keeps their PS5 updates in one place.")
                 .font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textSecondary)
             ForEach(AddMethod.available) { m in
                 Button {
