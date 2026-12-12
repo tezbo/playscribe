@@ -565,8 +565,12 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
       for c in "settings settings" "add/picked add-keyboard"; do
         read -r route name <<<"$c"
         launch -qaRoute "$route" $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-b-$name-0-before"
+        # The pill stays 4 s and one outline read takes seconds on CI, so the first run's stills (taken after the read) missed it:
+        # shoot the display at once, three times 0.6 s apart, then read the outline.
         xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null
-        echo "pillsheets $size $pname $name: $(waitfor 'newOnPS5Pill')"; snap pillsheets "$size-$pname-b-$name-1-pill"
+        d=$(did); [ "$d" = 3 ] && dn=inner || dn=outer
+        for t in 1 2 3; do sleep 0.6; xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-pillsheets-$size-$pname-b-$name-1-pill-t$t-$dn-shot.png" >/dev/null 2>&1; done
+        echo "pillsheets $size $pname $name: $(waitfor 'newOnPS5Pill')"
       done
     done
   done ;;
