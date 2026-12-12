@@ -50,7 +50,7 @@ enum TourStep: Int, CaseIterable, Codable {
 
 enum TourCopy {
     static let welcomeTitle = "Welcome to Playscribe"
-    static let welcomeLine = "Every PS5 patch for the games you play, in one place."
+    static let welcomeLine = "PS5 updates and patch notes for the games you play. When a game’s notes can’t be found, its page says so."
     static let take = "Take the tour"
     static let skip = "Skip"
     static let skipTour = "Skip tour"

@@ -274,7 +274,7 @@ final class ReleaseFeatureTests: XCTestCase {
     /// Welcome: four rows, Skip for now lands on the empty Library, never a blank page.
     func testFirstRunWelcomeAndSkip() throws {
         launch("first-run")
-        XCTAssertTrue(app.staticTexts["Add your games to see every update"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Add your games to see their PS5 updates"].waitForExistence(timeout: 10))
         for row in ["Type it", "Say it", "From a photo", "Scan with camera"] {
             XCTAssertTrue(button(row).exists, row)
         }

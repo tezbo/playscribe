@@ -1713,7 +1713,7 @@ final class FinalFixTests: XCTestCase {
         let app = launch("first-run")
         guard ReleaseRowTests.pose(app).contains("pose: tabletop") else { app.terminate(); throw XCTSkip("not Tabletop") }
         // The guided welcome's headline first (gate #592), then the empty Library's after Skip for now.
-        let welcome = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Add your games to see every update'")).firstMatch
+        let welcome = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Add your games to see their PS5 updates'")).firstMatch
         XCTAssertTrue(welcome.waitForExistence(timeout: 5), "the guided welcome's headline")
         XCTAssertLessThanOrEqual(welcome.frame.maxY, app.frame.midY - 24, "welcome headline \(welcome.frame) is across the division")
         let skip = app.buttons["Skip for now"].firstMatch
