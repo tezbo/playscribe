@@ -149,6 +149,19 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5. Pass bar (written first): AX5 with a letter chosen shows at least one WHOLE result row (addRow frame inside the panel, above the Add bar when one is picked); scrolling back up shows the menu, Search and the strip whole; keyboard-up shows the first row's top. Frames of addRow, addPicked, back, close are printed per step.
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    for r in add add/picked; do
+      t=$(echo "$r" | tr / -)
+      launch -qaRoute "$r" -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 8; snap tabax "$n-$t-1-top"
+      sim-use tap "#letter-C" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tabax "$n-$t-2-letter-C"
+      echo "tabax $n $t frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|addPicked|#back|#close|letter-C' | cut -c1-120 | head -6 | tr '\n' '|')"
+      sim-use swipe --from 300,620 --to 300,860 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tabax "$n-$t-3-scrolled-up"
+    done
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap tabax "$n-keyboard-up"
+    echo "tabax $n keyboard-up frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|addPicked|#back|#close' | cut -c1-120 | head -6 | tr '\n' '|')"
+  done ;;
 addrowtap) # bug-add-bar (Quinn): at Book AX5 one result row is taller than the space above the "Add 1 game" bar. A tap on its visible part must toggle that row ("Add 1 game" becomes "Add 2 games"), and the whole name must be readable once the keyboard is down. Run 1: keyboard fresh. Run 2: keyboard already up from run 1 (as in addpicked).
   for run in fresh warm; do
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9
