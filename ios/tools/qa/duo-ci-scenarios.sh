@@ -560,8 +560,10 @@ ttlib) # bug-135: the Tabletop Library's lower half at std and AX5, with the ale
       launch -qaRoute "$route" $ex; fold 120 portrait; sleep 5; snap ttlib "$size-$name-0-rest"
       echo "ttlib $size $name: $(grep -E '#alertsOffer|#tile-' "$OUT/$SHA-ttlib-$size-$name-0-rest-inner-ui.txt" 2>/dev/null | grep -oE '#[A-Za-z0-9-]+ +\([0-9.,]+ [0-9.x]+\)' | tr '\n' ' ')"
       # Swipe on content above the offer (y 640, the deck buttons), not at y 900 where the offer and its inset sit.
+      # At AX5 the offer's top edge is at about y 642, so y 640 lands on it (run 48930052942 never scrolled): start at y 560 there.
+      if [ $size = ax5 ]; then sy=560; else sy=640; fi
       for n in 1 2 3; do
-        sim-use swipe --from "300,640" --to "300,460" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ttlib "$size-$name-$n-scrolled"
+        sim-use swipe --from "300,$sy" --to "300,440" --duration 0.8 --device "$UDID" >/dev/null 2>&1; sleep 2; snap ttlib "$size-$name-$n-scrolled"
         echo "ttlib $size $name scroll $n: $(grep -E '#tile-dawnwalker|#alertsOffer|Sort|Genre|Playing' "$OUT/$SHA-ttlib-$size-$name-$n-scrolled-inner-ui.txt" 2>/dev/null | grep -oE '(\"[^"]{1,20}\"|#[A-Za-z0-9-]+) +\([0-9.,]+ [0-9.x]+\)' | tr '\n' ' ')"
       done
     done
