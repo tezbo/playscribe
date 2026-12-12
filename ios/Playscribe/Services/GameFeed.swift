@@ -163,18 +163,22 @@ extension AppModel {
     /// `backCatalogue`: a game's history seen for the first time (just added, or a cold cache). A patch that is
     /// itself older than 72 hours is the past for this player even when the feed's alert date is recent (a
     /// consoles-later port folds years of patches under the console launch date), so it never counts as news.
-    func markPastAsRead(_ releases: [Release], force: Bool = false, backCatalogue: Bool = false) {
+    /// `justAdded`: the games were added to the Library this moment, so nothing in `releases` was ever theirs to read. "Known"
+    /// only means the app saw the release before (the first run marks every On PS5 release in the bundle and latest.json known,
+    /// without reading it), so it must not keep an old update unread here: Dawnwalker's 22 Oct update stayed "New update" when
+    /// added on 12 Dec, with a badge of 1 (bug-138), while index games, whose histories load after the add, came in read.
+    func markPastAsRead(_ releases: [Release], force: Bool = false, backCatalogue: Bool = false, justAdded: Bool = false) {
         let cutoff = Date.now.addingTimeInterval(-72 * 3600)
         var known = data.knownOnPS5 ?? []
         // Recent ones stay unknown so notifyNewlyOnPS5 can alert for them.
-        for r in releases where (force || !known.contains(r.id)) && (r.alertDate < cutoff || (backCatalogue && r.ps5Date < cutoff)) {
+        for r in releases where (force || justAdded || !known.contains(r.id)) && (r.alertDate < cutoff || (backCatalogue && r.ps5Date < cutoff)) {
             known.insert(r.id)
             if data.read[r.id] == nil { data.read[r.id] = .now }
         }
         // A game seen for the first time shows at most its latest update as unread: a few patches inside the 72 hours are
         // still its back catalogue, not news (Terry, 12 Nov). The older ones are read and never alert.
         if backCatalogue {
-            let recent = releases.filter { $0.ps5State == .onPS5 && data.read[$0.id] == nil && !known.contains($0.id) }
+            let recent = releases.filter { $0.ps5State == .onPS5 && data.read[$0.id] == nil && (justAdded || !known.contains($0.id)) }
             for (_, group) in Dictionary(grouping: recent, by: \.gameID) {
                 for r in group.sorted(by: { $0.ps5Date > $1.ps5Date }).dropFirst() {
                     known.insert(r.id)

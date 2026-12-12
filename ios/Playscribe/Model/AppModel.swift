@@ -2010,7 +2010,7 @@ final class AppModel {
         lap("insert")
         #endif
         // Adding a game never floods the badge: whatever it already has before today's news is the past.
-        markPastAsRead(new.flatMap { releases($0.id) }, backCatalogue: true)
+        markPastAsRead(new.flatMap { releases($0.id) }, backCatalogue: true, justAdded: true)
         #if INTERNAL
         lap("markPastAsRead")
         #endif
