@@ -70,19 +70,30 @@ struct RightPagePanel: View {
         return (duo.size.width + duo.safeArea.leading + duo.safeArea.trailing) / 2 + 24
     }
     private var panelWidth: CGFloat { duo.size.width - 16 - leadingEdge }
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var bookAX: Bool { duo.pose == .book && typeSize.isAccessibilitySize && duo.division != nil }
 
     var body: some View {
         if model.addSheetOpen && !model.addIsSystemSheet {
             ZStack(alignment: .trailing) {
                 Color.black.opacity(0.4).ignoresSafeArea()
-                AddGameSheet()
-                    .environment(\.panelClose, { model.addSheetOpen = false })
-                    .environment(\.railWidth, 0)
-                    .frame(width: max(0, panelWidth), height: duo.size.height)
-                    .background(PlayscribeRole.bg)
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .padding(.trailing, trailingInset)
-                    .accessibilityAddTraits(.isModal)
+                if bookAX {
+                    // imp-book-add-sheet-ax-width: AX sizes in Book, the sheet lays out both pages itself, so it gets the whole container.
+                    AddGameSheet()
+                        .environment(\.panelClose, { model.addSheetOpen = false })
+                        .environment(\.railWidth, 0)
+                        .frame(width: duo.size.width + duo.safeArea.trailing, height: duo.size.height)
+                        .accessibilityAddTraits(.isModal)
+                } else {
+                    AddGameSheet()
+                        .environment(\.panelClose, { model.addSheetOpen = false })
+                        .environment(\.railWidth, 0)
+                        .frame(width: max(0, panelWidth), height: duo.size.height)
+                        .background(PlayscribeRole.bg)
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .padding(.trailing, trailingInset)
+                        .accessibilityAddTraits(.isModal)
+                }
             }
             // The panel is placed against the whole container, not the safe area: the trailing rail's inset is applied
             // once, by hand, so it is not counted twice (the sheet sat about 84 pt too far left, over the hinge).

@@ -52,6 +52,13 @@ struct AddGameSheet: View {
     private var typingCompact: Bool {
         (duo.pose == .closed || duo.pose == .book) && (typeSize.isAccessibilitySize || !picked.isEmpty) && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
     }
+    /// imp-book-add-sheet-ax-width (Iris, design/book-add-sheet-ax/spec.md): in Book at AX sizes the Add sheet takes both pages. The
+    /// host (AddPanel) then gives this view the whole container; the sheet puts itself on the right page, and while Type it shows,
+    /// the left page carries Back/Close, the title, Owned/Wishlist/Watching, the search field and the other methods. Std is unchanged.
+    private var bookAX: Bool { duo.pose == .book && typeSize.isAccessibilitySize && duo.division != nil }
+    private var twoPage: Bool { bookAX && !custom && matches == nil && method == .typeIt }
+    /// The right page's section header steps aside while typing, as in Closed (#934, #947).
+    private var headerStepsAside: Bool { typingCompact || (twoPage && keyboardHeight > 0) }
     @FocusState private var searchFocused: Bool
     private var draftKey: String {
         "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")"
@@ -70,6 +77,10 @@ struct AddGameSheet: View {
     }
 
     var body: some View {
+        if bookAX { bookAXLayout } else { sheet }
+    }
+
+    private var sheet: some View {
         NavigationStack {
             Group {
                 if custom { customForm }
@@ -119,7 +130,7 @@ struct AddGameSheet: View {
                     }
                 }
             }
-            .navigationTitle(titleHidden || typingCompact || duo.pose == .tabletop ? "" : sheetTitle)
+            .navigationTitle(titleHidden || typingCompact || twoPage || duo.pose == .tabletop ? "" : sheetTitle)
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
@@ -142,7 +153,7 @@ struct AddGameSheet: View {
             .toolbarTitleDisplayMode(.inline)
             // Tabletop (0.2.0 gate): the empty nav bar cost about 100 pt of the lower half, so the
             // bar is hidden and Close sits in the search row instead; three rows then fit.
-            .toolbar(duo.pose == .tabletop && !custom ? .hidden : .automatic, for: .navigationBar)
+            .toolbar((duo.pose == .tabletop && !custom) || twoPage ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     if !picked.isEmpty && !custom && duo.pose == .tabletop { addPickedButton(height: 44).frame(maxWidth: .infinity) }
@@ -354,9 +365,116 @@ struct AddGameSheet: View {
                             TabletopLetterStrip(letter: $letter).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
-                    } else {
+                    } else if !twoPage {
                         if !typingCompact { statusPicker }
-                        // The whole row takes focus, not just the UITextField's own frame: a tap in the row padding did nothing once the
+                        searchField
+                    }
+                    // Offline state 7: rows keep their placeholder covers; say why.
+                    if case .failed(offline: true) = model.checkState {
+                        Label("Covers need a connection", systemImage: "wifi.slash")
+                            .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                    }
+                }
+                let rows = results
+                Section {
+                    if rows.isEmpty {
+                        Text("No PS5 game matches ‘\(debounced)’").foregroundStyle(PlayscribeRole.textSecondary)
+                        Button("Add ‘\(debounced)’ yourself") { customName = debounced; custom = true }.hitTarget()
+                    }
+                    ForEach(rows) { g in AddRow(game: g, status: status, selected: picked[g.id] != nil) { tap(g) } }
+                } header: {
+                    if !headerStepsAside {
+                        Text(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5")
+                    }
+                }
+                Section {
+                    Button { customName = query; custom = true } label: {
+                        Label("Add a game that isn’t listed", systemImage: "plus")
+                    }
+                    .hitTarget()
+                } footer: {
+                    Text("PlayStation account import is planned for a later version. \(Brand.name) never asks for your PlayStation password.")
+                }
+            }
+        }
+        // Tabletop: compact section spacing and a 4 pt top margin, so the third result clears the panel bottom (gate #597).
+        .listSectionSpacing(duo.pose == .tabletop ? .compact : .default)
+        .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
+        // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
+        .dismissesKeyboardOnOutsideTap()
+    }
+
+    // MARK: Book at AX sizes: both pages (imp-book-add-sheet-ax-width)
+
+    /// The container is the whole inner display. The right page is the sheet as it always was (24 pt clear of the division band, 16 pt
+    /// from the trailing rail); the left page mirrors it clear of the band on the other side. Nothing crosses the band.
+    private var bookAXLayout: some View {
+        let d = duo.division ?? .zero
+        let rightW = max(0, duo.size.width - 16 - (d.maxX + 16))
+        let leftW = max(0, d.minX - 24 - 16)
+        return ZStack {
+            if twoPage { PlayscribeRole.bg.ignoresSafeArea() }
+            HStack(spacing: 0) {
+                if twoPage { leftPage.frame(width: leftW).padding(.leading, 16) }
+                Spacer(minLength: 0)
+                sheet
+                    .frame(width: rightW)
+                    .background(PlayscribeRole.bg)
+                    .clipShape(RoundedRectangle(cornerRadius: twoPage ? 0 : 20, style: .continuous))
+                    .padding(.trailing, duo.safeArea.trailing + 16)
+            }
+        }
+    }
+
+    /// Left page: Back and Close, then one scroll with the title, Owned/Wishlist/Watching, the search field and, while nothing is
+    /// typed, the other ways to add. The keyboard lifts the page; the top row and the field stay above it.
+    private var leftPage: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Button { method = nil } label: {
+                    Image(systemName: "chevron.backward").font(PlayscribeFont.headline).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel("Back").accessibilityIdentifier("back").tappableFrame()
+                Spacer(minLength: 0)
+                Button { dismiss() } label: {
+                    Image(systemName: "xmark").font(PlayscribeFont.headline).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel("Close").accessibilityIdentifier("close").tappableFrame()
+            }
+            .buttonStyle(.plain).foregroundStyle(PlayscribeRole.action)
+            .frame(height: 52)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(sheetTitle).font(PlayscribeFont.title3).accessibilityAddTraits(.isHeader)
+                    statusPicker
+                    searchField
+                    if debounced.count < 2 && keyboardHeight == 0 {
+                        ForEach(AddMethod.available.filter { $0 != .typeIt }) { m in
+                            Button { method = m } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Image(systemName: m.symbol).font(.title3).foregroundStyle(PlayscribeRole.action)
+                                    Text(m.title).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true)
+                                    Text(m.detail).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("\(m.title), \(m.detail.lowercasedFirst)")
+                            .tappableFrame()
+                        }
+                    }
+                }
+                .padding(.bottom, 16)
+            }
+            .dismissesKeyboardOnOutsideTap()
+        }
+    }
+
+    /// The search row: a List row on one page, the left page's scroll when Book takes both pages.
+    private var searchField: some View {
+        // The whole row takes focus, not just the UITextField's own frame: a tap in the row padding did nothing once the
                         // field lost its tap gesture (86f771c Mac log: taps at x=20 and x=36 outside the field frame never focused it).
                         // The tap gesture is on a clear view BEHIND the field, not on the field: a tap on the field itself goes to the
                         // UITextField (caret as before) and only a tap in the padding reaches the background. Hidden from VoiceOver so
@@ -383,40 +501,6 @@ struct AddGameSheet: View {
                             }
                             .keepsKeyboardOnTap()   // a tap in this row's padding while typing must not dismiss the keyboard it just asked for
                             .listRowInsets(EdgeInsets())
-                    }
-                    // Offline state 7: rows keep their placeholder covers; say why.
-                    if case .failed(offline: true) = model.checkState {
-                        Label("Covers need a connection", systemImage: "wifi.slash")
-                            .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                }
-                let rows = results
-                Section {
-                    if rows.isEmpty {
-                        Text("No PS5 game matches ‘\(debounced)’").foregroundStyle(PlayscribeRole.textSecondary)
-                        Button("Add ‘\(debounced)’ yourself") { customName = debounced; custom = true }.hitTarget()
-                    }
-                    ForEach(rows) { g in AddRow(game: g, status: status, selected: picked[g.id] != nil) { tap(g) } }
-                } header: {
-                    if !typingCompact {
-                        Text(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5")
-                    }
-                }
-                Section {
-                    Button { customName = query; custom = true } label: {
-                        Label("Add a game that isn’t listed", systemImage: "plus")
-                    }
-                    .hitTarget()
-                } footer: {
-                    Text("PlayStation account import is planned for a later version. \(Brand.name) never asks for your PlayStation password.")
-                }
-            }
-        }
-        // Tabletop: compact section spacing and a 4 pt top margin, so the third result clears the panel bottom (gate #597).
-        .listSectionSpacing(duo.pose == .tabletop ? .compact : .default)
-        .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
-        // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
-        .dismissesKeyboardOnOutsideTap()
     }
 
     private var customForm: some View {
@@ -488,6 +572,7 @@ struct AddGameSheet: View {
 
 struct AddRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var game: CatalogGame
     var status: OwnershipStatus
     var selected = false
@@ -495,22 +580,37 @@ struct AddRow: View {
 
     var body: some View {
         let added = model.entry(game.id) != nil
+        // One mark per row: the circle on the right becomes a tick (no badge on the cover).
+        let mark = Image(systemName: added ? "checkmark" : selected ? "checkmark.circle.fill" : "circle")
+            .font(.title3)
+            .foregroundStyle(added ? .secondary : PlayscribeRole.action)
+            .frame(width: 44, height: 44)
         Button(action: onAdd) {
+            // imp-book-add-sheet-ax-width (Iris, #959): at AX sizes the cover and the mark share a top line and the title takes the
+            // row's whole width underneath, so no word breaks mid-word in a narrow column ("Mode / rn / Warfa / re 4").
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) { CoverView(game: game, cornerRadius: 4).frame(width: 40); Spacer(minLength: 8); mark }
+                    Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold))
+                        .lineLimit(8).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
+                    Text(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+                .contentShape(Rectangle())
+            } else {
             HStack(spacing: 12) {
-                // One mark per row: the circle on the right becomes a tick (no badge on the cover).
                 CoverView(game: game, cornerRadius: 4).frame(width: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                     Text(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: added ? "checkmark" : selected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(added ? .secondary : PlayscribeRole.action)
-                    .frame(width: 44, height: 44)
+                mark
             }
             .frame(minHeight: 64)
             .contentShape(Rectangle())
+            }
         }
         .keepsKeyboardOnTap()
         .buttonStyle(.plain)
