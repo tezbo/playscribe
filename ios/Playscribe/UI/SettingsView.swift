@@ -370,6 +370,8 @@ struct SettingsView: View {
             }
             .background(PlayscribeRole.bg)
         }
+        // bug-136: an alert while Settings is up shows its pill on Settings, not under it.
+        .safeAreaInset(edge: .bottom, spacing: 0) { SheetPill() }
         .presentationPlacement(duo.pose == .closed ? .automatic : .trailing)
     }
 }

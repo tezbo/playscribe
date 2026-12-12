@@ -54,6 +54,100 @@ struct NotesArrivedTests {
         #expect(!m.pillIsNotesArrived)
     }
 
+    @Test("bug-136: notes for the update on screen fill in place with one quiet line and no pill; elsewhere the pill (N-7)")
+    @MainActor
+    func notesOnTheOpenUpdate() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.livePose = .closed
+        m.openRelease(gameID: "dawnwalker", releaseID: r.id)
+        try #require(m.isViewing("dawnwalker", r.id))
+        m.notesArrivedLanded(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill == nil, "no pill on the exact update")
+        #expect(m.showsNotesJustAdded(r))
+        // Leaving the page drops the line, and returning does not bring it back.
+        m.nav.detailReleaseID = nil; m.nav.gameID = nil
+        m.dropNotesJustAddedIfLeft()
+        #expect(!m.showsNotesJustAdded(r))
+        m.openRelease(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.showsNotesJustAdded(r))
+        // Elsewhere: the Notes added pill, and no line.
+        m.nav.detailReleaseID = nil; m.nav.gameID = nil
+        m.notesArrivedLanded(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill?.releaseID == r.id && m.pillIsNotesArrived)
+        #expect(m.notesJustAdded == nil)
+    }
+
+    @Test("bug-136: the pill shows on Add or Settings, not under them; its tap closes the sheet, opens the update and keeps Add's picks")
+    @MainActor
+    func pillOverSheets() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.livePose = .closed
+        #expect(!m.pillOnSheet)
+        m.settingsOpen = true
+        #expect(m.pillOnSheet)
+        m.openPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.settingsOpen)
+        #expect(m.isViewing("dawnwalker", r.id))
+
+        m.addSheetOpen = true
+        #expect(m.pillOnSheet)
+        let draft = AddDraft(status: .owned, query: "elden", picked: [:], pickOrder: [], method: .typeIt, matches: nil, custom: false,
+                             customName: "", customPlatform: .ps5, letter: nil)
+        m.addDraft = draft
+        m.openPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.addSheetOpen)
+        m.addSheetOpen = true
+        #expect(m.addDraft?.query == "elden", "the picks come back on the next open")
+        m.addSheetOpen = false
+        m.addSheetOpen = true
+        #expect(m.addDraft == nil, "an ordinary close and open starts clean")
+    }
+
+    @Test("bug-136 (Iris): over Add the pill waits while the keyboard is up, then shows when it goes down or Add closes")
+    @MainActor
+    func pillWaitsForAddKeyboard() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.addSheetOpen = true
+        m.addKeyboardUp = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill == nil, "held while the keyboard is up")
+        m.addKeyboardUp = false
+        #expect(m.pill?.releaseID == r.id, "shown once the keyboard goes down")
+
+        m.pill = nil
+        m.addKeyboardUp = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id, notesArrived: true)
+        #expect(m.pill == nil)
+        m.addSheetOpen = false
+        #expect(m.pill?.releaseID == r.id, "shown on the page when Add closes with the keyboard up")
+        #expect(m.pillIsNotesArrived)
+
+        m.pill = nil
+        m.settingsOpen = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill?.releaseID == r.id, "Settings has no keyboard hold")
+        m.settingsOpen = false
+
+        // Tabletop: the Add panel never raises the keyboard. At AX sizes the pill waits until Add closes; at std it shows at once.
+        m.pill = nil
+        m.livePose = .tabletop
+        m.accessibilityTextSize = { true }
+        m.addSheetOpen = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill == nil, "Tabletop AX: held while the Add panel is open")
+        m.addSheetOpen = false
+        #expect(m.pill?.releaseID == r.id, "Tabletop AX: shown once Add closes")
+
+        m.pill = nil
+        m.accessibilityTextSize = { false }
+        m.addSheetOpen = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill?.releaseID == r.id, "Tabletop std: shown on the panel at once")
+    }
+
     @Test("The sample push and the doc carry the same kind (api.md)")
     func sampleMatchesTheDoc() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

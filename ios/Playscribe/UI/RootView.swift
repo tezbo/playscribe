@@ -265,6 +265,8 @@ struct RootView: View {
             if !visible && model.offersTourAtLaunch && model.tourStep == nil { model.tourWelcome = true }
         }
         .onChange(of: model.nav.gameID) { _, id in if id != nil { model.tourNoticed(openedGame: true) } }
+        // bug-136: "Patch notes added just now" lasts while its update is on screen; leaving the page drops it for good.
+        .onChange(of: model.notesJustAdded.map { model.isViewing($0.gameID, $0.releaseID) }) { _, _ in model.dropNotesJustAddedIfLeft() }
         .onChange(of: model.data.nav.tab) { _, tab in model.tourNoticed(tab: tab) }
         .fullScreenCover(isPresented: Binding(get: { model.player != nil }, set: { if !$0 { model.player = nil } })) {
             // The player is dark in light and dark mode. Its cover is its own presentation, so pinning its scheme here (not
@@ -597,37 +599,8 @@ struct LowerMessages: View {
         VStack(spacing: 0) {
             Spacer()
             VStack(spacing: 8) {
-            if let pill = model.pill, let game = model.game(pill.gameID), let r = model.release(pill.gameID, pill.releaseID) {
-                Button {
-                    model.openRelease(gameID: pill.gameID, releaseID: pill.releaseID)
-                } label: {
-                    HStack(spacing: 8) {
-                        UnreadDot()
-                        Text(versionsTogether: AppModel.pillText(game: game.name.gluingTrailingNumeral, release: r.displayName, notesArrived: model.pillIsNotesArrived))
-                            .font(PlayscribeFont.subheadline.weight(.semibold))
-                            // Never cut: up to three lines at the capped size (Iris, 0.5.1 spec 2).
-                            .lineLimit(3)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .multilineTextAlignment(.leading)
-                        Image(systemName: "chevron.forward").font(PlayscribeFont.caption)
-                    }
-                    // Transient chrome stops scaling at AX1 before the page does; VoiceOver still reads all of it (Iris).
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .frame(minHeight: 44)
-                    // A solid pill: nothing shows through it (Iris, 6589abf: it ghosted over the date pills).
-                    // A 24 pt corner: a full capsule on one line, a rounded rectangle on two or more.
-                    .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PlayscribeRole.chipFill))
-                    .floatingControl(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .tappableFrame()
-                .accessibilityIdentifier("newOnPS5Pill")
-                .highPriorityGesture(DragGesture(minimumDistance: 20).onEnded { _ in model.pill = nil })
-                .accessibilityAction(named: "Dismiss") { model.pill = nil }
-                .slideTransition(.bottom, fading: true)
-            }
+            // bug-136 (Iris): while Add or Settings is up the pill shows on that sheet instead (SheetPill), never under it.
+            if !model.pillOnSheet { NewOnPS5PillButton() }
             if let toast = model.toast {
                 HStack(spacing: 12) {
                     // Wraps instead of shrinking or truncating (Iris, AX3; up to four lines at AX5 for the check result).
@@ -682,6 +655,63 @@ struct LowerMessages: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         // Under Reduce Motion the pill and toast cross-fade (slideTransition), on a plain ease.
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.toast)
+        .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.pill?.releaseID)
+    }
+}
+
+/// The N-7 pill itself, shared by the page layer (LowerMessages) and the sheets (SheetPill). A tap opens the update; from a sheet it
+/// closes the sheet first and keeps the Add picks for the next open (bug-136).
+struct NewOnPS5PillButton: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let pill = model.pill, let game = model.game(pill.gameID), let r = model.release(pill.gameID, pill.releaseID) {
+            Button {
+                model.openPill(gameID: pill.gameID, releaseID: pill.releaseID)
+            } label: {
+                HStack(spacing: 8) {
+                    UnreadDot()
+                    Text(versionsTogether: AppModel.pillText(game: game.name.gluingTrailingNumeral, release: r.displayName, notesArrived: model.pillIsNotesArrived))
+                        .font(PlayscribeFont.subheadline.weight(.semibold))
+                        // Never cut: up to three lines at the capped size (Iris, 0.5.1 spec 2).
+                        .lineLimit(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
+                    Image(systemName: "chevron.forward").font(PlayscribeFont.caption)
+                }
+                // Transient chrome stops scaling at AX1 before the page does; VoiceOver still reads all of it (Iris).
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .frame(minHeight: 44)
+                // A solid pill: nothing shows through it (Iris, 6589abf: it ghosted over the date pills).
+                // A 24 pt corner: a full capsule on one line, a rounded rectangle on two or more.
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PlayscribeRole.chipFill))
+                .floatingControl(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .tappableFrame()
+            .accessibilityIdentifier("newOnPS5Pill")
+            .highPriorityGesture(DragGesture(minimumDistance: 20).onEnded { _ in model.pill = nil })
+            .accessibilityAction(named: "Dismiss") { model.pill = nil }
+            .slideTransition(.bottom, fading: true)
+        }
+    }
+}
+
+/// bug-136 (Iris, 12 Dec): the pill on the topmost presentation. Add and Settings carry it as a bottom inset of their own content, so
+/// it sits above the Add bar and the keyboard (never over them) and, in Tabletop, inside the lower-half panel. Leading, as on the page.
+struct SheetPill: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if model.pillOnSheet && model.pill != nil {
+                NewOnPS5PillButton()
+                    .padding(.horizontal, 16).padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.pill?.releaseID)
     }
 }

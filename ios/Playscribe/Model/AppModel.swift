@@ -275,12 +275,44 @@ final class AppModel {
     var addSheetOpen = false {
         didSet {
             if addSheetOpen && !oldValue { addIsSystemSheet = livePose != .tabletop && !liveRightPage }
-            if addSheetOpen != oldValue { addDraft = nil; addKeyboardWanted = false }
+            // bug-136: a pill tapped over Add parks its picks; the next open restores them, any other open starts clean.
+            if addSheetOpen != oldValue {
+                if addSheetOpen { addDraft = parkedAddDraft; parkedAddDraft = nil } else { addDraft = nil }
+                addKeyboardWanted = false
+                if !addSheetOpen { addKeyboardUp = false; releaseHeldPill() }
+            }
         }
+    }
+    /// bug-136 (Iris, 12 Dec), N-7: over Add the pill waits while someone is choosing, then shows for 4 s. Choosing is Add's keyboard up
+    /// (the pill would cover the row about to be tapped), or the Tabletop Add panel at accessibility sizes (that panel is only its
+    /// header and bar, so the pill would cover Back, Add as and Search). Set by AddGameSheet.
+    var addKeyboardUp = false {
+        didSet { if !addKeyboardUp && oldValue { releaseHeldPill() } }
+    }
+    @ObservationIgnored var heldPill: (gameID: String, releaseID: String, notesArrived: Bool)?
+    /// Injected in tests; the system's text size otherwise.
+    @ObservationIgnored var accessibilityTextSize: () -> Bool = { UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory }
+    var pillWaitsForAdd: Bool {
+        addSheetOpen && (addKeyboardUp || (livePose == .tabletop && accessibilityTextSize()))
+    }
+    private func releaseHeldPill() {
+        guard !pillWaitsForAdd, let held = heldPill else { return }
+        heldPill = nil
+        showPill(gameID: held.gameID, releaseID: held.releaseID, notesArrived: held.notesArrived)
     }
     /// What the Add UI held when its form switched (sheet, right-page panel or Tabletop panel) while still open, so the typed
     /// query and the picks come back in the new form. Cleared whenever Add opens or closes.
     @ObservationIgnored var addDraft: AddDraft?
+    /// bug-136: Add's draft kept across a close that a pill tap caused (see openPill).
+    @ObservationIgnored var parkedAddDraft: AddDraft?
+    /// bug-136 (Iris): while Add or Settings is up, the N-7 pill shows on that sheet (SheetPill), not on the page under it.
+    var pillOnSheet: Bool { addSheetOpen || settingsOpen }
+    /// The pill's tap: close Add or Settings if one is up (keeping Add's picks for the next open), then open the update.
+    func openPill(gameID: String, releaseID: String) {
+        if addSheetOpen { parkedAddDraft = addDraft }
+        settingsOpen = false
+        openRelease(gameID: gameID, releaseID: releaseID)
+    }
     /// True while the person has the Add search field up and has not put the keyboard away. A form switch (fold, unfold) rebuilds
     /// AddGameSheet and its field resigns on the way out; this survives that, so the rebuilt sheet asks for the keyboard again.
     /// Cleared whenever Add opens or closes, and when the person puts the keyboard away (tap outside, scroll, Return).
@@ -2228,6 +2260,8 @@ final class AppModel {
     var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
+    /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).
+    var notesJustAdded: ReleaseRef?
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
@@ -2502,6 +2536,9 @@ final class AppModel {
         highlight = releaseID
         // N-7: shown on every page except the exact update it points to, other pages of the same game included.
         NotificationService.shared.updateBadge(badgeCount)
+        // bug-136 (Iris, 12 Dec): on that exact update nothing new shows, but the app looks again, so the page's Checked line
+        // honestly reads "Checked just now" (the push follows the feed run that found the update).
+        if isViewing(gameID, releaseID) { Task { [weak self] in await self?.refreshFeed() } }
         // The pill needs the update itself: a release the history doesn't hold yet is fetched first, then the pill shows (one
         // pill, so its 4 s timer starts when it can be seen).
         if release(gameID, releaseID) != nil {
@@ -2521,11 +2558,34 @@ final class AppModel {
     func notesArrivedInForeground(gameID: String, releaseID: String) {
         let gameID = alertGameID(gameID)
         tick()
+        let viewing = isViewing(gameID, releaseID)
         Task { [weak self] in
-            await self?.refreshHistories([gameID])
-            guard let self else { return }
-            if !self.isViewing(gameID, releaseID) { self.showPill(gameID: gameID, releaseID: releaseID, notesArrived: true) }
+            // On that exact update the whole feed is checked again, so the Checked line is honest too (bug-136); elsewhere the
+            // game's history is enough for the pill's page.
+            if viewing { await self?.refreshFeed() } else { await self?.refreshHistories([gameID]) }
+            self?.notesArrivedLanded(gameID: gameID, releaseID: releaseID)
         }
+    }
+
+    /// The notes are in. Elsewhere: the "Notes added" pill (N-7). On that exact update (bug-136, Iris 12 Dec): no pill; the notes fill
+    /// in where they are and one quiet line, "Patch notes added just now", sits under the title until the page is left. VoiceOver
+    /// hears "Patch notes added".
+    func notesArrivedLanded(gameID: String, releaseID: String) {
+        if isViewing(gameID, releaseID) {
+            notesJustAdded = ReleaseRef(gameID: gameID, releaseID: releaseID)
+            AccessibilityNotification.Announcement(Self.notesJustAddedSpoken).post()
+        } else {
+            showPill(gameID: gameID, releaseID: releaseID, notesArrived: true)
+        }
+    }
+    static let notesJustAddedLine = "Patch notes added just now"
+    static let notesJustAddedSpoken = "Patch notes added"
+    /// The update showing "Patch notes added just now", while it stays on screen.
+    func showsNotesJustAdded(_ r: Release) -> Bool { notesJustAdded == ReleaseRef(gameID: r.gameID, releaseID: r.id) }
+    /// Called whenever what is on screen may have changed: the line goes once its update is no longer the one being read, and does
+    /// not come back on return.
+    func dropNotesJustAddedIfLeft() {
+        if let n = notesJustAdded, !isViewing(n.gameID, n.releaseID) { notesJustAdded = nil }
     }
 
     /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
@@ -2537,6 +2597,10 @@ final class AppModel {
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
     /// Under VoiceOver it stays until dismissed.
     func showPill(gameID: String, releaseID: String, after seconds: Double = 4, notesArrived: Bool = false) {
+        if pillWaitsForAdd {
+            heldPill = (gameID, releaseID, notesArrived)
+            return
+        }
         pill = (gameID, releaseID)
         pillIsNotesArrived = notesArrived
         guard !UIAccessibility.isVoiceOverRunning else { return }

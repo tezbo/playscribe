@@ -247,6 +247,12 @@ struct TabletopReaderStage: View {
                 .accessibilityLabel(section.title)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHidden(namesRelease)
+            // bug-136 (Iris): the notes arrived while this update was open, under the title. Quiet secondary text on the plate.
+            if let r = release, namesRelease, model.showsNotesJustAdded(r) {
+                Text(AppModel.notesJustAddedLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("notesJustAdded")
+            }
             // The overview's headline, secondary: smaller than the patch name, never larger (Iris, 0.5.6).
             if let sub = section.subtitle {
                 WholeWordText(text: ReaderBody.title(sub), font: PlayscribeFont.headline, lines: subtitleLines, color: PlayscribeColor.textPrimary.opacity(0.92))
@@ -316,6 +322,7 @@ struct TabletopReaderStage: View {
                         if next != plateLevel { plateLevel = next }
                     }
                     .onChange(of: section.id) { plateLevel = 0 }
+                    .onChange(of: model.notesJustAdded) { plateLevel = 0 }
                     .onChange(of: typeSize) { plateLevel = 0 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, duo.clearance(forBottom: stageBottom))

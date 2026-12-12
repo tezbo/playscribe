@@ -121,6 +121,9 @@ struct AddGameSheet: View {
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
+            // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
+            .onChange(of: keyboardHeight > 0) { _, up in model.addKeyboardUp = up }
+            .onDisappear { model.addKeyboardUp = false }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
@@ -156,6 +159,8 @@ struct AddGameSheet: View {
                 }
             }
             .safeAreaInset(edge: .top, spacing: 0) { tabletopHeader }
+            // bug-136: an alert while Add is up shows its pill here, inside the bar below (so above it and the keyboard).
+            .safeAreaInset(edge: .bottom, spacing: 0) { SheetPill() }
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {
