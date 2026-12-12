@@ -903,6 +903,17 @@ readtime) # bug-083: Minecraft 26.60's read time says "in full" (625 items in cl
     [ $tag = ax5 ] && { sim-use swipe --from 780,600 --to 780,250 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap readtime 2b-book-$tag-scrolled; }
   done
   xcrun simctl ui "$UDID" content_size large ;;
+tilecap) # bug-134: Library tile captions in words (New update, Updated, Released, Expected, Watching). Closed std and AX5 (scrolled to the tiles) with 12 games, Date added in Closed, Book and Tabletop (Recently updated). The sort persists between launches, so each launch names it.
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $c; sleep 2
+    launch -qaRoute fill-library/12 -UIPreferredContentSizeCategoryName $c; sleep 3; sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "1-closed-$n"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "1b-closed-$n-scrolled"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "1c-closed-$n-end"
+  done
+  launch -qaRoute sort/added; sleep 3; sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "2-closed-added-L"
+  launch -qaRoute sort/updated; fold 90 landscape-left; sleep 5; snap tilecap "3-book-L"
+  launch -qaRoute sort/updated; fold 120 portrait; sleep 5; snap tilecap "4-tabletop-L" ;;
 libplace) # bug-075 ac_scroll: the Library keeps the card at the top through Closed, Book, Open landscape, Tabletop, Closed
   # AX5: the page is tall enough to scroll past the first cards and tiles (at standard size the fixture's page ends before any mark is above the top)
   launch -qaRoute plus-demo -UIPreferredContentSizeCategoryName $AX5

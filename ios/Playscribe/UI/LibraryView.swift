@@ -1527,57 +1527,77 @@ struct GameTile: View {
     }
 }
 
-/// Under a Library tile's cover: the status mark (check, bookmark, eye) in a fixed-height slot, then the date or status phrase.
+/// Under a Library tile's cover: the status word (Wishlist, Watching) and the date in plain words (bug-134, Iris). No glyphs: the
+/// words carry the meaning, and the circles on the art stay as a second cue. Never breaks inside a word or a date.
 struct TileCaption: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     var row: AppModel.LibraryRow
     /// The tile's width when it has a fixed one (nil: fills its column).
     var width: CGFloat?
-    /// The mark scales with the text (the size is capped at AX3 by the caller, so this is too), and its slot is the glyph plus 5 pt: one
-    /// height for every glyph, so every caption's text starts at the same height, and the date sits right under the mark at any size
-    /// (Iris, 52f1425: a slot sized to the AX text line left the mark detached by 55 pt). At the default size the slot is 16 pt, as before.
-    @ScaledMetric(relativeTo: .caption2) private var glyph: CGFloat = 11
-    private var slot: CGFloat { glyph + 5 }
+
+    private var font: Font { (typeSize.isAccessibilitySize ? PlayscribeFont.caption : PlayscribeFont.caption2).weight(.semibold) }
 
     var body: some View {
-        let state = model.tileDate(row)
-        let ink = state.kind == .unread ? PlayscribeRole.action : PlayscribeRole.textSecondary
+        let parts = model.tileCaption(row)
         VStack(alignment: .leading, spacing: 1) {
-            HStack(spacing: 4) {
-                Image(systemName: StatusCircle.symbol(row.status)).font(.system(size: glyph, weight: .bold))
-                switch state.kind {
-                // The spark and the dot are the non-colour cues, so at AX they scale with the mark (the spark to about the bookmark's
-                // height), on the same centre line; at standard sizes they stay 9 and 6 pt.
-                case .unread: SparkShape().fill(ink).frame(width: typeSize.isAccessibilitySize ? glyph * 1.2 : 9, height: typeSize.isAccessibilitySize ? glyph * 1.2 : 9)
-                case .recent: Circle().fill(PlayscribeRole.action).frame(width: typeSize.isAccessibilitySize ? glyph * 0.6 : 6, height: typeSize.isAccessibilitySize ? glyph * 0.6 : 6)
-                default: EmptyView()
-                }
-            }
-            // Accessibility sizes: one fixed-height slot for every glyph (the tallest, the filled bookmark at about 1.4 x the nominal
-            // size), each glyph and the spark CENTRED in it, so the centres share a line across a row and the gap above (cover to
-            // slot, the tile's 4 pt) and below (slot to date, 5 pt) is the same for every glyph. Standard sizes are unchanged
-            // (a slot of the glyph plus 5 pt, the mark centred).
-            .frame(height: typeSize.isAccessibilitySize ? glyph * 1.4 : slot, alignment: .leading)
             // Source on add, AX3 and up: the tile is too narrow for the words, so a still magnifying glass stands in the date's
             // slot (VoiceOver still reads "looking for PS5 updates"). Words at standard sizes through AX2 (Iris, #732).
             if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else {
-            Text(typeSize.isAccessibilitySize ? AppModel.sortLineForWrapping(state.text) : state.text)
-                .padding(.top, typeSize.isAccessibilitySize ? 4 : 0)
-                // Never scaled and never truncated: a date that does not fit one line wraps (the column is 84 pt or more, the
-                // caption is capped at AX3, so "22 Oct" fits one line at every size in practice).
-                // The Date added and Release date lines are longer ("Added 1 May 2027"), so at accessibility sizes they get four.
-                .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+                // A status word that does not fit its column whole is not cut ("Watc…" at AX5): its symbol stands in, in the same grey,
+                // hidden from VoiceOver (the tile's label says it). There is no circle on tiles, so dropping it would leave no cue (Iris).
+                if let status = parts.status {
+                    ViewThatFits(in: .horizontal) {
+                        Text(status).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+                        if let symbol = parts.statusSymbol {
+                            Image(systemName: symbol).foregroundStyle(PlayscribeRole.textSecondary).accessibilityHidden(true)
+                        }
+                    }
+                }
+                if parts.newUpdate && !parts.newUpdateInline { Self.word(parts.newUpdateText, action: true) }
+                dateLine(parts)
             }
         }
-        .font((typeSize.isAccessibilitySize ? PlayscribeFont.caption : PlayscribeFont.caption2).weight(.semibold))
-        .foregroundStyle(ink)
+        .font(font)
         .frame(maxWidth: width ?? .infinity, alignment: .leading)
         .padding(.horizontal, 2)
+    }
+
+    private static func word(_ text: String, action: Bool) -> some View {
+        Text(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// "lead date" on one line; else the lead on its own line above the date; else (a lead that is only context) the date alone.
+    /// "New update" is never dropped. A word never breaks: each candidate is one line per piece.
+    @ViewBuilder private func dateLine(_ p: AppModel.TileCaptionParts) -> some View {
+        let lead = p.newUpdate && p.newUpdateInline ? p.newUpdateText : p.lead
+        let action = p.newUpdate && p.newUpdateInline
+        let date = p.date
+        if let lead, !date.isEmpty {
+            ViewThatFits(in: .horizontal) {
+                Text("\(Text(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)) \(Text(date).foregroundStyle(PlayscribeRole.textSecondary))")
+                    .lineLimit(1).fixedSize(horizontal: true, vertical: true)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(lead).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+                    Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+                }
+                if action {
+                    // "New update" must show: let its two words wrap whole, then the date.
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(lead).foregroundStyle(PlayscribeRole.action).fixedSize(horizontal: false, vertical: true)
+                        Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    }
+                } else {
+                    Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        } else if let lead {
+            Self.word(lead, action: action)
+        } else {
+            Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(typeSize.isAccessibilitySize ? 4 : 2).fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
@@ -1657,6 +1677,52 @@ extension AppModel {
         return (.none, "TBA")
     }
 
+    /// bug-134: what a tile caption says, in plain words. `status` is Wishlist or Watching (Owned has no mark: it is the default).
+    /// `newUpdate` is the unread cue, inline with the date under Recently updated and Name ("New update 10 Dec"), on its own line
+    /// above the date under Date added and Release date. `lead` is the date's word (Updated, Released, Expected, Added).
+    struct TileCaptionParts: Equatable {
+        var status: String?
+        /// The symbol that stands in for `status` when the word does not fit whole (large text).
+        var statusSymbol: String?
+        var newUpdate = false
+        var newUpdateInline = false
+        var lead: String?
+        var date: String
+        var newUpdateText: String { "New\u{00A0}update" }
+        /// The words as shown, for tests: "Wishlist / New update 10 Dec".
+        var plain: String {
+            var lines: [String] = []
+            if let status { lines.append(status) }
+            if newUpdate && !newUpdateInline { lines.append("New update") }
+            let lead = newUpdate && newUpdateInline ? "New update" : lead
+            lines.append([lead, date].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
+            return lines.joined(separator: " / ").replacingOccurrences(of: "\u{00A0}", with: " ")
+        }
+    }
+
+    func tileCaption(_ row: LibraryRow) -> TileCaptionParts {
+        let state = tileDate(row)
+        var p = TileCaptionParts(date: state.text)
+        if row.status != .owned { p.status = row.status.label; p.statusSymbol = StatusCircle.symbol(row.status) }
+        if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
+        if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
+            let words = line.split(separator: " ", maxSplits: 1).map(String.init)
+            p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
+            p.newUpdate = state.kind == .unread
+            return p
+        }
+        switch state.kind {
+        case .unread: p.newUpdate = true; p.newUpdateInline = true
+        case .recent, .older: p.lead = "Updated"
+        case .none:
+            if state.text == "TBA" { p.date = "Release date TBA" }
+            else if let d = row.game.releaseDate?.isoDay, d <= .now { p.lead = "Released" }
+            else { p.lead = "Expected" }
+        case .playsOnPS5, .notOnPS5: break
+        }
+        return p
+    }
+
     /// "Added 3 Nov 2026" or "Released 14 Jan 2027" under the Date added and Release date sorts; nil for the other two (the update date
     /// shows as always) and for a release date that is not known. No-break spaces keep a date whole across a wrap.
     static func sortDateLine(_ sort: LibrarySort, addedAt: Date, releaseDate: Date?) -> String? {
@@ -1688,17 +1754,15 @@ extension AppModel {
         return day.replacingOccurrences(of: " ", with: "\u{00A0}")
     }
 
-    /// The caption mark in words, so colour is never the only cue (Iris, #597): the amber spark is "new update", the small
-    /// amber dot (newest update read, under 7 days old) is "updated this week, read", and a plain mark is "last updated".
+    /// The caption in words, so colour is never the only cue (Iris, #597; bug-134): an unread update is "new update", a read one is "updated".
     static func tileUpdateWords(_ kind: TileDateKind, _ day: String) -> String {
         switch kind {
         case .unread: "new update \(day)"
-        case .recent: "updated this week, read, \(day)"
-        default: "last updated \(day)"
+        default: "updated \(day)"
         }
     }
 
-    /// "Elden Ring, last updated Jul 2025, owned".
+    /// "Elden Ring, updated Jul 2025, owned".
     func tileAccessibilityLabel(_ row: LibraryRow) -> String {
         let state = tileDate(row)
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
