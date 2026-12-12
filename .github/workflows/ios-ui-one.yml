@@ -51,6 +51,8 @@ jobs:
         run: |
           xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl bootstatus "$UDID" -b > /dev/null
           status=0
+          sudo DevToolsSecurity -enable || true
+          (xcrun xctrace record --template 'Time Profiler' --all-processes --time-limit 150s --output prof.trace > xctrace.log 2>&1 &) ; sleep 8
           xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "swipeback"' > swipe-log.txt 2>&1 &
           for i in $(seq 1 "$ITER"); do
             xcodebuild test-without-building -project ios/Playscribe.xcodeproj -scheme PlayscribeUI \
@@ -59,6 +61,11 @@ jobs:
             echo "### run $i of $ITER: $r" | tee -a "$GITHUB_STEP_SUMMARY"
             grep -E 'error:|Test Case .* (passed|failed)|Executed|\*\* TEST' "one-$i.log" | tail -8 | tee -a "$GITHUB_STEP_SUMMARY"
           done
+          sleep 5; pkill -INT xctrace || true; sleep 25
+          if [ -d prof.trace ]; then
+            xcrun xctrace export --input prof.trace --xpath '/trace-toc/run/data/table[@schema="time-profile"]' --output prof.xml > xctrace-export.log 2>&1 || true
+            [ -f prof.xml ] && python3 ios/tools/qa/trace_top.py prof.xml > trace-top.txt 2>&1; cat trace-top.txt | head -70 | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -68,3 +75,5 @@ jobs:
             one-*.log
             build.log
             swipe-log.txt
+            trace-top.txt
+            xctrace*.log
