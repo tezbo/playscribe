@@ -569,8 +569,15 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
         # shoot the display at once, three times 0.6 s apart, then read the outline.
         xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null
         d=$(did); [ "$d" = 3 ] && dn=inner || dn=outer
-        for t in 1 2 3; do sleep 0.6; xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-pillsheets-$size-$pname-b-$name-1-pill-t$t-$dn-shot.png" >/dev/null 2>&1; done
-        echo "pillsheets $size $pname $name: $(waitfor 'newOnPS5Pill')"
+        # Run 2 shot at 0.6-1.8 s and saw nothing: the alert lands about 1.5 s after the push. Burst for 7 s and log each shot's time
+        # since the push, so the still that has the pill (or proof that none was drawn) is named by time.
+        t0=$(python3 -c 'import time;print(time.time())')
+        for t in $(seq -w 1 16); do
+          xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-pillsheets-$size-$pname-b-$name-1-pill-t$t-$dn-shot.png" >/dev/null 2>&1
+          echo "pillsheets $size $pname $name shot t$t at $(python3 -c "import time;print(round(time.time()-$t0,1))") s"
+          [ "$(python3 -c "import time;print(int(time.time()-$t0>=7))")" = 1 ] && break
+        done
+        sim-use ui --device "$UDID" > "$OUT/$SHA-pillsheets-$size-$pname-b-$name-2-after-$dn-ui.txt" 2>&1
       done
     done
   done ;;
