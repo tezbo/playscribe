@@ -579,7 +579,10 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
           echo "pillsheets $size $pname $name shot t$t at $(python3 -c "import time;print(round(time.time()-$t0,1))") s"
           # Add: the pill waits while the keyboard is up (Iris). After 4 s put the keyboard away with its Search key, then keep shooting.
           if [ "$name" = add-keyboard ] && [ -z "${kbdown:-}" ] && [ "$(python3 -c "import time;print(int(time.time()-$t0>=4))")" = 1 ]; then
-            kbdown=1; sim-use tap --label "search" --device "$UDID" >/dev/null 2>&1 || sim-use tap --label "Search" --device "$UDID" >/dev/null 2>&1
+            kbdown=1
+            if [ "$pname" = tabletop ] && [ "$size" = ax5 ]; then sim-use tap --label "Close" --device "$UDID" >/dev/null 2>&1   # Tabletop AX5: held until Add closes
+            elif [ "$pname" = tabletop ]; then :   # Tabletop std: no keyboard, the pill shows at once
+            else sim-use tap --label "search" --device "$UDID" >/dev/null 2>&1 || sim-use tap --label "Search" --device "$UDID" >/dev/null 2>&1; fi
             echo "pillsheets $size $pname $name keyboard down at $(python3 -c "import time;print(round(time.time()-$t0,1))") s"
           fi
           [ "$(python3 -c "import time;print(int(time.time()-$t0>=(11 if '$name'=='add-keyboard' else 7)))")" = 1 ] && break
