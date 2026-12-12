@@ -158,6 +158,18 @@ tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, 
     sim-use tap "#letter-C" --wait-timeout 4 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tabax "$n-3-letter-C"; fr letter-C
     sim-use swipe --from 300,600 --to 300,860 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tabax "$n-4-scrolled-up"; fr scrolled-up
   done ;;
+bookaxadd) # imp-book-add-sheet-ax-width (Iris spec design/book-add-sheet-ax/spec.md): Book Add sheet at L, AX1 and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) AX: the search field and Back/Close frames lie LEFT of the division band, addRow and addPicked lie RIGHT of it, nothing crosses it; (2) AX5 keyboard up: one addRow frame whole above the Add bar (print the numbers: row top, row bottom, bar top); (3) keyboard down after a swipe on the results: two addRow frames whole; (4) std (L): frames identical to main (field and rows on the right page only, no left page).
+  for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    fr() { echo "bookaxadd $n $1 frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|addPicked|#back|#close|addSearchField|Add as|division|keyboard' | cut -c1-120 | head -12 | tr '\n' '|')"; }
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 9; snap bookaxadd "$n-1-keyboard-up"; fr keyboard-up
+    row=$(sim-use ui --device "$UDID" 2>/dev/null | python3 -c 'import re,sys
+t=sys.stdin.read(); r=re.search(r"#addRow\s+\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",t)
+print("%d,%d"%(float(r[1])+float(r[3])/2,float(r[2])+min(float(r[4]),120)/2) if r else "none")' 2>/dev/null)
+    echo "bookaxadd $n swipe point: $row"
+    if [ "$row" != none ] && [ -n "$row" ]; then x=${row%,*}; y=${row#*,}; sim-use swipe --from $x,$((y+40)) --to $x,$((y-10)) --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi
+    sleep 3; snap bookaxadd "$n-2-keyboard-down"; fr keyboard-down
+  done ;;
 addrowtap) # bug-add-bar (Quinn): at Book AX5 one result row is taller than the space above the "Add 1 game" bar. A tap on its visible part must toggle that row ("Add 1 game" becomes "Add 2 games"), and the whole name must be readable once the keyboard is down. Run 1: keyboard fresh. Run 2: keyboard already up from run 1 (as in addpicked).
   for run in fresh warm; do
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9
