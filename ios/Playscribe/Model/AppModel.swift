@@ -282,7 +282,7 @@ final class AppModel {
     var qaPillLog = ""
     static let qaLaunch = Date.now
     func qaPill(_ event: String) {
-        qaPillLog += String(format: "%.1f %@; ", Date.now.timeIntervalSince(Self.qaLaunch), event)
+        qaPillLog += String(format: "%.1f %@; ", Date.now.timeIntervalSince1970.truncatingRemainder(dividingBy: 1000), event)
     }
     #endif
     /// s-notes-arrived: the pill says "Notes added" instead of "New on PS5".

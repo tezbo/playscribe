@@ -696,6 +696,10 @@ struct NewOnPS5PillButton: View {
             .buttonStyle(.plain)
             .tappableFrame()
             .accessibilityIdentifier("newOnPS5Pill")
+            #if INTERNAL
+            .onAppear { model.qaPill("button appear") }
+            .onDisappear { model.qaPill("button disappear") }
+            #endif
             .highPriorityGesture(DragGesture(minimumDistance: 20).onEnded { _ in model.pill = nil })
             .accessibilityAction(named: "Dismiss") { model.pill = nil }
             .slideTransition(.bottom, fading: true)

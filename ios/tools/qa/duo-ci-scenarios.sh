@@ -562,7 +562,7 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
       launch -qaRoute release/dawnwalker/dawnwalker@1.1 $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-a0-before"
       xcrun simctl push "$UDID" $B "$(dirname "$0")/notes-arrived.apns" >/dev/null
       echo "pillsheets $size $pname a: $(waitfor 'Patch notes added just now|newOnPS5Pill')"; sleep 1; snap pillsheets "$size-$pname-a1-after"
-      for c in "settings settings" "add/picked add-keyboard"; do
+      for c in "gamepage/control-resonant page" "settings settings" "add/picked add-keyboard"; do
         read -r route name <<<"$c"
         launch -qaRoute "$route" $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-b-$name-0-before"
         # The pill stays 4 s and one outline read takes seconds on CI, so the first run's stills (taken after the read) missed it:
@@ -571,7 +571,7 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
         d=$(did); [ "$d" = 3 ] && dn=inner || dn=outer
         # Run 2 shot at 0.6-1.8 s and saw nothing: the alert lands about 1.5 s after the push. Burst for 7 s and log each shot's time
         # since the push, so the still that has the pill (or proof that none was drawn) is named by time.
-        t0=$(python3 -c 'import time;print(time.time())')
+        t0=$(python3 -c 'import time;print(time.time())'); echo "pillsheets $size $pname $name pushed at $(python3 -c "print(round($t0 % 1000,1))")"
         for t in $(seq -w 1 16); do
           xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-pillsheets-$size-$pname-b-$name-1-pill-t$t-$dn-shot.png" >/dev/null 2>&1
           echo "pillsheets $size $pname $name shot t$t at $(python3 -c "import time;print(round(time.time()-$t0,1))") s"
