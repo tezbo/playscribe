@@ -302,10 +302,15 @@ struct LibraryShelf: View {
     }
 
     /// The one exception to one order in every pose (docs/ux-acceptance.md B-12, Nadia 24 Nov): at accessibility sizes in Closed
-    /// (portrait and landscape) and Tabletop the filter chips follow the tiles, so a game is on the first screen. Nothing else moves.
+    /// (portrait and landscape), and in Tabletop at every size, the filter chips follow the tiles, so a game is on the first screen.
+    /// Tabletop at standard size joined on bug-135 (Iris, 12 Dec): with the alerts offer pinned, the chips and Sort row above the
+    /// tiles left 46 pt of each tile showing (Jun's beta 3 Marcus run, tiles 771 to 925 pt, offer from 817 pt).
     static func chipsFollowTiles(pose: Pose, accessibilitySize: Bool) -> Bool {
-        accessibilitySize && (pose == .closed || pose == .tabletop)
+        pose == .tabletop || (accessibilitySize && pose == .closed)
     }
+    /// bug-135 (Iris, 12 Dec): in Tabletop the Sort and Genre row goes after the tiles with the chips (D-12a's one exception), so the
+    /// lower half leads with the Checked line, Previous and Next, the switch and then the games.
+    static func listControlsFollowTiles(pose: Pose) -> Bool { pose == .tabletop }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
     /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
     private func tipAboveChips(_ all: [AppModel.LibraryRow]) -> Bool { chipsAfterTiles && all.count >= 2 && layout == .tiles }
@@ -708,14 +713,11 @@ struct LibraryShelf: View {
                     }
                     .id(poseKey)
                 }
-                // Tabletop: the filter chips sit directly above the tiles, one row; tiles first wins if they would push it off (Iris, v0.5.3).
-                // At accessibility sizes the chips are a column of four full-width pills, which pushed every tile below the fold: there
-                // they follow the tiles, so a full tile row shows first (Iris on #409, r054-tabletop-chips-below-tiles-ax3).
-                if duo.pose == .tabletop && all.count >= 2 && layout == .tiles && !typeSize.isAccessibilitySize {
-                    FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
-                }
-                // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
-                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles) { LibraryListControls() }
+                // Tabletop at every size (bug-135, Iris 12 Dec; at AX sizes since #409): the chips, then Sort and Genre, follow the
+                // tiles (below), so the first row of tiles shows whole above the pinned alerts offer.
+                // The tiles' own header, directly above them in every pose but Tabletop (also where the chips follow the tiles at AX sizes).
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles)
+                    && !(Self.listControlsFollowTiles(pose: duo.pose) && layout == .tiles) { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -751,6 +753,7 @@ struct LibraryShelf: View {
                 if chipsAfterTiles && all.count >= 2 && layout == .tiles {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
+                if Self.listControlsFollowTiles(pose: duo.pose) && layout == .tiles && all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
                 // One order in every pose (Terry, 19 Nov): the alerts, catch-up and PS Plus cards always follow the tiles,
                 // as Closed, Open portrait and Tabletop already had them (Iris, v0.5.3). Open landscape and Book (no hero) here.
                 if !portraitTilesFirst && duo.pose != .tabletop && !heroOnRightPage { topCards(all) }
@@ -778,7 +781,7 @@ struct LibraryShelf: View {
                     .stepsAside(searchFocused || !model.libraryQuery.trimmingCharacters(in: .whitespaces).isEmpty)
                     if !all.isEmpty { searchField(binding: $model.libraryQuery) }
                 }
-                // Tabletop lower half (Iris, v0.5.3): switch, filter chips, tiles, then the alerts card, PS Plus, search and
+                // Tabletop lower half (Iris, v0.5.3): switch, tiles, filter chips, Sort and Genre (bug-135), then the alerts card, PS Plus, search and
                 // A to Z and the page edge. Order only; nothing else moves in any pose.
                 if duo.pose == .tabletop {
                     if !heroOnRightPage { topCards(all) }
