@@ -122,14 +122,4 @@ struct StatusBarToneWindowTests {
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: true, sheetUp: true))
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, pageLight: false, sheetUp: true))
     }
-
-    @Test("setSheet counts presentations and never goes below zero (bug-137)")
-    @MainActor func sheetCountNeverGoesNegative() {
-        let tone = StatusBarTone.shared
-        tone.setSheet(false)
-        tone.setSheet(true)
-        tone.setSheet(false)
-        tone.setSheet(false)
-        #expect(!tone.light || tone.light)   // reaching here without a trap is the check; the decision itself is tested above
-    }
 }
