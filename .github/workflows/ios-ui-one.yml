@@ -52,7 +52,9 @@ jobs:
           xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl bootstatus "$UDID" -b > /dev/null
           status=0
           sudo DevToolsSecurity -enable || true
-          (xcrun xctrace record --template 'Time Profiler' --all-processes --time-limit 150s --output prof.trace > xctrace.log 2>&1 &) ; sleep 8
+          ( for t in $(seq 1 120); do pid=$(pgrep -x Playscribe | head -1); [ -n "$pid" ] && break; sleep 1; done
+            echo "attaching to pid $pid" > xctrace.log
+            xcrun xctrace record --template 'Time Profiler' --attach "$pid" --time-limit 120s --no-prompt --output prof.trace >> xctrace.log 2>&1 ) &
           xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "swipeback"' > swipe-log.txt 2>&1 &
           for i in $(seq 1 "$ITER"); do
             xcodebuild test-without-building -project ios/Playscribe.xcodeproj -scheme PlayscribeUI \
