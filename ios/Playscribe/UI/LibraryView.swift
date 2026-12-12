@@ -302,9 +302,25 @@ struct LibraryShelf: View {
     }
 
     /// The one exception to one order in every pose (docs/ux-acceptance.md B-12, Nadia 24 Nov): at accessibility sizes in Closed
-    /// (portrait and landscape) and Tabletop the filter chips follow the tiles, so a game is on the first screen. Nothing else moves.
+    /// (portrait and landscape), and in Tabletop at every size, the filter chips follow the tiles, so a game is on the first screen.
+    /// Tabletop at standard size joined on bug-135 (Iris, 12 Dec): with the alerts offer pinned, the chips and Sort row above the
+    /// tiles left 46 pt of each tile showing (Jun's beta 3 Marcus run, tiles 771 to 925 pt, offer from 817 pt).
     static func chipsFollowTiles(pose: Pose, accessibilitySize: Bool) -> Bool {
-        accessibilitySize && (pose == .closed || pose == .tabletop)
+        pose == .tabletop || (accessibilitySize && pose == .closed)
+    }
+    /// bug-135 (Iris, 12 Dec): in Tabletop the Sort and Genre row goes after the tiles with the chips (D-12a's one exception), so the
+    /// lower half leads with the Checked line, Previous and Next, the switch and then the games.
+    static func listControlsFollowTiles(pose: Pose) -> Bool { pose == .tabletop }
+    /// bug-135 (Iris, 12 Dec): in Tabletop at accessibility sizes the first alerts offer is not pinned. Pinned, it left about 140 pt
+    /// between the fold and the card at AX5 and a tile is 262 pt, so no tile ever showed whole. It sits in the page after the first
+    /// row of tiles instead, before the chips (N-1). Std stays pinned; Closed, Open and Book are unchanged.
+    static func earlyOfferInPage(pose: Pose, accessibilitySize: Bool) -> Bool { pose == .tabletop && accessibilitySize }
+    /// How many tiles the adaptive Tabletop grid puts in a row (minimum tileSize, 10 pt spacing, between the 16 pt margins and the rail).
+    private var tabletopColumnCount: Int {
+        max(1, Int((max(0, duo.size.width - railWidth - 32) + 10) / (tileSize + 10)))
+    }
+    private var offerInPage: Bool {
+        Self.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) && model.showsEarlyAlertsOffer
     }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
     /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
@@ -708,14 +724,11 @@ struct LibraryShelf: View {
                     }
                     .id(poseKey)
                 }
-                // Tabletop: the filter chips sit directly above the tiles, one row; tiles first wins if they would push it off (Iris, v0.5.3).
-                // At accessibility sizes the chips are a column of four full-width pills, which pushed every tile below the fold: there
-                // they follow the tiles, so a full tile row shows first (Iris on #409, r054-tabletop-chips-below-tiles-ax3).
-                if duo.pose == .tabletop && all.count >= 2 && layout == .tiles && !typeSize.isAccessibilitySize {
-                    FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
-                }
-                // The tiles' own header, directly above them in every pose (also where the chips follow the tiles at AX sizes).
-                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles) { LibraryListControls() }
+                // Tabletop at every size (bug-135, Iris 12 Dec; at AX sizes since #409): the chips, then Sort and Genre, follow the
+                // tiles (below), so the first row of tiles shows whole above the pinned alerts offer.
+                // The tiles' own header, directly above them in every pose but Tabletop (also where the chips follow the tiles at AX sizes).
+                if !heroOnRightPage && all.count >= 2 && model.libraryTab == .playing && !(filterRowMerged && layout == .tiles)
+                    && !(Self.listControlsFollowTiles(pose: duo.pose) && layout == .tiles) { LibraryListControls() }
                 if layout == .list {
                     ForEach(rows) { row in GameRow(row: row).readingMark("lib-\(row.id)") }
                 } else if heroOnRightPage {
@@ -725,6 +738,27 @@ struct LibraryShelf: View {
                         ForEach(rows) { row in GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
                     }
                     .namedFrame("libraryGames")
+                } else if offerInPage && layout == .tiles {
+                    // bug-135: the first row of tiles, the offer, then the rest (Iris). One grid per part, same columns and identity rule.
+                    let gridCells = cells(rows)
+                    let firstRow = Array(gridCells.prefix(max(1, tabletopColumnCount)))
+                    let rest = Array(gridCells.dropFirst(firstRow.count))
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
+                        ForEach(firstRow, id: \.id) { cell in
+                            if let row = cell.row { GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
+                        }
+                    }
+                    .id(poseKey)
+                    .namedFrame("libraryGames")
+                    EarlyOfferCard(inPage: true)
+                    if !rest.isEmpty {
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
+                            ForEach(rest, id: \.id) { cell in
+                                if let row = cell.row { GameTile(row: row, size: tileSize).readingMark("lib-\(row.id)") }
+                            }
+                        }
+                        .id(poseKey)
+                    }
                 } else {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(cells(rows), id: \.id) { cell in
@@ -751,6 +785,7 @@ struct LibraryShelf: View {
                 if chipsAfterTiles && all.count >= 2 && layout == .tiles {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
+                if Self.listControlsFollowTiles(pose: duo.pose) && layout == .tiles && all.count >= 2 && model.libraryTab == .playing { LibraryListControls() }
                 // One order in every pose (Terry, 19 Nov): the alerts, catch-up and PS Plus cards always follow the tiles,
                 // as Closed, Open portrait and Tabletop already had them (Iris, v0.5.3). Open landscape and Book (no hero) here.
                 if !portraitTilesFirst && duo.pose != .tabletop && !heroOnRightPage { topCards(all) }
@@ -778,7 +813,7 @@ struct LibraryShelf: View {
                     .stepsAside(searchFocused || !model.libraryQuery.trimmingCharacters(in: .whitespaces).isEmpty)
                     if !all.isEmpty { searchField(binding: $model.libraryQuery) }
                 }
-                // Tabletop lower half (Iris, v0.5.3): switch, filter chips, tiles, then the alerts card, PS Plus, search and
+                // Tabletop lower half (Iris, v0.5.3): switch, tiles, filter chips, Sort and Genre (bug-135), then the alerts card, PS Plus, search and
                 // A to Z and the page edge. Order only; nothing else moves in any pose.
                 if duo.pose == .tabletop {
                     if !heroOnRightPage { topCards(all) }
@@ -2127,27 +2162,51 @@ private struct EarlyAlertsOffer: ViewModifier {
     @Environment(\.duo) private var duo
     @Environment(\.railWidth) private var railWidth
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
-            if model.showsEarlyAlertsOffer {
-                let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
-                NotificationInviteCard(gameName: nil, compact: true)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.leading, 16).padding(.trailing, 16 + railWidth).padding(.top, 8).padding(.bottom, 8)
-                    .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
-                    .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
-                    // A line the card cuts off above it fades out instead of being sliced (Iris, Closed AX5).
-                    .overlay(alignment: .top) {
-                        LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
-                            .frame(height: 20).offset(y: -20).allowsHitTesting(false)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityLabel("Alerts offer")
-                    .accessibilityIdentifier("alertsOffer")
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
-                    .onDisappear { model.earlyOfferHeight = 0 }
+            if model.showsEarlyAlertsOffer
+                && !LibraryShelf.earlyOfferInPage(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) {
+                EarlyOfferCard(inPage: false)
             }
+        }
+    }
+}
+
+/// The first alerts offer's card: pinned as the Library's bottom inset, or (Tabletop at accessibility sizes, bug-135) in the page.
+struct EarlyOfferCard: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.duo) private var duo
+    @Environment(\.railWidth) private var railWidth
+    var inPage: Bool
+
+    var body: some View {
+        let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24) } : nil
+        if inPage {
+            NotificationInviteCard(gameName: nil, compact: true)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Alerts offer")
+                .accessibilityIdentifier("alertsOffer")
+        } else {
+            NotificationInviteCard(gameName: nil, compact: true)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.leading, 16).padding(.trailing, 16 + railWidth).padding(.top, 8).padding(.bottom, 8)
+                .frame(maxWidth: pageWidth ?? .infinity, alignment: .leading)
+                .background(PlayscribeRole.bg.ignoresSafeArea(edges: .bottom))
+                // A line the card cuts off above it fades out instead of being sliced (Iris, Closed AX5).
+                .overlay(alignment: .top) {
+                    LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 20).offset(y: -20).allowsHitTesting(false)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Alerts offer")
+                .accessibilityIdentifier("alertsOffer")
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
+                .onDisappear { model.earlyOfferHeight = 0 }
         }
     }
 }
