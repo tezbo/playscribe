@@ -154,7 +154,7 @@ tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, 
     n=${sz%%:*}; c=${sz#*:}
     fr() { echo "tabax $n $1 frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|addPicked|#back|#close|letter-C|Add as' | cut -c1-110 | head -8 | tr '\n' '|')"; }
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap tabax "$n-1-keyboard-up"; fr keyboard-up
-    sim-use swipe --from 300,640 --to 300,560 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tabax "$n-2-keyboard-down"; fr keyboard-down
+    sim-use swipe --from 300,590 --to 300,540 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tabax "$n-2-keyboard-down"; fr keyboard-down
     sim-use tap "#letter-C" --wait-timeout 4 --device "$UDID" >/dev/null 2>&1; sleep 3; snap tabax "$n-3-letter-C"; fr letter-C
     sim-use swipe --from 300,600 --to 300,860 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tabax "$n-4-scrolled-up"; fr scrolled-up
   done ;;

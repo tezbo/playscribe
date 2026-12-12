@@ -378,7 +378,6 @@ struct AddGameSheet: View {
                 } header: {
                     if !typingCompact {
                         Text(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5")
-                            .id("addResultsHeader")
                     }
                 }
                 Section {
@@ -396,19 +395,21 @@ struct AddGameSheet: View {
         .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
         // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
         .dismissesKeyboardOnOutsideTap()
-        // Spec (tabletop-ax-add-panel): a letter or a search brings the results header to the top of the panel, so the results lead and
-        // the menu, Search and the strip are one swipe up. Reduce Motion: the jump has no animation (Motion.moving).
-        .onChange(of: letter) { _, new in if axTabletop && new != nil { scrollToResults(proxy) } }
-        .onChange(of: debounced) { _, new in if axTabletop && new.count >= 2 { scrollToResults(proxy) } }
-        // Keyboard up at AX in Tabletop (Iris): the first result's top shows under the pinned row, not the menu and Search alone.
-        .onChange(of: keyboardHeight > 0) { _, up in if axTabletop && up { scrollToResults(proxy) } }
-        .task { if axTabletop && keyboardHeight > 0 { scrollToResults(proxy) } }
+        // Spec (tabletop-ax-add-panel): a letter or a search brings the results to the top of the panel, so the results lead and
+        // the menu, Search and the strip are one swipe up; the keyboard coming up does the same (Iris: the first result's top shows
+        // under the pinned row). Keyed on the three, with a short wait so the rows exist; the first run scrolled to a header id
+        // that a List section does not offer (3c1ca715: nothing moved), so this targets the first result row. Reduce Motion: no
+        // animation (Motion.moving).
+        .task(id: AXScrollKey(on: axTabletop, letter: letter, query: debounced.count >= 2 ? debounced : "", keyboard: keyboardHeight > 0)) {
+            guard axTabletop else { return }
+            try? await Task.sleep(for: .milliseconds(400))
+            if Task.isCancelled { return }
+            if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
+        }
         }
     }
 
-    private func scrollToResults(_ proxy: ScrollViewProxy) {
-        withAnimation(Motion.moving(.snappy)) { proxy.scrollTo("addResultsHeader", anchor: .top) }
-    }
+    private struct AXScrollKey: Hashable { var on: Bool; var letter: String?; var query: String; var keyboard: Bool }
 
     private var customForm: some View {
         Form {
