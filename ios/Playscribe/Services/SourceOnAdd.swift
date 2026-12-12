@@ -81,6 +81,7 @@ extension AppModel {
         sourceSearchTasks[game.id]?.cancel()
         let id = game.id
         sourceSearches[id] = SourceSearch(startedAt: .now, phase: .searching)
+        armSourceDeadline(id)
         sourceSearchTasks[id] = Task { [weak self] in
             // Failed: nothing was asked, so the state says so, with Retry, and claims no search.
             if case .failed = await SourceCheckClient.request(igdbID: igdb) {
@@ -107,6 +108,7 @@ extension AppModel {
         let id = game.id
         sourceSearchTasks[id]?.cancel()
         sourceSearches[id] = SourceSearch(startedAt: .now, phase: .searching)
+        armSourceDeadline(id)
         sourceSearchTasks[id] = Task { [weak self] in
             guard let self else { return }
             await self.refreshHistories([id])
@@ -123,6 +125,20 @@ extension AppModel {
             } else {
                 self.sourceSearches[id] = nil
             }
+        }
+    }
+
+    /// bug-133 (Jun, beta 3): the 2 minutes are counted by the clock, not by the polling loop. A feed or history request that hangs
+    /// kept the loop from ever reaching its own timeout check, so Gran Turismo 7 and Astro Bot could read "Looking for PS5 updates…"
+    /// for good. This ends THIS search (matched by its start time, so a Retry's new search is not cut short) with the plain
+    /// "No PS5 updates found yet" and stops the stuck task.
+    func armSourceDeadline(_ id: String, after: Duration = .seconds(SourceSearch.timeout)) {
+        guard let started = sourceSearches[id]?.startedAt else { return }
+        Task { [weak self] in
+            try? await Task.sleep(for: after)
+            guard let self, let now = self.sourceSearches[id], now.startedAt == started, now.isSearching else { return }
+            self.sourceSearchTasks[id]?.cancel()
+            self.finishSourceSearch(id, .nothingFound(checkedAt: .now))
         }
     }
 
