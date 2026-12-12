@@ -270,7 +270,7 @@ final class AppModel {
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
     var pill: (gameID: String, releaseID: String)?
-    /// s-notes-arrived: the pill says "Patch notes added" instead of "New on PS5".
+    /// s-notes-arrived: the pill says "Notes added" instead of "New on PS5".
     var pillIsNotesArrived = false
     var addSheetOpen = false {
         didSet {
@@ -394,6 +394,12 @@ final class AppModel {
     /// bug-094: the quick-actions tip is offered once per launch. A pose change (an unfold) rebuilds the Library and re-runs its
     /// task, which showed the tip again over the content the player was reading. Not persisted.
     @ObservationIgnored var pressTipOffered = false
+    /// bug-120: the tip shows as a line under the Library tiles while this is on (set where the toast used to show).
+    var pressTipVisible = false
+    /// QA (INTERNAL, `-qaTips YES`): what asked for the tip and what ended it, read from the outline as #qaPressTip (bug-120 stills).
+    var qaPressTipTrail: [String] = []
+    /// bug-120: when the tip last showed, so a pose change in the launch settle does not end it.
+    @ObservationIgnored var pressTipShownAt: Date?
     /// QA (INTERNAL): games the feed is pretended to say it could not reach (state 3), whatever the live index says.
     var qaUnreachable: [String: FeedClient.Unreachable] = [:]
     /// QA (INTERNAL, `-qaRoute long-text`): a long overview body, to show the Tabletop stage cap and the Full text row.
@@ -660,6 +666,11 @@ final class AppModel {
         return releases(gameID).filter(\.isPS5Listed).sorted { Self.newer($0, $1, by: \.ps5Date) }
     }
 
+    /// True when one of the game's PS5 updates links a Steam post, so Steam's news carries its PS5 notes (bug-126).
+    func steamHasPS5Notes(_ gameID: String) -> Bool {
+        ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }
@@ -743,11 +754,17 @@ final class AppModel {
         return a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending
     }
 
+    /// A Library name matches what was typed with or without its punctuation and spaces ("assassins creed", "spiderman", bug-115).
+    static func nameMatches(_ name: String, _ key: String) -> Bool {
+        let n = DisplayText.searchKey(name)
+        return n.contains(key) || (key.count >= 4 && PS5Index.squashed(n).contains(PS5Index.squashed(key)))
+    }
+
     func shownRows() -> [LibraryRow] {
         let q = DisplayText.searchKey(libraryQuery.trimmingCharacters(in: .whitespaces))
         let genre = activeGenre
         let rows = libraryRows.filter { r in
-            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || DisplayText.searchKey(r.game.name).contains(q))
+            (nav.filter.status == nil || r.status == nav.filter.status) && (q.isEmpty || Self.nameMatches(r.game.name, q))
                 && (genre == nil || Self.genres(of: r.game).contains(genre!))
         }
         return Self.sortedRows(rows, by: nav.sort)
@@ -888,7 +905,7 @@ final class AppModel {
         return GameSections.Content(
             worldEntries: entries.filter { $0.chapter == .world }.count,
             tipEntries: entries.filter { $0.chapter == .companion }.count,
-            companionLinks: companionLinkSlots(gameID).count,
+            companionLinks: companionLinkSlots(gameID).count + (CompanionModel.facts(game(gameID)?.igdbID.flatMap { GameInfoStore.shared.basics[$0] }).isEmpty ? 0 : 1),
             newsCount: news.loaded.contains(gameID) && !news.failed.contains(gameID) ? (news.items[gameID] ?? []).count : nil,
             galleryItems: gallery(gameID).count)
     }
@@ -1156,7 +1173,7 @@ final class AppModel {
         if nav.tab == .updates, pushesReleases { nav.updatesRelease = ref }
     }
 
-    /// J-1, T-5 (0.5.7 gate, Mac walk step 5): back to one column (Closed, Open both ways), the update that folding moved onto
+    /// J-1, T-5 (0.5.7 gate, Mac walk step 5): back to one column (Closed, Open portrait), the update that folding moved onto
     /// the Page is pushed again where it was, so every pose shows the same content. Only while the Page still shows it: a
     /// different pick, section or game, or Back, in Book or Tabletop is the reader's own move and stands.
     func enterOneColumn() {
@@ -1209,9 +1226,9 @@ final class AppModel {
         return "Back to \((nav.returnTab ?? .library).title)"
     }
 
-    /// J-1, R-7 (0.5.6): the one-column poses (Closed, Open both ways) push an update as its own page; Book and Tabletop show it
-    /// in place on the Page.
-    var pushesReleases: Bool { livePose == .closed || livePose == .flat }
+    /// J-1, R-7: the one-column poses (Closed, Open portrait) push an update as its own page; Book, Open held upright (two pages,
+    /// bug-125) and Tabletop show it in place on the Page.
+    var pushesReleases: Bool { livePose == .closed || (livePose == .flat && !liveRightPage) }
 
     /// Deep link from a notification or URL (N-6, N-9).
     func openRelease(gameID: String, releaseID: String) {
@@ -1321,6 +1338,14 @@ final class AppModel {
             addSheetOpen = true
             if parts.first == "scan" { addSheetMethod = .camera; simulatedScan = true }
             if parts.first == "keyboard" { addSheetMethod = .typeIt; addSearchFocus = true }
+            // add/picked[/<query>] (bug-121, Jun beta 2): Type it with one game already picked and a second search typed (`+` for a space,
+            // default "elden ring"), keyboard up: the "Add 1 game" button rides the keyboard's toolbar over the results.
+            if parts.first == "picked", let g = fixtures.games.first {
+                addSheetMethod = .typeIt; addSearchFocus = true; addKeyboardWanted = true
+                let q = (parts.count > 1 ? parts[1] : "elden+ring").replacingOccurrences(of: "+", with: " ")
+                addDraft = AddDraft(status: .owned, query: q, picked: [g.id: g], pickOrder: [g.id], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil)
+            }
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
@@ -1334,6 +1359,8 @@ final class AppModel {
         case "settings":
             settingsOpen = true
             if parts.first == "quiet" { data.quietHours = QuietHours() }
+            // `settings/outer`: shows the Outer display row, which a real Duo shows only once the system offers the display.
+            if parts.first == "outer" { OuterCoverAvailability.shared.seen = true; OuterCoverAvailability.shared.leadsSettings = true }
         case "tag" where parts.count == 1: if let v = Verification(rawValue: parts[0]) { tagExplainer = v }
         case "library":
             nav.tab = .library; nav.gameID = nil
@@ -1568,6 +1595,44 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
+        // QA (INTERNAL, bug-notes-alert-structure-spoilers): "notes-structure/<game>" opens an update whose notes have the post's own
+        // sub-headings as groups (a name with a dash, a fixes group) and one group that is all spoiler lines, which reads "Hidden for spoilers".
+        case "notes-structure" where parts.count == 1 || (parts.count == 2 && parts[1] == "scrolled"):
+            let gameID = parts[0]
+            let now = Date.now
+            // Already due: an update that arrives a second later is not found by openRelease, which pushes the Missing page first and eats the restore place.
+            let due = now.addingTimeInterval(-60)
+            let item = { (t: String, spoiler: Bool) in NoteItem(text: t, spoiler: spoiler ? true : nil) }
+            let release = Release(
+                id: "qa-notes-structure-\(gameID)", gameID: gameID,
+                displayName: "Speed Legends Update", kind: .major, kindBasis: .studio, announcedAt: now,
+                notes: [
+                    NoteSection(title: "Multiplayer Balance – Nik Skandaro", items: [item("Power to Thrusters trait lasts for 15s (previously 10s).", false), item("Keep your Cool trait now works in fourth position or lower.", false)]),
+                    NoteSection(title: "Multiplayer Improvements and Fixes", items: [item("Fixed an issue where a player could lose credits in multiplayer.", false), item("Improved the presentation of the tournament results screen.", false)]),
+                    NoteSection(title: "Story changes", items: [item("A hidden character now joins the final race.", true), item("The ending cutscene was extended.", true)]),
+                ],
+                sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live,
+                                            version: Field(value: "9.9", verification: .official, sourceID: "simulated", checkedAt: now),
+                                            liveAt: Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now),
+                                            bundles: [], verification: .official)],
+                headline: "Power to Thrusters trait lasts for 15s (previously 10s)", summary: "QA fixture. Not a real release.", keyChanges: [],
+                simulated: true, arrivesAt: due)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            // "/scrolled": the page opens at its first change group, so the sub-headed groups and "Hidden for spoilers" are on screen
+            // at every size (the reading place the page restores, as after a pose change).
+            // The pushed update page (Closed, Tabletop) restores from `detail-restore-<id>` once; the Page (Open, Book) from `page-<game>-<section>`.
+            tick()
+            NotificationService.shared.qaScheduleLog += "; notes-structure: found \(self.release(gameID, release.id) != nil)"
+            openRelease(gameID: gameID, releaseID: release.id)
+            // Set after the open: opening a game afresh drops that game's reading places (bug-106), which is why the keys set before
+            // it never reached the page (diagnostic "restore none").
+            if parts.count == 2 {
+                let place = ReadingPlace.encode("mark-\(release.id)-\(ChangeKind.fixed.rawValue)")
+                nav.anchors[ReleaseDetailView.restoreKey(release.id)] = place
+                nav.anchors["page-\(gameID)-\(section(gameID).rawValue)"] = place
+            }
         // QA (INTERNAL, copy-update-list-year-and-reported): "ps4-update/<game>" opens a PS4 patch on a PS5 row (reported, not official),
         // whose PS5 line reads "PS4 update, plays on PS5", in the game's update list and on its page.
         case "ps4-update" where parts.count == 1:
@@ -1799,6 +1864,12 @@ final class AppModel {
         // QA (INTERNAL): the game page on one section, e.g. gamepage/dawnwalker/gallery (R-11 stills at AX5, where the tabs are a picker).
         case "gamepage" where parts.count == 2:
             openGame(parts[0], chapter: Chapter(rawValue: parts[1]) ?? .updates)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
+        // QA (INTERNAL): `news-error/<game>` opens that game's News section with every news load failing, for the error line at AX5 (R-7 whole words).
+        case "news-error" where parts.count == 1:
+            NewsStore.shared.qaAlwaysFail = true
+            openGame(parts[0], chapter: .news)
             nav.detailReleaseID = nil
             linksSheetOpen = false
         case "close": player = nil; addSheetOpen = false; simulatedScan = false; simulatedSay = nil; settingsOpen = false; linksSheetOpen = false; tagExplainer = nil; keepCurrentDetailsOpen = false; addSearchFocus = false
@@ -2035,12 +2106,48 @@ final class AppModel {
     static func pressTipDue(shows: Int?, offeredThisLaunch: Bool) -> Bool { (shows ?? 0) < 2 && !offeredThisLaunch }
 
     func showPressTipIfNeeded(force: Bool = false) {
+        if Self.qaTipsOn { qaTraceTipAsk(force) }
         guard !data.collection.isEmpty, force || Self.pressTipDue(shows: data.pressTipShows, offeredThisLaunch: pressTipOffered),
               toast == nil || force, pill == nil, force || nav.gameID == nil,
               force || ((!FoldAuditSwitch.enabled || Self.qaTipsOn) && !UIAccessibility.isVoiceOverRunning) else { return }
         pressTipOffered = true
         data.pressTipShows = (data.pressTipShows ?? 0) + 1
-        show(Toast(text: "Press and hold a game to change or remove it"))
+        // bug-120: inline under the tiles, not a floating toast (it covered the PS Plus card in Book). Iris, option A.
+        pressTipVisible = true
+        pressTipShownAt = .now
+    }
+
+    /// bug-120: how long after the tip shows a pose change is still the launch settling, not a fold. A launch in Book or Tabletop
+    /// reads Open (flat) for its first seconds, about 5 s by the add sheet's measure (RootView), and only then its real pose;
+    /// the tip shows at 1.5 s, so ending it on that change hid it in every launch into Book or Tabletop (presstip run 48249698126:
+    /// visible in Closed and Open, never in Book or Tabletop).
+    static let pressTipSettle: TimeInterval = 6
+
+    /// bug-094 with the inline tip: a fold ends it, so an unfold never carries it onto the new layout. A change while the launch
+    /// pose is still settling does not.
+    func pressTipPoseChanged(_ why: String, now: Date = .now) {
+        if let at = pressTipShownAt, now.timeIntervalSince(at) < Self.pressTipSettle {
+            if Self.qaTipsOn { qaPressTipTrail.append("kept \(why), settling") }
+            return
+        }
+        pressTipUsed(why)
+    }
+
+    /// QA (INTERNAL, `-qaTips YES`): each gate input when the Library asks for the tip, for the #qaPressTip trail.
+    private func qaTraceTipAsk(_ force: Bool) {
+        qaPressTipTrail.append("ask force=\(force) shows=\(data.pressTipShows ?? 0) offered=\(pressTipOffered) toast=\(toast != nil) pill=\(pill != nil) game=\(nav.gameID != nil) audit=\(FoldAuditSwitch.enabled) vo=\(UIAccessibility.isVoiceOverRunning)")
+    }
+
+    /// bug-120: the quick-actions tip's words, shown inline under the Library tiles.
+    static let pressTipText = "Press and hold a game to change or remove it"
+
+    /// bug-120: the player pressed and held a game, so the tip has done its job: it goes at once (a fade, or plainly under
+    /// Reduce Motion). Also called on a pose change, so an unfold never carries it onto a new layout (bug-094).
+    func pressTipUsed(_ why: String = "hold") {
+        if Self.qaTipsOn { qaPressTipTrail.append("used \(why) visible=\(pressTipVisible)") }
+        guard pressTipVisible else { return }
+        if UIAccessibility.isReduceMotionEnabled { pressTipVisible = false }
+        else { withAnimation(.easeOut(duration: 0.25)) { pressTipVisible = false } }
     }
 
     /// nil: use the default.
@@ -2421,9 +2528,10 @@ final class AppModel {
         }
     }
 
-    /// The pill's words: "New on PS5: Game Update 1.1", or "Patch notes added: Game Update 1.1" for a notes-arrived alert.
+    /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
+    /// banner read alike. "New PS5 update: Game Update 1.1", or "Notes added: Game Update 1.1" for a notes-arrived alert.
     static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? "Patch notes added" : "New on PS5"): \(game) \(release)"
+        "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
     }
 
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.

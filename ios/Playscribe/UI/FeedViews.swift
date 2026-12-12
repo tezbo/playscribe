@@ -7,6 +7,7 @@ struct UpdatesView: View {
     @Environment(\.duo) private var duo
 
     var body: some View {
+        let openPortrait = duo.pose == .flat && !duo.isLandscape
         let ids = model.data.collection.map(\.gameID)
         let items = ids.flatMap { model.ps5Releases($0) }.sorted { $0.ps5Date > $1.ps5Date }
         let badgeExtra = duo.occlusions.filter { $0.minY < 190 && $0.maxY > 40 }
@@ -40,8 +41,13 @@ struct UpdatesView: View {
             } else {
                 List {
                     ForEach(items) { r in FeedRow(release: r) }
-
+                    // Open portrait: the end of the list comes clear of the bottom fade (bug-open-library-top-edge-slice).
+                    if openPortrait { EdgeFadeClearance().listRowBackground(Color.clear).listRowSeparator(.hidden) }
                 }
+                // Open portrait: a top edge once scrolled and a bottom fade above the tab bar, so no row is cut at full brightness
+                // (R-7, bug-open-library-top-edge-slice). Overlays, not masks.
+                .modifier(ScrolledTopEdge(active: openPortrait, ink: PlayscribeRole.bg, fixedFade: 26))
+                .fadesAtBottomEdge(active: openPortrait)
                 // The inset is on the list itself: row backgrounds, separators and tap frames all stop at the
                 // rail and the time/Wi-Fi badge; scroll-content margins left them running underneath.
                 // The list's own ground is the page's bg (Iris on #563: the system grouped grey met the cream stage at the fold).
@@ -85,7 +91,7 @@ struct FeedRow: View {
                     // The dot hangs in the gutter left of the text (12 pt clear of the first letter, centred on the title's first
                     // line), so read and unread rows share one title edge (Iris, Quinn).
                     TitleWithTags(release: release) {
-                        Text(release.displayName).font(PlayscribeFont.subheadline.weight(unread ? .bold : .semibold))
+                        Text(versionsTogether: release.displayName).font(PlayscribeFont.subheadline.weight(unread ? .bold : .semibold))
                     }
                     .overlay(alignment: Alignment(horizontal: .leading, vertical: .firstTextBaseline)) {
                         if unread {
@@ -98,7 +104,8 @@ struct FeedRow: View {
                     }
                     if typeSize.isAccessibilitySize {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(model.game(release.gameID)?.name ?? "").fixedSize(horizontal: false, vertical: true)
+                            // A name word wider than the Closed column steps the size down instead of breaking by letter (bug-112).
+                            WordFitText(text: (model.game(release.gameID)?.name ?? "").gluingTrailingNumeral, font: PlayscribeFont.caption)
                             Text(release.ps5Date.shortDay).foregroundStyle(PlayscribeRole.textSecondary).fixedSize()
                         }
                         .font(PlayscribeFont.caption)
@@ -111,8 +118,8 @@ struct FeedRow: View {
                     }
                     if let h = release.headline {
                         // Whole words only: a capped summary ends "…" at a word boundary (Iris, AX3).
-                        if typeSize.isAccessibilitySize { WholeWordText(text: h, font: PlayscribeFont.footnote, lines: 4) }
-                        else { Text(h).font(PlayscribeFont.footnote).lineLimit(2) }
+                        // At every size: a plain two-line Text cut "Overencumberme…" inside a word at std (bug-110).
+                        WholeWordText(text: h, font: PlayscribeFont.footnote, lines: typeSize.isAccessibilitySize ? 4 : 2, color: PlayscribeRole.textPrimary)
                     }
                 }
                 Spacer(minLength: 0)
@@ -310,8 +317,8 @@ struct SearchView: View {
                     ForEach(Array(noteHits.prefix(12).enumerated()), id: \.offset) { _, hit in
                         Button { model.openGame(hit.0.gameID, chapter: .updates, releaseID: hit.0.id) } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text(hit.0.displayName).font(PlayscribeFont.subheadline.weight(.semibold))
+                                SideBySideUntilAX(spacing: 6) {
+                                    Text(versionsTogether: hit.0.displayName).font(PlayscribeFont.subheadline.weight(.semibold))
                                     Text(model.game(hit.0.gameID)?.name ?? "").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                                 }
                                 Text(hit.1).font(PlayscribeFont.footnote).lineLimit(2)

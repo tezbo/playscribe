@@ -3,7 +3,11 @@ import { test } from 'node:test'
 import { confirmPlatform } from '../src/confirm.ts'
 import { openDb } from '../src/db.ts'
 import { runIngest, seedGames, ps4SinceFromIndex } from '../src/ingest/pipeline.ts'
-import { alertCopy, headlineOf, pushPs5Release, pushNewPs5 } from '../src/push/notify.ts'
+import type { DatabaseSync } from 'node:sqlite'
+import { alertCopy, headlineOf, MAX_ALERT_BODY, notesAddedCopy, pushPs5Release, pushNewPs5, updateLabel } from '../src/push/notify.ts'
+
+const gameName = (db: DatabaseSync, id: string) =>
+  (db.prepare('SELECT name FROM games WHERE id = ?').get(id) as { name: string }).name
 import type { Apns } from '../src/push/apns.ts'
 import * as store from '../src/store.ts'
 import { getRelease, newsOf, promoteAnnounced } from '../src/store.ts'
@@ -83,13 +87,14 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ? WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run(t)
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
   const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
-  assert.deepEqual([bare.aps.alert.body, bare.notesPending], [`${getRelease(db, 'dawnwalker@1.1.1')!.displayName} is out on PS5. No patch notes found yet.`, true])
+  assert.deepEqual([bare.aps.alert.title, bare.aps.alert.body, bare.notesPending],
+    ['New PS5 update', `No patch notes found yet for ${updateLabel(gameName(db, 'dawnwalker'), getRelease(db, 'dawnwalker@1.1.1')!.displayName)}.`, true])
   // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
   db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
   db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
   await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
   const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
-  assert.deepEqual([pcOnly.aps.alert.body.endsWith('No patch notes found yet.'), pcOnly.notesPending], [true, true])
+  assert.deepEqual([pcOnly.aps.alert.body.startsWith('No patch notes found yet for '), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -157,7 +162,7 @@ test('an official PS5 post is pending until a person confirms; push fires once',
   assert.equal(first.sent, 2)
   assert.deepEqual(sent.map((s) => s.token).sort(), ['a'.repeat(64), 'b'.repeat(64)])
   assert.equal(sent[0]!.payload.releaseId, id)
-  assert.match(sent[0]!.payload.aps.alert.body, /^Update 1\.6/)
+  assert.deepEqual(sent[0]!.payload.aps.alert, { title: 'New PS5 update', body: `${gameName(db, sent[0]!.payload.gameId)} has a new PS5 update.` })
   assert.equal(sent[0]!.payload.aps['interruption-level'], 'active')
   assert.equal(getRelease(db, id)!.platforms.find((p) => p.platform === 'ps5')!.alert?.style, 'standard')
   assert.equal((await pushPs5Release(db, apns, id, { maxAgeHours: 72 })).skipped, 'alreadyPushed')
@@ -180,7 +185,7 @@ test('every update live on PS5 earns one standard alert; a press-only report ear
   assert.equal(getRelease(db, (db.prepare("SELECT release_id FROM platform_releases WHERE release_id LIKE 'yotei@%' AND platform = 'ps5'").get() as { release_id: string }).release_id)!.platforms.find((p) => p.platform === 'ps5')!.alert, undefined)
   assert.ok(out.filter((o) => !o.releaseId.startsWith('yotei@')).every((o) => o.style === 'standard'))
   const p = sent.find((x) => x.releaseId === id)
-  assert.match(p.aps.alert.body, /^Update /)
+  assert.deepEqual(p.aps.alert, { title: 'New PS5 update', body: `${gameName(db, p.gameId)} has a new PS5 update.` })
   assert.ok(p.digest && typeof p.digest.new === 'number', 'payload carries digest counts')
   assert.equal(p.aps['interruption-level'], 'active')
   assert.equal((await pushNewPs5(db, apns, { maxAgeHours: 1e6 })).length, 0)
@@ -501,15 +506,22 @@ test('core-pc-only-13: a version number reused over a year later is a new patch,
   assert.equal(store.recycledVersionKey(db, 'dawnwalker', '3', '2026-07-28T10:00:00.000Z', 365), '3', 'an unused number is unchanged')
 })
 
-test('richer alerts (r050): counts in the title, headline body, counts fallback', () => {
-  const d = { new: 3, fixed: 12, balance: 0, other: 1, ps5: 2 }
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { ...d, topNew: ['New skill tree'] }), { title: 'Dawnwalker: 3 new, 12 fixed, 2 PS5-only', body: 'Update 1.1: New skill tree' })
-  assert.equal(alertCopy('Dawnwalker', 'Update 1.1', d).body, '3 new, 12 fixed, 2 PS5-only.')
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 1, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker: 1 new', body: '1 new.' })
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.1', { new: 0, fixed: 0, balance: 0, other: 4, ps5: 0 }), { title: 'Dawnwalker', body: 'A new update is out' })
-  // s-notes-build-seen-alert (N-12): an update live on PS5 before any notes alerts at once and says so, with no promise of when.
-  assert.deepEqual(alertCopy('Dawnwalker', 'Update 1.3', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false), { title: 'Dawnwalker', body: 'Update 1.3 is out on PS5. No patch notes found yet.' })
-  assert.equal(alertCopy('Dawnwalker', ' ', { new: 0, fixed: 0, balance: 0, other: 0, ps5: 0 }, false).body, 'A new update is out on PS5. No patch notes found yet.')
+test('alert copy, Terry\'s pick (8 Dec 2026): a title saying what happened, the game named once in the body, nothing quoted', () => {
+  assert.deepEqual(alertCopy('Dawnwalker'), { title: 'New PS5 update', body: 'Dawnwalker has a new PS5 update.' })
+  assert.deepEqual(alertCopy('Assassin\'s Creed Valhalla', false, 'Update 1.8.0'),
+    { title: 'New PS5 update', body: 'No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0.' })
+  assert.deepEqual(notesAddedCopy('The Blood of Dawnwalker', 'Update 1.1'), { title: 'Notes added', body: 'The Blood of Dawnwalker Update 1.1 now has patch notes.' })
+  // A display name that starts with the game's name is not doubled; an empty one leaves just the game.
+  assert.equal(notesAddedCopy('Elden Ring', 'Elden Ring Patch 1.17').body, 'Elden Ring Patch 1.17 now has patch notes.')
+  assert.equal(notesAddedCopy('Elden Ring').body, 'Elden Ring now has patch notes.')
+  // No "See what changed." anywhere (HIG: no task instructions).
+  for (const c of [alertCopy('X'), alertCopy('X', false, 'Patch 2'), notesAddedCopy('X', 'Patch 2')]) assert.ok(!/See what changed/.test(c.body))
+  // Iris (8 Dec 2026): a long game name is never cut by us. Over 110 characters the update's name is dropped, never the game's.
+  const longName = 'Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway'
+  assert.equal(alertCopy(longName).body, `${longName} has a new PS5 update.`)
+  assert.equal(alertCopy(longName, false, 'Update 1.0.4').body, `No patch notes found yet for ${longName}.`)
+  assert.equal(notesAddedCopy(longName, 'Update 1.0.4').body, `Patch notes for ${longName} are here.`)
+  assert.ok(notesAddedCopy('Assassin\'s Creed Valhalla', 'Update 1.8.0').body.length <= MAX_ALERT_BODY)
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {
@@ -912,8 +924,8 @@ test('notes arrived: one more alert when notes first appear after a no-notes ale
   const job = q.jobs.find((j) => j.job.releaseId === id && j.outcome.kind === 'notes-arrived')!.job
   const p = job.payload as { aps: { alert: { title: string; body: string }; sound?: string; 'interruption-level': string }; kind: string; digest?: unknown }
   const r = getRelease(db, id)!
-  assert.equal(p.aps.alert.title, `${db.prepare("SELECT name FROM games WHERE id = 'dawnwalker'").get()!.name}: patch notes added`)
-  assert.ok(p.aps.alert.body.startsWith(`${r.displayName}`))
+  assert.deepEqual(p.aps.alert, notesAddedCopy(gameName(db, 'dawnwalker'), r.displayName))
+  assert.equal(p.aps.alert.title, 'Notes added')
   assert.deepEqual([p.kind, p.digest, p.aps.sound, p.aps['interruption-level']], ['notes-arrived', undefined, 'default', 'active'])
   assert.equal(job.collapseId, `${id}#notes`)
   assert.equal(job.targets[0]!.quiet?.from, 0, 'quiet hours travel with the job, so delivery sends it passive inside them')

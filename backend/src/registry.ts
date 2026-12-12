@@ -5,7 +5,7 @@ import type { Platform, Trust } from './types.ts'
 export interface SourceDef {
   id: string
   /** pressIndex: a press site's paged list of update articles; matching articles are opened for their facts. */
-  kind: 'rss' | 'html' | 'steamNews' | 'pressIndex' | 'bluesky' | 'statuspage' | 'mojangNotes' | 'riotNews' | 'bandaiNews' | 'codPatchNotes' | 'poeForum' | 'ubisoftNews' | 'pubgNews' | 'nmsLog' | 'kineticNews'
+  kind: 'rss' | 'html' | 'steamNews' | 'pressIndex' | 'bluesky' | 'statuspage' | 'mojangNotes' | 'riotNews' | 'bandaiNews' | 'codPatchNotes' | 'poeForum' | 'ubisoftNews' | 'pubgNews' | 'nmsLog' | 'kineticNews' | 'zendeskHelp'
   url: string
   platforms: Platform[]
   trust: Trust
@@ -28,6 +28,8 @@ export interface SourceDef {
   notBefore?: string
   /** codPatchNotes: a regex on a patch-notes page's path that picks this game's pages from the shared index ("black-ops-7-season"). */
   slugMatch?: string
+  /** An official, PS5-only source whose articles are published when the patch is out (a studio's patch-notes help center): an article counts as live without saying so. */
+  publishedIsLive?: boolean
 }
 
 /** A game with no readable official source, written down on purpose (docs/ps5-patch-data.md, "Sources of record"). */

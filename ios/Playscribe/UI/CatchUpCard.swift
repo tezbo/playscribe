@@ -20,7 +20,7 @@ struct CatchUpCard: View {
                 }
                 if let top = items.lazy.compactMap({ $0.release.digest?.topNew }).first(where: { !$0.isEmpty }) {
                     VStack(alignment: .leading, spacing: 2) {
-                        ForEach(top.prefix(3), id: \.self) { Text($0).font(PlayscribeFont.footnote).lineLimit(2) }
+                        ForEach(top.prefix(3), id: \.self) { WholeWordText(text: $0, font: PlayscribeFont.footnote, lines: 2, color: PlayscribeRole.textPrimary) }
                     }
                 }
                 ForEach(items.prefix(3), id: \.release.id) { item in
@@ -29,8 +29,8 @@ struct CatchUpCard: View {
                             CoverView(game: item.game, cornerRadius: 6).frame(width: 40)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.game.name.gluingTrailingNumeral).font(PlayscribeFont.headline).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
-                                HStack(spacing: 8) {
-                                    Text(item.release.displayName)
+                                SideBySideUntilAX(spacing: 8) {
+                                    Text(versionsTogether: item.release.displayName)
                                     if let l = item.release.ps4Label { Text(l).fontWeight(.semibold) }
                                     if let v = item.release.ps5Version { Text(v.keepingVersionsTogether).monospacedDigit() }
                                 }

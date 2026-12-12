@@ -16,8 +16,7 @@ Nothing ships to TestFlight by itself. Merging to main never uploads a build; on
      opens that patch). Captures or a recording show each journey.
    - **UX and UI** (designer thread): the release keeps the core purpose, PS5 game update journals, clear and
      first, and new features fit without crowding it.
-3. **On device.** Leo installs the signed-off commit on Terry's own iPhone Duo over USB from Xcode (Debug, the same
-   SHA), so Terry can try it on real hardware before the review. Since 0.2.0 (Terry, 2026-11-02).
+3. **On device.** The signed-off commit goes to TestFlight, so Terry can try it on real hardware before the review. Nothing is installed from a Mac or over USB; every agent runs in the cloud (Terry, 11 Dec 2026).
 4. **Sprint review.** Terry gets a complete, working demo of every new feature in the release, built from the
    signed-off commit: simulator captures in each pose and a clickable walkthrough. The designer helps put it
    together. Go is asked for only at this review.

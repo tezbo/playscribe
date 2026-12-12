@@ -172,13 +172,19 @@ struct NavBackTests {
         #expect(m.backTitle == "Back to Updates")
     }
 
-    /// R-7 (0.5.6, Card C): the open display is one column in both orientations, so an update is pushed there too, as in Closed.
-    @Test func openLandscapeIsOneColumnAndPushes() throws {
+    /// bug-125 (Iris, 9 Dec; amends R-7 0.5.6 Card C): Open held upright (wide) reads as Book, so the update opens in place on
+    /// the right page and nothing is pushed; Open portrait stays one column and pushes, as Closed does.
+    @Test func openUprightIsTwoPagesAndPortraitPushes() throws {
         let m = model()
         m.livePose = .flat
         m.liveRightPage = true
-        #expect(m.pushesReleases)
+        #expect(!m.pushesReleases)
         let r = try #require(m.ps5Releases("kcd2").first)
+        m.openRelease(gameID: "kcd2", releaseID: r.id)
+        #expect(m.nav.detailReleaseID == nil)
+        #expect(m.selectedRelease("kcd2")?.id == r.id)
+        m.liveRightPage = false
+        #expect(m.pushesReleases)
         m.openRelease(gameID: "kcd2", releaseID: r.id)
         #expect(m.nav.detailReleaseID == r.id)
         m.livePose = .tabletop

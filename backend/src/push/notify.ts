@@ -33,6 +33,38 @@ export const digestCounts = (d: Digest): string | null => {
 
 const MAX_HEADLINE = 60
 
+/**
+ * Alert copy, Terry's pick (8 Dec 2026, checked by Ezra, /design/alert-wording-options.md): the title says what happened, the body names
+ * the game once with the update's name, and nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner.
+ * No "See what changed." (HIG: no task instructions). Curly apostrophes in what we write; the game's name is used whole. The app's own
+ * alerts and its in-app pill use the same words (NotificationService, AppModel.pillText).
+ */
+export const ALERT_TITLE = { update: 'New PS5 update', notesAdded: 'Notes added' } as const
+
+/** A body past this falls back to the short form without the update's name (Ezra's 110-character cap). */
+export const MAX_ALERT_BODY = 110
+
+const curly = (s: string) => s.replace(/(\p{L}|\p{N})'(?=\p{L})/gu, '$1\u2019')
+
+/** "<Game> <update name>", the update's name dropped when empty and its leading game name dropped when it repeats it. */
+export const updateLabel = (game: string, update = ''): string => {
+  let u = update.trim()
+  if (u.toLowerCase().startsWith(game.toLowerCase())) u = u.slice(game.length).replace(/^[\s:–-]+/, '')
+  return curly(u ? `${game} ${u}` : game)
+}
+
+const fit = (body: string, fallback: string) => (body.length <= MAX_ALERT_BODY ? body : fallback)
+
+export const ALERT_BODY = {
+  /** Update out with notes already there (A-short). */
+  update: (game: string) => `${curly(game)} has a new PS5 update.`,
+  /** Update out before any notes: the missing notes lead, so a banner cut to two lines still says it (Iris and Nadia, 8 Dec). */
+  noNotes: (game: string, update = '') =>
+    fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
+  /** Notes arrived for an update that alerted without them. */
+  notesAdded: (game: string, update = '') => fit(`${updateLabel(game, update)} now has patch notes.`, `Patch notes for ${curly(game)} are here.`),
+}
+
 /** Text before any colon, at most 60 characters, cut at a word boundary with an ellipsis only when cut. */
 export const headlineOf = (line: string | undefined): string | null => {
   const text = (line ?? '').split(':')[0]!.replace(/\s+/g, ' ').trim()
@@ -43,21 +75,17 @@ export const headlineOf = (line: string | undefined): string | null => {
   return `${(at > 20 ? cut.slice(0, at) : cut).replace(/[\s,;.-]+$/, '')}…`
 }
 
-/**
- * Alert copy (Iris): counts in the title, body "Update <version>: <headline>". The headline is the first clean new line
- * (digest.topNew); when it is missing, or the headings were poor, the body is the counts line, or "A new update is out" when there is nothing to count.
- */
-export const alertCopy = (gameName: string, label: string, d: Digest, hasNotes = true): { title: string; body: string } => {
-  // s-notes-build-seen-alert: the PS5 often has an update before any notes are posted. The alert goes out as soon as the PS5 row
-  // is live and says plainly that there are no notes yet: present tense, no promise of when (N-12). The notes-arrived push follows.
-  if (!hasNotes) return { title: gameName, body: `${label.trim() || 'A new update'} is out on PS5. No patch notes found yet.` }
-  const counts = digestCounts(d)
-  const headline = headlineOf(d.topNew?.[0])
-  return {
-    title: counts ? `${gameName}: ${counts}` : gameName,
-    body: headline ? `${label}: ${headline}` : counts ? `${counts}.` : 'A new update is out',
-  }
-}
+/** The update-out alert: title "New PS5 update", the body naming the game (and, before notes, the update). */
+export const alertCopy = (gameName: string, hasNotes = true, updateName = ''): { title: string; body: string } => ({
+  title: ALERT_TITLE.update,
+  body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName, updateName),
+})
+
+/** The notes-added alert: its own title, so the two alerts for one update never look like duplicates (Ezra, HIG). */
+export const notesAddedCopy = (gameName: string, updateName = ''): { title: string; body: string } => ({
+  title: ALERT_TITLE.notesAdded,
+  body: ALERT_BODY.notesAdded(gameName, updateName),
+})
 
 /** What one release's alert needs to be sent: the payload and the devices, with nothing left to read from the database. */
 export interface PushJob {
@@ -102,7 +130,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, release.displayName, release.digest, hasNotes),
+      alert: alertCopy(game.name, hasNotes, release.displayName),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
@@ -151,7 +179,7 @@ export const notesCollapseId = (releaseId: string) => {
 
 /**
  * s-notes-arrived-alert: a release whose push went out with no notes (notes_pending) earns one more full alert when its notes first
- * appear: "<Game>: patch notes added", body "<display name>: <headline>". Claimed once (notes_pushed_at), the same 72 h guard counted
+ * appear: title "Notes added", body "<Game> <display name> now has patch notes." (notesAddedCopy). Claimed once (notes_pushed_at), the same 72 h guard counted
  * from the release alert, same followers and quiet-hours path. A release that alerted with notes never gets it, so two alerts at most.
  */
 export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHours: number; allow?: boolean; hasApns?: boolean }): { outcome: PushOutcome; job?: PushJob } => {
@@ -166,10 +194,9 @@ export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHou
   if (Date.now() - Date.parse(liveAt) > opts.maxAgeHours * 3600_000) return { outcome: { ...out, skipped: 'tooOld' } }
   if (opts.hasApns === false) return { outcome: { ...out, skipped: 'noApns' } }
   const game = db.prepare('SELECT name FROM games WHERE id = ?').get(release.gameId) as { name: string }
-  const headline = headlineOf(release.headline ?? release.keyChanges?.[0] ?? release.digest.topNew?.[0])
   const payload = {
     aps: {
-      alert: { title: `${game.name}: patch notes added`, body: headline ? `${release.displayName}: ${headline}` : release.displayName },
+      alert: notesAddedCopy(game.name, release.displayName),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',

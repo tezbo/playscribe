@@ -121,7 +121,7 @@ struct SectionBar: View {
                 }
             }
             .onAppear { proxy.scrollTo("section-\(current.rawValue)", anchor: .center) }
-            .onChange(of: current) { withAnimation { proxy.scrollTo("section-\(current.rawValue)", anchor: .center) } }
+            .onChange(of: current) { withAnimation(Motion.moving(.default)) { proxy.scrollTo("section-\(current.rawValue)", anchor: .center) } }
         }
     }
 
@@ -205,12 +205,19 @@ struct PinnedSectionHeader: View {
     var style: SectionBar.Style = .bar
     /// Space above and below the bar, inside its ink.
     var vertical: CGFloat = 0
-    /// The minY, in the scroll view, of a zero-height anchor placed just above this header's Section.
+    /// The minY, in `space`, of a zero-height anchor placed just above this header's Section.
     var anchorY: CGFloat
     /// The anchor's distance above the header at rest (the stack's spacing, if any).
     var gap: CGFloat = 0
     /// Out: true once the header is pinned (it has stopped moving while the anchor scrolls on above it).
     @Binding var pinned: Bool
+    /// The space the header and the anchor are both measured in. The pages pass their list's own content space
+    /// (`contentSpace`): there the anchor's place never changes, so the lazy list dropping it after a restore jumps far down
+    /// leaves a value that is still true. In the scroll view's space that stale value read the bar as at rest: no fade, rows cut
+    /// under it (bug-125, AX5 Book after Open upright).
+    var space: NamedCoordinateSpace = .scrollView
+    /// The name a page gives its lazy list, for `space`.
+    static let contentSpace = "pinnedListContent"
     @State private var headerY: CGFloat = 0
     /// More than any top inset (status bar, toolbar, hinge-free Book margin).
     static let coverAbove: CGFloat = 400
@@ -233,7 +240,7 @@ struct PinnedSectionHeader: View {
                     .accessibilityIdentifier("qaBarPinned").allowsHitTesting(false)
             }
             #endif
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { headerY = $0; update() }
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: space).minY } action: { headerY = $0; update() }
             .onChange(of: anchorY) { update() }
             .zIndex(1)
     }

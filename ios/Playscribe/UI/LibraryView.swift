@@ -53,6 +53,15 @@ struct LibraryView: View {
             try? await Task.sleep(for: .seconds(1.5))
             model.showPressTipIfNeeded()
         }
+        // bug-094 kept with the inline tip (bug-120): a pose change ends it, so an unfold never brings it onto the new layout.
+        .onChange(of: duo.pose) { old, new in model.pressTipPoseChanged("pose \(old.rawValue) to \(new.rawValue)") }
+        .overlay(alignment: .topLeading) {
+            if AppModel.qaTipsOn {
+                Text("t").font(.system(size: 1)).opacity(0.01).allowsHitTesting(false)
+                    .accessibilityIdentifier("qaPressTip")
+                    .accessibilityLabel("tip visible=\(model.pressTipVisible) pose=\(duo.pose.rawValue); " + model.qaPressTipTrail.suffix(6).reversed().joined(separator: "; "))
+            }
+        }
         // Everywhere but Tabletop (no bar) "Library" is the first row of the page, not a navigation-bar large title: the bar's
         // large-title state did not survive Back from a game and left it over the tiles (bug-library-back-scroll-jump, Iris fallback B).
         // Closed landscape (compact height, s-07 Iris call): the title goes inline in the bar beside the buttons, so the first row of
@@ -111,10 +120,7 @@ struct LibraryStage: View {
                 if let game {
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.title2.bold()).lineLimit(3)
                     if let c = model.continueItem, c.game.id == game.id {
-                        Text("New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    }
-                    if let c = model.continueItem, c.game.id == game.id {
-                        Text("New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        Text(versionsTogether: "New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 }
                 if !model.data.collection.isEmpty {
@@ -301,6 +307,8 @@ struct LibraryShelf: View {
         accessibilitySize && (pose == .closed || pose == .tabletop)
     }
     private var chipsAfterTiles: Bool { Self.chipsFollowTiles(pose: duo.pose, accessibilitySize: typeSize.isAccessibilitySize) }
+    /// bug-120 (Iris): where the chips follow the tiles (B-12), the hold tip goes between them, right under the tiles it is about.
+    private func tipAboveChips(_ all: [AppModel.LibraryRow]) -> Bool { chipsAfterTiles && all.count >= 2 && layout == .tiles }
 
     /// Book with any recent update: the hero carousel takes the right page's top; the left page keeps the controls, chips and grid.
     private var heroOnRightPage: Bool {
@@ -317,9 +325,11 @@ struct LibraryShelf: View {
 
     /// Catch-up, PS Plus and notification cards, after the tiles in every pose. In Book they are one page wide and never cross the fold (G-4).
     @ViewBuilder
-    private func topCards(_ all: [AppModel.LibraryRow]) -> some View {
+    private func topCards(_ all: [AppModel.LibraryRow], tip: Bool = true) -> some View {
         let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
         VStack(alignment: .leading, spacing: 14) {
+            // bug-120 (Iris, option A): the quick-actions tip sits right under the tiles, first of the cards, in every pose.
+            if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
             if model.showsNotificationCard, !all.isEmpty, !model.earlyAlertsOfferDue {
                 // Named only after a game the feed tracks: an alert is never promised for one it doesn't (Astro Bot, beta 3).
                 NotificationInviteCard(gameName: all.first(where: { model.feedTracksGame($0.game.id) })?.game.name)
@@ -514,7 +524,7 @@ struct LibraryShelf: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .id("library-title")
                             // The 40 pt peek under the cover: a tap scrolls to the Library (Iris, cover-wrap spec 4).
-                            .onTapGesture { if coverShown { withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("library-title", anchor: .top) } } }
+                            .onTapGesture { if coverShown { withAnimation(Motion.moving(.easeOut(duration: 0.25))) { proxy.scrollTo("library-title", anchor: .top) } } }
                             .accessibilityAddTraits(coverShown ? .isButton : [])
                         if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                     }
@@ -737,6 +747,7 @@ struct LibraryShelf: View {
                 // filled the first screen and no game showed until a scroll (bug-closed-landscape-ax5-no-games, cloud run db9f478),
                 // and in Closed portrait at AX5 the deck and the pills did the same (Quinn on #635). The tiles, then the chips; no
                 // chip is dropped, and nothing else moves.
+                if tipAboveChips(all) && model.pressTipVisible { PressTipLine().transition(.opacity) }
                 if chipsAfterTiles && all.count >= 2 && layout == .tiles {
                     FilterBar().frame(maxWidth: .infinity, alignment: .leading).id(poseKey)
                 }
@@ -746,12 +757,14 @@ struct LibraryShelf: View {
                 // Open and Closed portrait (Iris, v0.5.3): the PS Plus cards and search come after the tiles.
                 if portraitTilesFirst && closedWide {
                     // Closed landscape (Iris, v0.5.3): switch and search, chips, tiles, then the deck, the PS Plus card.
+                    // bug-120: the hold tip goes right under the tiles, so here it comes before the deck.
+                    if !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine().transition(.opacity) }
                     if !model.latestDeck.isEmpty {
                         LatestUpdatesDeck(cards: model.latestDeck).frame(maxWidth: .infinity, alignment: .leading)
                     } else if !model.data.collection.isEmpty {
                         CaughtUpCard().frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    topCards(all)
+                    topCards(all, tip: false)
                 } else if portraitTilesFirst {
                     // While the field is focused or has text, News and the alerts / PS Plus cards step aside (not in the tree, so
                     // hidden from VoiceOver too, and no animation to reduce): deck, chips, tiles, then the field, so the matching
@@ -800,7 +813,7 @@ struct LibraryShelf: View {
         .onChange(of: model.libraryListOpenTick) { _, _ in
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(200))
-                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("libraryListControls", anchor: .top) }
+                withAnimation(Motion.moving(.easeOut(duration: 0.25))) { proxy.scrollTo("libraryListControls", anchor: .top) }
             }
         }
         // bug-075 ac_scroll: a pose or fold change rebuilds the page; go back to the card or tile row that was at the top.
@@ -853,7 +866,10 @@ struct LibraryShelf: View {
         }
         // Tabletop only (Quinn, a8859d3): scrolled, the lower half's top edge cut a headline through its glyphs. The same edge as
         // the "What is sent" sheet. Not in other poses: a soft-edge mask there hid the Open portrait title (see below).
-        .modifier(ScrolledTopEdge(active: duo.pose == .tabletop, ink: PlayscribeRole.bg))
+        // Open portrait too (bug-open-library-top-edge-slice): the top edge under the floating toolbar cut chips and headlines at full
+        // brightness. The overlay shows only once scrolled, so the large title is never touched (not a mask: 354d15c, 9914a80).
+        .modifier(ScrolledTopEdge(active: duo.pose == .tabletop || (duo.pose == .flat && !duo.isLandscape), ink: PlayscribeRole.bg,
+                                  fixedFade: duo.pose == .flat ? 26 : nil))
         // bug-library-tabbar-edge-fade (R-7): tiles fade out where the page ends above the floating tab bar, as on the game page.
         // Not in Tabletop: its lower half keeps its own edges.
         .fadesAtBottomEdge(active: duo.pose != .tabletop,
@@ -1030,14 +1046,14 @@ struct LibraryListControls: View {
 
     private func toggle(_ k: Kind) {
         let opening = openList != k
-        withAnimation(.easeOut(duration: 0.15)) { openList = opening ? k : nil }
+        withAnimation(Motion.moving(.easeOut(duration: 0.15))) { openList = opening ? k : nil }
         if opening { model.libraryListOpenTick += 1 }
     }
 
     private func choiceRow(_ title: String, subtitle: String? = nil, selected: Bool, id: String, action: @escaping () -> Void) -> some View {
         Button {
             action()
-            withAnimation(.easeOut(duration: 0.15)) { openList = nil }
+            withAnimation(Motion.moving(.easeOut(duration: 0.15))) { openList = nil }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Image(systemName: "checkmark").opacity(selected ? 1 : 0).accessibilityHidden(true)
@@ -1272,7 +1288,7 @@ struct ContinueText: View {
             }
             Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.title2).foregroundStyle(PlayscribeRole.textPrimary)
                 .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-            Text(fresh ? "\(release.displayName) is here. Catch up, then jump back in." : release.displayName)
+            Text(versionsTogether: fresh ? "\(release.displayName) is here. Catch up, then jump back in." : release.displayName)
                 .font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textSecondary)
         }
         .padding(.horizontal, 4)
@@ -1758,7 +1774,7 @@ struct NotificationInviteCard: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 // Two lines, whole words: in Tabletop the rail narrows the card and one line cut it to "…patch d…" (#816).
-                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                Text(headline).font(PlayscribeFont.headline).lineLimit(2).fixedSize(horizontal: false, vertical: true) // wholeword-ok: our own two short lines, no feed text
                     .accessibilityAddTraits(.isHeader)
                 HStack(spacing: 12) { buttons }
             }
@@ -1875,7 +1891,7 @@ struct ContinueTile: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(fresh ? (model.freshLabel(release) ?? FreshCopy.newUpdate).uppercased() : "CONTINUE").font(PlayscribeFont.caption2).tracking(1).foregroundStyle(PlayscribeRole.action)
                         Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold)).lineLimit(2)
-                        Text(release.displayName).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                        Text(versionsTogether: release.displayName).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                     .padding(10)
                 }
@@ -1996,12 +2012,16 @@ extension View {
 struct ScrolledTopEdge: ViewModifier {
     var active: Bool
     var ink: Color
+    /// A fixed fade at every text size and no opaque band (R-7's 26 pt): the Open portrait edge (bug-open-library-top-edge-slice, Iris:
+    /// the scaled band hid 90 to 100 pt of the page at AX5). Nil keeps the scaled band and fade of Tabletop and the sheets.
+    var fixedFade: CGFloat? = nil
     @ScaledMetric(relativeTo: .body) private var edgeBand: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var edgeFade: CGFloat = 24
     @State private var scrolled = false
     @State private var visibleHeight: CGFloat = 0
 
     private var heights: (band: CGFloat, fade: CGFloat) {
+        if let fixedFade { return (0, fixedFade) }
         guard visibleHeight > 0 else { return (edgeBand, edgeFade) }
         let k = min(1, visibleHeight * 0.15 / (edgeBand + edgeFade))
         return (edgeBand * k, edgeFade * k)
@@ -2016,7 +2036,7 @@ struct ScrolledTopEdge: ViewModifier {
                     if scrolled {
                         VStack(spacing: 0) {
                             Rectangle().fill(PlayscribeRole.textSecondary.opacity(0.25)).frame(height: 0.5).background(ink)
-                            ink.frame(height: heights.band)
+                            if heights.band > 0 { ink.frame(height: heights.band) }
                             LinearGradient(stops: [.init(color: ink, location: 0), .init(color: ink.opacity(0.85), location: 0.35),
                                                    .init(color: ink.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
                                 .frame(height: heights.fade)
@@ -2147,5 +2167,25 @@ struct CoverSettle: ScrollTargetBehavior {
     }
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
         target.rect.origin.y = Self.rest(target.rect.minY, coverEnd: coverEnd)
+    }
+}
+
+/// bug-120 (Iris, option A): the quick-actions tip as one line of secondary text under the Library tiles. No card, no fill,
+/// nothing tappable (G-4 holds if the tiles ever sit on a Tabletop stage). Wraps on whole words and never truncates. VoiceOver
+/// reads it as plain text in reading order, with no traits or hint.
+struct PressTipLine: View {
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "hand.tap").accessibilityHidden(true)
+            Text(AppModel.pressTipText).fixedSize(horizontal: false, vertical: true)
+        }
+        .font(PlayscribeFont.subheadline)
+        .foregroundStyle(PlayscribeRole.textSecondary)
+        // 12 pt above and below: the stack around it already spaces 14 pt.
+        .padding(.vertical, -2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .combine)
+        .namedFrame("pressTip")
     }
 }

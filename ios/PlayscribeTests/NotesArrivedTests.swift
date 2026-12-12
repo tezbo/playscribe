@@ -34,10 +34,10 @@ struct NotesArrivedTests {
         }
     }
 
-    @Test("The foreground pill says Patch notes added, and keeps the New on PS5 words for a new release (N-7)")
+    @Test("The foreground pill uses the alert's words: Notes added, or New PS5 update for a new release (N-7)")
     func pillWords() {
-        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: true) == "Patch notes added: Dawnwalker Update 1.1")
-        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: false) == "New on PS5: Dawnwalker Update 1.1")
+        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: true) == "Notes added: Dawnwalker Update 1.1")
+        #expect(AppModel.pillText(game: "Dawnwalker", release: "Update 1.1", notesArrived: false) == "New PS5 update: Dawnwalker Update 1.1")
     }
 
     @Test("Showing the notes pill leaves a read release read and the badge unchanged; a later release pill clears the notes wording (N-8)")

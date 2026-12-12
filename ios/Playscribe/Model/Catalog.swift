@@ -351,20 +351,30 @@ struct PS5Index {
 
     func entry(igdb: Int) -> Entry? { byIGDB[igdb].map { entries[$0] } }
 
+    /// Apostrophes players leave out: "assassins creed" must find "Assassin’s Creed" (bug-115), so they join their word
+    /// instead of splitting it. Every other mark (colon, hyphen, full stop, ampersand) is a space.
+    private static let apostrophes: Set<Character> = ["'", "\u{2019}", "\u{2018}", "\u{02BC}", "\u{00B4}", "`"]
+
     static func fold(_ s: String) -> String {
         let plain = s.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: nil)
-        let mapped = plain.map { $0.isLetter || $0.isNumber ? $0 : " " }
+        let mapped = plain.compactMap { c -> Character? in apostrophes.contains(c) ? nil : c.isLetter || c.isNumber ? c : " " }
         return String(mapped).split(separator: " ").joined(separator: " ")
     }
+
+    /// The folded text with its spaces gone, so "spiderman" finds "Spider-Man" and "farcry" finds "Far Cry" (bug-115).
+    static func squashed(_ folded: String) -> String { folded.replacingOccurrences(of: " ", with: "") }
 
     /// Best matches, most relevant first: whole name, prefix, word prefix, substring; ties keep popularity order, except that
     /// the editions of one yearly series in the same tier take their slots newest released first (bug-105).
     func search(_ query: String, limit: Int = 30, now: Date = .now) -> [CatalogGame] {
         let q = Self.fold(query)
         guard q.count >= 2 else { return [] }
+        let qs = Self.squashed(q)
         var scored: [(Int, Int)] = []
         for (k, name) in folded.enumerated() {
             var score = name == q ? 0 : name.hasPrefix(q) ? 1 : name.contains(" " + q) ? 2 : name.contains(q) ? 3 : -1
+            // Typed without the name's own spaces or hyphens ("spiderman", "farcry 6"): a substring hit, after real ones.
+            if score < 0, qs.count >= 4, Self.squashed(name).contains(qs) { score = 3 }
             // Aliases ("GTA", "AC") only count when the name itself did not match. An alias equal to the query or starting
             // with it ranks like a name prefix, so "ac" finds Assassin's Creed above substring hits; word-prefix aliases rank last.
             if score < 0 {
@@ -376,7 +386,28 @@ struct PS5Index {
             if score >= 0 { scored.append((score, k)) }
         }
         scored.sort { $0.0 != $1.0 ? $0.0 < $1.0 : $0.1 < $1.1 }
-        return newestEditionFirst(scored, now: now).prefix(limit).map { game(entries[$0.1]) }
+        return releasedFirst(newestEditionFirst(scored, now: now), now: now).prefix(limit).map { game(entries[$0.1]) }
+    }
+
+    /// Within one relevance tier a game that is out keeps its popularity slot ahead of one not out yet, for every title and
+    /// not only yearly editions (bug-122: "god of war" listed the unreleased God of War Laufey above Ragnarök). Undated games
+    /// count as out, since the index leaves old games undated. Order inside each group is unchanged.
+    private func releasedFirst(_ scored: [(Int, Int)], now: Date) -> [(Int, Int)] {
+        let today = now.formatted(Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day())
+        func notOut(_ k: Int) -> Bool {
+            guard let d = (entries[k].f ?? entries[k].d).map({ String($0.prefix(10)) }) else { return false }
+            return d > today
+        }
+        var out: [(Int, Int)] = []
+        var i = 0
+        while i < scored.count {
+            var j = i
+            while j < scored.count, scored[j].0 == scored[i].0 { j += 1 }
+            let tier = scored[i..<j]
+            out += tier.filter { !notOut($0.1) } + tier.filter { notOut($0.1) }
+            i = j
+        }
+        return out
     }
 
     /// The series a yearly edition belongs to: its folded name without the trailing year ("ea sports fc" for EA Sports FC 27,

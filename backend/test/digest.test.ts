@@ -159,3 +159,31 @@ test('a heading of symbols only does not make a group, when read or when stored 
   assert.deepEqual(stored.notes.map((x) => [x.title, x.items.length]), [['Bug fixes', 3]])
   assert.deepEqual(mergeSameTitledGroups([{ title: '___', items: [it('Fixed a hang.')] }]).notes.map((x) => x.title), ['Changes'])
 })
+
+test('bug-116: a group of trophies or achievements never leads or lists (Valhalla 1.8.0 led with "Ivaldi\'s Heir: Fully upgrade a Divine Gear")', async () => {
+  const { headlinesOf } = await import('../src/digest.ts')
+  const item = (text: string, category: string = 'new') => ({ text, category, pcOnly: false, ps5ProOnly: false })
+  const notes = [
+    { title: 'New Achievements', items: [item("Ivaldi's Heir: Fully upgrade a Divine Gear"), item('Circle of Renewal: Complete a New Game+ run')] },
+    { title: 'New Game+', items: [item('You can now start a new Viking quest with your gear, skills and Rune Forge upgrades intact')] },
+  ]
+  const h = headlinesOf(notes as never, '')
+  assert.equal(h.headline, 'You can now start a new Viking quest with your gear, skills and Rune Forge upgrades intact')
+  assert.ok(![h.headline, ...(h.keyChanges ?? [])].some((t) => /Ivaldi|Circle of Renewal/.test(t ?? '')))
+  // A fix to an achievement is still a fix: only a group whose title says trophies is skipped.
+  const fix = headlinesOf([{ title: 'Fixed', items: [item('Fixed the Reflective Revenge trophy not unlocking on PS5', 'fixed')] }] as never, '')
+  assert.match(fix.headline ?? '', /Reflective Revenge trophy/)
+})
+
+test('bug-116 follow-up: a group of achievement fixes, a car-class trophy and a store item are not a checklist and keep their place', async () => {
+  const { headlinesOf } = await import('../src/digest.ts')
+  const item = (text: string) => ({ text, category: 'fixed', pcOnly: false, ps5ProOnly: false })
+  for (const title of ['Achievement Fixes', '964 Trophy', 'MX-5 Trophy', 'Trophy Lodge UI']) {
+    const h = headlinesOf([{ title, items: [item('Fixed the finish line check so a lap counts once on every track')] }] as never, '')
+    assert.match(h.headline ?? '', /finish line/, title)
+  }
+  for (const title of ['Achievements', 'New Achievements', 'Trophies & Achievements', '🏆 Steam Achievements']) {
+    const h = headlinesOf([{ title, items: [item('Ivaldi\u2019s Heir: Fully upgrade a Divine Gear to the top level')] }] as never, '')
+    assert.equal(h.headline, undefined, title)
+  }
+})

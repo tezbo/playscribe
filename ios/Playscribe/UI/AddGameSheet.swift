@@ -42,6 +42,15 @@ struct AddGameSheet: View {
     /// Keyboard height while it is up (Iris, 0.5.0 Tabletop sheets: if the lower half minus the
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
+    /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
+    /// results lead. They return the moment the keyboard goes away; nothing is dropped from the sheet.
+    /// bug-131 (Jun, beta 3): the same at standard size once a game is picked. The "Add N games" bar then rides the keyboard and the
+    /// header still left only the top of the first result above it, so a tap in that row's middle landed on the bar. Same rule, any size.
+    private var typingCompact: Bool {
+        duo.pose == .closed && (typeSize.isAccessibilitySize || !picked.isEmpty) && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
+    }
     @FocusState private var searchFocused: Bool
     private var draftKey: String {
         "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")"
@@ -105,7 +114,7 @@ struct AddGameSheet: View {
                     }
                 }
             }
-            .navigationTitle(titleHidden || duo.pose == .tabletop ? "" : sheetTitle)
+            .navigationTitle(titleHidden || typingCompact || duo.pose == .tabletop ? "" : sheetTitle)
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
@@ -128,7 +137,7 @@ struct AddGameSheet: View {
             .toolbar(duo.pose == .tabletop && !custom ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
-                    if !picked.isEmpty && !custom { addPickedButton(height: 44).frame(maxWidth: .infinity) }
+                    if !picked.isEmpty && !custom && duo.pose == .tabletop { addPickedButton(height: 44).frame(maxWidth: .infinity) }
                 }
             }
             .toolbar {
@@ -149,9 +158,10 @@ struct AddGameSheet: View {
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {
-                // While the keyboard is up the same button rides the keyboard's toolbar instead (Iris, J-6c): the system lays the list out
-                // above it, so no result can sit under it. When the keyboard goes it returns to this pinned bar.
-                if !picked.isEmpty && !custom && keyboardHeight == 0 { addPickedBar }
+                // bug-121 (Jun, beta 2): outside Tabletop the pinned bar stays while the keyboard is up. The system lifts it above the
+                // keyboard and lays the list out above it, so no result sits under the button. The keyboard toolbar's button floated over the list and
+                // sat on a row's second line. Tabletop keeps the keyboard toolbar's button (#810): its lower half has no room for a 72 pt bar.
+                if !picked.isEmpty && !custom && (keyboardHeight == 0 || duo.pose != .tabletop) { addPickedBar }
             }
         }
         // Trailing placement on the inner display keeps the sheet's bar vertical and in the
@@ -175,11 +185,13 @@ struct AddGameSheet: View {
         .accessibilityIdentifier("addPicked")
     }
 
-    /// The pinned confirm bar: a 56 pt button in a 72 pt strip (Tabletop, Iris).
+    /// The pinned confirm bar: a 56 pt button in a 72 pt strip, slimmed to a 44 pt button in a 52 pt strip while the keyboard is
+    /// up, so it covers less of the results (Iris on #924; 44 pt is the HIG minimum target).
     private var addPickedBar: some View {
-        addPickedButton(height: 56)
+        let slim = keyboardHeight > 0
+        return addPickedButton(height: slim ? 44 : 56)
             .padding(.horizontal, 16)
-            .frame(minHeight: 72)
+            .frame(minHeight: slim ? 52 : 72)
             .background(.bar)
             .tappableFrame()
     }
@@ -307,7 +319,7 @@ struct AddGameSheet: View {
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                     } else {
-                        statusPicker
+                        if !typingCompact { statusPicker }
                         // The whole row takes focus, not just the UITextField's own frame: a tap in the row padding did nothing once the
                         // field lost its tap gesture (86f771c Mac log: taps at x=20 and x=36 outside the field frame never focused it).
                         // The tap gesture is on a clear view BEHIND the field, not on the field: a tap on the field itself goes to the
@@ -343,12 +355,16 @@ struct AddGameSheet: View {
                     }
                 }
                 let rows = results
-                Section(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5") {
+                Section {
                     if rows.isEmpty {
                         Text("No PS5 game matches ‘\(debounced)’").foregroundStyle(PlayscribeRole.textSecondary)
                         Button("Add ‘\(debounced)’ yourself") { customName = debounced; custom = true }.hitTarget()
                     }
                     ForEach(rows) { g in AddRow(game: g, status: status, selected: picked[g.id] != nil) { tap(g) } }
+                } header: {
+                    if !typingCompact {
+                        Text(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5")
+                    }
                 }
                 Section {
                     Button { customName = query; custom = true } label: {
@@ -502,7 +518,7 @@ struct OnboardingView: View {
         guard now else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(80))   // after the inset has laid out
-            withAnimation(.snappy) { scroll.scrollTo(edge: .bottom) }
+            withAnimation(Motion.moving(.snappy)) { scroll.scrollTo(edge: .bottom) }
         }
     }
 
@@ -510,7 +526,7 @@ struct OnboardingView: View {
     /// Added toast sat over "PlayStation account import is planned..."). Not tappable, and zero when no toast shows.
     private var toastRoom: some View {
         Color.clear.frame(height: model.toast == nil ? 0 : model.messageInset).allowsHitTesting(false)
-            .animation(.snappy, value: model.toast == nil)
+            .animation(Motion.moving(.snappy), value: model.toast == nil)
     }
 
     var body: some View {

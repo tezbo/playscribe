@@ -287,7 +287,7 @@ struct ReleasePage: View {
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
-        let status = PS5StatusLines(r)
+        let status = inPlace ? PS5StatusLines.inPlace(r) : PS5StatusLines(r)
         VStack(alignment: .leading, spacing: 12) {
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
@@ -435,6 +435,7 @@ struct NoNotesPage<Contents: View>: View {
 /// The game's official website and patch notes (info links); Link opens the default browser.
 /// In the Contents, so in Tabletop they're on the flat half.
 struct GameLinks: View {
+    @Environment(AppModel.self) private var model
     var game: CatalogGame
     /// The row's available width and the width both links need side by side. FlowLayout reported one row's height
     /// when asked with no width and then wrapped when placed, so the second link landed under the chip row
@@ -466,7 +467,7 @@ struct GameLinks: View {
             Link(destination: url) { Label("Official website", systemImage: "arrow.up.right.square").frame(minHeight: 44).contentShape(Rectangle()) }.tappableFrame()
         }
         if let url = links?.patchNotes {
-            Link(destination: url) { Label(LinkHost.label("All patch notes", url), systemImage: "arrow.up.right.square").frame(minHeight: 44).contentShape(Rectangle()) }.tappableFrame().accessibilityHint("Opens in browser")
+            Link(destination: url) { Label(LinkHost.patchNotesLabel(url, steamHasPS5Notes: model.steamHasPS5Notes(game.id)), systemImage: "arrow.up.right.square").frame(minHeight: 44).contentShape(Rectangle()) }.tappableFrame().accessibilityHint("Opens in browser")
         }
     }
 }
@@ -614,7 +615,7 @@ struct GameBasicsView: View {
                 // Collapsed: four lines ending on a whole word (G-8), never "conflicts swe…". Open: the full text with its links.
                 if storyOpen { LinkedTextView(text: story).font(PlayscribeFont.body) }
                 else { WholeWordText(text: LinkedText.clean(story), font: PlayscribeFont.body, lines: 4, color: nil) }
-                Button(storyOpen ? "Less" : "More") { withAnimation(.snappy) { storyOpen.toggle() } }
+                Button(storyOpen ? "Less" : "More") { withAnimation(Motion.moving(.snappy)) { storyOpen.toggle() } }
                     .font(PlayscribeFont.subheadline.weight(.semibold)).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()).tappableFrame()
             }
             // A game with no details is never blank: one line says more is coming.
@@ -770,7 +771,7 @@ struct TrailerView: View {
             let h = max(0, min(geo.size.width * 9 / 16, geo.size.height - captionRoom))
             VStack(spacing: 0) {
                 Color.black.frame(width: h * 16 / 9, height: h)
-                    .overlay { WebSurface(webView: controller.webView) }
+                    .overlay { InlineVideoSurface(controller: controller, title: name) }
                     .overlay { VideoStartCover(controller: controller, posterAsset: nil, game: gameID.flatMap { model.game($0) }) }
                     .frame(maxWidth: .infinity)
                 Text(name).font(PlayscribeFont.headline).foregroundStyle(.white)
@@ -809,7 +810,8 @@ struct ContentsView: View {
     /// polish-pose-change-scroll-anchor (Jun, beta 7: unfolding to Tabletop landed the list at the top of the page): the update list
     /// comes back at the row and the distance into it that the one-column page saved, the way GamePageColumn restores it.
     private func restoreList() {
-        guard model.section(gameID) == .updates, duo.pose == .tabletop,
+        // Tabletop, and Book (bug-125: folding between Book and Open held upright keeps the list where the reader left it, Iris).
+        guard model.section(gameID) == .updates, duo.pose == .tabletop || duo.pose == .book,
               let place = ReadingPlace.parseRowPlace(model.nav.anchors[ReadingPlace.listKey(gameID)]) else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(150))
@@ -853,12 +855,13 @@ struct ContentsView: View {
                     }
                     // Tabletop, Companion: the Trophies and Maps rows first in the lower panel's scroll, so a row that wraps at
                     // AX5 grows and pushes the rest down. Pinned under the bar they were held to 44 pt and overlapped (Quinn, 3c8ed67).
+                    if duo.pose == .tabletop { CompanionGlanceRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     if duo.pose == .tabletop { CompanionLinkRows(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing) }
                     // Book: the edge that faces the hinge keeps 24 pt clear of the division band (r054-book-gamepage-hinge-inset).
                     ContentsHead(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
                         .background(alignment: .bottom) {
                             Color.clear.frame(height: 0)
-                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { anchorY = $0 }
+                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(PinnedSectionHeader.contentSpace)).minY } action: { anchorY = $0 }
                         }
                     Section {
                         ContentsBody(gameID: gameID).padding(.leading, leading).padding(.trailing, trailing)
@@ -866,7 +869,8 @@ struct ContentsView: View {
                         if duo.pose == .book {
                             // Pinned, the list fades out under it as in one column (Quinn, #521: "Patch 1.7" was sliced).
                             PinnedSectionHeader(gameID: gameID, ink: PlayscribeRole.bg, inset: 0, style: .contents, vertical: 6,
-                                                anchorY: anchorY, gap: 14, pinned: $tocPinned)
+                                                anchorY: anchorY, gap: 14, pinned: $tocPinned,
+                                                space: .named(PinnedSectionHeader.contentSpace))
                                 .padding(.leading, leading).padding(.trailing, trailing)
                                 .background(PlayscribeRole.bg)
                         }
@@ -874,6 +878,8 @@ struct ContentsView: View {
                 }
                 .padding(.top, duo.pose == .book ? 0 : 14)
                 .padding(.bottom, 14)
+                // The header and its anchor are measured here, where the anchor's place survives the list dropping it (bug-125).
+                .coordinateSpace(.named(PinnedSectionHeader.contentSpace))
             }
             // Tabletop only, as the Library shelf (#487): scrolled, the list's top edge cut a Contents row through its glyphs at
             // AX5 (Iris, 21efef8 still: "Better targeting, look-on…"). The panel is the surface role, so the edge is too.
@@ -885,7 +891,7 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
             .onChange(of: duo.pose) { restoreList() }
-            // Saved here, restored in the one-column poses and Tabletop; Book does not yet scroll to it (card follow-up).
+            // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
@@ -1141,8 +1147,8 @@ struct InlineNoteResults: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(NoteHit.bolded(h.line, query: model.noteQuery)).font(PlayscribeFont.subheadline).lineLimit(3)
-                        HStack(spacing: 6) {
-                            Text(h.release.displayName).font(PlayscribeFont.caption)
+                        SideBySideUntilAX(spacing: 6) {
+                            Text(versionsTogether: h.release.displayName).font(PlayscribeFont.caption)
                             Text(h.pcOnly ? "PC only" : h.section).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                         }
                     }
@@ -1211,6 +1217,8 @@ struct ReleaseTimeline: View {
         Button {
             // J-1: Book (and Tabletop, where the Page is the standing half) the Page shows it; the one-column poses (Closed, Open
             // both ways) push it as its own screen without selecting it, so Back returns to the update underneath (0.5.6 hotfix).
+            // A turn the player chose gets one soft tap in Book, where the page slides in (m-motion-haptics-1-touch).
+            if duo.pose == .book, !selected { Haptics.pageTurn() }
             model.listTap(gameID, releaseID: r.id, pushes: duo.oneColumn)
         } label: {
             // s-06: patch name first, headline second, then the date and the PS5 line (UpdateRow.swift).
@@ -1425,6 +1433,9 @@ struct ReleaseDetailView: View {
                 ?? (liveOffset > 0 ? String(Int(liveOffset)) : nil)
         }
         .onAppear {
+            #if INTERNAL
+            NotificationService.shared.qaScheduleLog += "; detail appeared \(releaseID), found \(model.release(gameID, releaseID) != nil), restore \(model.nav.anchors[Self.restoreKey(releaseID)] ?? "none")"
+            #endif
             guard let saved = model.nav.anchors[Self.restoreKey(releaseID)] else { return }
             model.nav.anchors[Self.restoreKey(releaseID)] = nil
             let mark = ReadingPlace.mark(saved)
@@ -1537,7 +1548,7 @@ struct LinksSheet: View {
         if let game = model.game(gameID) {
             let links = game.igdbID.flatMap { GameInfoStore.shared.basics[$0] }?.links
             if let u = links?.official { out.append(Row(id: "official", title: "Official website", url: u)) }
-            if let u = links?.patchNotes { out.append(Row(id: "notes", title: LinkHost.label("All patch notes", u), url: u)) }
+            if let u = links?.patchNotes { out.append(Row(id: "notes", title: LinkHost.patchNotesLabel(u, steamHasPS5Notes: model.steamHasPS5Notes(gameID)), url: u)) }
         }
         if let r = model.readerRelease(gameID), let u = r.links?.steamNotes { out.append(Row(id: "steam", title: LinkHost.label("Read full notes", u), url: u)) }
         return out

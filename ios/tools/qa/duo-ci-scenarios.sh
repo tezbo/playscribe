@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tourgate-std tourgate-ax5 tourgate-std-closed tourgate-ax5-closed bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -114,7 +114,15 @@ banner() {
   done
   # Give the screen time to settle and sim-use time to see the app before the still.
   for n in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | head -2 | grep -q 'App: Playscribe' && break; sleep 1; done; sleep 3; }
-for s in $SCEN; do echo "##### $s"; case $s in
+# The window size from a `sim-use ui` outline, as "W H": its "App: … WxH" line, never line 1. sim-use can print an "[i] Screen
+# orientation could not be confirmed" note first (flat 180 landscape-left), and that note in $((H - 40)) was an arithmetic error
+# that abandoned the whole scenario loop while the job still passed (tourgate-std, run 48852964388: Book only, line 699).
+appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
+  if [ -n "$l" ]; then sed -E 's/.* ([0-9]+)x([0-9]+).*/\1 \2/' <<<"$l"; else echo "${2:-400} ${3:-669}"; fi; }
+# Every scenario sets LOOP_OK=1 only after its case returns. A shell error inside a scenario abandons the rest of the loop; without
+# this the line after the loop saw no FAILED and exited 0, so a shoot that stopped early read as a pass.
+LOOP_OK=1
+for s in $SCEN; do echo "##### $s"; LOOP_OK=0; case $s in
 continuity) # row 8: open game scrolled mid-update, fold 0, 90, 180, 120, 0
   launch -qaRoute gamepage/dawnwalker -qaOverlay YES
   sim-use swipe --from 233,520 --to 233,220 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
@@ -126,6 +134,45 @@ trailer) # row 3: reflection element + 3 taps in the upper half, portrait Tablet
   fold 90 portrait; snap trailer 1-tabletop-before
   for y in 60 200 330; do sim-use tap -x 335 -y $y --device "$UDID" >/dev/null 2>&1; sleep 1; done
   snap trailer 2-tabletop-after-3-upper-taps ;;
+openedge) # bug-open-library-top-edge-slice: Open portrait Library and Updates, std and AX5, at rest and mid-scroll (top and bottom edges)
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 portrait; snap openedge "1-library-${sz%%:*}-rest"
+    for k in 1 2 3; do sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap openedge "2-library-${sz%%:*}-scroll$k"; done
+    launch -qaRoute two-update/updates -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 portrait; snap openedge "3-updates-${sz%%:*}-rest"
+    for k in 1 2; do sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap openedge "4-updates-${sz%%:*}-scroll$k"; done
+  done ;;
+addpicked) # bug-121: Type it with a game picked and a second search typed, keyboard up, so "Add 1 game" rides the keyboard over the results; Closed, Book and Open portrait, std and AX5
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; sleep 9; snap addpicked "1-closed-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 9; snap addpicked "2-book-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
+    launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
+  done ;;
+covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover at std, AX1 to AX5 (the caption steps down only where it collides with the top controls)
+  for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
+    launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"
+    launch -qaRoute library/playing -qaOverlay YES -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "2-closed-portrait-${sz%%:*}-overlay"
+  done
+  # the widest caption: Star Wars: Galactic Racer (a long name) at AX3 to AX5
+  for sz in AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
+    launch -qaRoute hero-art/381248 -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "3-galacticracer-${sz%%:*}"
+  done ;;
+navtitle) # bug-update-navtitle-midword-ax5: the update page with a very long patch name at AX5, Closed and Open portrait; the bar carries no title, so nothing is cut mid-word
+  launch -qaRoute long-title/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap navtitle 1-closed-ax5
+  launch -qaRoute long-title/dawnwalker -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 4; snap navtitle 2-open-portrait-ax5 ;;
+newserr) # bug-book-news-error-midword-ax5: a game's News section with every news load failing (its "Couldn't load news" line) in Book and Open landscape at AX5 and std; no word may break across lines
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute news-error/dawnwalker -UIPreferredContentSizeCategoryName ${sz#*:}; fold 120 landscape-left; sleep 6; snap newserr "1-book-${sz%%:*}"
+    launch -qaRoute news-error/dawnwalker -UIPreferredContentSizeCategoryName ${sz#*:}; fold 180 landscape-left; sleep 6; snap newserr "2-open-landscape-${sz%%:*}"
+  done ;;
+bookmore) # bug-book-more-menu-no-swap-sides: the game page's More menu in Book and Open landscape (Swap sides belongs after Share, D-10) and in Closed (no Swap sides)
+  launch -qaRoute gamepage/dawnwalker; fold 120 landscape-left; sleep 5
+  echo "tap More: $(sim-use tap "#rail.more" --wait-timeout 5 --device "$UDID" 2>&1 | head -2)"; sleep 2; snap bookmore 1-book-more
+  launch -qaRoute gamepage/dawnwalker; fold 180 landscape-left; sleep 5
+  echo "tap More: $(sim-use tap "#rail.more" --wait-timeout 5 --device "$UDID" 2>&1 | head -2)"; sleep 2; snap bookmore 2-open-landscape-more
+  launch -qaRoute gamepage/dawnwalker; sleep 4
+  echo "tap More: $(sim-use tap "#rail.more" --wait-timeout 5 --device "$UDID" 2>&1 | head -2)"; sleep 2; snap bookmore 3-closed-more ;;
 closedax5) # row 1: Closed outer landscape at AX5
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap closedax5 1-closed-landscape-ax5
@@ -156,7 +203,7 @@ ax5landscape) # row 1 repeat: alternate swipe origin, then try to reach "Turn on
 alertscard) # row 1: Closed landscape AX5, scroll by element until "Turn on alerts" and "Not now" are whole on screen, then shoot
   launch -qaRoute library/playing -qaOrientation landscape -qaOverlay YES -UIPreferredContentSizeCategoryName $AX5
   snap alertscard 1-before
-  H=$(sim-use ui --device "$UDID" 2>/dev/null | head -1 | sed -E 's/.* ([0-9]+)x([0-9]+) .*/\2/')
+  read -r _ H <<<"$(appsize "$(sim-use ui --device "$UDID" 2>/dev/null)" 400 678)"
   for i in $(seq 1 25); do
     ui=$(sim-use ui --device "$UDID" 2>/dev/null)
     verdict=$(echo "$ui" | python3 -c '
@@ -202,6 +249,23 @@ lane) # AX/VoiceOver lane (0.6.0): LANE_ROUTES (space list of -qaRoute values), 
     launch -qaRoute "$r" -qaOrientation portrait -UIPreferredContentSizeCategoryName $size; fold 90 portrait; snap lane "$n-3-tabletop"
     [ "${LANE_SCROLL:-no}" = yes ] && { scroll_end 300,900 300,520 tabletop; snap lane "$n-3b-tabletop-end"; }
   done ;;
+glance) # companion-igdb-base-b: Companion's At a glance in six poses, std and AX5, with all four facts and with Modes only (-qaCompanionFacts all|modes)
+  for v in all modes; do for sz in std AX5; do
+    size=UICTContentSizeCategoryL; [ $sz = AX5 ] && size=$AX5
+    open() { launch -qaRoute companion-tips/dawnwalker -qaCompanionFacts $v -UIPreferredContentSizeCategoryName $size "$@"; }
+    n="$v-$sz"
+    open; snap glance "$n-1-closed-portrait"
+    open -qaOrientation landscape; snap glance "$n-2-closed-landscape"
+    open; fold 90 portrait; snap glance "$n-3-tabletop"
+    # Tabletop's lower panel carries the block (the stage cannot scroll): the top of its scroll, then its end, so every row is shown
+    sim-use swipe --from 233,420 --to 233,640 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap glance "$n-3b-tabletop-top"
+    # one 200 pt step at a time, so every row (Modes, Franchise, Themes at AX5) shows in some still, then the end
+    for k in 1 2 3 4; do sim-use swipe --from 233,640 --to 233,440 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; snap glance "$n-3c-tabletop-step$k"; done
+    scroll_end 233,640 233,420 "glance $n tabletop"; snap glance "$n-3d-tabletop-end"
+    open; fold 90 landscape-left; snap glance "$n-4-book"
+    open; fold 180 landscape-left; snap glance "$n-5-open-landscape"
+    open; fold 180 portrait; snap glance "$n-6-open-portrait"
+  done; done ;;
 axchips) # bug-closed-landscape-ax5-no-games + r060-filter-pills-grid-ax5: overlay off, first screen then scrolled (chips in view)
   for ax in AX3:UICTContentSizeCategoryAccessibilityL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute library/playing -qaOrientation landscape -UIPreferredContentSizeCategoryName $c
@@ -476,7 +540,7 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     # The pill shows for 4 s; the first run's still came after it went (47739998088), so the outline is read every 0.5 s for 6 s
     # and the still is taken the moment the pill's words are in it.
     launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/persona/$p.apns" >/dev/null
-    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New on PS5|Patch notes added' | head -1)
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Notes added' | head -1)
       # Shoot the outer display straight away: snap's pose lookup first took long enough for the pill to go (47751312754).
       [ -n "$l" ] && { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-personapush-$p-1-pill-outer-shot.png" >/dev/null 2>&1
         seen="after ${n} reads: $l"; break; }; sleep 0.5; done
@@ -487,6 +551,65 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
+notesbanner) # bug-117: how the alerts read on the closed display, banner untapped, at standard and AX5 (Ezra asked for Valhalla and
+  # Dawnwalker, the two long names). The stock payloads plus two Valhalla ones written here with the feed's words (notify.ts
+  # alertCopy / notesAddedCopy; nothing is tapped, so no ids are needed). App closed; the outline is read every 0.5 s for 6 s and
+  # the outer display shot the moment the banner shows, with its words logged. A miss shoots the screen and dumps the tree.
+  fold 0 portrait; sleep 2
+  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  vh() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"%s","body":"%s"},"sound":"default","interruption-level":"active"}}' "$B" "$1" "$2"; }
+  vh "New PS5 update" "No patch notes found yet for Assassin\u2019s Creed Valhalla Update 1.8.0." > "$OUT/valhalla-out.apns"
+  vh "Notes added" "Assassin\u2019s Creed Valhalla Update 1.8.0 now has patch notes." > "$OUT/valhalla-notes-added.apns"
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; sz=${size%%-*}
+    for p in "$OUT/valhalla-out" "$OUT/valhalla-notes-added" "$(dirname "$0")/notes-arrived" "$(dirname "$0")/release" \
+             "$(dirname "$0")/persona/apex-out" "$(dirname "$0")/persona/apex-notes-added"; do
+      n=$(basename "$p")-$sz; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3
+      sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
+      # 123377d missed 2 of 12 AX5 banners although both pushes were delivered (badge "1 new item"): the shot came after the
+      # tree read, too late for the tall AX5 banner. Now each poll shoots first and keeps that frame when the tree shows the
+      # banner, the poll runs 10 s, and a miss pushes once more before it fails.
+      seen=""; for try in 1 2; do
+        echo "notesbanner $n push $try: $(xcrun simctl push "$UDID" $B "$p.apns" 2>&1 | tail -1)"
+        for k in $(seq 1 20); do xcrun simctl io "$UDID" screenshot --display=1 "$OUT/nb-frame.png" >/dev/null 2>&1
+          l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
+          [ -n "$l" ] && { mv "$OUT/nb-frame.png" "$OUT/$SHA-notesbanner-$n-outer-shot.png"
+            xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-outer-shot-2.png" >/dev/null 2>&1
+            sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
+        [ -n "$seen" ] && break; sleep 8
+      done; rm -f "$OUT/nb-frame.png"
+      echo "notesbanner $n: ${seen:-no banner in two pushes of 10 s}"
+      [ -n "$seen" ] || { xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$SHA-notesbanner-$n-missed-outer-shot.png" >/dev/null 2>&1
+        sim-use ui --device "$UDID" > "$OUT/$SHA-notesbanner-$n-missed-ui.txt" 2>/dev/null
+        echo "notesbanner $n missed, top of tree: $(head -c 400 "$OUT/$SHA-notesbanner-$n-missed-ui.txt" | tr '\n' ' ')"
+        echo "FAIL notesbanner $n: no banner"; FAILED="$FAILED notesbanner-$n"; }
+      sleep 8
+    done
+  done
+  xcrun simctl ui "$UDID" content_size large ;;
+inline) # bug-inline-video-voiceover-stray-iframe: the inline player, playing, in Closed portrait, Closed landscape and Book. VoiceOver
+  # gets one player element; fails the job. The trailer player only: the one update video in the fixtures (dawnwalker@1.1) is
+  # refused by YouTube (error 150, run 46049181536), and both players use the same InlineVideoSurface. Each pose starts fresh, so
+  # the trailer never reaches its end (it had at 213 s in Book).
+  tapl() { echo "tap $1: $(perl -e 'alarm shift; exec @ARGV' 60 sim-use tap --label "$1" --device "$UDID" 2>&1 | head -1)"; sleep "${2:-4}"; }
+  # Diagnostic (run 48503182975: attempt 1 found the simulator shut down, attempt 2 hung until the 60-min job limit with no log):
+  # every step logs the time and the simulator's state, and is capped at 4 min so the log and trees always upload.
+  st() { echo "[$(date -u +%H:%M:%S)] $1: sim $(xcrun simctl list devices 2>/dev/null | grep "$UDID" | grep -oE '\((Booted|Shutdown|Shutting Down|Booting)\)')"; }
+  cap() { export OUT SHA B AX5; perl -e 'alarm shift; exec @ARGV' 240 bash -c "$(declare -f); $*" || echo "[$(date -u +%H:%M:%S)] step '$*' ended with $? (240 s cap or error)"; }
+  st start
+  for p in 0:portrait:1-closed-portrait 0:landscape-left:2-closed-landscape 90:landscape-left:3-book; do
+    a=${p%%:*}; rest=${p#*:}; o=${rest%%:*}; n=${rest#*:}
+    # Launch, then fold (lessons-qa, 1 Dec: a fold set before launch lands on the outer display); the pose line in -ui.txt is checked.
+    fold 0 portrait; sleep 2; st "$n closed"
+    launch -qaRoute trailer/dQw4w9WgXcQ/dawnwalker -qaOverlay YES -qaVideoTime YES; sleep 8; st "$n launched"
+    fold "$a" "$o"; sleep 4; st "$n folded"
+    tapl Play 8; st "$n played"
+    cap snap inline trailer-$n; st "$n shot"
+  done
+  fold 0 portrait
+  # snap ran in a capped subshell, so its black-frame mark did not reach FAILED: check the stills here.
+  for f in "$OUT/$SHA"-inline-*-shot.png; do [ "$(wc -c < "$f" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f"; FAILED="$FAILED black:$(basename "$f")"; }; done
+  "$(dirname "$0")/check-inline-player.sh" "$OUT/$SHA"-inline-*-ui.txt || FAILED="$FAILED inline-player" ;;
 blocked) # R-12: a video YouTube refuses (IFrame error 150) shows Open in YouTube in every pose, never a full-screen button
   # A turn left over from an earlier scenario can keep the Closed scene in landscape (c46af75): rotate away and back first.
   fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
@@ -563,7 +686,7 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
   launch -qaRoute browser; fold 180 landscape-left; sleep 25; snap browser-unfold 3-open-sheet
   fold 0 portrait; sleep 6; snap browser-unfold 4-folded-back-to-closed
   fold 0 portrait ;;
-tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
+tourgate-std|tourgate-ax5|tourgate-std-closed|tourgate-ax5-closed) # 0.6.0 gate (-closed: only the last two calls, Closed portrait replay and Skip, about 8 min; launch() folds to 0 portrait first): Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
     sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
@@ -578,7 +701,7 @@ tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
-      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      read -r W H <<<"$(appsize "$ui")"
       if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
       hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
       sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
@@ -601,7 +724,7 @@ tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
       pf=$(echo "$ui" | grep -E '"Settings"|Pause all' | head -2 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()' | tail -1)
       hf=$(echo "$ui" | grep 'Heading  "Settings"' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()')
-      H=$(echo "$ui" | head -1 | sed -E 's/.* [0-9]+x([0-9]+) .*/\1/'); W=$(echo "$ui" | head -1 | sed -E 's/.* ([0-9]+)x[0-9]+ .*/\1/')
+      read -r W H <<<"$(appsize "$ui")"
       if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
       hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
       sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
@@ -609,15 +732,18 @@ tourgate-std|tourgate-ax5) # 0.6.0 gate: Settings > Replay tour in all six poses
     sleep 3
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-welcome"
     else sim-use tap --label "Skip tour" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-tour"; fi; }
-  if [ "$s" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  if [ "${s%-closed}" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
   # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
-  gate2 "$z-book" 90 landscape-left
-  gate2 "$z-open-landscape" 180 landscape-left
-  gate2 "$z-tabletop" 120 portrait
-  gate2 "$z-open-portrait" 180 portrait
-  TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  # tourgate-*-closed skips to the last two calls (the full sweep can hit the 60-minute job cap before Closed portrait, runs 48878697500, 48878693606).
+  if [ "${s%-closed}" = "$s" ]; then
+    gate2 "$z-book" 90 landscape-left
+    gate2 "$z-open-landscape" 180 landscape-left
+    gate2 "$z-tabletop" 120 portrait
+    gate2 "$z-open-portrait" 180 portrait
+    TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
+  fi
   gate2 "$z-closed-portrait"
-  skipgate "$z-tabletop" 120 portrait
+  [ "${s%-closed}" = "$s" ] && skipgate "$z-tabletop" 120 portrait
   skipgate "$z-closed-portrait" ;;
 welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/welcome) in six poses, then Skip. Fold poses first, with a settle before each fold.
   if [ "$s" = welcomegate-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
@@ -798,5 +924,6 @@ video) # row 9: hinge sweep recording with frame timing
     | python3 -c 'import sys;t=[float(x) for x in sys.stdin if x.strip()];g=[(b-a)*1000 for a,b in zip(t,t[1:])];print("frames",len(t),"(frames are emitted only when the screen changes: gaps are NOT hitches; row 9 needs the app frame log) max gap ms",round(max(g),1) if g else 0,"gaps>100ms",sum(x>100 for x in g))' | tee "$OUT/$SHA-video-frame-gaps.txt"; fi ;;
   *) # qa-shoot-wrong-ref-fails-closed: a scenario this ref does not have used to match nothing and the run still passed, with no output.
     echo "FAIL unknown scenario '$s' on this ref: nothing was shot (dispatch from, or with the scripts of, the branch that has it)"; FAILED="$FAILED unknown:$s" ;;
-esac; done
+esac; LOOP_OK=1; done
+[ "$LOOP_OK" = 1 ] || { echo "FAILED: scenario '$s' stopped on a shell error (see the line above); later steps and scenarios never ran, so the stills are incomplete"; exit 1; }
 [ -z "${FAILED:-}" ] || { echo "FAILED:$FAILED"; exit 1; }

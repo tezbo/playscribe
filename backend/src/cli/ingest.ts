@@ -13,8 +13,8 @@ import { openDb } from '../db.ts'
 import { exportOneGame, exportStatic } from '../export.ts'
 import { failingSources, healthSummary } from '../health.ts'
 import { infoContractProblems } from '../contract.ts'
-import { feedProblems } from '../quality.ts'
-import { appendFileSync, existsSync, writeFileSync } from 'node:fs'
+import { feedProblems, registryCoverProblems } from '../quality.ts'
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Igdb } from '../ingest/igdb.ts'
 import { runIngest, seedGames } from '../ingest/pipeline.ts'
@@ -48,8 +48,9 @@ const checked = igdbArg ? await checkOneGame(deps, igdbArg) : null
 if (checked) console.log('source check:', JSON.stringify(checked))
 const summary = igdbArg ? { polled: [], errors: [], skipped: [] } as unknown as Awaited<ReturnType<typeof runIngest>> : await runIngest(deps, { force: args.includes('--force') || !!until, until, hot: args.includes('--hot'), noNewReleases: args.includes('--repair-only'), games: args.includes('--games') ? args[args.indexOf('--games') + 1]!.split(',').filter(Boolean) : undefined, autoSlice, autoBudgetMs: Number(process.env.AUTO_BUDGET_MS ?? 9 * 60_000) })
 console.log(JSON.stringify(summary, null, 2))
-if (!args.includes('--hot') && !igdbArg) {
-  await fetchPlus(db, fetch, console.log)
+if (!args.includes('--hot') && !igdbArg) await fetchPlus(db, fetch, console.log)
+// Hot runs too: the feed check fails on a lineup game with no cover, and the answers are cached, so this costs nothing once they are known.
+if (!igdbArg) {
   await resolvePlusCovers(db, igdb, console.log, loadPlus().months)
   for (const m of plusMissingCovers(db, loadPlus().months)) console.log(`::warning title=PS Plus entry without cover art::${m}`)
 }
@@ -82,7 +83,7 @@ if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, c
 // Feed health: sources failing 3 polls in a row, and the exported data's quality rules.
 const sick = failingSources(db)
 for (const h of sick) console.log(`::error title=Source failing::${h.sourceId} failed ${h.failStreak} polls in a row: ${h.lastError ?? h.lastStatus}`)
-const problems = exportDir ? feedProblems(exportDir) : []
+const problems = exportDir ? [...feedProblems(exportDir), ...(igdb ? registryCoverProblems(JSON.parse(readFileSync(join(exportDir, 'v1', 'index.json'), 'utf8'))) : [])] : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {

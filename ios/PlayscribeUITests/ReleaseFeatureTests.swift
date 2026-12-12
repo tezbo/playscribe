@@ -422,7 +422,7 @@ final class ReleaseFeatureTests: XCTestCase {
         var log: [String] = []
         // Row geometry for the 60.7 pt question (Quinn): the field, its list cell, and the controls around it.
         let cell = app.cells.containing(.textField, identifier: nil).firstMatch
-        log.append("geometry: field=\(search.frame) cell=\(cell.exists ? "\(cell.frame)" : "none") segmented=\(app.segmentedControls.firstMatch.exists ? "\(app.segmentedControls.firstMatch.frame)" : "none") window=\(app.windows.firstMatch.frame)")
+        log.append("geometry: field=\(search.frame) cell=\(cell.exists ? "\(cell.frame)" : "none") segmented=\(app.segmentedControls.firstMatch.exists ? "\(app.segmentedControls.firstMatch.frame)" : "none") window=\(app.mainWindow.frame)")
         let geo = XCTAttachment(screenshot: app.screenshot()); geo.name = "add-search-row-geometry"; geo.lifetime = .keepAlways; add(geo)
         func shot(_ name: String) {
             let a = XCTAttachment(screenshot: app.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a)
@@ -442,7 +442,7 @@ final class ReleaseFeatureTests: XCTestCase {
             let f = search.frame
             // Rounds cycle through the four sides of the row padding: leading, trailing, above and below the field (the row has
             // 4 pt of vertical padding; the horizontal strips are kept inside the window).
-            let windowMaxX = app.windows.firstMatch.frame.maxX
+            let windowMaxX = app.mainWindow.frame.maxX
             let side = ["leading", "trailing", "above", "below"][(round - 1) % 4]
             let paddingX: CGFloat, paddingY: CGFloat
             switch side {
@@ -451,7 +451,7 @@ final class ReleaseFeatureTests: XCTestCase {
             case "above": (paddingX, paddingY) = (f.midX, f.minY - 2)
             default: (paddingX, paddingY) = (f.midX, f.maxY + 2)
             }
-            app.windows.firstMatch.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: paddingX, dy: paddingY)).tap()
+            app.mainWindow.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: paddingX, dy: paddingY)).tap()
             let refocused = wait(true)
             let afterPadding = state("r\(round) after \(side) padding tap at (\(paddingX), \(paddingY)), insideFieldFrame=\(f.contains(CGPoint(x: paddingX, y: paddingY))), refocused=\(refocused)")
             log += [before, afterTitle, afterPadding]

@@ -3,6 +3,8 @@
 //  - no source names or credits in user-facing fields (Terry's rule: verification tags are the only provenance).
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { plusTitleKey } from './plusAuto.ts'
 import { feedContractProblems } from './contract.ts'
 import { registry as defaultRegistry, steamAppIdOf, type Registry } from './registry.ts'
 
@@ -33,11 +35,34 @@ export const coverageProblems = (index: { games: { id: string; releaseCount?: nu
     return [`${g.id}: no release and no official site or patch-notes link`]
   })
 
+/**
+ * bug-psplus-games-missing-covers: every PS Plus lineup game has cover art, from the feed (coverId) or the app's bundled PS5 index (by
+ * title). Fails with the names, so a game never ships as a name plate without somebody choosing that on purpose.
+ */
+export const plusCoverProblems = (root: string, indexPath = fileURLToPath(new URL('../../ios/Playscribe/Resources/Data/ps5-index.json', import.meta.url))): string[] => {
+  let plus: { months?: { month: string; games: { name: string; coverId?: string }[] }[] }
+  try { plus = JSON.parse(readFileSync(join(root, 'v1', 'plus.json'), 'utf8')) } catch { return [] }
+  let indexed = new Set<string>()
+  try { indexed = new Set((JSON.parse(readFileSync(indexPath, 'utf8')).games as { n: string; c?: string }[]).filter((g) => g.c).map((g) => plusTitleKey(g.n))) } catch { /* no index: only coverId counts */ }
+  const missing = (plus.months ?? []).flatMap((m) => m.games.filter((g) => !g.coverId && !indexed.has(plusTitleKey(g.name))).map((g) => `${m.month} ${g.name}`))
+  return missing.length ? [`PS Plus games with no cover art: ${missing.join('; ')}`] : []
+}
+
+/**
+ * bug-psplus-games-missing-covers (registry half): every registry game in the exported index has cover art, so no game we cover
+ * ships as a plate. Fails with the names. Run only when IGDB is configured: covers come from IGDB and are kept once found
+ * (store.ts COALESCE), so a run without keys (tests, local) can't tell a missing cover from one it never looked up.
+ */
+export const registryCoverProblems = (index: { games: { id: string; name?: string; cover?: unknown }[] }, reg: Registry = defaultRegistry): string[] => {
+  const missing = index.games.filter((g) => reg.games[g.id] && !g.cover).map((g) => `${g.name ?? g.id} (${g.id})`)
+  return missing.length ? [`Registry games with no cover art: ${missing.join('; ')}`] : []
+}
+
 /** Reads v1/games/*.json under a feed root. */
 export const feedProblems = (root: string): string[] => {
   const dir = join(root, 'v1', 'games')
   const games = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .flatMap((f) => (JSON.parse(readFileSync(join(dir, f), 'utf8')).releases ?? []).flatMap(releaseProblems))
-  return [...games, ...feedContractProblems(root), ...coverageProblems(JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8')))]
+  return [...games, ...feedContractProblems(root), ...plusCoverProblems(root), ...coverageProblems(JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8')))]
 }

@@ -26,7 +26,7 @@ final class GameToGameTests: XCTestCase {
         shot.name = "game-to-game-first-frame"
         shot.lifetime = .keepAlways
         add(shot)
-        let window = app.windows.firstMatch.frame
+        let window = app.mainWindow.frame
         let note = "\(ReleaseRowTests.pose(app)); title control exists \(shown), frame \(addButton.frame), hittable \(shown && addButton.isHittable), window \(window)"
         print("GameToGame: \(note)")
         XCTContext.runActivity(named: note) { _ in }
@@ -57,10 +57,14 @@ final class GameToGameTests: XCTestCase {
             } else {
                 // A steady drag at a set speed with a short hold at the end, not press-then-fling: on slow runners (25 Nov, #645 and
                 // #646 heads) the fling left the page where it was while the same build passed on main (run 45583465960).
-                let w = app.windows.firstMatch
+                // 250 pt/s, not 800 (bug-edge-swipe-test-flake, 10 Dec): on the CI simulator the main thread stalls about 0.8 s
+                // as the pop starts, and an 800 pt/s drag (about 0.5 s) ended inside that stall, so UIKit judged the swipe from
+                // coalesced touches and cancelled the pop in 2 of 48 tries (runs 48531858232, 48538801657). At 250 pt/s the finger
+                // is still moving after the stall and the pop tracks it live: 24 of 24 (run 48545343404). The check is unchanged.
+                let w = app.mainWindow
                 w.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
                     .press(forDuration: 0.1, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)),
-                           withVelocity: 800, thenHoldForDuration: 0.2)
+                           withVelocity: 250, thenHoldForDuration: 0.2)
             }
             // Wait for the pop to finish rather than a fixed 2 s.
             let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.buttons["addToLibrary"])

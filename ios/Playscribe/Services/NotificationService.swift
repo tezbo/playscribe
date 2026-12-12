@@ -274,8 +274,8 @@ final class NotificationService: NSObject {
 
     static func content(for release: Release, game: CatalogGame, badge: Int) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
-        c.title = game.name
-        c.body = body(for: release)
+        c.title = alertTitle
+        c.body = body(for: release, game: game.name)
         c.threadIdentifier = game.id
         // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
         // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
@@ -287,46 +287,40 @@ final class NotificationService: NSObject {
         return c
     }
 
-    /// 0.5.0 copy (handoff/0.5.0/alert-and-field-guide-copy.md): "Update 1.1: <headline>", one line of
-    /// at most 60 characters, no counts (counts live in titles). Fallback when there is no headline.
-    static func body(for release: Release) -> String {
-        guard let head = headline(for: release) else { return countsLine(release) ?? "A new update is out" }
-        return fit("\(release.displayName): \(head)")
+    /// Terry's pick (8 Dec 2026, checked by Ezra, design/alert-wording-options.md): the title says what happened, the body names the game once
+    /// with the update's name, nothing is quoted from the notes and there is no "See what changed." The pushed alert uses the same words
+    /// (backend notify.ts `ALERT_TITLE`, `ALERT_BODY`), and so does the in-app pill (`AppModel.pillText`). The game's name is used whole;
+    /// past 110 characters the update's name is dropped, never the game's.
+    static let alertTitle = "New PS5 update"
+    static let notesAddedTitle = "Notes added"
+    static let maxBody = 110
+
+    /// "<Game> <update name>", without the update's name when it is empty or repeats the game's.
+    static func updateLabel(game: String, update: String) -> String {
+        var u = update.trimmingCharacters(in: .whitespaces)
+        if u.lowercased().hasPrefix(game.lowercased()) { u = String(u.dropFirst(game.count)).trimmingCharacters(in: CharacterSet(charactersIn: " :\u{2013}-")) }
+        return DisplayText.curly(u.isEmpty ? game : "\(game) \(u)")
+    }
+    private static func fit(_ body: String, else fallback: String) -> String { body.count <= maxBody ? body : fallback }
+
+    static func updateBody(game: String) -> String { "\(DisplayText.curly(game)) has a new PS5 update." }
+    static func noNotesBody(game: String, update: String = "") -> String {
+        fit("No patch notes found yet for \(updateLabel(game: game, update: update)).",
+            else: "No patch notes found yet for \(DisplayText.curly(game)).")
+    }
+    static func notesAddedBody(game: String, update: String = "") -> String {
+        fit("\(updateLabel(game: game, update: update)) now has patch notes.", else: "Patch notes for \(DisplayText.curly(game)) are here.")
     }
 
-    /// The editorial push line, else the headline (the feed no longer repeats it as a key change, bug-097), else the first PS5 change line; the part before any colon or semicolon.
-    static func headline(for release: Release) -> String? {
-        let raw = release.pushLine.flatMap { PCOnly.matches($0) ? nil : $0 } ?? release.headline.flatMap { PCOnly.matches($0) ? nil : $0 } ?? release.ps5KeyChanges.first
-        guard let raw else { return nil }
-        var line = String(raw.split(whereSeparator: { $0 == ":" || $0 == ";" }).first ?? Substring(raw))
-            .trimmingCharacters(in: CharacterSet(charactersIn: " .,"))
-        if let first = line.first, line.dropFirst().first?.isLowercase == true { line = first.lowercased() + line.dropFirst() }
-        return line.isEmpty ? nil : line
+    static func body(for release: Release, game: String) -> String {
+        release.noteCount == 0 ? noNotesBody(game: game, update: release.displayName) : updateBody(game: game)
     }
 
-    /// "3 new, 5 fixes, 2 PS5 only" from the feed digest (zero counts left out); nil when nothing counted.
-    static func countsLine(_ release: Release) -> String? {
-        guard let d = release.digest else { return nil }
-        let parts = [(d.new, "new"), (d.fixed, d.fixed == 1 ? "fix" : "fixes"), (d.ps5, "PS5 only")]
-            .filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }
-        return parts.count >= 2 ? parts.joined(separator: ", ") : nil
-    }
+    /// "New PS5 updates" when several arrive at once, "New PS5 update" otherwise; the body names the game.
+    static func title(game: CatalogGame, count: Int) -> String { count > 1 ? "New PS5 updates" : alertTitle }
 
-    /// "<Game>, 3 new updates" when several arrive at once; the game name otherwise.
-    static func title(game: CatalogGame, count: Int) -> String { count > 1 ? "\(game.name), \(count) new updates" : game.name }
-
-    /// Several at once: "Latest: <version>, <headline>".
-    static func latestBody(for release: Release) -> String {
-        guard let head = headline(for: release) else { return "New updates are out" }
-        return fit("Latest: \(release.displayName), \(head)")
-    }
-
-    private static func fit(_ text: String, limit: Int = 60) -> String {
-        guard text.count > limit else { return text }
-        var cut = String(text.prefix(limit - 1))
-        if let sp = cut.lastIndex(of: " ") { cut = String(cut[..<sp]) }
-        return cut.trimmingCharacters(in: CharacterSet(charactersIn: " ,:")) + "…"
-    }
+    /// Several at once: the same plain line.
+    static func latestBody(for release: Release, game: String) -> String { updateBody(game: game) }
 
     /// Registers the category so hidden previews read "A game you follow has an update".
     func registerCategories() {

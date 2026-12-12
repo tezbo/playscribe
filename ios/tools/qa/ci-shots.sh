@@ -24,6 +24,7 @@ shot library library
 shot demo-library demo
 shot add-game add
 shot settings settings
+shot settings-outer settings/outer
 shot updates updates
 shot release release/dawnwalker/dawnwalker@1.1
 shot news chapter/dawnwalker/news 6

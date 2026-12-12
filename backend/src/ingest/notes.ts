@@ -10,6 +10,12 @@ const decode = (s: string) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(Number.parseInt(n, 16)))
     .replace(/&([a-z0-9#]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m)
 
+/** Lines of their own around a span the post itself marked as a spoiler; extractNotes turns what lies between them into the items' spoiler flag. */
+const SPOILER_MARK = '\uE002'
+const SPOILER_END = '\uE003'
+/** In front of words the post marked inline ([spoiler]…[/spoiler] inside a line): the whole line is flagged and stays one line, never split. */
+const SPOILER_INLINE = '\uE004'
+
 export const toLines = (body: string) =>
   decode(
     body
@@ -24,6 +30,12 @@ export const toLines = (body: string) =>
       .replace(/(\[\*\]|<li[^>]*>)\s*(?:\[h\d\]([\s\S]*?)\[\/h\d\]|<h\d[^>]*>([\s\S]*?)<\/h\d>)/gi, (_, li, a, b) => `${li}${a ?? b}`)
       .replace(/\[\/list\]|\[\/olist\]|<\/ul>|<\/ol>/gi, '\n§end\n')
       .replace(/\[h\d\]([\s\S]*?)\[\/h\d\]/gi, '\n## $1\n')
+      // A line that is only bold ("[b]Multiplayer Balance – Nik Skandaro [/b]", with or without a colon) is the post's own sub-heading: Steam
+      // and feed posts use bold lines where other posts use heading tags. A bold lead-in to a sentence on the same line stays text.
+      .replace(/^[ \t]*\[b\]([^\[\]\n]{2,70}?)\s*:?\s*\[\/b\]\s*:?[ \t]*$/gim, '\n## $1\n')
+      .replace(/<p[^>]*>\s*<(b|strong)>([^<]{2,70}?)\s*:?\s*<\/\1>\s*:?\s*<\/p>/gi, '\n## $2\n')
+      // A studio's own [spoiler] span: the lines inside it are marked, so they stay behind the player's spoiler switch (R-5).
+      .replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/gi, (_, inner: string) => (inner.includes('\n') ? `\n${SPOILER_MARK}\n${inner}\n${SPOILER_END}\n` : `${SPOILER_INLINE}${inner}`))
       .replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, '\n## $1\n')
       .replace(/\[\*\]|<li[^>]*>/gi, '\n- ')
       .replace(/<br\s*\/?>|<\/p>|<\/li>|<\/div>|\[\/?p\]|\[\/?list\]|\[\/?olist\]/gi, '\n')
@@ -174,6 +186,19 @@ const HAS_WORD = /[\p{L}\p{N}]/u
 // A line led by a diamond marker is a list item, never a plain line that describes the item above it (the run-on Stellar Blade 1.2.0 items).
 const DIAMOND_BULLET = /^[🔸🔹🔶🔷]/u
 
+/** "Be advised, the following notes contain spoilers…": a short warning line. Every line after it is a spoiler (same rule as the app, PatchData.isSpoilerWarning). */
+const SPOILER_WARNING = /^(?:be advised|spoiler warning|warning|note:|heads up|the follo)[^]{0,160}\bspoilers?\b/i
+
+/** A plain line that only introduces the lists after it. Ends with a colon, or says the update "includes" what follows. */
+export const LEAD_IN = /^(?:(?:in terms of|as for|regarding|for) (?:the )?other\b[^.!?]{0,80}|(?:this|the|today[’']s) (?:update|patch|hotfix|release) (?:also )?(?:includes?|contains?|brings?)(?: the following)?(?: changes| fixes| improvements)?|the following(?: changes| fixes| improvements| issues)?(?: (?:have|has) been (?:made|fixed|addressed))?|(?:other|additional|further) (?:changes|fixes|improvements)(?: include)?|and as follows[^.!?]{0,40}|changes include|fixes include)[^.!?]{0,60}:\s*$/i
+
+/** Hedged warnings ("some of the descriptions below may contain spoilers", AC Shadows 1.0.2) flag nothing: only a definite warning does (Quinn, 7 Dec 2026). */
+const HEDGED = /\b(?:some|may|might|could|certain|a few|possibly|potentially|occasionally)\b/i
+export const isSpoilerWarning = (text: string) => SPOILER_WARNING.test(text) && !HEDGED.test(text)
+
+/** A heading is a short label: more than 70 characters, or six words ending in a full stop, is a sentence of the post's text. */
+export const isSentenceHeading = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -190,7 +215,17 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   // Prose before the first heading of a post that goes on to list its changes under headings is the post's intro, not a change (bug-099).
   let sawHeading = false
   const intro: NoteItem[] = []
-  for (const line of toLines(body)) {
+  let inSpoilerSpan = false
+  let afterWarning = false
+  for (const rawLine of toLines(body)) {
+    if (rawLine === SPOILER_MARK || rawLine === SPOILER_END) {
+      inSpoilerSpan = rawLine === SPOILER_MARK
+      continue
+    }
+    let line = rawLine
+    const inlineSpoiler = line.includes(SPOILER_INLINE)
+    if (inlineSpoiler) line = line.replaceAll(SPOILER_INLINE, '').replace(/\s+/g, ' ').trim()
+    if (!line) continue
     if (line === '§end') {
       inList = false
       lastItem = null
@@ -198,7 +233,7 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     }
     // A heading is a short label. A whole sentence in a heading tag ("[h2]The new patch 1.0.5 has been released to fix some issues.[/h2]") is the
     // post's text, so it is an item: otherwise a post that is only such headings reads as having no notes at all.
-    const sentence = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
+    const sentence = isSentenceHeading
     const heading = line.startsWith('## ') ? (sentence(line.slice(3).trim()) ? null : line.slice(3).trim()) : !line.startsWith('- ') && line.length <= 60 && line.endsWith(':') ? line.slice(0, -1).trim() : null
     // A heading of symbols only ("________", an emoji) is a divider line, not a group: its items stay in the group above.
     if (heading && !HAS_WORD.test(heading)) continue
@@ -211,9 +246,12 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     const bullet = line.startsWith('- ') || line === '-' || DIAMOND_BULLET.test(line)
     const text = line.replace(/^-( |$)/, '').replace(/^## /, '').trim()
     if (!text) continue
+    // "In terms of other improvements and bug fixes, this update includes:" introduces the groups below it; it is no change itself.
+    if (!bullet && LEAD_IN.test(text)) continue
     // A plain line right after an item inside a list describes that item.
     if (!bullet && inList && lastItem) {
       lastItem.text = `${lastItem.text.replace(/:$/, '')}: ${text}`
+      if (inlineSpoiler) lastItem.spoiler = true
       continue
     }
     if (bullet) inList = true
@@ -223,6 +261,9 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     const platforms = platformsFor(text, currentPlatforms, steamOnly)
     if (platforms) item.platforms = platforms
     item.pcOnly = isPcOnly(platforms)
+    // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
+    if (isSpoilerWarning(text)) afterWarning = true
+    else if (inSpoilerSpan || afterWarning || inlineSpoiler) item.spoiler = true
     current!.items.push(item)
     if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null
@@ -448,8 +489,25 @@ const cleanTitle = (title: string) => cleanText(title) || 'Changes'
  * a heading that names one becomes "Changes", and a section left empty goes.
  */
 
+/**
+ * bug-123: notes stored before extractNotes treated a sentence in a heading tag as text still carry it as a group label (Elden Ring 1.17:
+ * "Patch 1.17 has been released for ELDEN RING. This patch aims to bring…"). On read it is the post's intro, as in bug-099: dropped when
+ * it leads, other groups follow and it names no change, otherwise it is the group's first note under "Changes".
+ */
+const INTRO_CHANGE = /^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i
+// A notice to players ("Alert: Mods need to be updated…", "WARNING! The Sawmill event is bugged", server maintenance, a rollback) is a note, never an intro.
+const PLAYER_NOTICE = /^(?:alert|warning|important|attention|note|edit|update\b[ :\d-]*:)|\b(?:maintenance|downtime|roll(?:ed)? ?back|known issues?|out of date|apolog\w+|bugged|we(?:'|’)re (?:looking|investigating)|looking into|need(?:s)? to be updated|please (?:update|re-?download|back ?up))\b/i
+const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
+  sections.map((s, n) => {
+    const t = s.title.trim()
+    // A question ("Will there be any giraffes in the game?") is a heading whose items answer it: it stays a label.
+    if (!isSentenceHeading(t) || /\?$/.test(t)) return s
+    if (n === 0 && sections.length > 1 && !INTRO_CHANGE.test(t) && !PS5.test(t) && !CHANGE_WORD.test(t) && !PLAYER_NOTICE.test(t)) return { ...s, title: 'Changes' }
+    return { ...s, title: 'Changes', items: [{ text: t, ps5ProOnly: false, pcOnly: false, category: 'other' } as NoteItem, ...s.items] }
+  })
+
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  sections.map((s0) => {
+  demoteSentenceTitles(sections).map((s0) => {
     const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
@@ -536,4 +594,37 @@ export const ps5PageOf = (body: string): string | null => {
     if (/ps5|playstation|console/i.test(`${url} ${text.replace(/<[^>]+>/g, ' ')}`)) return url
   }
   return null
+}
+
+const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/**
+ * bug-update-name-us-date-format: a date a studio typed into an update name ("Apex Legends: Latest Update 11/25/2026", "Patch Notes for
+ * 08/15/24", "Update 27.11.2024", "Latest Update: 2025/10/10") reads day month year in words, whatever order the studio used ("25 Nov 2026").
+ * A date whose month and day could swap ("09/12/23") is read as the order that lands within 3 days of the post's own date; when neither does,
+ * or the date is not within a year of the post (a version like "1.20.2024", a stat like "30/28/26"), the text stays as written.
+ */
+export const dayMonthDates = (name: string, announcedAt: string | null | undefined): string => {
+  const at = announcedAt ? Date.parse(announcedAt) : NaN
+  if (Number.isNaN(at)) return name
+  const DAY = 86400e3
+  const valid = (y: number, m: number, d: number) => {
+    const t = Date.UTC(y, m - 1, d)
+    const back = new Date(t)
+    return m >= 1 && m <= 12 && back.getUTCMonth() === m - 1 && back.getUTCDate() === d ? t : NaN
+  }
+  const year = (t: string) => (t.length === 2 ? 2000 + Number(t) : Number(t))
+  return name.replace(/(?<![\d./-])(?:(\d{4})([/.-])(\d{1,2})\2(\d{1,2})|(\d{1,2})([/.-])(\d{1,2})\6(\d{4}|\d{2}))(?![\w]|\.\d)/g, (whole, y4, s1, m1, d1, a, sep, b, yr) => {
+    const cands: number[] = []
+    // "2026.4.1" is as likely a calendar version as a date: a dotted date counts only when it lands near the post's day.
+    if (y4) cands.push(valid(Number(y4), Number(m1), Number(d1)))
+    else if (sep === '.') cands.push(...(yr.length === 4 ? [valid(year(yr), Number(b), Number(a)), valid(year(yr), Number(a), Number(b))] : [NaN])) // "1.2.25" is a version, not a date; dd.mm.yyyy and mm.dd.yyyy both occur
+    else cands.push(valid(year(yr), Number(a), Number(b)), valid(year(yr), Number(b), Number(a)))
+    const ok = cands.filter((t) => !Number.isNaN(t) && Math.abs(t - at) <= (s1 === '.' || sep === '.' ? 3 : 370) * DAY)
+    const distinct = [...new Set(ok)]
+    const near = distinct.filter((t) => Math.abs(t - at) <= 3 * DAY)
+    const pick = distinct.length === 1 ? distinct[0]! : near.length === 1 ? near[0]! : NaN
+    if (Number.isNaN(pick)) return whole
+    const d = new Date(pick)
+    return `${d.getUTCDate()} ${MONTH_ABBR[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+  })
 }

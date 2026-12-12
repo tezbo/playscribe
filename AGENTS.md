@@ -11,7 +11,7 @@ upcoming games and their wider gaming interests. Update journals stay the heart 
 | Sam | Delivery lead and scrum master | Terry | Project chat (coordinator) |
 | Theo | Senior iOS engineer, backend lead (the Printer) | Sam | Build backend and release pipeline |
 | Priya | Backend iOS and integration engineer (the Archivist) | Theo | Connect game data APIs |
-| Leo | Full-stack iOS and web engineer (the Bookbinder) | Theo | Build the SwiftUI app in Xcode (runs on Terry's Mac) |
+| Leo | Full-stack iOS and web engineer (the Bookbinder) | Theo | Build the SwiftUI app (runs in the cloud, like every agent) |
 | Iris | Senior iOS design manager (the Illuminator) | Sam | Redesign library game tiles |
 | Ezra | App artist, lore and documentation lead (the Draughtsman) | Iris | Build the iPhone Duo prototype |
 | Jun | Playtester (the Reader) | Sam | Review Playscribe as a gamer |
@@ -47,8 +47,8 @@ Gabrielle leads this office. It is independent and reports to Terry (2026-11-24)
   under the `release-manager` skill, after the sign-offs and Terry's go (`docs/release.md`).
 - **Priya** owns `backend/` (feed, ingest, alerts, push), the data sources (Steam, IGDB, studio PS5 pages; see
   `docs/api.md`, `docs/ps5-patch-data.md`), and the app's feed client and integrations.
-- **Leo** owns `ios/` and its tests, the web prototype and any web pages, and runs on Terry's Mac for the simulator,
-  Duo poses and captures.
+- **Leo** owns `ios/` and its tests, the web prototype and any web pages, and runs in the cloud for the simulator,
+  Duo poses and captures (CI and Limrun). Nothing in Playscribe runs on or depends on Terry's Mac.
 - **Iris** owns UX and UI: Duo layouts in every pose, the HIG, `docs/ux-acceptance.md` and the brand. Gives the
   UX/UI sign-off.
 - **Ezra** owns art (covers, ink plates, icons, splash), lore and in-app copy, and keeps docs and the CHANGELOG

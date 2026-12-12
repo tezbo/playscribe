@@ -2,7 +2,7 @@ import XCTest
 
 extension XCUIApplication {
     /// Scrolls the page up by swiping the scroll view element itself, the way `ReleaseRowTests.reveal` does: the Contents list
-    /// where there is one (Book, Tabletop's lower half), otherwise the one-column page. A drag built from `windows.firstMatch`
+    /// where there is one (Book, Tabletop's lower half), otherwise the one-column page. A drag built from `mainWindow`
     /// coordinates never moved the Open portrait game page (Mac at e354e0e1: 20 drags, page still at its top), while element
     /// swipes on the same page pass there (OpenPortraitTabBarTests, PageBottomFadeTests, ReleaseRowTests). Logs the window and
     /// app frames once so the Mac log shows which coordinate space the old drag used.
@@ -10,7 +10,7 @@ extension XCUIApplication {
         let contents = scrollViews["contentsScroll"], page = scrollViews["pageScroll"].firstMatch
         if !FoldSafeScrollLog.logged {
             FoldSafeScrollLog.logged = true
-            print("FoldSafeScroll: window \(windows.firstMatch.frame) app \(frame) page \(page.exists ? "\(page.frame)" : "none")")
+            print("FoldSafeScroll: window \(mainWindow.frame) app \(frame) page \(page.exists ? "\(page.frame)" : "none")")
         }
         if contents.exists && contents.isHittable { contents.swipeUp(velocity: .slow) }
         else if page.exists && page.isHittable { page.swipeUp(velocity: .slow) }

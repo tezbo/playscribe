@@ -5,22 +5,22 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. This beta adds notes-arrived alerts, a front cover for your Library, and fixes for what you reported in beta 1. On the 7 December feed, 220 of the 275 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. This beta fixes what you reported in beta 2: search, alerts, overlaps and the Open pose. On the 11 December feed, 223 of the 275 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 2
-1. When a game’s notes arrive after its update, you get an alert. Tap it: that update’s notes open on the inner display, and the app badge clears as you read the update.
-2. Add a game from search, then wait for a "New on PS5" alert with the app open. The "New on PS5" pill shows at the top.
-3. In the Add sheet, search twice. "Add N games" stays on the keyboard toolbar in Closed, Tabletop and Book, also at the largest text size.
-4. Library, Closed: the front cover settles into place when you scroll back to it. Tap its peek edge to open the game. VoiceOver reads the game’s name and what the tap does.
-5. Closed: open a link from a game. Unfold to Book. The page stays full screen, and Safari’s controls stay clear of the hinge.
-6. Swipe the hero slowly across its cards. The dots follow your finger.
-7. Fresh install, then unfold into a stage-above pose and the two-page pose. No "Press and hold a game" tip shows over the notes.
-8. Open the Upcoming list with the Duo fully open. Every row fits on screen.
-9. Tabletop at the largest text size: open Sort, then Genre. Every choice is on screen, none above the fold.
-10. On a game page with VoiceOver on, each genre capsule reads as a button that opens the Library filtered to that genre.
+Your Duo checks for 0.7.0 beta 3
+1. Alerts: when an update lands, you get "New PS5 update". When its notes arrive, "Notes added", and the line names the game once. Tap either. That update’s notes open on the inner display.
+2. Open the Duo fully, then look at the outside screen. It shows the game you are reading, with the Playscribe mark. Settings, "While the Duo is open", has Off, Still and Animated. Off turns the outside screen back to normal.
+3. Search for a game without its punctuation, such as "assassins creed". It is found, and a game that is out ranks above one that is not out yet.
+4. Open a game with trophies or achievements. Its headline names the real news, never a trophy list.
+5. Open a few Sony games you play. Each lands on its newest update with notes, or says plainly that no notes were found yet.
+6. Library, Closed: fast flick over three hero cards gives one or two light ticks, never a buzz. Book: picking another update gives one soft tap, tapping the open one nothing.
+7. Hold a game in the Library. The "Press and hold" tip is one line under the tiles, never over the PlayStation Plus card.
+8. In the Add sheet, search twice. "Add N games" is slimmer and no result row hides behind it, in Closed, Tabletop and Book, also at the largest text size.
+9. PlayStation Plus card: every game has its cover. Tony Hawk’s Pro Skater 3 + 4 and Amnesia: The Bunker show art.
+10. Open held upright, on a game page: it reads like Book. Scroll a page and look above it: no dark strip.
+11. Tabletop at the largest text size, Companion, At a glance: scroll the lower panel. "Modes" is readable.
 
 Optional, if you have a minute
-11. In Closed landscape, search ten times. Each search opens and closes cleanly. Try "Say it" with your real voice.
 12. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.

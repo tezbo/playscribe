@@ -12,4 +12,21 @@ struct HapticsTests {
         let at410 = t.allow(at: t0.addingTimeInterval(0.41))
         #expect(first && !at200 && !at390 && at410)
     }
+
+    /// m-motion-haptics-1-touch: page turns and card ticks share a 120 ms gap, so a fast run of swipes never buzzes.
+    @Test func turnThrottleAllowsOnePer120ms() {
+        var t = HapticThrottle(minGap: 0.12)
+        let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+        let first = t.allow(at: t0)
+        let at100 = t.allow(at: t0.addingTimeInterval(0.1))
+        let at130 = t.allow(at: t0.addingTimeInterval(0.13))
+        #expect(first && !at100 && at130)
+    }
+
+    /// Only a swipe the player began, ending on another card, ticks: not a swipe back to the same card, not a scroll from code.
+    @Test func swipeTicksOnlyWhenThePlayerLandsOnAnotherCard() {
+        #expect(HapticThrottle.swipeLanded(from: "a", on: "b"))
+        #expect(!HapticThrottle.swipeLanded(from: "a", on: "a"))
+        #expect(!HapticThrottle.swipeLanded(from: nil, on: "b"))
+    }
 }

@@ -10,7 +10,8 @@ import { isNewsOnlyTitle, isTestBuildPost, pcTitledPost } from './claims.ts'
 // Update" posts are newsletters, not patches.
 // A title that opens with a version number and a separator is that version's notes (core-stale-14: Sker Ritual "1.3.1 | Bug Fixes &
 // New Modifiers", Palworld "v0.7.3: Balance adjustments and bug fixes", Dead by Daylight "10.2.0 | Mid-Chapter").
-export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one)\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b|^\s*(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+){1,3}[a-z]?\s*(?:[|:\-\u2013\u2014]|$)/i
+// A "FIX 1.55" title is a fix release (Dying Light, 19 Mar 2026).
+export const PATCH_TITLE = /\b(update|patch|hot\s*-?fix|day[\s-]*one)\b|\bfix(?:es)?\s+v?\d+(?:\.\d+)+\b|^\s*v?\d+(?:\.\d+)+\s+is\s+(?:here|out|live)\b|^\s*(?:v(?:er(?:sion)?)?\.?\s*)?\d+(?:\.\d+){1,3}[a-z]?\s*(?:[|:\-\u2013\u2014]|$)/i
 const NOT_PATCH = /community update|dev(eloper)? update|roadmap|sale\b|discount|giveaway|anti-?cheat|an update (from|on)\b|patch delay|release schedule|matchmaking test|survey/i
 export const looksLikePatch = (title: string) => PATCH_TITLE.test(title) && !NOT_PATCH.test(title)
 
@@ -25,6 +26,8 @@ export const bodyAnnouncesPatch = (body: string) => {
     /\b(?:a|our|the|this|today['\u2019]s)\s+(?:new|latest)\s+(?:update|patch|hot\s*-?fix)\b[^.!?]{0,60}?\b(?:is\s+)?(?:out(?:\s+now)?|now\s+live|live\s+now|is\s+live|(?:has\s+been\s+)?released|now\s+available)\b/i.test(text.slice(0, 300)) ||
     // "This update is now available on PC, Consoles & Mobile" (Balatro, Friends of Jimbo 4).
     /\b(?:this|the)\s+(?:free\s+)?(?:update|patch)\s+is\s+(?:now\s+)?(?:available|live|out)\b/i.test(text.slice(0, 400)) ||
+    // "We have just released a small update for Dying Light, which addresses an issue ..." (FIX 1.55).
+    /\bwe(?:['\u2019]ve|\s+have)?\s+(?:just\s+)?released\s+a\s+(?:small|minor|quick)\s+(?:update|patch|hot\s*-?fix)\b(?!\s+(?:announcement|trailer|teaser))/i.test(text.slice(0, 400)) ||
     /\bchange\s*-?log\b\s*:?\s*[-\u2022*]?\s*(?:fixed|added|improved|changed|reduced|removed|adjusted)\b/i.test(text) ||
     // An expansion's launch post that ships a numbered update with its patch notes ("DayZ Badlands is bringing exciting things to
     // the base game with Update 1.30 … you can find the patch notes here (Steam, Xbox, PlayStation)", 15 Oct 2026).
@@ -238,6 +241,9 @@ export const blueskyTitle = (text: string) => {
   return first.length > 120 ? `${first.slice(0, 117)}...` : first
 }
 
+/** A livestream promo  is not a patch post, even though it says "update". A version number keeps it a patch. */
+export const isStreamPromo = (text: string) => /\b(twitch|live ?stream|going live)\b|insom\.games\/live|twitch\.tv/i.test(text) && !/\b\d+\.\d+(?:\.\d+)*\b/.test(text)
+
 /**
  * A studio's own Bluesky account, read through Bluesky's public API (no sign-in, no scraping): the posts the account itself wrote,
  * newest first. Reposts and replies are skipped. A backfill pages back until `until`.
@@ -262,6 +268,7 @@ const bluesky = async (fetchFn: FetchFn, s: SourceDef, until?: string): Promise<
         title: blueskyTitle(text),
         publishedAt: new Date(f.post.record.createdAt).toISOString(),
         body: text,
+        ...(isStreamPromo(text) ? { news: true } : {}),
       })
     }
     cursor = d.cursor
@@ -890,11 +897,50 @@ const forGame = (s: SourceDef, posts: Post[]): Post[] =>
         })
     : posts
 
+/**
+ * A studio's Zendesk help center, read through its public API (Santa Monica Studio, Naughty Dog and Insomniac publish their PS5 patch
+ * notes this way). The source url is a section or category page; its articles, newest first, are the posts. Drafts are skipped.
+ */
+export interface ZendeskArticle { id: number; title: string; html_url: string; created_at: string; body?: string | null; draft?: boolean }
+export const zendeskTarget = (url: string) => {
+  const u = new URL(url)
+  const m = u.pathname.match(/\/hc\/([a-z]{2}(?:-[a-z]{2})?)\/(sections|categories)\/(\d+)/i)
+  if (!m) throw new Error(`not a help center section or category url: ${url}`)
+  return { api: `${u.origin}/api/v2/help_center/${m[1]}/${m[2]}/${m[3]}/articles.json?per_page=100&sort_by=created_at&sort_order=desc` }
+}
+/** A title that names its own release day ("Patch 1.036.178 (July 21, 2025)") says when the patch came out; the article may have been written days before. */
+const titleDay = (title: string): string | null => {
+  const m = title.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/i)
+  const t = m ? Date.parse(`${m[1]} ${m[2]}, ${m[3]} 12:00:00 UTC`) : NaN
+  return Number.isNaN(t) ? null : new Date(t).toISOString()
+}
+/** An article whose title names a day still ahead is the announcement of a patch that is not out yet: it is skipped until that day arrives. */
+export const parseZendeskArticles = (sourceId: string, articles: ZendeskArticle[], now = Date.now()): Post[] =>
+  articles
+    .filter((a) => !a.draft && a.body)
+    // These sections are PS5 patch notes, but a studio's help center can carry a PC article too: one that names PC, Steam or Windows in its title and not PS5 is not PS5's.
+    .filter((a) => !/\b(PC|Steam|Windows)\b/i.test(a.title) || /\b(PS5|PlayStation ?5)\b/i.test(a.title))
+    .filter((a) => { const d = titleDay(a.title); return !d || Date.parse(d) <= now })
+    .map((a) => ({ sourceId, postId: String(a.id), url: a.html_url, title: a.title, publishedAt: titleDay(a.title) ?? new Date(a.created_at).toISOString(), body: a.body! }))
+
+const zendeskHelp = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts): Promise<Post[]> => {
+  const out: ZendeskArticle[] = []
+  let next: string | null = zendeskTarget(s.url).api
+  for (let page = 1; next && page <= (opts.until ? 20 : (opts.maxPages ?? 1)); page++) {
+    const d: { articles: ZendeskArticle[]; next_page?: string | null } = await getJson(fetchFn, next)
+    out.push(...d.articles)
+    next = d.next_page ?? null
+    if (opts.until && d.articles.every((a) => a.created_at < opts.until!)) break
+  }
+  return parseZendeskArticles(s.id, out)
+}
+
 export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts = {}): Promise<Post[]> => {
   if (s.kind === 'steamNews') return forGame(s, await steam(fetchFn, s, opts.until ? 100 : 20, opts.until))
   if (s.kind === 'pressIndex') return pressIndex(fetchFn, s, opts)
   if (s.kind === 'bluesky') return forGame(s, await bluesky(fetchFn, s, opts.until))
   if (s.kind === 'mojangNotes') return mojangNotes(fetchFn, s)
+  if (s.kind === 'zendeskHelp') return forGame(s, await zendeskHelp(fetchFn, s, opts))
   if (s.kind === 'bandaiNews') return forGame(s, await bandaiNews(fetchFn, s))
   if (s.kind === 'ubisoftNews') return ubisoftNews(fetchFn, s, opts)
   if (s.kind === 'kineticNews') return forGame(s, await kineticNews(fetchFn, s, opts))
