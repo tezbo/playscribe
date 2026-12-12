@@ -369,6 +369,13 @@ struct DatePrecisionTests {
         #expect(caption(game(nil)) == "Release date TBA")
         #expect(caption(game("2023-10-12"), .wishlist) == "Wishlist / Released Oct 2023")
         #expect(caption(game("2023-10-12"), .watching) == "Watching / Released Oct 2023")
+        // When the word does not fit (large text), its symbol stands in; Owned has neither.
+        func parts(_ status: OwnershipStatus) -> AppModel.TileCaptionParts {
+            m.tileCaption(AppModel.LibraryRow(game: game("2023-10-12"), status: status, addedAt: .now, unread: 0, latest: nil))
+        }
+        #expect(parts(.watching).statusSymbol == "eye.fill")
+        #expect(parts(.wishlist).statusSymbol == "bookmark.fill")
+        #expect(parts(.owned).statusSymbol == nil && parts(.owned).status == nil)
         // Owned has no mark and nothing in the caption is a glyph.
         for status in OwnershipStatus.allCases {
             let c = caption(game("2023-10-12"), status)

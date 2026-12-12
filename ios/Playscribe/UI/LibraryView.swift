@@ -1546,12 +1546,14 @@ struct TileCaption: View {
             if model.sourceSearches[row.id]?.isSearching == true, typeSize >= .accessibility3 {
                 Image(systemName: "magnifyingglass").padding(.top, 4)
             } else {
-                // A status word that does not fit its column whole is left out ("Watc…" cut mid-word at AX5): the circle on the art and
-                // VoiceOver still say it (Iris, bug-134).
+                // A status word that does not fit its column whole is not cut ("Watc…" at AX5): its symbol stands in, in the same grey,
+                // hidden from VoiceOver (the tile's label says it). There is no circle on tiles, so dropping it would leave no cue (Iris).
                 if let status = parts.status {
                     ViewThatFits(in: .horizontal) {
                         Text(status).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(1).fixedSize(horizontal: true, vertical: true)
-                        EmptyView()
+                        if let symbol = parts.statusSymbol {
+                            Image(systemName: symbol).foregroundStyle(PlayscribeRole.textSecondary).accessibilityHidden(true)
+                        }
                     }
                 }
                 if parts.newUpdate && !parts.newUpdateInline { Self.word(parts.newUpdateText, action: true) }
@@ -1680,6 +1682,8 @@ extension AppModel {
     /// above the date under Date added and Release date. `lead` is the date's word (Updated, Released, Expected, Added).
     struct TileCaptionParts: Equatable {
         var status: String?
+        /// The symbol that stands in for `status` when the word does not fit whole (large text).
+        var statusSymbol: String?
         var newUpdate = false
         var newUpdateInline = false
         var lead: String?
@@ -1699,8 +1703,8 @@ extension AppModel {
     func tileCaption(_ row: LibraryRow) -> TileCaptionParts {
         let state = tileDate(row)
         var p = TileCaptionParts(date: state.text)
-        if row.status != .owned { p.status = row.status.label }
-        if sourceSearches[row.id]?.isSearching == true { p.status = nil; return p }
+        if row.status != .owned { p.status = row.status.label; p.statusSymbol = StatusCircle.symbol(row.status) }
+        if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             let words = line.split(separator: " ", maxSplits: 1).map(String.init)
             p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
