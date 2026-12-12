@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import os
 
 /// bug-064 (Iris's rule): in light mode the status bar content is light wherever art or the player is under it, and dark only
 /// over the cream page. In dark mode it is always light. The page's scheme is read from the app window's own trait, so it follows
@@ -114,8 +115,16 @@ final class StatusBarTone {
         return art.contains { $0.minY < bar && $0.maxY > needed }
     }
 
+    /// Internal runs only: `-qaToneLog YES` prints every decision.
+    private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
+
     private func recompute() {
         let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp)
+        // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
+        if Self.logDecisions {
+        let frames = art.values.map { "\(Int($0.minY))..\(Int($0.maxY)) w\(Int($0.width))" }.sorted().joined(separator: ", ")
+        Logger(subsystem: "co.codeconnectors.playscribe", category: "tone").info("tone: light=\(next, privacy: .public) was=\(self.light, privacy: .public) bar=\(Int(self.barBottom), privacy: .public) pageLight=\(self.pageLight, privacy: .public) cover=\(self.coverUp, privacy: .public) tour=\(self.tourUp, privacy: .public) art=[\(frames, privacy: .public)]")
+        }
         guard next != light else { return }
         light = next
         controller.light = next
