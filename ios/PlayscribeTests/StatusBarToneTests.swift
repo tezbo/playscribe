@@ -56,6 +56,16 @@ struct StatusBarToneTests {
             #expect(StatusBarTone.isLight(current: true, barBottom: bar, art: art, coverUp: false, pageLight: false))
         }
     }
+
+    @Test("A full-height sheet's pale surface is under the clock, so the art behind it does not hold it light (bug-137)")
+    func aSheetOverArtGivesDarkGlyphs() {
+        let cover = CGRect(x: 0, y: -15, width: 495, height: 536)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, sheetUp: false))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [cover], coverUp: false, sheetUp: true))
+        // A player over the sheet, or the dark scheme, still holds them light.
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: true, sheetUp: true))
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, pageLight: false, sheetUp: true))
+    }
 }
 
 /// Quinn's gate on #567: while the app window is dark no tone window exists, so the bar comes from the app's window exactly as
@@ -111,15 +121,5 @@ struct StatusBarToneWindowTests {
         #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [sliver], coverUp: false, tour: true))
         let hero = CGRect(x: 0, y: 0, width: 400, height: 300)
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
-    }
-
-    @Test("A full-height sheet's pale surface is under the clock, so the art behind it does not hold it light (bug-137)")
-    func aSheetOverArtGivesDarkGlyphs() {
-        let cover = CGRect(x: 0, y: -15, width: 495, height: 536)
-        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, sheetUp: false))
-        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [cover], coverUp: false, sheetUp: true))
-        // A player over the sheet, or the dark scheme, still holds them light.
-        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: true, sheetUp: true))
-        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, pageLight: false, sheetUp: true))
     }
 }
