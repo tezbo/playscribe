@@ -25,6 +25,7 @@ final class StatusBarTone {
     private var window: ToneWindow?
     private let controller = ToneController()
     private var art: [UUID: CGRect] = [:]
+    private var labels: [UUID: String] = [:]
     private var coverUp = false
     private var tourUp = false
     private var sheets = 0
@@ -101,8 +102,8 @@ final class StatusBarTone {
     }
 
     /// Wide art reports its frame in window coordinates; nil when it leaves the screen.
-    func report(_ id: UUID, frame: CGRect?) {
-        if let frame { art[id] = frame } else { art[id] = nil }
+    func report(_ id: UUID, frame: CGRect?, label: String = "art") {
+        if let frame { art[id] = frame; labels[id] = label } else { art[id] = nil; labels[id] = nil }
         recompute()
     }
 
@@ -140,7 +141,7 @@ final class StatusBarTone {
         let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX)
         // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
         if Self.logDecisions {
-        let frames = art.values.map { "x\(Int($0.minX))..\(Int($0.maxX)) y\(Int($0.minY))..\(Int($0.maxY))" }.sorted().joined(separator: ", ")
+        let frames = art.map { "\(labels[$0.key] ?? "?"):x\(Int($0.value.minX))..\(Int($0.value.maxX)) y\(Int($0.value.minY))..\(Int($0.value.maxY))" }.sorted().joined(separator: ", ")
         Logger(subsystem: "co.codeconnectors.playscribe", category: "tone").info("tone: light=\(next, privacy: .public) was=\(self.light, privacy: .public) bar=\(Int(self.barBottom), privacy: .public) pageLight=\(self.pageLight, privacy: .public) cover=\(self.coverUp, privacy: .public) sheets=\(self.sheets, privacy: .public) tour=\(self.tourUp, privacy: .public) art=[\(frames, privacy: .public)]")
         }
         guard next != light else { return }
@@ -171,6 +172,7 @@ private final class ToneController: UIViewController {
 /// Reports wide art to `StatusBarTone`, and where the art runs under the status bar in light mode, lays a scrim over that part so
 /// the light clock holds 4.5:1 and the glyphs 3:1 over bright art too (Iris, bug-064).
 private struct StatusBarArt: ViewModifier {
+    let label: String
     @Environment(\.colorScheme) private var scheme
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
@@ -207,7 +209,7 @@ private struct StatusBarArt: ViewModifier {
         guard onScreen else { tone.report(id, frame: nil); return }
         // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
         let wide = tone.width > 0 && frame.width >= tone.width * 0.6
-        tone.report(id, frame: wide ? frame : nil)
+        tone.report(id, frame: wide ? frame : nil, label: label)
         let bar = tone.barBottom
         let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
         if abs(next - scrim) > 0.5 { scrim = next }
@@ -221,7 +223,7 @@ extension View {
     }
 
     /// Marks art that can sit under the status bar (bug-064). The scrim draws in light mode only.
-    func statusBarArt() -> some View { modifier(StatusBarArt()) }
+    func statusBarArt(_ label: String = "art") -> some View { modifier(StatusBarArt(label: label)) }
 }
 
 /// Puts the tone window on this view's scene and tells it the app window's scheme, now and on every change. Used once, at the root.
