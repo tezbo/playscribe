@@ -900,7 +900,7 @@ tilecap) # bug-134: Library tile captions in words (New update, Updated, Release
     launch -qaRoute sort/updated -UIPreferredContentSizeCategoryName $c; sleep 2
     launch -qaRoute fill-library/12 -UIPreferredContentSizeCategoryName $c; sleep 3; sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "1-closed-$n"
     sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "1b-closed-$n-scrolled"
-    for k in 1 2; do sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; sleep 1; snap tilecap "1c-closed-$n-end"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "1c-closed-$n-end"
   done
   launch -qaRoute sort/added; sleep 3; sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tilecap "2-closed-added-L"
   launch -qaRoute sort/updated; fold 90 landscape-left; sleep 5; snap tilecap "3-book-L"
