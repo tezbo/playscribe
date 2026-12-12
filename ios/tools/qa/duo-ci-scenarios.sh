@@ -551,6 +551,19 @@ personapush) # jun-alert-test-push: the persona payloads in ios/tools/qa/persona
     r="qa-response: $(qresp)"; echo "personapush $p: $r"
     echo "$r" | grep -q 'apex-legends/apex-legends@major-2026-11-25' || { echo "FAIL personapush $p: wanted apex-legends/apex-legends@major-2026-11-25"; FAILED="$FAILED personapush-$p"; }
   done ;;
+ttpill) # bug-136: an alert while the app is open in Tabletop (Jun's beta 3 Marcus run: nothing showed on Minecraft's page). N-7 shows the
+  # pill on every page except the exact update it names. Three cases, each pushed in the foreground with the outline read every 0.5 s
+  # for 6 s: the named update open (no pill by N-7), Settings (pill), the game page (pill unless it shows that update).
+  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  for c in "release/dawnwalker/dawnwalker@1.1 same-update release" "release/dawnwalker/dawnwalker@1.1 same-update-notes notes-arrived" \
+           "settings settings release" "gamepage/dawnwalker game-page release"; do
+    read -r route name payload <<<"$c"
+    launch -qaRoute "$route"; fold 120 portrait; sleep 4; snap ttpill "$name-0-before"
+    xcrun simctl push "$UDID" $B "$(dirname "$0")/$payload.apns" >/dev/null
+    seen=""; for n in $(seq 1 12); do l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'New PS5 update|Notes added' | head -1)
+      [ -n "$l" ] && { seen="after ${n} reads: $l"; break; }; sleep 0.5; done
+    snap ttpill "$name-1-after"; echo "ttpill $name ($payload): pill ${seen:-not seen in 6 s}"
+  done ;;
 notesbanner) # bug-117: how the alerts read on the closed display, banner untapped, at standard and AX5 (Ezra asked for Valhalla and
   # Dawnwalker, the two long names). The stock payloads plus two Valhalla ones written here with the feed's words (notify.ts
   # alertCopy / notesAddedCopy; nothing is tapped, so no ids are needed). App closed; the outline is read every 0.5 s for 6 s and
