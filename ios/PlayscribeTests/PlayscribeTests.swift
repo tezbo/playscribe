@@ -351,8 +351,35 @@ struct DatePrecisionTests {
     @Test("Iris, #597: each caption mark has words, so colour is never the only cue")
     func tileMarkWords() {
         #expect(AppModel.tileUpdateWords(.unread, "22 Nov") == "new update 22 Nov")
-        #expect(AppModel.tileUpdateWords(.recent, "22 Nov") == "updated this week, read, 22 Nov")
-        #expect(AppModel.tileUpdateWords(.older, "Jul 2025") == "last updated Jul 2025")
+        #expect(AppModel.tileUpdateWords(.recent, "22 Nov") == "updated 22 Nov")
+        #expect(AppModel.tileUpdateWords(.older, "Jul 2025") == "updated Jul 2025")
+    }
+
+    @Test("bug-134: a tile caption is plain words, with no marks, for each state")
+    func tileCaptionWords() {
+        func game(_ d: String?) -> CatalogGame {
+            CatalogGame(id: "t", name: "T", platforms: [.ps5], releaseDate: d, releasePrecision: .day, playableSince: nil, releasedElsewhere: nil, releasedElsewhereOn: nil, coverage: .none)
+        }
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "cap-\(UUID().uuidString).json"))
+        func caption(_ g: CatalogGame, _ status: OwnershipStatus = .owned) -> String {
+            m.tileCaption(AppModel.LibraryRow(game: g, status: status, addedAt: .now, unread: 0, latest: nil)).plain
+        }
+        #expect(caption(game("2023-10-12")) == "Released Oct 2023")
+        #expect(caption(game("2099-02-10")) == "Expected Feb 2099")
+        #expect(caption(game(nil)) == "Release date TBA")
+        #expect(caption(game("2023-10-12"), .wishlist) == "Wishlist / Released Oct 2023")
+        #expect(caption(game("2023-10-12"), .watching) == "Watching / Released Oct 2023")
+        // Owned has no mark and nothing in the caption is a glyph.
+        for status in OwnershipStatus.allCases {
+            let c = caption(game("2023-10-12"), status)
+            #expect(!c.contains("✓") && !c.contains("✦") && !c.contains("•"), c)
+        }
+        // An unread update reads "New update <date>" in one piece (its words are never split, and the date keeps its no-break space).
+        let unread = AppModel.TileCaptionParts(status: nil, newUpdate: true, newUpdateInline: true, lead: nil, date: "10\u{00A0}Dec")
+        #expect(unread.plain == "New update 10 Dec")
+        let added = AppModel.TileCaptionParts(status: "Wishlist", newUpdate: true, newUpdateInline: false, lead: "Added", date: "3\u{00A0}Nov\u{00A0}2026")
+        #expect(added.plain == "Wishlist / New update / Added 3 Nov 2026")
+        #expect(unread.newUpdateText == "New\u{00A0}update")
     }
 
     @Test("D-12: a PS4-only game's tile is a quiet caption, never unread, never TBA, and VoiceOver says what it is")
