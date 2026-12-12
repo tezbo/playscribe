@@ -78,6 +78,33 @@ struct NotesArrivedTests {
         #expect(m.notesJustAdded == nil)
     }
 
+    @Test("bug-136: the pill shows on Add or Settings, not under them; its tap closes the sheet, opens the update and keeps Add's picks")
+    @MainActor
+    func pillOverSheets() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.livePose = .closed
+        #expect(!m.pillOnSheet)
+        m.settingsOpen = true
+        #expect(m.pillOnSheet)
+        m.openPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.settingsOpen)
+        #expect(m.isViewing("dawnwalker", r.id))
+
+        m.addSheetOpen = true
+        #expect(m.pillOnSheet)
+        let draft = AddDraft(status: .owned, query: "elden", picked: [:], pickOrder: [], method: .typeIt, matches: nil, custom: false,
+                             customName: "", customPlatform: .ps5, letter: nil)
+        m.addDraft = draft
+        m.openPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.addSheetOpen)
+        m.addSheetOpen = true
+        #expect(m.addDraft?.query == "elden", "the picks come back on the next open")
+        m.addSheetOpen = false
+        m.addSheetOpen = true
+        #expect(m.addDraft == nil, "an ordinary close and open starts clean")
+    }
+
     @Test("The sample push and the doc carry the same kind (api.md)")
     func sampleMatchesTheDoc() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

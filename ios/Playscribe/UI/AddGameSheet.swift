@@ -155,6 +155,8 @@ struct AddGameSheet: View {
                 }
             }
             .safeAreaInset(edge: .top, spacing: 0) { tabletopHeader }
+            // bug-136: an alert while Add is up shows its pill here, inside the bar below (so above it and the keyboard).
+            .safeAreaInset(edge: .bottom, spacing: 0) { SheetPill() }
             // One confirm bar pinned to the bottom of the sheet (Terry, 0.2.0): no scrolling back
             // up to add. The sheet's bottom is the lower half in Tabletop and clear of the hinge.
             .safeAreaInset(edge: .bottom) {

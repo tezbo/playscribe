@@ -275,12 +275,26 @@ final class AppModel {
     var addSheetOpen = false {
         didSet {
             if addSheetOpen && !oldValue { addIsSystemSheet = livePose != .tabletop && !liveRightPage }
-            if addSheetOpen != oldValue { addDraft = nil; addKeyboardWanted = false }
+            // bug-136: a pill tapped over Add parks its picks; the next open restores them, any other open starts clean.
+            if addSheetOpen != oldValue {
+                if addSheetOpen { addDraft = parkedAddDraft; parkedAddDraft = nil } else { addDraft = nil }
+                addKeyboardWanted = false
+            }
         }
     }
     /// What the Add UI held when its form switched (sheet, right-page panel or Tabletop panel) while still open, so the typed
     /// query and the picks come back in the new form. Cleared whenever Add opens or closes.
     @ObservationIgnored var addDraft: AddDraft?
+    /// bug-136: Add's draft kept across a close that a pill tap caused (see openPill).
+    @ObservationIgnored var parkedAddDraft: AddDraft?
+    /// bug-136 (Iris): while Add or Settings is up, the N-7 pill shows on that sheet (SheetPill), not on the page under it.
+    var pillOnSheet: Bool { addSheetOpen || settingsOpen }
+    /// The pill's tap: close Add or Settings if one is up (keeping Add's picks for the next open), then open the update.
+    func openPill(gameID: String, releaseID: String) {
+        if addSheetOpen { parkedAddDraft = addDraft }
+        settingsOpen = false
+        openRelease(gameID: gameID, releaseID: releaseID)
+    }
     /// True while the person has the Add search field up and has not put the keyboard away. A form switch (fold, unfold) rebuilds
     /// AddGameSheet and its field resigns on the way out; this survives that, so the rebuilt sheet asks for the keyboard again.
     /// Cleared whenever Add opens or closes, and when the person puts the keyboard away (tap outside, scroll, Return).
