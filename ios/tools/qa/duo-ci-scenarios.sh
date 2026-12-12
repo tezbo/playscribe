@@ -149,6 +149,14 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+addrowtap) # bug-add-bar (Quinn): at Book AX5 one result row is taller than the space above the "Add 1 game" bar. A tap on its visible part must toggle that row ("Add 1 game" becomes "Add 2 games"), and the whole name must be readable once the keyboard is down.
+  launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9
+  echo "addrowtap before: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addPicked|addRow' | cut -c1-160 | tr '\n' '|')"
+  row=$(sim-use ui --device "$UDID" 2>/dev/null | grep '#addRow' | head -1 | python3 -c 'import re,sys;m=re.search(r"\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",sys.stdin.read());print("%d,%d"%(float(m[1])+float(m[3])/2,float(m[2])+60)) if m else None' 2>/dev/null); echo "addrowtap point: $row"
+  [ -n "$row" ] && [ "$row" != None ] && sim-use tap -x ${row%,*} -y ${row#*,} --device "$UDID" >/dev/null 2>&1; sleep 2; snap addrowtap 1-after-tap
+  echo "addrowtap after: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addPicked|addRow' | cut -c1-160 | tr '\n' '|')"
+  sim-use tap --label "search" --device "$UDID" >/dev/null 2>&1; sleep 3; snap addrowtap 2-keyboard-down
+  echo "addrowtap down: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addPicked|addRow' | cut -c1-160 | tr '\n' '|')" ;;
 covercap) # imp-cover-measure-controls-bottom: the Closed portrait front cover at std, AX1 to AX5 (the caption steps down only where it collides with the top controls)
   for sz in L:UICTContentSizeCategoryL AX1:UICTContentSizeCategoryAccessibilityM AX2:UICTContentSizeCategoryAccessibilityL AX3:UICTContentSizeCategoryAccessibilityXL AX4:UICTContentSizeCategoryAccessibilityXXL AX5:$AX5; do
     launch -qaRoute library/playing -UIPreferredContentSizeCategoryName ${sz#*:}; snap covercap "1-closed-portrait-${sz%%:*}"
