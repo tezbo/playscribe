@@ -66,9 +66,24 @@ export const pcPlatformOnlyTitle = (title: string) => {
   return !/\+|&|,|\band\b|\balongside\b|\bplus\b|\badded\b|\bwith\b[^|]*\b(?:patch|update)\b|\bpatch\s+notes\b|\bmajor\b|\bbiggest\b|\bperformance\b|\bcontent\b|\bseason\b|\bchapter\b|\d+\.\d+/i.test(rest)
 }
 
+/**
+ * bug-130 (Jun, 12 Dec): a title that names a Steam-only feature or PC hardware is about the PC build ("Hogwarts Legacy Game Patch Notes - 15 Oct
+ * 2025 (PC Version)", "Steam Workshop Update!", "Mouse Controls Are Now Available in the Steam Version", "[PC] Patch Notes", "ROG Ally support").
+ * A title that also names PlayStation, consoles or other platforms is not PC-scoped.
+ */
+export const steamOnlyTitle = (title: string) => {
+  if (/\b(?:xbox|switch|cross[-\s]?platform|all\s+platforms|other\s+platforms|consoles?)\b/i.test(title)) return false
+  // Plainly the PC build, whatever else the title says.
+  if (/\(\s*pc\s+version\s*\)|\[\s*pc\s*\]|\bpc\s+version\b|\bsteam\s+(?:version|update\s+notes|patch)\b|\brog\s+ally\b/i.test(title)) return true
+  // A Steam-only feature named alone ("Steam Workshop Update!", "Steam Cloud Save!"); a title that adds other work keeps its row ("Controller Pause and Steam Overlay Fixes").
+  const feature = /\bsteam[®™]?\s+(?:machine|workshop|cloud|input|overlay|remote\s+play|awards?|scream\s*fest|next\s*fest|sale|launch|release|achievements?)\b/i.test(title)
+  return feature && !/\+|&|,|\band\b|\balongside\b|\bplus\b|\badded\b|\bwith\b|\bmajor\b|\bbiggest\b|\bperformance\b|\bcontent\b|\bseason\b|\bchapter\b|\d+\.\d+/i.test(title)
+}
+
 export const pcTitledPost = (title: string) => {
   if (PLAYSTATION.test(title) || /\bconsoles?\b|\bpc\s+gaming\b|\bpc\s+performance\b/i.test(title)) return false
   return (
+    steamOnlyTitle(title) ||
     pcPlatformOnlyTitle(title) ||
     /\bpc\s+(?:only\s+|version\s+)?(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b/i.test(title) ||
     /\b(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b[^|]{0,40}\b(?:for|on)\s+(?:the\s+)?pc\b(?!\s*(?:,|and|&|\/)\s*\w)/i.test(title) ||
