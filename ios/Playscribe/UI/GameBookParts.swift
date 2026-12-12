@@ -281,6 +281,12 @@ struct ReleasePage: View {
                 Text("New").font(PlayscribeFont.caption.weight(.bold)).foregroundStyle(PlayscribeRole.newText)
                     .accessibilityIdentifier("releaseNew")
             }
+            // bug-136 (Iris): the notes arrived while this update was open. Quiet: secondary text, no chip, no fill.
+            if model.showsNotesJustAdded(r) {
+                Text(AppModel.notesJustAddedLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("notesJustAdded")
+            }
         }
     }
 

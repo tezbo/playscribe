@@ -54,6 +54,30 @@ struct NotesArrivedTests {
         #expect(!m.pillIsNotesArrived)
     }
 
+    @Test("bug-136: notes for the update on screen fill in place with one quiet line and no pill; elsewhere the pill (N-7)")
+    @MainActor
+    func notesOnTheOpenUpdate() throws {
+        let m = model()
+        let r = try #require(m.ps5Releases("dawnwalker").first)
+        m.livePose = .closed
+        m.openRelease(gameID: "dawnwalker", releaseID: r.id)
+        try #require(m.isViewing("dawnwalker", r.id))
+        m.notesArrivedLanded(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill == nil, "no pill on the exact update")
+        #expect(m.showsNotesJustAdded(r))
+        // Leaving the page drops the line, and returning does not bring it back.
+        m.nav.detailReleaseID = nil; m.nav.gameID = nil
+        m.dropNotesJustAddedIfLeft()
+        #expect(!m.showsNotesJustAdded(r))
+        m.openRelease(gameID: "dawnwalker", releaseID: r.id)
+        #expect(!m.showsNotesJustAdded(r))
+        // Elsewhere: the Notes added pill, and no line.
+        m.nav.detailReleaseID = nil; m.nav.gameID = nil
+        m.notesArrivedLanded(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill?.releaseID == r.id && m.pillIsNotesArrived)
+        #expect(m.notesJustAdded == nil)
+    }
+
     @Test("The sample push and the doc carry the same kind (api.md)")
     func sampleMatchesTheDoc() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

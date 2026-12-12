@@ -2228,6 +2228,8 @@ final class AppModel {
     var showsEarlyAlertsOffer: Bool { earlyAlertsOfferDue && toast == nil }
     /// The pinned offer's height while it shows (measured by the offer), so the front cover can leave room for it. Not stored.
     var earlyOfferHeight: CGFloat = 0
+    /// bug-136: the update whose notes arrived while it was on screen (see notesArrivedLanded).
+    var notesJustAdded: ReleaseRef?
 
     /// Set when the alerts card is answered in this launch (Turn on or Not now), so the follow-list card waits for the next one.
     var alertsAnsweredThisSession = false
@@ -2502,6 +2504,9 @@ final class AppModel {
         highlight = releaseID
         // N-7: shown on every page except the exact update it points to, other pages of the same game included.
         NotificationService.shared.updateBadge(badgeCount)
+        // bug-136 (Iris, 12 Dec): on that exact update nothing new shows, but the app looks again, so the page's Checked line
+        // honestly reads "Checked just now" (the push follows the feed run that found the update).
+        if isViewing(gameID, releaseID) { Task { [weak self] in await self?.refreshFeed() } }
         // The pill needs the update itself: a release the history doesn't hold yet is fetched first, then the pill shows (one
         // pill, so its 4 s timer starts when it can be seen).
         if release(gameID, releaseID) != nil {
@@ -2521,11 +2526,34 @@ final class AppModel {
     func notesArrivedInForeground(gameID: String, releaseID: String) {
         let gameID = alertGameID(gameID)
         tick()
+        let viewing = isViewing(gameID, releaseID)
         Task { [weak self] in
-            await self?.refreshHistories([gameID])
-            guard let self else { return }
-            if !self.isViewing(gameID, releaseID) { self.showPill(gameID: gameID, releaseID: releaseID, notesArrived: true) }
+            // On that exact update the whole feed is checked again, so the Checked line is honest too (bug-136); elsewhere the
+            // game's history is enough for the pill's page.
+            if viewing { await self?.refreshFeed() } else { await self?.refreshHistories([gameID]) }
+            self?.notesArrivedLanded(gameID: gameID, releaseID: releaseID)
         }
+    }
+
+    /// The notes are in. Elsewhere: the "Notes added" pill (N-7). On that exact update (bug-136, Iris 12 Dec): no pill; the notes fill
+    /// in where they are and one quiet line, "Patch notes added just now", sits under the title until the page is left. VoiceOver
+    /// hears "Patch notes added".
+    func notesArrivedLanded(gameID: String, releaseID: String) {
+        if isViewing(gameID, releaseID) {
+            notesJustAdded = ReleaseRef(gameID: gameID, releaseID: releaseID)
+            AccessibilityNotification.Announcement(Self.notesJustAddedSpoken).post()
+        } else {
+            showPill(gameID: gameID, releaseID: releaseID, notesArrived: true)
+        }
+    }
+    static let notesJustAddedLine = "Patch notes added just now"
+    static let notesJustAddedSpoken = "Patch notes added"
+    /// The update showing "Patch notes added just now", while it stays on screen.
+    func showsNotesJustAdded(_ r: Release) -> Bool { notesJustAdded == ReleaseRef(gameID: r.gameID, releaseID: r.id) }
+    /// Called whenever what is on screen may have changed: the line goes once its update is no longer the one being read, and does
+    /// not come back on return.
+    func dropNotesJustAddedIfLeft() {
+        if let n = notesJustAdded, !isViewing(n.gameID, n.releaseID) { notesJustAdded = nil }
     }
 
     /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
