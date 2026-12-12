@@ -103,13 +103,13 @@ const text = (v: unknown): string => {
 }
 const list = <T>(v: T | T[] | undefined): T[] => (v == null ? [] : Array.isArray(v) ? v : [v])
 
-export const parseFeed = (sourceId: string, body: string): Post[] => {
+export const parseFeed = (sourceId: string, body: string, base?: string): Post[] => {
   const doc = xml.parse(body) as Record<string, any>
   const rssItems = list(doc.rss?.channel?.item)
   const atomEntries = list(doc.feed?.entry)
   const posts: Post[] = []
   for (const i of rssItems) {
-    const url = text(i.link)
+    const url = base ? new URL(text(i.link), base).toString() : text(i.link)
     posts.push({
       sourceId,
       postId: text(i.guid) || url,
@@ -951,5 +951,7 @@ export const fetchPosts = async (fetchFn: FetchFn, s: SourceDef, opts: PageOpts 
   if (s.kind === 'riotNews') return forGame(s, await riotNews(fetchFn, s, opts))
   if (s.kind === 'statuspage') return forGame(s, parseStatuspage(s.id, await getText(fetchFn, s.url, { accept: 'application/rss+xml, application/xml' })))
   const body = await getText(fetchFn, s.url, { accept: s.kind === 'rss' ? 'application/rss+xml, application/atom+xml, application/xml' : 'text/html' })
+  // titleOnly (Bungie's public RSS): a one-line teaser is not notes, so the post carries none and the release says so; links are relative to the feed.
+  if (s.kind === 'rss' && s.titleOnly) return forGame(s, parseFeed(s.id, body, s.url).map((p) => ({ ...p, body: '' })))
   return s.kind === 'rss' ? forGame(s, parseFeed(s.id, body)) : parseLinks(s.id, s.url, body)
 }

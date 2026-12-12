@@ -914,6 +914,26 @@
           "trust": "official",
           "fetch": "auto",
           "ps5Signal": "explicit"
+        },
+        {
+          "id": "destiny-2-bungie-news",
+          "kind": "rss",
+          "url": "https://www.bungie.net/en/rss/News",
+          "platforms": [
+            "ps5",
+            "xboxSeries",
+            "pc"
+          ],
+          "trust": "official",
+          "fetch": "auto",
+          "ps5Signal": "always",
+          "mentions": [
+            "Destiny 2"
+          ],
+          "patchOnly": true,
+          "titleMatch": "Update \\d",
+          "alwaysPending": true,
+          "titleOnly": true
         }
       ]
     },
