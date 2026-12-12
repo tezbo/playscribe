@@ -1,0 +1,204 @@
+{
+ "game": {
+  "id": "vampire-s-veil-336466",
+  "igdbId": 336466,
+  "name": "Vampire's Veil",
+  "cover": {
+   "imageId": "co9kii",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9kii.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3d6g",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3d6g.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "vampire-s-veil-336466@major-2025-06-03",
+   "gameId": "vampire-s-veil-336466",
+   "displayName": "🩸 New Vampire's Veil Update – Steam Demo 🩸",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-03T16:54:09.000Z",
+   "notes": [
+    {
+     "title": "✅ Bug Fixes",
+     "items": [
+      {
+       "text": "Selene's collider duplication: caused unintended door transitions in places without doors. (Fixed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Collecting abilities while taking damage: made the character bug on the ceiling, keeping damage gravity. (Fixed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dying after defeating Aurora: caused the game to reset to the save, breaking the game. (Fixed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Throwing two Blood Blades at once: or spending double mana even when launching only one. (Fixed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Aurora leaving the boss arena: (Fixed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pressing menu buttons during gameplay: allowed unintended interactions. (Fixed)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚙️ General Adjustments",
+     "items": [
+      {
+       "text": "Reduced Selene's collider: to avoid unwanted contact damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced distance on Selene's third strike: now she moves less forward when performing it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased distance of the cancelable dash: now matches the normal dash distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced some of Aurora's hitboxes: they now only increase on contact moves, making melee exchanges smoother without unnecessary damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted Blood Blade hit detection: now less affected by FPS variations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "➕ New Additions",
+     "items": [
+      {
+       "text": "Healing bat upgrade items.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Map zoom feature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Map markers legend.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Native Linux version: compatible with both Linux systems and Steam Deck. It might still need adjustments — feel free to send feedback to help us improve the experience!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Note",
+     "items": [
+      {
+       "text": "Some non-compatible controllers may require you to disable Steam Input to work properly.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you encounter this issue, try disabling Steam Input — it might solve the problem!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 6,
+    "balance": 5,
+    "other": 0,
+    "ps5": 0,
+    "topNew": [
+     "Healing bat upgrade items.",
+     "Map zoom feature.",
+     "Map markers legend."
+    ]
+   },
+   "headline": "Healing bat upgrade items",
+   "keyChanges": [
+    "Reduced Selene's collider: to avoid unwanted contact damage",
+    "Reduced distance on Selene's third strike: now she moves less forward when performing it",
+    "Increased distance of the cancelable dash: now matches the normal dash distance"
+   ],
+   "sourceIds": [
+    "steam-3512750"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3512750/view/1800991756478888"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-03T16:54:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-3512750",
+      "checkedAt": "2026-12-02T17:23:26.568Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:26.571Z"
+  }
+ ],
+ "issues": []
+}

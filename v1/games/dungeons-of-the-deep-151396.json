@@ -1,0 +1,2203 @@
+{
+ "game": {
+  "id": "dungeons-of-the-deep-151396",
+  "igdbId": 151396,
+  "name": "Dungeons of the Deep",
+  "cover": {
+   "imageId": "co3p9c",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3p9c.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "are6m",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/are6m.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "dungeons-of-the-deep-151396@major-2025-08-28",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Update Notes: New Enemies, Custom Music, Updated Content, etc.",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-28T15:26:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Added instruction manual to main menu. The manual has also been updated to reflect the current version of the game. (English only)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added functionality to support custom dungeon music. Check discussions for instructions or view official manual.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new key bindings and functionality to look up and down at an angle.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added screen filter options to change the look and style of the game. This can be changed on the Main Menu and the Options screen in the dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated most artwork to higher resolutions in the dungeons throughout the entire game for better visual quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now look around during the intro boat ride.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated some menu icons with new graphics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Redesigned the Options screen with universal icons and added the new options buttons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a couple of new enemies to some of the dungeons related to item lore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Health Flask can now temporarily be poisoned so if you use it, you will lose health instead of gaining health. You are notified when this happens with a visual and audio cue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked how some treasure chests function. Some now have a lock on them that you have to destroy to open it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a new kicking functionality for treasure chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an arm model to the shield model/animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new death screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rewrote the custom key bindings code. Binding keys to mouse buttons is now supported.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added a sound effect if missing an attack on an enemy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There is now also an audio cue instead of just a visual cue when detecting a monsters weakness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Monster health bars can no longer be seen from far away. They now come into view as you move closer to a monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some Slime monsters have skeletal remains attached to them, those remains now have a slight animation to them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Continue button on the Main Menu is disabled until you start a New Game if playing for the first time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the new monsters in the Collections on the Main Menu. (Not required to unlock trophy)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an audio cue instead of just damage text when you do a critical hit to a monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Water sitting in flask fountains now has a waving animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a skip function to the credits screen so you can start Dungeon 11 faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Cleaned up and simplified some internal code regarding language support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue where Shield and Daggers would sometimes not initialize when first loading Dungeon11.: As always, if you run any any issues, please report them in the discussions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 1,
+    "balance": 1,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added a couple of new enemies to some of the dungeons related to item lore",
+   "keyChanges": [
+    "Added a new kicking functionality for treasure chests",
+    "Added an arm model to the shield model/animation",
+    "Added new death screen"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/1809235871589979"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-28T15:26:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.395Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.395Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@major-2022-11-21",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Quick Update: 21:9 Support, Map Screen changes.",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2022-11-21T07:22:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added better support for gamers using 21:9 ultrawide screens.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "2) Adjusted the Map Screen and Map Screen Info boxes so they fade near the middle giving more visibility of the dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, if you run into any issues, please report them in Discussions or Email me directly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "As always, if you run into any issues, please report them in Discussions or Email me directly",
+   "keyChanges": [
+    "2) Adjusted the Map Screen and Map Screen Info boxes so they fade near the middle giving more visibility of the dungeons"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4789043687487641428"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-11-21T07:22:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.394Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.394Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-09-05",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Details, Controls, Fixes etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-09-05T23:58:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Default controls have now been set to WSAD setup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) You can now skip the intro dungeon boat ride. Only after the story text has been displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Equipped items now remain equipped if you exit the game and return. Based on save data when first saving upon entering a new dungeon. Previously they only remained equipped from dungeon to dungeon during play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Added a lot more detail to various dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Foliage throughout some of the levels now have wind animation so they appear more lively. (grass, weeds, etc.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Added audio cue when opening the Map Screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7) Fixed newly obtained weapon exploit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8) Fixed an enemy not displaying the proper weakness damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Demo has also been updated to reflect some of these changes. Regarding saved equipment data, if you have already started a game, since this is newly implemented code, that equipment data won't exist in your current save data and will begin working when you reach a new dungeon or if you're starting a new game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "1) Default controls have now been set to WSAD setup",
+   "keyChanges": [
+    "2) You can now skip the intro dungeon boat ride. Only after the story text has been displayed",
+    "4) Added a lot more detail to various dungeons",
+    "6) Added audio cue when opening the Map Screen"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4621277624707040420"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-09-05T23:58:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.393Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.393Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-07-06",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Fixes, Additions etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-07-06T19:28:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Fixed issues of where interaction with blowing out the candles in Dungeon 01 would still use the default key settings after changing the key binding for it. Same for using the Flask.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "2) At max health, you could still use a flask to heal and waste a use. Now you cannot use the flask if at max health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Added a warning message to the Main Menu. When you start a New Game for the first time, it will start a new game as normal. Now if you select New Game but have saved data, you will now be prompted with a warning that you will overwrite that saved data to choose Yes or No. This helps prevent accidental save data overwrite if you meant to select Continue but clicked New Game by accident.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "2) At max health, you could still use a flask to heal and waste a use. Now you cannot use the flask…",
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4474904295778108701"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-06T19:28:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.392Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.392Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-05-05",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Minor Fixes, Additions etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-05-05T04:53:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Fixed monster map icons on Dungeon 11 that were showing in the normal camera view near the end of the level when they should only be rendered with the map screen camera.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added more weakness options for a few other monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Cleaned up a few misaligned floor textures in Dungeon 05.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Fixed Death monster idle audio sound not playing in Collections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Added alternate magic pickups in the last 3 dungeons that give you 15 points instead of 10 to offset the balance and give you more chances for magic attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Fixed Collections Trophy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "2) Added more weakness options for a few other monsters",
+   "keyChanges": [
+    "3) Cleaned up a few misaligned floor textures in Dungeon 05",
+    "4) Fixed Death monster idle audio sound not playing in Collections",
+    "5) Added alternate magic pickups in the last 3 dungeons that give you 15 points instead of 10 to offset the balance and give you more…"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4348799082188995295"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-05-05T04:53:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.389Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.389Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-03-29",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Item, Increased Carry Limit, Completed Weakness System, Bug Fixes etc.",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-03-29T22:31:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added a new item called Spore Orb. This item can be used during monster engagement to detect if they have weakness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added Weapon, Sidearm and Magic icons to the HUD that display a monsters weakness when using the Spore Orb.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Completed all the monster weakness / weapon functionality. Now Weapons, Sidearms and Magic can deal weakness damage to specific monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) You can now damage monsters when taking a step back and firing a Sidearm or casting Magic instead of having to stay in direct melee range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Added Spore Orb key binding to Controls accessed via the Main Menu and Pause Screen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "6) Added Spore Orb icons and description to the Inventory Screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7) You can now carry unlimited Daggers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8) Magic and Ammo carry limit has been bumped from 100 to 500 each.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "9) Fixed Flame Boots description that was connected to wrong item. (Japanese description only)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "7) You can now carry unlimited Daggers",
+   "keyChanges": [
+    "8) Magic and Ammo carry limit has been bumped from 100 to 500 each",
+    "9) Fixed Flame Boots description that was connected to wrong item. (Japanese description only)",
+    "1) Added a new item called Spore Orb. This item can be used during monster engagement to detect if they have weakness"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4258723269527694255"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-29T22:31:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.388Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.388Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-03-26",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Magic Functionality, Map Screen Additions, Bug Fixes etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-03-26T12:58:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added more detail to the Intro Dungeon, Dungeon 02, Dungeon 03, Dungeon 09 and Dungeon 10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Fixed an unlocked door icon on Dungeon 03 that didn't show when it got unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Monsters now also show up on the Map Screen. They appear on the map as a pulsating red dot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Reworked code on all levels to have better timing when unlocked door icons appear on the map. They now appear exactly when a door or gate opens, not any time before they start opening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Added heat haze effect to candle flames in Dungeon 01. They should also have them just like torches do.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Added Monster listing to the Map Key List on the Map Screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7) Certain monsters now have weakness from certain magic attacks. If a monster is vulnerable to a specific magic it will now take double damage and x2 weakness damage if a critical hit. The Hit and Critical notifications for those will say Hit Weakness and Critical Weakness instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8) Fixed Death monster from not playing death animation due to an Interact Icon not being connected that get's removed when killing the monster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "9) Made some changes to the Map Screen. When finding a map, areas you have not visited yet appear darker and will turn brighter as you walk across them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "10) Trap chests are now random. You may or may not take damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "1) Added more detail to the Intro Dungeon, Dungeon 02, Dungeon 03, Dungeon 09 and Dungeon 10",
+   "keyChanges": [
+    "3) Monsters now also show up on the Map Screen. They appear on the map as a pulsating red dot",
+    "6) Added Monster listing to the Map Key List on the Map Screen",
+    "10) Trap chests are now random. You may or may not take damage"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4258723269515319769"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-26T12:58:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.387Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.387Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-03-11",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Monster, Trophy, Fixes etc.",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-03-11T21:06:01.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added a new monster to Dungeon 01 called Death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added new trophy for summoning and defeating Death from the darkness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Added Death monster to the collections area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Cleaned up some water artifacts on the Intro Dungeon and Dungeon 01.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Matched the footsteps sounds for the ground on the Intro Dungeon with Dungeon 10 since they use the same texture.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Fixed issue where some area effect triggers were doing double damage to the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "1) Added a new monster to Dungeon 01 called Death",
+   "keyChanges": [
+    "2) Added new trophy for summoning and defeating Death from the darkness",
+    "3) Added Death monster to the collections area",
+    "4) Cleaned up some water artifacts on the Intro Dungeon and Dungeon 01"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/5631194088563008580"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-11T21:06:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.385Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.385Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-03-04",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Minor Fixes, Easter Egg, etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-03-04T22:43:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Corrected some shadow / decal issue on the intro dungeon. Some shadows were casting darker than they should have been and some decals rendering the wrong color grade.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added more dirt and debris to Dungeon 01. I felt there needed to be a bit of break up in some of the non-detailed hallways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Added an Easter egg to one of the dungeons. You'll have to find it and you'll know it when you see it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Created better button visuals for the Language selection screen and changed them to be more interactive and match better to which language they are.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Adjusted some minor color grading across all dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Fixed some vertices on the Gargoyle models in Dungeon 09 that were allowing you to see through them on certain polygons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "5) Adjusted some minor color grading across all dungeons",
+   "keyChanges": [
+    "1) Corrected some shadow / decal issue on the intro dungeon. Some shadows were casting darker than they should have been and some decals…",
+    "2) Added more dirt and debris to Dungeon 01. I felt there needed to be a bit of break up in some of the non-detailed hallways",
+    "3) Added an Easter egg to one of the dungeons. You'll have to find it and you'll know it when you see it"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4247462367435548884"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-04T22:43:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.384Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.385Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-02-19",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "HUD Toggle, Minor Fixes, etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-02-19T21:35:34.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added toggle to turn the HUD on / off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Minor adjustment needed for Map Screen overlay since adding new HUD toggle option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Fixed Death Screen music on Dungeon 08 not receiving input from Music controls. If you had the Music turned down, it would still play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Fixed overlapping textures on one of the ceilings in Dungeon 05. Not really noticeable during play but I had to fix it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Removed redundant Save calls. While not noticeable on higher end PC's, this could potentially cause a small hiccup during gameplay on some lower end PC's.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Fixed rendering issue on Main Menu. Since the previous update of adding new camera angles to the Main Menu screen, one of the cameras showed the bottoms of some pillars that you normally don't see so they had no faces and you could see this from one of the camera angles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7) Demon Lord monster in Dungeon 05 plays the proper death animation now. It was calling the animation / model from before the previous update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "1) Added toggle to turn the HUD on / off",
+   "keyChanges": [
+    "2) Minor adjustment needed for Map Screen overlay since adding new HUD toggle option",
+    "3) Fixed Death Screen music on Dungeon 08 not receiving input from Music controls. If you had the Music turned down, it would still play",
+    "4) Fixed overlapping textures on one of the ceilings in Dungeon 05. Not really noticeable during play but I had to fix it"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4246335198900978144"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-02-19T21:35:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.384Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.384Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2022-02-08",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Crash Fix",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-02-08T15:49:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Fixed rare data curruption that was causing the game to crash upon starting a New Game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added a small bit of compression to unnoticeable artifacts for slightly smaller filesizes and faster load times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "1) Fixed rare data curruption that was causing the game to crash upon starting a New Game",
+   "keyChanges": [
+    "2) Added a small bit of compression to unnoticeable artifacts for slightly smaller filesizes and faster load times"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4235074931865689437"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-02-08T15:49:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.383Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.383Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2021-09-14",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Content, Changes, Build Updates, etc.",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-09-14T21:02:48.000Z",
+   "notes": [
+    {
+     "title": "Functionality",
+     "items": [
+      {
+       "text": "1) File size optimization so the game download and install space is 1.2GB less. Going from 6.22GB to only 5.01GB.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added Music and Sound Effect options to adjust the volume for each. This can be done from the Main Menu or within game on the Pause / Controls screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Added a Shield as an Off-Hand item. You can now block enemy attacks and projectiles in front of you. You will still take damage from monsters alt/strong attacks or if hit from behind or sides.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Added Throwable Daggers as an Off-Hand item. You can throw daggers anywhere at any time as long as you have them. Certain monsters are immune to them such as armored and shield carrying monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Added footstep sounds when moving. Now various footstep sounds play according to the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Added reverb audio to the atmosphere to give the game a more dungeon sounding quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7) Added Main Menu randomizer. Now the Main Menu will randomly choose a different background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8) Rebuilt the Inventory Screen functionality. Now icons are highlighted when selected and supports both Mouse and Controller.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "9) Added Mouse support for Language Menu selection. (missing from previous Menu Mouse Support update)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "10) Added heart beat icon animation to HUD. Now you can also visually see through an icon that you are close to death other than previously just the heart beat sound and red health numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "11) Lessened the chance to miss an enemy when attacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "12) Inventory screen SideArm category has been renamed to Off-Hand since now your Off-Hand doesn't only consist of a SideArm but also the Shield and Throwable Daggers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "13) Removed HUD displaying during intro cinematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "14) In Dungeon04, Scorpion monsters will now poison you if hit with their stinger attack and will not sting attack you again until the poison wears off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "15) Added an audio cue for when you are close to finding a key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "16) Changed Fountain functionality when refilling flasks. You can now use fountain's multiple times for a total usage amount of 15 and they will only refill your flask to the maximum and subtract that usage from the fountain. Once all 15 uses have been distributed to the player, the fountain will then be disabled like before. Previously, fountains would always give you 15 flask uses regardless of your inventory count and if you didn't manage correctly, you could waste a fountain. For example, if you had 12 flask uses in inventory and you used a fountain, then you would only gain 3 to the maximum of 15 and all the rest got wasted. This is no longer the case.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "17) Mouse cursor has been reverted to use your operating system's mouse cursor.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "18) Some monsters now taunt you when they do damage to you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Cosmetic",
+     "items": [
+      {
+       "text": "1) Added mess stains to the Trolls underpants.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Replaced some low-poly assets with new hi-poly assets across the entire game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Added burn marks on walls where torches are in some of the dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Added a lot of detail to the intro dungeon. (moon sky, howling wolf, sea creature, foliage, roots, dead rats in boat)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Added glowing eyes to statues in Dungeon03.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Replaced old low-poly assets with new hi-poly assets that reflect the lore in more detail in Dungeon03.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "7) Changed some old key textures to higher resolution and to better match their description.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "8) Updated and changed some textures that were lower resolution to more detailed higher resolution textures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "9) Dungeon01 has a new look and more detail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "10) Added blood stains under hanging corpses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "11) Added new monster to Dungeon01.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "12) Added new alternate health pickup models.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "13) Made the eye on the switch handles glow. Easier to spot now in some darker areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "14) Added welcome sound effect when entering Dungeon02.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "15) Replaced stone arches in Dungeon04 with a more detailed / better looking arch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "16) Dungeon04 has new texture art giving it more detail.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "17) Dungeon05 has a completely new look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "18) Added more epic lighting, statues and roots to Dungeon10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "19) Added tortured souls sound effects throughout Dungeon01.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "20) In Dungeon03 there was a spot where when you stepped left to dodge a Skeleton attack, you would step on spikes and be damaged. Those spikes have been removed so you can dodge without taking damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "21) Added dead rats scattered around in Dungeon07.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "22) Added 1 new monster that appears throughout every dungeon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "23) Slimes now have new weapon damage effects and a newly added attack debris effect. These needed replaced from updating Unity as they originally used old methods no longer supported.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "24) Demon Lord monster in Dungeon05 now has a projectile attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "1) Fixed some skull models that were stretched to wrong proportions of original size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "2) Fixed locked gate map icons that weren't displaying for some gates on Dungeon03, Dungeon07 and Dungeon10.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "3) Fixed sorting layers for some monster health bars. Some of them were rendering on the same layer as wall torch flames.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "4) Fixed unselected menu buttons not visually deselecting when using the Mouse to hover over another button.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Developer Side",
+     "items": [
+      {
+       "text": "1) Updated developer tools from Unity 2018 to 2021. Doing so resulted in many changes and updates needed to be made across the entire game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Game code needed rewritten to full C# and eliminated all Javascript as newer Unity versions no longer support Javascript.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Needed to reestablish all object connections on a per level basis since you can't just replace attached code / scripts of a different type and still have connections maintained.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) All menu systems needed rebuilt from scratch as old methods used are deprecated and no longer supported in newer versions of Unity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Some in game effects needed rebuilt as well since old methods used are also deprecated and no longer supported in newer versions of Unity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "6) Backported the console version to PC which was originally used in updating the game to Unity 2021. Everything removed from the PC version for the console port (mostly certain code / functionality) has been added back in along with the updated and redesigned menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, please report any problems you encounter in Discussions or preferred, send an Email as this was a lot of content that needed changed and added.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 46,
+    "ps5": 0
+   },
+   "headline": "1) Fixed some skull models that were stretched to wrong proportions of original size",
+   "keyChanges": [
+    "3) Fixed sorting layers for some monster health bars. Some of them were rendering on the same layer as wall torch flames",
+    "5) Added footstep sounds when moving. Now various footstep sounds play according to the environment",
+    "6) Added reverb audio to the atmosphere to give the game a more dungeon sounding quality"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4020014731814247886"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-09-14T21:02:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.382Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.382Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2021-06-06",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Map Screen, Misc. Details, Other Menu Functionality",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-06-06T00:05:47.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "What's New?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1) Added new Map Screen functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Reworked various menu functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Misc. map details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new Map Screen functionality let's you view the Map Screen now as a corner overlay while still having full view and control of the dungeons. Previously, the Map Screen was a different menu that covered the entire screen where you could still navigate but couldn't see the dungeons and you could only access either the Map Screen or the Inventory Screen one at a time. Now you can play with the Map Screen on or off all the time and still access the Inventory Screen whether the Map Screen is on or off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked some of the other menu functionality as well. You can no longer interact or pick up items in the environment while on the Inventory Screen. You could previously which if you did, the Inventory Screen blocked the view of what you interacted with or picked up and you couldn't close the Inventory Screen until that pick up sequence was done playing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added some various map details. Just some details to the maps I wanted to added. Like dust effects to opening double doors, floor scrapes etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Added some various map details. Just some details to the maps I wanted to added. Like dust effects…",
+   "keyChanges": [
+    "1) Added new Map Screen functionality",
+    "2) Reworked various menu functionality"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4093189347051866025"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-06-06T00:05:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.380Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.381Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@major-2021-05-29",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Update: New Collections, Key Rebinding Menus, Trophies, etc.",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-05-29T18:26:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added a Collections button and area to the Main Menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added key rebinding menus to the Main Menu and to the Pause menu during gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Added Mouse functionality to Main Menu and in game menus.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "4) Added 2 new trophies. (Add-On dungeon and collections associated)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Made some in game map updates to various icons when viewing the map screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is now a new Collections button on the Main Menu. This new section contains models for the Monsters, Weapons etc. that are initially locked. They are unlocked by your first encounter with each unique monster or when finding weapons, items etc. When unlocked, they remain unlocked in which you can view these models at any time you want.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now rebind your keys within game from the Main Menu or during gameplay on the Pause screen. This makes changing your key configuration much easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is now Mouse functionality on the Main Menu and in game menus. Previously you could only use the Mouse on the Inventory Screen but now you can use it on all menus to make selections.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There are two new trophies added for completing the Add-On dungeon as well as completing the Collections. Once you have unlocked all 61 models, the next time you visit the Collections on the Main Menu the trophy will unlock.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made some changes to functionality and icons on the Map Screen. There is now better visual communication that shows if you have looted a chest, picked up an essential item etc. or not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "4) Added 2 new trophies. (Add-On dungeon and collections associated)",
+   "keyChanges": [
+    "1) Added a Collections button and area to the Main Menu",
+    "2) Added key rebinding menus to the Main Menu and to the Pause menu during gameplay",
+    "5) Made some in game map updates to various icons when viewing the map screen"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4069544815364349586"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-05-29T18:26:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.380Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.380Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2021-04-30",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "New Additions - Health Bars, Attack Types",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-04-30T19:15:50.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "1) Added monster health bars and monster attack type icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) Added a variant monster of a certain type in the final dungeon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Misc. sound changes to some monsters and environment objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) More lighting adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now see how much health a monster has left as well as what kind of attacks they can do. The icons above the health bar display the different kinds of attacks the monsters have. (See guide for details)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "2) Added a variant monster of a certain type in the final dungeon",
+   "keyChanges": [
+    "3) Misc. sound changes to some monsters and environment objects",
+    "1) Added monster health bars and monster attack type icons",
+    "You can now see how much health a monster has left as well as what kind of attacks they can do. The icons above the health bar display the…"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4074045878077072373"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-04-30T19:15:50.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.379Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.379Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2021-04-24",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Add-On #1 Released",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-04-24T19:06:59.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This new dungeon is the largest and longest in the game which is a mixture of an inside and outside environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's New",
+     "items": [
+      {
+       "text": "1) 1 new dungeon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "2) 7 new monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "3) New gameplay sequences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "4) New dungeon items unique to the dungeon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "How To Play",
+     "items": [
+      {
+       "text": "You can access this new Add-On by completing the original game. After the credits are done rolling, you will automatically be taken to the new content which is a continuation of where the original game left off.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Original Game Updates",
+     "items": [
+      {
+       "text": "1) Added weapon damage indicator. Your attack now shows the damage done and randomly has a 5 hit damage chance, 1 miss chance and 1 hit critical damage chance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1) Changed monster projectile sounds so they're all unique.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2) New Dungeon01 intro cinematic sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3) Modified player death sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4) Minor lighting adjustments on various dungeons for even better performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "5) Cleanup of some minor unused assets freeing up a small bit of resources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Notes",
+     "items": [
+      {
+       "text": "The map guide has also been added to the Official Guide.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0,
+    "topNew": [
+     "1) 1 new dungeon",
+     "2) 7 new monsters",
+     "3) New gameplay sequences"
+    ]
+   },
+   "headline": "4) New dungeon items unique to the dungeon",
+   "keyChanges": [
+    "1) Changed monster projectile sounds so they're all unique",
+    "2) New Dungeon01 intro cinematic sequence",
+    "3) Modified player death sound"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4074045244012018912"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-04-24T19:06:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.378Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.378Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@major-2021-03-20",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Dungeons Of The Deep - Multi Language Support Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2021-03-20T22:47:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "I have released the latest Dungeons Of The Deep update. This is a major update which contains Multi Language Support. Previously the game only supported English. It now supports 10 different languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chinese (Simplified)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "English (default)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "French",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "German",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Italian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Japanese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Korean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Portuguese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Russian",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spanish",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you come across any problems with this update, please let me know the details in the Discussions or email me.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "I have released the latest Dungeons Of The Deep update. This is a major update which contains Multi…",
+   "keyChanges": [
+    "If you come across any problems with this update, please let me know the details in the Discussions or email me"
+   ],
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4048146376718832630"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-03-20T22:47:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.377Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.377Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2021-01-28",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Key Bindings Now Available",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-01-28T00:17:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "You can now change your Key Bindings. By holding down ALT before launching the game, you will see a prompt that has an Input tab. Clicking on that will allow you to change your Key Bindings.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4050393736336232834"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-28T00:17:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.376Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.376Z"
+  },
+  {
+   "id": "dungeons-of-the-deep-151396@post-2021-01-27",
+   "gameId": "dungeons-of-the-deep-151396",
+   "displayName": "Key Bindings Available",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-01-27T23:48:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "You can now change your key bindings by holding ALT then launching the game. You'll see a prompt with an Input TAB, clicking that will allow you to change your key bindings for Keyboard / Mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1511850"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1511850/view/4050393736336159568"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-01-27T23:48:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-1511850",
+      "checkedAt": "2026-12-02T16:24:17.374Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:17.375Z"
+  }
+ ],
+ "issues": []
+}

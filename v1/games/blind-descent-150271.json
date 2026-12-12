@@ -1,0 +1,2027 @@
+{
+ "game": {
+  "id": "blind-descent-150271",
+  "igdbId": 150271,
+  "name": "Blind Descent",
+  "cover": {
+   "imageId": "coanaq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coanaq.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar3nlz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar3nlz.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "blind-descent-150271@0.1.1.9",
+   "gameId": "blind-descent-150271",
+   "displayName": "Update 0.1.1.9",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-10T15:05:29.000Z",
+   "notes": [
+    {
+     "title": "Crash fixes",
+     "items": [
+      {
+       "text": "Fixed out-of-memory crashes on PCs with less free memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a graphics crash after changing graphics settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a graphics crash with smoke and other transparent effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when an attack hit creatures that were out of view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash for the host when crafting several items in a row.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several crashes when loading, changing areas or quitting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Stations use your chests",
+     "items": [
+      {
+       "text": "The Medical Station, Upgrade Station and Nutrient Processor now use ingredients from chests, Small Storage and the Fridge within 15 m of you, just like handcrafting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Craft Multiple now makes all items at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Lost and stuck items",
+     "items": [
+      {
+       "text": "Crafted weapons are no longer used up as crafting or building materials. A knife with a Crab Leg handle stays a knife.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items that fell under the floor of the main module are moved back up when you load your save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Batteries no longer get stuck in the pipe in the Shredded Sector, and stuck ones are recovered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Battery sockets no longer lock without a battery in them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blueprint pickups that disappeared before anyone learned the recipe now come back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Items dropped on or next to the mutation flower can be picked up again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A crafting table no longer appears lying around your base after you load a save made while the handcrafting menu was open. Existing saves are cleaned up when you load them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "World fixes",
+     "items": [
+      {
+       "text": "Infection Heart icons no longer show from far away, and Infection Hearts no longer multiply every time you load near a cleared infection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Rockfall area no longer has a second map marker that never goes away. Existing saves are fixed when you load them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemies in the Shredded Sector cells room no longer come back after every load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Creatures no longer wander into some places they should stay out of.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The wires around the Hidden Lake elevator no longer look powered before you restore power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a hole you could fall through and a rock you could get stuck on in the Submerged Tunnels, and a spot near the start of the second base where you could walk through solid objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The joined vine in the Amphibious Cave no longer shows an interaction prompt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Opening the map while rowing no longer breaks the map or the rowing pose.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dormant Poisonous Projectile Worms now play their death animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed plant regrowth in several areas of The Cavern.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "First-person view",
+     "items": [
+      {
+       "text": "Your body no longer clips into the view when you look down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The camera follows your head more steadily on slopes and with two-handed weapons, without adding head bob.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Your feet no longer stand on top of the water when wading.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The camera now faces the right way straight after traveling through a tendril.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed pinched wrists and misshapen backpacks on several armor sets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Controller",
+     "items": [
+      {
+       "text": "The Codex Back button now works with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Directives in the Journal can now be scrolled with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Host Game screen no longer shows a confirm prompt that does nothing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Join Code can now be copied with a controller.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Unstuck button no longer shows an extra button icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Turning gamepad vibration off now works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other improvements",
+     "items": [
+      {
+       "text": "The German intro text no longer disappears before it finishes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Amphibious Cave and Silkworm Cave entrances now show the right names.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Keep the reports coming: every crash log and bug report helps us find the next fix.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Stay alert, explorers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 17,
+    "balance": 0,
+    "other": 19,
+    "ps5": 0,
+    "topNew": [
+     "The German intro text no longer disappears before it finishes.",
+     "The Amphibious Cave and Silkworm Cave entrances now show the right names.",
+     "Keep the reports coming: every crash log and bug report helps us find the next fix."
+    ]
+   },
+   "headline": "The German intro text no longer disappears before it finishes",
+   "keyChanges": [
+    "The Amphibious Cave and Silkworm Cave entrances now show the right names",
+    "Keep the reports coming: every crash log and bug report helps us find the next fix",
+    "Fixed out-of-memory crashes on PCs with less free memory"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851729137114911"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-10T15:05:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-10T15:25:08.488Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-10T15:25:08.488Z"
+  },
+  {
+   "id": "blind-descent-150271@0.1.1.8",
+   "gameId": "blind-descent-150271",
+   "displayName": "Update 0.1.1.8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-08T16:57:01.000Z",
+   "notes": [
+    {
+     "title": "Combat stamina",
+     "items": [
+      {
+       "text": "No more tired swings: when you are out of stamina, you can't attack. You can attack again as soon as one stamina pip is back.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stamina system rebalance. Check the combat system if it feels better now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blocking: if blocking a hit uses up the last of your stamina, you are knocked down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quests in the right order",
+     "items": [
+      {
+       "text": "Exploring ahead no longer adds later quests to your journal early or plays story conversations before their time. This covers The Column, Hidden Lake, Shredded Sector, the Silkworm Cave, the Amphibious Cave, Cave 4B, Misty Grounds and the Submerged Tunnels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Performance",
+     "items": [
+      {
+       "text": "The game uses much less memory: about 2 GB less RAM and over 1 GB less video memory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The world map and the vitals screen only load their images while they are open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now starts straight at the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed flickering shadows on the Medium setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Crash fixes",
+     "items": [
+      {
+       "text": "Fixed a graphics crash on NVIDIA cards.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a lighting crash and several other rare crashes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash in co-op when a player shot a seed bag far from the host.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The crash connected with the Windows Smart App.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "The train doors now open after loading a save made during a train ride.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dormant Poisonous Projectile Worms can now be hit with arrows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In co-op, players can hit enemies with a bow while standing on a moving platform.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Confirming a weapon picked with the mouse wheel no longer makes you attack or use stamina.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Used seed bags stay used for every player after loading a save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The zero-gravity emergency switch now shows when the gravity change is in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a light reflection on the water in Hidden Lake that had no source.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the blonde character's hair looking wrong at a distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a save reappearing in the wrong slot in Manage Saves.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Unfortunately, we haven't yet added the trash bin as it behaves ridiculously, so we are fixing it and will add this QoL this week.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Thank you for every review, report and crash log you send us. They point us straight at what to fix next, so keep them coming!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stay alert, explorers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 15,
+    "balance": 0,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Fixed flickering shadows on the Medium setting",
+   "keyChanges": [
+    "Fixed a lighting crash and several other rare crashes",
+    "Fixed a crash in co-op when a player shot a seed bag far from the host",
+    "The crash connected with the Windows Smart App"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567592141"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-08T16:57:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-08T17:25:26.394Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-08T17:25:26.394Z"
+  },
+  {
+   "id": "blind-descent-150271@0.1.1.7",
+   "gameId": "blind-descent-150271",
+   "displayName": "Update 0.1.1.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-07T16:25:28.000Z",
+   "notes": [
+    {
+     "title": "You asked, we listened",
+     "items": [
+      {
+       "text": "Longer days and nights: a full day now lasts 1.5 times longer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Balance: creatures are now balanced for the number of players. When you play alone, creatures have 20% less health and shields, deal 20% less damage, and pause a little longer between attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slower creature respawn: sleeping brings creatures back only every second night.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New heal item, Mendshot: heals 75 health over 15 seconds. Scan Emberleaf to learn it, then make it at the Medical Station.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Use items from the inventory: hold F (X on a controller) on food, a water bottle or a healing item to eat, drink or heal straight from the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hotbar scrolling: the mouse wheel now scrolls through your hotbar.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Unstuck button: if you get stuck, open the pause menu and choose Unstuck to return to your last respawn point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Safer chests: Deposit All is now on Y, so opening a chest with E no longer empties your backpack into it. On a controller, hold LB with X or Y for Deposit All and Take All. Both actions can be rebound in the settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thirst reminder: if you forget to drink, the game reminds you again from time to time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Getting stuck",
+     "items": [
+      {
+       "text": "If a respawn takes too long, you now respawn at a safe spot instead of waiting forever.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Falling out of the world sends you back to your last respawn point.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The zero-g airlock door in the Submerged Tunnels no longer stays locked after you die in the tunnel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Amphibious Cave detonator button now unlocks after loading a save, also in saves where it was already stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Silkworm Queen no longer disappears, so the mutation plant she guards can be reached again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can walk through the opened alien doors without getting caught on vines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the blocker gate in the Submerged Tunnels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "An unbuilt Fridge can no longer be entered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crash fixes",
+     "items": [
+      {
+       "text": "Fixed the most common crash in the first minutes of play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several crashes for players joining a co-op game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed other rare crashes reported through crash reports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Fixes and improvements",
+     "items": [
+      {
+       "text": "Blocking with a shield now also blocks creature bleeding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Milkpods can be fed again 10 in-game hours after feeding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Batteries that don't fit can be taken out of a battery socket.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The stamina bar no longer shows cells that can't be filled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Silkworm webs in the Hidden Lake nest can now be scanned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Acid arrows no longer show \"immune to piercing\" on infection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Food no longer clips through the Mite Shell Burner in the Nutrient Processor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A moved watermelon keeps its marker with it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Co-op: the rockfall crater stone stays gone for everyone, and double-clicking moves items for every player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Controller: save slots can be renamed, and inventory prompts are clearer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Coconut Canteen has a new look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "New details, rocks, plants, fog, and lighting in The Cavern.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chinese and French text fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The crash connected with the Windows Smart App should be fixed tomorrow as long as we add our partners' certificate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Huge thanks for your activity, reviews and feedback! We are reading and looking at everything you are saying but more importantly - we listen. Our team is working hard to polish everything and make your experience as smooth as possible. We've picked Early Access exactly for this reason: to gather feedback and polish the game together with our community. Again, huge thanks and we hope you will continue to enjoy Blind Descent!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 19,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "New heal item, Mendshot: heals 75 health over 15 seconds. Scan Emberleaf to learn it, then make it…",
+   "keyChanges": [
+    "Fixed the blocker gate in the Submerged Tunnels",
+    "Fixed the most common crash in the first minutes of play",
+    "Fixed several crashes for players joining a co-op game"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567588082"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T16:25:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-07T22:23:48.630Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-07T22:23:48.630Z"
+  },
+  {
+   "id": "blind-descent-150271@1.1.5.1",
+   "gameId": "blind-descent-150271",
+   "displayName": "Hotfix 1.1.5.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-05T19:57:20.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi explorers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The crash bug with the first mutation flower was fixed. Please, update the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also fixed a number of other crashes but a full list and a new update will be ready on Monday.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "The crash bug with the first mutation flower was fixed. Please, update the game",
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567582677"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-05T19:57:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-06T00:03:11.198Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-06T00:03:11.201Z"
+  },
+  {
+   "id": "blind-descent-150271@0.1.1.5",
+   "gameId": "blind-descent-150271",
+   "displayName": "Hotfix 0.1.1.5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-05T11:30:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi explorers,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have just released a small patch that fixes the issues with the COOP: when a host has a big save, the other players were not able to join this World.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It should be fixed now, but please let us know if you still encounter this issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Have fun!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567581374"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-05T11:30:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-05T14:24:47.814Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-05T14:24:47.816Z"
+  },
+  {
+   "id": "blind-descent-150271@0.1.1.4",
+   "gameId": "blind-descent-150271",
+   "displayName": "Hotfix 0.1.1.4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-04T18:19:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thank you for playing and for all your feedback. This update makes survival more balanced, fixes co-op inventory problems, and brings a long list of fixes and improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Survival is more balanced",
+     "items": [
+      {
+       "text": "Health: Healing items heal twice as much, and food gives twice as much health. Base health is now twice as high (50 HP).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Stamina: one more stamina pip at every water level. Stamina starts coming back sooner, and dodging and jumping cost half a pip. Base stamina has been increased from 3 to 4 pips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Blocking with a shield costs half a pip.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hunger and thirst: water and food last longer, and they don’t drop while you sleep anymore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Well fed: with three foods active, you slowly regain health (paused while bleeding).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Water: the Coconut Canteen, Waterskin, Watercone and Punctured Watermelon hold much more water. The base purifier fills faster. There are more Watercones at the base.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Creatures: the shields of early creatures and of the creatures in the Column are 35% weaker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Weapons: an assembled weapon now has a single durability, set by its handle or main frame. All crafting parts last 50% longer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Crafting from storage: handcrafting now uses materials from chests, Small Storage, and the Fridge within 15 m of you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Pumpkin Chest holds 20 items (was 12).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Co-op improvements",
+     "items": [
+      {
+       "text": "Fixed items duplicating, disappearing or jumping back when several players moved items in their inventories and chests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Chests now show the same contents to every player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players no longer end up lying on the floor instead of the bed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The healing player now sees their own healing animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed rope climbing problems: no climbing while crouched, and letting go during a slow descent no longer causes extra fall damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Crash and stability fixes",
+     "items": [
+      {
+       "text": "Fixed out-of-memory crashes, especially on PCs with 16 GB of RAM.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when closing the game window with the Epic overlay open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed memory leaks during long sessions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Various fixes",
+     "items": [
+      {
+       "text": "Scanner: it can no longer be lost by putting it in a chest. If you lose yours, you get it back when you load your save. The same protection applies to mutations, Symbiotic Heal and the keycard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Emergency exit lever now always works, so you can no longer be shut in without power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you are inside the Fridge when it is repaired, you are now moved out instead of getting stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Creatures no longer chase you endlessly: a charging creature gives up after a long chase and walks back home.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Burning creatures are now put out in every kind of water.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cancelling a bow draw while holding the fire button no longer shoots the arrow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Explosive barrels can no longer be pushed through closed doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Coconuts on palm trees stay visible at a distance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cable sockets in the Shredded Sector are easier to plug into.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"Go to Submerged Tunnels\" marker disappears once its quests are done.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The \"Quest Updated\" message plays once when several objectives update together.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed many controller, settings and menu issues, including key rebinding (Cancel now cancels), repeated slider sounds in Options, and menus that could stop responding.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Changes and improvements",
+     "items": [
+      {
+       "text": "Handcrafting: Refine is now part of the Assemble list, so all your crafting is in one place. Adding or removing a favourite now shows a star and plays a sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Map: your own notes are removed by holding the button, quest and landmark markers can no longer be deleted by mistake, and markers for off-screen quests point the way at the edge of the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Scanner: scanning a plant or rock now shows what it drops and which tools you need.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controller: more button prompts on screen, and controller wording in the inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Cavern: many areas have new details, rocks, plants and lighting. Creatures find their way around more reliably.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Infection Hearts to find in some dungeons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bug reporter: now opens with F8.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New and updated translations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Thank you for your continued support, feedback, and bug reports. We’re reading your reviews and comments and working to make Blind Descent a better experience with every update. We’re continuing to work on the early gameflow, and next week we’ll try to release some additional improvements to resource availability and visibility, along with more guidance on what to do and how to do it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you encounter any issues or have suggestions. Your feedback helps us improve the game and shape its future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "See you in the depths, Explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 16,
+    "fixed": 15,
+    "balance": 10,
+    "other": 1,
+    "ps5": 0,
+    "topNew": [
+     "Fixed items duplicating, disappearing or jumping back when several players moved items in their inventories and chests.",
+     "Chests now show the same contents to every player.",
+     "Players no longer end up lying on the floor instead of the bed."
+    ]
+   },
+   "headline": "Chests now show the same contents to every player",
+   "keyChanges": [
+    "Players no longer end up lying on the floor instead of the bed",
+    "The healing player now sees their own healing animation",
+    "Scanner: scanning a plant or rock now shows what it drops and which tools you need"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567579396"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-04T18:19:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-04T19:25:18.278Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-04T19:25:18.279Z"
+  },
+  {
+   "id": "blind-descent-150271@0.1.1.3",
+   "gameId": "blind-descent-150271",
+   "displayName": "Hotfix 0.1.1.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-03T13:07:36.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've just released a fresh hotfix focused on crashes, stability, and progression blockers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for all your reports since Early Access launch! This update addresses some issues that could interrupt your expedition or leave you stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crash Fixes & Stability",
+     "items": [
+      {
+       "text": "Fixed several crashes while moving through the world as areas load in and out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash while loading a map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when dialogue or a voice tape was still playing as its area unloaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash related to saving when an area unloaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when a lingering grenade cloud (fire, poison, infection, sticky or spore gas) outlived whoever threw it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash at midnight in-game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when scanning was interrupted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when assigning a secondary key in the controls settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash in co-op when another player joined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash after long play sessions with many creatures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved stability on PCs with 16 GB of RAM or less.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If the online connection drops during a session, the game now signs you in again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash in party and co-op menus while you were signed out of the online service.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "First Outpost medbay: you can no longer be sealed inside the medbay for good. The lockdown now always follows the story and can always be lifted, and creatures can no longer block the medbay door or stairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Column: the elevator no longer shows \"No Power\" after you die.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cave 4B: the entrance is now blocked by debris. If you saved the game while already inside Cave 4B, the debris is removed so you are not trapped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Generator: every generator now has four working battery sockets, in previous saves as well. The sockets can no longer break.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Generator and Smelter: \"Take All\" now drops used-up items next to you when your inventory is full, so a rotten Blue Creeper Shell can no longer block a socket. You now see \"Inventory is full\" when there's no free space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Handcrafting: the Blueprints tab no longer says \"Ready\" when the handle you need is part of an already built tool, and \"Make it again\" no longer uses up a built tool.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Death: the loot bag left after death no longer appears empty and impossible to loot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Co-op: a player who reconnects after the intro was interrupted now gets the starting equipment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Seeds and plants restored from a save no longer fall through the ground.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tutorial pages show their picture and text when a video can't play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reset to Default in the Gameplay settings no longer switches the language to German.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Important note from the developer considering Cave 4B",
+     "items": [
+      {
+       "text": "We have looked carefully through the comments, reviews and gameplay experience that you have marked on Steam and Discord. Thank you for your reviews!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The idea around Cave 4B was a bit different and we didn't want you to visit it at the beginning because this is a heavy dungeon with pretty powerful creatures and we specially left a warning at the Main Base PC not to visit it. But as far as we could see we didn't warn you high enough and here we are to change it. We are fixing it with this update so that you were able to follow the correct starting route and be prepared for the Cave 4B.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But, if you wish to go there at the beginning - we are leaving this possibility as well, just it will be a bit harder than before. So, you will see these changes with the update now and we hope that these changes will make your intro into the game easier and clearer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for helping us make Blind Descent better! Keep your reports coming, Explorers. The HQ is listening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 25,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed several crashes while moving through the world as areas load in and out",
+   "keyChanges": [
+    "Fixed a crash while loading a map",
+    "Fixed a crash when dialogue or a voice tape was still playing as its area unloaded",
+    "Fixed a crash related to saving when an area unloaded"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567572962"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-03T13:07:36.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-03T14:25:58.898Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T14:25:58.899Z"
+  },
+  {
+   "id": "blind-descent-150271@0.1.1.2",
+   "gameId": "blind-descent-150271",
+   "displayName": "Hotfix 0.1.1.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-02T18:52:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue that could cause the game to crash during the initial launch and prolonged gameplay sessions, particularly on slower hard drives (HDDs). We've also improved memory management during the asset loading process to ensure a more stable launch and prolonged gameplay experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1851095567569845"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-02T18:52:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-03T02:23:44.842Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T02:23:44.845Z"
+  },
+  {
+   "id": "blind-descent-150271@major-2026-10-16",
+   "gameId": "blind-descent-150271",
+   "displayName": "The first playtest update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-16T14:24:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let's look at the changes that our newest patch brought to the playtest.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exploration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Infection Swing Plants across the whole game, fully playable from start to finish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed telekinesis interactions: dropvines and other telekinesis targets can be interacted with again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved how reliably telekinesis finds its targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed swing ropes so they're no longer stored in saves. They now respawn when you load a game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Co-op",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where one player leaving the bed interface cancelled readiness for everyone else.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed barrels spinning uncontrollably when a non-host player threw them while moving sideways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed players joining during the opening cave sequence, which could break item use, the Tab menu, the inventory and interactions. Joining now waits until the infection cutscene is over.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the mutation menu flickering for a player who skipped the first cutscene dialogue while others were still watching.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"connect the cable to the generator\" task not completing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay & Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed cooking with ingredients lying near the nutrient processor. The UI showed them as available (e.g. 1/1 faux mato), but cooking failed with \"Not enough ingredients\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Suppressor being usable while a menu was open by clicking empty space.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock when quickly switching between the Multitool and the Tab menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the placed Leaf Mattress looking like a leaf. It now uses the proper mattress model.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed the outdated \"Press E to inject the vaccine\" prompt.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Visual & Text",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tree trunks now blend into the terrain at their base.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated trait texts and localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for participating in the playtest! Your feedback helps us a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stay sharp, explorers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 10,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Added Infection Swing Plants across the whole game, fully playable from start to finish",
+   "keyChanges": [
+    "Improved how reliably telekinesis finds its targets",
+    "Fixed an issue where one player leaving the bed interface cancelled readiness for everyone else",
+    "Fixed barrels spinning uncontrollably when a non-host player threw them while moving sideways"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1846651706681682"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-16T14:24:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-02T16:23:56.663Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.663Z"
+  },
+  {
+   "id": "blind-descent-150271@0.5.70",
+   "gameId": "blind-descent-150271",
+   "displayName": "Update 0.5.70",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-10T14:14:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Explorers!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Let’s look at the changes that our newest patch brought to the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Crafting",
+     "items": [
+      {
+       "text": "Reworked the crafting UI and visualization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a crafting tutorial video explaining how it works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Combat & Weapons",
+     "items": [
+      {
+       "text": "Rebalanced two-handed weapons: they now use 50% of your stamina per shot while keeping the same shot speed as short weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the speed of weapon animations across all weapon types to reduce delays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Stamina is now the main factor differentiating combat with different weapon types.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The aiming dot is now reserved for weapons that require aiming, such as bows and guns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Exploration",
+     "items": [
+      {
+       "text": "Added an Acid Tree to the cave where you fall while looking for the scanner, at the end of the cave on the left side of the path leading to the top.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Acid Lake to the start of the tutorial infection cave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Water hint to the Stamina bar if the player has less than %50 Water and depleted the full stamina during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added VFX and sound effects to all acid lakes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Survive the Night never completing issue is fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Performance & Visual Improvements",
+     "items": [
+      {
+       "text": "Fixed crashes and other bugs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved optimization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Made further graphical improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked the starting flow to make the beginning of the game clearer and smoother.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Mutation flowers now have animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Main menu and Escape menu UIs are reworked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Stay sharp, explorer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 0,
+    "balance": 3,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Added a crafting tutorial video explaining how it works",
+   "keyChanges": [
+    "Added Acid Lake to the start of the tutorial infection cave",
+    "Added VFX and sound effects to all acid lakes",
+    "Fixed crashes and other bugs"
+   ],
+   "sourceIds": [
+    "steam-1209970"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1209970/view/1843481262692376"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-10T14:14:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1209970",
+      "checkedAt": "2026-12-02T16:23:56.661Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.661Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,588 @@
+{
+ "game": {
+  "id": "humanity-echo-cyberpunk-tactical-rpg-381059",
+  "igdbId": 381059,
+  "name": "Humanity Echo: Cyberpunk Tactical RPG",
+  "cover": {
+   "imageId": "cobhl4",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobhl4.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar59ie",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar59ie.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "humanity-echo-cyberpunk-tactical-rpg-381059@0.0.7",
+   "gameId": "humanity-echo-cyberpunk-tactical-rpg-381059",
+   "displayName": "Update 0.0.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-17T21:54:49.000Z",
+   "notes": [
+    {
+     "title": "🔧 Engineering Mindset Update is live",
+     "items": [
+      {
+       "text": "Hello, engineers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "0.0.7 is our biggest demo update so far. We analyzed feedback from playtests, streams, and internal walkthroughs, and focused on what matters most for the first impression: rewritten narrative, clearer combat, richer sound, modern UI, and a more stable experience overall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This is not the final shape of Humanity Echo – but 0.0.7 is much closer to how the game should feel.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "⚔️ Combat & Tactics",
+     "items": [
+      {
+       "text": "Neural Flow system – perform bold tactical moves and earn Action Badges (Kill Confirmed, Momentum, Blindside, Boom, Godlike, Close Quarters). Each badge grants an instant buff and rewards aggressive action chains.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added battle tutorials for skip turn (Space), reload (R), healing, and squad switching (Tab) — based directly on playtest feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved reinforcement cinematics – troops deploy from the Avi shuttle with turbine audio, unfolding animations, and target-facing behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Character movement is now one smooth path instead of tile-by-tile stepping. Camera follows the full trajectory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added AI turn speed toggle. Improved battle camera with better framing and screen shake on crits and explosions (can be disabled in settings).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed mission objective counting – significantly fewer cases where battles could get stuck at the end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Melee characters now properly close distance before striking. Grenade targeting is much more reliable and no longer lands at your feet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added ammo-specific shell casings on higher graphics settings. Battle hotkeys 1–5 open quick slots with clear feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "📜 Story & Dialogue",
+     "items": [
+      {
+       "text": "Major dialogue rewrite – early tutorial and main quest dialogues reworked for sharper character voices, more tension, a darker tone, and choices that feel meaningful.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked early quest flow – progression feels more natural, quest completions no longer trigger too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved dialogue choice descriptions, reward outcomes, and character-driven moments across several early scenes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Chance-based options now properly show Success / Failed and branch correctly. Fixed multiple quest edge cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated text to better match character personality and scene context.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔊 Audio & Atmosphere",
+     "items": [
+      {
+       "text": "Added ambient soundscapes to all hub locations, interiors, battle maps, story slides, and transition scenes. Districts, shops, clinics, pubs, metro, and rooftops now have their own sound identity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved combat audio – kill confirm cue, cleaner weapon and ricochet sounds, empty-trigger click when firing without ammo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rebalanced overall audio mix – fewer sudden volume jumps. Battle music now starts during map-to-combat transition.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added dynamic sea background with waves and seagull ambience to the character creation screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved audio cleanup after battles, dialogues, and scene transitions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🎯 UI, Controls & Quality of Life",
+     "items": [
+      {
+       "text": "Polished interface animations – dialogue menus, quest popups, mission results, and level-up screens use cleaner motion and timing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added glass shaders and micro-animations for a more modern feel. Reworked map and mission preview cards with masked images and live zoom.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added interactive task counters and explorable elements in hub locations (barges and other world details).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tab recenters camera on the active operative. Added skip intro comics for repeat runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added resolution selector, Windowed / Borderless Fullscreen, background run behavior, and Alt+Enter toggle.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved text scrolling, tooltips, and several popup, contact, loadout, and tablet UI flows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🏆 Steam & Stability",
+     "items": [
+      {
+       "text": "Full Steam Achievements support with graceful fallback when Steam is not running.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Improved startup, shutdown, and post-battle cleanup stability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed quest, contacts, loadout, reward, and interaction issues. Reduced stuck UI and audio states after transitions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved dialogue and UI text quality – cleaner wording, better RPG terminology, fixed lines that did not apply correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "🔮 What's Next",
+     "items": [
+      {
+       "text": "Update 0.0.8 will go deeper into tactical combat: a stronger cover system, destructible objects, environmental traps, enemy vulnerabilities – plus the first core loot loop and squad progression.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who played, tested, streamed, and sent feedback. We read all of it, and step by step, Humanity Echo is becoming the tactical RPG it's meant to be.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Brother, how do you pull all this off with a skeleton crew? Our pub nights are about to get more frequent - time to prepare for what’s coming. Bigger fights, better gear, higher stakes. I’ll save you a seat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "— Symon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 4,
+    "balance": 2,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Added dynamic sea background with waves and seagull ambience to the character creation screen",
+   "keyChanges": [
+    "Improved audio cleanup after battles, dialogues, and scene transitions",
+    "Improved reinforcement cinematics – troops deploy from the Avi shuttle with turbine audio, unfolding animations, and target-facing behavior",
+    "Added AI turn speed toggle. Improved battle camera with better framing and screen shake on crits and explosions (can be disabled in…"
+   ],
+   "sourceIds": [
+    "steam-3865080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3865080/view/1832700592796991"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-17T21:54:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-3865080",
+      "checkedAt": "2026-12-02T16:24:33.287Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:33.288Z"
+  },
+  {
+   "id": "humanity-echo-cyberpunk-tactical-rpg-381059@0.0.5",
+   "gameId": "humanity-echo-cyberpunk-tactical-rpg-381059",
+   "displayName": "Update 0.0.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-19T19:41:43.000Z",
+   "notes": [
+    {
+     "title": "Hello, Mercs and Engineers!",
+     "items": [
+      {
+       "text": "We just crossed the 2,000 Wishlists mark on Steam! 🎉",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "For our small team, this is a huge step, thanks to everyone who wishlisted the game, played the demo, provided feedback, and shared screenshots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're also releasing Patch 0.0.5 - our first truly stable build, laying the foundation for future content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🎧 Sound & Atmosphere A major audio overhaul",
+     "items": [
+      {
+       "text": "Added adaptive interface sounds. UI interactions now feel \"alive\" with harmonic variations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Integrated new weapon and impact SFX - gunshots now have proper weight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved location music: tracks dynamically adjust based on proximity to the target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "🎨 Updated Graphics & Art",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Redrawn backgrounds and scenes to remove odd AI artifacts and ensure consistent art style.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated character icons to better convey faction affiliation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cleaned up UI screens for better readability during combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🌍 Localization in 11 Languages (Added support for: English, Ukrainian, German, French, Spanish, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Japanese, Korean, Polish)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed inaccuracies and translation errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Basic structure is complete; we'll polish wording with the community.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "⚔️ Combat Feel",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved shot feedback: knockback, critical hits, and clear damage display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweaked enemy reaction animations for more impactful, \"meaty\" combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Laid groundwork for environmental effects (explosive objects, hazardous tiles).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "🛠️ Fixes & Stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed critical bugs that could break missions or dialogues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced minor visual glitches in the hub and combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Performed major technical cleanup for upcoming content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Humanity Echo now enters full production. Key goals",
+     "items": [
+      {
+       "text": "Working economy with traders, crafting resources, and gear upgrades.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon and armor modification system for custom builds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New dynamic maps with varied cover and interactive environment (explosive barrels, objects).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More diverse enemies with faction-tied behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better character animations and combat flow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In parallel, we're developing Act I and II: the dialogues are written; now integrating cutscenes and new tactical maps. We're expanding the team for more frequent, stable updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "How you can help right now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Add Humanity Echo to your Wishlist if you haven't.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Play the updated demo (0.0.5) and leave feedback in discussions or Discord.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Share the game page with friends who love tactical RPGs and cyberpunk.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for helping bring this warm yet dangerous metropolis to life. This is just the beginning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Humanity Echo Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 2,
+    "balance": 1,
+    "other": 26,
+    "ps5": 0
+   },
+   "headline": "Improved location music: tracks dynamically adjust based on proximity to the target",
+   "keyChanges": [
+    "Improved shot feedback: knockback, critical hits, and clear damage display",
+    "New dynamic maps with varied cover and interactive environment (explosive barrels, objects)",
+    "Reduced minor visual glitches in the hub and combat"
+   ],
+   "sourceIds": [
+    "steam-3865080"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3865080/view/1819386365096680"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T19:41:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-3865080",
+      "checkedAt": "2026-12-02T16:24:33.285Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:33.285Z"
+  }
+ ],
+ "issues": []
+}

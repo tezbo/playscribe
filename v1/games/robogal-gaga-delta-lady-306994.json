@@ -1,0 +1,902 @@
+{
+ "game": {
+  "id": "robogal-gaga-delta-lady-306994",
+  "igdbId": 306994,
+  "name": "RoboGal: Gaga Delta Lady",
+  "cover": {
+   "imageId": "cod9qo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cod9qo.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar353n",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar353n.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "robogal-gaga-delta-lady-306994@1.1.2",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Update 1.1.2",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-11T03:02:04.000Z",
+   "notes": [
+    {
+     "title": "Hello!",
+     "items": [
+      {
+       "text": "This patch is a quick one, there is nothing to introduce, so here goes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that made Rei-bo keep her flame dash contact damage if she interrupted the dash by jumping or triggering a cutscene;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that prevented the timer from stopping when arriving at an arena where the boss had already been defeated;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made some objects/enemies not being affected by the \"enemy hit effect\" visual setting;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made the flower vases display its chains on a layer above the platforms;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now the timer always resets when changing between Final Stages 2, 3 and 4;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now the game keeps your in-level timer if you get a game over in a later section of Final Stages 2 and 3;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed the simplified chinese translation for \"enemy hit effect\" due to font limitations that could make it be misread.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's it for this patch. Once again, thank you for your amazing support, be it through reviews, fan arts, videos or simply playing the game. See you later!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that made the flower vases display its chains on a layer above the platforms",
+   "keyChanges": [
+    "Fixed a bug that made Rei-bo keep her flame dash contact damage if she interrupted the dash by jumping or triggering a cutscene",
+    "Fixed a bug that prevented the timer from stopping when arriving at an arena where the boss had already been defeated",
+    "Fixed a bug that made some objects/enemies not being affected by the \"enemy hit effect\" visual setting"
+   ],
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1849192144177097"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-11T03:02:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.578Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.579Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@1.1.1",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Update 1.1.1",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-06T18:15:34.000Z",
+   "notes": [
+    {
+     "title": "Hello!",
+     "items": [
+      {
+       "text": "Yesterday made 1 week since RoboGAL's release and we once again want to thank you all for the amazing reception. Seriously, thank you. Also, yesterday has been released a new patch with some bugfixes and new features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "First, let's start with the bug fixes",
+     "items": [
+      {
+       "text": "Fixed a bug that made Garden Vine disappear when its seed hit an edge;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made the fishes in Echo's special attack not pause, causing desync and unfair damage to Rei-bo;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made Emi's Big Bear (stage version) stop shooting or exploding when the game's paused at the wrong moment;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that made your time inside a stage you quit be carried over to a freshly created/opened save file;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now Tiki-Tita, the enemy lobster, can fall back to the water after jumping out of it;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "All the brooms in the maze-like screens of Kai-Lone's stage don't respawn after being killed nor despawn after quitting the screen they're in;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Chuno, the cutie patootie car enemy, no longer plays the crashing into the wall sound if offscreen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now the game always saves between Final Stages 1, 2, 3 & 4, preventing anyone who had their game closed due to exterior factors from losing their progress in case they had started playing from a Final Stage prior to the one they're currently in;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Now, for the non-bug related additions, we have a new spinning, pink and green icon that shows up at the bottom left corner of the screen everytime the game triggers the save process, and, also, a new submenu in options called \"visual options\" that let you change some visual settings that may be helpful for speedrunners and photosensitive people. Those visual options are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Timer: it enables two timers, a global one, which counts your whole playthrough time, and your in-stage one, which is self-explanatory. Both only start counting after the \"let's go!\" sign ends, and stop after Rei-bo dies or defeats a boss;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Charging effect: if disabled, Rei-bo keeps her charge level color palette static instead of blinking between different ones;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enemy hit effect: if disabled, the enemy shows a way toned down blinking effect when hit by an attack from Rei-bo;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Water effect: it enables the wavy effect on backgrounds that feature water.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's it for this patch. See you later!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 14,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that made Garden Vine disappear when its seed hit an edge",
+   "keyChanges": [
+    "Now Tiki-Tita, the enemy lobster, can fall back to the water after jumping out of it",
+    "Chuno, the cutie patootie car enemy, no longer plays the crashing into the wall sound if offscreen",
+    "Water effect: it enables the wavy effect on backgrounds that feature water"
+   ],
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1848664643346921"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-06T18:15:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.577Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.578Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@1.1.0",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Update 1.1.0",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-02T01:09:11.000Z",
+   "notes": [
+    {
+     "title": "Hello!",
+     "items": [
+      {
+       "text": "This patch focuses on fixing a major bug related to the game's timer and a few balance changes. I won't remove any of the recent findings so if you're planning to speedrun the game don't worry. Here goes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that made the timer freeze before the final boss battle;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that happened when stumbling into Hana's spiked balls;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed text issues related to dialogues not showing proper punctuation;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Big Bear missiles now explode when touching the wall;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now, in the stage select screen, the \"?\" button is the default button when you unlock the Final Stages;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Plasma only and no damage achievements now can be done in boss rematches;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed the position and target position of a few moving platforms in the Final Stage 1;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Stumbling into bosses while having iframes gives them the same ammount of iframes that they would get from an uncharged plasma shot (I never thought I'd need to balance Stumble);",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Flame Claw, Metal Box, Fluffy Bomb, Aqua Sing and Garden Vine now can interact with the Kepa's stage levers;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Aqua Sing gets destroyed when it touches a box from Kepa's stage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changed initial ammo cost for Aqua Sing to 2 points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's it for today. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that made the timer freeze before the final boss battle",
+   "keyChanges": [
+    "Fixed a crash that happened when stumbling into Hana's spiked balls",
+    "Fixed text issues related to dialogues not showing proper punctuation",
+    "Big Bear missiles now explode when touching the wall"
+   ],
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1847920302246558"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-02T01:09:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.576Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.576Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@1.0.8",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Update 1.0.8",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-11-01T03:29:07.000Z",
+   "notes": [
+    {
+     "title": "Hello!",
+     "items": [
+      {
+       "text": "As the title say, achievements finally have been fixed. This includes the bug that made achievements get unlocked only after opening the game a second time and the bug that made achievements related to the final boss (clear the game and plasma only) not save properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1847920302243975"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-01T03:29:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.575Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.575Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@1.0.7",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Update 1.0.7",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-31T04:29:40.000Z",
+   "notes": [
+    {
+     "title": "Hello!",
+     "items": [
+      {
+       "text": "The game released just 2 days ago and we're pretty happy with the reception, we can't thank you enough. However, there has been some gripes related to the final stages of the game, which were expected, but we made a change that we believe will please both the players that have been suffering with said stages and us that had a specific vision for them, so here goes:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In classic mode, choosing continue at the game over screen take you back to the section that you lost in Final Stage 2 & 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simple, isn't it? When we made the final stages, we wanted to make them look like a real marathon, so much that there is no clear distinction between stages, but we noticed that learning those parts can be a pretty big challenge for some, so giving the option to try endlessly seemed the best. Starting from the first section is still mandatory if you quit the stage, so persistence is still required to get through all the stage's sections at once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Now, here are other changes and bug fixes",
+     "items": [
+      {
+       "text": "Fixed a crash that happened when pressing up while trying to recharge a weapon at pause screen;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A new 1up was placed in a certain room in Echo-Miz's stage;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Iframes are properly paused while the screen transition is happening;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "A certain enemy in Final Stage 2-3 had its respawn disabled;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Emi's Big Bear doesn't take or deal damage after starting to explode;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Little visual glitch at Final Stage 2-2 was fixed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That's it. We're gonna keep fixing as many bugs as possible while we work on some requested features. Don't expect any new changes that would make the game easier. Thank you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash that happened when pressing up while trying to recharge a weapon at pause screen",
+   "keyChanges": [
+    "A new 1up was placed in a certain room in Echo-Miz's stage",
+    "Iframes are properly paused while the screen transition is happening",
+    "A certain enemy in Final Stage 2-3 had its respawn disabled"
+   ],
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1847920302241261"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-31T04:29:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.574Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.575Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@post-2026-06-17",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Char Wuf's softlock fix",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-17T23:52:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We just fixed a bug that could make Char Wuf invincible and invisible once she used one of her attacks in a specific alignment, forcing you to either quit the stage or use stumble until Rei-bo dies. We also added a button on the main menu that takes you to the bugs report channel in our Discord server but feel free to use Steam to report any bug that you find.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We'll keep updating the demo for any major bugs that you find but QoL changes/additions are most certainly going to be made once the full game releases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1835871199302282"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-17T23:52:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.573Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.573Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@post-2026-06-16",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "Dialogue fix",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-16T20:26:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We just solved a problem related to the game's dialogue not showing proper punctuation. We also changed some sfx but nothing drastic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1835236783575504"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-16T20:26:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.572Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.572Z"
+  },
+  {
+   "id": "robogal-gaga-delta-lady-306994@major-2026-06-15",
+   "gameId": "robogal-gaga-delta-lady-306994",
+   "displayName": "MAJOR DEMO UPDATE!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-15T17:01:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "An update to the demo is here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The wait has been a little longer than we expected, but the developers and playtesters can now play through the game from start to finish, and we believe you’ll see the results of these two years of development in the not-too-distant future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To celebrate, we’ve put together this demo based on the latest build we have, featuring the two levels you’re already familiar with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's different about this demo?",
+     "items": [
+      {
+       "text": "New character portraits for the characters featured in the demo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rewritten dialogue localized into Brazilian Portuguese, English, Simplified Chinese, Traditional Chinese, Japanese, and Korean",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new Tutorial Level",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rebalanced enemy damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "More checkpoints in levels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2 game modes: “Chill”, which features infinite lives and reduced damage, and “Classic”, which features limited lives and original damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New menus with improved visuals",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Shorter charging time for Rei-bo’s Plasma Shot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We removed the input buffer for the planetarium springs; we believe that without it, there will be no more confusion about how to use them (just hold the jump button and the directional pad!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Char-Wuf’s weapon rework: you now have a melee attack and can slide with it as long as you have ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hana-Sol’s weapon rework: it’s just less buggy now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The trip button is still here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few little surprises that the skilled and savvy players will love once they figure them out😉",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "What will the final game include?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 6 highly anticipated levels and a hair-pulling final stretch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A hard mode for hardcore players who want to beat the game without ever getting a game over",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A save system with multiple slots",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More amazing music",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And much more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We welcome all feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Have fun and add the game to your WISHLIST!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 0,
+    "balance": 1,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "New character portraits for the characters featured in the demo",
+   "keyChanges": [
+    "An update to the demo is here!",
+    "A new Tutorial Level",
+    "More checkpoints in levels"
+   ],
+   "sourceIds": [
+    "steam-3257150"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3257150/view/1835236783571386"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-15T17:01:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-3257150",
+      "checkedAt": "2026-12-02T16:25:07.571Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:07.571Z"
+  }
+ ],
+ "issues": []
+}

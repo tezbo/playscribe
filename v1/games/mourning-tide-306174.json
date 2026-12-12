@@ -1,0 +1,173 @@
+{
+ "game": {
+  "id": "mourning-tide-306174",
+  "igdbId": 306174,
+  "name": "Mourning Tide",
+  "cover": {
+   "imageId": "co9pyq",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9pyq.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6xlg",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6xlg.jpg"
+  },
+  "ps5Release": "2026-04-30",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "mourning-tide-306174@1.0.1",
+   "gameId": "mourning-tide-306174",
+   "displayName": "Update 1.0.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-12T11:58:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a bug where you could fish inside ACT 3 where it should not be possible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Adjusted ligtnig on a door in ACT 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed one bug where player lost the option to cast the rod",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Adjusted ligtnig on a door in ACT 3",
+   "keyChanges": [
+    "Fixed a bug where you could fish inside ACT 3 where it should not be possible",
+    "Fixed one bug where player lost the option to cast the rod"
+   ],
+   "sourceIds": [
+    "steam-2799050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2799050/view/1851729137123027"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-12T11:58:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-2799050",
+      "checkedAt": "2026-12-12T13:24:07.092Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-12T11:58:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2799050",
+      "checkedAt": "2026-12-12T13:24:07.103Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-12T11:58:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-12T13:24:07.103Z"
+  },
+  {
+   "id": "mourning-tide-306174@major-2025-07-08",
+   "gameId": "mourning-tide-306174",
+   "displayName": "Minor Update: Localization & Exit Fix",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-07-08T09:24:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello, brave souls who have chosen to sail the sea!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This small update brings community-suggested fixes to improve your experience. Credits and language have been polished, and the game will no longer close at the end of your journey.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your continued feedback and support! 🐟",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2799050"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2799050/view/1803527891891031"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-07-08T09:24:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-2799050",
+      "checkedAt": "2026-11-18T15:25:29.989Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-11-12T08:24:37.834Z"
+  }
+ ],
+ "issues": []
+}

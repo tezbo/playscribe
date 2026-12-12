@@ -1,0 +1,1850 @@
+{
+ "game": {
+  "id": "carrier-command-2-151902",
+  "igdbId": 151902,
+  "name": "Carrier Command 2",
+  "cover": {
+   "imageId": "co7nbi",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7nbi.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arzfy",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arzfy.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "carrier-command-2-151902@1.5.20",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.20",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-19T17:59:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - fixed various multiplayer exploits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix - fixed various multiplayer exploits",
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1849827110429395"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-19T17:59:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.556Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.557Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.18",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.18",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-26T12:58:55.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this minor update, we are going through a long list of minor fixes and improvements. While there are no new features or major headlines, this is a necessary and valuable improvement to the quality of experience when playing CC2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These updates touch many different areas of the game in subtle and different ways. Please see the patch notes below for more info on exactly what has changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy these new updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.18",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Steam SDK",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "VR orientation recenter now only updates yaw",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed enemy AI sometimes failing to aim at predicted target positions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed enemy carrier aggression incorrectly evaluating captured territory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed enemy carriers not entering the island capture state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed vertical mouse sensitivity and inversion settings being ignored",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed flight mouse sensitivity ignoring the vertical axis value",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed torpedo explosions using the decoy damage value",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed vehicle wheel suspension compression not clamping correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed explosion damage falloff calculation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cursor interaction on vehicle screens in the menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed weapon attachment selection going out of range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed carrier battle music not triggering correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed intro cryo sequence door and mask animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed island and terrain generation errors",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missile tracking using an incorrect object id",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed character pathfinding bounds calculation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed server lobby screen flickering on macOS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed in-game support links",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 16,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Fixed enemy AI sometimes failing to aim at predicted target positions",
+   "keyChanges": [
+    "Fixed enemy carrier aggression incorrectly evaluating captured territory",
+    "Fixed enemy carriers not entering the island capture state",
+    "Fixed torpedo explosions using the decoy damage value"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1836506165553831"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-26T12:58:55.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.555Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.556Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.17",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.17",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-05T10:38:37.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - fixed MacOS build not updating to latest causing multiplayer issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix - updated audio library to latest to address issue with hot swapping on latest Apple hardware",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix - fixed MacOS build not updating to latest causing multiplayer issues",
+   "keyChanges": [
+    "Fix - updated audio library to latest to address issue with hot swapping on latest Apple hardware"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1819386365123135"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-05T10:38:37.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.555Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.555Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.16",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.16",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-30T11:10:04.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - fixed save data issue for barge inventory",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix - fixed save data issue for barge inventory",
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1819386365114152"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-30T11:10:04.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.554Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.554Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.15",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.15",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-21T10:02:05.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - fixed crash related to light ship inventory changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix - rebalanced drag for albatross to improve flight characteristics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix - remove fuel tank refuel toggle UI that is no longer correct",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix - fixed crash related to light ship inventory changes",
+   "keyChanges": [
+    "Fix - rebalanced drag for albatross to improve flight characteristics",
+    "Fix - remove fuel tank refuel toggle UI that is no longer correct"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1819386365099473"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-21T10:02:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.553Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.553Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.14",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.14",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-18T17:16:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we have released a minor update with many updates related to PvP balance. We are adding \"low light\" mode to vehicles to help avoid detection when playing PvP, as well as reducing the max speed of planes carrying payloads, allowed countermeasures against bombs, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some new aspects are also now moddable, including IR flares, 160mm artillery, and smoke launchers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope you enjoy these new updates!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.14",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - added low light mode for disabling lights on vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - max thrust reduced when carrying some large payloads for manta and albatross",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - added larger ammo storage for needlefish ship",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - added moddable value for 160mm salvo size",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - CIWS now fires at bombs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - increased hit radius for aircraft dogfighting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - aerial refueling now uses hold-fire toggle rather than stablization setting",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - attacker team id data included in server logging",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - IR flare cooldown time is now moddable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - smoke launchers added to default loadout",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - smoke stream now togglable rather than fire and forget",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - smoke launchers are now moddable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix - updated French translation for helm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix - fixed issue with MacOS builds sometimes not uploading correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 19,
+    "ps5": 0
+   },
+   "headline": "Fix - fixed issue with MacOS builds sometimes not uploading correctly",
+   "keyChanges": [
+    "Some new aspects are also now moddable, including IR flares, 160mm artillery, and smoke launchers",
+    "Feature - added low light mode for disabling lights on vehicles",
+    "Feature - max thrust reduced when carrying some large payloads for manta and albatross"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1819386365090693"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-18T17:16:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.552Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.552Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.13",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.13",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-29T16:24:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we have released a minor update including telemetry logging output for server events. This has been requested by players who run servers who are interested in post-game analysis as well as real-time monitoring of their online servers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When hosting a game, a log file (named with the time when the game was started) will be created. The file will be populated with event data in jsonl format in real time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also have some minor changes and fixes to the previous update. See the notes below for details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have many more changes planned, largely with a focus on balance. Moving forward, many of our changes will be controllable via the constant values feature so that they are mod-able.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.13",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Added background logging to server for chat, join, leave, vehicle destroy events",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Only air vehicles can receive fuel from fuel tank attachment",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Display fuel tank as empty slot on HUD when fuel tank dropped",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix - Fix for 4 shield islands not spawning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix - Fixed tabs in localization file",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Fix - Fix for 4 shield islands not spawning",
+   "keyChanges": [
+    "Feature - Added background logging to server for chat, join, leave, vehicle destroy events",
+    "Rework - Only air vehicles can receive fuel from fuel tank attachment",
+    "Rework - Display fuel tank as empty slot on HUD when fuel tank dropped"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1814942955105525"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-29T16:24:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.551Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.551Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.12",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.12",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-24T15:44:46.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update introduces aerial refueling!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The external fuel tank that attaches to aircraft can now be switched into refuel mode, sharing its content with nearby aircraft.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The mode can be activated by going into the vehicle control HUD, selecting the fuel tank slot, and pressing the stabilization key binding. You will see a refueling notification, and a refuel icon will also appear on the map.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Aircraft that are close will then be able to refuel from this tank. Aircraft do need to be close, and aircraft in formation will be close enough once they have finishing closing and joined formation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also been working with modders, and have exposed various in-game values to allow new types of thing to be modded. Please see the patch notes below for details!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.12",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - in air refueling from fuel tank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - moddable values for cloud rendering",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - moddable value for aircraft stall height",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - moddable values for island shield difficulty",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - API for vehicle waypoints on vehicle HUD lua screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Feature - in air refueling from fuel tank",
+   "keyChanges": [
+    "Feature - moddable values for cloud rendering",
+    "Feature - moddable value for aircraft stall height",
+    "Feature - moddable values for island shield difficulty"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1808601382546824"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-24T15:44:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.550Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.550Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.10",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.10",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-06T15:37:33.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we release the v1.5.10 update, including the new game constants text file. This is a modable file that stores various values, loaded when the game starts (rather than being hardcoded). This means it is now possible to mod the game in various new ways.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The constants file can be included in mods on the workshop, allowing further ability to customize games and multiplayer servers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Values that be changed include production time, production cost, weapon damage, fuel capacity, ammo capacity, missile speed, radar range, and more. See scripts/constants.txt for details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update has been developed with the help of some players from the community who have been testing and giving feedback. Many thanks to all our players who have helped this update happen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A great quality of this update, is just how easy it is for us to extend by adding new values. Let us know of any requests on the official support tracker and we will consider extending the table of values where it makes sense!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are several other updates. Please see patch notes below.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope these changes are useful to you and look forward to your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - added modable constants.txt file containing various changeable values",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - added new custom lua shared file slots, increased from 4 to 10",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance - optimized ocean collision checking for all units above 160m altitude",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "There are several other updates. Please see patch notes below",
+   "keyChanges": [
+    "Feature - added modable constants.txt file containing various changeable values",
+    "Feature - added new custom lua shared file slots, increased from 4 to 10",
+    "Performance - optimized ocean collision checking for all units above 160m altitude"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1801617199429197"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-06T15:37:33.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.549Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.549Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.9",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.9",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-10T18:46:08.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - resolved multiplayer crash",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix - resolved multiplayer crash",
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1785321795775368"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-10T18:46:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.548Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.548Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.8",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-10T15:59:09.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Today we release the v1.5.8 update, including a new \"hold fire\" option for vehicles. This new option forbids vehicles from firing automatically, which can be very useful when situations are at a disadvantage (such as when in the water or moving at high speed) or ammunition is in low supply. Hold fire is available when clicking on a vehicle on a vehicle control screen, and shows an icon next to the vehicle to signify the special mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are also launching new modding tools. We have extended lua modding to support shared library files. These can be used to share code between multiple scripts (a popular request among lua modders), and potentially also allow some modders to release libraries for other modders to use. New editors include vehicle data editors, tile editors, and more. They are available when launching the game in developer mode (using the -dev command line option) and pressing F4 to toggle the developer UI, and F3 to toggle mouse control.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We have also continued to rework several balance changes requested after the previous update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope these changes are useful to you and look forward to your feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.8",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Hold fire option for vehicles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Added library_custom_n.lua files as shared library files for modding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Enabled developer editor tools when using -dev command line (use F3 and F4)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Reduced mass for droids, fuel tanks, awacs, radar",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Removed rearming from airlifted mules",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Rockets no longer trigger missile countermeasures",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Feature - Hold fire option for vehicles",
+   "keyChanges": [
+    "Feature - Enabled developer editor tools when using -dev command line (use F3 and F4)",
+    "Rework - Reduced mass for droids, fuel tanks, awacs, radar",
+    "Rework - Removed rearming from airlifted mules"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/1785321795770949"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-10T15:59:09.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.547Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.548Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.7",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.5.7",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-09-24T15:09:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some members of the Grim Reapers Naval Ops community kindly gave their time to compiling detailed rebalance and requested change feedback. As always, we are reviewing player feedback (particularly that submitted via the issue tracker!) and thought to implement several of the requested changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thankyou to the Grim Reapers and all the players who have given their feedback and helped make the game better. The naval simulation community is a tight group and a great set of people, and its a real pleasure to be making one of your games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are buffing a bunch of stuff that was difficult to utilize. The sonic pulse countermeasure system has range extended to be 4x larger. External fuel tanks are now much larger. Ship fuel capacity is now much larger. CIWS ammo capacity is up. Stuff like that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are also doing some minor rebalances to what stuff is included in a starting load out. There are many changes here which would require a huge spreadsheet to explain, so if this is of interest, jump into a game and see what is included in your loadout of choice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missiles are now more dangerous with a larger explosive radius and higher velocity, but AA missiles are also easier to avoid with the tracking warning being displayed much earlier, giving much more chance to react.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mules are now more versitile as they can now rearm each other as well as helicopters, making for a useful mobile helicopter refuelling base if this is required. This change, alongside the increased external fuel capacity, makes helicopters much more versatile and specialist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please check out the patch notes below and let us know your feedback on these new changes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A quick shout out to an upcoming game - Sea Power isn't a game by us (Geometa) but is also published by Microprose and is a game I am personally looking forward to very much.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.7",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - buffed sonic pulse generator",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - increased capacity of external fuel tank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - increased ammo capacity of vehicle mounted CIWS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - increased speed of missiles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - barge blueprint unlocked by default",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - rebalanced starting loadouts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - rebalanced item inventory weights",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - new team colors and reordered colors to match colors on UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - missiles now have larger explosion radius",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - increased fuel capacity of ships",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - mules can now supply nearby helicopters and other mules",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - missile track warning now alerts with incoming missile within 1000m rather than 200m",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 24,
+    "ps5": 0
+   },
+   "headline": "Rework - buffed sonic pulse generator",
+   "keyChanges": [
+    "Rework - increased capacity of external fuel tank",
+    "Rework - increased ammo capacity of vehicle mounted CIWS",
+    "Rework - increased speed of missiles"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/6341720536521182340"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-09-24T15:09:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.546Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.546Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.6",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-22T12:44:41.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - fixed mouse input control mode with tv guided missiles",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/5875595438688119538"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-22T12:44:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.545Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.545Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.5.5",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Hotfix 1.5.5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2024-08-21T18:58:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix - fixed issue with incorrect axes for mouse control of aircraft",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/5875595438685421632"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-08-21T18:58:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.544Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.545Z"
+  },
+  {
+   "id": "carrier-command-2-151902@5",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2023-03-03T17:00:45.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Dear Players,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Fleet Major Update is out now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Get ready for multiple carriers per team, HOTAS controller support, air support cannons, and more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Allied Carriers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This new update introduces multiple carriers per human team! Coordinate your carriers, and get ready for some really big PvP battles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HOTAS Support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have reworked controller support, so now you have new controller binding options as well as absolute-mode for throttle inputs! This means you can set up your HOTAS controller to pilot your vehicles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Air Support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have added a new turret, specifically for aircraft! This turret is a gimballed cannon (for use on the gimbal camera slot), allowing you to fire rounds from above. This means you can set your helicopters up as gunships, or even use gimbal control on your fixed wing aircraft!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are also several fixes and improvements. See the change notes below for full details!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thanks for all the players who have shared their thoughts and ideas to make this update possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Much love <3,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Carrier Command Developers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "v1.5.1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Added carrier count option for human teams in multiplayer hosting options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Indicator for carrier to respawn at when returning to bridge",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Added team chat with channels",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Air boss control to hold take off",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Undock buttons signal aircraft to take off when in air boss hold state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Rotor aircraft can take off even when fixed wing is holding on runway",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - New gimbal turret for aircraft",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Feature - Joystick input and binding support including axis inversion and absolute axis settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Torpedoes now steer to target bearing even once active unless a target is acquired",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Torpedoes now detonate when near target",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Map screens now zoom to cursor position",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Barge logic has been updated to support multiple carriers - barges now only load items ordered by the following carrier in waypoint queue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rework - Inputs in controller bindings grouped into player, vehicle, UI categories",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix - Resolving issue with lightning sometimes spawning incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 28,
+    "ps5": 0
+   },
+   "headline": "Fix - Resolving issue with lightning sometimes spawning incorrectly",
+   "keyChanges": [
+    "The Carrier Fleet Major Update is out now!",
+    "Get ready for multiple carriers per team, HOTAS controller support, air support cannons, and more!",
+    "There are also several fixes and improvements. See the change notes below for full details!"
+   ],
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/5070528176566359646"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-03T17:00:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.541Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:23:59.543Z"
+  },
+  {
+   "id": "carrier-command-2-151902@1.4.5",
+   "gameId": "carrier-command-2-151902",
+   "displayName": "Update 1.4.5",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-01-25T11:05:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "v1.4.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch Notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix - Fixed controller axis invert issue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fix - Fixed controller axis invert issue",
+   "sourceIds": [
+    "steam-1489630"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1489630/view/5035622109505339056"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-01-25T11:05:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1489630",
+      "checkedAt": "2026-12-02T16:23:59.540Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:59.540Z"
+  }
+ ],
+ "issues": []
+}

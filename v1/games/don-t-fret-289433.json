@@ -1,0 +1,580 @@
+{
+ "game": {
+  "id": "don-t-fret-289433",
+  "igdbId": 289433,
+  "name": "Don't Fret",
+  "cover": {
+   "imageId": "coc6xj",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc6xj.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar2sb1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar2sb1.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "don-t-fret-289433@major-2026-08-12",
+   "gameId": "don-t-fret-289433",
+   "displayName": "RELEASE UPDATE",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-12T15:34:42.000Z",
+   "notes": [],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-2716830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2716830/view/1840944183774336"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-12T15:34:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2716830",
+      "checkedAt": "2026-12-02T16:24:15.835Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.835Z"
+  },
+  {
+   "id": "don-t-fret-289433@post-2026-06-19",
+   "gameId": "don-t-fret-289433",
+   "displayName": "NEXT FEST DEMO PATCH NOTES",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-06-19T15:45:03.000Z",
+   "notes": [
+    {
+     "title": "PATCH NOTES V.1",
+     "items": [
+      {
+       "text": "Thank you to everyone who has played the demo, reported bugs, and shared feedback. We've been reviewing reports and making improvements based on what we've seen since launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "AV Room key no longer disappears on certain playthroughs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players can no longer soft lock climbing over desks in the administration room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Players can no longer hard lock using the violin to climb over debris in the Main Hall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the issue where sometimes stunning an enemy would not affect them",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed throwables not being able to be picked up depending on where they landed in certain areas",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated the hit box when climbing into the storage room vent to be more accessible",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where playing Jukebox in the practice room near Subsonic Room was overriding the dialogue",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added subtitles to Conductor in the Red Door",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved collisions on some surfaces causing throwable ukuleles to go through objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed payphone kicking players out sometimes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Hurdy crate vent hitbox to be more consistent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "T-Pose for Tapehead and ability to hide in pockets has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Performance Improvements",
+     "items": [
+      {
+       "text": "Expanded the lower range of the 3D Resolution setting, allowing players to further improve performance while maintaining as much visual fidelity as possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of Life",
+     "items": [
+      {
+       "text": "We made a hot fix to the piano puzzle for the demo, which should help the difficulty of the piano puzzle for non music folks! Not sharing exactly what we did to avoid spoilers but - we noticed many people were having extensive difficulty with it, so hopefully our change helps!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "We are aware that some of the videos in the game don't work on Steamdecks and we are still actively looking for a solution for this!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please continue reporting bugs and sharing feedback through Steam Discussions and Discord. Your feedback is helping us shape the final game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 12,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Expanded the lower range of the 3D Resolution setting, allowing players to further improve…",
+   "keyChanges": [
+    "AV Room key no longer disappears on certain playthroughs",
+    "Players can no longer soft lock climbing over desks in the administration room",
+    "Players can no longer hard lock using the violin to climb over debris in the Main Hall"
+   ],
+   "sourceIds": [
+    "steam-2716830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2716830/view/1835871199307558"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-19T15:45:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2716830",
+      "checkedAt": "2026-12-02T16:24:15.834Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.834Z"
+  },
+  {
+   "id": "don-t-fret-289433@major-2024-12-30",
+   "gameId": "don-t-fret-289433",
+   "displayName": "DON'T! FRET END OF YEAR UPDATE!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2024-12-30T22:15:47.000Z",
+   "notes": [
+    {
+     "title": "2024 WAS AN AMAZING YEAR",
+     "items": [
+      {
+       "text": "We kicked off the year back in March with the announcement trailer for Don't! Fret, which in the first month received over 200K views. The hype was very real, and it was amazing to begin to put Don't! Fret on the map. In case you didn't know, Scary Kid Studios has a YouTube channel where put Devlogs, Trailers and more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "DEMO RELEASE",
+     "items": [
+      {
+       "text": "On October 18th, we released the demo for Don't! Fret: The Audition. After much debate, we decided to turn Don't! Fret into a full length came, and we are aiming for a 4-7 hour game experience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The demo was received incredibly well, and we currently have 97 reviews with a VERY POSITIVE rating! We also had so many incredible influencers play the demo, including our very own Game Theory!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "WHAT'S NEXT?",
+     "items": [
+      {
+       "text": "We have been VERY quiet since the release of the Don't! Fret demo and the reason is a good one... WE ARE VERY HARD AT WORK ON THE FULLY GAME ːsteamhappyː",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As game developers, this is our first game and so there are so many things and processes we are learning as we go. It took us over a year just to get the demo into a solid, playable state with art assets, mechanics, sound design etc. Since the demo, we have hired on a new full time developer, and additional help with animations and 3D modeling. The game is turning into a beast we could have never imaged possible (in a good way)!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have overhauled many of the mechanics that were in the demo. Doors, portals, equipment, enemies and so much more. The demo was only scratching the surface of the story we are diving into in the full game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "WHEN IS THE RELEASE?",
+     "items": [
+      {
+       "text": "In an effort to be transparent, as we always try and do - we don't have an official release date for the game however, we are aiming for Q3 or Q4 of 2025. So far, we have been doing a great job sticking to our schedules and milestone reviews.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As the game grows, and we begin to fully test - I'm sure we can expect some roadblocks, but rest assured - we are planning for them!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who has continued to support us along this crazy journey. Looking forward to seeing you in the new year! We're cooking up some amazing things and we can't wait to show you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "On October 18th, we released the demo for Don't! Fret: The Audition. After much debate, we decided…",
+   "keyChanges": [
+    "The demo was received incredibly well, and we currently have 97 reviews with a VERY POSITIVE rating! We also had so many incredible…",
+    "As the game grows, and we begin to fully test - I'm sure we can expect some roadblocks, but rest assured - we are planning for them!"
+   ],
+   "sourceIds": [
+    "steam-2716830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2716830/view/1786573930984170"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-12-30T22:15:47.000Z",
+      "verification": "official",
+      "sourceId": "steam-2716830",
+      "checkedAt": "2026-12-02T16:24:15.832Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.832Z"
+  },
+  {
+   "id": "don-t-fret-289433@1.1",
+   "gameId": "don-t-fret-289433",
+   "displayName": "PATCH 1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2024-10-31T16:55:53.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "CPU & GPU Performance Optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "50% frame increase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Significantly reduced draw calls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced total triangles visible on screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "LOD optimization",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Batched static mesh throughout the map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "GPU optimization with particle effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Xbox Controller Support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Xbox controller support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "NOTE: There are known issues with keypad losing movement with controller. If this happens, you can use your mouse and keyboard to progress",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NOTE: PS5 and Steam Deck support is not fully compatible yet but is on the horizon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5",
+        "pc"
+       ]
+      },
+      {
+       "text": "Added additional frame limits",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased frame limit cap to 144",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bug Fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player can no longer interact with light switch from inside of Waste Room",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Pressing wrong number on payphone no longer results in an infinite dial",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player can no longer move during cut scenes after first playthrough",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where player can press reload on flashlight and begin to use it before animation is completed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where interacting with machine or cassette player would allow you to use an item without being near it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Known Issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Xbox controller input issues where controller loses input for certain objects like keypad, payphone",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "No PS4 or PS5 controller support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "ps5"
+       ]
+      },
+      {
+       "text": "No Steam Deck Support",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 2,
+    "other": 16,
+    "ps5": 2
+   },
+   "headline": "Added additional frame limits",
+   "keyChanges": [
+    "Reduced total triangles visible on screen",
+    "Increased frame limit cap to 144",
+    "Fixed issue where player can press reload on flashlight and begin to use it before animation is completed"
+   ],
+   "sourceIds": [
+    "steam-2716830"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2716830/view/6146943657173905998"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2024-10-31T16:55:53.000Z",
+      "verification": "official",
+      "sourceId": "steam-2716830",
+      "checkedAt": "2026-12-02T16:24:15.831Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:15.831Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "75e22aa6c990",
+   "text": "We are aware that some of the videos in the game don't work on Steamdecks and we are still actively looking for a solution for this!",
+   "status": "open",
+   "firstReleaseId": "don-t-fret-289433@post-2026-06-19"
+  },
+  {
+   "id": "9e33a399ee68",
+   "text": "Please continue reporting bugs and sharing feedback through Steam Discussions and Discord. Your feedback is helping us shape the final game.",
+   "status": "open",
+   "firstReleaseId": "don-t-fret-289433@post-2026-06-19"
+  }
+ ]
+}

@@ -1,0 +1,614 @@
+{
+ "game": {
+  "id": "parasite-mutant-370711",
+  "igdbId": 370711,
+  "name": "Parasite Mutant",
+  "cover": {
+   "imageId": "cob2so",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob2so.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar6l3f",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar6l3f.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "parasite-mutant-370711@major-2026-10-30",
+   "gameId": "parasite-mutant-370711",
+   "displayName": "Development Progress Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-30T06:59:23.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone, it’s been a while! We’re back with an update on how things have been going.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A few days ago, a fire broke out in the building where our development team works. Fortunately, the fire was small and happened before the workday began. No one was hurt, and none of our equipment was damaged. However, the power supply problems following the fire have not yet been fully resolved. Electricity has remained unstable over the past few days, so we’ve had to temporarily pause work. Building management is working to complete the repairs as quickly as possible. Once we’re able to return to work, we’ll adjust our schedule and gradually catch up on the affected tasks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But we also want to be honest with you: even without this incident, we would not have been able to finish development according to our original schedule. The main reason is that we underestimated the amount of work involved. A 3D game with fixed camera angles requires attention to far more details than our previous 2D projects, and the work has taken longer than we initially expected. We’re sorry to have kept you waiting so long.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The good news is that the main development challenges have been resolved, and the project is entering its final stages. We spent around four to five months working on the New Game Plus (NG+) content. Content for both the first playthrough and NG+ is now complete, and we’re carrying out comprehensive testing, checking for anything we’ve missed, and fixing issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some of the team are currently testing the game from start to finish and fixing bugs. I’m finishing the remaining sound effects and their implementation, while our 3D team is creating the exclusive outfits and hairstyles for the Deluxe Edition. Our composer is also completing the final pieces of music. All of these finishing touches are moving forward, and we want to get the details right before putting the game in your hands.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When we officially announce the release date, we’ll also share a new trailer. We hope to be able to bring you that news soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your continued patience, kindness, and support. We’ll keep working hard, and we look forward to welcoming you into the game soon!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "kind,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Icesitruuna",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "When we officially announce the release date, we’ll also share a new trailer. We hope to be able to…",
+   "sourceIds": [
+    "steam-3983000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3983000/view/1847920302237451"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-30T06:59:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-3983000",
+      "checkedAt": "2026-12-02T16:24:57.538Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:57.538Z"
+  },
+  {
+   "id": "parasite-mutant-370711@0.041",
+   "gameId": "parasite-mutant-370711",
+   "displayName": "Update 0.041",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-24T09:06:11.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Removed DLSS 4.5 support. We found that this feature conflicts with some parts of our rendering system—once DLSS is enabled, those features won’t work properly. After investigation, supporting DLSS 4.5 would require rewriting a large amount of code, which is too difficult at the moment. We’re very sorry, but we have to temporarily drop DLSS support.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Healing skills can now be used outside of combat. Open the main menu and select the healing skill in the Skills menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue where the map color didn’t change after collecting all items in an area. If you already saved after collecting the items, this issue cannot be resolved unless you start a new save.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where damage numbers were not shown when attacking outside the range frame. For ranged weapons, attacks outside the range frame will deal a fixed 1 damage, or be evaded by enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "kind,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Icesitruuna",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where the map color didn’t change after collecting all items in an area. If you…",
+   "keyChanges": [
+    "Fixed an issue where damage numbers were not shown when attacking outside the range frame. For ranged weapons, attacks outside the range…",
+    "Healing skills can now be used outside of combat. Open the main menu and select the healing skill in the Skills menu"
+   ],
+   "sourceIds": [
+    "steam-3983000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3983000/view/1825093633196876"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-24T09:06:11.000Z",
+      "verification": "official",
+      "sourceId": "steam-3983000",
+      "checkedAt": "2026-12-02T16:24:57.536Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:57.536Z"
+  },
+  {
+   "id": "parasite-mutant-370711@0.040",
+   "gameId": "parasite-mutant-370711",
+   "displayName": "Update 0.040",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-21T13:18:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This build will be updated when Steam Next Fest begins. Also, we have updated a pinned FAQ in the Steam Community discussion board to address some of the questions everyone cares about—please go take a look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After careful analysis, we adopted quite a few valuable changes. We hope you’ll leave feedback in the Steam reviews section or give us some encouragement—we’ll be very happy either way. In short, we’ll keep working hard to make the game better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "1. Appearance unlock",
+     "items": [
+      {
+       "text": "After clearing the demo once, the Appearance feature will be unlocked (one clear takes about 40 minutes; players who cleared the old version still need to clear it again).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After you enter the game again, you will find an “Appearance” option on the Equipment page, where you can swap outfits and hairstyles and change hair color. Of course, the demo will have only a small selection of swappable content.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the full version, the Appearance feature is actually unlocked after Chapter 1 ends and after a story segment in Chapter 2. Because of workload, in the end-of-Chapter-1 cutscene you may see the outfit forcibly revert to the first set at the moment the cutscene triggers. There isn’t much we can do about this—it’s a small side effect of enabling the Appearance feature in the demo. Thanks for your understanding!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "2. DLSS 4.5 implemented",
+     "items": [
+      {
+       "text": "You can enable this in the graphics options. Only Nvidia GPUs will see this option.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "From my own testing, the difference compared to FSR 3.1 is almost only noticeable by overlaying screenshots in Photoshop—it seems to make the toon-render outlines slightly more pronounced. On RTX 40-series GPUs, the FPS gain also seems smaller than with FSR 3.1.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We don’t have any RTX 50-series cards in the studio, so we haven’t tested those.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "3. In combat, using items now consumes only 1 ATC segment.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "4. Added a starting skill, which also consumes only 1 ATC segment.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "5. You can now change equipment during combat, consuming 1 ATC segment.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "6. Reload logic updated",
+     "items": [
+      {
+       "text": "After combat ends, the game will auto-reload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If ammo is acquired later, you can open the menu after equipping a weapon and reload/unload with one click.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have abandoned the old one-bullet-at-a-time loading method.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "7. ATC now starts at 70 points at the beginning of combat",
+     "items": [
+      {
+       "text": "1 ATC segment equals 100 points. This is to avoid every fight starting from 0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the full version, players will be able to obtain special components that can pre-charge ATC to 1 or 3 segments at the start, speed up ATC charging, etc.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Character level growth will also make ATC charge faster, but these features are not available to try in the demo yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "8. Added more story text to enrich the worldbuilding",
+     "items": [
+      {
+       "text": "Presented through newspapers, notes, and diaries.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "9. Puzzle improvements",
+     "items": [
+      {
+       "text": "Adjusted some hints during puzzles, and added a new puzzle item.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "10. Minor balancing adjustments",
+     "items": [
+      {
+       "text": "Slight numerical balance changes for weapons and skills: reduced the damage of the energy cannon and the short SMG, and increased pistol damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "11. Adjusted repeat enemy trigger logic",
+     "items": [
+      {
+       "text": "After transitioning between scenes, enemies may re-trigger/respawn, but the probability decreases with each occurrence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "12. Bug fix",
+     "items": [
+      {
+       "text": "Fixed a bug where, during combat, the character could sometimes get stuck when a certain monster used the “Blood Vessel Leech” skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "13. Combat scene improvements",
+     "items": [
+      {
+       "text": "Optimized the movement bounds and camera placement in some combat scenes to reduce the chance of monsters running outside the camera.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "14. UI text improvements",
+     "items": [
+      {
+       "text": "Optimized some issues where fonts were cut off or overflowed their bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "15. Battle music replaced",
+     "items": [
+      {
+       "text": "The original battle music has not been removed; I just felt its rhythm was a bit too gentle, and it will be used in a boss fight in the full version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kind regards,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Icesitruuna",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 1,
+    "balance": 1,
+    "other": 15,
+    "ps5": 0,
+    "topNew": [
+     "Presented through newspapers, notes, and diaries.",
+     "Adjusted some hints during puzzles, and added a new puzzle item.",
+     "Optimized some issues where fonts were cut off or overflowed their bounds."
+    ]
+   },
+   "headline": "Presented through newspapers, notes, and diaries",
+   "keyChanges": [
+    "Adjusted some hints during puzzles, and added a new puzzle item",
+    "Optimized the movement bounds and camera placement in some combat scenes to reduce the chance of monsters running outside the camera",
+    "Slight numerical balance changes for weapons and skills: reduced the damage of the energy cannon and the short SMG, and increased pistol…"
+   ],
+   "sourceIds": [
+    "steam-3983000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3983000/view/1825093633190002"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-21T13:18:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-3983000",
+      "checkedAt": "2026-12-02T16:24:57.535Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:57.535Z"
+  },
+  {
+   "id": "parasite-mutant-370711@major-2025-10-11",
+   "gameId": "parasite-mutant-370711",
+   "displayName": "A quick update from us",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-11T12:09:43.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone—it's been about ten days since we opened the store page for Parasite Mutant. The response has surpassed all our previous releases—thank you so much.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You’ve shown me I’m not alone; many of you share this taste and vision.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The idea began in 2019, but I lacked the confidence to start. In 2024, after finishing Frontier Hunter, we finally had the means, and I pushed this project forward out of pure passion. At first the vision was hard to share—I’m the only one who lived through that era—but I made a firm call and aligned the team. Your enthusiasm has now won everyone over; we’re all‑in.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We won’t let the hype carry us away. Our principles",
+     "items": [
+      {
+       "text": "Work within our means. This is an indie game—we won’t chase AAA‑level visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keep the scope tight: a compact, refined RPG.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Completion and stability come first; I’ll keep nostalgia in check to avoid delays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "kind,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Taki（IceSitruuna）",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "You’ve shown me I’m not alone; many of you share this taste and vision",
+   "keyChanges": [
+    "Work within our means. This is an indie game—we won’t chase AAA‑level visuals",
+    "Keep the scope tight: a compact, refined RPG",
+    "Completion and stability come first; I’ll keep nostalgia in check to avoid delays"
+   ],
+   "sourceIds": [
+    "steam-3983000"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/3983000/view/1813041031271948"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-11T12:09:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-3983000",
+      "checkedAt": "2026-12-02T16:24:57.532Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:57.533Z"
+  }
+ ],
+ "issues": []
+}

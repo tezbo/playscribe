@@ -1,0 +1,1876 @@
+{
+ "game": {
+  "id": "warside-230528",
+  "igdbId": 230528,
+  "name": "Warside",
+  "cover": {
+   "imageId": "co8u90",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8u90.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar29u9",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar29u9.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "warside-230528@1.6.1",
+   "gameId": "warside-230528",
+   "displayName": "Update 1.6.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-30T18:45:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "There were a few extra features we intended to include in the 1.6 Creators' Update, but they didn't quite make it. This patch adds the final few and fixes issues reported since then.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "We've added a new Mission Browser to the editor. This replaces the previous \"file picker\" style popups with something friendlier. The new UI is fully controller-compatible and offers more options directly from the mission list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The browser will search common locations, but if you had previous maps in a custom folder, you will need to copy them to your game directory if they are no longer found.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New missions created via the Editor will be automatically cloud-saved. This prevents you from losing your missions if you have computer issues, but also means you can seamlessly switch between desktop and Steam Deck for editing, and all your in-progress missions will be synced.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There is a new Resize Map window, with a real-time preview of the changes, and full controller support. This now means every part of the editor is usable via controller or Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Other improvements include",
+     "items": [
+      {
+       "text": "Added an option to lock the cursor to the window when using windowed mode. It is disabled by default and will do nothing in other modes.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Modified AI build priority to make it seem less like it's \"giving up\" when it's actually saving for a more expensive unit. It will now be more likely to build a cheaper unit if it means survival.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated how UI sounds are handled to slightly lower loading times on some systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved readability of team indicators when configuring skirmish missions. They now have more room and overlap less.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved the readability of the Skirmish Browser by adding a different background for the button of the selected mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved controller support when navigating the Skirmish Browser.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "There's also been a lot of \"behind the scenes\" changes around how we load and parse game data to help prepare for our console launches. We've already tested extensively, but if you notice any new issues, please report them so we can fix them quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed pathfinding bug where units could not be loaded onto an LCAC if it was surrounded by allied units.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue rendering CJK fonts that caused them to be pixelated (regression).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the main menu's footer being cropped on 1600x900 displays (regression).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game screen not always updating the position of UI elements after a resolution change (such as the turn timer or the cursor info box).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed our automatic crash logging, which was broken as part of the 1.6 work (regression).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed map-name search for community maps, which did not always return all matches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed bug where players with an idle direction of left would have ships and planes moving backward in the Shipyard and Airport preview (mostly affected custom matches and multiplayer).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Apes Warfare Bundle",
+     "items": [
+      {
+       "text": "Can't get enough of turn-based tactics games? We've teamed up with our friends over at Apes Warfare to bring you a discounted bundle. You get two modern takes on classic turn-based tactics in a single bundle!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fight in fun, turn-based battles on a grid-based battlefield. Unlock powerful units by capturing labs. Play a story mode with challenging missions and cool surprises. Command unique units with special skills. Change your plan depending on varied terrain conditions. Easy to learn, fun to master!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Apes Warfare is another turn-based gem built by a small indie team with passion. We're here together, continuing to hold the torch for tactics games whilst the big studios have moved on to other genres.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 7,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Improved controller support when navigating the Skirmish Browser",
+   "keyChanges": [
+    "The browser will search common locations, but if you had previous maps in a custom folder, you will need to copy them to your game…",
+    "Modified AI build priority to make it seem less like it's \"giving up\" when it's actually saving for a more expensive unit. It will now be…",
+    "Improved readability of team indicators when configuring skirmish missions. They now have more room and overlap less"
+   ],
+   "sourceIds": [
+    "steam-2368300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2368300/view/1831432155569351"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-30T18:45:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-2368300",
+      "checkedAt": "2026-12-02T17:23:29.979Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.979Z"
+  },
+  {
+   "id": "warside-230528@1.6",
+   "gameId": "warside-230528",
+   "displayName": "Update 1.6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-18T19:51:35.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Commanders!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Welcome to v1.6 – The Creators’ Update, a release focused on empowering map authors, improving content discovery, and continuing to refine the core Warside experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Whether you’re building or battling, this update makes it all smoother and more accessible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skirmish Updates",
+     "items": [
+      {
+       "text": "We've overhauled Skirmish mode to make it easier to play maps made by our community members.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Any missions you currently have in progress will now appear at the top of the Skirmish browser, allowing you to quickly resume where you left off. No more digging through the Community Browser to find that map again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Community missions now also track and display your highest achieved rank, just like official missions. You’ll see these rankings directly in the Community Browser, making it easier to track your performance across different maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We’ve also improved how in-progress missions are managed",
+     "items": [
+      {
+       "text": "You can now delete progress on any mission, removing it from your active list without restarting it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missions will only be marked as “in progress” if you actually play them. Jumping in and immediately leaving won’t clutter your list.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've added a new filter to search for missions by name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To help highlight the best content from the community, we’ve introduced a mission rating system. This will allow us to surface the missions players enjoy most and let our map authors know what is and isn't working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can rate missions at any time, and we’ll occasionally prompt for feedback to help us gather more data.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Skirmish browser now also features the Top 5 Trending Maps, based on the highest-rated missions over the past month. This creates a constantly refreshing selection of standout community content for you to explore.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Editor Updates",
+     "items": [
+      {
+       "text": "Our Mission Editor has been due for an upgrade for a long time. The old interface was clunky, difficult to navigate, and left many important options hidden or inaccessible. Some of our most dedicated creators even resorted to editing map files by hand… which is definitely not how it should be!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That changes with v1.6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The editor now features a completely refreshed interface, designed to be more intuitive and fully compatible with controllers and Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Managing missions is now far more streamlined",
+     "items": [
+      {
+       "text": "A new Players window makes it easy to configure players and commanders. No more scrolling through awkward lists that don't quite fit on the screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Teams can be set up directly in the editor, simplifying multiplayer and scenario design.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fog-of-war options are now accessible via Mission Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now choose whether a player should face left or right when idle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When removing players, you’ll now get clear options for handling their existing structures.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new interface allows you to configure available units per player (currently for Story missions, with broader support planned for 2.0).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "We’ve also expanded core functionality",
+     "items": [
+      {
+       "text": "Undo/Redo now applies to all actions, including player setup and settings — not just terrain and object placement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've added extra confirmation prompts for destructive actions to help prevent accidental mistakes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It should be much harder to accidentally lose changes to your missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skirmish missions no longer support placing campaign-specific structures and units (e.g., the Lab, Radar Dome, Scientist). These were confusing to players, especially players who only played Skirmish and not Campaign. We have made the same choice to restrict some commanders that were intended to be campaign-only as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the future, they will be available again for your Story mode missions - just like our campaign missions. Existing published missions have not been changed, and will continue to function as they do now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We didn't quite have time to squeeze in our new UI for managing files, but expect that to arrive in v1.6.1 very shortly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Rendering Changes for CJK Fonts",
+     "items": [
+      {
+       "text": "Around 20% of our players are from China, Japan, or Korea. While we launched with translations in those languages, our font support wasn’t good enough, especially for Chinese,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our retro pixel style works well for Latin-based languages, but it doesn’t scale cleanly to CJK glyphs. At smaller sizes, readability suffered, especially on smaller screens like the Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "To fix this, we’ve moved away from pixel fonts for these languages and now render them at full resolution. The UI layout stays the same, but text is now much clearer across TV screens and handheld devices.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The same system is now also used to render larger, smooth fonts for players using our Accessibility options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional Changes",
+     "items": [
+      {
+       "text": "Players can now select their team color for multiplayer games. After selecting a commander during the pre-game countdown, an additional button is now available to select a custom color.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Automated matchmaking can now place players into open lobbies. More players use lobbies than matchmaking, so this should help reduce wait times (although organising a game via our Discord is still usually the fastest method).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're running an updated renderer with a new shader compilation process. This should decrease startup times on most systems, reducing the time spent looking at the Lavabird splash screen.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The on-screen keyboard for Steam Deck has been integrated and will now automatically display when editing text fields.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Balance Changelog",
+     "items": [
+      {
+       "text": "We're continuing to collect gameplay data and making some additional adjustments to our game stats to move them closer to our intended design.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Repair costs increased to 65% of the original unit cost. Up from 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Medic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Heal increased from 40% to 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Blightguard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Regeneration increased from 20 to 40.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Flame Tank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Move distance increased from 5 to 6.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 6500 to 6000.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Campaign Changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Special Forces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added 1 extra Infantry for Decker due to Medic buff.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Desert Warfare",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed 1 Buggy from Blaze (Brutal only).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Now Boarding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed 1 Buggy from Scourge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Three's a Crowd",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Demetria now only starts with an Artillery on Hard or above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Moved one of Sourge's Tanks to Hard or above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Blight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Scourge's SAM moved to Hard and above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed an Artillery from Scourge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The New World",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "One of Scourge's Blightguard has been removed to delay the capture of the Airport.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "One of Scourge's Flak Cannons has been moved to Hard and above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Spy By Nature",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Decker starts with an additional property on Hard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Decker starts with a forward Infantry on Brutal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Desert Storm",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Expanded the lower choke point between Flint and Medusa to have more room to maneuver.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Removed one sniper from Flint, but added a Buggy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "End Game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Demetria starts with an extra Sniper.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "One each of the southern and northern Tanks has been moved to Hard and above.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "The multiplayer pre-game screen now correctly shows its background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The multiplayer pre-game screen correctly updates a player's selected commander portrait after a selection is forced due to a timeout (where the player doesn't pick a commander in the allotted time).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed long mission names sometimes overflowing in Skirmish and Community mission browsers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where an AI player with a unit affected by Mordred's Neural Overload would sometimes either fail to take their turn or crash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed ammo counter from unit info since we decided against having ammo restrictions a long time ago.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a player could not interact with the Main Menu when switching from mouse to controller input in the middle of a game, and then returning to the Main Menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed cutscene spawn animation in \"A Frosty Reception\" mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Linux and Steam Deck versions no longer include some extra binaries used only on Windows, slightly reducing file size on those platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 35,
+    "other": 31,
+    "ps5": 0
+   },
+   "headline": "Repair costs increased to 65% of the original unit cost. Up from 50%",
+   "keyChanges": [
+    "Heal increased from 40% to 50%",
+    "Regeneration increased from 20 to 40",
+    "Move distance increased from 5 to 6"
+   ],
+   "sourceIds": [
+    "steam-2368300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2368300/view/1827626365751299"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-18T19:51:35.000Z",
+      "verification": "official",
+      "sourceId": "steam-2368300",
+      "checkedAt": "2026-12-02T17:23:29.977Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.978Z"
+  },
+  {
+   "id": "warside-230528@1.5",
+   "gameId": "warside-230528",
+   "displayName": "Update 1.5",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-17T12:25:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Commanders!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Update 1.5 has landed, and with it comes a major balance pass for Warside. This update is all about fine-tuning the battlefield: smoothing out difficulty spikes, refreshing underused strategies, and laying the groundwork for a more balanced Warside experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Balance Update – Better Choices, Better Battles",
+     "items": [
+      {
+       "text": "We’ve taken a close look at how players are approaching units and Battle Powers across all game modes, and have made a number of adjustments aimed at encouraging more diverse play. We're also aiming to make a wider variety of playstyles viable in multiplayer games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "These changes aren’t intended to completely shake up the current meta, but to better steer gameplay towards our original design goals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Highlights include",
+     "items": [
+      {
+       "text": "Infantry-type units were generally underutilised for everything other than capture. All specialised infantry have been buffed to better encourage their use. The standard Infantry unit remains unchanged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Boomtruck now lives up to its name and explodes with 1-tile radius splash damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The trusty Tank has long been a staple of every player's army, but it's a bit too versatile, and we want to see a better mix of units in play. Its base attack has been slightly reduced to make it less competitive relative to our other units.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The relationship between Attack Helis, Flak Canons, and Tanks has been tweaked so the helicopter doesn't always come out on top. Attack Helis are expensive, and we didn't want to directly mirror the relationship as seen in other games, but the data suggests they were too strong.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Icefang's attack now penetrates units in a line behind their target. This was our original intended design for the unit. The attack damage has been slightly reduced to compensate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Frigate now has a secondary attack to target helicopters. The relationship between costly ships and equally costly air units is a difficult one to balance. Attack Helicopters were able to move in close and cause uncontested damage at a relatively low cost. By giving Frigates a counter-attack (or even a first-strike on a helicopter out of position), the balance shifts back towards the naval units.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This is an iterative update, and we’re keeping changes measured so we can see how they play out in live matches. Expect more balance tweaks as we gather feedback and in-game data.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We've also tweaked Battle Powers to make all Commander choices more viable. We have increased the amount of charge required where data suggested a power was too strong (we see you, Scourge!).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The power mechanics have been changed so that the required charge increases each time the power is used. The longer a battle goes on, the more you will need to think about whether this is the best time to activate your power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "See the changelog below for the full list of changes to units and powers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Campaign Balance",
+     "items": [
+      {
+       "text": "All the way back in May, we introduced update 1.2 with our new (and much improved) AI. We also adjusted the campaign because many players did not find it challenging enough. The difficulty level was raised across the board, but the progression wasn't very smooth.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Our data shows we still have some very obvious sticking points where players are getting stuck. This leads to missions that feel like a slog to beat, or worse, players get frustrated because they need to restart multiple times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The orange area of the bars indicates missions where players are getting stuck at a higher rate than intended. The mission \"The Blight\" is the biggest offender here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "With this patch, we've had time to go back and adjust a number of our missions. We don't want to make the game easier (some missions we have made harder!), but we do want to smooth out the difficulty level and avoid the spikes we previously had. It was the sudden changes in difficulty that players left the most feedback on, and it's something we hope to have improved with this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "It's your constant feedback that helps us keep improving the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changelog (Units)",
+     "items": [
+      {
+       "text": "Medic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 4,000 to 3,000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sniper",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 3,500 to 3,000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Blightguard",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 4,000 to 3,500",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Movement increased from 3 to 4",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Armor increased from 10 to 15",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Heavy decreased from 8 to 5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base defence increased from 0 to 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Boomtruck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 7,000 to 5,500",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Armor decreased from 90 to 80",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Attacks now have splash damage in a radius of 1 tile, with 70% damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed issue where defenders would get counter-attack charge for the value of the Boomtruck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Flame Tank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 8,000 to 6,500",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Tank",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Armor decreased from 75 to 70",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage (alt) versus Infantry decreased from 80 to 75",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Flak Cannon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 9,000 to 8,500",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base defence increased from 0 to 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Attack Heli",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Armor decreased from 75 to 70",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Boat decreased from 85 to 80",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Ship decreased from 45 to 40",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Icefang",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cost decreased from 15,000 to 14,000",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Armor decreased from 100 to 90",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Heavy decreased from 55 to 50",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Ship decreased from 50 to 45",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Base damage versus Structure decreased from 45 to 30",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Attacks now penetrate 2 additional tiles behind the target, with 70%, then 50% damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Frigate",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Can now (alt) attack Helicopters with a base damage of 75",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Balance Changelog (Powers)",
+     "items": [
+      {
+       "text": "The charge amount needed to activate a Battle Power now increases by 10% (compounding) with each use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Iconclad (Ava)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charge decreased from 5 to 4.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Venomous Haze (Scourge)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charge increased from 5 to 7.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fearstrike (Medusa)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charge decreased from 5 to 4.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Neural Overload (Mordred)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charge increased from 4 to 4.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Winter's Grasp (Boreas)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charge increased from 6.2 to 6.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shatterstorm (Demetria)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charge decreased from 6 to 5.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Additional Changes",
+     "items": [
+      {
+       "text": "Ranged units now give a visual \"nudge\" on the map view when firing, to make it more obvious which unit is attacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an AI crash that could occur when playing on fog-of-war missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 1,
+    "balance": 56,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "The Boomtruck now lives up to its name and explodes with 1-tile radius splash damage",
+   "keyChanges": [
+    "Infantry-type units were generally underutilised for everything other than capture. All specialised infantry have been buffed to better…",
+    "The Icefang's attack now penetrates units in a line behind their target. This was our original intended design for the unit. The attack…",
+    "It's your constant feedback that helps us keep improving the game"
+   ],
+   "sourceIds": [
+    "steam-2368300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2368300/view/1813674388970210"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-17T12:25:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-2368300",
+      "checkedAt": "2026-12-02T17:23:29.975Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.975Z"
+  },
+  {
+   "id": "warside-230528@1.4.1",
+   "gameId": "warside-230528",
+   "displayName": "Update 1.4.1",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-10-02T21:55:12.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed crash when pressing shoulder buttons for next/prev unit when there was a unit at (0, 0).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the camera sometimes locking on Steam Deck when resuming from sleep.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed dialogue trigger if Flint is defeated during \"Desert Storm\" mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed shaders not always returning to the pool after using Mission Editor. This resulted in a gradual slowdown if continuing to play, which is now resolved.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Audio levels have been rebalanced to further raise SFX levels relative to music. Players can still adjust volume sliders as normal if a different balance is desired.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue in multiplayer where transport units were not correctly syncing their contents if a player lost connection and then reconnected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a number of crashes that could occur on the credits screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Units affected by Neural Overload now correctly account for units within their minimum firing range, and will reposition to attack them if there are no other targets.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted some heuristics to help the AI better choose where to target Battle Powers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed the Disconnected & Reconnecting popup not correctly showing during multiplayer games.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an intermittent soft lock when a victory/defeat condition was triggered during an AI player's turn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 1,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Adjusted some heuristics to help the AI better choose where to target Battle Powers",
+   "keyChanges": [
+    "Fixed dialogue trigger if Flint is defeated during \"Desert Storm\" mission",
+    "Fixed a number of crashes that could occur on the credits screen",
+    "Fixed shaders not always returning to the pool after using Mission Editor. This resulted in a gradual slowdown if continuing to play, which…"
+   ],
+   "sourceIds": [
+    "steam-2368300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2368300/view/1811772772488258"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-02T21:55:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-2368300",
+      "checkedAt": "2026-12-02T17:23:29.973Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.974Z"
+  },
+  {
+   "id": "warside-230528@1.4",
+   "gameId": "warside-230528",
+   "displayName": "Update 1.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-08-13T23:54:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Commanders!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The battlefield expands again with Warside v1.4, bringing with it some major multiplayer updates and quality-of-life enhancements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Multiplayer",
+     "items": [
+      {
+       "text": "Multiplayer games now support up to 4 players. We also added multiplayer teams, enabling you to play 2v2 (or even 3v1) on compatible missions, as well as up to 4-way FFAs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've added a new mission browser in the multiplayer lobby. Players can quickly select any community map (up to 4 players). The map will be automatically downloaded to all players, ready to start the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We've updated the lobby interface to make managing games easier - especially with teams. Players are now able to quickly change their player order and select their team by clicking empty slots. The lobby host no longer has to be the first player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Skirmish",
+     "items": [
+      {
+       "text": "We now support saving Skirmish missions - perfect for some of the giant maps made by our community. You can quit a Skirmish mission at any time, and your progress will be automatically saved. This applies to both built-in and community maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multiple games can be in progress at once, so you can stop and play a different mission, and then return to a previous one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skirmish missions now also show a rank icon once completed. The system works the same as our main campaign, where we show the highest completed difficulty for that mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Steam Deck Verified",
+     "items": [
+      {
+       "text": "It took a bit of back and forth, but we're now officially Steam Deck verified.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We've been fully compatible and playable on the Steam Deck for a while now, but it's nice to have completed the process and received the badge from Valve's Steam Deck team.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Dialogue Skipping",
+     "items": [
+      {
+       "text": "It's only a minor feature, but you've been giving us constant feedback on the need to skip mission dialogue. This has been especially true for players replaying the campaign on higher difficulties or going back to earn achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this patch, mission dialogue can now be skipped by holding the mouse or controller button for just over a second. A small progress animation will show during the \"skip\".",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Skipping dialogue will skip the current conversation. If there is more dialogue on your next turn, then you will need to hold the skip button again. We felt this gave the best balance between skippable text versus missing context.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional Changes",
+     "items": [
+      {
+       "text": "The AI has been updated to be better at the early game in Skirmish missions (especially when starting on a map with no starting units).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A tweaked pathing algorithm is now used by the AI to stop it from making \"conga lines\" of units. This would sometimes happen in the campaign when there were a lot of starting units, and a single fast movement route, like a road.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed issue where Bike units would continue to loop their idle sound after moving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where spamming clicks could open the mini-menu during dialogue sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed layout issue on main menu footer with 1600x900 screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crash when starting a new Skirmish mission whilst community missions were still loading in the background.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed issue where AI players would pause briefly at the start of turns on larger maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Fixed issue where Bike units would continue to loop their idle sound after moving",
+   "keyChanges": [
+    "Fixed issue where AI players would pause briefly at the start of turns on larger maps",
+    "Fixed crash when starting a new Skirmish mission whilst community missions were still loading in the background",
+    "The battlefield expands again with Warside v1.4, bringing with it some major multiplayer updates and quality-of-life enhancements"
+   ],
+   "sourceIds": [
+    "steam-2368300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2368300/view/1808061939322275"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-08-13T23:54:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2368300",
+      "checkedAt": "2026-12-02T17:23:29.971Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.972Z"
+  },
+  {
+   "id": "warside-230528@1.3",
+   "gameId": "warside-230528",
+   "displayName": "Update 1.3",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-06-25T17:34:32.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Commanders!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We're thrilled to roll out Update 1.3, a major update that brings a host of new features driven by your feedback. Whether you're a solo strategist or a multiplayer veteran, there’s something new for everyone in this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Community Maps & Browser",
+     "items": [
+      {
+       "text": "The battlefield just got a whole lot bigger. You can now explore Community Maps directly from Skirmish mode with our new in-game browser! Search, filter, and play with a single click.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even better, create your own in the map editor and upload them directly to the community hub without leaving the game. Start building, sharing, and playing the endless creativity of the Warside community!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our map creators have uploaded 50 new maps to get us started, and more are being added each day! Here's \"Cross Base\", an excellent Skirmish mission by community member Guideman.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Steam Achievements",
+     "items": [
+      {
+       "text": "You asked for them. 22 new Steam Achievements are now available in-game! Ranging from tactical milestones to hidden challenges, these achievements offer new goals and bragging rights. This is just the beginning—we plan to expand the list with future content updates.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The campaign completion achievements are retroactive. If you have previously finished the campaign, then you'll be awarded them automatically the next time you open the campaign map.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Configurable Skirmish Missions",
+     "items": [
+      {
+       "text": "We got a lot of feedback from our Skirmish update that players wanted more control over the mission setup. Initially, this was defined by the mission author, but now the missions are fully configurable by you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now change which commanders are in play, as well as the position you want to play from. We've also added a new color selector and some extra team colors to play with.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Whether you want a quick skirmish or an epic war of attrition, you’re now in charge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Multiplayer Fog-of-War",
+     "items": [
+      {
+       "text": "By popular demand, Fog-of-War is now toggleable in multiplayer matches. Want full intel or a more tense, strategic experience? The choice is yours.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new option is available in the settings list when creating a custom lobby.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Additional Changes",
+     "items": [
+      {
+       "text": "Players can now use the shoulder buttons on the Steam Deck or controller to navigate between the next and previous unused units.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed secondary controller not being recognised when using Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Updated the multiplayer lobby \"Enter Code\" window to have a better experience on Steam Deck.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a soft-lock when exiting Skirmish missions on larger maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added a hard cap of 64x64 to new maps. This is plenty large enough for any mission, and means we can still run AI quickly enough on older hardware.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved focus snapping when navigating with a controller between buttons of different sizes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Increased charge requirement for Winter's Grasp power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased area for Shatterstorm power.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added Medusa to PvP roster. She is now available in matchmaking and custom lobbies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed issue with music not correctly playing in Faction mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 2,
+    "balance": 2,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Added Medusa to PvP roster. She is now available in matchmaking and custom lobbies",
+   "keyChanges": [
+    "Added a hard cap of 64x64 to new maps. This is plenty large enough for any mission, and means we can still run AI quickly enough on older…",
+    "Increased charge requirement for Winter's Grasp power",
+    "Increased area for Shatterstorm power"
+   ],
+   "sourceIds": [
+    "steam-2368300"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2368300/view/1803527891481152"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-06-25T17:34:32.000Z",
+      "verification": "official",
+      "sourceId": "steam-2368300",
+      "checkedAt": "2026-12-02T17:23:29.893Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.894Z"
+  }
+ ],
+ "issues": []
+}

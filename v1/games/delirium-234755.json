@@ -1,0 +1,322 @@
+{
+ "game": {
+  "id": "delirium-234755",
+  "igdbId": 234755,
+  "name": "Delirium",
+  "cover": {
+   "imageId": "co6367",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6367.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar288b",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar288b.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "delirium-234755@0.0.6",
+   "gameId": "delirium-234755",
+   "displayName": "Patch 0.0.6",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-02-05T20:34:29.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix if none are picked up, it shows 0 / 9 collectables in inventory, despite being less.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix prevented repeating collectable pickup animation in viewer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix doraemon collectable hat disappears in viewer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed misspelling and added extra dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix in Nick's puzzle, if we restart it having a pot resulting from the mix in the central table: It does not restart correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix Nick's puzzle in central table, when trying to put a jar inside without previously having collected the result jar of a previous mix. It doesn't allow you to put another inside. But, if after picking it up we try to introduce another can again: error.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix we are followed by a looping electric SFX after completing Nick's puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix volume of electrical SFX in the fuse panel of the Garage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix the HUD does not respawn after the attic cinematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix appears Nick an instant after the final cinematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix loading screen icons appear suddenly when going up to the 2nd floor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix if none are picked up, it shows 0 / 9 collectables in inventory, despite being less",
+   "keyChanges": [
+    "Fix prevented repeating collectable pickup animation in viewer",
+    "Fix doraemon collectable hat disappears in viewer",
+    "Fixed misspelling and added extra dialogue"
+   ],
+   "sourceIds": [
+    "steam-2260030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2260030/view/5035622743892006876"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-05T20:34:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2260030",
+      "checkedAt": "2026-12-02T16:24:12.998Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-05T20:34:29.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2260030",
+      "checkedAt": "2026-12-02T16:24:12.998Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-02-05T20:34:29.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.998Z"
+  },
+  {
+   "id": "delirium-234755@0.0.5",
+   "gameId": "delirium-234755",
+   "displayName": "Patch 0.0.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-02-04T15:57:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix getting the last achievement when getting all the others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix getting the last achievement when getting all the others",
+   "sourceIds": [
+    "steam-2260030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2260030/view/5035622743887662538"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-04T15:57:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-2260030",
+      "checkedAt": "2026-12-02T16:24:12.997Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-04T15:57:26.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2260030",
+      "checkedAt": "2026-12-02T16:24:12.998Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-02-04T15:57:26.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.998Z"
+  },
+  {
+   "id": "delirium-234755@0.0.4",
+   "gameId": "delirium-234755",
+   "displayName": "Patch 0.0.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-02-04T08:49:03.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fix STEAM activation of achievements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix restore achievements to those who have already obtained them in the previous version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix HUD displaying when skipping the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fix joystick controller autoswitch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fix STEAM activation of achievements",
+   "keyChanges": [
+    "Fix restore achievements to those who have already obtained them in the previous version",
+    "Fix HUD displaying when skipping the tutorial",
+    "Fix joystick controller autoswitch"
+   ],
+   "sourceIds": [
+    "steam-2260030"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2260030/view/5035622743886578412"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-04T08:49:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-2260030",
+      "checkedAt": "2026-12-02T16:24:12.996Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-02-04T08:49:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-2260030",
+      "checkedAt": "2026-12-02T16:24:12.996Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-02-04T08:49:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.997Z"
+  }
+ ],
+ "issues": []
+}

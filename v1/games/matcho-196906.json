@@ -1,0 +1,1562 @@
+{
+ "game": {
+  "id": "matcho-196906",
+  "igdbId": 196906,
+  "name": "Matcho",
+  "cover": {
+   "imageId": "cobmq6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobmq6.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5gc1",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5gc1.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "matcho-196906@4",
+   "gameId": "matcho-196906",
+   "displayName": "Patch 4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-27T20:56:06.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "For this demo patch, we'll keep it short. While we're still investigating a few random crashes and some rare enemy weirdness, this update brings one bigger thing from the full game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This time it's all about speed. Based on your feedback, we're unlocking SPRINT in the demo as a small preview of how fast the movement system gets in the full version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sprint isn't the only change. We also adjusted how Double Jump recharges around wallrunning - you can now use a double jump both before and after a wallrun. It opens new routes for speedrunners and gives new players a cleaner platforming window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Patch 4 also includes the usual round of fixes and small optimization tweaks. We're aiming for more stable FPS as we continue to polish performance across different setups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Double Jump now recharges when you touch a wallrun.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sprint is now available in the demo - a taste of the faster movement system from the full game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Until you unlock Dash in the full game, SHIFT/LT behaves as Sprint.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed getting stuck in the grapple when coming from very specific angles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some out-of-bounds collision issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a death animation issue where players could briefly see the \"FPS hands/body\" glitch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "More invisible wall fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Movement Boost Speed now lasts longer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some platform sections got revamped to be easier to reach.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better navigation in the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a bug gets knocked into a killzone while stunned, it may fail to respawn forever. (Rude.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ray Reconstruction is still unstable - please keep it OFF for now.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "In rare cases, a few remaining enemies may fail to spawn correctly, forcing a checkpoint reload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Our results from testing various configurations",
+     "items": [
+      {
+       "text": "We would like to share with you the current performance table from the latest patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Test configurations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Quality",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Resolution",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "AVG FPS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Steam Deck",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Medium + FSR Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Native Display",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~30",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "i5 7400, 16 GB RAM, GTX 1050 Ti",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Low",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1080p",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~30",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "i7 14700K, 64 GB RAM, RTX 5090",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3840x2160",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~70+",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "i7 14700K, 64 GB RAM, RTX 5090",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic + DLSS Quality",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "1440p",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~120+",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ryzen 5 5600, 32 GB RAM, RX 6700 XT",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "High + FSR Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1080p",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~60+",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "i9 9900KS, 32 GB RAM, RTX 3080",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Epic + DLSS Quality",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "3840x2160",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~60",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ryzen 7 7700X, 64 GB RAM, RTX 3060",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "High + DLSS Performance",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "1080p",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~60+",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ultra 7 265K, 32 GB RAM, RTX 3080",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "High + DLSS Quality",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "3840x2160",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~80",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ryzen 5 5600, RX 6600, 16 GB RAM",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Mix High + Medium",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1080p",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "~80",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each setup is different, and your results may vary. We always strive to achieve 60 FPS with the best possible graphics details and effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One quick note if you run into stutters after changing settings: some graphics options (especially Global Illumination when switching to High/Epic) can trigger shader recompiles. If you change these settings and don't restart the game, you may feel extra hitching.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the best performance, always restart the game after tweaking values in settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Keep sending feedback",
+     "items": [
+      {
+       "text": "On behalf of the whole FiolaSoft Studio team,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Filip Kraucher, Producer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Changes",
+    "Changes",
+    "Changes",
+    "Changes"
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 46,
+    "ps5": 0
+   },
+   "headline": "Fixed getting stuck in the grapple when coming from very specific angles",
+   "keyChanges": [
+    "Fixed some out-of-bounds collision issues",
+    "Fixed a death animation issue where players could briefly see the \"FPS hands/body\" glitch",
+    "Double Jump now recharges when you touch a wallrun"
+   ],
+   "sourceIds": [
+    "steam-878210"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/878210/view/1825727806711972"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-27T20:56:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-878210",
+      "checkedAt": "2026-12-02T16:24:44.189Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.190Z"
+  },
+  {
+   "id": "matcho-196906@3",
+   "gameId": "matcho-196906",
+   "displayName": "Patch 3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-23T22:39:48.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Steam Next Fest has started, and we've shipped another patch to celebrate the event's launch. We fixed several smaller issues, but also delivered brand-new features requested by players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The MATCHO Demo now includes an example of the full combat system, giving you more freedom to choose your playstyle. Oh — and that auto-aim of ours? You can tweak it now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Auto-Aim Strength slider added to settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Original MATCHO Experience Playstyle now includes Color Rift mechanics for more advanced combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Adventure Mode Experience Playstyle defaults to the gameplay without Color Rifts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All cutscenes now have unlocked FPS [Experimental].",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Force Pillars shields were overbright (too shiny, not in a good way).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved collisions around the DFZ area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Videos now respect the Overall Volume Slider, including the startup logo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New indicators added to the Pillar Puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New screen setup for the Pillar Puzzle that no longer costs ~10 FPS.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Some cutscenes now correctly capture sunlight, resulting in proper shadows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Danger Field Zone pole in the cutscene was off-center.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After DFZ, Max's landing smoke was too white (looked like smoke rather than dust) and darkened.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Helper platforms now rise out of the water properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New navigational indicator cables in the platform piston challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Building lighting could remain dark depending on how the player moved near the tower's entrance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a bug gets knocked into a killzone while stunned, it may fail to respawn forever. (Rude.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ray Reconstruction is still unstable - please keep it turned off for now.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "In some cases, you can find a few enemies stuck inside a rock, forcing a checkpoint reload. (We are investigating this!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In some cases, a few remaining enemies may fail to spawn correctly, forcing a checkpoint reload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A rare crash may occur during combat. The investigation is still ongoing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sometimes the tower doors may not open after the first tower fight. Reloading the checkpoint can fix it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed the DualSense controller not working for the Steam build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Original MATCHO Experience & Adventure Mode",
+     "items": [
+      {
+       "text": "Many demo reviews mentioned that the combat feels \"too easy.\" That was intentional - we specifically chose Adventure Mode for the demo because we thought it would present this level in a clearer, more accessible way for a quick preview.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We slightly underestimated many of you, though - a lot of players were looking for a more complex combat ruleset. And yes, we do have one. With Patch #3, the demo now includes the Original MATCHO Experience, where you can't just aim and shoot. You first need to charge color by tagging Color Rifts. This changes the dynamics of combat entirely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Auto-Aim Strength Slider",
+     "items": [
+      {
+       "text": "Following our recent update (where we added the Damage Indicator option based on player feedback), we've now added a configurable Auto-Aim Strength slider as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Even when set to 0%, auto-aim will not be fully disabled due to how tagging and matching work across gameplay systems. However, you can now narrow the selection window and reduce auto-aim's influence on targeting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope this tweak makes the experience feel better for more of you.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Unlocked FPS in the cutscenes",
+     "items": [
+      {
+       "text": "This feature is highly experimental.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our cutscenes were originally built around a locked 30 FPS, mainly because of how we produce cinematics as a small team. We understand that for many players, the sudden switch to 30 FPS during a cutscene feels jarring, so we decided to revisit that approach and test an experimental change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "It will require more work, and in some cases, you may still notice occasional visual glitches. But for now, cutscene FPS should be unlocked, resulting in a much smoother experience overall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Same as with Patch #2, this update includes many more fixes. You can read the full patch notes below, or jump into the updated demo and tell us what feels better (and what still needs work). We're actively shipping improvements, and your feedback is helping shape the next patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Keep sending feedback",
+     "items": [
+      {
+       "text": "On behalf of the whole FiolaSoft Studio team,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Filip Kraucher, Producer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Changes",
+    "Changes",
+    "Changes",
+    "Changes"
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 1,
+    "balance": 0,
+    "other": 29,
+    "ps5": 0
+   },
+   "headline": "Improved collisions around the DFZ area",
+   "keyChanges": [
+    "New indicators added to the Pillar Puzzle",
+    "New screen setup for the Pillar Puzzle that no longer costs ~10 FPS",
+    "New navigational indicator cables in the platform piston challenge"
+   ],
+   "sourceIds": [
+    "steam-878210"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/878210/view/1825093633195827"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-23T22:39:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-878210",
+      "checkedAt": "2026-12-02T16:24:44.188Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.188Z"
+  },
+  {
+   "id": "matcho-196906@2",
+   "gameId": "matcho-196906",
+   "displayName": "Patch 2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-19T17:49:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "To everyone who played, clipped through the map, reported issues, and stress-tested the demo: thank you. In this update, we focused on making MATCHO feel smoother, clearer, and faster - without changing what it's all about: Tag → Chain → Match.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added PostFX Light Scenarios for Medium and Low settings: Lighting without Lumen now looks significantly better, and Medium now includes AO shadowing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added Enemy Damage Indicator around the crosshair, so incoming pain now comes with direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added option to turn off extra character chatter during gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added indicator cables in the First Tower puzzle, so it's easier to see which tag-plate affects what.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Big Virtual Shadow Maps optimization - bringing a more stable FPS experience to every setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The new dynamic FOV for movement creates a faster-running feel; you can turn it off in settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some platforming challenges are now significantly easier thanks to edited terrain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Specific platforming challenges that have been unfair & frustrating have been nerfed to better serve their purpose.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The dialogue selector now supports W/S for up/down and E/Spacebar for confirm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On Low/Medium details, the Puzzle Pillar help screen is no longer washed out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The game now starts correctly with Windows High DPI scaling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Performance improvements across multiple scripts/code paths. In stutter-heavy scenes, some players may see up to 3× smoother behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a crash when restarting the game during the tutorial.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed many out-of-bounds spots (behind scenery / under map / \"how did I even get here?\" zones).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added updated reflection probes for better reflections on Low/Medium settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Optimized a large number of particle systems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed one special wall where players can get stuck when trying to jump over it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the normal map, which was almost missing on some specific ancient walls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed borders on some VFXs to make them look better around tight areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some jarring on Wallrun places.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Pillar Puzzle now always has 3 different round solutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted Jetsen's rig posture to reduce the constant shrug look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "For 32:9 displays, UI is now centered within a max 21:9 safe region.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Slightly tuned running and wallrun speeds to feel more punchy.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The slide has been rebalanced to the original target behavior: more aggressive in both combat and outside combat. Slide speed now matches running speed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly adjusted jump arc to improve consistency in harder platforming sections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Glyphs collectibles now have a smaller collision range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Camera shake by Excavators has been smoothed out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Less waiting (and fewer loading black screens) throughout the demo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Ray Reconstruction remains unstable; please keep it off for now.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Rare crash may occur during combat. Investigation is ongoing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In some cases, a few remaining enemies fail to spawn correctly, forcing checkpoint reload.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sometimes, tower doors may not open after the first tower fight. A checkpoint reload can resolve that.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing subtitle settings preview widget (so you can preview subtitle style directly in settings).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworking selected UI icons based on player feedback is needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are investigating why Dual Sense doesn't work for DEMO.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Max's power sometimes gets stuck in a special frame in a cutscene. We will fix it in patch 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are a few mistakes in cutscenes visible at Low/Medium details; we are fixing them for patch 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are experimenting with unlocked FPS in cutscenes. Yes, we hear you. There is a reason why we locked them in 30 FPS. But there could actually be a way to have them unlocked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On a clean first launch, video settings could default to 0% resolution with Epic scalability enabled. We need more testing to confirm this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We preheated the final jump sequence to ensure there is no stutter when Max jumps on the plane. This is still experimental and could still cause stutter, but it should be smaller now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "FPS stability & Stuttering",
+     "items": [
+      {
+       "text": "A big part of Patch #2 is stability. We shipped a major Virtual Shadow Maps optimization and improved several heavy code paths, which should reduce hitching and improve frame-time consistency across all settings. In stutter-heavy scenes, some players may see up to ~3× smoother behavior. That doesn't guarantee you'll get higher FPS, but it's about a consistent, stable FPS experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We also wanted the demo to look better on Medium and Low without leaning on Lumen. The new PostFX Light Scenarios improve overall readability, and Medium now includes AO shadowing - so the game keeps its mood while staying clearer in motion. We will still be working on this.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "Combat clarity got a direct upgrade too: the new Enemy Damage Indicator shows the direction of incoming hits around the crosshair. Less guessing, more reacting. We also improved the health indicator to make it clearer when you are low on health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And because a lot of you play ultrawide, on 32:9 displays, the UI is now centered within a max 21:9 safe region, so critical HUD elements stay where they belong.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Option to turn off Character Additional Commentary",
+     "items": [
+      {
+       "text": "Some players love the extra flavor, navigation tips, and banter between characters; others prefer a cleaner, more focused run - especially when replaying or trying to concentrate during tougher fights and platforming.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That's why we heard your feedback, and you can now turn off the extra chatter in settings and keep the experience quieter when you want. This also works if you are more interested in gameplay than story (no hard feelings; the demo has everything out of context, so we understand).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Faster & \"Punchy\" Movement",
+     "items": [
+      {
+       "text": "On the feel side, we added an optional dynamic movement FOV to make running and traversal feel faster and more aggressive (and yes, you can turn it off if it's not your thing). We also tuned running, wallrun, slide, and jump behavior to keep movement punchy without becoming unpredictable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, we did a small level design pass based directly on feedback - plus a long list of fixes: better keyboard navigation in dialogue, fewer out-of-bounds \"how did I even get here?\" spots, VFX/particles optimizations, improved reflections on Low/Medium, and some character polish (Jetsen should look less like he's permanently shrugging).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There are too many fixes to list, so please jump into the updated demo and tell us what feels better (and what still needs work). We're actively shipping improvements, and your feedback guides the next patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Keep sending feedback",
+     "items": [
+      {
+       "text": "On behalf of the whole FiolaSoft Studio team,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "— Filip Kraucher, Producer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Changes",
+    "Changes",
+    "Changes",
+    "Changes",
+    "Changes"
+   ],
+   "digest": {
+    "new": 5,
+    "fixed": 8,
+    "balance": 1,
+    "other": 35,
+    "ps5": 0
+   },
+   "headline": "Added Enemy Damage Indicator around the crosshair, so incoming pain now comes with direction",
+   "keyChanges": [
+    "Added option to turn off extra character chatter during gameplay",
+    "Added updated reflection probes for better reflections on Low/Medium settings",
+    "Added PostFX Light Scenarios for Medium and Low settings: Lighting without Lumen now looks significantly better, and Medium now includes AO…"
+   ],
+   "sourceIds": [
+    "steam-878210"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/878210/view/1825093633185791"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-19T17:49:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-878210",
+      "checkedAt": "2026-12-02T16:24:44.185Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.186Z"
+  },
+  {
+   "id": "matcho-196906@1",
+   "gameId": "matcho-196906",
+   "displayName": "Patch 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-14T11:20:25.000Z",
+   "notes": [
+    {
+     "title": "First of all: thank you.",
+     "items": [
+      {
+       "text": "Thank you for playing, reporting issues, posting clips, and being brutally honest with your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve seen the comments about optimization and balance. You’re right to call it out. That’s exactly why we launched the demo early: to collect real hardware data before Steam Next Fest starts, then improve quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The demo shares the same codebase as the full game, so every fix here also directly improves the full release too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "A quick note on demo pacing & combat",
+     "items": [
+      {
+       "text": "Some players say combat feels slower in the demo, which is a fair point. This mission is intentionally an early-game slice focused on core readability: Tag → Chain → Execute.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Max unlocks many more tools later in the full game (up to 20 abilities).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The demo map is designed to be close to a tutorial structure.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The full game includes more enemy variety, greater pressure, and more frenetic combat setups.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We chose clarity over overload in a 30–60 min demo session.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Difficulty is also something we’re actively tuning. Since MATCHO is built around one main difficulty curve, your feedback is extremely valuable for balancing the full game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "FOV slider added to Settings. (Your eyeballs asked politely. We listened.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Motion Blur slider added to Settings. (Now you can decide how cinematic your nausea should be.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed language initialization issues. Game now defaults to English while we investigate edge cases involving system language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an exploit allowing the Pillar Puzzle to be skipped through an invisible wall. (Speedrunners: 1, us: 0. For now.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The splash screen now accepts more keyboard/mouse input.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a checkpoint issue that could skip one arena fight and corrupt save progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing localization in the DLSS settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed a duplicated Evil Bug in the final running sequence. (One bug removed. The alien kind, not just the code kind.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Added collision/invisible blockers in under-map escape areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed various glitching meshes and misplacements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Jetsen no longer awkwardly pops behind doors in the tutorial lab.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced tutorial light wait timing (faster progression).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues (we’re on it)",
+     "items": [
+      {
+       "text": "Ray Reconstruction currently causes problems in some setups. Please keep it OFF for now.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Rare crashes can occur during combat in specific situations (under investigation).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On a clean boot, some video settings may initialize incorrectly (0% resolution bug).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Changing graphics settings during active gameplay can temporarily degrade visual quality until the whole game is restarted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On some machines, we see weird stutter and texture popping, as well as extreme FPS drops. We are investigating this, gathering more data, and already preparing optimizations for some over the weekend.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Subtitle preview widget in Settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "32:9 UI centering option (safe center region for 21:9 / 16:9 framing).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix for rare cases where leftover enemies fail to spawn correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "UI icon clarity improvements based on player feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Keyboard dialog navigation improvements (W/S + E flow).",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We know optimization is a big topic. We’re not ignoring it or waiting; we’re actively shipping improvements. For some problems, we need more time, but we are confident that we find a solution to everything, thanks to your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Keep sending feedback",
+     "items": [
+      {
+       "text": "On behalf of the whole FiolaSoft Studio team,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "— Filip Kraucher, Producer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Changes",
+    "Changes"
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 6,
+    "balance": 1,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "Added collision/invisible blockers in under-map escape areas",
+   "keyChanges": [
+    "Reduced tutorial light wait timing (faster progression)",
+    "Fixed a checkpoint issue that could skip one arena fight and corrupt save progress",
+    "Fixed various glitching meshes and misplacements"
+   ],
+   "sourceIds": [
+    "steam-878210"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/878210/view/1824644522841633"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-14T11:20:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-878210",
+      "checkedAt": "2026-12-02T16:24:44.183Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:44.184Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "d956771d766e",
+   "text": "Rare crashes can occur during combat in specific situations (under investigation).",
+   "status": "open",
+   "firstReleaseId": "matcho-196906@1"
+  },
+  {
+   "id": "50b2a9c20e88",
+   "text": "On a clean boot, some video settings may initialize incorrectly (0% resolution bug).",
+   "status": "open",
+   "firstReleaseId": "matcho-196906@1"
+  },
+  {
+   "id": "59792eb34f29",
+   "text": "Changing graphics settings during active gameplay can temporarily degrade visual quality until the whole game is restarted.",
+   "status": "open",
+   "firstReleaseId": "matcho-196906@1"
+  },
+  {
+   "id": "2eb0da409e79",
+   "text": "On some machines, we see weird stutter and texture popping, as well as extreme FPS drops. We are investigating this, gathering more data, and already preparing optimizations for some over the weekend.",
+   "status": "open",
+   "firstReleaseId": "matcho-196906@1"
+  },
+  {
+   "id": "f53bda1b1674",
+   "text": "Subtitle preview widget in Settings.",
+   "status": "addressed",
+   "firstReleaseId": "matcho-196906@1",
+   "addressedBy": "matcho-196906@2",
+   "addressedAt": "2026-02-19T17:49:30.000Z"
+  },
+  {
+   "id": "f09c3cf0b9a7",
+   "text": "Fix for rare cases where leftover enemies fail to spawn correctly.",
+   "status": "addressed",
+   "firstReleaseId": "matcho-196906@1",
+   "addressedBy": "matcho-196906@2",
+   "addressedAt": "2026-02-19T17:49:30.000Z"
+  },
+  {
+   "id": "bdf99f49d669",
+   "text": "UI icon clarity improvements based on player feedback.",
+   "status": "open",
+   "firstReleaseId": "matcho-196906@1"
+  },
+  {
+   "id": "77d6e0e94dbf",
+   "text": "We know optimization is a big topic. We’re not ignoring it or waiting; we’re actively shipping improvements. For some problems, we need more time, but we are confident that we find a solution to everything, thanks to your feedback.",
+   "status": "open",
+   "firstReleaseId": "matcho-196906@1"
+  }
+ ]
+}

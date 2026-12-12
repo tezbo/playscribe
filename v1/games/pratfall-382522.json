@@ -1,0 +1,1446 @@
+{
+ "game": {
+  "id": "pratfall-382522",
+  "igdbId": 382522,
+  "name": "Pratfall",
+  "cover": {
+   "imageId": "cobbmi",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cobbmi.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar555q",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar555q.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "pratfall-382522@1.4",
+   "gameId": "pratfall-382522",
+   "displayName": "Update 1.4",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-03T12:18:16.000Z",
+   "notes": [
+    {
+     "title": "Update 1.4",
+     "items": [
+      {
+       "text": "Halloween is over and the park is back in daylight. While working on the console versions, we spent a lot of time on optimization: Pratfall now runs smoother, loads caves faster and needs less bandwidth in multiplayer. All of it comes to PC first.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Smoother Everywhere",
+     "items": [
+      {
+       "text": "We went through the whole game to cut stutters and frame time:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fewer stutters the first time items, effects and explosions appear",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Faster cave generation and fewer hitches while digging",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Better performance in the park (lighting, shadows and trees)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Less network traffic in multiplayer, which helps hosts in full lobbies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fewer draw calls per player, so full lobbies are lighter on your GPU",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Find Your Settings",
+     "items": [
+      {
+       "text": "New quality presets (Low, Medium, High) with Auto-detect: new players start with a preset that fits their PC. If you like to tweak, there are new options for shadow quality, ambient occlusion, volumetric fog, player light shadows, mesh detail and anisotropic filtering.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Controller Improvements",
+     "items": [
+      {
+       "text": "Pratfall now has controller vibration (adjustable up to 200 %), smoother stick aiming with a light aim help on items and players, plus new options for vertical camera sensitivity and stick deadzone. New players get a new default button layout, your existing setup stays as it is.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "What's New?",
+     "items": [
+      {
+       "text": "Performance optimizations across the park, caves and multiplayer",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Quality presets with Auto-detect and 6 new video options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Controller vibration, vertical sensitivity and deadzone options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Smoother controller aiming with a light aim help",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New default controller layout for new players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Names of talking players in voice chat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ping arrow in the color of the player who placed it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Meters or feet now follow your region instead of your language",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated translations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the camera getting stuck when two players used it at the same time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed joining while the host changes levels getting stuck",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed falling through an empty cave in rare cases",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when quitting the game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Vending machines give you a cosmetic after at most two empty pulls in a row",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Smaller bugfixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Want the Previous Version?",
+     "items": [
+      {
+       "text": "We keep the previous version available as the Steam beta branch default_old. Right-click Pratfall in your Steam library, open Properties > Betas and select default_old. Players on different versions can't play together, so make sure your friends pick the same one.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Modders: some game internals changed, so mods made for the previous version may need an update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As always, thank you for playing, and see you in the caves! <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 11,
+    "fixed": 6,
+    "balance": 0,
+    "other": 10,
+    "ps5": 0,
+    "topNew": [
+     "Performance optimizations across the park, caves and multiplayer",
+     "Quality presets with Auto-detect and 6 new video options",
+     "Controller vibration, vertical sensitivity and deadzone options"
+    ]
+   },
+   "headline": "Performance optimizations across the park, caves and multiplayer",
+   "keyChanges": [
+    "Quality presets with Auto-detect and 6 new video options",
+    "Controller vibration, vertical sensitivity and deadzone options",
+    "Smoother controller aiming with a light aim help"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1851095567572767"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-03T12:18:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-03T15:24:59.527Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T15:24:59.530Z"
+  },
+  {
+   "id": "pratfall-382522@1.3.2",
+   "gameId": "pratfall-382522",
+   "displayName": "Patch 1.3.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-05T12:08:39.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fewer frame hitches and better multiplayer stability",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a black screen when hosting after the previous host left or timed out",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed button prompts not updating when switching controllers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The game now picks your system language on first launch for all languages",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved voice effects (less crackling)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved GIF exports",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Smaller bugfixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Improved voice effects (less crackling)",
+   "keyChanges": [
+    "Fixed a black screen when hosting after the previous host left or timed out",
+    "Fewer frame hitches and better multiplayer stability",
+    "The game now picks your system language on first launch for all languages"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1845383656393298"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-05T12:08:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.799Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.799Z"
+  },
+  {
+   "id": "pratfall-382522@major-2026-09-17",
+   "gameId": "pratfall-382522",
+   "displayName": "New Update: Beans & Gadgets",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-17T11:01:30.000Z",
+   "notes": [
+    {
+     "title": "Silly Beans!",
+     "items": [
+      {
+       "text": "Taste all 12 Silly Bean flavors! Every flavor comes with its own silly effect!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Go Go Gadgets!",
+     "items": [
+      {
+       "text": "Introducing 3 brand new high tech items: The Grapple Hook, Nail Gun and the Pocket Bubble!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Choose Your Weapon!",
+     "items": [
+      {
+       "text": "The third gumball machine just got a refill of all new pickaxes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Extractor Fun!",
+     "items": [
+      {
+       "text": "The Extractor now interacts witch much more objects and items! Try it out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "EOS Voice Chat",
+     "items": [
+      {
+       "text": "We switched our own custom voice chat to EOS Voice Chat. This improves the experience for those that have issues with Steam Voice. You need to host via EOS to use it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's New?",
+     "items": [
+      {
+       "text": "13 new pickaxe cosmetics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "3 new items & new bean package",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "12 different bean effects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More performance improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved voice effects (less crackling)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Better warning when going back to park",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved foam spawning right next to player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved foam gun projectile despawning during fall",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an option \"auto open packages\" for accessibility",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved gamepad navigation in some UI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0,
+    "topNew": [
+     "13 new pickaxe cosmetics",
+     "3 new items & new bean package",
+     "12 different bean effects"
+    ]
+   },
+   "headline": "3 new items & new bean package",
+   "keyChanges": [
+    "Improved voice effects (less crackling)",
+    "Better warning when going back to park",
+    "Improved foam spawning right next to player"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1844115010491665"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-17T11:01:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.798Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.798Z"
+  },
+  {
+   "id": "pratfall-382522@1.2.2",
+   "gameId": "pratfall-382522",
+   "displayName": "Patch 1.2.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-07T14:55:57.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed in issue for russian language crashing when interacting with the hole in the park",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Yes, again. Sorry for that!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed in issue for russian language crashing when interacting with the hole in the park",
+   "keyChanges": [
+    "Yes, again. Sorry for that!"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1840310314345221"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-07T14:55:57.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.797Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.797Z"
+  },
+  {
+   "id": "pratfall-382522@major-2026-07-17",
+   "gameId": "pratfall-382522",
+   "displayName": "New Update: Parks & Recreation",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-17T12:40:48.000Z",
+   "notes": [
+    {
+     "title": "The park just got bigger!",
+     "items": [
+      {
+       "text": "Sneak into the sports court next to the dog park and play a round of ball.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wake up babe, new gumballs just dropped!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The second gumball machine got a refill of shirts, hats and toys.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There is also a way to recycle toys now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Big Performance Improvements",
+     "items": [
+      {
+       "text": "Took us a while but we improved the performance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Especially in the Ice Cave, Multiplayer and Bats!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We will continue to improve it further!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "What's New?",
+     "items": [
+      {
+       "text": "20 new cosmetics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Park update with sports area",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Trashcan in the park to clean it up (and a chance for a coin)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New flag shirt",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bats have a bigger hitbox now",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bomb Bats only ignite on line of sight",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Slightly reduced Bomb Bat amount in the Ice Cave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Changed it so only the host can start the game in the park",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Major performance improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New language: Traditional Chinese",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 13,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0,
+    "topNew": [
+     "Took us a while but we improved the performance.",
+     "Especially in the Ice Cave, Multiplayer and Bats!",
+     "We will continue to improve it further!"
+    ]
+   },
+   "headline": "Took us a while but we improved the performance",
+   "keyChanges": [
+    "Especially in the Ice Cave, Multiplayer and Bats!",
+    "Park update with sports area",
+    "Trashcan in the park to clean it up (and a chance for a coin)"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1838407329259382"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-17T12:40:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.796Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.796Z"
+  },
+  {
+   "id": "pratfall-382522@major-2026-06-19",
+   "gameId": "pratfall-382522",
+   "displayName": "Small Supporter Pack Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-19T14:41:02.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Thanks to the over 6000 of you who supported us by buying the supporter pack! <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since we now have pickaxe cosmetics - we added a #1 Fan Pickaxe to the other 6 cosmetics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Show off to your friends how much you like them/your dog/Pratfall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you are enjoying the game - consider supporting us, Pratfall and our future games <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming",
+     "items": [
+      {
+       "text": "Since the Gumballs & Glory update is done now we are focussing on a smaller update coming in a few weeks. At the same time we are already prototyping new content and will share progress via a Devlog when we have something to show!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Since we now have pickaxe cosmetics - we added a #1 Fan Pickaxe to the other 6 cosmetics",
+   "keyChanges": [
+    "Show off to your friends how much you like them/your dog/Pratfall",
+    "If you are enjoying the game - consider supporting us, Pratfall and our future games <3"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1835871199307361"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-19T14:41:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.794Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.794Z"
+  },
+  {
+   "id": "pratfall-382522@1.2",
+   "gameId": "pratfall-382522",
+   "displayName": "Patch 1.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-04T17:03:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Valve fixed an issue with their peer to peer networking which might have affected quite a lot of players. This could mean that the network connection is much more stable in general",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Main Game",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the gumball machine still rolling cosmetics when you already unlocked all",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Long Range Warp not cancelling on mid game join",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed health drain (Rescue effect) not pausing in pause screen (in multiplayer all players need to pause to actually pause bats, worm and health drain)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Smaller bugfixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "network_beta branch",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We updated the network_beta branch to be able to seelct the networking backend (Steam or Eos) and added room codes (only if you set the lobby mode to \"public\" in options)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can also test a new \"Experimental\" Voice Chat in the options that might work better than Steam Voice Chat for some players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There are translations missing for the new texts which we will add in the coming days",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue with the gumball machine still rolling cosmetics when you already unlocked all",
+   "keyChanges": [
+    "Fixed an issue with the Long Range Warp not cancelling on mid game join",
+    "Fixed health drain (Rescue effect) not pausing in pause screen (in multiplayer all players need to pause to actually pause bats, worm and…",
+    "Valve fixed an issue with their peer to peer networking which might have affected quite a lot of players. This could mean that the network…"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1834602721188215"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-04T17:03:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.790Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:24:59.792Z"
+  },
+  {
+   "id": "pratfall-382522@major-2026-06-03",
+   "gameId": "pratfall-382522",
+   "displayName": "Gumballs & Glory Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-03T17:00:51.000Z",
+   "notes": [
+    {
+     "title": "Gumballs & Glory",
+     "items": [
+      {
+       "text": "Collect gold and treasure along your rescues and spend it on the new gumball machines in the park!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Go on increasingly difficult rescue missions to prove your love for your dog and to unlock cool new rewards!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's New?",
+     "items": [
+      {
+       "text": "7 NEW difficulties",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "65 NEW Cosmetics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "4 NEW packaged items in caves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "8 NEW price items for the gumball machine",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "10 NEW achievements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "More colors, colors for shoes and pants, and you can save outfits now!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We are still working hard on the cosmetic content for 2 more gumball machines:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Hats & Shirts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Pickaxes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "They not ready yet, but we wanted to release this update with the sale already!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Grab it and get digging!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Additional Patchnotes",
+     "items": [
+      {
+       "text": "Added option to change the color of pants and shoes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now deal more damage to bats the closer they are (you can one-shot if you dare)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can now chase away the worm with explosions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance (especially Ice Cave)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New rendering option \"OpenGL\" for low end computers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reworked how you select game modes (now at the construction site in the park)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Smaller bugfixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What's next?",
+     "items": [
+      {
+       "text": "After we are done with this update and everything works smoothly, we will focus on a new biome! We have some ideas but we probably will share some work in progress via devlogs in the coming weeks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are also still working on our own voice chat implementation (to have an alternative to Steam Voice), networking and performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See you at the gumball machines!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 14,
+    "fixed": 0,
+    "balance": 1,
+    "other": 8,
+    "ps5": 0,
+    "topNew": [
+     "7 NEW difficulties",
+     "65 NEW Cosmetics",
+     "4 NEW packaged items in caves"
+    ]
+   },
+   "headline": "4 NEW packaged items in caves",
+   "keyChanges": [
+    "More colors, colors for shoes and pants, and you can save outfits now!",
+    "They not ready yet, but we wanted to release this update with the sale already!",
+    "Grab it and get digging!"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1834602721185384"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-03T17:00:51.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.789Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.789Z"
+  },
+  {
+   "id": "pratfall-382522@1.1",
+   "gameId": "pratfall-382522",
+   "displayName": "Patch 1.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-11T16:13:26.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We are now Steam Deck verified!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "We have been working on quite a few things and are bundling them into this 1.1 patch. It includes quite a few bugfixes as well as the following:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Mid Run Joining for Standard mode",
+     "items": [
+      {
+       "text": "We now added the previously beta feature of joining mid run (aka in the cave) into the main game. You can now invite people from the pause menu or let them join normally during the run. The host will get a popup for the join request and when accepted it will restart the current cave at the last hydrant. We know this is not ideal but the best we can do for now without a bigger rework.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Intel GPU crash fix",
+     "items": [
+      {
+       "text": "It took some time to buy an Intel GPU and fix the driver issues but we now have a workaround for some Intel GPUs crashing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Leaderboard verification",
+     "items": [
+      {
+       "text": "With this update we added the option for us to validate the legitimacy of a weekly challenge run to spot cheaters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Ready for modding",
+     "items": [
+      {
+       "text": "We've disabled the package encryption to make mod development easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Performance improvements",
+     "items": [
+      {
+       "text": "We improved the performance of the world generation, especially for the Ice Cave. We are still trying to track down a bug where the FPS drops to single digits though (if you have more information on that - please let us know).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Pausing",
+     "items": [
+      {
+       "text": "We are now pausing the worm and bats when all players have the pause menu open.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "However it will not pause the time for achievements or the weekly challenge as that would require a bigger change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Push To Talk",
+     "items": [
+      {
+       "text": "Since some players reported issues with the push to talk feature of Steam, we now added a separate push to talk button (ALT) to the game. It's remappable in the options.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We are working on our own Voice Chat implementation to have an alternative to Steam In-Game Voice but it's not quite ready yet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming: Difficulty modes",
+     "items": [
+      {
+       "text": "We are working on adding difficulty modes to improve replayability. After you finish the game once you will have access to the first of multiple progressively harder difficulties. Obviously there will be rewards for every difficulty!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "From the beginning you will be able to select Easy and Peaceful that still grant achievements!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Upcoming: Network Connection Improvements",
+     "items": [
+      {
+       "text": "We are still gathering feedback from the network_beta branch! As this is a bigger rework we want to make sure that this actually improves the network connection.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If you are having network connection issues - please give the network_beta branch a try and let us know if that improved your experience <3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 1,
+    "balance": 2,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "From the beginning you will be able to select Easy and Peaceful that still grant achievements!",
+   "keyChanges": [
+    "It took some time to buy an Intel GPU and fix the driver issues but we now have a workaround for some Intel GPUs crashing",
+    "With this update we added the option for us to validate the legitimacy of a weekly challenge run to spot cheaters",
+    "However it will not pause the time for achievements or the weekly challenge as that would require a bigger change"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1832065502821818"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-11T16:13:26.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.787Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:59.788Z"
+  },
+  {
+   "id": "pratfall-382522@1.0.0",
+   "gameId": "pratfall-382522",
+   "displayName": "Hotfix 1.0.0",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-28T15:51:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "There is sadly no easy fix for the food audio effect issues that some people experienced, so we worked around the issue. That means that the Squeakers and Deep Dish Pizza sound a bit different now. On the plus side: they now work in combination with the Megaphone. We are going to try to improve it but this at least fixes the audio issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed an issue with the Long Range Warp not correctly teleporting dead players ragdolls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Changed default lobby type to Open For Friends",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added some more logging to help fix CPU hangs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Added some more logging to help fix CPU hangs",
+   "keyChanges": [
+    "Fixed an issue with the Long Range Warp not correctly teleporting dead players ragdolls",
+    "Changed default lobby type to Open For Friends"
+   ],
+   "sourceIds": [
+    "steam-4244510"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4244510/view/1830797770245800"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-28T15:51:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-4244510",
+      "checkedAt": "2026-12-02T16:24:59.784Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:24:59.786Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,3228 @@
+{
+ "game": {
+  "id": "orx-118588",
+  "igdbId": 118588,
+  "name": "Orx",
+  "cover": {
+   "imageId": "co2b9o",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2b9o.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arlxs",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arlxs.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "orx-118588@0.14.3.5",
+   "gameId": "orx-118588",
+   "displayName": "Update 0.14.3.5",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-10-27T07:23:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The Halloween pumpkins decided to spook us a little extra this time with a sprite atlas bug that crept in at some point. It's fixed now and should not appear in similar cases (event sprites) in the future.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a bug that made hand cards 'unhoverable' during play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a game freeze during combat",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Locale fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Fixed a bug that made hand cards 'unhoverable' during play",
+   "keyChanges": [
+    "Fixed a game freeze during combat",
+    "The Halloween pumpkins decided to spook us a little extra this time with a sprite atlas bug that crept in at some point. It's fixed now and…"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1847286114047924"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-27T07:23:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.923Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-27T07:23:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.923Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-27T07:23:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.923Z"
+  },
+  {
+   "id": "orx-118588@14.3.4",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 14.3.4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-14T19:57:00.000Z",
+   "notes": [
+    {
+     "title": "ORX Hotfix Patch 14.3.4",
+     "items": [
+      {
+       "text": "Again, most of these bugs were reported by the community. Just to let you know that bug reporting helps a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several combat freezes that caused player units and ORX to stop moving or attacking, and towers to stop firing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that could leave the game stuck on the loading screen when starting a mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented the next wave from starting and blocked run progress, even after restarting the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue that could leave the game stuck on the loading screen when starting a mission",
+   "keyChanges": [
+    "Fixed several combat freezes that caused player units and ORX to stop moving or attacking, and towers to stop firing",
+    "Fixed an issue that prevented the next wave from starting and blocked run progress, even after restarting the game",
+    "Again, most of these bugs were reported by the community. Just to let you know that bug reporting helps a lot"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1843481262702839"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T19:57:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.922Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-14T19:57:00.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.922Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-14T19:57:00.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.922Z"
+  },
+  {
+   "id": "orx-118588@14.3.3",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 14.3.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-26T19:32:49.000Z",
+   "notes": [
+    {
+     "title": "ORX Hotfix Patch 14.3.3",
+     "items": [
+      {
+       "text": "Most of these bugs were reported by the community. Just to let you know that bug reporting help us a lot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Boreal units sometimes freezing after vitality stat modifications (such as leveling up or upgrading from circles)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare Boreal Circle error when its bonus was updated without available relic slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Boar Riders, sometimes losing their assigned village target after spawning and stopping or choosing the wrong target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Boar Riders sometimes running up to buildings and stopping instead of circling them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Giga ORX beams hitting buildings and units outside the visible beam area (that would lead to unintentional cascades of player building destruction).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare mission softlock after the leading ORX unit in a wave was destroyed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed broken Orchard and Pasture range descriptions in Polish, Spanish, Portuguese, and Brazilian Portuguese that would break game restart in these languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a rare Boreal Circle error when its bonus was updated without available relic slots",
+   "keyChanges": [
+    "Fixed Boar Riders sometimes running up to buildings and stopping instead of circling them",
+    "Fixed a rare mission softlock after the leading ORX unit in a wave was destroyed",
+    "Fixed Boreal units sometimes freezing after vitality stat modifications (such as leveling up or upgrading from circles)"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1842212951297993"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-26T19:32:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.921Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-26T19:32:49.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.921Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-26T19:32:49.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.922Z"
+  },
+  {
+   "id": "orx-118588@14.3.2",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 14.3.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-17T16:41:27.000Z",
+   "notes": [
+    {
+     "title": "ORX Hotfix Patch 14.3.2",
+     "items": [
+      {
+       "text": "Fixed controls becoming unresponsive during a run, preventing players from playing, drawing, or redrawing cards and opening the pause menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where ORX Wyrmdigh could remain underground, making the boss impossible to target or damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue when continuing an active run would sometimes cause the game to get stuck on a loading screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed progression becoming blocked, forcing players to start a new run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 4,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed progression becoming blocked, forcing players to start a new run",
+   "keyChanges": [
+    "Fixed an issue where ORX Wyrmdigh could remain underground, making the boss impossible to target or damage",
+    "Fixed an issue when continuing an active run would sometimes cause the game to get stuck on a loading screen",
+    "Fixed controls becoming unresponsive during a run, preventing players from playing, drawing, or redrawing cards and opening the pause menu"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1838407329260086"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-17T16:41:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.920Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-17T16:41:27.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.921Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-17T16:41:27.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.921Z"
+  },
+  {
+   "id": "orx-118588@14.3.1",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 14.3.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-07-04T12:56:43.000Z",
+   "notes": [
+    {
+     "title": "ORX Hotfix Patch 14.3.1",
+     "items": [
+      {
+       "text": "Fixed Lord's Will getting stuck on the cursor, blocking card play, unselect, and further card usage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a game freeze that could happen when clicking an enemy at the same moment it was killed by a tower.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Dune Reaver card-lock issues caused by Imbue Flame.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash caused by casting a Dictate on a newly spawned Dune Reaver unit camp before its spawn animation fully finished.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a null reference error related to Dune Reaver units.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Updated Fountain of Life info and tooltips so its regeneration behavior is described consistently as one combined ability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed Lord's Will getting stuck on the cursor, blocking card play, unselect, and further card usage",
+   "keyChanges": [
+    "Fixed Dune Reaver card-lock issues caused by Imbue Flame",
+    "Fixed a null reference error related to Dune Reaver units",
+    "Fixed a game freeze that could happen when clicking an enemy at the same moment it was killed by a tower"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1836506165572392"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-04T12:56:43.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.919Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-07-04T12:56:43.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.920Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-07-04T12:56:43.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.920Z"
+  },
+  {
+   "id": "orx-118588@major-2026-06-25",
+   "gameId": "orx-118588",
+   "displayName": "Dune Reavers Gamplay Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-25T18:55:03.000Z",
+   "notes": [
+    {
+     "title": "Greetings, sheiks and sultanahs!",
+     "items": [
+      {
+       "text": "The next update for ORX is already here. Bringing enhancements for Dune Reavers, user interface and quality-of-life improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just like with Rune Guardians before, the 2nd faction – Dune Reavers, – have also received multiple deck archetypes and enhancements to their core gameplay. We’ve added multiple new cards and rebalanced some of the old ones, but most of them fall into next three categories:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards that allow you to raise a huge army and control it more efficiently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards that make resurrecting units more accessible and provide buffs for doing so.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards that help the builds through the Veterancy mechanic from the previous major update – making it easier to stack huge buffs on fully armed camps to create an “elite” squad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 3rd archetype isn’t fully implemented yet, but you can somewhat play using it, since it’s the “default” playstyle for the faction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We also continue working on improving the user experience for the game’s interfaces. In this update we’ve implemented a properly visualised comparison mechanic for card upgrades. Now the things you’re getting by upgrading the cards should be much clearer and easier to see.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "What’s Next?",
+     "items": [
+      {
+       "text": "The next update is going to be considerably bigger. Apart from the aforementioned 3rd deck archetype for the Dune Reavers it will also introduce multiple other enhancements and new mechanics for the game in general. This time around we’re not trying to completely redo major parts of the game, but rather spice them up. One of such additions is going to be card Mutators.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Work in Progress demonstration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Currently, there are two scenarios where you can receive a Mutator for a card: after every defeated wave and after winning a mission. The first scenario grants you a temporary Mutator for this mission. The second option allows you to keep a Mutator for an entire campaign.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Our goal here is to make certain cards more appealing to pick and help players with card rotations during missions. Which is why the effects granted by the Mutators don’t grant raw power. They’re mostly utility and help you play cards quicker or get them back faster – in one way or another.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Rebalanced Dune Reavers cards, units, economy, and artifact rewards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Tuned a set of artifact rewards: Silver Thread, Raven Claw, ORX Seal, Bucket of Concrete, Backpack, Star Map, Architect's Vision.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added War Horn as a Dune Reavers starting relic option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved artifact descriptions so artifacts with multiple mission effects now show them all.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UX",
+     "items": [
+      {
+       "text": "Improved logic for card rewards in scenarios where the eligible card pool is small.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rewards are less likely to include a card which the player already has in their deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Smoothed on-hover scaling for reward cards and cards in hand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved card viewing in the post-mission rewards window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Introduced sorting for cards inside Encyclopedia.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added info window button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added element tooltips.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Encyclopedia now clears exclamation marks on card hover.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Missing lore fallback now uses ORX-language placeholder text.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved popup visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Shops",
+     "items": [
+      {
+       "text": "Enchant Shop highlights the gained enchant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added tooltips and clearer slot hints for shop/enchant slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enchant icons were repositioned for better readability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upgrade Shop highlights upgraded card tier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shop buttons now use Continue when at least one card is selected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the option to clean/remove a card from the shop's slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Campaign & Missions",
+     "items": [
+      {
+       "text": "If the next act is locked and all available missions are completed, the run now counts as a victory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added mission difficulty display in act view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added campaign victory window.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Rewards and random events are hidden in the final mission of the final act.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Visuals & Audio",
+     "items": [
+      {
+       "text": "Restored Giga-ORX beam visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added/updated camp movement cursor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Recolored HP bars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added building area of effect display for auras.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced in-combat sound volume for arrows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Fixed lighting issues on runes, rune animations, and boss cast bar.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved final boss preview visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed cards getting stuck in an on-hover state in between screens.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ORX pathfinding when placing Bastion-type tiles on top of an ORX squad.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed curse cards getting stuck on screen during redraw.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed artifact reward error from the first pre-mission event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed card removal option in random events and the Crown Shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Wizdomniac spawning infinite totems.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed mission/card click flow where clicking a card stopped the act window from opening.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed boss mission completion blockers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed visibility for Wisdomniac’s lightning VFX in dark environments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed lightning VFX animation for golden colored subvariant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed night visibility for aggro indicators and HP bars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed ORX spell description issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed campaign statistics button placement and stale statistics across consecutive runs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Currently there are too many artifacts with the “Castle” tag, which can be useless for any other faction than Rune Guardians. We’re looking to remedy this in the next hotfix coming up not long after this update",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When playing as Dune Reavers, sometimes the roads might not join into the Military Zone, failing to extend it. Intermediate solution is to place the Lighthouse on that road, to forcibly spawn a Military Zone and connect it with the existing one. This will be solved in the upcoming hotfix as well.: That is all for this update. Thank you for keeping the fight against the green Horde alive. See you real soon, and then some more!: johnbell & CRITICAL REFLEX",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 15,
+    "fixed": 14,
+    "balance": 3,
+    "other": 25,
+    "ps5": 0
+   },
+   "headline": "Added War Horn as a Dune Reavers starting relic option",
+   "keyChanges": [
+    "Improved artifact descriptions so artifacts with multiple mission effects now show them all",
+    "Improved logic for card rewards in scenarios where the eligible card pool is small",
+    "Improved card viewing in the post-mission rewards window"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1836506165551476"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T18:55:03.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.918Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-25T18:55:03.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.919Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-25T18:55:03.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.919Z"
+  },
+  {
+   "id": "orx-118588@0.14.2.6",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 0.14.2.6",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-30T19:26:28.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where ORX Zeppelins could be pushed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a freeze that could occur when merging castles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a UI issue where status effects could overflow or fail to display properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue where ORX Zeppelins could be pushed",
+   "keyChanges": [
+    "Fixed a freeze that could occur when merging castles",
+    "Fixed a UI issue where status effects could overflow or fail to display properly"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1828441623110555"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-30T19:26:28.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.917Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-30T19:26:28.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.917Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-30T19:26:28.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.917Z"
+  },
+  {
+   "id": "orx-118588@0.14.2.5",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 0.14.2.5",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-25T18:09:54.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed another issue where bosses could remain invulnerable in some situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Universal Tower card not working correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed another issue where bosses could remain invulnerable in some situations",
+   "keyChanges": [
+    "Fixed an issue with the Universal Tower card not working correctly"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1827626365768820"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-25T18:09:54.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.916Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-25T18:09:54.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.916Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-25T18:09:54.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.916Z"
+  },
+  {
+   "id": "orx-118588@0.14.2.4",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 0.14.2.4",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-25T09:58:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed a tutorial bug that could freeze the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a tutorial bug that could freeze the game",
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1827626365767661"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-25T09:58:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.915Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-25T09:58:19.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.916Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-25T09:58:19.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.916Z"
+  },
+  {
+   "id": "orx-118588@patch-2026-03-19",
+   "gameId": "orx-118588",
+   "displayName": "Player Feedback Patch: Part II",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-19T16:45:21.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Greetings, Kings and Queens! This patch is the second step in our recent series of player-feedback updates. The first one focused mostly on bug fixing and optimization. This one is aimed much more directly at player experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A large part of that work came from thinking about earlier feedback on player agency. At one point, one of our updates took more agency away from players than we were comfortable with, and we wanted to understand exactly why. The conclusion we came to was fairly simple: agency starts to erode when players do not know what kinds of cards they are even likely to see, and when they have almost no way to influence that outcome.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Roguelikes need randomness. That unpredictability is part of the genre. But in ORX, it felt like that randomness needed a bit more structure. This patch pushes in that direction in two ways. First, it makes the elemental system more intuitive and readable in combat. Second, it gives players more control over how a run begins and develops through starting deck shaping, starting artifacts, and Advisors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advisors are our first answer to that agency problem. By adding an extra reward card from a specific category, they make future rewards easier to read and give players more control over the kind of build they are moving toward. We will keep watching how this feels in practice and continue tuning the system, but our current feeling is that letting players shape their starting conditions through their starting deck, starting artifact, and Advisor is a step in the right direction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Combat",
+     "items": [
+      {
+       "text": "Elemental system rework.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Element applications no longer modify your entire damage output. Instead, they now add a separate bonus damage component.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If an enemy has resistance to an element, only the bonus elemental portion is resisted, rather than the whole hit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Element counters have been reworked: each element cast now contributes to its respective counter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Counter bonuses now follow a new progression curve, making higher counter values feel significantly stronger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The standard elemental ORX pool now uses four core elements: Fire, Water, Wind, and Earth, plus Neutral.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Elemental ORX now ignore damage from their own element.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rare elements now appear much less frequently.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a damage-rounding issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Audio",
+     "items": [
+      {
+       "text": "Added 3D sound to a range of combat audio.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added new sound layers for large ORX crowds and mass combat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Battles now feature more distinct footsteps, running, crowd voices, and impacts against buildings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved sound parameter handling for camera zoom and 3D camera position.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed cases where ORX crowd and battle audio could continue playing after abandoning, restarting, or ending a mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing audio for ORX Bomber explosions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay",
+     "items": [
+      {
+       "text": "Re-introduced Advisors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advisors add an extra, fourth reward card from their category.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each faction gets 4 unique Advisors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advisors are now selected as part of the run setup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reward cards added by Advisors now have their own visual badge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added advisor icons to the status UI.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Ongoing campaigns now correctly migrate to the new default advisor setup.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advisors no longer trigger at the start of a mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Faction selection and campaign start changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added starting artifact selection at the beginning of a run.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Your chosen starting artifact now affects your starting deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advisor and starting artifact selection now happens directly in the faction screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new faction-specific starting artifacts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "UI / Readability",
+     "items": [
+      {
+       "text": "Added elemental icons to ORX status bars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added elemental watermarks to info panels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Improved supported font handling for Korean localization.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug Fixes",
+     "items": [
+      {
+       "text": "Fixed a case where Runemage could be fully removed and break its alternation behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Worm getting stuck on the flag.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed broken boss outlines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect Zeppelin outlines on the campaign map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Giga ORX preview issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug when finishing a shop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where campaigns failed to load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed boss rewards sometimes being granted only in the following act.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the bug report form being blocked by a locked log file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases where stealth could break before the intended animation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed artifact “new” markers not clearing after viewing newly added art.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Universal Tavern / encyclopedia log spam.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Refactoring and optimization",
+     "items": [
+      {
+       "text": "Cleaned old assets out of the build.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed legacy elemental-power functionality that was still referenced by the encyclopedia.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a build pipeline issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved stability for stationary bosses by allowing their physics position to be locked when needed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 10,
+    "fixed": 16,
+    "balance": 0,
+    "other": 25,
+    "ps5": 0
+   },
+   "headline": "Added 3D sound to a range of combat audio",
+   "keyChanges": [
+    "Added new sound layers for large ORX crowds and mass combat",
+    "Improved sound parameter handling for camera zoom and 3D camera position",
+    "Added starting artifact selection at the beginning of a run"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1827626365754164"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-19T16:45:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.914Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-19T16:45:21.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.915Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-19T16:45:21.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.915Z"
+  },
+  {
+   "id": "orx-118588@0.14.1.3",
+   "gameId": "orx-118588",
+   "displayName": "Hotfix 0.14.1.3",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-18T09:03:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where Brutalh's HP could freeze after resurfacing. This was caused by one of our recent perk-removal refactors: the boss's underground invulnerability perk was not being removed correctly, which led to this bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1827626365749628"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-18T09:03:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.913Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-18T09:03:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.913Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-03-18T09:03:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.913Z"
+  },
+  {
+   "id": "orx-118588@patch-2026-02-11",
+   "gameId": "orx-118588",
+   "displayName": "Player Feedback Patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-02-11T16:23:15.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This update is primarily about stability and performance. We targeted the problems that most directly damage the feel of a run: frame-time spikes in large fights, slowdowns that build up over long sessions, and hitches (or freezes) during mission load/unload. The approach here was pretty basic: ship the quickest wins that are safe to integrate without destabilizing gameplay - cutting recurring costs in rendering, batching/atlasing, fog/visibility evaluation, animation overhead, and scene cleanup (costs that scale with everything on screen, from units to trees and biome textures). Alongside that work, we fixed a set of gameplay/UI/VFX issues that could stall enemies, break interactions, or confuse feedback, and we improved bug-report tooling so future fixes can be faster and more accurate. Shout out to everyone who took their time to message us their feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Performance / Optimization",
+     "items": [
+      {
+       "text": "Mission render optimization (general performance pass on mission rendering).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Scene unloading optimization (cleaner unload / less leftover state).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced rendering costs for dynamic fog recalculation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Field Observer optimized (visibility / detection system that continuously evaluates units and objects in the field).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Faster mission loading by optimizing collider recalculation for building highlights.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Biome atlases regrouped.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ORX sprites regrouped into atlases (more intelligently).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High-res (512) biome images packed into large atlases (with correct form of compression that does not kill the quality of textures).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced sprite overhead: stopped creating clones of sprites already loaded from an atlas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Runes moved to the custom animator.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Gameplay / Logic Fixes",
+     "items": [
+      {
+       "text": "Final boss phase: fixed a case where the “day” wouldn’t start when the final boss entered its aggressive stage and stepped onto the field (boss could stand idle until killed).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Wizdomiac totems: fixed spawning/placement so totems don’t appear outside warriors’ attack reach.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Walls: fixed a case where a wall could get stuck into a farm after capturing a neighboring village.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tile progression: fixed cases where a village could be cleared but the tile stayed blocked/closed despite no longer being obstructed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "ORX targeting: fixed ORX units stalling near a destroyed town center (main building) while other village town centers were still alive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "ORX movement: fixed an issue where ORX could run “backwards” (orientation/animation).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Snipers: fixed “strange” behavior (AI/targeting/movement pass).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boreal crossbowmen: fixed an issue where they didn’t damage lairs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Boreal contracts: fixed an exploit where contracts could be played on permanently dead ORX/warchiefs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Worm interactions: Fixed a bug when casting a weapon on a camp whose warriors were killed by the worm would crash the mission. Fixed a restore-blocking issue tied to the worm (restore being blocked on the wrong target).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect behavior when Revenge and Resurrect were combined.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Towers: removed “cold start” behavior (towers no longer start in a delayed/disabled state).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "UI / UX / Tooling",
+     "items": [
+      {
+       "text": "Added a Bug Report button that packages logs + saves and sends them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "HP bar: added a clear “vulnerable” indication when the target is vulnerable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Buildings: added an indicator for buildings with an active ability while it’s running, including a multiplier/stack count for multiple timers; fixed ability UI showing grey/inactive while the ability still works.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed UI rounding/formatting for very small multiplier numbers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where description text color didn’t update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Artifacts: added dynamic attribute tooltips; adjusted tooltip bottom padding for better readability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Vault upgrade UI: fixed scrollbar behavior when selecting cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed hover detection when dragging/hovering a card on the left side of a road/path.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player Options: added windowed mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Medieval warriors UI: added a title text-sprite showing the warrior count.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Legendary reward icons updated/added (scope unclear).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Advisors: additional “hide/cover” behavior implemented (scope unclear).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Visual / VFX Fixes",
+     "items": [
+      {
+       "text": "Fixed broken “void edge” visuals/tiling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Decoration layering pass: removed “standing” decorations and moved decorations to the road level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Poison VFX: updated trail + bullet visuals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Targeting VFX: beam + target circle now stay on the target until the hit connects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 19,
+    "balance": 2,
+    "other": 16,
+    "ps5": 0
+   },
+   "headline": "Reduced rendering costs for dynamic fog recalculation",
+   "keyChanges": [
+    "Reduced sprite overhead: stopped creating clones of sprites already loaded from an atlas",
+    "Wizdomiac totems: fixed spawning/placement so totems don’t appear outside warriors’ attack reach",
+    "Walls: fixed a case where a wall could get stuck into a farm after capturing a neighboring village"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1824459501604233"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-11T16:23:15.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.912Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-02-11T16:23:15.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.912Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-02-11T16:23:15.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.912Z"
+  },
+  {
+   "id": "orx-118588@0.14.0.28",
+   "gameId": "orx-118588",
+   "displayName": "Update 0.14.0.28",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-12-26T17:13:58.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "RUNE GUARDIANS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Veterancy now grants unit-type-specific bonuses instead of a single generic curve:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Militia: stronger STR-focused bonuses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spearmen: stronger VIT-focused bonuses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orbcaster: stronger DEX-focused bonuses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paladins: more balanced, averaged bonuses across stats",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Paladin base stats reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "CAMPAIGN & DIFFICULTY",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Further reduced Zeppelin and Titan spawns from spawn points in early Acts (1-2).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Militia: stronger STR-focused bonuses",
+   "keyChanges": [
+    "Spearmen: stronger VIT-focused bonuses",
+    "Orbcaster: stronger DEX-focused bonuses",
+    "Paladins: more balanced, averaged bonuses across stats"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1819386365109493"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-26T17:13:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.911Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-26T17:13:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.911Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-26T17:13:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.911Z"
+  },
+  {
+   "id": "orx-118588@0.14.0.26",
+   "gameId": "orx-118588",
+   "displayName": "Update 0.14.0.26",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-12-25T17:58:56.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "CAMPAIGN & DIFFICULTY",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Mission scaling adjusted from Act 3 onward. Later-campaign waves will be slightly harder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced the aggressiveness of ORX Zeppelin spawns from forests and destroyed buildings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Wind/Water/Fire/Earth ORX Villages reintroduced in Act 4 in low quantity. Elemental ORX have been rebalanced, each gaining their own passive abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wizdomiac boss: when forced to retreat between waves, it now destroys its own totems (should remove several stupid softlocks that happened occasionally due to random map generation).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "DUNE REAVERS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full card cost rebalance; cooldowns added to a number of cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated many card descriptions that did not match real behavior.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards are now correctly distributed across 3 rarities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a visual issue where Dictates were not carrying over when moving a unit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Archers damage behavior changed to reduce lag (less attack speed, more damage + Multistrike).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Warriors should no longer spawn outside of map bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Expanded/fixed behavior for multiple cards and effects, including: Dictates, Geology, Well, Road Lamp, Orator, Weapon Craftsman, Mystic Crypt, Fight Club.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers warning: this is by no means the final iteration of Dune Reavers, but this update makes them playable in terms of balance on the current patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "BOREAL NOMADS WARNING",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a prominent in-game warning that Boreal Nomads are currently not balanced and may be broken. The faction remains available to play, but expect issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 1,
+    "balance": 1,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Added a prominent in-game warning that Boreal Nomads are currently not balanced and may be broken…",
+   "keyChanges": [
+    "Reduced the aggressiveness of ORX Zeppelin spawns from forests and destroyed buildings",
+    "Fixed a visual issue where Dictates were not carrying over when moving a unit",
+    "Mission scaling adjusted from Act 3 onward. Later-campaign waves will be slightly harder"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1819386365108200"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-25T17:58:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.910Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-25T17:58:56.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.910Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-25T17:58:56.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.910Z"
+  },
+  {
+   "id": "orx-118588@0.14.0.24",
+   "gameId": "orx-118588",
+   "displayName": "Update 0.14.0.24",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-12-24T19:17:16.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "BALANCE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Starting Initiative reduced from 3 to 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Artifacts that grant Initiative at the start of combat now grant 1 less Initiative.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "QUALITY OF LIFE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Each redraw now reduces the remaining cooldown by 10 seconds for all cards currently in the cooldown deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "FIXES",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an error that could occur when opening building info.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ability Active Time now displays and applies correctly (we will be updating it to give more clarity to buff bastions in the future, but for now we are fixing a bug related to it).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Fixed an error that could occur when opening building info",
+   "keyChanges": [
+    "Starting Initiative reduced from 3 to 2",
+    "Artifacts that grant Initiative at the start of combat now grant 1 less Initiative",
+    "Each redraw now reduces the remaining cooldown by 10 seconds for all cards currently in the cooldown deck"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1819386365107093"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-24T19:17:16.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.909Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-24T19:17:16.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.909Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-24T19:17:16.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.909Z"
+  },
+  {
+   "id": "orx-118588@0.14.0.23",
+   "gameId": "orx-118588",
+   "displayName": "Update 0.14.0.23",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-12-24T15:12:10.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "ENEMY COMPOSITION & DIFFICULTY",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Metaclans now ramp more smoothly across missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Biome matchup tuning: Dune Reavers and Boreal Nomads now face more appropriate metaclans in their home biomes (e.g., Tacticsclan in winter, Eliteclan in desert).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ORX Titan spawns from forests and destroyed buildings tuned down again; Titans are slightly weaker; Titans Defense scaling removed, replaced with Armor (will become weaker to Multistrike).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "FACTIONS & BALANCE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers: unit scaling updated — Strength-based scaling increased across the roster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers Spearmen: added Thorns and Knockback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers Shieldbearers: replaced Thorns with Reflect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers Archers: removed Wind element.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers Grenadiers: attack less frequently, but their hit strength is significantly increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dune Reavers: Bazaar added to the starting deck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rune Guardians: Veterancy progression now spans 10 ranks instead of 5 (smoother scaling).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rune Guardians: Buffing Bastions reduced buff strength.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Starting gold capacity increased to 200 (was 100).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WORLD & VARIETY",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added one new sub-biome variant per biome: Ruins, Volcano, Enclave, Abyss.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Weather is now biome-locked to prevent cross-biome inconsistencies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "FIXES",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Map generation: second pass fix for the map layout issue that could lead to a game freeze when loading into a mission. If this still happens - message me in our discord in the english-chat or help sections.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed Hell difficulty not starting missions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Korean localization: fixed square glyphs in most strings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several softlocks based on recent bug reports. If you were affected by this before, check if it happens again. If it does - report it please and share the logs (don't forget to close the game prior to that).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "Added one new sub-biome variant per biome: Ruins, Volcano, Enclave, Abyss",
+   "keyChanges": [
+    "Fixed Hell difficulty not starting missions",
+    "Fixed several softlocks based on recent bug reports. If you were affected by this before, check if it happens again. If it does - report it…",
+    "Metaclans now ramp more smoothly across missions"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1819386365106771"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-24T15:12:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.908Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-24T15:12:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.908Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-24T15:12:10.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.908Z"
+  },
+  {
+   "id": "orx-118588@0.14.0.22",
+   "gameId": "orx-118588",
+   "displayName": "Update 0.14.0.22",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-12-19T22:14:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Smoothed early-game spawn scaling for Titan ORX, ORX Behemoths, and tank units from forests and destroyed buildings, reducing extreme spikes at mission start and in early Acts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed several localization strings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Structure Integrity regression; the stat no longer appears or interferes with gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Fixed a Structure Integrity regression; the stat no longer appears or interferes with gameplay",
+   "keyChanges": [
+    "Smoothed early-game spawn scaling for Titan ORX, ORX Behemoths, and tank units from forests and destroyed buildings, reducing extreme…",
+    "Fixed several localization strings"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1819386365097007"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T22:14:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.907Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T22:14:42.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.907Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-19T22:14:42.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.907Z"
+  },
+  {
+   "id": "orx-118588@major-2025-12-19",
+   "gameId": "orx-118588",
+   "displayName": "Patch Notes: 'From the Ashes' Major Update",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-19T17:40:10.000Z",
+   "notes": [
+    {
+     "title": "The silence is OVER!",
+     "items": [
+      {
+       "text": "And this time we’re not here just to talk about the upcoming changes. From the Ashes update is already here as well! But we do advise you to read this devlog first, as there is a lot of explaining to do.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First thing we’d like to shed some light on something not entirely game-related. But it is pretty noticeable – our lack of communications this year. And the reason for it is rather boring: a lot of what you’ll see below went through rapid iteration, and writing frequent previews would’ve meant publishing explanations that became obsolete almost immediately. We held off until the full picture was stable enough to present as a coherent update. Of course, we’ll do our best to prevent this from happening in the future!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "TABLE OF CONTENTS (yeah, it's that big)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HAND OF FATE -- Card changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "CREATURES OF THE NIGHT -- ORX changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ANIMA MUNDI -- World changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "EMERALD SWORD -- Rune Guardians changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WHAT ALL OF THIS BRINGS -- Summary and wrap up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now with that out of the way, let’s talk about From the Ashes update. Our goal with it was simple: “Go back to what made those first demos magical. And build off of that”. We went through everything. What makes it fun to build in ORX. What’s that special sort of anxiety you feel when the night falls. The high points, and, of course, the low points as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You can find the absolutely massive list of changes in the separate patch notes post. But we highly recommend to stay and read our explanations for the most important of those. As always, don’t forget you can click on the headers for some fitting power metal songs to get you into the right mood. Let’s go!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "HAND OF FATE",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cards in ORX sometimes felt like they’re more of a visual choice, than a gameplay one. Heavy restrictions for deck building, random acquisition of new cards, “play-and-forget” nature of most card effects. Your deck would become bloated and it felt like some abilities could be… well, “always present” abilities.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Here’s our solution to this: more deck building, card stashing and changes to infinite cards.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "First one is pretty self-explanatory. You can now sell cards for Crowns at any shop on the map. Without any restrictions on how many cards you can sell. The vaults grant card upgrades instead of new cards. And Rune Guardians now have distinct deck archetypes – with other factions soon getting their own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "NOTE: We plan to add a proper animation for selling cards a bit later. And make it more convenient.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But what is card stashing? It’s in the name. You are now able to stash up to X cards onto the battlefield itself, away from your tiles. Once placed, they leave your deck cycle – disappearing from your hand until you either buy them back or finish the mission. Simple as that! Don’t need all those runes during the day? Stash them away. Built enough castles and need to reach somewhere with roads? Stash them away. Waiting for a better opportunity to play a card, but it causes congestion? STASH. IT. AWAY.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "“Wait, but if I can use only the cards I need – I’ll just spam those!”. We thought the same. Which is why we’re adding cooldowns to infinite cards. The stronger the card, the longer the cooldown. This both limits the power provided by the card stashing, and adds more strategy to card choices. If you’re focusing on castles, for example, at some point you’ll need at least one more Single Wall card. Otherwise it’s going to be extremely tough to finish all those cool castles you might be able to start. And, of course, not all cards are infinite. More powerful ones still have limited charges, but no cooldown.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As an extra change tied to all this, it’s no longer possible to abuse the pause in order to place five hundred cards once you have enough gold. Now you really need to keep an eye on that night countdown and use everything you got!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "When used together, these changes really flesh out the card aspect of ORX. And we hope that you’ll agree on how “tactile” the card stashing feels. Almost like setting away a card in a tabletop game that you plan on using later.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "CREATURES OF THE DARK REALM",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ORX! ORX!! ORX!!!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There will be no nice segway this time. When they come for you it will be sudden and you will feel like a shabby boat in a middle of a storm. Which is exactly the feeling we nailed down in our retrospective of what made ORX (and other tower-defence games) so appealing. It’s the constant process of putting out fires. The “oh, I wasn’t prepared for THAT” moments. Or, if you were lucky and strategic enough – nervously watching how everything plays out, and hoping that you live to see the dawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Previously, we’ve tried out a rock-paper-scissors system for buildings, units and ORX. The idea was that it cleanly puts all of them into counteracting categories. However, this system was based off of raw stats, and proved to be either confusing or barely noticeable. This time, we are going for a more tangible, direct approach. The Fierce-Resilient-Cunning triad is being phased out. And in its place the Metaclans are taking hold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Metaclans offer a more tangible difference between different ORX, and extra clarity to your decision making. Each clan also unlocks with each new Act, which makes the difficulty curve slightly smoother. But be ready to stand your ground against combined forces of ORX in act 4. And yes, that’s new ORX featured in the gifs above. We also have a new boss in Act 2!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All of new ORX have unique behaviour. Some use hit-n-run tactics, while others do completely new things like launching ORX into your buildings like a circus canon. We’ll specifically highlight ORX Bombardiers – while being pretty simple, they are a precursor to a tag-driven system splitting units into the following categories: melee, ranged and flying. This system will dictate what targets can be reached, and, more importantly, which of them will be prioritized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All in all, we aim to make all of the ORX an interesting and tangible threat, while also making their strengths and weaknesses visible almost at a glance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "ANIMA MUNDI",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve talked about the cards and the ORX. But what about the World? The Global Map, the levels and how you affect them – all went through substantial changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We felt like interactions with the Global Map weren’t as interesting as we’d hoped. For starters, there was barely anything stopping you from clearing the entire Act. This would quickly snowball by the mid-game and meant that we couldn’t give you too many rewards for each individual mission. The campaign run time would also vary wildly – from way too fast for some, to way too long for others.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In this update we’ve decided to limit your amount of moves for each Act. You start the run with 4 map moves, which would carry over to the next one, if you have any left by the time you slay the boss. And yes, to prevent you from running out of moves, we’ve made each Act boss available from the moment you enter the new region. If you’re either mad or really love tough challenges you could, theoretically, challenge them straight away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "You’ll also be able to pick from 3 different starting locations whenever you begin a new Act. Your first pick is the most generous, offering an enhanced starting bundle – a mix of card, free upgrades, or an artifact, – while the other two will lessen their reward pool, but still be accessible in case you’d decide to grab them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also dialed up a notch on level generation algorithm, increasing the map variety and the number of their layouts. We always felt, that one of the less visible, but more important factors was the difficulty of the map itself. And now, some of them will definitely affect how you play. To the point, where we’ve also added this parameter to the pre-mission info window, so you could better decide how easy or difficult it’s going to be.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Arguably the most fun change in regards to the level is the new interaction with the forest tiles. Now, whenever a forest tile gets removed due to you playing new cards, a band of ORX can spawn from it. Their spawn chance, count, and strength scale with distance from your Main Building – and are further shaped by mission difficulty and how deep you are into the Acts.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Most obviously, it creates much needed tension during the day. It won’t be unbearable, but it removes certain periods of the mission being completely safe from the ORX. Secondly, it allows you to get a feel for how strong the ORX are going to be when the night comes. Plus, it points out weaknesses in your defences. Which gives you a better idea on what you should prioritize building and how you should be placing it. Finally, it puts real pressure on road expansion. Reaching every point of interest is now a trade-off: rush a Vault for an early upgrade, or secure a Village to make the nights easier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "EMERALD SWORD",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Being the first and oldest faction in ORX, Rune Guardians used to look like it, but played like a grab-bag: a little bit of walls, a little bit of runes, a little bit of units, and no clear direction to commit to. In part it was done as an intended player experience for the beginners. It’s the “poster boy” faction that was supposed to teach you about the basics of everything. But from your feedback and our discussions, we saw that it wasn’t ideal and the faction identity suffered as a result. Now Rune Guardians have three distinct archetypes, which you can build your deck around: each with its own “win button”, its own pacing, and its own weaknesses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The first one is the OG “one fortress” fantasy: finally supported by the rules instead of getting punished by them. The old structural penalties for large castles are gone, so building tall and wide is once again a valid plan rather than a self-inflicted handicap. Instead, we’re introducing a new castle timing layer – wake-up delay. It turns size into a clear choice: bigger castles are slower to come online, but they pay back tenfold once they’re awake. This gives a nice tempo to your defences, without the once-sided penalties. Now if the run is about a single defense axis, Big Castle is the cleanest answer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Next up is the “DoT Network”. This archetype is about attrition and coverage, not raw tower DPS. Many small entities, lots of damage sources, many stacks. To support it, we’ve completely remade how the status system works: effects like Poison, Puddle, Malediction and other indirect damage tools now scale through stack boosts and multipliers, not hidden stat math. As a result, the “spread the rot” plan becomes clear and controllable. The map stops being a set of isolated kill-zones and starts behaving like a connected damage field. This archetype performs best against tanky ORX and bosses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The last archetype is the “Infantry might”. The Rune Guardians also needed a unit plan that doesn’t feel like a side dish. Infantry is now a real archetype with a streamlined roster and a clear progression. We’ve slightly reduced the number of unit cards and made them fit explicit categories:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Militia – general purpose infantry;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Spearmen – defensive control;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Orbcasters – ranged units;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Templar – elite anchor unit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All of this is crowned by the new Veterancy mechanic for all RG warriors. Veterancy is earned by surviving nights, and there are effects that accelerate how fast it accumulates. It doesn’t carry over between missions, and it’s not exactly an EXP system – so the Boreal Nomads still preserve their uniqueness, – but it is a readable and actionable concept that you can build off of.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "WHAT ALL OF THIS BRINGS",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The reworked world map, smaller starting decks, card selling, cooldown/charge split, and stashing system all push toward deliberate specialization. And Rune Guardians needed to fit this paradigm as well. The three archetypes are their answer: less generic “good stuff” cards, more personality and distinct archetypes, and clearer reasons to sell, stash, upgrade, or double down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If a run collapses now, it collapses for a clear reason: the castle woke up too late; the network didn’t click; the infantry bled out before Veterancy could snowball. That is the point. And it’s something that you, as a player, could improve upon and grow. Which is exactly what video games are all about.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And the best part is that the changes covered above are just the most important ones. There is a slew of new content as well: runes, buildings, unique effects, UI improvements and more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We hope that this update will restore some of the primordial joy you’ve experienced when you first played ORX. Or show you how committed we are to improving the game and not being afraid to implement massive sweeping changes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So, what’s next? Looking into 2026 we can finally see the path ahead. Not only we’ve changed ORX – it changed us and our development process as well. Our plan is to polish up the changes introduced in From the Ashes update and flesh them out even more, where needed. Then get to some of the more neglected parts of the game. And afterwards, introduce the 4th faction. All of this is going to be supported by new content of differing amounts, as well as general refactoring and technical polish.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And don’t forget to share your feedback and opinions about the game. Never stop sharing those, actually. We thank each and every player who decided to voice their ideas and concerns throughout these couple years. And we thank you for reading this beast of a devlog.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 51,
+    "ps5": 0
+   },
+   "headline": "TABLE OF CONTENTS (yeah, it's that big)",
+   "keyChanges": [
+    "HAND OF FATE -- Card changes",
+    "CREATURES OF THE NIGHT -- ORX changes",
+    "ANIMA MUNDI -- World changes"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1819386365096383"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T17:40:10.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.902Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-19T17:40:10.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.906Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-12-19T17:40:10.000Z"
+     }
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:24:55.905Z"
+  },
+  {
+   "id": "orx-118588@0.13.2.12",
+   "gameId": "orx-118588",
+   "displayName": "Patch 0.13.2.12",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-03-25T15:02:22.000Z",
+   "notes": [
+    {
+     "title": "Localization",
+     "items": [
+      {
+       "text": "Added missing localizations in all languages for the Tutorial, hints, Neighbour effects and updated card descriptions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bug fixes",
+     "items": [
+      {
+       "text": "Added a safeguard against the game failing to load and getting stuck on the black screen. This could happen in situations where a depreciated settings file from a previous iteration of the game would still be present in the core folder of the game;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an action speed related issue where Boreal Nomads’ giants would get stuck in place without doing anything;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual bug where the “Continue” button would be displayed on top of a selected card;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Dune Reavers faction would fail to unlock after completing the 2nd Act of the campaign for the first time;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved Global Map node generations to avoid generation of inaccessible nodes;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the camera on the Global Map would follow the cursor after starting a mission;",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed mission preview incorrectly displaying ORX if accessed from the active mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 7,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Improved Global Map node generations to avoid generation of inaccessible nodes",
+   "keyChanges": [
+    "Fixed a bug where the camera on the Global Map would follow the cursor after starting a mission",
+    "Fixed mission preview incorrectly displaying ORX if accessed from the active mission",
+    "Fixed an action speed related issue where Boreal Nomads’ giants would get stuck in place without doing anything"
+   ],
+   "sourceIds": [
+    "steam-1071140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1071140/view/1794830911035857"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-25T15:02:22.000Z",
+      "verification": "official",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.900Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-03-25T15:02:22.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-1071140",
+      "checkedAt": "2026-12-02T16:24:55.900Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-03-25T15:02:22.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:55.900Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "0d9be97de304",
+   "text": "Currently there are too many artifacts with the “Castle” tag, which can be useless for any other faction than Rune Guardians. We’re looking to remedy this in the next hotfix coming up not long after this update",
+   "status": "open",
+   "firstReleaseId": "orx-118588@major-2026-06-25"
+  },
+  {
+   "id": "a68cb57ca66d",
+   "text": "When playing as Dune Reavers, sometimes the roads might not join into the Military Zone, failing to extend it. Intermediate solution is to place the Lighthouse on that road, to forcibly spawn a Military Zone and connect it with the existing one. This will be solved in the upcoming hotfix as well.: That is all for this update. Thank you for keeping the fight against the green Horde alive. See you real soon, and then some more!: johnbell & CRITICAL REFLEX",
+   "status": "open",
+   "firstReleaseId": "orx-118588@major-2026-06-25"
+  }
+ ]
+}

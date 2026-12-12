@@ -1,0 +1,305 @@
+{
+ "game": {
+  "id": "gnaw-372037",
+  "igdbId": 372037,
+  "name": "Gnaw",
+  "cover": {
+   "imageId": "coaq9a",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaq9a.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4irl",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4irl.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "gnaw-372037@patch-2025-12-09",
+   "gameId": "gnaw-372037",
+   "displayName": "Patch Release",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-09T19:51:38.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This patch includes a critical crash bug fix for Simplified Chinese, as well as number of quality of life improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crash bug when playing the game in Simplified Chinese and speaking to a merchant.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved scene loading times and transitions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed movement when using keyboard and pressing up and forward simultaneously",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed small timing issue in dialog bubbles",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "NPCs respond to more variety of attacks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Prevent Lewis’ attack from being interrupted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Improved scene loading times and transitions",
+   "keyChanges": [
+    "Fixed crash bug when playing the game in Simplified Chinese and speaking to a merchant",
+    "Fixed small timing issue in dialog bubbles",
+    "NPCs respond to more variety of attacks"
+   ],
+   "sourceIds": [
+    "steam-2306490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2306490/view/1818118366186429"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-09T19:51:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-2306490",
+      "checkedAt": "2026-12-02T16:24:28.820Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:28.820Z"
+  },
+  {
+   "id": "gnaw-372037@major-2025-10-31",
+   "gameId": "gnaw-372037",
+   "displayName": "Happy Halloween Demo Update!",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-31T20:59:42.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "A new update for the GNAW demo was just released thanks to your feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Play the demo on Halloween for a small easter egg (Halloween… egg?).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also made a number of adjustments and fixes generally focused around combat and QoL. The full list is below. Thank you to everyone who has been playing the demo, and providing feedback!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added I-Frames to Scoot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Flying enemies will now fall when stunned",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rat attacks can be interrupted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improve accuracy of enemy hitboxes and hurtboxes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduce Chomp warmup timing and increase hitbox size, improved vfx",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjust hit pause and recoil timing and spacing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjust cloud save configuration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Remove mouse locked to center of screen",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix custom control binding not overriding defaults",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Controls rebinding for Spit Shot is now correctly unlocked after gaining the ability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added ammo count to HUD.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Indicate dialog options that were already visited",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved map to reveal explored areas in smaller chunks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added map icons for shops, doors and save points.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added cooldown for one-liners so Ripley is a little less chatty.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Language menu now appears in the selected language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed multiple localization issues in all languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Numerous other small fixes and changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added Halloween easter egg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 2,
+    "balance": 0,
+    "other": 13,
+    "ps5": 0
+   },
+   "headline": "Added I-Frames to Scoot",
+   "keyChanges": [
+    "Added ammo count to HUD",
+    "Improved map to reveal explored areas in smaller chunks",
+    "Added cooldown for one-liners so Ripley is a little less chatty"
+   ],
+   "sourceIds": [
+    "steam-2306490"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2306490/view/1815034432915801"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T20:59:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-2306490",
+      "checkedAt": "2026-12-02T16:24:28.818Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:28.819Z"
+  }
+ ],
+ "issues": []
+}

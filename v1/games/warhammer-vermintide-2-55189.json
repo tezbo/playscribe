@@ -1,0 +1,4780 @@
+{
+ "game": {
+  "id": "warhammer-vermintide-2-55189",
+  "igdbId": 55189,
+  "name": "Warhammer: Vermintide 2",
+  "cover": {
+   "imageId": "co20u8",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co20u8.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar74e",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar74e.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "warhammer-vermintide-2-55189@6.14.1",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.14.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-10T13:11:08.000Z",
+   "notes": [
+    {
+     "title": "Heroes,",
+     "items": [
+      {
+       "text": "We’ve just released Hotfix 6.14.1. Check out the patch notes here!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This hotfix fixes some bugs, a critical crash with modded realm, and reverts the changes on Exquisite Huntress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Exquisite Huntress talent has had its changes reverted and is now back to how it was before the patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dev note: We heard the feedback that the original version of this talent had a solid following, so we’re bringing it back. This is a good example of a talent that has a low pick rate but still has a place in the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Modded Realm: Button to copy progress from Official Realm now always shows up, and shows the time of the last Official Realm save file stored for copying.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Please note that the time stamp will not show up if you’ve already copied your progress before this hotfix (it will instead say that no copy has been made).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash when copying progress from Official to Modded for accounts that logged in between March 07 2024 and June 12, 2024.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the following weapons having the wrong damage drop off range profile:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moonfire Bow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Deepwood Staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Soulstealer Staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dev note: While in the last patch we fixed the fact that they had no damage drop off, they ended up having a much more drastic damage drop off range than intended. They now have the correct Sniper damage drop off range profile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Slayers with Dawi Drop being able to re-cast their Career Skill without having to kill something during the effect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual bug where some fire VFX could linger if the charge animation for the fireball staff was interrupted by an overcharge explosion, and then said overcharge explosion was interrupted.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed locked runed illusions having the swirl icon on top of the locked icon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We’re still looking into the swirl being missing in the Weapon Pose menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Witch Hunter Captain Temporary Health talent icons, for real this time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 11,
+    "balance": 4,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "Exquisite Huntress talent has had its changes reverted and is now back to how it was before the…",
+   "keyChanges": [
+    "Dev note: We heard the feedback that the original version of this talent had a solid following, so we’re bringing it back. This is a good…",
+    "Fixed a crash when copying progress from Official to Modded for accounts that logged in between March 07 2024 and June 12, 2024",
+    "Fixed Slayers with Dawi Drop being able to re-cast their Career Skill without having to kill something during the effect"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1851729137114452"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-10T13:11:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-10T16:24:50.354Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-10T13:11:08.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-10T16:24:50.354Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-10T13:11:08.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-10T16:24:50.354Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.14.0",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Patch 6.14.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-09T09:41:34.000Z",
+   "notes": [
+    {
+     "title": "Heroes!",
+     "items": [
+      {
+       "text": "A Merry Monstille to all of you! 2026 is near its end and the Wolf Father is gracing us once again with gifts and cheer to celebrate surviving another year! As always, there are Premium Cosmetics, new runed weapon illusions, red dust, coins, and more!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "From December 9 until January 7, log in each day and check in Lohner’s Emporium of Wonders to receive a new gift!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "All players have a 2 day grace period to claim each of the items from each calendar day as they unlock (plus the day of release itself, for a total of 3 days), so even if you miss a day or two you won’t miss any rewards if you log in regularly!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "But what’s today’s gift, you might ask?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Finally, for the duration of the entire Gifts of the Wolf Father event, there will be double XP!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Are you new to Vermintide 2 and confused about how to claim your gift? Fret not! There’s a new addition to Taal’s Horn Keep that will sort you right out. Introducing…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "The Tome of Triumph",
+     "items": [
+      {
+       "text": "This most imposing book has been added to the entrance of the Keep. When there’s a Live Event going on (such as Gifts of the Wolf Father, in this case!) it will glow, and you can interact with it to learn about the current event, as well as how to participate in it!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Tome of Triumph will remain even when there’s no Live Events active, in which case it will guide players to the Weekly Challenges and this week’s Weekly Event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Talent Balance Changes",
+     "items": [
+      {
+       "text": "On top of the Gifts of the Wolf Father Event, as we mentioned in our Mod Tools announcement last month, we have a nice set of balance changes for you this update! The main goal behind these changes is to improve build diversity and options by taking a look at the more unpopular choices in some talent rows.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We’re giving some love to talents that have low pickrates, or shifting power around with talents that dominate a row. However there are some broader career changes as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "In some cases, there are low pick rate talents that still have a place, either they create niche playstyles or are enjoyed by players at very high difficulties. We’re not here to ruin their fun, so we’re taking this into consideration when identifying talents to tackle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Without further ado…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Enabled Gifts of the Wolf Father and Double XP until January 7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added the Tome of Triumphs, a new interactable book in the Keep that describes the current active event and points you to relevant areas!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Disabled Versus Dedicated Servers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Versus matches are now done exclusively through Custom Game and the Lobby Browser.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added progression to Modded Realm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Players can at any point transfer their Official Realm “savefile” to their Modded Realm save file.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Modded Realm progression is saved locally in your computer, works when playing with other Modded Realm players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Modded Realm progression is not reflected in the Official Realm.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated all weapon icons in the game with new icons that better reflect their in-game look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Non-runed illusions now have a gray swirl instead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Cooldown Reduction (from talents, properties, boons, etc) now changes the actual cooldown of your Career Skill instead of partially refunding your ability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Overall the gameplay effects of Cooldown Reduction remains the same, but it looks visually different and fixes an issue where Extra Career Skill Charges were not affected by Cooldown Reduction.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "When having extra charges of Career Skill (through talents or Chaos Wastes boons), the extra pips now fill up gradually as they charge and show up as gray until fully charged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a Timed Block Indicator in the settings. This makes your Stamina Shields glow during the moments where your block is considered a Timed Block.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "In the settings you can also pick different colors, as well as under what circumstances the indicator is shown. By default, it shows only when you have effects that benefit from Timed Block.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "You can find it in Options > Gameplay > Hud Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added missing tooltips for the perks of certain careers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "These have always existed but haven't been visible in the Hero select/Talent select menus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Handmaiden - Deep Roots: Grants and extra half stamina shield.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shade - Wicked Strike: Increased crit chance by 5%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Witch Hunter Captain - Blessed Strike: Increased headshot bonus damage by 25%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Witch Hunter Captain - Sigmar's Charm: Increased crit chance by 5%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Auras",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The range of all Auras in the game has been doubled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The description of Auras now specifies “Nearby allies”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1H Axe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly decreased the cleave of the third light attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dev note: We’re glad to see that the changes to 1h Axe in the last balance patch has allowed the weapon to be picked up by multiple careers (especially Slayer and Zealot seem to like it a lot). Most changes done to the axe have landed pretty much as hoped, except for one. The 3rd light attack on the 1h axe was given a larger buff to cleave than the other light attacks, as it felt appropriate with the weapon swing but also to give some nuance to the various light attacks. We want to keep this, but we’re just slightly reducing the cleave buff on the 3rd light attack to keep the weapon in line and open up design space for future talent changes. (It will still be higher than Light 1/Light 2).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Outcast Engineer now gains more maximum ammunition for his Career Skill when gaining Cooldown Reduction from any source.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Huntsman",
+     "items": [
+      {
+       "text": "Dev note: For Huntsman the focus has been on unused talents, either updating talents that are rarely used or replacing them with completely new ones. The general goal is to increase talent choice while keeping it to the high skill identity of Huntsman.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Make 'Em Bleed: Replaced with new Talent \"Punch Through\": On critical hit, your next ranged attack pierces one enemy,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst of Enthusiasm: Reworked. Killing an elite or special with a ranged headshot grants 10 temporary health.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Longshanks: Replaced with new Talent \"Hunter's Example\": Increases Call Out Weakness critical strike chance to 10%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blend In: Reworked. Reduces the cooldown of Prowl by 20.0% instead of 30%. Additionally, each Ranged Special kill during Prowl reduces cooldown by an additional 15%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Head Down and Hidden: Added effect on top: Markus is no longer slowed during Prowl.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Foot Knight",
+     "items": [
+      {
+       "text": "Dev note: The only change for Knight this time is removal of double range from Rock of the Reikland as it is already a strong talent, and the double range is now baseline.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rock of the Reikland: No longer doubles the range of the aura.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Slayer",
+     "items": [
+      {
+       "text": "Dev note: Slayer’s second row has the issue that there isn’t much choice to be made, either you have two one-handed weapons, two two-handed weapons or you pick the 3rd choice since neither of the other two applies to your build. Combining the first two into one talent should open up more room for choice. Other than that, we’re giving some love to talents in the fourth, fifth and sixth row that are rarely picked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A Thousand Cuts: Replaced with new Talent \"Slayer Skill\": Wielding one-handed/dual-wield in both weapon slots increases attack speed by 10%. Wielding two-handed weapons in both weapon slots increases power by 15%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Skull-Splitter: Replaced with new Talent \"Grimnir's Might\": Hitting 3 enemies in one sweep grants 50% cleave for 5 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hack and Slash: Reworked. Now, after using Careerskill, grants Bardin 2 guaranteed Critical Strikes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "High Tally: Added effect: Trophy Hunter stacks are now removed one at a time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Barge: Added effect: Increase dodge range by 20%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dawi-Drop: Reworked. Increases attack damage while airborne during Leap by 150%. Killing an enemy during Leap allows it to be activated a second time within 5 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Handmaiden",
+     "items": [
+      {
+       "text": "Dev note: The main issue we’re trying to tackle for Handmaiden’s is her sixth row. The issue lies in the Stealth talent, both how good it feels to use and how strong it is. However, nerfing it is not the correct path. Handmaiden’s career skill without stealth has always had an issue of taking damage as you’re regaining control over the character, so to mitigate this, now there is a short grace period where enemies won’t target Handmaiden after her dash. This should allow builds picking the other two sixth row talents to not feel like they lose out on all the QoL that the stealth talent provides.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside this, row 6’s Bladedancer and row 4’s Dance of Blades are on the weaker side, while row 2’s Focused Spirit could use some QoL.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Career skill - Dash: Now has a grace period of 0.4s after ending dash where enemies won't target Kerillian.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Focused Spirit: Bonus now only resets when taking damage from enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dance of Blades: Changed the power bonus from dodging while not blocking to 15% for 3 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bladedancer: Now also increases maximum charges of Dash by 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Shade",
+     "items": [
+      {
+       "text": "Dev note: Shade has some major standout talents with little to no pick rate: Exploit Weakness, Bloodfletcher, Gladerunner and row 6’s Hungry Wind.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With this much room, we’re exploring talents related to the Blur gameplay loop and truly making shade feel like an assassin. So all of these except for Bloodfletcher are now talents that work well together, but also should work well on their own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Most of the ammo gain from Bloodfletcher happens when a Monster shows up, and not so much during the rest of the mission. We’re aiming to spread out the ammo gained across a mission and tying it to the assassin identity. A bigger reward on each successful assassination, no cooldown, but limited to elites and specials should do the trick.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exploit Weakness: Replaced with new Talent \"Cruel Repose\": Increase Timed Block Window by 100%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Exquisite Huntress: Reworked. Headshots increase critical hit chance by 3% for 8 seconds. Stacks up to 4 times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bloodfletcher: Reworked. Killing an Elite or Special with a Backstab refunds 10% ammo.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Gladerunner: Replaced with new Talent \"Quicker than the Eye\": Increases Blur’s stealth duration to 2.25 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hungry Wind: Replaced with new Talent \"Vanish\": Using Infiltrate makes Kerillian enter Blur instead of its regular effect. Reduce the cooldown of Infiltrate by 40% and increase maximum charges by 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Bounty Hunter",
+     "items": [
+      {
+       "text": "Dev note: Bounty Hunter has over time slowly converted to a Melee/Ranged Hybrid playstyle and you can really tell that in what most players lean towards in his talent pick rates. So we’re moving some of the must-have attributes found in talents to his base kit, hopefully opening up more choices to be made when selecting talents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside this we’re bringing up or changing talents with low pick rate, with a focus on: adding more options for ammo sustain (especially as Bounty Hunter doesn’t have guaranteed access to Scrounger in Chaos Wastes, ammo sustain can be tricky), talents that cater a bit more towards ranged weapons with larger magazines, deeper dive into the Melee/Ranged Hybrid playstyle, or the ability to focus heavily on Ranged gameplay.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Career Skill - Locked and Loaded: The 2nd shot, \"blast\", now has increased spread, cleave and pellets but with reduced effective range, to make it act more like a shotgun.(This is in effect for talents \"Just Reward\" and \"Indiscriminate Blast\" as well.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Passive - Blessed Shots: Reworked. Guaranteed ranged critical hit every 12 seconds. Melee kills reduce the cooldown by 3 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Perk \"Blessed Combat\": Melee strikes make up to the next 6 ranged shots deal 15% more damage, and vice versa.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New Perk \"Tactical Misdirection\": Melee kills reloads 1 ammo into Victor's ranged weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Weight of Fire: Reworked. Maximum ammunition increased ranged power by 0.4% per ammunition.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Blessed Combat: Replaced with new Talent \"Claimed Bounty\": Melee kills instantly reset Blessed Shot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Cruel Fortune: Reworked. Reduces cooldown on Blessed Shots to 5 seconds. Blessed Shot is no longer reduced on melee kill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rile the Mob: Reworked. Critical hits empowers Victor and his allies for 10 seconds. Ranged: Movement speed by 10%. Melee: Critical strike damage by 40%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Salvaged Ammunition: Reworked. Killing an Elite or Special while out of ammunition restores 30% of max ammunition. Elite Melee kills fully reloads Victor's ranged weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just Reward: Reworked. Each kill with Locked and Loaded restores 4% ammunition, 2% cooldown and increases the amount of pellets in the next blast by 1. Effect is doubled for elites and special kills.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Indiscriminate Blast: Reworked. Modifies Victor's pistol to hold two blasts of 30 shield-penetrating pellets that fires in a devastating cone. Each activation fires a single blast and can be reactivated to fire the second one within 5 seconds. 50% cooldown is refunded if the second blast remains unused.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Unchained",
+     "items": [
+      {
+       "text": "Dev note: Unchained has a few areas we’ve been trying to tackle simultaneously:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "One annoyance of playing Unchained is exploding from friendly fire, so now the passive no longer accounts for damage not done by enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’re combining row 2’s “Frenzied Flame” into the “Unstable Strength” perk, as the talent both feels good to use and has been basically mandatory on higher difficulties. One minor annoyance with this talent is how it’s either active or not. This change should smooth out the attack speed curve while also opening up more choices on row 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In a similar vein we’re trying out moving Abandon down to row 6 to open up more space for choice on row 5. As we’re moving it to row 6 we’re giving it a little something: We’re changing its health drain from % max health to a flat amount, making Unchained no longer punished by building health. We’re also adding the ability to stagger Monsters to give the talent some multi purpose, creating some moment to moment choices when to use and when to save the career skill.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To make room on Row 6 for Abandon, we’re combining Fuel for the Fire and Wildfire into a new talent as these talents promote similar playstyles. We’re also adding some new talents that have a focus on managing your overcharge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "And lastly, Chain Reaction has not been able to cause chain reactions. So we’re fixing that. We also want to make it possible to combine Outburst with Chain Reaction as to open up more weapons that can be used in a Chain Reaction build. So Outburst has been changed into a defensive version of itself and moved to row 5.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Passive - Blood Magic: Damage reduction and overcharge conversion no longer happens due to friendly fire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Perk - Unstable Strength: Reworked. For every 15% Overcharge, gain 12% Melee Power and 3% Attack Speed. Max 5 Stacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Frenzied Flame: Replaced with new Talent \"Searing Crescendo\": Every 10 melee attacks, increase charge speed and overcharge cost for Sienna's next ranged charged attack by 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Outburst: Replaced with new Talent \"Fuel for the Fire\": While above 80% overcharge, every second gain a stack of Fuel for the Fire that increases cooldown reduction gained from hitting enemies by 10%. Max 15 stacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Chain Reaction: The explosion from Chain Reaction now also sets enemies on fire. Explosion size has also been slightly increased.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Numb to Pain: A grace period of 3 seconds has been added between each stack being removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Abandon: Replaced with Talent \"Outburst\": Pushing an enemy ignites them, causing damage over time. Blocking an attack makes the next push cost no stamina. Max stacks 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Wildfire: Reworked. Living Bomb increases power by 5% for every 16% overcharge vented and grants Sienna a scorching aura that ignites nearby enemies. Stacks up to 5 times and lasts 10 seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fuel for the Fire: Replaced with Talent \"Abandon\": During overcharge, Sienna expands health to increase ability cooldown rate. Living Bomb can now stagger Monsters.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Abandon now costs flat health instead of % max health. (Meaning an Unchained using Abandon no longer takes extra damage when having increased max health buffs).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed the following weapons and abilities not being affected by distance damage drop off:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moonfire Bow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gryffon-Foot Pistols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Trollhammer Torpedo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Soulstealer Staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various Necromancer career projectiles from talents and such.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Deepwood Staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Versus-version of Bounty Hunter Career Skill, Outcast Engineer Career Skill, Masterwork Pistol, Drakegun, Flamethrower Staff, Beam Staff, Bolt Staff, Fireball Staff.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed arm camera clipping when using a specific falchion attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed interaction UI being misaligned when bound to a key with a long name.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"Orc Cleaver\" Bretonnian Longsword skin using the wrong name & description string in inventory.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "In the Illusions List menu, changed Runed Illusion buttons to have a swirl whose color matches the color of the illusion's glow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Huntsman career skill not re-applying stealth when using it before it runs out.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Versus) Fixed Packmasters getting stuck if killing the player with the hook.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Unchained’s \"Chain Reaction\" talent having less chance to proc than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Witch Hunter Captain using Bounty Hunter icons for temporary health talents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Extra Career Skill Charges now correctly start counting one pip per extra charge, instead of starting at 2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "That’s all for now! We hope these gifts bring you joy on this end of year, and that you continue enjoying slaying rats, northlanders and beastmen together with us for many more years to come!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Merry Mondstille, and see you next year!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Vermintide Team",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 20,
+    "balance": 26,
+    "other": 71,
+    "ps5": 0
+   },
+   "headline": "New Perk \"Tactical Misdirection\": Melee kills reloads 1 ammo into Victor's ranged weapon",
+   "keyChanges": [
+    "New Perk \"Blessed Combat\": Melee strikes make up to the next 6 ranged shots deal 15% more damage, and vice versa",
+    "Enabled Gifts of the Wolf Father and Double XP until January 7",
+    "Versus matches are now done exclusively through Custom Game and the Lobby Browser"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1851729137109673"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-09T09:41:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-09T12:25:24.588Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-09T09:41:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-09T12:25:24.590Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-09T09:41:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-09T12:25:24.590Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.13.0",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Patch 6.13.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-13T09:19:01.000Z",
+   "notes": [
+    {
+     "title": "Heroes!",
+     "items": [
+      {
+       "text": "It is time once again to venture into the spooky mists of Helmgart and hunt down the Skulls of Blosphoros! Starting today until November 1st, the Pactsworn are trying their vile rituals with the Skull of Blosphoros! Find them in the following levels:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Screaming Bell",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Empire in Flames",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Against the Grain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Tower of Treachery",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Convocation of Decay",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disrupt the ritual and carry the skull to the end of the level to complete the Event Missions and earn brand new rewards! But as always, beware that carrying the skull can make things much harder than usual…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This year’s portrait frame is the ‘Master of the Undead’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There's no better time than Geheimnisnacht to go rattling them bones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "And the weapon illusions are for the following weapons",
+     "items": [
+      {
+       "text": "Saltzpyre’s Brace of Pistols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kruber’s Longbow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bardin’s Irondrake Pistols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kerillian’s Dual Swords",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sienna’s One-Handed Sword",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Enabled the Geheimnisnacht Event until November 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "New Portrait Frame, ‘Master of the Undead’, obtained as part of the event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added five new weapon illusions, obtained as part of the event, for the following weapons:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Saltzpyre’s Brace of Pistols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Kruber’s Longbow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bardin’s Irondrake Pistols",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Kerillian’s Dual Swords",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sienna’s One-Handed Sword",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enabled Double XP for the duration of the event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Opened up the Event Shop in Lohner’s Emporium for the duration of the event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed Kerillian’s third person bow animations flipping the bow around.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Handmaiden’s “High Robes of Isha” skin where it would break some first person animations, particularly with the Dual Swords.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 10,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Enabled the Geheimnisnacht Event until November 1",
+   "keyChanges": [
+    "New Portrait Frame, ‘Master of the Undead’, obtained as part of the event",
+    "Enabled Double XP for the duration of the event",
+    "Fixed Kerillian’s third person bow animations flipping the bow around"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1846018067943458"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-13T09:19:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.492Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-13T09:19:01.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.492Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-10-13T09:19:01.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.492Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.12.1",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.12.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-09-01T08:55:34.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed being unable to destroy heroic deeds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Modded Realm having consistent backend errors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 2,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed being unable to destroy heroic deeds",
+   "keyChanges": [
+    "Fixed Modded Realm having consistent backend errors"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1842212951312689"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T08:55:34.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.491Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-09-01T08:55:34.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.491Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-09-01T08:55:34.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.491Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.12.0",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Patch 6.12.0",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-08-25T09:25:44.000Z",
+   "notes": [
+    {
+     "title": "Heroes!",
+     "items": [
+      {
+       "text": "As promised, the Feast of Grimnir event has returned! From August 25 to September 6, venture forth into Karak Dal once again to slay every troll in sight and make Cousin Okri proud!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For the duration of the event, select the Weekly Event game mode in the Adventure map to launch the Feast of Grimnir mission! Complete the mission to progress in various repeatable Event Quests found in Okri’s Book and receive shillings and chests!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Make sure to also check Lohner’s Emporium of Wonders for time-limited access to previous event rewards, purchasable for shillings!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Without further ado…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Feast of Grimnir",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated the Troll Chief's portrait frame to be more fitting to their chieftain status. Now boss phase information is presented similarly to grudge marks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Troll Chief now uses ‘Lord’ damage reduction instead of ‘Boss’. Max health was lowered to compensate, but should overall be a tougher beastie to bring down.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Troll Chief health was increased by aproximately 15% in Cataclysm 3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash when firewall software blocks connecting to Twitch servers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when the Necromancer sacrificed a skeleton that had already died in the host or server.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that allowed Necromancer to sacrifice the same skeleton multiple times with enough latency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several unlocalized strings in the equipment customization view.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that only happened on Mondays when closing the Weekly expedition view while it is refreshing. No, really.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when interacting with a Keep painting around the time there is a seasonal keep change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "More fixes on the Skittergate invincibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when receiving a reward from the backend while running an older game version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where runed illusions for Kerillian’s Longbow had lower glow intensity than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 4,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Troll Chief health was increased by aproximately 15% in Cataclysm 3",
+   "keyChanges": [
+    "Updated the Troll Chief's portrait frame to be more fitting to their chieftain status. Now boss phase information is presented similarly to…",
+    "Troll Chief now uses ‘Lord’ damage reduction instead of ‘Boss’. Max health was lowered to compensate, but should overall be a tougher…",
+    "Fixed a crash when firewall software blocks connecting to Twitch servers"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1841579228677753"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-25T09:25:44.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.490Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-08-25T09:25:44.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.490Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-08-25T09:25:44.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.490Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.11.2",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.11.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-02T10:48:02.000Z",
+   "notes": [
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Huntsman’s Longbow no longer automatically zooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Huntsman players can now press the Weapon Special button while aiming with a ranged weapon to get an extra zoom, regardless of whether they’re under the effects of their Career Skill or not.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash when an Illusionist monster creates illusions and there is no one to see them.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when sending a 500 character essay in a language other than English.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash that happened when hot-joining an ending adventure game and victory poses hadn't fully synchronized.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Sienna’s Mace L1/L2 burn VFX didn’t use the proper color when playing Necromancer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where Sienna’s Mace L1/L2 weren’t able to trigger the Soul Harvest talent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a minor spelling mistake in the “Aim for the what?!” Okri’s Challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug with the Axe & Shield H3 not being able to proc \"On Charged Hit\" Talents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Sienna Mace H2/H3: Fix Drop-off curve hitting minimum damage on target 3 onward instead of target 4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a false Weapon Special action text on the Moonfire Bow’s weapon card.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reverted unintended changes to Axe & Falchion H1/H2 and Sienna Dagger H2.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reverted an unintended nerf to Hagbane Charged Shot direct hit stagger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed so that Monster Crit Damage on Crowbill H1/H2 was aligned to the lower of the two values from pre-patch instead of the higher.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when trying to join a friend in the main menu instead of the keep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Fixes"
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 13,
+    "balance": 2,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Huntsman’s Longbow no longer automatically zooms",
+   "keyChanges": [
+    "Fixed a crash when an Illusionist monster creates illusions and there is no one to see them",
+    "Fixed a crash when sending a 500 character essay in a language other than English",
+    "Fixed a bug where Sienna’s Mace L1/L2 burn VFX didn’t use the proper color when playing Necromancer"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1833968530900058"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-02T10:48:02.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.489Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-02T10:48:02.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.489Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-06-02T10:48:02.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.489Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.11.1",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.11.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-25T09:54:18.000Z",
+   "notes": [
+    {
+     "title": "Elven Axe",
+     "items": [
+      {
+       "text": "Increased Push Attack damage to the first target.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased minimum targets before minimum damage on Push attack by 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased the damage of Warpick Heavy attacks (charged and uncharged) on critical hits against Super Armoured enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash on Steam authentication failure and implemented a feature to retry upon failure.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "This should help with some connection issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reverted unintended ammo buff to Griffonfoot.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that caused War Pick heavies (both charged and uncharged) to deal lower damage to Armoured enemies on critical hits.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when a Warrior Priest of Sigmar gets punched 10 times by a Chaos Warrior in the same game. No, really.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug causing the 1H Axe & Elven Axe not being able to proc \"On Charged Attack Hit\" talents.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a stuck spot in Skittergate, added failsafes for invincibility during the actual Skittergate section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dev note: We have seen your concerns regarding the changes to the Longbow. We intend to adress this in a future patch, but we need to do some testing before committing to a solution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 3,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Increased Push Attack damage to the first target",
+   "keyChanges": [
+    "Increased minimum targets before minimum damage on Push attack by 1",
+    "Increased the damage of Warpick Heavy attacks (charged and uncharged) on critical hits against Super Armoured enemies",
+    "Reverted unintended ammo buff to Griffonfoot"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1833334318576826"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-25T09:54:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.488Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-25T09:54:18.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.488Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-25T09:54:18.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.488Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.11.0",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Update 6.11.0",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-19T10:24:41.000Z",
+   "notes": [
+    {
+     "title": "Heroes!",
+     "items": [
+      {
+       "text": "We have a lovely update for you guys! Today’s patch is live now, and brings a bunch of balance changes, mostly aimed at improving the weapons that have been struggling for a while, which hopefully gives you guys a bigger breadth of viable options to play with! Alongside that, there’s some minor tweaks, quality of life changes, and several bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Weapon balance update",
+     "items": [
+      {
+       "text": "The intentions of this balance patch is to bring some love to underused or underperforming weapons, mostly focusing on buffs, but some adjustments can be found in relation to the buffs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Before getting into weapon specifics. We would like to bring to light two major broad focus points of this patch:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "First, one-handed weapons’ main boon is their mobility compared to heavier weapons, but it's not quite enough. To amplify this niche even more, you will see buffs across the board to their dodging capabilities and in some cases reduction to movement speed penalties during attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Secondly, Axe-like weapons have always had a niche of being a weapon type that boasts great single target damage and armor penetration, in exchange for a lack of cleave. However the trade off has been too harsh for how Vermintide truly plays, and in some cases even the single target damage has been lacking compared to other weapons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "So across the board you will see changes that allow Axe-like weapons to handle multiple enemies ever so slightly better (without removing it as a weakness) and in some cases having their single target damage bumped up to bridge the gap between them and other great single target weapons of today.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Cross-Character Weapons",
+     "items": [
+      {
+       "text": "1H Sword: (Kruber/Sienna)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced slowdown on Light attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "PA chains into either L3 or H1 instead of only L1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside the mobility buffs for 1 Handed weapons, the One-Handed Sword has gotten a change to its attack pattern.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Now the push attack follow up can chain into Light 3 or Heavy 1, allowing you to pick if you want to chain into a multi-target attack or a single target attack depending on the situation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1H Axe: (Bardin/Salzpyre)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Light Attacks now use a speed up/slow down Movement Speed curve. On average the Movement speed slowdown during attacks has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3 slightly bigger increase to Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 1H axe is meant to be mobile and have great single target damage for its size, but in-comparison to other weapons its damage has been slightly lacking against Armored Targets. In addition to the damage buffs, the light attacks have been given the same style of movement as dual axes / axe & falchion. It will feel slightly different to use than before but will also (on average) be slightly faster while attacking.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1H Hammer / 1H Mace: (Kruber/Bardin/Salzpyre)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Block Radius.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hammers and Maces have traditionally been more competitive compared to other 1H weapons, but still in today's standard could use something. So to amplify that they are the mobile yet tanky 1 handed option, their dodge count and effective block radius has been slightly buffed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1H Sword: (Kruber/Sienna)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced slowdown on Light attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "PA chains into either L3 or H1 instead of only L1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "1H Axe: (Bardin/Salzpyre)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Light Attacks now use a speed up/slow down Movement Speed curve. On average the Movement speed slowdown during attacks has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3 slightly bigger increase to Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "1H Hammer / 1H Mace: (Kruber/Bardin/Salzpyre)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Block Radius.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Blunderbuss",
+     "items": [
+      {
+       "text": "Increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shotguns sometimes don't kill when they feel like they should. So a slight buff into Armored damage and Monster damage should allow them to more often deal with Hookrats and Stormvermins appropriately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Longbow",
+     "items": [
+      {
+       "text": "Reduced wait time before Auto Zoom happens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Longbow’s Autozoom used to occur when the arrow reached max damage. This timing can be quite disruptive while trying to aim, as such it's been moved much closer to the start of the aiming processes. Zooming is now finished just as the arrow is about to reach max damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced wait time before Auto Zoom happens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "War Pick",
+     "items": [
+      {
+       "text": "Attacks can no longer be interrupted by Damage during wind-up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Attack: Heavy 3. Only accessible from L2 → H3 (uncharged)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Horizontal Sweep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Same Damage as L1/L2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can Cleave a few Armored enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Higher Stagger than L1/L2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Stagger Duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Breaks Shields",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Light Attacks now use a speed up/slow down Movement Speed curve. On average the Movement speed slowdown during attacks has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/H3 increased Crit Chance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Uncharged) increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Uncharged) increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Uncharged) increased Base Stagger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) increased Sprint Duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) slightly reduced Sprint Speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) now ignores Shield",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PA slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The War Pick is an interesting weapon with its charged heavy, however the uncharged heavy has been nerfed too harshly to amplify the usefulness of the charged heavy. Making the weapon hard to justify as a main hand weapon and mostly brought as secondary for Slayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Alongside the overarching axe changes, the single target damage of the uncharged Heavy has been significantly brought up to make it a useful attack in situations where charging the Heavy is not possible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new Attack has been added. The intention with the new attack is to give the War Pick a bit of nuance to its attack patterns while disrupting muscle memory as little as possible. Keeping the Light and Heavy spam the same as before, while adding in some new chains between lights and heavies. The new attack should allow for more horde control with the Light 2 → Heavy 3 loop, while also with its increased stagger duration, serve as a way to set up for a follow up single target heavy (Heavy 3 → Heavy 2).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To not completely remove the option of a Single target hit after Light 2, you can still charge past the new attack and chain into Heavy 1 Charged.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As the War Pick is intended to be a powerful but slow and immobile weapon, it really shines when combining it with Attack Speed buffs, which is why it is commonly better in the hands of Slayer than other Bardin careers. To bridge the gap between the careers, Light 1/2 & Heavy 3 now have increased crit chance to allow for more uptime when using Swift Slaying weapon trait. This should narrow the gap between Slayer and other Bardin Careers as Slayer could already have the Swift Slaying buff up most of the time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The War Pick has always been able to break shields, however we could lean into this identity even more. The fully charged Heavies 1/2 now ignores shields while the new Heavy 3 can break multiple wooden shields with its horizontal sweep.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Attacks can no longer be interrupted by Damage during wind-up",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New Attack: Heavy 3. Only accessible from L2 → H3 (uncharged)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Horizontal Sweep",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Same Damage as L1/L2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Can Cleave a few Armored enemies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Higher Stagger than L1/L2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Stagger Duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Breaks Shields",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Light Attacks now use a speed up/slow down Movement Speed curve. On average the Movement speed slowdown during attacks has been reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/H3 increased Crit Chance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Uncharged) increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Uncharged) increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Uncharged) increased Base Stagger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) increased Sprint Duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) slightly reduced Sprint Speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 (Charged) now ignores Shield",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PA slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Axe & Shield",
+     "items": [
+      {
+       "text": "L1/L2/PA slight Cleave increase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/L3 reduced Movement Speed slowdown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/H3 increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H3 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H3 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Push attack now has 20% increased Crit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To allow the Axe part of the weapon to shine through more, the single target attacks (Light 3 / Heavy 3) are now similar to or mirror the 1H axe’s damage. As these attacks are not spammable the weapon won’t have the same damage output as the 1H axe, but should now be capable of handling some tougher enemies on its own.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Light Attack chain had a much steeper movement speed slowdown compared to the Heavy attack chain, as such the slow during the Light attack chain has been reduced to make it more in line with the Heavy attack chain.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/PA slight Cleave increase",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/L3 reduced Movement Speed slowdown",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/H3 increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H3 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H3 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Push attack now has 20% increased Crit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Grudge Raker",
+     "items": [
+      {
+       "text": "Increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Max Carry Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Shotguns sometimes don't kill when they feel like they should. So a slight buff into Armored damage and Monster damage should allow them to more often deal with Hookrats and Stormvermins appropriately.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Max Carry Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Throwing Axes",
+     "items": [
+      {
+       "text": "Slayer Passive “Trophy Hunter” no longer works on Ranged Weapons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Wait Time before first Reload occurs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Movement Speed Slow while Reloading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Berzerker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Base Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charged Throw: Now reaches further before Damage drop-off starts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slayers Passive “Trophy Hunter” has been changed to only work with Melee weapons. (This change only excludes throwing axes). The intention here is to streamline Throwing Axe’s damage between careers, making it usable on both Ranger Veteran and Slayer.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To make up for the loss in damage from Slayer’s Passive, the weapon has got a substantial increase to headshot damage and some extra Berzerker & Monster damage to improve efficiency on higher difficulties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "“Reloading” throwing axes should be a window of vulnerability, but the slowdown has been a bit too punishing for Ranger Veteran. Alongside this weapon also technically being a 1H weapon, the wait time and movement speed slowdown has both been reduced slightly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Base Max Ammo has been increased to an even number as without headshots most enemies take two hits to kill, thus making it line up better with ammo count.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To give Charged Throw a place other than slightly increasing Cleave. Now, when charged, the axe reaches further before damage drop-off starts. This allows the increased projectile speed and smoother trajectory of the charge throw to have more of a meaning as it can now kill on longer ranges. This is intended as a fun change, but also a change that will reward mastery of the weapon, allowing players to go for difficult long range shots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slayer Passive “Trophy Hunter” no longer works on Ranged Weapons",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Wait Time before first Reload occurs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Movement Speed Slow while Reloading",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Berzerker",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Base Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Charged Throw: Now reaches further before Damage drop-off starts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Drakefire Pistols",
+     "items": [
+      {
+       "text": "Single Shot: Now applies 2 Ticks of Burn instead of 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Shot: Slight Increase to Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Shot: Slight Damage reduction to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Drakefire Pistols has been lacking in its single target DPS against Elites and Specials.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "So to play into its burning identity, the burn duration on regular shots has been increased allowing the weapon to stack more burns on its target. However to avoid this weapon going too overboard with boss damage, the base damage towards monsters has been slightly reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Shot: Now applies 2 Ticks of Burn instead of 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Shot: Slight Increase to Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Shot: Slight Damage reduction to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "One-handed Sword",
+     "items": [
+      {
+       "text": "H2 changed from a Single target → Multi-target attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heavy 1/2/3 reduced minimum charge time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A requested change has been to revert the Heavy 2 attack back to a multi-target attack from a single target attack. So now you can once again chain Heavy 2 into Light 1 (looping) to deal with hordes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Kerillian’s one-handed sword is meant to be a versatile, nimble weapon that doesn’t pack as much of a punch as dedicated single-target weapons. However, its heavy attacks were a bit too slow for the low damage. To improve them without sacrificing the identity, the heavy attacks were also sped up slightly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2 changed from a Single target → Multi-target attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Heavy 1/2/3 reduced minimum charge time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Greatsword",
+     "items": [
+      {
+       "text": "Reduced time between H1 → H1 attack chain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "H1 Movement slowdown on is now gradual instead of instant",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2 changed from Heavy Single Target Attack → Heavy Multi-target Attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Elven 2H sword has always been a unique weapon but kind of awkward to use optimally.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To make the experience smoother overall, the Heavy 1 chain has been sped up to make QQ/Block canceling not mandatory anymore and the movement speed slowdown gradual instead of an instant drop to 20%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The 2nd Heavy attack has been reworked, it used to be a horizontal attack boasting high single target headshot damage with little to no cleave. As you can chain Heavy 1 into itself indefinitely, this type of follow up is not what the weapon chain needs. So it has been transformed into a cleaving multi-target attack that can stagger hordes and armored enemies alike.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced time between H1 → H1 attack chain",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "H1 Movement slowdown on is now gradual instead of instant",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2 changed from Heavy Single Target Attack → Heavy Multi-target Attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Elven Axe",
+     "items": [
+      {
+       "text": "L1/L2/PA slightly increased cleave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 Reduced slowdown during attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/L4/PA added slight lunge movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/L4 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/L4 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Monster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PA removed additional crit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In addition to amplifying the movement and damage of the elven axe, it has been given some new movement curves for its Light 3, Light 4 and push follow up attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With the addition of cleave on the push attack, it is no longer a single target damage move and the angle isn't steep enough to lock the attack out from headshotting. As such the crit chance boost has been removed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/PA slightly increased cleave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2 Reduced slowdown during attack",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/L4/PA added slight lunge movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/L4 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3/L4 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Super Armor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1/H2 increased Damage to Monster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PA removed additional crit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Elven Spear",
+     "items": [
+      {
+       "text": "L1/L2/L4/H2 adjusted hit window & hitbox",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These changes should make landing headshots when aiming at the head with stab attacks more consistent. But keep in mind as the attacks are slightly slimmer, it’s also easier to miss completely.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/L4/H2 adjusted hit window & hitbox",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Hagbane Shortbow",
+     "items": [
+      {
+       "text": "Charged shot: Poison explosion now applies poison to Armored targets in the AoE.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hagbane’s niche is dealing with hordes, but it could only poison armored targets on direct hit. Now the explosion will also poison armored enemies, making it better in mixed horde situations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As the Hagbane tends to need quite a few arrows to do its job, it got a buff to its Max Ammo to allow careers that lack ammo increasing talents/perks to use the weapon as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charged shot: Poison explosion now applies poison to Armored targets in the AoE.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Swiftbow",
+     "items": [
+      {
+       "text": "Hipfire: Increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charged Shot: Increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charged Shot: Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Swiftbow does accelerate in its speed, but is lacking a bit too much in the damage department, this buff should make it both better at horde clearing and sniping specials.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Same as Hagbane, as the Swiftbow tends to need quite a few arrows to do its job, it got a buff to its Max Ammo to allow careers that lack ammo increasing talents/perks to use the weapon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Volley Crossbow: (Shade)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single shot: Now uses same bullet spread as Saltzpyre's Volley Crossbow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst shot: Now has an even spread between each bolt",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst shot: Total spread between bolts has been reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single shot: Increased Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst shot: Increased Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Some adjustments have been done to the “bullet” spread on the volley crossbow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Hipfire “bullet” spread could randomly shoot quite far to the sides, making a perfectly aimed shot by the player miss quite substantially. As such it now shares the more accurate bullet spread of Saltzpyres Volley Crossbow Hipfire.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Multishot “bullet” spread always shot the 1st bolt accurately, then a big jump aim punch happened between first and 2nd bolt, then the 3rd bolt hit basically the same spot as bolt 2. Now all three bolts are evenly spread and in total all inside a smaller spread.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Base damage has been slightly increased to improve efficiency on higher difficulties.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hipfire: Increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charged Shot: Increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Charged Shot: Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Volley Crossbow: (Shade)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single shot: Now uses same bullet spread as Saltzpyre's Volley Crossbow",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst shot: Now has an even spread between each bolt",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst shot: Total spread between bolts has been reduced",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single shot: Increased Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Burst shot: Increased Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Falchion",
+     "items": [
+      {
+       "text": "Reduced Chain time between PA → L1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Alongside the universal buff to 1H Mobility, we gave it a small quality of life buff to the unnaturally slow follow up between Push Attack → Light 1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Chain time between PA → L1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Axe & Falchion",
+     "items": [
+      {
+       "text": "L1 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Axe & Falchion is already a great weapon, this change is only for consistency’s sake regarding universal changes to axe attack cleave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Volley Crossbow",
+     "items": [
+      {
+       "text": "Single Shot: Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multishot: Increased Horizontal Spread between the 3 Bolts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multishot: Increased Stagger to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly increased Reload Speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Compared to the damage of the regular Crossbow, the Volley Crossbows sniping capabilities don't match up. Improved Headshot damage should bridge the gap between them for skilled players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multishot’s niche is hordes/mixed hordes, it already had the damage but could very easily get overrun if there was even one armored unit in the horde. With some extra Stagger towards Armored and a slightly wider hit area it should be able to handle mixed hordes even better.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A slight bump to Max Ammo that won’t mean much on its own, but it will allow Bountyhunter to sustain his ammo slightly better when using Scrounger weapon trait.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Single Shot: Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multishot: Increased Horizontal Spread between the 3 Bolts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Multishot: Increased Stagger to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Max Ammo",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly increased Reload Speed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Repeater Pistol",
+     "items": [
+      {
+       "text": "Bullet spread resets faster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Base Bullet Spread for every movement type (Standing, Walking, Crouching, Crouch Walking)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Bullet Spread gain per shot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly increased Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Close Range Damage to Berzerkers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Close Range Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Repeater Pistol essentially has three modes, spray and pray, sniping and the shotgun blast. Changes have been made to the bullet spread and headshot damage to bump the weapons sniping capabilities without altering the other two too much.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "With reduced bullet spread on the initial bullet, a quicker reset, and bigger bullet spread increase per shot, tap shooting should be more accurate than before while keeping the spray and pray just as inaccurate as before.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This along with some damage buffs should help the weapon with taking on specials and elites better on the short to mid ranges, but won’t excel like the crossbows in long range sniping as it quite quickly reaches its damage drop of range.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bullet spread resets faster",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Base Bullet Spread for every movement type (Standing, Walking, Crouching, Crouch Walking)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Bullet Spread gain per shot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly increased Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Damage to Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Close Range Damage to Berzerkers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Close Range Damage to Monsters",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Crowbill",
+     "items": [
+      {
+       "text": "L2 / L3 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 & H2 increased Cleave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 & H2 slightly reduced Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H3 increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PA slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As Crowbill heavy attacks are slower and feel like they have power behind them than other axes horizontal attacks, It’s been given the biggest cleave buff but in-exchange for a slight damage nerf to those attacks. However as the 3rd Heavy is an upper diagonal attack, it has a good angle to go for headshots, As such its been left without a cleave buff and instead amplified its headshot damage to make it a stronger single target attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L2 / L3 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 & H2 increased Cleave.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 & H2 slightly reduced Base Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H3 increased Headshot Damage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "PA slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Scythe",
+     "items": [
+      {
+       "text": "Weapon Special Attack now applies Burn a non-stacking Burn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Damage of Weapon Special Attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Not having the Weapon Special apply burn thematically seems wrong. So now it does in exchange for its upfront damage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The burn lasts for a few seconds and does not stack. The intention with this is to promote weaving the special into your melee combos, instead of an attack you spam. Spamming it will do less damage than before but in exchange keeping the burn up should result in slightly more dps, and allow for burn synergies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Weapon Special Attack now applies Burn a non-stacking Burn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced Damage of Weapon Special Attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Fire Dagger",
+     "items": [
+      {
+       "text": "L1/L2/L4 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3 now has the same Damage & Stagger as PA and applies the same Bleed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Sienna’s 1H Daggers’ Light Attack chain consists of three multi-target cleave attacks and one single target stab. To make the 3rd light attack (stab) feel more like what it shows, it's now the same as the Push follow up attack. It loses some cleave but gains bleed, higher headshot damage and stronger stagger.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To make up for the loss in cleave for the Light chain, the other three attacks have gotten a slight buff in cleave allowing them to cleave Marauders.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L1/L2/L4 slightly increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "L3 now has the same Damage & Stagger as PA and applies the same Bleed",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increase Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Mace",
+     "items": [
+      {
+       "text": "Increased Maximum Stamina",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Effective Block Angle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Push Radius",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "L1/L2 now applies Burn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly reduced Damage on L1/L2 & H1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 increased Stagger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 increased Stagger duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2/H3 applies unstackable burn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2/H3 has increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2/H3 & PA can now Cleave Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Armored pen on 1st hit for H2/H3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased maximum Movement speed slow on H1/H2/H3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This used to be Sienna’s Tanky option, but it’s undergone a lot of changes throughout the years, changing its role to more of a single target weapon. Today is another attempt at making it a tanky option again. The idea is to make it better at crowd control, make it feel a bit heavier and, while we’re at it, amplify its flaming identity by moving some of its upfront power into burning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The buffs to its block radius, stamina, push radius and cleave on Heavy 2 & 3 should make it much stronger at keeping enemies at bay. And with Heavy 2 & 3 now applying burn, this should make the Mace a great tool for helping the team control hordes of enemies, while slowly whittling them down with fire. Alongside this, the buff to Heavy 1 stagger & stagger duration should help with control against tougher enemies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To further amplify the flaming identity, Light 1 & 2 now applies burn. However, to adjust for the addition of burn and buffs to cleave & stagger, Light 1/2 & Heavy 1/2/3 upfront damage has been slightly reduced.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "While increasing the burn and staggering capabilities of the Mace will make it fill a role similar to the Flaming sword, it should still feel and play quite differently due to its lighter burn damage, tankier stats and better single target capabilities. Hopefully this version of the Mace will become a solid option for players who want to either lean into burn synergies, tank, or both.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Without further ado…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Maximum Stamina",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Effective Block Angle",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased Push Radius",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "L1/L2 now applies Burn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slightly reduced Damage on L1/L2 & H1.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 increased Stagger",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H1 increased Stagger duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2/H3 applies unstackable burn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2/H3 has increased Cleave",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "H2/H3 & PA can now Cleave Armored",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Increased Armored pen on 1st hit for H2/H3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Increased maximum Movement speed slow on H1/H2/H3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced Dodge Range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reduced number of Effective Dodges (aka Dodge Count)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Added various Weapon Poses and Versus skins to Lohner’s Emporium",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "These were previously available as a temporary reward for a Versus launch event, and are now purchasable with in-game currency.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Chaos Warriors with Shields can now be staggered by ‘shockwave’ stagger abilities, (like Mercenary’s Career Skill, or Ironbreaker’s ‘Gromril Curse’ talent).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updated some minor sound effects that were outdated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bug & crash fixes",
+     "items": [
+      {
+       "text": "Fixed a rare crash during enemy dismemberment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Cataclysm version of the ‘Blessed by the Father’ Okri’s challenge using the same icon as the Legend version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare crash that could occur when bots attempted to dodge a Monster/Lord.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the ‘Realm Divided’ painting was using an incorrect image.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Tower of Treachery fixes",
+     "items": [
+      {
+       "text": "Enemies can no longer spawn behind the locked gate that leads to the exit portal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the snow material in a building in Kruber’s version of the Pit of Death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Enabled missing geometry in the fiery Pit of Death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved enemy & bot pathfinding in certain areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual effect being visible after the intro cutscene ends.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Skittergate fixes",
+     "items": [
+      {
+       "text": "Made sure players are invincible when going into the warp and stay invincible until getting out from the warp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This should finally fix the sudden death syndrome bug that rarely occurred when travelling through the Skittergate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some issues with pacing not being properly disabled during the generator sabotage sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug that could cause more enemies spawning than intended during the end event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Cross-Character Weapons",
+    "Blunderbuss",
+    "Longbow",
+    "War Pick",
+    "Axe & Shield",
+    "Grudge Raker",
+    "Throwing Axes",
+    "Drakefire Pistols",
+    "One-handed Sword",
+    "Greatsword",
+    "Elven Axe",
+    "Elven Spear",
+    "Hagbane Shortbow",
+    "Swiftbow",
+    "Falchion",
+    "Axe & Falchion",
+    "Volley Crossbow",
+    "Repeater Pistol",
+    "Crowbill",
+    "Scythe",
+    "Fire Dagger",
+    "Mace"
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 13,
+    "balance": 82,
+    "other": 237,
+    "ps5": 0
+   },
+   "headline": "New Attack: Heavy 3. Only accessible from L2 → H3 (uncharged)",
+   "keyChanges": [
+    "Reduced slowdown on Light attacks",
+    "Increased number of Effective Dodges (aka Dodge Count)",
+    "Increased Damage to Armored"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1832700592800565"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-19T10:24:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.467Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-19T10:24:41.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.468Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-05-19T10:24:41.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.468Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.9.2",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.9.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-27T11:27:48.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash on Tower of Treachery and re-enabled it for play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the new portrait frame being too big.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Return to the Reik Fixes",
+     "items": [
+      {
+       "text": "Adjusted several hang ledges throughout the map.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some bombs spawning in the same spot as explosive barrels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock caused by detonating barrels in a way that caused no more barrels to spawn.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some situations that could cause Bots to behave oddly during the explosive barrel event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Plugged a spot where players could fall off the map in the Chaos camp.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed duplicate cannons showing up in the outro cinematic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some collision issues with terrain and ships.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Moved some respawn points in the Dawnrunner to prevent the camera from clipping into the ship when spectating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a bug where the beached chaos ships could be destroyed by melee attacks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some spots where players could get stuck.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Blocked off a small water area that was incredibly lethal. It’s for your own protection!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some ladders that the Bots couldn’t figure out how to climb.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Improved Bot pathfinding around some areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the explosive barrels sometimes clipping with the hatch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 16,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash on Tower of Treachery and re-enabled it for play",
+   "keyChanges": [
+    "Fixed the new portrait frame being too big",
+    "Adjusted several hang ledges throughout the map",
+    "Fixed some bombs spawning in the same spot as explosive barrels"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1817483467036317"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-27T11:27:48.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.463Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-27T11:27:48.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.463Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-27T11:27:48.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.463Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.9.1",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.9.1",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-21T13:09:14.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a crash when joining an ongoing match of Return to the Reik.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As a heads up, we also identified a guaranteed crash on Tower of Treachery on PC, and are temporarily disabling the level until we can solve it.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed a crash when joining an ongoing match of Return to the Reik",
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1816849002013964"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-21T13:09:14.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.462Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-21T13:09:14.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.462Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-11-21T13:09:14.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.462Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.8.0",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Patch 6.8.0",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-23T09:38:12.000Z",
+   "notes": [
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed a guaranteed crash in the level ‘Old Haunts’ and re-enabled it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed clipping from Engineer gauntlet on shields.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some environment visual bugs on Screaming Bell.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Geheimnisnacht",
+     "items": [
+      {
+       "text": "Geheimnisnacht is upon us, and the Skull of Blosphoros haunts these lands once more! From October 23 until November 2, you can find foul Chaos worshippers performing vile rituals to awaken this dark master, and it is up to you to stop them!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Seek the Skull of Blosphoros in the following levels",
+     "items": [
+      {
+       "text": "Righteous Stand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hunger in the Dark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Warcamp",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Old Haunts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Forsaken Temple",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Disrupt the ritual and secure the Skull of Blosphoros for an extra challenge. Select your courier with caution as there is no second chance of picking up the Skull during that mission once it has been lost.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Unlock new rewards",
+     "items": [
+      {
+       "text": "Complete Event Quests by disrupting the ritual and carrying the Skull all the way through the levels to earn unique rewards! There’s five new weapon illusions alongside a brand new portrait frame to unlock!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bardin's War Pick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Kerillian's Greatsword",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Saltzpyre's Axe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Sienna's Conflagration Staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Kruber's Sword",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Additionally, for the duration of the event there will be Double XP to be earned across all game modes!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Previous Rewards",
+     "items": [
+      {
+       "text": "If you missed your chance in previous years, worry not! Seek the Event section of Lohner’s Emporium of Wonders to purchase old rewards with shillings!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Without further ado…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Features & Tweaks",
+     "items": [
+      {
+       "text": "Enabled the Geheimnisnacht event, Keep decorations, event shop and event quests.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a new Portrait frame as well as five new weapon illusions:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Bardin's War Pick",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Kerillian's Greatsword",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Saltzpyre's Axe",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Sienna's Conflagration Staff",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Kruber's Sword",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Enabled the Skull of Blosphoros ritual on the following levels:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Righteous Stand",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hunger in the Dark",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Warcamp",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Old Haunts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Forsaken Temple",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Slightly increased the distance of the first Heavy Attack for Kerillian’s Greatsword.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "mergedGroups": [
+    "Fixes"
+   ],
+   "digest": {
+    "new": 7,
+    "fixed": 3,
+    "balance": 14,
+    "other": 9,
+    "ps5": 0,
+    "topNew": [
+     "Bardin's War Pick",
+     "Kerillian's Greatsword",
+     "Saltzpyre's Axe"
+    ]
+   },
+   "headline": "Complete Event Quests by disrupting the ritual and carrying the Skull all the way through the…",
+   "keyChanges": [
+    "Additionally, for the duration of the event there will be Double XP to be earned across all game modes!",
+    "Slightly increased the distance of the first Heavy Attack for Kerillian’s Greatsword",
+    "Fixed a guaranteed crash in the level ‘Old Haunts’ and re-enabled it"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1814309641437253"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-23T09:38:12.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.460Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-23T09:38:12.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.461Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-10-23T09:38:12.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.461Z"
+  },
+  {
+   "id": "warhammer-vermintide-2-55189@6.7.2",
+   "gameId": "warhammer-vermintide-2-55189",
+   "displayName": "Hotfix 6.7.2",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-09-09T08:57:20.000Z",
+   "notes": [
+    {
+     "title": "Hotfix 6.7.2 - 9th of September",
+     "items": [
+      {
+       "text": "This hotfix includes a handful of fixes and tweaks for Feast of Grimnir, as well as some grimoire fixes that mostly affect Horn of Magnus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Feast of Grimnir changes",
+     "items": [
+      {
+       "text": "Added and re-shuffled placements of ammo boxes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Tweaked grenade spawners.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Made sure all grenade spawners also spawn fire grenades",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed collision issues in Horn of Magnus.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Tweaked the collisions of Grimoires to prevent issues where they weren’t grabbable when they should.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Feast of Grimnir fixes",
+     "items": [
+      {
+       "text": "Added extra collision in various places to prevent the Cog or Barrels from getting out of bounds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Filled in some small holes in walls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 4,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added and re-shuffled placements of ammo boxes",
+   "keyChanges": [
+    "Fixed collision issues in Horn of Magnus",
+    "Tweaked the collisions of Grimoires to prevent issues where they weren’t grabbable when they should",
+    "Added extra collision in various places to prevent the Cog or Barrels from getting out of bounds"
+   ],
+   "sourceIds": [
+    "steam-552500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/552500/view/1809869180190859"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-09T08:57:20.000Z",
+      "verification": "official",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.459Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-09-09T08:57:20.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-552500",
+      "checkedAt": "2026-12-02T17:23:29.459Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2025-09-09T08:57:20.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T17:23:29.459Z"
+  }
+ ],
+ "issues": []
+}

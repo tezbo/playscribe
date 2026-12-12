@@ -1,0 +1,4186 @@
+{
+ "game": {
+  "id": "subliminal-233669",
+  "igdbId": 233669,
+  "name": "Subliminal",
+  "cover": {
+   "imageId": "coasaz",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coasaz.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4lp6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4lp6.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "subliminal-233669@1.0.9.2",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.9.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-11-20T04:45:07.000Z",
+   "notes": [
+    {
+     "title": "💡 Important Notes",
+     "items": [
+      {
+       "text": "For a more comprehensive overview of the major features in v1.0.9, please refer to the overview post we made!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new setting in the Graphics category to toggle Async Compute.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This setting was previously hardcoded to be used depending on your GPU.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new settings to customize the backdrop radius (I.e. how rounded these appear) on HUD Icon and Subtitle elements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new Color Filter and Color Intensity setting for the Colorblind settings in the General category.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The Color Filter setting has three options for Deuteranope (Green-Weak vision), Protanope (Red-Weak vision), and Tritanope (Blue-Weak vision) users.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Color Intensity setting effects the strength of the applied Color Filter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The old setting has been renamed to Puzzle Assist.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added new settings to the HDR section of the Graphics category, adding support for Paper White and separated UI Brightness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a dedicated button in the General category, allowing players to view the Credits while in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added support for Intel Xe Low Latency (XeLL) and AMD Anti-Lag 2, now available when the Upscaler setting is set accordingly, and if supported by your GPU.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Adjusted DLSS Ray Reconstruction to reduce noise in areas with heavy volumetric fog usage.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Some areas that benefit from this change include the Waterworks and Playplace areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The breathing SFX previously introduced in v1.0.9 is now only available when the Limited Sprint modifier is active.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Interaction Outlines for some interactable objects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Dark Playplace (Part Two)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added several new effects in this area, derived from Archives and older pre-release versions of this area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare issue causing some levels to incorrectly be loaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "This could also cause a softlock in certain parts of the Playplace, or some objects to not appear in the Waterworks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed additional issues causing effects to appear less pronounced than they were in v1.0.3.x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dev Note: This issue was not fully resolved in v1.0.9.1, despite original belief that it was. Additionally, this also resolves an issue where various in-game video media appeared with washed-out colors compared to v1.0.3.x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing Interaction Outlines to not display properly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the DLSS Frame Generation setting options to appear incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "(HOTFIX) Fixed an issue causing several visual elements in the Demo Title Screen to appear incorrectly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(HOTFIX) Fixed an issue causing the Begin button in the full game Title Screen to not match with the related visual element.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an incorrect description being used for the HUD Backing Opacity setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the HDR settings to apply incorrectly on some occasions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing some UI elements to not be properly centered.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Basement (Intro)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Memory Frame paintings to be missing certain effects, due to modifier logic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Waterworks (Main Area)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing incorrect textures on some meshes, due to modifier logic.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various cases of decal clipping.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain objects to re-appear after being previously removed from the erase switch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Waterworks (Memory Loop)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing some sound effects to persist after leaving the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an out-of-bounds exploit caused by using the Fire Alarm then going through the closing adjacent door, if opened.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dev Note: These doors normally close to unload any other loaded loop hallways, before then loading the next area once the next door is opened.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "An additional issue has also been fixed where this door would be inaccessible after it closed, unless you walked away and back towards it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Dark Playplace (Part Two)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential out-of-bounds exploit.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various pieces of missing ambient sound effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If possible, also include a screenshot of the crash reporter window, so that we can locate your report on our end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 26,
+    "balance": 1,
+    "other": 14,
+    "ps5": 0
+   },
+   "headline": "Added a new setting in the Graphics category to toggle Async Compute",
+   "keyChanges": [
+    "Added a new Color Filter and Color Intensity setting for the Colorblind settings in the General category",
+    "Added several new effects in this area, derived from Archives and older pre-release versions of this area",
+    "Adjusted the Interaction Outlines for some interactable objects"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1849827110430862"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-11-20T04:45:07.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.555Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.555Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.9.1",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.9.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-29T22:00:06.000Z",
+   "notes": [
+    {
+     "title": "💡 Important Notes",
+     "items": [
+      {
+       "text": "For a more comprehensive overview of the major features in v1.0.9, please refer to the overview post we made!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upgraded Unreal Engine from 5.8.3 to 5.8.4.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various changes to improve stability during shader (PSO) precompiling.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various changes to improve stability during the credits screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Playplace (Maintenance Halls)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various visual and performance improvements to the new archives-inspired sequence from v1.0.9.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Emotional Encouragement Zone in this section has also been moved to the first Bounce House section, allowing the Emotionally Secure achievement to be obtainable without modifiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues when using numpad keys.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Memory Glow effects appearing less pronounced than they were in v1.0.3.x",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing Walter Pedistols to sometimes play an extra audio event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue allowing the player to pause whilst in the credits screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the credits screen to occasionally last longer than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing part of Low Texture Quality to not be applied.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain materials to be displayed incorrectly on the Low and Medium Reflection Quality settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing lights to pop-out earlier than intended when using Low Shadow Quality or Low Lumen Quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing textures to display at a higher quality then intended when using Medium Texture Quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the \"Reset All\" button in the \"Keybinds\" section to not fully update while in-game.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Basement (Intro)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the commercial audio and video to become desynced over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the light from the TV to appear offset from the actual screen, causing a weird appearance at certain viewing angles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Basement (Ending)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing incorrect visuals for Depth of Field at certain locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Waterworks",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing various hint key glyphs to not appear correctly on certain quality settings or at certain camera angles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Playplace (Main Area)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the commercial audio and video to become desynced over time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a script error when initially loading this area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If possible, also include a screenshot of the crash reporter window, so that we can locate your report on our end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 21,
+    "balance": 0,
+    "other": 12,
+    "ps5": 0
+   },
+   "headline": "Fixed various issues when using numpad keys",
+   "keyChanges": [
+    "Fixed Memory Glow effects appearing less pronounced than they were in v1.0.3.x",
+    "Fixed an issue causing Walter Pedistols to sometimes play an extra audio event",
+    "Fixed an issue allowing the player to pause whilst in the credits screen"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1847920302236500"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-29T22:00:06.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.553Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.554Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.9",
+   "gameId": "subliminal-233669",
+   "displayName": "Update 1.0.9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-10-05T23:00:39.000Z",
+   "notes": [
+    {
+     "title": "💡 Important Notes",
+     "items": [
+      {
+       "text": "For a more comprehensive overview of the major features in this update, please refer to the overview post we made last week!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update has a larger download size then our normal patches, primarily due to significant engine changes as well as various packaging optimizations. Future patches in v1.0.9 will return to a more normal download size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update also brings a video codec swap from H.264 to Bink 2 for all media files.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This was primarily done to improve compatibility with non-windows platforms, and those experiencing issues related to this content should file a report with our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additionally, alongside this update's release, Subliminal is officially Steam Deck Verified!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "There will be a note mentioning a lack of external controller support, due to an older build being used for review. This has been fixed for the release today and shouldn't have any issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a retroactive change, Touchscreen support has been disabled due to issues found with our correspondence with Valve, and since this has never been officially supported as an input option.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Upgraded Unreal Engine from 5.7.4 to 5.8.3.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various changes to reduce file size, improve performance, and improve compatibility across other platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various changes to remove loose actors and resolve various mesh, collision, and SFX issues across the episode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added support for multiple controllers controlling the same player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added over 50 new in-between save points, accessible through a new \"Continue\" option on the Title Screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dev Note: We are looking at additional feedback for expanding this option into the Memory Load screen, to allow these to be selectable checkpoints.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Revamped all out-of-gameplay UI Effects, using more optimized shaders and taking on a more VHS-style look.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This effect can be controlled through the \"UI Effects\" option, which is also a slider to allow more control over the effect intensity.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For a look similar to the v1.0.3 and lower effects, set this option to around 50%.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Dev Note in the Title Screen for improved visibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added Modifiers, a set of options that allow players to customize the game more to their liking, in addition to also allowing us to bring bigger changes to the game sooner through feature-flagging.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "See the post mentioned in the Important Notes for more details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dev Note: Due to severe audio issues, Developer Commentary will be made available in a separate v1.0.9.x patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-Implemented the Breathing Audio, originally cut from launch due to various issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This can now be heard depending on how long the player is sprinting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dev Note: We are looking at additional feedback for adding an option to configure the volume for this effect, in a similar way that we handled Footstep SFX in the past.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Light Shift mechanics are now usable again while traversing through Squeeze Paths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Being \"frozen\" will now disconnect any active light tethers to the player instead of just turning off the flashlight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed an outdated HUD element for the Ticket Station. The machine itself now conveys the proper info, similarly to Keycard Slots.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Memory Save Icon now respects the \"HUD Icons\" setting and is no longer always enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This icon will also now appear when achievements are earned.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Fun-O-Meter UI Widget can now be toggled with the \"Tutorials\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Collectable Interaction hint has been adjusted with proper glyph support for both Gamepad and Mouse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Overhauled the Settings Menu, allowing for better performance, visuals, and accessibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Several settings have been moved into a new Post Processing sub-section, available at the bottom of the Graphics category.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The colorblind mode setting has been moved to the General category.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Hit Lighting Mode setting has been moved to the Graphics category, under the HWRT (Hardware Raytracing) setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added several new descriptions for previously existing settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new status indicator on the Graphics category to indicate the GPU's Async Compute and Hardware Raytracing support",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "If marked as Limited, the device in question may experience increased instability or in worse-cases crashing when using certain options (Primarily, Hardware Raytracing)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A setting for Async Compute is currently planned to be introduced in an upcoming v1.0.9.x patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a Low Quality Preset, tailored primarily for the Steam Deck and similar-spec devices.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Due to hardware checks being revamped for this change, the Graphics Preset and its sub-settings have been reset to their new defaults.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the minimum Screen Percentage to be 30% instead of 40% to retain parity with the minimum Screen Percentage from upscaler settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added various new settings to customize the in-game crosshair.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added settings for customizing Controller Vibration and Deadzone threshold.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added settings for customizing the scale of HUD Icons and Subtitles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added settings for individually customizing the visibility of specific HUD Icons.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added settings for customizing the backdrop opacity for HUD Icons and Subtitles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added initial settings for customizing HDR functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added experimental settings for customizing the in-game Sharpness and Film Grain intensity",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These effects are only used and customizable when the Experimental FX modifier is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Basement (Intro)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the lighting and VFX behaviors for the Shadow Figure sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added minor SFX changes to the new area introduced in v1.0.3.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Waterworks (Main Area, Deep Storage & Maintenance Halls split)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The original mesh coloring, for slides and other objects, is now restored if using the Classic Environments modifier, including the original narration for certain areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Waterworks (Maintenance Halls)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The original puzzle in this area is now restored if using the Classic Mechanics modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Deep Storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Two new rooms in the light puzzle area can now be explored again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These were previously removed in older releases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The original puzzle in this area is now restored if using the Classic Environments and Classic Mechanics modifiers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dark Playplace (Part One)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The timings used for the chase are now more similar to launch (more difficult) when the Classic Mechanics modifier is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added chains to the top of the Sensor Lights in the puzzle just before the chase, so they are no longer visibly floating.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Dark Playplace (Part Two)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-implemented the missing ambient score that would play when approaching and encountering Smile.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This track has been revamped from what we had originally planned for launch, before it was cut, and is now more thematically fitting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The pitfall is now able to be present again if using the Classic Mechanics modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The combination lock for the doors puzzle is no longer re-generated upon death, but also now is reset (The lock and gate closed) upon death.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A new chase sequence, originally scrapped prior to launch, is now present after opening the locked gate near the end of the area, if Classic Mechanics is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a flickering roof light to one of the areas after the combination lock puzzle, to preserve more of the areas original lighting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "When using Colorblind mode, the numbers for each of the puzzle doors are now present again, but in a different location on the doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Playplace (Main Area)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The timings used for the chase are now more similar to launch (more difficult) when the Classic Mechanics modifier is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The tree logs, present here and in other areas, now have their light-up effects restored if using the Classic Mechanics modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The retry voice lines for failing the Fun-O-Meter are now restored if using the Classic SFX modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Subsequently, the Fun-O-Meter is now able to restart 3.5s sooner, if these voice lines are not in use.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added additional crouch volumes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added subtitles support for the Memory Glitch sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Playplace (After Chase)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The storage closet near the start of this area is now accessible again.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "I don't know why some refer to this as the Broom Closet... :/",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Playplace (Maintenance Halls)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added a new archives-inspired sequence to reach the next area, replacing the puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The original puzzle can still be played if using the Classic Environments modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Arcade section, to be more on par with the Erase Ending in terms of quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The original environment can still be played if using the Classic Environments modifier.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additional improvements, in terms of exploration and interactivity, are slated to arrive with v1.1s update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bounce House",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The original light puzzle area will now be present if the Classic Environments and Classic Mechanics modifiers are enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The timings used for the chase are now more similar to launch (more difficult) when the Classic Mechanics modifier is enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added additional effects for the Memory Crack sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "General",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing DLSS Ray Reconstruction to not appear as intended, due to down sampled reflections.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Users on older versions can use the following command to apply this fix: r.Lumen.Reflections.DownsampleFactor 1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Setting the Reflections Quality to Unreasonable will now also perform the same CVar as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the loading screen able to appear as the incorrect colors in some circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the A Seamless Journey and Every Thread Unwoven achievement to be un-obtainable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Those who have been affected by this issue, but currently meet the requirements, will have these achievements awarded upon first launch of this update.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some font glyphs being missing when using the Turkish language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Depth of Field setting not effecting non-player elements, such as sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain text in the Title Screen being able to wrap around the screen on certain languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Press Anywhere to Continue section of the Title Screen being able to accept gamepad input.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the ending icons from older save data to remain present on the Title Screen after using the Reset button in the Memory Load screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various edge-cases with the Virtual Cursor controls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues with translucent effects popping out or otherwise thinning at certain focal distances (Primarily observed when Depth of Field is enabled)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Users on older versions can use the following command to apply this fix: r.Translucency.AutoBeforeDOF -1",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing insufficient/broken crash log data to be provided when sending crash reports.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing movie files to not be playable on most non-windows platforms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues with player crouch behaviors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the incorrect crosshair color to be displayed if the player looks between certain objects too quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the flashlight to not be usable while standing in certain exclusion volumes present throughout the episode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential crash when first using the Memory Meter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the footstep sound effects sometimes using the incorrect material reference.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue, primarily in Empty Space or the Playplace, where a player could interact with Circle Cutouts after they were \"locked\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to have to re-press the sprint key, if sprinting was disabled by the Conscience, then later re-enabled while the player was still holding the sprint key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Memory Meter icon to not be properly disabled when changing the \"HUD Icons\" setting while the icon was on screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed potential issues with repetitive \"Memory Save\" events.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Interactable Items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing \"Soft\" material pickup items using a \"Loud\" sound.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect or missing impact SFX with pickup item for meshes tagged as Rope, Banded Net, Cloth, or Inflatable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed player settings not being properly read for certain Hints throughout the episode, causing them to potentially not display.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an animation issue with certain doors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain metadata being lost when picking up Smile Plushies.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed potential animation issues with Combination Locks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the default glow on some parts of Soda Machines being incorrect.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some parts of Soda Machines remaining lit, even when the machine breaks down after repeated uses.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing interaction outline support for button walls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Empty Space",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed a redundant crouch volume from the Playplace section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing water effects on one of the sprayers in the Waterworks section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Basement (Intro)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed additional visual and movement issues from the new area introduced in v1.0.3.5",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various collision and SFX issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Waterworks (Maintenance Halls)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to unload parts of Deep Storage before the door becomes locked.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the initial Memory Loop cycle having incorrect collision triggers.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several missing decals for the Wonder Off path that were present in previous releases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed decals for the Wonder Off path not disappearing when entering the Memory Loop section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the collectible in the Wonder Off path always showing up, even if already collected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor clipping on the wires in the section before the Memory Loop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various cases of visible object pop-out while progressing through Memory Loop cycles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an animation error with the doors in the Memory Loop, when pulling the alarm while also opening a door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Deep Storage",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to bypass the Screen Crack trigger for warping to Dark Playplace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect crouch volume settings near the secret room, causing various issues during and after the related sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pickup objects being visible during the secret room sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Playplace (Main Area)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to re-activate the Emotional Encouragement Zone voice lines after it has already been completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one of the Generator videos only able to be played once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several broken object bindings during the Wall Bash sequence, restoring the physics for several objects in said sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed certain events triggering too early during the ending of the chase sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the collapse sequence near the ending of the chase sequence not properly resetting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Playplace (After Chase)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed part of the Smile Peek sequence being offset",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player having an incorrect crouch scale if loading into this level from Memory Load.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rendering issue when using the Warp Light multiple times.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one of the circle cutouts in the Walter puzzle area being marked non-walkable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing Walter to get stuck in certain positions before the circle cutout.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player having an incorrect crouch scale if entering the entrance to the Bounce House areas, then leaving it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Ventilation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various missing and incorrectly configured crouch volumes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If possible, also include a screenshot of the crash reporter window, so that we can locate your report on our end.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 19,
+    "fixed": 70,
+    "balance": 4,
+    "other": 72,
+    "ps5": 0
+   },
+   "headline": "Added support for multiple controllers controlling the same player",
+   "keyChanges": [
+    "Added several new descriptions for previously existing settings",
+    "Added various new settings to customize the in-game crosshair",
+    "Added settings for customizing Controller Vibration and Deadzone threshold"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1845383656394822"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-10-05T23:00:39.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.546Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:25:21.551Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.3.5",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.3.5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-18T05:59:59.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Improved shader compiler reliability and coverage.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added some additional areas to explore throughout the episode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These additions have been partially brought in from v1.1 and The Archives.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "(HOTFIX) Adjusted one of the Playplace Emotional Encouragement zones to no longer be active during the Fun-O-Meter event.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed missing footstep SFX across various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed additional object clipping/seam issues across various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some lights having an incorrect draw distance across various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue allowing the player to see out of bounds when falling from the Bounce House light puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an animation issue with the Fun-O-Meter UI widget.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain slides to remain enabled during the Fun-O-Meter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a lighting de-sync if the player fails the first part of the Bounce House chase in the first few seconds.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the top part of the Loading screen background being offset by a pixel, causing it to be see-through on certain resolutions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some animation issues that could occur during the Erase Ending areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing various silent material warnings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 10,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Improved shader compiler reliability and coverage",
+   "keyChanges": [
+    "Added some additional areas to explore throughout the episode",
+    "Fixed missing footstep SFX across various levels",
+    "Fixed additional object clipping/seam issues across various levels"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1835871199302977"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-18T05:59:59.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.544Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.544Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.3.4",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.3.4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-06-09T01:59:41.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Added a new \"SFX Volume\" option in \"Audio\" settings for improved configurability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a new \"Crosshair Scale\" setting in \"Immersion\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Additional scaling options are in the works for the upcoming v1.1 patch -- stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added initial support for \"Colorblind Mode\" as a new \"General\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This option was initially built for launch but removed due to issues in its design and functionality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We will be evaluating feedback on this option, while development continues on the v1.1 patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-added the Dark Playplace puzzle originally removed in the original v1.0.3 patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This area has also been altered for Colorblind support and for some additional detailing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved the Shader Compilation screen to trigger if the GPU is changed or updated.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Users launching this patch for the first time will see this screen again, due to save file changes related to this change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Misc. build size and performance improvements.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Misc. system preparations for some features in the upcoming v1.1 patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "(HOTFIX) Fixed \"Shadow Quality\" Medium and High having an incorrect flag set, causing lighting and shadow issues compared to v1.0.3.3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(HOTFIX) Fixed the player not being teleported during the Waterworks breakroom sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed many additional issues of object clipping and being able to see out of bounds in certain areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Watching Clock, Memory Meter, Collectable, and Combination Lock tutorial hints to become stuck, if the option was changed while these were displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an animation issue that could occur when closing fence gates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an animation issue that could cause a visual de-sync when approaching Erase Switches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an incorrectly placed light near the Playplace Erase Switch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed incorrect lighting settings during one of the Memory Loop sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential issue that could cause some achievements to not be properly awarded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue allowing the player to still interact with the Title Screen whilst ejecting or during certain animations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to be pushed away from certain doors unintentionally during certain sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player camera to become displaced when interacting with Foam Cannons in Playplace and Spray Cannons in Waterworks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing Interaction Outlines to still be present when controlling Foam Cannons in Playplace and Spray Cannons in Waterworks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to rarely move in the wrong initial direction when using Squeeze Paths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to rarely be placed at the opposite end of a Squeeze Path when using it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the \"Foley Volume\" setting to effect more sound effects than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "As mentioned above, a new \"SFX Volume\" setting has been added to improve audio control.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing several UI-related sound effects to only be affected by the \"Master Volume\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain objects to not be erased from the final Erase Switch before the Erase Ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain levels in the Playplace to remain loaded when failing the first portion of the chase sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Subliminal logo to disappear on the title screen, when clicking RESET in Memory Load, then clicking BEGIN on the next screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing the broken Memory Meter to not be usable after being collected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing parts of the Shader Compilation screen to flicker, mainly the progress bar and tasks completed areas.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue causing the player to be able to move early during a Memory Disposal sequence, causing visual issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential softlock during the final puzzle area before Memory Disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player's crosshair to become invisible in certain scenarios when falling in Memory Disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential softlock during the Playplace Maintenance Halls puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential softlock when completing the Basement challenge prior to the ROT ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a potential issue causing incorrect lighting in the Waterworks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the VHS Tape collectible to not have an Interaction Outline, if enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an oversight allowing the player to zoom in and out during certain sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the \"Shadows Quality\" setting to be overridden by the \"Lumen Quality\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the High \"Textures Quality\" setting to use the incorrect material quality level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual issue that could occur when entering the Bounce House levels from the Childhood Memories Memory Loop.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the player not un-crouching when taking the slide down from the aforementioned Memory Loop into the Bounce House levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various cases of missing Footstep SFX when walking on certain props across various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 35,
+    "balance": 0,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added a new \"SFX Volume\" option in \"Audio\" settings for improved configurability",
+   "keyChanges": [
+    "Added a new \"Crosshair Scale\" setting in \"Immersion\"",
+    "Added initial support for \"Colorblind Mode\" as a new \"General\" setting",
+    "(HOTFIX) Fixed the player not being teleported during the Waterworks breakroom sequence"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1834602721200577"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-06-09T01:59:41.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.542Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.543Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.3.3",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.3.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-15T03:18:21.000Z",
+   "notes": [
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue causing logs to be spammed and become extremely large from DLSS messages.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue causing the \"A Seamless Journey\" achievement to sometimes not be awarded correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Memory Meter to be partially visible during certain sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing one of the Emotional Encouragement line subtitles to remain stuck on screen, if enabled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed additional issues of object clipping and being able to see out of bounds in various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that could cause the pause menu to be silently duplicated, eventually resulting in a game crash if repeated.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(HOTFIX) Fixed a regression allowing players to pause while the Loading screen was still present",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(HOTFIX) Fixed a regression preventing achievements from being awarded in certain scenarios",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 7,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an issue causing the \"A Seamless Journey\" achievement to sometimes not be awarded correctly",
+   "keyChanges": [
+    "Fixed an issue causing the Memory Meter to be partially visible during certain sequences",
+    "Fixed additional issues of object clipping and being able to see out of bounds in various levels",
+    "(HOTFIX) Fixed a regression allowing players to pause while the Loading screen was still present"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1832700592790803"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-15T03:18:21.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.541Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.541Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.3.2",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.3.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-14T01:34:18.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Reworked the \"A Seamless Journey\" achievement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "No longer requires doing a full Memory Load reset, if the player achieved \"Reality Check\" beforehand.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Endings that are achieved deathless from this patch onwards now display their icon as gold in the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-added the whiteboard hint for the Combination Lock puzzle after Waterworks.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added full support for DLSS Multi-Frame-Generation X5 and X6 for 50-series GPUs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Added support for DLSS Frame Generation to be used with VSync in some cases.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The \"VSync\" option will no longer be greyed out in this scenario, if supported.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted timings and lighting during the first Bounce House chase sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed a script error that could occur when picking up the broken Memory Meter in the Bounce House levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing two collectibles in the Playplace to have incorrect collision settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression with Smile Plushes, causing certain behaviors to not work correctly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Memory Meter to become blurry if you threw a pickup object while holding the meter.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to sometimes have incorrect movement settings when entering the Playplace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to be unable to move if they died during certain sequences in Memory Disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an audio warning that could occur when interacting with conveyors in Memory Disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain objects in Memory Disposal to remain visible after their related sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to respawn with the incorrect scale when failing the Playplace chase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain respawn sequences to end early when falling during the Playplace chase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to have the incorrect Memory Meter level during the first part of the Playplace Maintenance Halls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing various Memory Meter effects to last longer than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various meshes and collisions being missing or incorrect in various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the incorrect ambience to play after the Bounce House memory crack section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 14,
+    "balance": 2,
+    "other": 7,
+    "ps5": 0
+   },
+   "headline": "Reworked the \"A Seamless Journey\" achievement",
+   "keyChanges": [
+    "Adjusted timings and lighting during the first Bounce House chase sequence",
+    "Fixed an issue causing two collectibles in the Playplace to have incorrect collision settings",
+    "Fixed a regression with Smile Plushes, causing certain behaviors to not work correctly"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1832700592787828"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-14T01:34:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.540Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.540Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.3.1",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.3.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-09T08:07:00.000Z",
+   "notes": [
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed a regression causing various issues loading Memory Disposal, when going through the Squeeze Path before it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing the Memory Meter to be receiving decals when it shouldn't in certain scenarios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various invisible walls in the Playplace having incorrect collision settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing the player to be able to see out of bounds when doing the Unfocused route in the Playplace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a script error that could occur when failing the Playplace chase sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing incorrect player settings to be applied when going down the Red Slide in the Playplace Maintenance Halls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing incorrect or missing collisions on certain map geometry in the Playplace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing certain sequences to not appear or play in the Bounce House levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain invisible walls in Memory Disposal to become visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visual issue with the Memory Meter, in relation to Motion Blur and needle movement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Fire Extinguisher spray effect to not render correctly in certain cases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing the Credits screen to not correctly be displayed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 12,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed various invisible walls in the Playplace having incorrect collision settings",
+   "keyChanges": [
+    "Fixed a script error that could occur when failing the Playplace chase sequence",
+    "Fixed an issue causing incorrect or missing collisions on certain map geometry in the Playplace",
+    "Fixed a regression causing certain sequences to not appear or play in the Bounce House levels"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1832065502817021"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-09T08:07:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.539Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.539Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.3",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-05-09T01:14:29.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Reworked the Memory Meter to serve a more significant part in the story.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Various story details (Both hidden and visible details), SFX, VFX, and more have been altered as part of this change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked the VFX and SFX when starting a new game, based off a previously scrapped feature.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked Throw/Hold UI Indicators, for both in-game and menu UI displays.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked the Apply/Revert UI in the Settings screen for a more polished and visually consistent appearance.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Reworked lighting for the conveyors in Memory Disposal, to no longer come from floating sources.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Re-added a previously removed easter egg in The Basement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Re-added a previously removed easter egg in an early Bounce House level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Restored the Memory Lane minigame to its launch (v1.0, v1.5.0) state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We apologize to those who found this minigame to be more difficult in recent patches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Emotional Encouragement Zone in the Playplace to only be present after activating one of the switches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Previously, this zone was active immediately upon entering this area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Smile Plush to no longer be \"allergic\" to all pickup objects, just itself.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "It also can no longer be thrown away, due to being too big to fit in the trash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added two new usable pickup objects: Water Guns and Fire Extinguishers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "These can be found in various areas of the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "These objects can also no longer be thrown away, due to being too big for the trash.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Water Guns can be refilled over time via positioning the object under a source of water flow.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "More pickup object interactions will be appearing in future updates; stay tuned!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted Toy Guns to now have dynamic mass, based on the ammo loaded into it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This change also applies to both new pickup object types as well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the sound effect that was present when the Conscience slowed down the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Only a HUD indicator is still used for this scenario.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed the colored door lock puzzle from the Dark Playplace level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed various unused media files, to reduce build size.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance in the Waterworks for certain areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Various audio adjustments to resolve issues of audio being too quiet or in the incorrect sound bank.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players will notice different sounds are now affected when adjusting different \"Audio\" settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance in various UIs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue that could cause certain Emotional Encouragement zones to not properly function.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing objects to still be usable while plugging in the cable in The Basement.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various meshes clipping through walls or otherwise being missing/mis-aligned in certain levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various material and script issues in the Erase Ending rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing incorrect voice lines to be played when first entering the Bounce House rooms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed pickup objects being able to hit invisible walls in certain Bounce House levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a script error that could occur with certain types of cable wires.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Removed an extra light switch being present in the full episode version of The Basement erase room, that was not present in the demo version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an audio issue causing a hard cutoff to be present for interacting with Walter or with the Red (Moveable) Sensor Light.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the Memory Meter to not be usable in certain scenarios.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed cases of the Credits Screen persisting longer than intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain parts of Waterworks to remain loaded after leaving the area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues causing the \"Color Fringe\" setting to not be respected for certain visual effects.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various pickup objects (As well as the Memory Meter) clipping when held by the player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 14,
+    "balance": 8,
+    "other": 21,
+    "ps5": 0
+   },
+   "headline": "Added two new usable pickup objects: Water Guns and Fire Extinguishers",
+   "keyChanges": [
+    "Improved performance in the Waterworks for certain areas",
+    "Improved performance in various UIs",
+    "Reworked the Memory Meter to serve a more significant part in the story"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1832065502816608"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-05-09T01:14:29.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.537Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.538Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.2.3",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.2.3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-21T18:30:00.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Adjusted timings of certain challenge sequences to be fairer to first-time players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Simplified and reduced the difficulty of certain Bounce House puzzles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Removed older assets used in one of the Memory Loop areas, to avoid confusion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed the player crosshair sometimes being in the incorrect state when starting the game using \"Memory Load\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor collision issues with Security Cameras.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor collision issues with the chains in Memory Disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to see out of bounds in various levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to re-enter the area prior to the PlayPlace, from the gated entrance door.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a missing interaction cooldown on the gated PlayPlace entrance door, causing audio issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an audio clip in one of the Bounce House areas persisting if the game was exited while it was playing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues with Memory Disposal, causing various forms of instability during the chase sequences.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a regression causing the Emotional Encouragement achievement to be un-obtainable, due to a missing trigger in the PlayPlace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 9,
+    "balance": 1,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Adjusted timings of certain challenge sequences to be fairer to first-time players",
+   "keyChanges": [
+    "Fixed minor collision issues with Security Cameras",
+    "Fixed minor collision issues with the chains in Memory Disposal",
+    "Fixed being able to see out of bounds in various levels"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1830163047269276"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-21T18:30:00.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.536Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.536Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.2.2",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.2.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-16T15:30:08.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Adjusted \"Interaction Outlines\" support for certain doors to be more consistent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added \"Interaction Outline\" support for Soda Machines.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed a minor texture material issue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various audio issues and regressions from the prior patch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the challenge prior to the Rotten Ending to either begin in the wrong state or begin too early.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an out-of-bounds exploit in the Bounce House levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a script error that could occur when changing the \"Interaction Outlines\" setting when in a level containing Lily's scarfs.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 5,
+    "balance": 1,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added \"Interaction Outline\" support for Soda Machines",
+   "keyChanges": [
+    "Adjusted \"Interaction Outlines\" support for certain doors to be more consistent",
+    "Fixed a minor texture material issue",
+    "Fixed various audio issues and regressions from the prior patch"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1830163047257809"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-16T15:30:08.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.535Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.535Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.2.1",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.2.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-15T16:08:05.000Z",
+   "notes": [
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed an issue causing the light switches to be un-usable if failing the challenge just before the Rotten Ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the moveable Sensor Light in the Waterworks Maintenance Halls spawning in the incorrect position.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an edge case allowing the player to bring a light into the Ventilation level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various audio and script errors in Memory Disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various visual issues in the Bounce House levels.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an out-of-bounds exploit in the Playplace Maintenance Halls.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the combination lock in the puzzle prior to entering Memory Disposal not being color-coded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a clipping piece of map geometry in the Playplace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 8,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Fixed an edge case allowing the player to bring a light into the Ventilation level",
+   "keyChanges": [
+    "Fixed various audio and script errors in Memory Disposal",
+    "Fixed various visual issues in the Bounce House levels",
+    "Fixed an out-of-bounds exploit in the Playplace Maintenance Halls"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1830163047255380"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-15T16:08:05.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.534Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.534Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.2",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-14T21:59:18.000Z",
+   "notes": [
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Reworked several puzzles, mechanics, and environments for an overall better user experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This also includes various fixes to several environments, including Memory Disposal and its chase sequence.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Updated the Clock Hint in the Basement to be a shorter length, improving localization support.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Various Setting changes and adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The \"HUD Icons\" setting is now enabled by default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the GPU name format for the \"Graphics\" settings menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added \"Hit Lighting\", \"Dirt Mask\", and \"Color Fringe (Chromatic Aberration)\" settings to the \"Immersion\" category.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added \"Smart Crouch\" to the \"Controls\" category, allowing customization of certain player crouch behaviors.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added \"AO (Ambient Occlusion) Quality\" to the \"Graphics\" category.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Moved the \"Depth of Field\" and \"Motion Blur Amount\" settings from \"Graphics\" to \"Immersion\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved performance when using the \"APPLY\" button in \"Graphics\" settings.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted object support for \"Interaction Outlines\" setting, when set to \"ALL\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted how key names \"L-Click\", \"R-Click\", \"M-Click\" are displayed to be more recognizable.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Outside of gameplay, the names are now \"Left Click\", \"Right Click\", and \"Middle Click\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For In-Game-UI or other gameplay areas, an image of the mouse is now used to display these keys, similar to gamepad inputs.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Re-enabled \"Toggle Narration\" functionality and added a HUD Icon while the audio is muted from this key being pressed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the Flashlight HUD Icon to now be separate indicators of the player having/using their light.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjusted the frequency of hints when hovering over Squeeze Paths.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed a misplaced Emotional Encouragement zone in the Playplace Entrance area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an incorrect voice-over being used for the Security Cam Intro, when using \"Chinese (Simplified)\" Voice Language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various audio issues that could occur during the Arcade Ending.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an animation issue with the Arcade Ending gate.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one of the indicators in the Memory Load UI appearing dashed instead of solid.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed AMD RX 9000 series GPUs not using Hardware Raytracing by default.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue causing a potentially incorrect default \"Voice Language\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing localization support for the \"SKIP\" text in the Credits Screen; now named \"EJECT\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an edge-case unintentionally allowing VSync to be turned on whilst in Windowed Mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue causing certain levels after the Playplace to not be loaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing certain Deep Storage levels to not be loaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed being able to leave Walter's room in the Playplace Entrance area, before the sequence was completed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed balloons unintentionally receiving decals, leading to visual issues in certain locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing the player to be able to still throw pick up items while they were not visible.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"Hide and Seek\" achievement not being awarded in certain circumstances, depending on how the player participated in the Basement challenge.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 13,
+    "balance": 6,
+    "other": 10,
+    "ps5": 0
+   },
+   "headline": "Added \"AO (Ambient Occlusion) Quality\" to the \"Graphics\" category",
+   "keyChanges": [
+    "Added \"Hit Lighting\", \"Dirt Mask\", and \"Color Fringe (Chromatic Aberration)\" settings to the \"Immersion\" category",
+    "Added \"Smart Crouch\" to the \"Controls\" category, allowing customization of certain player crouch behaviors",
+    "Reworked several puzzles, mechanics, and environments for an overall better user experience"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1829528821318917"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-14T21:59:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.533Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.533Z"
+  },
+  {
+   "id": "subliminal-233669@1.0.1",
+   "gameId": "subliminal-233669",
+   "displayName": "Patch 1.0.1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-02T09:01:01.000Z",
+   "notes": [
+    {
+     "title": "💡 Important Notes",
+     "items": [
+      {
+       "text": "This is the first of our planned patches this week to address all of the frustration and confusion we've seen caused by the our puzzles and chases. Expect quite large patches here (specifically in puzzle and chase content) as we nail down, rework and perfect everything we can here. Thank you all again for playing!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🛠️ Changes",
+     "items": [
+      {
+       "text": "Reworked the Bounce House Memory Loop puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Changed the Light puzzle in Deep Storage and made more intuitive.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Simplified the Light puzzle in the Bounce House closet.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reworked the puzzle area prior to reaching Memory Disposal, to improve usability and reduce confusion.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added a checkpoint to the Memory Disposal chase halfway through & made more forgiving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a checkpoint to the Playplace chase halfway through & made more forgiving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added a checkpoint to the Bounce House chase halfway through & made significantly more forgiving.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added telegraphed hints to the Bounce House Combination Lock puzzle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Reduced the default \"Camera Shake\" from \"0.8x\" to \"0.3x\".",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Swapped the \"Use Left\" and \"Use Right\" default gamepad controls for better usability.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The whiteboard hint, seen after leaving Waterworks, no longer relies on the \"Puzzle Hints\" setting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hints for \"Squeeze Paths\" will now always appear when hovered over, instead of only once.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added the ability to Skip the Credits screen, by holding down the \"Interact\" key.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted certain sequences within the Waterworks to make them easier to trigger and see.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Improved visibility for the 2nd Sensor Light in the puzzle area prior to the chase in Dark Playplace.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added an additional \"Memory Load\" checkpoint after the initial Bounce House areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Temporarily disabled the \"Toggle Narration\" keybind to avoid various cases of misuse.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Exiting the Settings menu, whilst still having pending changes, will now display the \"auto-revert\" screen, rather then reverting without warning.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added additional menu effects to the \"auto-revert\" screen in settings, to highlight the \"Apply\" button.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjusted the default FPS limit to be 60 instead of Unlimited, reducing the strain on first-time launches.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Minor credit screen adjustments.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "🔧 Fixes",
+     "items": [
+      {
+       "text": "Fixed the \"OFF/ON\" options for \"Subtitles\" being inverted when using the \"French\" language.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Toy Guns having more ammo then the model is realistically able to carry.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"Left Trigger\" and \"Right Trigger\" gamepad controls being displayed incorrectly when rebinding keys.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed cases of the \"Auto-Revert\" screen not properly working.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various issues relating to the first-time-launch gamma slider.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing part of Deep Storage to be unloaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visible void seam in one of the Bounce House areas.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a visible void seam in the section before the Waterworks Memory Loop area.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a falling box blocking the player's path during the Bounce House chase.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed some objects not being properly removed in the Waterworks Memory Loop section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue causing some parts of the Waterworks Memory Loop section to remain unloaded.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed missing audio for the box fans in the Intro Basement level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed various softlocks in the Playplace entrance puzzle room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock that could occur by dragging barriers into certain locations in the puzzle area before the Waterworks Memory Loop section.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a softlock that could occur during the Walter puzzle, due to a physics collision bug.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the VSync option to properly respect the player's window mode.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "This option has been reset, since VSync is only meant to work in Fullscreen mode.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the \"FPS Limit\" setting performing excessive logic when changed.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed one of the doors in Dark Playplace being an incorrect color, leading to the related puzzle being more difficult then intended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed \"Squeeze Paths\" not properly respecting the player camera shake scale.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "⚠️ Known Issues",
+     "items": [
+      {
+       "text": "Crashing on launch or during gameplay for some players.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "If you encounter this, please send in a crash report to our team.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 8,
+    "fixed": 18,
+    "balance": 5,
+    "other": 11,
+    "ps5": 0
+   },
+   "headline": "Added a checkpoint to the Memory Disposal chase halfway through & made more forgiving",
+   "keyChanges": [
+    "Added a checkpoint to the Playplace chase halfway through & made more forgiving",
+    "Added a checkpoint to the Bounce House chase halfway through & made significantly more forgiving",
+    "Added telegraphed hints to the Bounce House Combination Lock puzzle"
+   ],
+   "sourceIds": [
+    "steam-2300840"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/2300840/view/1828894815556826"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-02T09:01:01.000Z",
+      "verification": "official",
+      "sourceId": "steam-2300840",
+      "checkedAt": "2026-12-02T16:25:21.531Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:21.531Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "21012d9df8a5",
+   "text": "Crashing on launch or during gameplay for some players.",
+   "status": "open",
+   "firstReleaseId": "subliminal-233669@1.0.1"
+  },
+  {
+   "id": "e2d486623b82",
+   "text": "If you encounter this, please send in a crash report to our team.",
+   "status": "open",
+   "firstReleaseId": "subliminal-233669@1.0.1"
+  },
+  {
+   "id": "f73dcff14d44",
+   "text": "Please also be sure to be as descriptive as possible in your report (When exactly the issue happened, specs, ways we can reach out to you, etc.).",
+   "status": "open",
+   "firstReleaseId": "subliminal-233669@1.0.1"
+  },
+  {
+   "id": "1f1a4eb4ba6b",
+   "text": "If possible, also include a screenshot of the crash reporter window, so that we can locate your report on our end.",
+   "status": "open",
+   "firstReleaseId": "subliminal-233669@1.0.9"
+  }
+ ]
+}

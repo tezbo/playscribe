@@ -1,0 +1,636 @@
+{
+ "game": {
+  "id": "rayman-legends-retold-404044",
+  "igdbId": 404044,
+  "name": "Rayman Legends Retold",
+  "cover": {
+   "imageId": "coc5tb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coc5tb.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar5zcw",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar5zcw.jpg"
+  },
+  "ps5Release": "2026-12-03",
+  "ps5ReleasePrecision": "day",
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "rayman-legends-retold-404044@1.1",
+   "gameId": "rayman-legends-retold-404044",
+   "displayName": "Update 1.1",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-12-07T10:11:58.000Z",
+   "notes": [
+    {
+     "title": "But for now, let's have a look at the fixes for Title Update 1",
+     "items": [
+      {
+       "text": "The patch contains 250+ fixes, but to keep things readable we aggregated some of them and highlighted the most important ones.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Stability & Saves",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several crashes and soft lock issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash when deleting save data with Cloud Save enabled",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed crashes on older AMD Radeon 5000 / 6000 drivers",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed softlocks during a Main Hub telescope cinematic, and when leaving the World Map after moving the Lore Map",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game in soft lock after re-entering the game after switching windows/constraining during the post-completion black",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game becoming unresponsive in the Main Hub after confirming Cloud Save from the pause menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game getting stuck on the Title Screen after deleting your only save slot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game getting stuck when changing a setting for the very first time",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed your Lum counter resetting to 0 after restarting the game (visual only)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Progression",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed potential Land of the Livid Dead portals unlocking after beating only 2 bosses",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a Quick Navigation exploit that gave access to locked Invaded levels, and Quick Navigation not working in the Main Hub after opening hub chests",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a death loop in the Land of the Livid Dead boss fight near the 4th checkpoint of the last round, as well as a transition issue before the falling platform",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed El Luchador missing from the Fiesta de los Muertos hub after defeating the boss, and Betilla getting stuck after a Land of the Livid Dead cinematic",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Portals and Map HUD showing a wrong number of collected Teensies",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Performance",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Steam Deck] Improved framerate when opening the World Map and in the Teensies in Trouble and Fiesta de los Muertos musical levels",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "[Switch 2] improved performance, particularly in 4-player sessions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Smoother opening cinematic, and smoother Total Hats and Total XP tabs",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[PC] fixed stuttering with XeSS Frame Generation on Intel Arc GPUs",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Kung Foot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Kung Foot menus: getting stuck on the Final Results screen, returning to the wrong menu after a match, and the missing \"Hold\" text on Exit Arena",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Game Share on Switch 2: all players losing control of their characters, a softlock when Player 2 quits, and co-op continuing after exiting Kung Foot",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Cave of Trials",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an infinite white loading screen during calendar rotation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Co-op & Costume Shop",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a player being unable to move during co-op door transitions, and the character selection for Player 2 appearing on Dragon Ride ritual screens",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Gameplay & Controls",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several cases of unexpected deaths, falling out of the world and getting stuck while using Fairy Blessing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the game registering an input by itself on the Title Screen during \"Press any button\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Visuals & Audio",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed Dragon Ride cinematic glitches: Rayman appearing blurred, blue placeholder artifacts on the portal, a dragon passing through a wall, and a blurred Retro Hunter costume",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed music not restarting after a Land of the Livid Dead secret level, and sub-hub ambience playing over the ending cinematics",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed the Teensy and Lum counters flashing on screen after closing the Art Gallery (Deluxe Edition)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Accessibility & Platform Requirements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed navigating the Pause Menu and Settings with the right stick in one-handed mode, incorrect button names in menu narration.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Rayman Team✌️",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 36,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Fixed several crashes and soft lock issues",
+   "keyChanges": [
+    "Fixed a crash when deleting save data with Cloud Save enabled",
+    "Fixed the game getting stuck on the Title Screen after deleting your only save slot",
+    "Fixed the game getting stuck when changing a setting for the very first time"
+   ],
+   "sourceIds": [
+    "steam-4084710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4084710/view/1851095567586829"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T10:11:58.000Z",
+      "verification": "official",
+      "sourceId": "steam-4084710",
+      "checkedAt": "2026-12-07T10:24:03.740Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-07T10:11:58.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4084710",
+      "checkedAt": "2026-12-07T10:24:03.758Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-07T10:11:58.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-07T10:24:03.758Z"
+  },
+  {
+   "id": "rayman-legends-retold-404044@post-2026-12-03",
+   "gameId": "rayman-legends-retold-404044",
+   "displayName": "Known Issues - Launch Day",
+   "kind": "dayOne",
+   "kindBasis": "inferred",
+   "announcedAt": "2026-12-03T16:13:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hello everyone,",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Rayman Legends Retold has just launched, and we wanted to share a list of known issues the team has already spotted and provide an estimated date for their resolution.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "[All Platforms] Stuck in Secret Level when interrupting the game during the results / rewards screen.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] Issue allowing players to enter a locked Invaded portal thanks to a series of input we're not going to tell you about here, you little rascals.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[PC] Kung Foot Evo: The game is stuck if you open the pre-match menu right after completing the first match.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] The player can end up being stuck in a loop after being killed in a specific position during the final boss fight.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[PC] It is possible to prematurely unlock the third level portal leading to land of the Livid Dead by doing certain… things… (if you know, you know)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] The boss of the second realm can become invisible if the player beats them but also dies at the same time.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 3 (Early 2027)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] The game gets stuck at the Title Screen after deleting the only save slot created in the current session, if the Cloud save settings are set to “off”.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] Quick navigation may not be working after opening one of the (totally) secret hub chests of the Stink Bog or Iron Shell realms.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] The Retro Hunter costume may appear blurred during certain cinematics.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] The player may accidentally fall from the rope in the 7th level of Mount Elysium (near the first checkpoint).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Nintendo Switch 2] The final camera shot following a Dragon Ride is blurred.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] During the Dragon Ride of the Iron Shell leading to Mount Olympus, a Dragon can be seen going through a wall.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Nintendo Switch 2] Unpolished transition following Bubble Dreamer’s dialog and before arriving to the world map after completing any Dragon Ride.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] In the Cave of Trials / Going Down: Time for Lums challenge, a waterfall is invisible in several locations.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[Xbox Series X|S] The Lums counter is reset to zero upon restarting the game. This is a visual issue only, you didn’t lose your Lums, fortunately!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other",
+       "platforms": [
+        "xboxSeries"
+       ]
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] A (very ugly) placeholder image can be seen in the settings menu upon resetting them to Default.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "[All Platforms] Soft-lock when using the quick navigation menu from the Tree of Tranquility, and selecting an 8 bit map quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fix status: Title Update 1 (December 2026)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "The Rayman Team✌️",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 17,
+    "balance": 0,
+    "other": 18,
+    "ps5": 0
+   },
+   "headline": "Fix status: Title Update 1 (December 2026)",
+   "keyChanges": [
+    "Fix status: Title Update 3 (Early 2027)",
+    "[Nintendo Switch 2] The final camera shot following a Dragon Ride is blurred",
+    "Rayman Legends Retold has just launched, and we wanted to share a list of known issues the team has already spotted and provide an…"
+   ],
+   "sourceIds": [
+    "steam-4084710"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/4084710/view/1851095567573754"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-03T16:13:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-4084710",
+      "checkedAt": "2026-12-03T23:25:40.510Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-12-03T16:13:17.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-4084710",
+      "checkedAt": "2026-12-03T23:25:40.511Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2026-12-03T16:13:17.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T23:25:40.512Z"
+  }
+ ],
+ "issues": []
+}

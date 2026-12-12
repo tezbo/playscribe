@@ -1,0 +1,563 @@
+{
+ "game": {
+  "id": "blazblue-central-fiction-11613",
+  "igdbId": 11613,
+  "name": "BlazBlue: Central Fiction",
+  "cover": {
+   "imageId": "co232h",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co232h.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arf38",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arf38.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "blazblue-central-fiction-11613@patch-2023-06-02",
+   "gameId": "blazblue-central-fiction-11613",
+   "displayName": "June 2023 Bug fix patch",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2023-06-02T08:15:24.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "This patch fixes an issue that prevented Jubei users to upload their results onto the leaderboard.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-586140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/586140/view/5151601211228968891"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-02T08:15:24.000Z",
+      "verification": "official",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.226Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-06-02T08:15:24.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.226Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2023-06-02T08:15:24.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.226Z"
+  },
+  {
+   "id": "blazblue-central-fiction-11613@patch-2022-07-19",
+   "gameId": "blazblue-central-fiction-11613",
+   "displayName": "Emergency patch (22/07/19)",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2022-07-19T09:25:31.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have released a patch for the Steam version \"BLAZBLUE CENTRALFICTION\" to resolve a vulnerability in the game system. Please update your game to the latest version.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-586140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/586140/view/4937651144702904114"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-19T09:25:31.000Z",
+      "verification": "official",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.225Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-07-19T09:25:31.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.225Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-07-19T09:25:31.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.225Z"
+  },
+  {
+   "id": "blazblue-central-fiction-11613@post-2022-03-08",
+   "gameId": "blazblue-central-fiction-11613",
+   "displayName": "Introducing ROLLBACK NETCODE!! (Full Patch notes)",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2022-03-08T04:57:30.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "We have now officially implemented rollback netcode to the game's infrastructure, accommodating high quality online netplay environment for the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please view below for the full list of updates that has been implemented thus far:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Reduced and optimized game size from 50GB to 18GB.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Implemented rollback netcode for all online modes for the game.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Implemented Rematch options for Rank Match*, Player Match and Lobby Match*.: * Limited to 2 matches in a row.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players can leave the spectating battle while spectating a match mid-way and return to the room in Player Match now.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Display current app version at the bottom left of the main menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Adjusted the ping/connection icons to better reflect connection quality.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Added Steam and Discord rich presence compatibility.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Opponents played will now be added to Steam's \"Recent Games\" list from the \"Players\" or \"View Players\" menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Audio device hotswap is now handled.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added original rendering additional scaling options",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed the search function of Player Match's room search by \"Room Type\"",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 4,
+    "fixed": 1,
+    "balance": 2,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Implemented rollback netcode for all online modes for the game",
+   "keyChanges": [
+    "Added Steam and Discord rich presence compatibility",
+    "Added original rendering additional scaling options",
+    "Implemented Rematch options for Rank Match*, Player Match and Lobby Match*.: * Limited to 2 matches in a row"
+   ],
+   "sourceIds": [
+    "steam-586140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/586140/view/4247462367447417616"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-08T04:57:30.000Z",
+      "verification": "official",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.224Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    },
+    {
+     "platform": "ps5",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2022-03-08T04:57:30.000Z",
+      "verification": "assumed",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.224Z"
+     },
+     "bundles": [],
+     "verification": "assumed",
+     "alert": {
+      "style": "standard",
+      "from": "2022-03-08T04:57:30.000Z"
+     }
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.224Z"
+  },
+  {
+   "id": "blazblue-central-fiction-11613@2.01b",
+   "gameId": "blazblue-central-fiction-11613",
+   "displayName": "Hotfix 2.01b",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2018-04-05T08:07:27.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The following bugs that have newly appeared recently have been fixed:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain character colors (Colors 16 ~ 24) became inactive and unselectable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Most character system voices became inactive and unselectable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Certain specific Room furnitures became inactive and unselectable: We deeply apologize for the inconvenience caused on the Steam version.: [07/20/2020 update]",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Added back the missing Digital Extras folder. Apologies for the mix-up.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 0,
+    "balance": 0,
+    "other": 4,
+    "ps5": 0
+   },
+   "headline": "Added back the missing Digital Extras folder. Apologies for the mix-up",
+   "keyChanges": [
+    "Certain character colors (Colors 16 ~ 24) became inactive and unselectable",
+    "Most character system voices became inactive and unselectable",
+    "Certain specific Room furnitures became inactive and unselectable: We deeply apologize for the inconvenience caused on the Steam version…"
+   ],
+   "sourceIds": [
+    "steam-586140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/586140/view/4249665521687154484"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2018-04-05T08:07:27.000Z",
+      "verification": "official",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.221Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 2,
+   "updatedAt": "2026-12-02T16:23:56.222Z"
+  },
+  {
+   "id": "blazblue-central-fiction-11613@2.01",
+   "gameId": "blazblue-central-fiction-11613",
+   "displayName": "Update 2.01",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2017-12-07T05:44:49.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The much anticipated Online Lobby is now LIVE! You can now access the Online lobby feature via Network Mode!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The Online Lobby is a network feature which allows players to join to a universal lobby to interact with other players from all over the world using their custom avatars.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "*Please note that online battles are still ultimately peer-to-peer connection based.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have also carried out the following bug fixes to date. We deeply apologize for all the inconvenience caused:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed all of Jubei related contents",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed all noted v2.00 UI misalignments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed all noted v2.00 display and text issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Squished some bugs causing the game to crash upon specific actions performed in battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Slight adjustments were made to certain characters which were found to have erratic behaviors during specific actions, as follows:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Form TWO: Demon Fox in air (214B): Fixed an issue where the move does not execute properly in specific circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Divine Form (236D or 214D in air): Fixed an issue where the move does not execute properly in specific circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fissuring Slash (in Immovable Object: Lotus) (236A): Fixed an issue where the move does not execute properly in specific circumstances.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fissuring Slash in air (236A): Changed attack property from Mid to High.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Twin Guardians: Mourning Shore (236236D in air): Changed attack property from Mid to High.: Fixed an issue where Jubei cannot follow-up with more attacks upon Rapid-Cancelling at a specific timing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Shiranui: Steel (D after Immovable Object: Lotus): Allows for input buffering now.: Fixed an issue where Jubei was able to perform the move more than once while in a single jump state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "n to infinity (Astral Finish): Fixed an issue where Arakune turns translucent in certain circumstances after the move has ended.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "j.D: Fixed an issue where Bullet was able to perform the move more than once while in a single jump state.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Megalith (214A): Fixed an issue where the game would crash upon performing this move in a very specific scenario.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Dancing Dual Kick (236B): Fixed an issue where certain parts of the move's special effects remain on the screen upon doing specific actions.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for your patience. Please enjoy your play.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 3,
+    "balance": 0,
+    "other": 17,
+    "ps5": 0
+   },
+   "headline": "Fixed all of Jubei related contents",
+   "keyChanges": [
+    "Fixed all noted v2.00 display and text issues",
+    "Squished some bugs causing the game to crash upon specific actions performed in battle",
+    "Fissuring Slash in air (236A): Changed attack property from Mid to High"
+   ],
+   "sourceIds": [
+    "steam-586140"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/586140/view/4249665521687154547"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2017-12-07T05:44:49.000Z",
+      "verification": "official",
+      "sourceId": "steam-586140",
+      "checkedAt": "2026-12-02T16:23:56.219Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:23:56.219Z"
+  }
+ ],
+ "issues": []
+}

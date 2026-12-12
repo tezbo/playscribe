@@ -1,0 +1,83 @@
+{
+ "game": {
+  "id": "lords-of-ravage-204714",
+  "igdbId": 204714,
+  "name": "Lords of Ravage",
+  "cover": {
+   "imageId": "coalq6",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coalq6.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4cib",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4cib.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "lords-of-ravage-204714@hotfix-2025-10-17",
+   "gameId": "lords-of-ravage-204714",
+   "displayName": "Hotfix",
+   "kind": "hotfix",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-17T12:13:17.000Z",
+   "notes": [
+    {
+     "title": "Changelog for version v1.0-1-27",
+     "items": [
+      {
+       "text": "Fixed a bug where a unit could duplicate in the player’s deck during the tutorial, which in some cases made it impossible to complete the battle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced the base sound volume level.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 1,
+    "other": 0,
+    "ps5": 0
+   },
+   "headline": "Reduced the base sound volume level",
+   "keyChanges": [
+    "Fixed a bug where a unit could duplicate in the player’s deck during the tutorial, which in some cases made it impossible to complete the…"
+   ],
+   "sourceIds": [
+    "steam-1830320"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1830320/view/1813674388969735"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-17T12:13:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1830320",
+      "checkedAt": "2026-12-02T16:24:41.769Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:41.770Z"
+  }
+ ],
+ "issues": []
+}

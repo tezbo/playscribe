@@ -1,0 +1,2852 @@
+{
+ "game": {
+  "id": "deathground-137282",
+  "igdbId": 137282,
+  "name": "Deathground",
+  "cover": {
+   "imageId": "coalkb",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coalkb.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "ar4cd3",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/ar4cd3.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "deathground-137282@10",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 10",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-14T15:30:42.000Z",
+   "notes": [
+    {
+     "title": "Patch 10 is now live for Deathground (Version 0.1.60b)",
+     "items": [
+      {
+       "text": "Hi Operatives, we hope you're all doing well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please see the latest patch notes below as we continue to work on the upcoming and major updates. Thanks again for all of your feedback, support and bug-reporting to help this process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.60b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated! For reference:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA app' installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Highlights and changes",
+     "items": [
+      {
+       "text": "Minor adjustments to ‘healing’ UI effects, to slightly reduce visual presence",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minor adjustments to the character's post-respawn ‘damp’ effect, to reduce duration",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Added audio tagging elements to allow for alternate footstep audio when walking over puddles and other surface types",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: that last one was technically introduced during 0.1.58b, but is now working as intended as of 0.1.60b!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Minor adjustments to when a player is considered ‘hidden’ when entering a hiding space",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: During a previous patch, we fixed an issue that sometimes prevented raptors from correctly spotting players entering hiding spaces. Even though this was technically ‘correct’, it sometimes led to situations where a raptor could spot you even when it felt like you should have been hidden - this change aims to balance this slightly in the players' favour, and we’ll be looking to adjust further based on your feedback)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Fixed an issue where incorrect audio volume collisions would sometimes prevent players from exiting hiding spaces (unless pulled out by a raptor), or make the exit location for hiding spaces smaller than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where incorrect audio volume collisions would sometimes prevent players from interacting with buttons, picking up items, or make the interaction location smaller than intended",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which allowed players to pick up items whilst hiding (Which would sometimes result in items being despawned upon exiting the hiding space)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed where min/max look up/down for the player were not correctly set after initially spawning",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Potential fix for an issue which could allow more than 4 players to load into a single lobby",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where point of interest (POI) markers would fail to trigger during mission progression (For both the meat drop-off chute and the first fridge container) during ‘Biomedical - Feeding Frenzy’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the bioscanner ‘group-up’ POI marker was not persistent during ‘Biomedical - Feeding Frenzy’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where procedurally spawned items could not be picked up from some fridges during ‘Biomedical - Feeding Frenzy’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the respawn room would not grant the correct number of respawns during the ‘Mission Control - Epoch’ story event",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the primary respawn room would not grant the correct number of respawns during the ‘Agricultural - Spray the Greenhouse’ mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where clone pods in the ‘Bunker’ would not infinitely respawn dead players, meaning players could be stuck in spectator mode",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the game would not unpause after exiting ‘Mission control - Introduction’ to the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a crash as reported by players - thank you for spotting this one!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - Dinosaur / AI",
+     "items": [
+      {
+       "text": "Potential fix for an issue which caused raptors to sometimes get stuck in place while roaming",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which unintentionally allowed raptor vent attacks to be interrupted midway",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have a lot of great content and polish on the horizon. Here's a reminder of our DeathRoad to release:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 6,
+    "fixed": 18,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Minor adjustments to ‘healing’ UI effects, to slightly reduce visual presence",
+     "Minor adjustments to the character's post-respawn ‘damp’ effect, to reduce duration",
+     "Added audio tagging elements to allow for alternate footstep audio when walking over puddles and other surface types"
+    ]
+   },
+   "headline": "Minor adjustments to the character's post-respawn ‘damp’ effect, to reduce duration",
+   "keyChanges": [
+    "Minor adjustments to when a player is considered ‘hidden’ when entering a hiding space",
+    "Added audio tagging elements to allow for alternate footstep audio when walking over puddles and other surface types",
+    "(Developer's Note: that last one was technically introduced during 0.1.58b, but is now working as intended as of 0.1.60b!)"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1829528821318128"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-14T15:30:42.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.423Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.424Z"
+  },
+  {
+   "id": "deathground-137282@9",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 9",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-04-02T16:42:45.000Z",
+   "notes": [
+    {
+     "title": "Patch 9 is now live for Deathground (Version 0.1.58b)",
+     "items": [
+      {
+       "text": "Hi Operatives, we hope you're all doing well.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please see the latest patch notes below as we continue to work on the upcoming and major updates. Thanks again for all of your feedback, support and bug-reporting to help this process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.58b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated! For reference:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA app' installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Highlights and changes",
+     "items": [
+      {
+       "text": "Glass sound traps removed from all maps temporarily",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: This was an adjustment which we forgot to mention during the main patch notes of 0.1.57b, whoops! Feedback suggested that players didn't quite understand how this mechanic worked or missed that it was a thing entirely, sprinting over glass without realising it was a hazard that would alert raptors. After some discussion we’ve decided a temporary removal and deeper rework is the best way to resolve these issues in the long term, more news on that soon!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Fixed an issue where some wall collisions were missing during ‘Biomedical - Feeding Frenzy’ which allowed players to escape out of bounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused ‘refrigerator’ containers to go missing during ’Biomedical - Secure The Specimen’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some ‘refrigerator’ containers could not be interacted with",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where supply caches could be opened but not used during ‘Biomedical - Secure The Specimen’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues where materials would not render correctly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with extra terrain geometry in ‘Agricultural - Spray The Greenhouse’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - Dinosaur / AI",
+     "items": [
+      {
+       "text": "Fixed an issue where navigation could generate incorrectly on top of vent layouts (which could cause issues with Compy navigation and item drop placement)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where raptor leg collisions could interact incorrectly with some audio/gameplay collision volumes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have a lot of great content and polish on the horizon. Here's a reminder of our DeathRoad to release:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 11,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Glass sound traps removed from all maps temporarily",
+   "keyChanges": [
+    "Fixed an issue where some ‘refrigerator’ containers could not be interacted with",
+    "Fixed several issues where materials would not render correctly",
+    "To view in full size, click here"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1828894815558060"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-04-02T16:42:45.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.422Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.422Z"
+  },
+  {
+   "id": "deathground-137282@8",
+   "gameId": "deathground-137282",
+   "displayName": "Update 8",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2026-03-20T23:55:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "'Feeding Frenzy' - Update is now live for Deathground! (Version 0.1.57b)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Since you last ventured into the Biomedical facility, Cooper has been checking in on the Bio-scanners. It looks like something's gotten itself trapped in one of the paddocks and it doesn't seem right to let it sit there and starve, so you’ll need to feed and release it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hi Operatives, Deathground's first sub-mission, 'Biomedical - Feeding Frenzy' is now available, alongside several mechanics updates and balancing adjustments. Please see the update and patch notes below for the full details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This Sub-mission, like ‘Epoch’, has a shorter duration than the larger primary missions. Taking place in the basement of the Biomedical facility, where you’ll have access to a few new side-areas, the ‘observation deck’ and ‘morgue’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In Feeding Frenzy, you’ll need to search fridges across the basement to collect ‘meat’, which you’ll deposit into the observation room feeding chute. Be careful, the more meat you’re holding at once the more of a trail you’ll leave for raptors to follow…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In one of the observation paddocks sits a starving Allosaurus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Behind the glass of the observation room sits a starving Allosaurus",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As part of this update, we’ve updated the raptors perception, specifically, scent.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This was (is) a tricky sense to balance, for a few obvious reasons, including the fact that you, the player, can’t sense scents…because of this, raptors respond to scent trails, for example, meat being carried by a player.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After losing sight of a player, raptors will now search more thoroughly around the environment in an attempt to locate them; opening lockers, checking in barrels and under tables.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "That’s IF they lose sight of you! We’ve also fixed a rather pesky bug which was preventing players from being spotted correctly after entering a hiding space within view of a raptor.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Compys have also been adjusted based on player feedback.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "After spotting you, they become more aggressive the longer you spend nearby, and this aggression rises faster the closer you get to them - stay there too long or get too close and they’ll attack, either by quickly nipping at you, or by launching themselves at your face! Rather than attacking again right away, they’ll instead retreat to a safe distance and wait to see if you got the message.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Throwing an object, like a bottle or a brick, at the compy previously caused them to retaliate and attack, but now, instead, causes them to retreat for a short period, allowing you to gather your composure and plan your next move.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Compys hiding in lockers and barrels have continued to cause chaos during development (and not in a good way!) but we hope to include these in an update fairly soon, we’ll let you know when you need to start keeping an eye out!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This mission's objectives are balanced based on player count, which is a fancy way of saying that if you have more players in your team, you’ll be given more work to do during the mission!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "In the last few months, we’ve been tweaking missions and mechanics to account for these changes, so similar expansive balancing changes will be included in missions going forward, and added into existing missions over the course of the next few updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Clone-pods, respawning and player assists have also been reworked for this update. The spectator menu has been revamped, showing spectator mode controls, including a new ‘request respawn’ button, which will highlight the nearest active clone pod so that your team can bring you back from the dead.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We’ve also adjusted how many respawns players are given when starting a mission and when unlocking additional respawn rooms. This balancing change aims to make things a little more fair for solo players by granting them more respawns, and a little more challenging for teams by granting them fewer respawns.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players can now help up teammates who are downed without needing a healing item, and crawling speed while downed has also been reduced to account for this change.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.57b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated! For reference:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA app' installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Highlights and changes",
+     "items": [
+      {
+       "text": "‘BIOMEDICAL - FEEDING FRENZY’ Sub-mission added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New ‘Drop off chute’ and multiple ‘Fridge’ interactable objects added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Multiple new ‘Meat’ items added (Including carriable, single and stackable types)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "A new collectable document found in the basement of Biomedical, during the Feeding Frenzy sub-mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated artwork for some Biomedical assets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "‘Biomedical - Feeding Frenzy’ requires completion of ‘Biomedical - Secure the specimen’ in order to be unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "‘Mission Control - Epoch’ now requires completion of all Primary missions to be unlocked",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: as part of general progression mechanics, going forward, you’ll need to complete specific missions and even optional objectives to unlock some content!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Raptor perception additions and improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Raptors will now detect and then follow scent trails left by specific gameplay elements, such as the ‘Meat’ items found in feeding frenzy",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Raptors can now detect and interact with ‘smart objects’. Currently, the selection is limited to hiding spaces, but additional interactable objects will be gradually added in future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Fixed an issue where raptors would sometimes not correctly see players entering a hiding space - causing them to lose track of players when they shouldn’t",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Compsognathus enemy rework",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The compy now attacks less frequently, but deals more damage per attack and can also stop the player in place for a ‘grab’ attack.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The compy now roams the vents, rather than simply making its way to a player entering the vent",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The compy no longer leaves immediately upon players exiting a vent, and will wait by the entrance to deter players from returning too quickly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: These updates aim to make interactable hiding spaces a location where you pause and wait for enemies to pass, rather than somewhere to jump in and hide, dodging the raptor completely. They also aim to make vents more viable traversal options for getting around levels, without immediately and relentlessly being chased by the compsognathus! We will continue to balance each of these elements based on feedback.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Respawn Rework",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "New ‘Spectator’ Screen has been added, which displays keybinds for switching view, and the name of the player you are spectating",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "While on the spectator screen, you can now ‘request respawn,’ which applies a marker to the nearest set of clone pods to help guide teammates",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Respawn quantities have now been adjusted",
+     "items": [
+      {
+       "text": "1-Player: Starting respawns increased from 1 to 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "2-Player; Starting respawns unchanged from 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "3-Player; Starting respawns reduced from 3 to 2",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "4-Player; Starting respawns reduced from 4 to 3",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additional respawns granted from unlocking clone-pod rooms reduced to 1, regardless of player count",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Players who are downed can now be helped up without needing a healing item. Using a healing item will still restore health and help players up faster.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interactive items visual rework",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Interactive items are now highlighted by a pulsing ‘glow’ effect, to help make them easier to spot, and more clearly interactable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To differentiate types of items, ‘distraction items’ and collectables blink once, ‘key’ items blink twice in rapid succession, and containers and buttons blink half as often",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Additional visual improvements and optimisation for items across the board",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "General Optimisation and Performance Improvements",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "Updates to the bio-scanner mechanic, with more intended as part of an upcoming rework to the ‘Secure the specimen’ mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A ‘news carousel’ is now displayed on the main menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "‘Quick thrown’ items now follow a trajectory more central to the camera, making them easier to aim",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The flashlight now lags behind the camera, both horizontally and vertically",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The ‘tranquilliser rifle’ loadout item reload is now correctly halted while sliding",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Adjustments to various UI elements and related assets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Fixed several instances where players could drop items out of bounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused some containers to become ‘desynced’ between host/client",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where a collectable in Agricultural - Spray the greenhouse was unobtainable",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several visual issues related to clone pods, including clone pod doors becoming ‘blurred’ while opening / closing",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused players to become stuck on the spectator screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused healing/damage visual effects to remain on screen",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare issue which caused incorrect animation blending when entering hiding spaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused interaction prompts for vaultable objects to display incorrectly",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused a crash when interacting with fuseboxes too early",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed players being able to equip an item whilst entering a hiding space",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a multitude of issues introduced by the engine upgrade from Unreal Engine 5.2 to Unreal Engine 5.7.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Developer's Note: This engine upgrade is part of plans to upgrade visual and animation fidelity, giving us access to multiple new tools and updated features - but man alive did it introduce a whole heap of issues as a result there are likely some additional issues we’ve missed in our testing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - Dinosaur / AI",
+     "items": [
+      {
+       "text": "Fixed several instances where players could become stuck in a hiding space, due to raptors not ‘spotting’ them correctly, or because of overlapping collisions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed a rare issue which caused players to instantly be ejected from a hiding space by a raptor",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed several issues present in hiding space ejection animations and kill sequences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused players attacked by a compy to sometimes clip out of bounds",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Here's a reminder of our DeathRoad to release",
+     "items": [
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 19,
+    "fixed": 16,
+    "balance": 6,
+    "other": 34,
+    "ps5": 0
+   },
+   "headline": "‘BIOMEDICAL - FEEDING FRENZY’ Sub-mission added",
+   "keyChanges": [
+    "New ‘Drop off chute’ and multiple ‘Fridge’ interactable objects added",
+    "Multiple new ‘Meat’ items added (Including carriable, single and stackable types)",
+    "Updated artwork for some Biomedical assets"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1827626365759197"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-03-20T23:55:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.420Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.421Z"
+  },
+  {
+   "id": "deathground-137282@7",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 7",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2026-01-07T12:38:13.000Z",
+   "notes": [
+    {
+     "title": "Patch 7 is now live for Deathground! (Version 0.1.56b)",
+     "items": [
+      {
+       "text": "Hi Operatives, we hope you all had a fantastic festive season and a great start to the New Year!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you for jumping into the Epoch story mission and for all the feedback so far. We’ve seen a lot of helpful comments and have a quick patch ready to address some reported issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.56b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated! For reference:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA app' installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Highlights and changes",
+     "items": [
+      {
+       "text": "Bunker Festive Overlay and side-mission has now been removed as we exit the holiday season.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "Localisation has been added for the Epoch story mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "(Developer's Note: There is a known issue with localisation for mission elements not currently displaying properly. We are looking into it. As always, the localisation is a work in progress so if you spot any further issues, please let us know.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Fixed a crash issue related to some instances where picking up an item as the Medic caused issues.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue that prevented the Raptors from ejecting players from barrels within the new Epoch story mission.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "End of Year DevLog",
+     "items": [
+      {
+       "text": "Also in case you missed it, we released an End of year Devlog in December which focused on major changes made since we launched the game, along with details on upcoming updates and features currently in development.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We have a lot of great content and polish on the horizon. Here's a reminder of our DeathRoad to release:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 2,
+    "balance": 2,
+    "other": 8,
+    "ps5": 0,
+    "topNew": [
+     "Bunker Festive Overlay and side-mission has now been removed as we exit the holiday season."
+    ]
+   },
+   "headline": "Bunker Festive Overlay and side-mission has now been removed as we exit the holiday season",
+   "keyChanges": [
+    "Fixed a crash issue related to some instances where picking up an item as the Medic caused issues",
+    "Fixed an issue that prevented the Raptors from ejecting players from barrels within the new Epoch story mission",
+    "To view in full size, click here"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1821288646576623"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2026-01-07T12:38:13.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.417Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.418Z"
+  },
+  {
+   "id": "deathground-137282@6",
+   "gameId": "deathground-137282",
+   "displayName": "Update 6",
+   "kind": "major",
+   "kindBasis": "studio",
+   "announcedAt": "2025-12-22T17:07:23.000Z",
+   "notes": [
+    {
+     "title": "Patch 6 is now live for Deathground! (Version 0.1.55b)",
+     "items": [
+      {
+       "text": "Operatives, we’ve received some strange seismic and electromagnetic fluctuations originating from under the ‘Mission Control’ building.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Look, I know the Colonel won't authorise any additional reconnaissance in the area, but we can’t ignore readings like this, and I think it’s worth checking out, off the books…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Deathground's first story event, 'Epoch' is now available, alongside a festive side quest that's guaranteed to fill the Bunker with holiday cheer this Christmas. Please see the major update and patch notes below for the full details.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Return to ‘Mission control’ with your team and investigate the deep archives. However, because ‘Epoch’ isn’t being run by Colonel Wells, you won’t have as many resources at your disposal.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Limited healing items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The more danger-prone amongst you might want to bring a medkit, because you won’t find any medical supplies in the archive room.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Limited supply caches",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Unfortunately, it looks like someone’s already pilfered the survivalist supply caches in the mission control building, so you’ll be limited to your starting ammo for the tranquilliser rifle.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Limited Clone-pod respawns",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "There aren’t any clone pods this side of the mission control building, so all operatives will start without re-spawns, but maybe there’s still a working clone pod or two in the panic room?",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "We know everyone is excited for more new maps, full missions, sub-missions and content in general, we’re excited for you to tackle this first bite with even more on it's way next year!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Bunker has been decorated to celebrate the holiday season, and there’s a festive side-quest for you to tackle!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Just in time for the holiday season, a D.A.R.T. team member (probably Finn, the ‘observer’) has taken the liberty of decorating the Bunker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "As a side quest, they’ve hidden a present in Geothermal, Agricultural, and Biomedical - Collect all 3, and you’ll unlock a little festive surprise!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.55b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated! For reference:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA app' installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Highlights and changes",
+     "items": [
+      {
+       "text": "Epoch story mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "After seeing unusual readings coming from sensors near the mission control building, the operatives go to investigate - Venture back to Mission control to find what, or who in the deep archive is causing the strange signal",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Updated artwork for some archive room assets",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: This is the first of several short story missions which you’ll encounter throughout the Deathground. Things are changing, including the archive room itself, which is looking a little more overgrown than the last time you were here…)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Bunker Festive overlay and side-mission",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "It seems that someone has hidden presents in each of the main missions (Geothermal, Agricultural, and Biomedical). Find all 3, and a new secret collectable and some holiday cheer await you in the bunker.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This festive overlay event will last until Monday, the 5th of January.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Seasonal dinosaur cosmetics option has been added to the gameplay options menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "You can now toggle on/off seasonal dinosaur cosmetics alongside feathers in the gameplay options menu.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Enabling this feature during the festive overlay event will equip Raptors with a Santa hat.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "This option is disabled by default",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: Unlike Halloween, this seasonal update will be launching on time, rather than after the season has finished for half the world…)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "All items have been reworked to make interaction, dropping, and swapping much easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Medkits have now been re-added to medical shelf containers, now that item swapping as been adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The game now displays a ‘brightness slider’ on first startup",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Ultrawide support has now been added, and UI clipping seen while using some resolutions has been fixed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "The multiplayer lobby has received an initial overhaul introducing new poses and animations, along with visible equipped items on each character.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This is an early pass and we'll be continuing to expand and improve the lobby in future updates.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "(Developer's Note: We also removed that creepy 2D shadow silhouette which acts as a stand in when a player has joined the game, but hasn’t yet selected a character, and replaced it with an equally creepy 3D animated shadow silhouette)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Character ‘skinning’ updates to remove clipping and incorrect arm twisting (Still ongoing)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where swapped loadout items would clip through containers, now swapped items drop at the player's feet instead",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where several loadout items would drop in incorrect orientation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where several loadout items would continue to use ‘held’ animations, even after being dropped/placed in the world",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed multiple issues where items could not be picked up or could be picked up through containers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some items would not correctly spawn inside of randomised containers",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - Dinosaur / AI",
+     "items": [
+      {
+       "text": "Fixed an issue where some compsognathus were unable to correctly spawn / despawn",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Several improvements to Raptor technical animation features, including:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue with the Raptor leg IK setup / control rig, causing animations to behave incorrectly, which should more reliably keep feet planted on the ground",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused Raptor's feet to rotate incorrectly on some surfaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Developer's Note: These are some of the first updates to technical animation, with additional improvements in active development.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have a lot of great content and polish on the horizon. Here's a reminder of our DeathRoad to release:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 14,
+    "balance": 6,
+    "other": 15,
+    "ps5": 0
+   },
+   "headline": "Updated artwork for some archive room assets",
+   "keyChanges": [
+    "Bunker Festive overlay and side-mission",
+    "Enabling this feature during the festive overlay event will equip Raptors with a Santa hat",
+    "It seems that someone has hidden presents in each of the main missions (Geothermal, Agricultural, and Biomedical). Find all 3, and a new…"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1819386365102456"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-12-22T17:07:23.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.415Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.416Z"
+  },
+  {
+   "id": "deathground-137282@5",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 5",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-22T12:10:38.000Z",
+   "notes": [
+    {
+     "title": "Patch 5 is now live for Deathground! (Version 0.1.54b)",
+     "items": [
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Hi Operatives, we hope you're all doing well. Please see the latest patch notes below as we continue to work on the upcoming and major updates. Thanks again for all of your feedback, support and bug-reporting to help this process.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.54b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated! For reference:",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA app' installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Highlights and changes",
+     "items": [
+      {
+       "text": "Improvements to the 'ping system' in the form of what we're calling 'smart-ping'!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Adjustments to the targeting threshold which make it easier for players to tag objects, especially at greater distances",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Specific objects in the environment now feature unique icons when tagged (gameplay items, interactable containers and hiding spaces)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "We plan to continue expanding this system with more unique icons as gameplay elements are added or adjusted",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Implemented a new 'Communication Wheel' with various icons for non-verbal in-game communication",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Players can access the communication wheel by holding the ping input (Middle mouse button / R3 by default)",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Players can communicate using basic icons for 'Hello', 'Help', 'Thanks', 'Yes', 'No', 'Group-up', 'Run' and 'Danger'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: these are just the first of several community-requested features that we've been working on, and there are additional in-game communication options in development as we speak, so stay tuned operatives!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Miscellaneous updates to multiple levels / missions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Art dressing and lighting improvements to 'Agricultural - Spray the Greenhouse'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Art dressing, lighting and level design (layout) adjustments to 'Biomedical - Secure the Specimen'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "Art dressing and level design (Layout) adjustments to 'Mission Control - Introduction'",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "(Developer's Note: You'll continue to see both small and large updates to levels, both based on your feedback, and in preparation for new missions / sub-missions / story events throughout development!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "Adjustments to Interaction prompts",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Interactions now clearly specify whether they are a 'press' interaction or a 'hold' interaction",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Hold interactions now feature a progress wheel where applicable, for example, when swapping items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Updates to multiple loadout items",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The 'motion detector' now clearly displays range lines and distance measurements to better highlight the current scanning range",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The Hacking Device now features additional UI elements, which aim to make the minigame easier for colour-blind players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "An additional setting for sensitivity when aiming down sights has been added to the control settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Collision fixes to multiple assets (particularly within the Biomedical and Introduction maps)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue which caused FSR Frame Generation to not correctly enable when chosen in the settings menu",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed an issue where re-equipping or aiming the tranquilliser rifle while reloading would cause a noticeable desync between the dart, rifle and player hand animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor aiming issues on both the Hacking Device and Motion Detector",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where the reduced movement speed effect would remain applied even after dropping the Dinosaur Egg",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed players being able to \"consume\" other players items with certain interactions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - AI",
+     "items": [
+      {
+       "text": "Fixed an issue where Raptors would become stunned instead of chasing the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed minor technical animation issues which cause the Raptors' feet to slide while walking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Raptors would not wait until the roar animation was complete, leading to roar audio playing without the correct accompanying animation",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where raptors could sometimes attack players through walls or other solid objects",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "(Developer's Note: Whoops, that last one really is our bad! Raptors will now do a few additional checks when attempting to attack - and if they're blocked they'll continue to chase until they either lose you or get close enough to attack without a wall in the way!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "We have a lot of great content and polish on the horizon. Here's a reminder of our DeathRoad to release:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 12,
+    "fixed": 13,
+    "balance": 7,
+    "other": 3,
+    "ps5": 0,
+    "topNew": [
+     "Improvements to the 'ping system' in the form of what we're calling 'smart-ping'!",
+     "Adjustments to the targeting threshold which make it easier for players to tag objects, especially at greater distances",
+     "We plan to continue expanding this system with more unique icons as gameplay elements are added or adjusted"
+    ]
+   },
+   "headline": "Improvements to the 'ping system' in the form of what we're calling 'smart-ping'!",
+   "keyChanges": [
+    "Miscellaneous updates to multiple levels / missions",
+    "Art dressing, lighting and level design (layout) adjustments to 'Biomedical - Secure the Specimen'",
+    "Art dressing and level design (Layout) adjustments to 'Mission Control - Introduction'"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1816849002016649"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-22T12:10:38.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.413Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.414Z"
+  },
+  {
+   "id": "deathground-137282@4",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 4",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-11-10T12:26:52.000Z",
+   "notes": [
+    {
+     "title": "Patch 4 is now live for Deathground! (Version 0.1.53b)",
+     "items": [
+      {
+       "text": "This past month has flown by! Thank you to everyone for your continued support, feedback, bug-reporting and reviews. We have a very small patch for you while we continue to work on our next major update and new features.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.53b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For reference",
+     "items": [
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA App’ installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "Localisation for Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese has been added for the interface and subtitles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Additionally, we’ve now replaced the EFIGS with improved, professional Localisation. So there should be fewer issues, if you spotted any!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This is a work in progress with improvements made over time. Please let us know if you spot any missing/incorrect translations!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "(Developer's Note: We’re currently working on a major update coming shortly, as well as extra settings and are aware of the FSR issue which should be resolved in the next patch. Thanks for your patience!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 5,
+    "other": 2,
+    "ps5": 0
+   },
+   "headline": "(Developer's Note: We’re currently working on a major update coming shortly, as well as extra…",
+   "keyChanges": [
+    "Localisation for Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese has been added for the interface and…",
+    "Additionally, we’ve now replaced the EFIGS with improved, professional Localisation. So there should be fewer issues, if you spotted any!"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1815580768390095"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-11-10T12:26:52.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.412Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.412Z"
+  },
+  {
+   "id": "deathground-137282@3",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 3",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-31T21:35:56.000Z",
+   "notes": [
+    {
+     "title": "Patch 3 is now live for Deathground! (Version 0.1.52b)",
+     "items": [
+      {
+       "text": "Thanks everyone for your continued support, feedback, bug-reporting and reviews! Just a small update today in time for Halloween but we have some exciting and larger updates coming for you soon.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.52b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For reference",
+     "items": [
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA App’ installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Highlights and changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Seasonal Update for Halloween - The Bunker’s had a spooky makeover! Head inside, explore the eerie new look and celebrate the season with some pumpkin-hunting.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Level bugfixes and asset improvements, including collision updates to the Agricultural, Biomedical and Geothermal maps.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "Localisation for Japanese has been added for the interface and subtitles.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "We are currently working on Traditional and Simplified Chinese, Korean, Russian and Brazilian Portuguese localisation too.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This is a work in progress with improvements made over time. Let us know if you spot any missing/incorrect translations!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Provided a fix for the raptor ejection sequences, namely the intro blending and camera offset, as well as the outro quick camera rotation that could previously cause motion sickness.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "(Developer's Note: We’re currently working on additional settings and languages, and are trying to resolve certain issues such as FSR. Thanks for your patience!)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Provided a fix for the Loading screen issue (where players are getting stuck trying to load into a map).",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you’re still experiencing issues, we’d love your help gathering more information so we can track it down and push a further fix if needed. Please use this form to share any details you can with us.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "General Raptor pathfinding fixes and hiding space fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various and minor bug fixes.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 5,
+    "other": 6,
+    "ps5": 0
+   },
+   "headline": "Provided a fix for the raptor ejection sequences, namely the intro blending and camera offset, as…",
+   "keyChanges": [
+    "(Developer's Note: We’re currently working on additional settings and languages, and are trying to resolve certain issues such as FSR…",
+    "General Raptor pathfinding fixes and hiding space fixes",
+    "Various and minor bug fixes"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1815034432916277"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-31T21:35:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.410Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.411Z"
+  },
+  {
+   "id": "deathground-137282@2",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 2",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-20T19:25:46.000Z",
+   "notes": [
+    {
+     "title": "Patch 2 is now live for Deathground! (Hotfix Version 0.1.51b)",
+     "items": [
+      {
+       "text": "Thanks everyone for your continued support, feedback, bug-reporting and reviews! The team is hard at work on bugfixes as well as working on many new, highly-requested features and mechanics...",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "See our first patch and important development details here in case you missed it.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.51b)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For reference",
+     "items": [
+      {
+       "text": "NVIDIA users: Make sure you have the ‘NVIDIA App’ installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Highlights and changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "AI balancing adjustments",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Level fixes such as Agricultural collision fixes and hiding spaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "FOV slider has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Headbob option has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This is a work in progress feature with most work on the player locomotion and animations",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "For tips on how to avoid motion sickness, you can combine headbob intensity, motion blur slider, FOV slider and windowed mode options",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Base Localisation for EFIGS (English, French, Italian, German and Spanish) has been added for the interface and subtitles, with more languages to come soon",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "This is a work in progress with improvements made over time. Let us know if you spot any missing/incorrect translations!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Any DLSS issues should now be fixed",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "FSR option has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "XeSS option has been added",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "(Developer's Note: We’re currently working on additional settings, such as further localisation and added languages plus support for different resolutions and other user preferences)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Provided a potential fix for the regional lobby connection issue (where players are unable to see games in ANY and other regions). This should help to improve connectivity across different regions",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "If you’re still experiencing issues, we’d love your help gathering more information so we can track it down and push a further fix if needed. Please use this form to share any details you can with us",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Please be aware that public lobbies are a work in progress",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "General Raptor pathfinding fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Various and minor bug fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Don't forget...",
+     "items": [
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 5,
+    "balance": 7,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "FOV slider has been added",
+   "keyChanges": [
+    "Headbob option has been added",
+    "FSR option has been added",
+    "General Raptor pathfinding fixes"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1813674389076429"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-20T19:25:46.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.409Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.409Z"
+  },
+  {
+   "id": "deathground-137282@1",
+   "gameId": "deathground-137282",
+   "displayName": "Patch 1",
+   "kind": "patch",
+   "kindBasis": "studio",
+   "announcedAt": "2025-10-10T22:46:19.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Hi everyone, just to let you know that Patch 1 is now live for Deathground! (Hotfix Version 0.1.47b)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "A titanosauric thank you to everyone who’s picked up and played, shared, streamed or fed back on Deathground in the last few days! We are so pleased to finally get the game into your hands and the response has been absolutely incredible!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Firstly, our small but dedicated team has been working hard to fix as many bugs as possible since launch.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Thank you to everyone who’s left a review, given us feedback, reported a bug, jumped into the Steam discussions or helped others. Keep it coming!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "For those that haven’t had a good time, we hear you. Thank you for all of your critical comments, we are trying to be as active as possible in our responses and bugfixes - all feedback and suggestions are paramount to improving and evolving the game throughout Early Access.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The project has been re-built from the ground up in the last 18 months due to losing publisher support, where we’ve pivoted to self-funding/self-publishing and a small team again. Whilst this was a major setback, we wanted to get this initial version out and then expand the game with the community as well as deliver on the full vision for the game by v1.0.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Please see our roadmap below and remember, this is only the beginning…",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "PATCH NOTES: (V 0.1.47B)",
+     "items": [
+      {
+       "text": "⚠ Important: Before launching, please ensure your PC meets the minimum system requirements and that your graphics drivers are fully updated!",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "For reference",
+     "items": [
+      {
+       "text": "NVIDIA users: Make sure you have the ‘GeForce Experience app’ installed and that the latest GeForce Game Ready Driver is updated under the drivers tab.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "AMD users: Make sure you have the ‘AMD app’. It will automatically detect your hardware and guide you through updating to the latest driver version.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Please note: While our team is working to further optimise the game if your system does not meet the minimum requirements, your gameplay experience may not perform as expected.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "##",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Highlights and changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Motion Detector improvements - The Motion Detector now indicates whether the detected enemy is at the same height or below/above in relation to the player",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "New music - New lobby music has been added",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Quality of life adjustments",
+     "items": [
+      {
+       "text": "Multiple fixes to DLSS Implementation - further improvements are in progress",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "If you have issues after resetting to \"Off\", please increase the resolution scale percentage up to 100% then back to where you want it",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "A new bloom quality slider has been added to the graphics settings",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "The default Anti-Aliasing method has been changed to TAA, with TSR no longer supported",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      },
+      {
+       "text": "Mouse behaviour has been improved for full-screen borderless mode",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "balance",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "(Developer's Note: We’re currently working on additional settings, such as FOV, View-bobbing, and more.)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "balance"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - General",
+     "items": [
+      {
+       "text": "Partially fixed an issue where public lobbies were unavailable for some players",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Please be aware that public lobbies are a work in progress.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Bugfixes - AI",
+     "items": [
+      {
+       "text": "Fixed an issue where Raptors stunned during a kill sequence, or hiding space ejection would behave incorrectly, causing the raptor and the attached player to become stuck in place",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Raptors would get stuck entering the ‘search’ state, repeating the entry animation and vibrating in place",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Raptor damage was not correctly timed to attacks and kill sequences",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Raptors would appear misaligned when waking up from the ‘sleeping’ state",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where Raptors could be despawned at the incorrect time after completing the pump-station section of ‘Spray the Greenhouse’",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed an issue where some stair collisions were misaligned, leading to Raptors being unable to navigate those surfaces",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Reduced Raptor avoidance range, allowing raptors to get slightly closer to one another while moving through the environment.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "We have a lot of great content and polish on the horizon",
+     "items": [
+      {
+       "text": "To view in full size, click here.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "See FAQs and Discussions and we will do our best to get back to you!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 3,
+    "fixed": 9,
+    "balance": 4,
+    "other": 12,
+    "ps5": 0,
+    "topNew": [
+     "To view in full size, click here.",
+     "See FAQs and Discussions and we will do our best to get back to you!"
+    ]
+   },
+   "headline": "New music - New lobby music has been added",
+   "keyChanges": [
+    "To view in full size, click here",
+    "A new bloom quality slider has been added to the graphics settings",
+    "The default Anti-Aliasing method has been changed to TAA, with TSR no longer supported"
+   ],
+   "sourceIds": [
+    "steam-1200770"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1200770/view/1813041031254612"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-10-10T22:46:19.000Z",
+      "verification": "official",
+      "sourceId": "steam-1200770",
+      "checkedAt": "2026-12-02T16:24:12.407Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:24:12.407Z"
+  }
+ ],
+ "issues": []
+}

@@ -1,0 +1,651 @@
+{
+ "game": {
+  "id": "the-sekimeiya-spun-glass-141500",
+  "igdbId": 141500,
+  "name": "The Sekimeiya: Spun Glass",
+  "cover": {
+   "imageId": "co2v1m",
+   "url": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2v1m.jpg"
+  },
+  "squareCover": null,
+  "artwork": {
+   "imageId": "arwuo",
+   "url": "https://images.igdb.com/igdb/image/upload/t_1080p/arwuo.jpg"
+  },
+  "ps5Release": null,
+  "ps5TitleIds": []
+ },
+ "releases": [
+  {
+   "id": "the-sekimeiya-spun-glass-141500@1.07",
+   "gameId": "the-sekimeiya-spun-glass-141500",
+   "displayName": "Update 1.07",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2025-04-21T09:32:17.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Two years since the last patch, but we're still dedicated to improving The Sekimeiya experience!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "The bulk of the changes in this patch are related to the text and dialogue.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Text Changes",
+     "items": [
+      {
+       "text": "The entire script has been reviewed and many lines slightly tweaked or condensed to make for a smoother reading experience.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved grammar and fewer typos.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      },
+      {
+       "text": "The actual information conveyed to the player has not changed, only some of its presentation.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Other Changes",
+     "items": [
+      {
+       "text": "Stats screen loads data from a local file. Unfortunately the analytics provider we were using changed their API pricing, and we found that it was not worth it to continue pulling data from their servers live. We've decided to export the stats and gave players a frozen version of it, which would be updated in future releases.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed a crash that occurs when jumping to a choice.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "Troubleshooting",
+     "items": [
+      {
+       "text": "If you attempt to load an existing save file on a line that was deleted, the game may refuse to load the save. Simply load another save, open the search screen which contains the backlog, and jump forward to your most recently unlocked line. If you do not have any other saves, starting a new game and jumping forward in the backlog will do the same thing.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Current Work",
+     "items": [
+      {
+       "text": "We're in the process of upgrading to Ren'Py 8, and the game is being modernized to use Python 3. Some of the things being worked on are:",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved controller handling. Screens are being reworked to prioritize gamepad controls. This has been challenging given they were built with mouse and keyboard in mind, but it's opened the path for...",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "new",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Multi-platform support. We've acquired a Steam Deck since last time, and work on console versions is on-going.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Improved code base. Many bugs have been fixed and a lot of beginner mistakes reworked. Future fixes should be easier to make.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 2,
+    "fixed": 1,
+    "balance": 0,
+    "other": 8,
+    "ps5": 0
+   },
+   "headline": "Improved code base. Many bugs have been fixed and a lot of beginner mistakes reworked. Future fixes…",
+   "keyChanges": [
+    "Fixed a crash that occurs when jumping to a choice",
+    "Two years since the last patch, but we're still dedicated to improving The Sekimeiya experience!",
+    "The bulk of the changes in this patch are related to the text and dialogue"
+   ],
+   "sourceIds": [
+    "steam-1432500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1432500/view/1797185861761779"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2025-04-21T09:32:17.000Z",
+      "verification": "official",
+      "sourceId": "steam-1432500",
+      "checkedAt": "2026-12-03T08:52:12.892Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.873Z"
+  },
+  {
+   "id": "the-sekimeiya-spun-glass-141500@1.06",
+   "gameId": "the-sekimeiya-spun-glass-141500",
+   "displayName": "Update 1.06",
+   "kind": "major",
+   "kindBasis": "inferred",
+   "announcedAt": "2023-03-01T04:30:40.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Woah, it's been almost a year and a half since the last update. Time flies when you're dealing with The Sekimeiya.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "This update fixes a few long-standing issues and adds better support for multiple languages.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Fixes",
+     "items": [
+      {
+       "text": "Fixed numerous grammar and script issues",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed achievements. If the game didn't give you an achievement but you've already met the conditions, simply open the game and you'll be granted them instantly.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      },
+      {
+       "text": "Fixed playtime counter issues on Mac and Linux. The recorded playtime was abnormally low on these systems but should be fixed now.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Fixed stats screen - Earlier in February the service we were using to track the stats changed its API so the game could no longer pull stats from the server. We've updated the API calls accordingly. As a failsafe in case the game doesn't connect to the stats server in the future, the game will show values that are current as of February 2023.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "New Features",
+     "items": [
+      {
+       "text": "Added better support for multiple languages. There are no new languages right now, but the infrastructure is now there to make it easier",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "new"
+      }
+     ]
+    },
+    {
+     "title": "Known Issues",
+     "items": [
+      {
+       "text": "Sometimes text will be doubled in the last line of the backlog. Sometimes this will cause a crash if the line contains formatting code. If it does throw an error just press \"Ignore\" and continue playing. You may have to advance a few lines in the game before the bug goes away.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "On Windows, typing text may sometimes cause letters to jitter. This effect should be minimal now, but it seems to be caused by having \"Scale and Output = 125%\" in Display Settings in Windows.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Steam Deck",
+     "items": [
+      {
+       "text": "Currently the game is listed as unsupported for the Steam Deck. The main reason is that moving the left joystick causes the game to freeze in the main menu. The virtual keyboard also does not display. We're looking to see if there's a solution for these but the lack of hardware makes it difficult for us to test and resolve these issues.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 1,
+    "fixed": 3,
+    "balance": 0,
+    "other": 3,
+    "ps5": 0
+   },
+   "headline": "Added better support for multiple languages. There are no new languages right now, but the…",
+   "keyChanges": [
+    "Fixed numerous grammar and script issues",
+    "Fixed achievements. If the game didn't give you an achievement but you've already met the conditions, simply open the game and you'll be…",
+    "Woah, it's been almost a year and a half since the last update. Time flies when you're dealing with The Sekimeiya"
+   ],
+   "sourceIds": [
+    "steam-1432500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1432500/view/5070528176557169169"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2023-03-01T04:30:40.000Z",
+      "verification": "official",
+      "sourceId": "steam-1432500",
+      "checkedAt": "2026-12-03T08:52:12.890Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.872Z"
+  },
+  {
+   "id": "the-sekimeiya-spun-glass-141500@1.05",
+   "gameId": "the-sekimeiya-spun-glass-141500",
+   "displayName": "Update 1.05",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-08-03T19:48:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "The development book is now out! Take a look behind the scenes at the five year long development of game. It contains sketches, concept art, and an intimate retrospective with the developers of The Sekimeiya: Spun Glass. Be advised that it contains spoilers, so read it after completing the game!",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "Various typos and flow changes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Links to Discord and other URLs are now available from the start (previously required you to finish the game)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Fixed crash when assigning \"[\" as a hotkey",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "fixed"
+      }
+     ]
+    },
+    {
+     "title": "DLC (now released)",
+     "items": [
+      {
+       "text": "Development book appears as a main menu option after completing the game. Also available as a PDF in the game folder.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "Full resolution versions of the CGs and art are available in a 7z archive inside the game folder in both PNG and PSD formats.",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 1,
+    "balance": 0,
+    "other": 5,
+    "ps5": 0
+   },
+   "headline": "Fixed crash when assigning \"[\" as a hotkey",
+   "keyChanges": [
+    "Links to Discord and other URLs are now available from the start (previously required you to finish the game)",
+    "Full resolution versions of the CGs and art are available in a 7z archive inside the game folder in both PNG and PSD formats",
+    "Various typos and flow changes"
+   ],
+   "sourceIds": [
+    "steam-1432500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1432500/view/4038025597330805659"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-08-03T19:48:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-1432500",
+      "checkedAt": "2026-12-03T08:52:12.889Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.871Z"
+  },
+  {
+   "id": "the-sekimeiya-spun-glass-141500@1.04",
+   "gameId": "the-sekimeiya-spun-glass-141500",
+   "displayName": "Update 1.04",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-06-01T19:29:56.000Z",
+   "notes": [
+    {
+     "title": "General",
+     "items": [
+      {
+       "text": "- Minor text fixes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Disabled self-voicing (text-to-speech)",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Controller: Exit menus with the B button",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Graphics: Clean up some title cards",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Music: Better loop on Relentless Pursuit",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    },
+    {
+     "title": "Menus",
+     "items": [
+      {
+       "text": "- Search: Fixed bug where menu would instantly disappear after clicking",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Search: Fewer cutoffs on long entries",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Search: Lowest entries should no longer cut off",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      },
+      {
+       "text": "- Notes: Fixed issue with using square brackets in notes",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 9,
+    "ps5": 0
+   },
+   "headline": "Graphics: Clean up some title cards",
+   "keyChanges": [
+    "Music: Better loop on Relentless Pursuit",
+    "Search: Fewer cutoffs on long entries",
+    "Search: Lowest entries should no longer cut off"
+   ],
+   "sourceIds": [
+    "steam-1432500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1432500/view/4069544815375426058"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-06-01T19:29:56.000Z",
+      "verification": "official",
+      "sourceId": "steam-1432500",
+      "checkedAt": "2026-12-03T08:52:12.888Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.870Z"
+  },
+  {
+   "id": "the-sekimeiya-spun-glass-141500@post-2021-05-09",
+   "gameId": "the-sekimeiya-spun-glass-141500",
+   "displayName": "Linux Startup fix, Self-Voicing handled",
+   "kind": "hotfix",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-05-09T06:32:18.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Linux should no longer crash on startup",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Copy/pasting does not work on Linux",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "other",
+       "platforms": [
+        "pc"
+       ]
+      },
+      {
+       "text": "Self-voicing is now disabled, as it should have been from the start",
+       "ps5ProOnly": false,
+       "pcOnly": false,
+       "category": "other"
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 1,
+    "ps5": 0
+   },
+   "headline": "Self-voicing is now disabled, as it should have been from the start",
+   "sourceIds": [
+    "steam-1432500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1432500/view/4072920612511620733"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-05-09T06:32:18.000Z",
+      "verification": "official",
+      "sourceId": "steam-1432500",
+      "checkedAt": "2026-12-03T08:52:12.887Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-02T16:25:30.869Z"
+  },
+  {
+   "id": "the-sekimeiya-spun-glass-141500@post-2021-05-06",
+   "gameId": "the-sekimeiya-spun-glass-141500",
+   "displayName": "MacOS Startup Fix",
+   "kind": "patch",
+   "kindBasis": "inferred",
+   "announcedAt": "2021-05-06T21:57:25.000Z",
+   "notes": [
+    {
+     "title": "Changes",
+     "items": [
+      {
+       "text": "Fixed an issue where the MacOS version would crash on startup. Steam achievements will not be available on MacOS at the current time.",
+       "ps5ProOnly": false,
+       "pcOnly": true,
+       "category": "fixed",
+       "platforms": [
+        "pc"
+       ]
+      }
+     ]
+    }
+   ],
+   "digest": {
+    "new": 0,
+    "fixed": 0,
+    "balance": 0,
+    "other": 0,
+    "ps5": 0
+   },
+   "sourceIds": [
+    "steam-1432500"
+   ],
+   "links": {
+    "steamNotes": "https://store.steampowered.com/news/app/1432500/view/4072920612503042696"
+   },
+   "platforms": [
+    {
+     "platform": "pc",
+     "status": "live",
+     "version": null,
+     "sizeBytes": null,
+     "liveAt": {
+      "value": "2021-05-06T21:57:25.000Z",
+      "verification": "official",
+      "sourceId": "steam-1432500",
+      "checkedAt": "2026-12-03T08:52:12.887Z"
+     },
+     "bundles": [],
+     "verification": "official"
+    }
+   ],
+   "revision": 1,
+   "updatedAt": "2026-12-03T08:52:12.887Z"
+  }
+ ],
+ "issues": [
+  {
+   "id": "9843c8271a4a",
+   "text": "Sometimes text will be doubled in the last line of the backlog. Sometimes this will cause a crash if the line contains formatting code. If it does throw an error just press \"Ignore\" and continue playing. You may have to advance a few lines in the game before the bug goes away.",
+   "status": "open",
+   "firstReleaseId": "the-sekimeiya-spun-glass-141500@1.06"
+  }
+ ]
+}
