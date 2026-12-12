@@ -726,6 +726,13 @@ struct PlayerTimeTests {
 struct ReaderPositionTests {
     @Test("Position reads as a place, from one")
     func position() {
+        // Jun beta 3 still 17: the headline keeps its full line at 55 and 99 characters; only a really long one is cut, on a word.
+        let headline = "Introduced Brittle Ice, a fragile ice block that cracks when walked on in the new Winter Drop"
+        #expect(ReaderBody.title(headline, limit: ReaderBody.headlineLimit) == headline)
+        #expect(ReaderBody.title(headline) != headline)
+        let long = String(repeating: "stonework ", count: 20)
+        let cut = ReaderBody.title(long, limit: ReaderBody.headlineLimit)
+        #expect(cut.hasSuffix("stonework…") && cut.count <= ReaderBody.headlineLimit + 1, "\(cut)")
         #expect(ReaderBody.position(0, of: 5) == "1 of 5")
         #expect(ReaderBody.position(4, of: 5) == "5 of 5")
     }
