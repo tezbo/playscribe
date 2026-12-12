@@ -129,6 +129,23 @@ struct NotesArrivedTests {
         m.settingsOpen = true
         m.showPill(gameID: "dawnwalker", releaseID: r.id)
         #expect(m.pill?.releaseID == r.id, "Settings has no keyboard hold")
+        m.settingsOpen = false
+
+        // Tabletop: the Add panel never raises the keyboard. At AX sizes the pill waits until Add closes; at std it shows at once.
+        m.pill = nil
+        m.livePose = .tabletop
+        m.accessibilityTextSize = { true }
+        m.addSheetOpen = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill == nil, "Tabletop AX: held while the Add panel is open")
+        m.addSheetOpen = false
+        #expect(m.pill?.releaseID == r.id, "Tabletop AX: shown once Add closes")
+
+        m.pill = nil
+        m.accessibilityTextSize = { false }
+        m.addSheetOpen = true
+        m.showPill(gameID: "dawnwalker", releaseID: r.id)
+        #expect(m.pill?.releaseID == r.id, "Tabletop std: shown on the panel at once")
     }
 
     @Test("The sample push and the doc carry the same kind (api.md)")
