@@ -400,6 +400,9 @@ struct AddGameSheet: View {
         // the menu, Search and the strip are one swipe up. Reduce Motion: the jump has no animation (Motion.moving).
         .onChange(of: letter) { _, new in if axTabletop && new != nil { scrollToResults(proxy) } }
         .onChange(of: debounced) { _, new in if axTabletop && new.count >= 2 { scrollToResults(proxy) } }
+        // Keyboard up at AX in Tabletop (Iris): the first result's top shows under the pinned row, not the menu and Search alone.
+        .onChange(of: keyboardHeight > 0) { _, up in if axTabletop && up { scrollToResults(proxy) } }
+        .task { if axTabletop && keyboardHeight > 0 { scrollToResults(proxy) } }
         }
     }
 
