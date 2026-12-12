@@ -269,7 +269,22 @@ final class AppModel {
     /// The tab Search was opened from, so Search can go back to it (Terry, 0.2.0 build 5).
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
-    var pill: (gameID: String, releaseID: String)?
+    var pill: (gameID: String, releaseID: String)? {
+        didSet {
+            #if INTERNAL
+            qaPill(pill.map { "set \($0.releaseID)" } ?? "cleared")
+            #endif
+        }
+    }
+    #if INTERNAL
+    /// bug-136 diagnostic (Duo pillsheets): when the pill is set and cleared, and where it is drawn, with seconds since launch, so a
+    /// still with no pill can be told apart from a pill cleared early. Read from the qaPillLog element after each push.
+    var qaPillLog = ""
+    static let qaLaunch = Date.now
+    func qaPill(_ event: String) {
+        qaPillLog += String(format: "%.1f %@; ", Date.now.timeIntervalSince(Self.qaLaunch), event)
+    }
+    #endif
     /// s-notes-arrived: the pill says "Notes added" instead of "New on PS5".
     var pillIsNotesArrived = false
     var addSheetOpen = false {

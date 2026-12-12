@@ -220,6 +220,10 @@ struct RootView: View {
                 Text("qa-response: \(NotificationService.shared.qaLastResponse ?? "none")")
                     .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaNotificationResponse")
                     .allowsHitTesting(false)
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement().accessibilityLabel("qa-pill")
+                    .accessibilityIdentifier("qaPillLog \(model.qaPillLog)")
+                    .allowsHitTesting(false)
                 Text("qa-schedule: \(NotificationService.shared.qaScheduleLog)")
                     .font(.system(size: 1)).opacity(0.01).accessibilityIdentifier("qaScheduleLog")
                     .allowsHitTesting(false)
@@ -706,10 +710,23 @@ struct SheetPill: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            #if INTERNAL
+            // The root's qa elements sit under a system sheet, out of the tree: the sheet carries its own copy.
+            Color.clear.frame(width: 1, height: 1)
+                .accessibilityElement().accessibilityLabel("qa-pill")
+                .accessibilityIdentifier("qaPillLog \(model.qaPillLog)")
+                .allowsHitTesting(false)
+            #endif
             if model.pillOnSheet && model.pill != nil {
                 NewOnPS5PillButton()
                     .padding(.horizontal, 16).padding(.vertical, 8)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    #if INTERNAL
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { f in
+                        model.qaPill("sheet pill at \(Int(f.minX)),\(Int(f.minY)) \(Int(f.width))x\(Int(f.height))")
+                    }
+                    .onDisappear { model.qaPill("sheet pill gone") }
+                    #endif
             }
         }
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.pill?.releaseID)
