@@ -168,11 +168,21 @@ t=sys.stdin.read(); r=re.search(r"#addRow\s+\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-
 print("%d,%d"%(float(r[1])+float(r[3])/2,float(r[2])+min(float(r[4]),120)/2) if r else "none")' 2>/dev/null)
     echo "bookaxadd $n swipe point: $row"
     if [ "$row" != none ] && [ -n "$row" ]; then x=${row%,*}; y=${row#*,}; sim-use swipe --from $x,$((y+40)) --to $x,$((y-10)) --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi
-    sleep 3; snap bookaxadd "$n-2-keyboard-down"; fr keyboard-down
+    sleep 3; snap bookaxadd "$n-2-after-swipe-keyboard-still-up"; fr after-swipe
   done
-  # nothing typed (Popular on PS5 rows, whole) at AX5, and a long title at AX5 for the no-mid-word proof
-  launch -qaRoute add/picked -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9; snap bookaxadd "AX5-3-nothing-typed"
-  echo "bookaxadd AX5 nothing-typed frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|addPicked|#back|#close|addSearchField' | cut -c1-120 | head -10 | tr '\n' '|')" ;;
+  # Quinn on #959: the still the earlier "keyboard-down" and "nothing-typed" shots never gave: the Book left page with an EMPTY field and the keyboard really down, at AX5 and std. Route: the method chooser, tap Type it, then a tap on the empty strip between Back and Close (outside tap puts the keyboard away). Frames printed with the keyboard up and then down; a still whose outline has no keyboard row and an empty field is the one to read.
+  for sz in AX5:$AX5 L:UICTContentSizeCategoryL; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute add -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 6
+    # run 49028417610: tapping by the label "Type it" matched nothing (the row's label is "Type it, search by name"), so the chooser stayed. Tap the row by its frame, and print the line it came from.
+    tl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button.*"Type it' | head -1); echo "bookaxadd $n type-it row: $tl"
+    tp=$(echo "$tl" | python3 -c 'import re,sys
+m=re.search(r"\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",sys.stdin.read())
+print("%d,%d"%(float(m[1])+float(m[3])/2,float(m[2])+min(float(m[4]),80)/2) if m else "none")' 2>/dev/null)
+    [ "$tp" != none ] && [ -n "$tp" ] && sim-use tap -x ${tp%,*} -y ${tp#*,} --device "$UDID" >/dev/null 2>&1; sleep 4; snap bookaxadd "$n-3-empty-typeit"
+    sim-use tap -x 250 -y 20 --device "$UDID" >/dev/null 2>&1; sleep 3; snap bookaxadd "$n-4-empty-keyboard-down"
+    echo "bookaxadd $n empty keyboard-down frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|#back|#close|addSearchField|Say it|photo|camera' | cut -c1-120 | head -10 | tr '\n' '|')"
+  done ;;
 addrowtap) # bug-add-bar (Quinn): at Book AX5 one result row is taller than the space above the "Add 1 game" bar. A tap on its visible part must toggle that row ("Add 1 game" becomes "Add 2 games"), and the whole name must be readable once the keyboard is down. Run 1: keyboard fresh. Run 2: keyboard already up from run 1 (as in addpicked).
   for run in fresh warm; do
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9
