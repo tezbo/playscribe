@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import os
 
 /// bug-064 (Iris's rule): in light mode the status bar content is light wherever art or the player is under it, and dark only
 /// over the cream page. In dark mode it is always light. The page's scheme is read from the app window's own trait, so it follows
@@ -24,8 +25,16 @@ final class StatusBarTone {
     private var window: ToneWindow?
     private let controller = ToneController()
     private var art: [UUID: CGRect] = [:]
+    private var labels: [UUID: String] = [:]
+    /// bug-137: the window-size change each frame was reported in. A view that was rebuilt for the old size and never told it is gone
+    /// (a hero from the Closed layout, 678 x 466 after a fold to flat) keeps reporting a frame that nothing draws; live art re-reports
+    /// after a resize, so a frame still stamped with an earlier size shortly afterwards is dropped.
+    private var stamps: [UUID: Int] = [:]
+    private var sizeEpoch = 0
+    private var lastSize: CGSize = .zero
     private var coverUp = false
     private var tourUp = false
+    private var sheets = 0
     private(set) var light = false
 
     /// The status bar's bottom edge in window coordinates.
@@ -90,11 +99,46 @@ final class StatusBarTone {
         recompute()
     }
 
-    /// Wide art reports its frame in window coordinates; nil when it leaves the screen.
-    func report(_ id: UUID, frame: CGRect?) {
-        if let frame { art[id] = frame } else { art[id] = nil }
+    /// bug-137 (Jun, beta 3, still 03): a full-height sheet (Add, Settings) is up. Its pale surface sits under the clock, and the art
+    /// behind it (the Library's cover) still reports its frame, so the glyphs stayed white on it. While a sheet is up the art under it
+    /// does not count; a player or trailer over it still holds the glyphs light.
+    func setSheet(_ up: Bool) {
+        sheets = max(0, sheets + (up ? 1 : -1))
         recompute()
     }
+
+    /// Wide art reports its frame in window coordinates; nil when it leaves the screen.
+    func report(_ id: UUID, frame: CGRect?, label: String = "art") {
+        if let size = scene?.coordinateSpace.bounds.size { windowResized(to: size) }
+        if let frame { art[id] = frame; labels[id] = label; stamps[id] = sizeEpoch } else { art[id] = nil; labels[id] = nil; stamps[id] = nil }
+        recompute()
+    }
+
+    /// Art reported before the latest window size change and not since.
+    nonisolated static func staleArt(stamps: [UUID: Int], epoch: Int) -> [UUID] { stamps.filter { $0.value != epoch }.map(\.key) }
+
+    /// The app window changed size (a fold, a rotation). Art that does not report again within a moment is not on screen.
+    func windowResized(to size: CGSize) {
+        guard size != lastSize else { return }
+        let first = lastSize == .zero
+        lastSize = size
+        guard !first else { return }
+        sizeEpoch += 1
+        let epoch = sizeEpoch
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(700))
+            guard let self, self.sizeEpoch == epoch else { return }
+            let stale = Self.staleArt(stamps: self.stamps, epoch: epoch)
+            guard !stale.isEmpty else { return }
+            for id in stale { self.art[id] = nil; self.labels[id] = nil; self.stamps[id] = nil }
+            self.recompute()
+        }
+    }
+
+    /// Where the clock and Wi-Fi start: they sit in the status bar's trailing 110 pt (the Duo's pocket on the cover display, the
+    /// trailing corner on the inner display). Art that ends before this x is not under them.
+    nonisolated static let clockZone: CGFloat = 110
+    var clockMinX: CGFloat { width > 0 ? width - Self.clockZone : -.infinity }
 
     /// The window's width, for telling wide art from a tile.
     var width: CGFloat { scene?.coordinateSpace.bounds.width ?? 0 }
@@ -107,15 +151,27 @@ final class StatusBarTone {
     nonisolated static let tourSliver: CGFloat = 24
 
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
-                                    tour: Bool = false) -> Bool {
+                                    tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity) -> Bool {
         if coverUp || !pageLight { return true }
+        if sheetUp { return false }
         guard bar > 0 else { return false }
+        // bug-137 (still 21): the clock sits at the trailing edge, over the trailing page. Art on the leading page (Open, Book) is
+        // not under it, so it cannot hold the glyphs light over the cream page beside it.
+        let art = art.filter { $0.maxX > clockMinX }
         let needed = (current ? bar : bar + hysteresis) + (tour ? tourSliver : 0)
         return art.contains { $0.minY < bar && $0.maxY > needed }
     }
 
+    /// Internal runs only: `-qaToneLog YES` prints every decision.
+    private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
+
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp)
+        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX)
+        // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
+        if Self.logDecisions {
+        let frames = art.map { "\(labels[$0.key] ?? "?"):x\(Int($0.value.minX))..\(Int($0.value.maxX)) y\(Int($0.value.minY))..\(Int($0.value.maxY))" }.sorted().joined(separator: ", ")
+        Logger(subsystem: "co.codeconnectors.playscribe", category: "tone").info("tone: light=\(next, privacy: .public) was=\(self.light, privacy: .public) bar=\(Int(self.barBottom), privacy: .public) pageLight=\(self.pageLight, privacy: .public) cover=\(self.coverUp, privacy: .public) sheets=\(self.sheets, privacy: .public) tour=\(self.tourUp, privacy: .public) art=[\(frames, privacy: .public)]")
+        }
         guard next != light else { return }
         light = next
         controller.light = next
@@ -144,9 +200,15 @@ private final class ToneController: UIViewController {
 /// Reports wide art to `StatusBarTone`, and where the art runs under the status bar in light mode, lays a scrim over that part so
 /// the light clock holds 4.5:1 and the glyphs 3:1 over bright art too (Iris, bug-064).
 private struct StatusBarArt: ViewModifier {
+    let label: String
     @Environment(\.colorScheme) private var scheme
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
+    /// bug-137 (Jun, still 21): art whose page is covered (the Library under a pushed update page) still gets geometry updates when
+    /// the window changes size, and re-reported itself after a fold, so a hidden cover held the clock white over the cream update
+    /// page. Art counts only while its view is on screen.
+    @State private var onScreen = false
+    @State private var frame: CGRect = .zero
 
     // Frames are reported in both schemes, so a switch to light finds the art already known; the scrim draws in light only.
     func body(content: Content) -> some View {
@@ -162,22 +224,34 @@ private struct StatusBarArt: ViewModifier {
                         .accessibilityHidden(true)
                 }
             }
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                let tone = StatusBarTone.shared
-                // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
-                let wide = tone.width > 0 && frame.width >= tone.width * 0.6
-                tone.report(id, frame: wide ? frame : nil)
-                let bar = tone.barBottom
-                let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
-                if abs(next - scrim) > 0.5 { scrim = next }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { new in
+                frame = new
+                publish()
             }
-            .onDisappear { StatusBarTone.shared.report(id, frame: nil) }
+            .onAppear { onScreen = true; publish() }
+            .onDisappear { onScreen = false; StatusBarTone.shared.report(id, frame: nil) }
+    }
+
+    private func publish() {
+        let tone = StatusBarTone.shared
+        guard onScreen else { tone.report(id, frame: nil); return }
+        // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
+        let wide = tone.width > 0 && frame.width >= tone.width * 0.6
+        tone.report(id, frame: wide ? frame : nil, label: label)
+        let bar = tone.barBottom
+        let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
+        if abs(next - scrim) > 0.5 { scrim = next }
     }
 }
 
 extension View {
+    /// Marks a full-height sheet whose pale surface sits under the clock (bug-137).
+    func coversStatusBar() -> some View {
+        onAppear { StatusBarTone.shared.setSheet(true) }.onDisappear { StatusBarTone.shared.setSheet(false) }
+    }
+
     /// Marks art that can sit under the status bar (bug-064). The scrim draws in light mode only.
-    func statusBarArt() -> some View { modifier(StatusBarArt()) }
+    func statusBarArt(_ label: String = "art") -> some View { modifier(StatusBarArt(label: label)) }
 }
 
 /// Puts the tone window on this view's scene and tells it the app window's scheme, now and on every change. Used once, at the root.
@@ -198,6 +272,11 @@ struct StatusBarToneAnchor: UIViewRepresentable {
             if let window { AppAppearance.paintGround(window) }   // bug-118: the page colour behind the page, from the first frame
             if let scene = window?.windowScene { StatusBarTone.shared.attach(to: scene) }
             report()
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            if let window { StatusBarTone.shared.windowResized(to: window.bounds.size) }
         }
 
         private func report() {

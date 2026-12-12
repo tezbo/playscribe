@@ -524,7 +524,7 @@ struct LibraryShelf: View {
                         .padding(.leading, -(16 + duo.safeArea.leading))
                         .padding(.trailing, -(16 + duo.safeArea.trailing))
                         .padding(.top, -12)   // the page's own 12 pt top padding
-                        .statusBarArt()
+                        .statusBarArt("cover")
                         .id("library-cover")
                 }
                 // Honest-miss state 4: when it last checked, directly under the "Library" title in every pose (Iris, #718). Tabletop's

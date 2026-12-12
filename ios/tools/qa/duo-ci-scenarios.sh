@@ -333,6 +333,15 @@ switchax) # bug-playing-upcoming-switch-ax5-small: switch + filter chips, each s
   # A real tap on the chip (Closed portrait AX5): Playing, then Upcoming by label.
   launch -qaRoute library/playing -UIPreferredContentSizeCategoryName $AX5
   echo "tap Upcoming: $(sim-use tap --label "Upcoming" --device "$UDID" 2>&1 | head -2)"; sleep 2; snap switchax 5-closed-portrait-AX5-tapped-upcoming ;;
+clockpale) # bug-137 (Jun, beta 3): the clock and Wi-Fi go white on a pale page. Three places: the Add sheet opened from the Library (Closed),
+  # the Closed Library just after the cover scrolled away, and an update opened in Closed then folded flat. Each step also prints the app's "tone:" log (art frames and the light/dark decision).
+  tonelog() { xcrun simctl spawn "$UDID" log show --last 10m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "tone"' 2>/dev/null | grep 'tone:' | sed "s/^/clockpale $1: /" | tail -${2:-6}; }
+  (xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "tone"' > /tmp/tone-stream.log 2>&1 &) ; sleep 1
+  launch -qaToneLog YES -qaRoute library/playing; sleep 3; snap clockpale 0-closed-library; tonelog 0-library
+  launch -qaToneLog YES -qaRoute add; sleep 4; snap clockpale 1-closed-add-sheet; tonelog 1-add-sheet
+  launch -qaToneLog YES -qaRoute library/playing; sleep 3; for k in 1 2; do sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; sleep 2; snap clockpale 2-closed-library-cover-away; tonelog 2-cover-away
+  launch -qaToneLog YES -qaRoute release/dawnwalker/dawnwalker@1.1; sleep 3; snap clockpale 3a-closed-update; tonelog 3a-update
+  fold 180 portrait; sleep 4; snap clockpale 3b-open-update; tonelog 3b-flat 12; echo "clockpale stream lines: $(grep -c 'tone:' /tmp/tone-stream.log)"; grep 'tone:' /tmp/tone-stream.log | tail -14 | sed 's/^/clockpale stream: /'; pkill -f 'log stream' || true ;;
 unfoldupdate) # bug-075: an update open in Closed stays the update through Open portrait, Book, Tabletop and back (J-1, pose parity)
   launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap unfoldupdate 1-closed
   fold 180 portrait; sleep 3; snap unfoldupdate 2-open-portrait

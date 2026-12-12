@@ -9,6 +9,13 @@ struct StatusBarToneTests {
 
     private func art(bottom: CGFloat) -> CGRect { CGRect(x: 0, y: bottom - 300, width: 400, height: 300) }
 
+    @Test func artNotReportedSinceTheResizeIsStale() {
+        // bug-137: a hero left over from the Closed layout (678 x 466) never reports after the fold to flat, so it is dropped.
+        let stale = UUID(), live = UUID()
+        #expect(StatusBarTone.staleArt(stamps: [stale: 1, live: 2], epoch: 2) == [stale])
+        #expect(StatusBarTone.staleArt(stamps: [live: 2], epoch: 2).isEmpty)
+    }
+
     @Test func lightWhileArtIsUnderTheBar() {
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [CGRect(x: 0, y: 0, width: 400, height: 300)], coverUp: false))
     }
@@ -55,6 +62,25 @@ struct StatusBarToneTests {
             #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: art, coverUp: false, pageLight: false))
             #expect(StatusBarTone.isLight(current: true, barBottom: bar, art: art, coverUp: false, pageLight: false))
         }
+    }
+
+    @Test("Art on the leading page does not hold the clock on the trailing page light (bug-137, still 21)")
+    func leadingPageArtIsNotUnderTheClock() {
+        let leftPageHero = CGRect(x: 0, y: -4, width: 330, height: 300)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [leftPageHero], coverUp: false))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [leftPageHero], coverUp: false, clockMinX: 669 - 110))
+        let fullWidth = CGRect(x: 0, y: -4, width: 669, height: 300)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [fullWidth], coverUp: false, clockMinX: 669 - 110))
+    }
+
+    @Test("A full-height sheet's pale surface is under the clock, so the art behind it does not hold it light (bug-137)")
+    func aSheetOverArtGivesDarkGlyphs() {
+        let cover = CGRect(x: 0, y: -15, width: 495, height: 536)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, sheetUp: false))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [cover], coverUp: false, sheetUp: true))
+        // A player over the sheet, or the dark scheme, still holds them light.
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: true, sheetUp: true))
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, pageLight: false, sheetUp: true))
     }
 }
 
