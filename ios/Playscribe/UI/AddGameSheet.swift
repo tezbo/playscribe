@@ -59,6 +59,10 @@ struct AddGameSheet: View {
     /// Tabletop Type it (gate #597, Mac 3030955b: two rows under the 56 pt header): the header row goes, as in the 0.2.0 design,
     /// and Back and Close sit in the search row, so the lower half shows three results.
     private var tabletopTypeIt: Bool { duo.pose == .tabletop && !custom && matches == nil && method == .typeIt }
+    /// bug-tabletop-ax5-add-panel-no-results (Iris spec, tabletop-ax-add-panel): at accessibility sizes in Tabletop only Back and Close
+    /// pin (one 52 pt row, no title) and the rest (menu, Search, the letter strip, the results header, the results) scrolls in std order, so
+    /// a result row can be reached whatever the size. Std keeps its header and search row as they were.
+    private var axTabletop: Bool { duo.pose == .tabletop && typeSize.isAccessibilitySize && !custom }
     private var titleHidden: Bool {
         guard duo.pose == .tabletop, keyboardHeight > 0 else { return false }
         let lowerHalf = duo.size.height - (duo.division?.maxY ?? duo.size.height / 2)
@@ -210,7 +214,7 @@ struct AddGameSheet: View {
     /// title, Back and Close live in this row: 24 pt under the fold band, Close 44 pt at the
     /// trailing edge. Nothing here is above the fold (G-4).
     @ViewBuilder private var tabletopHeader: some View {
-        if duo.pose == .tabletop && !custom && !tabletopTypeIt {
+        if duo.pose == .tabletop && !custom && (!tabletopTypeIt || axTabletop) {
             HStack(spacing: 8) {
                 if method != nil {
                     Button { if matches != nil { matches = nil } else { method = nil } } label: {
@@ -220,7 +224,7 @@ struct AddGameSheet: View {
                     .accessibilityIdentifier("back")
                     .tappableFrame()
                 }
-                if !titleHidden { Text(sheetTitle).font(PlayscribeFont.title3).lineLimit(1) }
+                if !titleHidden && !axTabletop { Text(sheetTitle).font(PlayscribeFont.title3).lineLimit(1) }
                 Spacer(minLength: 0)
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
@@ -230,7 +234,7 @@ struct AddGameSheet: View {
                 .tappableFrame()
             }
             .padding(.horizontal, 16)
-            .frame(height: 56)
+            .frame(height: axTabletop ? 52 : 56)
             .background(PlayscribeRole.bg)
         }
     }
@@ -273,6 +277,7 @@ struct AddGameSheet: View {
     }
 
     private var list: some View {
+        ScrollViewReader { proxy in
         List {
             CardSections {
                 Section {
@@ -281,7 +286,9 @@ struct AddGameSheet: View {
                         // at least three results stay visible in the lower half.
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(spacing: 8) {
-                                if tabletopTypeIt {
+                                if axTabletop {
+                                    EmptyView()   // Back and Close are the pinned row above
+                                } else if tabletopTypeIt {
                                     Button { method = nil } label: {
                                         Image(systemName: "chevron.backward").font(PlayscribeFont.headline)
                                             .frame(width: 44, height: 44).contentShape(Rectangle())
@@ -308,7 +315,7 @@ struct AddGameSheet: View {
                                 .fixedSize()
                                 .frame(minHeight: 44)
                                 TabletopSearchButton(letter: letter, prompt: "Search PS5 games", hintShown: $hintShown)
-                                if tabletopTypeIt {
+                                if tabletopTypeIt && !axTabletop {
                                     Button { dismiss() } label: {
                                         Image(systemName: "xmark").font(PlayscribeFont.headline)
                                             .frame(width: 44, height: 44).contentShape(Rectangle())
@@ -321,7 +328,8 @@ struct AddGameSheet: View {
                                 }
                             }
                             TabletopSearchHint(shown: hintShown)
-                            TabletopLetterStrip(letter: $letter)
+                            // Spec: a single-letter index does not grow past the AX1 size; the circles stay 44 pt or more.
+                            TabletopLetterStrip(letter: $letter).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                     } else {
@@ -387,7 +395,21 @@ struct AddGameSheet: View {
         .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
         // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
         .dismissesKeyboardOnOutsideTap()
+        // Spec (tabletop-ax-add-panel): a letter or a search brings the results to the top of the panel, so the results lead and
+        // the menu, Search and the strip are one swipe up; the keyboard coming up does the same (Iris: the first result's top shows
+        // under the pinned row). Keyed on the three, with a short wait so the rows exist; the first run scrolled to a header id
+        // that a List section does not offer (3c1ca715: nothing moved), so this targets the first result row. Reduce Motion: no
+        // animation (Motion.moving).
+        .task(id: AXScrollKey(on: axTabletop, letter: letter, query: debounced.count >= 2 ? debounced : "", keyboard: keyboardHeight > 0)) {
+            guard axTabletop else { return }
+            try? await Task.sleep(for: .milliseconds(400))
+            if Task.isCancelled { return }
+            if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
+        }
+        }
     }
+
+    private struct AXScrollKey: Hashable { var on: Bool; var letter: String?; var query: String; var keyboard: Bool }
 
     private var customForm: some View {
         Form {
