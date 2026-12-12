@@ -174,7 +174,12 @@ print("%d,%d"%(float(r[1])+float(r[3])/2,float(r[2])+min(float(r[4]),120)/2) if 
   for sz in AX5:$AX5 L:UICTContentSizeCategoryL; do
     n=${sz%%:*}; c=${sz#*:}
     launch -qaRoute add -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 6
-    sim-use tap "Type it" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 4; snap bookaxadd "$n-3-empty-typeit"
+    # run 49028417610: tapping by the label "Type it" matched nothing (the row's label is "Type it, search by name"), so the chooser stayed. Tap the row by its frame, and print the line it came from.
+    tl=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Button.*"Type it' | head -1); echo "bookaxadd $n type-it row: $tl"
+    tp=$(echo "$tl" | python3 -c 'import re,sys
+m=re.search(r"\(([0-9.]+),([0-9.]+) ([0-9.]+)x([0-9.]+)\)",sys.stdin.read())
+print("%d,%d"%(float(m[1])+float(m[3])/2,float(m[2])+min(float(m[4]),80)/2) if m else "none")' 2>/dev/null)
+    [ "$tp" != none ] && [ -n "$tp" ] && sim-use tap -x ${tp%,*} -y ${tp#*,} --device "$UDID" >/dev/null 2>&1; sleep 4; snap bookaxadd "$n-3-empty-typeit"
     sim-use tap -x 250 -y 20 --device "$UDID" >/dev/null 2>&1; sleep 3; snap bookaxadd "$n-4-empty-keyboard-down"
     echo "bookaxadd $n empty keyboard-down frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|#back|#close|addSearchField|Say it|photo|camera' | cut -c1-120 | head -10 | tr '\n' '|')"
   done ;;
