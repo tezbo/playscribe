@@ -26,6 +26,12 @@ final class StatusBarTone {
     private let controller = ToneController()
     private var art: [UUID: CGRect] = [:]
     private var labels: [UUID: String] = [:]
+    /// bug-137: the window-size change each frame was reported in. A view that was rebuilt for the old size and never told it is gone
+    /// (a hero from the Closed layout, 678 x 466 after a fold to flat) keeps reporting a frame that nothing draws; live art re-reports
+    /// after a resize, so a frame still stamped with an earlier size shortly afterwards is dropped.
+    private var stamps: [UUID: Int] = [:]
+    private var sizeEpoch = 0
+    private var lastSize: CGSize = .zero
     private var coverUp = false
     private var tourUp = false
     private var sheets = 0
@@ -103,8 +109,30 @@ final class StatusBarTone {
 
     /// Wide art reports its frame in window coordinates; nil when it leaves the screen.
     func report(_ id: UUID, frame: CGRect?, label: String = "art") {
-        if let frame { art[id] = frame; labels[id] = label } else { art[id] = nil; labels[id] = nil }
+        if let size = scene?.coordinateSpace.bounds.size { windowResized(to: size) }
+        if let frame { art[id] = frame; labels[id] = label; stamps[id] = sizeEpoch } else { art[id] = nil; labels[id] = nil; stamps[id] = nil }
         recompute()
+    }
+
+    /// Art reported before the latest window size change and not since.
+    nonisolated static func staleArt(stamps: [UUID: Int], epoch: Int) -> [UUID] { stamps.filter { $0.value != epoch }.map(\.key) }
+
+    /// The app window changed size (a fold, a rotation). Art that does not report again within a moment is not on screen.
+    func windowResized(to size: CGSize) {
+        guard size != lastSize else { return }
+        let first = lastSize == .zero
+        lastSize = size
+        guard !first else { return }
+        sizeEpoch += 1
+        let epoch = sizeEpoch
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(700))
+            guard let self, self.sizeEpoch == epoch else { return }
+            let stale = Self.staleArt(stamps: self.stamps, epoch: epoch)
+            guard !stale.isEmpty else { return }
+            for id in stale { self.art[id] = nil; self.labels[id] = nil; self.stamps[id] = nil }
+            self.recompute()
+        }
     }
 
     /// Where the clock and Wi-Fi start: they sit in the status bar's trailing 110 pt (the Duo's pocket on the cover display, the
@@ -244,6 +272,11 @@ struct StatusBarToneAnchor: UIViewRepresentable {
             if let window { AppAppearance.paintGround(window) }   // bug-118: the page colour behind the page, from the first frame
             if let scene = window?.windowScene { StatusBarTone.shared.attach(to: scene) }
             report()
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            if let window { StatusBarTone.shared.windowResized(to: window.bounds.size) }
         }
 
         private func report() {

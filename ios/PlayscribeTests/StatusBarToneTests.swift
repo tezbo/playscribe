@@ -9,6 +9,13 @@ struct StatusBarToneTests {
 
     private func art(bottom: CGFloat) -> CGRect { CGRect(x: 0, y: bottom - 300, width: 400, height: 300) }
 
+    @Test func artNotReportedSinceTheResizeIsStale() {
+        // bug-137: a hero left over from the Closed layout (678 x 466) never reports after the fold to flat, so it is dropped.
+        let stale = UUID(), live = UUID()
+        #expect(StatusBarTone.staleArt(stamps: [stale: 1, live: 2], epoch: 2) == [stale])
+        #expect(StatusBarTone.staleArt(stamps: [live: 2], epoch: 2).isEmpty)
+    }
+
     @Test func lightWhileArtIsUnderTheBar() {
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [CGRect(x: 0, y: 0, width: 400, height: 300)], coverUp: false))
     }
