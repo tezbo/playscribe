@@ -562,7 +562,7 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
       launch -qaRoute release/dawnwalker/dawnwalker@1.1 $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-a0-before"
       xcrun simctl push "$UDID" $B "$(dirname "$0")/notes-arrived.apns" >/dev/null
       echo "pillsheets $size $pname a: $(waitfor 'Patch notes added just now|newOnPS5Pill')"; sleep 1; snap pillsheets "$size-$pname-a1-after"
-      for c in "gamepage/control-resonant page" "settings settings" "add/picked add-keyboard"; do
+      for c in "add/picked add-keyboard"; do
         read -r route name <<<"$c"
         launch -qaRoute "$route" $ex; [ "$ang" = 0 ] || fold $ang $ori; sleep 4; snap pillsheets "$size-$pname-b-$name-0-before"
         # The pill stays 4 s and one outline read takes seconds on CI, so the first run's stills (taken after the read) missed it:
@@ -574,11 +574,16 @@ pillsheets) # bug-136 stills for Iris: (a) notes-arrived on the open update (lin
         # Run 2 shot at 0.6-1.8 s and saw nothing: the alert lands about 1.5 s after the push. Burst for 7 s and log each shot's time
         # since the push, so the still that has the pill (or proof that none was drawn) is named by time.
         t0=$(python3 -c 'import time;print(time.time())')
-        for t in $(seq -w 1 16); do
+        for t in $(seq -w 1 20); do
           xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-pillsheets-$size-$pname-b-$name-1-pill-t$t-$dn-shot.png" >/dev/null 2>&1
           echo "pillsheets $size $pname $name shot t$t at $(python3 -c "import time;print(round(time.time()-$t0,1))") s"
-          [ "$(python3 -c "import time;print(int(time.time()-$t0>=7))")" = 1 ] && break
-        done; wait
+          # Add: the pill waits while the keyboard is up (Iris). After 4 s put the keyboard away with its Search key, then keep shooting.
+          if [ "$name" = add-keyboard ] && [ -z "${kbdown:-}" ] && [ "$(python3 -c "import time;print(int(time.time()-$t0>=4))")" = 1 ]; then
+            kbdown=1; sim-use tap --label "search" --device "$UDID" >/dev/null 2>&1 || sim-use tap --label "Search" --device "$UDID" >/dev/null 2>&1
+            echo "pillsheets $size $pname $name keyboard down at $(python3 -c "import time;print(round(time.time()-$t0,1))") s"
+          fi
+          [ "$(python3 -c "import time;print(int(time.time()-$t0>=(11 if '$name'=='add-keyboard' else 7)))")" = 1 ] && break
+        done; wait; kbdown=
         sim-use ui --device "$UDID" > "$OUT/$SHA-pillsheets-$size-$pname-b-$name-2-after-$dn-ui.txt" 2>&1
       done
     done
