@@ -372,7 +372,7 @@ struct DatePrecisionTests {
         // Owned has no mark and nothing in the caption is a glyph.
         for status in OwnershipStatus.allCases {
             let c = caption(game("2023-10-12"), status)
-            #expect(!c.contains("✓") && !c.contains("✦") && !c.contains("•"), c)
+            #expect(!c.contains("✓") && !c.contains("✦") && !c.contains("•"), "\(c)")
         }
         // An unread update reads "New update <date>" in one piece (its words are never split, and the date keeps its no-break space).
         let unread = AppModel.TileCaptionParts(status: nil, newUpdate: true, newUpdateInline: true, lead: nil, date: "10\u{00A0}Dec")
