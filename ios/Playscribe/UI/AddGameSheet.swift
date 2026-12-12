@@ -410,7 +410,7 @@ struct AddGameSheet: View {
     /// from the trailing rail); the left page mirrors it clear of the band on the other side. Nothing crosses the band.
     private var bookAXLayout: some View {
         let d = duo.division ?? .zero
-        let rightW = max(0, duo.size.width - 16 - (d.maxX + 24))
+        let rightW = max(0, duo.size.width - 16 - (d.maxX + 16))
         let leftW = max(0, d.minX - 24 - 16)
         return ZStack {
             if twoPage { PlayscribeRole.bg.ignoresSafeArea() }
@@ -572,6 +572,7 @@ struct AddGameSheet: View {
 
 struct AddRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var game: CatalogGame
     var status: OwnershipStatus
     var selected = false
@@ -579,22 +580,37 @@ struct AddRow: View {
 
     var body: some View {
         let added = model.entry(game.id) != nil
+        // One mark per row: the circle on the right becomes a tick (no badge on the cover).
+        let mark = Image(systemName: added ? "checkmark" : selected ? "checkmark.circle.fill" : "circle")
+            .font(.title3)
+            .foregroundStyle(added ? .secondary : PlayscribeRole.action)
+            .frame(width: 44, height: 44)
         Button(action: onAdd) {
+            // imp-book-add-sheet-ax-width (Iris, #959): at AX sizes the cover and the mark share a top line and the title takes the
+            // row's whole width underneath, so no word breaks mid-word in a narrow column ("Mode / rn / Warfa / re 4").
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) { CoverView(game: game, cornerRadius: 4).frame(width: 40); Spacer(minLength: 8); mark }
+                    Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold))
+                        .lineLimit(8).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
+                    Text(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+                .contentShape(Rectangle())
+            } else {
             HStack(spacing: 12) {
-                // One mark per row: the circle on the right becomes a tick (no badge on the cover).
                 CoverView(game: game, cornerRadius: 4).frame(width: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                     Text(added ? "In library" : subtitle).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: added ? "checkmark" : selected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(added ? .secondary : PlayscribeRole.action)
-                    .frame(width: 44, height: 44)
+                mark
             }
             .frame(minHeight: 64)
             .contentShape(Rectangle())
+            }
         }
         .keepsKeyboardOnTap()
         .buttonStyle(.plain)

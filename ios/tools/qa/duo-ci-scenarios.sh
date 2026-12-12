@@ -169,7 +169,10 @@ print("%d,%d"%(float(r[1])+float(r[3])/2,float(r[2])+min(float(r[4]),120)/2) if 
     echo "bookaxadd $n swipe point: $row"
     if [ "$row" != none ] && [ -n "$row" ]; then x=${row%,*}; y=${row#*,}; sim-use swipe --from $x,$((y+40)) --to $x,$((y-10)) --duration 0.5 --device "$UDID" >/dev/null 2>&1; fi
     sleep 3; snap bookaxadd "$n-2-keyboard-down"; fr keyboard-down
-  done ;;
+  done
+  # nothing typed (Popular on PS5 rows, whole) at AX5, and a long title at AX5 for the no-mid-word proof
+  launch -qaRoute add/picked -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9; snap bookaxadd "AX5-3-nothing-typed"
+  echo "bookaxadd AX5 nothing-typed frames: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'addRow|addPicked|#back|#close|addSearchField' | cut -c1-120 | head -10 | tr '\n' '|')" ;;
 addrowtap) # bug-add-bar (Quinn): at Book AX5 one result row is taller than the space above the "Add 1 game" bar. A tap on its visible part must toggle that row ("Add 1 game" becomes "Add 2 games"), and the whole name must be readable once the keyboard is down. Run 1: keyboard fresh. Run 2: keyboard already up from run 1 (as in addpicked).
   for run in fresh warm; do
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9
