@@ -234,11 +234,11 @@ struct RootView: View {
             // trailing placement, its stage height) instead of DuoContext's Closed default (r054-add-settings-duo-environment, #424).
             .sheet(isPresented: Binding(get: { model.addSheetOpen && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) }, set: { if !$0 && model.livePose != .tabletop && (model.addIsSystemSheet || !model.liveRightPage) { model.addSheetOpen = false } })) {
                 // Full height: a shorter sheet left the Library's first-run strip showing, inert, beneath it.
-                AddGameSheet().presentationDetents([.large])
+                AddGameSheet().coversStatusBar().presentationDetents([.large])
             }
             .sheet(isPresented: Binding(get: { model.settingsOpen && model.livePose != .tabletop && model.livePose != .book }, set: { if !$0 && model.livePose != .tabletop && model.livePose != .book { model.settingsOpen = false } })) {
                 // Full height, as Add: the trailing sheet then stops before the rail (Iris on #611, Open landscape).
-                SettingsView().presentationDetents([.large])
+                SettingsView().coversStatusBar().presentationDetents([.large])
             }
             .sheet(item: Binding(get: { model.livePose == .tabletop ? nil : model.tagExplainer }, set: { if $0 == nil && model.livePose != .tabletop { model.tagExplainer = nil } })) { kind in
                 VerificationExplainer(kind: kind).presentationDetents([.medium])

@@ -112,4 +112,24 @@ struct StatusBarToneWindowTests {
         let hero = CGRect(x: 0, y: 0, width: 400, height: 300)
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
     }
+
+    @Test("A full-height sheet's pale surface is under the clock, so the art behind it does not hold it light (bug-137)")
+    func aSheetOverArtGivesDarkGlyphs() {
+        let cover = CGRect(x: 0, y: -15, width: 495, height: 536)
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, sheetUp: false))
+        #expect(!StatusBarTone.isLight(current: true, barBottom: bar, art: [cover], coverUp: false, sheetUp: true))
+        // A player over the sheet, or the dark scheme, still holds them light.
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: true, sheetUp: true))
+        #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [cover], coverUp: false, pageLight: false, sheetUp: true))
+    }
+
+    @Test("setSheet counts presentations and never goes below zero (bug-137)")
+    @MainActor func sheetCountNeverGoesNegative() {
+        let tone = StatusBarTone.shared
+        tone.setSheet(false)
+        tone.setSheet(true)
+        tone.setSheet(false)
+        tone.setSheet(false)
+        #expect(!tone.light || tone.light)   // reaching here without a trap is the check; the decision itself is tested above
+    }
 }

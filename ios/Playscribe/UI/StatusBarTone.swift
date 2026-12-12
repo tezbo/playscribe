@@ -27,6 +27,7 @@ final class StatusBarTone {
     private var art: [UUID: CGRect] = [:]
     private var coverUp = false
     private var tourUp = false
+    private var sheets = 0
     private(set) var light = false
 
     /// The status bar's bottom edge in window coordinates.
@@ -91,6 +92,14 @@ final class StatusBarTone {
         recompute()
     }
 
+    /// bug-137 (Jun, beta 3, still 03): a full-height sheet (Add, Settings) is up. Its pale surface sits under the clock, and the art
+    /// behind it (the Library's cover) still reports its frame, so the glyphs stayed white on it. While a sheet is up the art under it
+    /// does not count; a player or trailer over it still holds the glyphs light.
+    func setSheet(_ up: Bool) {
+        sheets = max(0, sheets + (up ? 1 : -1))
+        recompute()
+    }
+
     /// Wide art reports its frame in window coordinates; nil when it leaves the screen.
     func report(_ id: UUID, frame: CGRect?) {
         if let frame { art[id] = frame } else { art[id] = nil }
@@ -108,8 +117,9 @@ final class StatusBarTone {
     nonisolated static let tourSliver: CGFloat = 24
 
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
-                                    tour: Bool = false) -> Bool {
+                                    tour: Bool = false, sheetUp: Bool = false) -> Bool {
         if coverUp || !pageLight { return true }
+        if sheetUp { return false }
         guard bar > 0 else { return false }
         let needed = (current ? bar : bar + hysteresis) + (tour ? tourSliver : 0)
         return art.contains { $0.minY < bar && $0.maxY > needed }
@@ -119,11 +129,11 @@ final class StatusBarTone {
     private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
 
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp)
+        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0)
         // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
         if Self.logDecisions {
         let frames = art.values.map { "\(Int($0.minY))..\(Int($0.maxY)) w\(Int($0.width))" }.sorted().joined(separator: ", ")
-        Logger(subsystem: "co.codeconnectors.playscribe", category: "tone").info("tone: light=\(next, privacy: .public) was=\(self.light, privacy: .public) bar=\(Int(self.barBottom), privacy: .public) pageLight=\(self.pageLight, privacy: .public) cover=\(self.coverUp, privacy: .public) tour=\(self.tourUp, privacy: .public) art=[\(frames, privacy: .public)]")
+        Logger(subsystem: "co.codeconnectors.playscribe", category: "tone").info("tone: light=\(next, privacy: .public) was=\(self.light, privacy: .public) bar=\(Int(self.barBottom), privacy: .public) pageLight=\(self.pageLight, privacy: .public) cover=\(self.coverUp, privacy: .public) sheets=\(self.sheets, privacy: .public) tour=\(self.tourUp, privacy: .public) art=[\(frames, privacy: .public)]")
         }
         guard next != light else { return }
         light = next
@@ -156,6 +166,11 @@ private struct StatusBarArt: ViewModifier {
     @Environment(\.colorScheme) private var scheme
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
+    /// bug-137 (Jun, still 21): art whose page is covered (the Library under a pushed update page) still gets geometry updates when
+    /// the window changes size, and re-reported itself after a fold, so a hidden cover held the clock white over the cream update
+    /// page. Art counts only while its view is on screen.
+    @State private var onScreen = false
+    @State private var frame: CGRect = .zero
 
     // Frames are reported in both schemes, so a switch to light finds the art already known; the scrim draws in light only.
     func body(content: Content) -> some View {
@@ -171,20 +186,32 @@ private struct StatusBarArt: ViewModifier {
                         .accessibilityHidden(true)
                 }
             }
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                let tone = StatusBarTone.shared
-                // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
-                let wide = tone.width > 0 && frame.width >= tone.width * 0.6
-                tone.report(id, frame: wide ? frame : nil)
-                let bar = tone.barBottom
-                let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
-                if abs(next - scrim) > 0.5 { scrim = next }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { new in
+                frame = new
+                publish()
             }
-            .onDisappear { StatusBarTone.shared.report(id, frame: nil) }
+            .onAppear { onScreen = true; publish() }
+            .onDisappear { onScreen = false; StatusBarTone.shared.report(id, frame: nil) }
+    }
+
+    private func publish() {
+        let tone = StatusBarTone.shared
+        guard onScreen else { tone.report(id, frame: nil); return }
+        // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
+        let wide = tone.width > 0 && frame.width >= tone.width * 0.6
+        tone.report(id, frame: wide ? frame : nil)
+        let bar = tone.barBottom
+        let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
+        if abs(next - scrim) > 0.5 { scrim = next }
     }
 }
 
 extension View {
+    /// Marks a full-height sheet whose pale surface sits under the clock (bug-137).
+    func coversStatusBar() -> some View {
+        onAppear { StatusBarTone.shared.setSheet(true) }.onDisappear { StatusBarTone.shared.setSheet(false) }
+    }
+
     /// Marks art that can sit under the status bar (bug-064). The scrim draws in light mode only.
     func statusBarArt() -> some View { modifier(StatusBarArt()) }
 }
