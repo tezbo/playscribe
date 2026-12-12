@@ -62,10 +62,17 @@ jobs:
             grep -E 'error:|Test Case .* (passed|failed)|Executed|\*\* TEST' "one-$i.log" | tail -8 | tee -a "$GITHUB_STEP_SUMMARY"
           done
           sleep 5; pkill -INT xctrace || true; sleep 25
-          if [ -d prof.trace ]; then
-            xcrun xctrace export --input prof.trace --xpath '/trace-toc/run/data/table[@schema="time-profile"]' --output prof.xml > xctrace-export.log 2>&1 || true
-            [ -f prof.xml ] && python3 ios/tools/qa/trace_top.py prof.xml > trace-top.txt 2>&1; cat trace-top.txt | head -70 | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
+          ls -la prof.trace > xctrace-ls.log 2>&1 || true
+          xcrun xctrace export --input prof.trace --toc --output toc.xml > xctrace-toc.log 2>&1 || true
+          head -c 3000 toc.xml >> xctrace-toc.log 2>&1 || true
+          grep -o 'schema="[a-z-]*"' toc.xml | sort -u > schemas.txt 2>/dev/null || true
+          for sch in time-profile time-sample; do
+            xcrun xctrace export --input prof.trace --xpath "/trace-toc/run[1]/data/table[@schema=\"$sch\"]" --output prof-$sch.xml > xctrace-export-$sch.log 2>&1 || true
+          done
+          for f in prof-time-profile.xml prof-time-sample.xml; do
+            [ -s $f ] && { python3 ios/tools/qa/trace_top.py $f > trace-top.txt 2>&1; break; }
+          done
+          cat schemas.txt trace-top.txt 2>/dev/null | head -80 | tee -a "$GITHUB_STEP_SUMMARY"
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,3 +84,5 @@ jobs:
             swipe-log.txt
             trace-top.txt
             xctrace*.log
+            toc.xml
+            schemas.txt
