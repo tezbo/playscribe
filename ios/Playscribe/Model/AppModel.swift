@@ -279,9 +279,20 @@ final class AppModel {
             if addSheetOpen != oldValue {
                 if addSheetOpen { addDraft = parkedAddDraft; parkedAddDraft = nil } else { addDraft = nil }
                 addKeyboardWanted = false
+                if !addSheetOpen { addKeyboardUp = false }
             }
         }
     }
+    /// bug-136 (Iris, 12 Dec): while Add's keyboard is up a pill would cover the result row the player is about to tap, so it waits
+    /// (`heldPill`) until the keyboard goes down or Add closes, then shows for its 4 s. Every pose. Set by AddGameSheet.
+    var addKeyboardUp = false {
+        didSet {
+            guard !addKeyboardUp, oldValue, let held = heldPill else { return }
+            heldPill = nil
+            showPill(gameID: held.gameID, releaseID: held.releaseID, notesArrived: held.notesArrived)
+        }
+    }
+    @ObservationIgnored var heldPill: (gameID: String, releaseID: String, notesArrived: Bool)?
     /// What the Add UI held when its form switched (sheet, right-page panel or Tabletop panel) while still open, so the typed
     /// query and the picks come back in the new form. Cleared whenever Add opens or closes.
     @ObservationIgnored var addDraft: AddDraft?
@@ -2579,6 +2590,10 @@ final class AppModel {
     /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
     /// Under VoiceOver it stays until dismissed.
     func showPill(gameID: String, releaseID: String, after seconds: Double = 4, notesArrived: Bool = false) {
+        if addSheetOpen && addKeyboardUp {
+            heldPill = (gameID, releaseID, notesArrived)
+            return
+        }
         pill = (gameID, releaseID)
         pillIsNotesArrived = notesArrived
         guard !UIAccessibility.isVoiceOverRunning else { return }

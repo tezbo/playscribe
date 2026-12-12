@@ -120,6 +120,9 @@ struct AddGameSheet: View {
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
+            // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
+            .onChange(of: keyboardHeight > 0) { _, up in model.addKeyboardUp = up }
+            .onDisappear { model.addKeyboardUp = false }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
                 // re-presented loses focus on the way out, sometimes well before onDisappear (the launch re-presentation at
