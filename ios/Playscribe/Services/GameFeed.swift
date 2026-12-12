@@ -64,6 +64,19 @@ extension FeedClient {
     static var indexCacheURL: URL { URL.applicationSupportDirectory.appending(path: "feed-index.json") }
 }
 
+/// bug-pop-start-stall (Theo, 10 Dec): opening a game fetched and decoded index.json (2.5 MB) three times, and its page task asked
+/// again on every reappear, including at the start of a back swipe. A fetch less than a minute old is reused; the periodic feed
+/// refresh and More > Check for updates still read the network (`force`).
+struct FeedIndexGate {
+    static let maxAge: TimeInterval = 60
+    private var seen: (at: Date, index: FeedClient.Index)?
+    func reusable(now: Date = .now, force: Bool = false) -> FeedClient.Index? {
+        guard !force, let seen, now.timeIntervalSince(seen.at) >= 0, now.timeIntervalSince(seen.at) < Self.maxAge else { return nil }
+        return seen.index
+    }
+    mutating func record(_ index: FeedClient.Index, at now: Date = .now) { seen = (now, index) }
+}
+
 extension AppModel {
     /// The cached histories, at launch.
     func loadCachedHistories() {
@@ -88,9 +101,16 @@ extension AppModel {
 
     /// Fetches the full history of these library games (all of them when nil), skipping any whose
     /// index entry hasn't changed since the last fetch.
-    func refreshHistories(_ gameIDs: [String]? = nil) async {
-        guard let (index, rawIndex) = try? await FeedClient.fetch("index.json", as: FeedClient.Index.self) else { return }
-        try? rawIndex.write(to: FeedClient.indexCacheURL, options: .atomic)
+    func refreshHistories(_ gameIDs: [String]? = nil, force: Bool = false) async {
+        let index: FeedClient.Index
+        if let reused = indexGate.reusable(force: force) {
+            index = reused
+        } else {
+            guard let (fetched, rawIndex) = try? await FeedClient.fetch("index.json", as: FeedClient.Index.self) else { return }
+            try? rawIndex.write(to: FeedClient.indexCacheURL, options: .atomic)
+            indexGate.record(fetched)
+            index = fetched
+        }
         if feedIndexGames != index.games { feedIndexGames = index.games }
         let ids = gameIDs ?? data.collection.map(\.gameID)
         for gameID in ids {

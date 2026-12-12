@@ -457,6 +457,8 @@ final class AppModel {
     @ObservationIgnored var livePose: Pose = .closed {
         didSet { if livePose != oldValue { handBrowserOffIfPoseDisallows() } }
     }
+    /// The last index.json fetch, reused for a minute (FeedIndexGate).
+    @ObservationIgnored var indexGate = FeedIndexGate()
     /// s-07-in-app-browser: the web page in the in-app browser sheet, nil when none is shown.
     var browserPage: BrowserPage?
     /// A page opened in Closed or Open stays in the app through any pose but Tabletop (V-3a). Settling in Tabletop with it open
