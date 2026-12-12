@@ -506,3 +506,20 @@ test('"<Month> Update: <what shipped> and What\'s Coming Next" is the release; a
   assert.ok(!isNewsOnlyTitle('\u{1F342} December Update: Lighting Rework, Shredder Boosts and What\u2019s Coming Next', { patchnotesTag: false }))
   assert.ok(isNewsOnlyTitle("Check out what's coming to Cyberpunk 2077 in the Edgerunners 2 Update!"))
 })
+
+// bug-130 (Jun, 12 Dec): Hogwarts Legacy's "(PC Version)" patch notes read "Out on PS5". Measured over all 20,334 PS5 releases in the feed
+// (12 Dec): 33 assumed PS5 rows, from posts about a Steam-only feature or the PC build, flip; mixed titles keep their row.
+test('a title that names the PC build or a Steam-only feature alone is PC-only; mixed or console titles keep their PS5 row', () => {
+  for (const t of [
+    'Hogwarts Legacy Game Patch Notes - 15 Oct 2025 (PC Version)', '[PC] Patch Notes – July 28', '[Notice] Hi-Fi RUSH PC Version – Denuvo Removal and Patch Information',
+    'Steam Workshop Update!', 'Steam Cloud Save Update', 'Steam Patch - 22 Aug 2023', 'Steam Patch v1.02f Now Live', 'Steam Version Optimization', 'Fixed Steam Cloud not working properly',
+    'Mouse Controls Are Now Available in the Steam Version of Suika Game!', 'Steam Achievements', 'ROG Ally support added',
+  ])
+    assert.ok(pcTitledPost(t), t)
+  for (const t of [
+    'Controller Pause and Steam Overlay Fixes', 'Speed Runners, Steam Achievements and CHICKEN!', 'Steam Workshop Available + Big Game Update!',
+    'New update: Story Mode and Steam Cloud Save!', 'Console Launch and Steam Patch NOW LIVE! Full Details Here', 'Steam Launch Update (And Other Platforms)',
+    'Patch 1.4 notes: PS5 and PC versions', 'Hotfix now live on Steam', 'Steam Deck Support and Japanese Localization',
+  ])
+    assert.ok(!pcTitledPost(t), t)
+})
