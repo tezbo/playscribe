@@ -1029,6 +1029,23 @@ struct BackCatalogueTests {
         #expect(all.filter { model.data.read[$0.id] == nil }.map(\.id).sorted() == ["a@2", "b@2"])
     }
 
+    @Test("bug-138: Dawnwalker added after a first run is not New update for 22 Oct, and the badge stays 0 (every game)")
+    func addedBundledGameNotNew() throws {
+        let model = AppModel(storeURL: URL.temporaryDirectory.appending(path: "flood-\(UUID().uuidString).json"))
+        // What loadCachedFeed does on a first run: every On PS5 release the app has is known, none is read.
+        model.data.knownOnPS5 = Set(model.allReleasesMerged.filter { $0.ps5State == .onPS5 }.map(\.id))
+        let cutoff = Date.now.addingTimeInterval(-72 * 3600)
+        let games = model.fixtures.games.filter { g in model.releases(g.id).contains { $0.ps5State == .onPS5 } }
+        try #require(games.contains { $0.id == "dawnwalker" })
+        model.addGames(games, status: .owned)
+        for g in games {
+            let stale = model.releases(g.id).filter { model.isUnread($0) && $0.ps5Date < cutoff }.map(\.id)
+            #expect(stale.isEmpty, "\(g.id) added today shows old updates as new: \(stale)")
+        }
+        #expect(model.badgeCount == model.data.collection.reduce(0) { n, c in
+            n + model.releases(c.gameID).filter { model.isUnread($0) && $0.ps5Date >= cutoff }.count })
+    }
+
     @Test("Without the back-catalogue rule the alert date still decides (an update for a followed game)")
     func followedGameUnchanged() {
         let model = AppModel(storeURL: URL.temporaryDirectory.appending(path: "flood-\(UUID().uuidString).json"))
