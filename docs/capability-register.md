@@ -3,6 +3,8 @@
 Owner: Agent Resources (Gabrielle). Initiative: cloud-native Duo QA (Terry, 24 Nov 2026), workstream 3.
 Started 24 Nov 2026. Update this file whenever a capability is proven or a tool changes. Append-only for the audit table.
 
+> Historic snapshot (Nov 2026). Rows that rely on a Mac, USB or Terry's machine were retired on 11 Dec 2026; QA now runs on cloud CI and Limrun only.
+
 ## Status words
 
 - **PROVEN**: the agent ran it and left an artifact (still, log, run link, PR comment) that names the commit.
@@ -19,7 +21,7 @@ Competency is judged only by an agent running the procedure and posting the arti
 | Fold harness stills | `RootView` rendered in an offscreen window at each pose's size, std/AX3/AX5, plus tappable-frame text. Any cloud agent can request it by pushing `.github/stills-request.txt` on a `claude/**` branch | `docs/fold-harness.md`, `harness-stills.yml` | Not the real fold: no hinge animation, no system Table Mode, no hardware |
 | CI pose stills | Real simulator, `-qaPose` synthetic division, one job per pose. Request file `.github/pose-stills-request.txt` | `pose-stills.yml`, `docs/ci.md` row 6 | Pilot #485 (12 Nov): only Closed portrait reached the panel; Open/Book/Tabletop are synthetic |
 | Screen diffs on PRs | Before/after/diff of changed screens, 70 stills a side, on every PR | `docs/screen-diffs.md` | Harness-based, not real fold |
-| Mac gate | Real Device Hub hinge, stills, QA routes (`shots.sh`, `gate.sh`) | `docs/ci.md`, `ios/tools/qa/` | One Mac, one run at a time, about 17 min a pose; needs Terry's Mac |
+| Mac gate | Real Device Hub hinge, stills, QA routes (`shots.sh`, `gate.sh`) | `docs/ci.md`, `ios/tools/qa/` | RETIRED (11 Dec): nothing runs on or depends on Terry's Mac; real-hinge stills come from the Duo CI scenarios and Limrun (`docs/ci.md`) |
 | Xcode MCP | Build, test, preview, simulator taps from an agent on the Mac | `docs/xcode-mcp.md` | Needs a person's approval first; `BuildProject` never run end to end |
 | Candidates under test | sim-use headless fold, Limrun `iphone-duo`, agent-device | `/mnt/project-files/qa/cloud-duo-qa/findings-2026-11-24.md` | All NOT TESTED; owner is engineering ("Build cloud-native iPhone Duo QA") |
 
@@ -50,7 +52,7 @@ the initiative has to close. The cloud routes above are already built, so the fi
 | G3 | No team skill for simulator testing | Agent Resources | `duo-pose-shoot` written from engineering's proven procedure (PR #630) | Written; proven by Quinn's run | AX5, appearance and recording inputs to fold in once the scenarios run lands |
 | G4 | Design review without design skill | Agent Resources, Iris | Iris names `design:design-critique` and `design:ux-copy` in each design reply | Asked 13 Nov; use not verified | next design reply |
 | G5 | Nadia and Jun cannot see rendered output | Agent Resources, Nadia | Give each the same request-a-still exercise; Jun reads TestFlight builds on device | Open | after G2 |
-| G6 | Xcode MCP approval and first `BuildProject` | Terry's Mac, Ollie | Not a cloud matter; leave until the cloud route is chosen | Parked | n/a |
+| G6 | Xcode MCP approval and first `BuildProject` | Retired (Mac route, 11 Dec) | Not a cloud matter; nothing runs on a personal machine | Retired | n/a |
 
 ## Competency checks (run, do not read)
 

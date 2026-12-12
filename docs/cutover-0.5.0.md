@@ -4,7 +4,7 @@ The feed is built by `.github/workflows/feed.yml` from **main**, so a backend ch
 
 ## Before any step
 
-1. 0.2.0 is tagged and the Mac gate has run on the exact SHA. Backend-only changes do not change the app SHA, but never move main while the gate is running.
+1. 0.2.0 is tagged and the gate has run on the exact SHA (historic wording: this was the Mac gate, now retired; the gate is the CI and Limrun checks in `docs/ci.md`). Backend-only changes do not change the app SHA, but never move main while the gate is running.
 2. **Snapshot the feed.** This is the rollback point.
    ```sh
    git fetch origin feed
