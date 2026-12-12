@@ -276,8 +276,30 @@ struct AddGameSheet: View {
         return Array(out.filter { model.entry($0.id) == nil }.prefix(20))
     }
 
-    private var list: some View {
-        ScrollViewReader { proxy in
+    /// Std keeps main's view exactly: the scroll-to-results wrapper exists only at accessibility sizes in Tabletop. Wrapping the List in
+    /// a ScrollViewReader at every size changed the std Tabletop panel (Iris on #957: only the Add bar showed, 6cbd2a28).
+    @ViewBuilder private var list: some View {
+        if axTabletop {
+            ScrollViewReader { proxy in
+                listCore
+                    // Spec (tabletop-ax-add-panel): a letter or a search brings the results to the top of the panel, so the results lead
+                    // and the menu, Search and the strip are one swipe up; the keyboard coming up does the same (Iris: the first
+                    // result's top shows under the pinned row). A short wait so the rows exist; the target is the first result row (a
+                    // List section header id is not a scroll target, 3c1ca715). Reduce Motion: no animation (Motion.moving).
+                    .task(id: AXScrollKey(letter: letter, query: debounced.count >= 2 ? debounced : "", keyboard: keyboardHeight > 0)) {
+                        try? await Task.sleep(for: .milliseconds(400))
+                        if Task.isCancelled { return }
+                        if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
+                    }
+            }
+        } else {
+            listCore
+        }
+    }
+
+    private struct AXScrollKey: Hashable { var letter: String?; var query: String; var keyboard: Bool }
+
+    private var listCore: some View {
         List {
             CardSections {
                 Section {
@@ -395,21 +417,7 @@ struct AddGameSheet: View {
         .modifier(TabletopTopMargin(on: duo.pose == .tabletop))
         // Terry, 8 Nov: the keyboard could not be put away. Scrolling dismisses it, and so does a tap outside the field and rows.
         .dismissesKeyboardOnOutsideTap()
-        // Spec (tabletop-ax-add-panel): a letter or a search brings the results to the top of the panel, so the results lead and
-        // the menu, Search and the strip are one swipe up; the keyboard coming up does the same (Iris: the first result's top shows
-        // under the pinned row). Keyed on the three, with a short wait so the rows exist; the first run scrolled to a header id
-        // that a List section does not offer (3c1ca715: nothing moved), so this targets the first result row. Reduce Motion: no
-        // animation (Motion.moving).
-        .task(id: AXScrollKey(on: axTabletop, letter: letter, query: debounced.count >= 2 ? debounced : "", keyboard: keyboardHeight > 0)) {
-            guard axTabletop else { return }
-            try? await Task.sleep(for: .milliseconds(400))
-            if Task.isCancelled { return }
-            if let first = results.first?.id { withAnimation(Motion.moving(.snappy)) { proxy.scrollTo(first, anchor: .top) } }
-        }
-        }
     }
-
-    private struct AXScrollKey: Hashable { var on: Bool; var letter: String?; var query: String; var keyboard: Bool }
 
     private var customForm: some View {
         Form {
