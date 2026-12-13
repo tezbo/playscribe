@@ -132,6 +132,13 @@ struct AddGameSheet: View {
                 }
             }
             .navigationTitle(titleHidden || typingCompact || twoPage || duo.pose == .tabletop ? "" : sheetTitle)
+            .overlay(alignment: .topLeading) {
+                // imp-open-portrait-ax-typing-compact diagnostic (internal runs only): the inputs of typingCompact, in the outline.
+                if ProcessInfo.processInfo.arguments.contains("-qaToneLog") {
+                    Color.clear.frame(width: 2, height: 2).accessibilityElement()
+                        .accessibilityLabel("diag pose=\(duo.pose.rawValue) ax=\(typeSize.isAccessibilitySize) kb=\(Int(keyboardHeight)) picked=\(picked.count) custom=\(custom) matches=\(matches?.count ?? -1) method=\(String(describing: method)) compact=\(typingCompact)")
+                }
+            }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
