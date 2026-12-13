@@ -84,6 +84,8 @@ struct NoteItem: Codable, Hashable {
 
     /// "Be advised, the following notes contain spoilers..."
     static func isSpoilerWarning(_ text: String) -> Bool {
+        // Cheap first: almost no line says "spoiler", and cleaning one (regex rules) for every line of the feed decoded on the main thread, a stall of up to a second on a pop (bug-pop-start-stall).
+        guard text.range(of: "spoiler", options: .caseInsensitive) != nil else { return false }
         let t = Self.plain(text)
         // A hedged warning ("some of the descriptions below may contain spoilers") hides nothing: only a definite one does (Quinn, 7 Dec 2026).
         let hedged = [" some ", " may ", " might ", " could ", " certain ", " a few ", " possibly ", " potentially "].contains { " \(t) ".contains($0) }
