@@ -4,7 +4,7 @@ import UserNotifications
 /// Follow a known issue (0.5.0 item 19): a line the feed lists under a game's `issues[]` gets a
 /// Follow button; followed issues are listed at the top of All updates and alert once when a
 /// later update lists them as fixed.
-nonisolated struct KnownIssue: Codable, Hashable, Identifiable {
+nonisolated struct KnownIssue: Codable, Hashable, Identifiable, Sendable {
     var id: String
     var text: String
     var status: String

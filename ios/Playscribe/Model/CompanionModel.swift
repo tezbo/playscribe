@@ -185,7 +185,7 @@ enum CompanionModel {
 /// wrote from one official note line of that release (docs/companion-tips.md). The feed publishes only tips whose release's live
 /// PS5 row is official or reported; the app checks again against the history it holds, so a row that has since moved, or a
 /// release it no longer has, never shows a tip (Nadia, 7 Dec: official or reported only; PC-only never).
-nonisolated struct CompanionTip: Codable, Hashable {
+nonisolated struct CompanionTip: Codable, Hashable, Sendable {
     var release: String
     var text: String
 

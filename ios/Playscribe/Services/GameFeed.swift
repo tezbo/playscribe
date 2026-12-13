@@ -7,7 +7,7 @@ extension FeedClient {
     /// Honest-miss state 3: when every source of a game was last read well; nil when one never was.
     nonisolated struct Unreachable: Equatable, Sendable { var since: Date? }
 
-    nonisolated struct Index: Decodable {
+    nonisolated struct Index: Decodable, Sendable {
         struct Game: Decodable, Equatable {
             var id: String; var igdbId: Int?; var name: String?; var updatedAt: Date?
             /// false: listed for its basics, but the feed has no patch source for it (docs/api.md), so the app does not track it.
@@ -36,7 +36,7 @@ extension FeedClient {
         var updatedAt: Date
         var games: [Game]
     }
-    nonisolated struct GameHistory: Decodable {
+    nonisolated struct GameHistory: Decodable, Sendable {
         var releases: [Release]
         var issues: [KnownIssue]
         /// Companion tips (s-07-tips-app-wire); absent for most games.
