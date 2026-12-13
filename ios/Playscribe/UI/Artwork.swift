@@ -55,6 +55,8 @@ struct ArtView: View {
     var focus: CoverFocus? = nil
     /// Where in the frame the focal point is placed, 0 to 1 from the top (the cover puts it in the top half at large text).
     var focusTargetY: Double = 0.5
+    /// Whether this art may hold the app's clock light. False for art on another display (the outer cover, bug-137b).
+    var tonesStatusBar = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase = false
 
@@ -94,7 +96,7 @@ struct ArtView: View {
         .clipped()
         .accessibilityHidden(true)
         // bug-064: wide art under the status bar turns the bar light (light mode only) and carries a scrim there.
-        .statusBarArt("hero")
+        .statusBarArt("hero", reports: tonesStatusBar)
         .onAppear {
             guard drift, !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 18).repeatForever(autoreverses: true)) { phase = true }

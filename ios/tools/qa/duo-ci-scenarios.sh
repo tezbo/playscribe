@@ -375,7 +375,11 @@ clockpale) # bug-137 (Jun, beta 3): the clock and Wi-Fi go white on a pale page.
   launch -qaToneLog YES -qaRoute add; sleep 4; snap clockpale 1-closed-add-sheet; tonelog 1-add-sheet
   launch -qaToneLog YES -qaRoute library/playing; sleep 3; for k in 1 2; do sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done; sleep 2; snap clockpale 2-closed-library-cover-away; tonelog 2-cover-away
   launch -qaToneLog YES -qaRoute release/dawnwalker/dawnwalker@1.1; sleep 3; snap clockpale 3a-closed-update; tonelog 3a-update
-  fold 180 portrait; sleep 4; snap clockpale 3b-open-update; tonelog 3b-flat 12; echo "clockpale stream lines: $(grep -c 'tone:' /tmp/tone-stream.log)"; grep 'tone:' /tmp/tone-stream.log | tail -14 | sed 's/^/clockpale stream: /'; pkill -f 'log stream' || true ;;
+  fold 180 portrait; sleep 4; snap clockpale 3b-open-update; tonelog 3b-flat 12; echo "clockpale stream lines: $(grep -c 'tone:' /tmp/tone-stream.log)"; grep 'tone:' /tmp/tone-stream.log | tail -14 | sed 's/^/clockpale stream: /'; pkill -f 'log stream' || true
+  # bug-137b (Quinn, 13 Dec): Tabletop Library on a fresh launch and after a fold: the clock must read dark on the cream band.
+  launch -qaToneLog YES -qaRoute library/playing; fold 90 portrait; sleep 1; snap clockpale 4a-tabletop-library-first; tonelog 4a-tt-first 8
+  sleep 5; snap clockpale 4b-tabletop-library-settled; tonelog 4b-tt-settled 8
+  fold 180 portrait; sleep 3; fold 90 portrait; sleep 2; snap clockpale 4c-tabletop-library-after-fold; tonelog 4c-tt-after-fold 8 ;;
 unfoldupdate) # bug-075: an update open in Closed stays the update through Open portrait, Book, Tabletop and back (J-1, pose parity)
   launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap unfoldupdate 1-closed
   fold 180 portrait; sleep 3; snap unfoldupdate 2-open-portrait
