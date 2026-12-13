@@ -42,6 +42,14 @@ struct AddGameSheet: View {
     /// Keyboard height while it is up (Iris, 0.5.0 Tabletop sheets: if the lower half minus the
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
+    /// The height of the screen the app is on now. `UIScreen.main` stayed the outer display after an unfold, so on the inner display
+    /// the keyboard's top (taller than the outer screen) read as "below the screen" and the keyboard counted as hidden: the Open
+    /// portrait sheet never stepped its header aside (imp-open-portrait-ax-typing-compact; diag: pose=flat kb=0 with the keyboard up).
+    private static var sceneScreenHeight: CGFloat {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
+            ?? UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        return scene?.screen.bounds.height ?? UIScreen.main.bounds.height
+    }
     @Environment(\.dynamicTypeSize) private var typeSize
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
     /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
@@ -141,8 +149,8 @@ struct AddGameSheet: View {
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
-                Logger(subsystem: "co.codeconnectors.playscribe", category: "addsheet").info("addsheet: kbChange end=\(Int(end.minY), privacy: .public)+\(Int(end.height), privacy: .public) screenH=\(Int(UIScreen.main.bounds.height), privacy: .public) kb=\(Int(keyboardHeight), privacy: .public) pose=\(duo.pose.rawValue, privacy: .public) ax=\(typeSize.isAccessibilitySize, privacy: .public) picked=\(picked.count, privacy: .public) custom=\(custom, privacy: .public) matches=\(matches?.count ?? -1, privacy: .public) method=\(String(describing: method), privacy: .public) compact=\(typingCompact, privacy: .public)")
+                keyboardHeight = end.minY >= Self.sceneScreenHeight ? 0 : end.height
+                Logger(subsystem: "co.codeconnectors.playscribe", category: "addsheet").info("addsheet: kbChange end=\(Int(end.minY), privacy: .public)+\(Int(end.height), privacy: .public) screenH=\(Int(Self.sceneScreenHeight), privacy: .public) main=\(Int(UIScreen.main.bounds.height), privacy: .public) kb=\(Int(keyboardHeight), privacy: .public) pose=\(duo.pose.rawValue, privacy: .public) ax=\(typeSize.isAccessibilitySize, privacy: .public) picked=\(picked.count, privacy: .public) custom=\(custom, privacy: .public) matches=\(matches?.count ?? -1, privacy: .public) method=\(String(describing: method), privacy: .public) compact=\(typingCompact, privacy: .public)")
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
