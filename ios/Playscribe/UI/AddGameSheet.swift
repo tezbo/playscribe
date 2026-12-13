@@ -135,6 +135,7 @@ struct AddGameSheet: View {
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
+                Logger(subsystem: "co.codeconnectors.playscribe", category: "addsheet").info("addsheet: kbChange end=\(Int(end.minY), privacy: .public)+\(Int(end.height), privacy: .public) screenH=\(Int(UIScreen.main.bounds.height), privacy: .public) kb=\(Int(keyboardHeight), privacy: .public) pose=\(duo.pose.rawValue, privacy: .public) ax=\(typeSize.isAccessibilitySize, privacy: .public) picked=\(picked.count, privacy: .public) custom=\(custom, privacy: .public) matches=\(matches?.count ?? -1, privacy: .public) method=\(String(describing: method), privacy: .public) compact=\(typingCompact, privacy: .public)")
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
