@@ -773,9 +773,14 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
   drag7() { local f x y w h cx; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep 'Tour, step' | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 0
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}; cx=$(( ${x%.*} + ${w%.*} / 2 ))
     sim-use swipe --from "$cx,$((${y%.*} + ${h%.*} + 150))" --to "$cx,$((${y%.*} + ${h%.*} + 10))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap tourgate "$1"; }
+  # Run 49128015813 (Tabletop): straight after the fold sim-use still saw the 466x678 Closed scene on the 669x951 display ("position
+  # could not be confirmed"), so every scroll ran downward from y 638, Replay tour was never reached and the "tour" stills were of
+  # Settings. Wait for the outline to report the real scene before scrolling, and never swipe downward.
+  uisettle() { local k; for k in 1 2 3 4 5 6 7 8; do sim-use ui --device "$UDID" 2>/dev/null | head -1 | grep -q "could not be confirmed" || return 0; sleep 2; done
+    echo "tourgate: the outline still reports a stale scene after 16 s"; }
   gate2() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
-    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle
     for i in $(seq 1 24); do
       tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
@@ -784,7 +789,8 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       read -r W H <<<"$(appsize "$ui")"
       if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
       hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
-      sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+      fy=$((H - 40)); ty=$((${hy%.*} + 150)); [ $((fy - ty)) -ge 100 ] || fy=$((ty + 300))   # always an upward scroll
+      sim-use swipe --from "$cx,$fy" --to "$cx,$ty" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
     # the replay may open the welcome first: shoot it, then Take the tour
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then
@@ -798,7 +804,7 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     sim-use tap --label "Done" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-3-done"; }
   skipgate() { local name=$1; shift
     launch -qaRoute settings $TOURARGS
-    [ $# -gt 0 ] && { fold "$@"; sleep 3; }
+    [ $# -gt 0 ] && { fold "$@"; sleep 3; }; uisettle
     for i in $(seq 1 24); do
       tapId replayTour && sim-use ui --device "$UDID" 2>/dev/null | grep -qE "Tour, step|tourWelcome" && break
       ui=$(sim-use ui --device "$UDID" 2>/dev/null)
@@ -807,13 +813,14 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
       read -r W H <<<"$(appsize "$ui")"
       if [ -n "$pf" ]; then px=${pf%%,*}; pw=${pf#* }; pw=${pw%%x*}; cx=$(( ${px%.*} + ${pw%.*} / 2 )); else cx=$((${W:-400} / 2)); fi
       hy=${hf#*,}; hy=${hy%% *}; [ -z "$hy" ] && hy=60
-      sim-use swipe --from "$cx,$((H - 40))" --to "$cx,$((${hy%.*} + 150))" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
+      fy=$((H - 40)); ty=$((${hy%.*} + 150)); [ $((fy - ty)) -ge 100 ] || fy=$((ty + 300))   # always an upward scroll
+      sim-use swipe --from "$cx,$fy" --to "$cx,$ty" --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
     sleep 3
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-welcome"
     else sim-use tap --label "Skip tour" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-tour"; fi; }
-  # Per-pose runs (Sprint 3 retro): tourgate-<std|ax5>-<pose> shoots one pose, about 5 to 10 min, so each fits the 60-minute job
-  # cap with the build; list several in one dispatch to share a build. tourgate-<std|ax5> is the full sweep (often too long for one
+  # Per-pose runs (Sprint 3 retro): tourgate-<std|ax5>-<pose> shoots one pose. Run 49128015813: the build took about 19 min, a pose
+  # 10 to 13 min and a Skip 3 to 6 min, so one dispatch fits two poses at most. tourgate-<std|ax5> is the full sweep (often too long for one
   # job: runs 48878697500, 48878693606) and tourgate-<std|ax5>-closed is Closed portrait plus its Skip.
   rest=${s#tourgate-}; z=${rest%%-*}; pose=${rest#"$z"}; pose=${pose#-}
   if [ "$z" = ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; else TOURARGS=""; fi
@@ -824,11 +831,11 @@ tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: 
     ls "$OUT/$SHA-tourgate-$1-3-done-"*-shot.png >/dev/null 2>&1 || { echo "FAIL tourgate $1: no Done still"; FAILED="$FAILED tourgate-$1-done"; }; }
   skipcheck() { local u; u=$(ls "$OUT/$SHA-tourgate-$1-skip-"*-ui.txt 2>/dev/null | head -1)
     { [ -n "$u" ] && ! grep -q "Tour, step" "$u"; } || { echo "FAIL tourgate $1: the tour still showed after Skip (or no Skip still)"; FAILED="$FAILED tourgate-$1-skip"; }; }
-  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 7 min), so a sweep is cut between poses, never inside one.
+  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 12 min; TOUR_SKIP_S 7 min), so a sweep is cut between poses, never inside one.
   # Once a pose is cut, the rest of the sweep is cut with it (named), so a sweep never skips a pose and shoots a later one.
-  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-420}" "$s:$name" || return 0
+  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-720}" "$s:$name" || return 0
     gate2 "$name" "$@"; tourcheck "$name"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
-  tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-300}" "$s:$name-skip" || return 0
+  tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-420}" "$s:$name-skip" || return 0
     skipgate "$name" "$@"; skipcheck "$name"; }
   # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
   case "$pose" in
