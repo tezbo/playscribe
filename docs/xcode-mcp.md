@@ -1,5 +1,7 @@
 # Xcode's MCP server, headless
 
+> Historic (Nov 2026): this needs a Mac and a person's approval. Nothing in Playscribe runs on or depends on Terry's Mac (11 Dec 2026); cloud agents use CI and Limrun instead (`docs/ci.md`).
+
 Agents on the Mac can build, run tests, render previews and drive a simulator through Xcode's MCP tools without
 opening the Xcode UI. Verified 2026-11-11 on the Mac tester (no sudo needed once permission shows `enabled`).
 
