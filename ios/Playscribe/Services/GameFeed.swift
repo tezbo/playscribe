@@ -5,9 +5,9 @@ import Foundation
 /// never appeared. `index.json` maps catalogue ids to feed ids and says when a game last changed.
 extension FeedClient {
     /// Honest-miss state 3: when every source of a game was last read well; nil when one never was.
-    struct Unreachable: Equatable, Sendable { var since: Date? }
+    nonisolated struct Unreachable: Equatable, Sendable { var since: Date? }
 
-    struct Index: Decodable {
+    nonisolated struct Index: Decodable {
         struct Game: Decodable, Equatable {
             var id: String; var igdbId: Int?; var name: String?; var updatedAt: Date?
             /// false: listed for its basics, but the feed has no patch source for it (docs/api.md), so the app does not track it.
@@ -36,7 +36,7 @@ extension FeedClient {
         var updatedAt: Date
         var games: [Game]
     }
-    struct GameHistory: Decodable {
+    nonisolated struct GameHistory: Decodable {
         var releases: [Release]
         var issues: [KnownIssue]
         /// Companion tips (s-07-tips-app-wire); absent for most games.
@@ -53,6 +53,17 @@ extension FeedClient {
 
     static func fetch<T: Decodable>(_ path: String, as: T.Type) async throws -> (T, Data) {
         guard let url = baseURL?.appending(path: path) else { throw URLError(.badURL) }
+        var request = URLRequest(url: url)
+        request.cachePolicy = .reloadRevalidatingCacheData
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return (try JSONCoding.decoder.decode(T.self, from: data), data)
+    }
+
+    /// The same as `fetch`, but the download and the decode run off the main actor: index.json is 2.5 MB, and decoding it on the main
+    /// actor held the page for a quarter second during a back swipe (bug-pop-start-stall). `base` is read on the caller's actor.
+    @concurrent static func fetchOffMain<T: Decodable & Sendable>(_ path: String, as: T.Type, base: URL?) async throws -> (T, Data) {
+        guard let url = base?.appending(path: path) else { throw URLError(.badURL) }
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadRevalidatingCacheData
         let (data, response) = try await URLSession.shared.data(for: request)
@@ -106,7 +117,7 @@ extension AppModel {
         if let reused = indexGate.reusable(force: !reuseRecentIndex) {
             index = reused
         } else {
-            guard let (fetched, rawIndex) = try? await FeedClient.fetch("index.json", as: FeedClient.Index.self) else { return }
+            guard let (fetched, rawIndex) = try? await FeedClient.fetchOffMain("index.json", as: FeedClient.Index.self, base: FeedClient.baseURL) else { return }
             try? rawIndex.write(to: FeedClient.indexCacheURL, options: .atomic)
             indexGate.record(fetched)
             index = fetched
@@ -118,7 +129,7 @@ extension AppModel {
             guard let entry = index.games.first(where: { $0.id == gameID }) ?? index.games.first(where: { igdb != nil && $0.igdbId == igdb }) else { continue }
             let stamp = entry.updatedAt.map { String($0.timeIntervalSince1970) } ?? ""
             if gameReleases[gameID] != nil, historyStamps[gameID] == stamp { continue }
-            guard let (history, raw) = try? await FeedClient.fetch("games/\(entry.id).json", as: FeedClient.GameHistory.self) else { continue }
+            guard let (history, raw) = try? await FeedClient.fetchOffMain("games/\(entry.id).json", as: FeedClient.GameHistory.self, base: FeedClient.baseURL) else { continue }
             try? raw.write(to: FeedClient.historyCacheURL(gameID), options: .atomic)
             let fresh = history.releases.map { $0.reassigned(to: gameID) }
             // A history seen for the first time is the past, not news: anything that went live
