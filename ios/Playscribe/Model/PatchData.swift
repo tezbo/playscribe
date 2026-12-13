@@ -323,10 +323,10 @@ nonisolated struct ReleaseVideo: Codable, Hashable {
 
 // MARK: - PS5-only content (GR-2)
 
-enum PCOnly {
+nonisolated enum PCOnly {
     /// Terms that mark a line as PC-only: PC hardware, upscalers and frame generation, mouse and
     /// keyboard, Steam and Steam Deck, GPU vendors. Such lines never lead a PS5 page or a push.
-    static let pattern = try! Regex(#"(?i)\b(frame ?gen\w*|dlss|fsr|xess|amd|radeon|nvidia|geforce|rtx|intel arc|steam( deck)?|mouse|keyboard|ultrawide|vram|directx|dx1[12]|vulkan)\b"#)
+    nonisolated(unsafe) static let pattern = try! Regex(#"(?i)\b(frame ?gen\w*|dlss|fsr|xess|amd|radeon|nvidia|geforce|rtx|intel arc|steam( deck)?|mouse|keyboard|ultrawide|vram|directx|dx1[12]|vulkan)\b"#)
 
     static func matches(_ text: String) -> Bool { text.contains(pattern) }
 }
@@ -353,7 +353,7 @@ nonisolated enum FeedLine {
     }
 }
 
-extension NoteItem {
+nonisolated extension NoteItem {
     /// Applies only to PC: tagged so, or naming PC-only hardware or features.
     var isPCOnly: Bool {
         if pcOnly { return true }
@@ -362,7 +362,7 @@ extension NoteItem {
     }
 }
 
-extension Release {
+nonisolated extension Release {
     /// Key changes fit for a PS5 page: PC-only lines removed.
     var ps5KeyChanges: [String] { (keyChanges ?? []).filter { !PCOnly.matches($0) } }
 
@@ -386,7 +386,7 @@ extension Release {
 
 // MARK: - PS5 state (docs/ux-acceptance.md, "PS5 verification states")
 
-enum PS5State: Hashable {
+nonisolated enum PS5State: Hashable {
     /// live + official: unread, badge, push.
     case onPS5
     /// official announcement for PS5.
@@ -399,7 +399,7 @@ enum PS5State: Hashable {
     case notPlanned
 }
 
-extension Release {
+nonisolated extension Release {
     var ps5: PlatformRelease? { platforms.first { $0.platform == .ps5 } }
     /// The date the 72 hour alert guard counts from: the feed's `alert.from`, else the PS5 date.
     var alertDate: Date { ps5?.alert?.from ?? ps5Date }
