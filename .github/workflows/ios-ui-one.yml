@@ -60,6 +60,10 @@ jobs:
             grep -E 'error:|Test Case .* (passed|failed)|Executed|\*\* TEST' "one-$i.log" | tail -8 | tee -a "$GITHUB_STEP_SUMMARY"
           done
           exit "$status"
+      - name: Collect crash reports
+        if: always()
+        run: |
+          mkdir -p crash; cp ~/Library/Logs/DiagnosticReports/Playscribe*.ips crash/ 2>/dev/null || true; ls crash | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -68,3 +72,4 @@ jobs:
             one-*.log
             build.log
             swipe-log.txt
+            crash/
