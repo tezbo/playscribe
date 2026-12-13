@@ -51,6 +51,7 @@ jobs:
         run: |
           xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl bootstatus "$UDID" -b > /dev/null
           status=0
+          xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "swipeback"' > swipe-log.txt 2>&1 &
           for i in $(seq 1 "$ITER"); do
             xcodebuild test-without-building -project ios/Playscribe.xcodeproj -scheme PlayscribeUI \
               -destination "id=$UDID" -derivedDataPath build/dd $DIAG -only-testing:"PlayscribeUITests/$TEST" \
@@ -66,3 +67,4 @@ jobs:
           path: |
             one-*.log
             build.log
+            swipe-log.txt

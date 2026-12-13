@@ -14,6 +14,7 @@ private struct SwipeBackEnabler: UIViewControllerRepresentable {
 
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
+            MainHangWatch.start()
             guard let nav = navigationController, let gesture = nav.interactivePopGestureRecognizer else { return }
             if configured !== nav {
                 previousDelegate = gesture.delegate
