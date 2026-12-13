@@ -4,7 +4,7 @@ import Foundation
 // Field names and cases follow that spec exactly; the few app-only fields are optional
 // so records from the backend decode without them.
 
-enum Platform: String, Codable, CaseIterable, Hashable {
+nonisolated enum Platform: String, Codable, CaseIterable, Hashable {
     case ps5, xboxSeries, switch2, pc
 
     var label: String {
@@ -17,7 +17,7 @@ enum Platform: String, Codable, CaseIterable, Hashable {
     }
 }
 
-enum ReleaseKind: String, Codable, Hashable {
+nonisolated enum ReleaseKind: String, Codable, Hashable {
     case dayOne, hotfix, patch, major, silent
 
     var label: String {
@@ -34,11 +34,11 @@ enum ReleaseKind: String, Codable, Hashable {
     var countsAsMajor: Bool { self == .major || self == .dayOne }
 }
 
-enum KindBasis: String, Codable, Hashable { case studio, inferred }
+nonisolated enum KindBasis: String, Codable, Hashable { case studio, inferred }
 
-enum Trust: String, Codable, Hashable { case official, secondary }
+nonisolated enum Trust: String, Codable, Hashable { case official, secondary }
 
-enum Verification: String, Codable, Hashable, Comparable {
+nonisolated enum Verification: String, Codable, Hashable, Comparable {
     /// A person confirmed it against an official post that names this platform.
     case official
     /// Press only.
@@ -57,9 +57,9 @@ enum Verification: String, Codable, Hashable, Comparable {
     static func < (a: Self, b: Self) -> Bool { a.rank < b.rank }
 }
 
-enum PlatformStatus: String, Codable, Hashable { case live, announced, notPlanned, unknown }
+nonisolated enum PlatformStatus: String, Codable, Hashable { case live, announced, notPlanned, unknown }
 
-struct Field<T: Codable & Hashable>: Codable, Hashable {
+nonisolated struct Field<T: Codable & Hashable>: Codable, Hashable {
     var value: T
     var verification: Verification
     var sourceID: String
@@ -68,7 +68,7 @@ struct Field<T: Codable & Hashable>: Codable, Hashable {
     enum CodingKeys: String, CodingKey { case value, verification, sourceID = "sourceId", checkedAt }
 }
 
-struct NoteItem: Codable, Hashable {
+nonisolated struct NoteItem: Codable, Hashable {
     init(text: String, platforms: [Platform]? = nil, ps5ProOnly: Bool = false, spoiler: Bool? = nil) {
         self.text = text; self.platforms = platforms; self.ps5ProOnly = ps5ProOnly; self.spoiler = spoiler
     }
@@ -111,7 +111,7 @@ struct NoteItem: Codable, Hashable {
     var pcOnly: Bool = false
 }
 
-struct NoteSection: Codable, Hashable {
+nonisolated struct NoteSection: Codable, Hashable {
     var title: String
     var items: [NoteItem]
 
@@ -139,7 +139,7 @@ struct NoteSection: Codable, Hashable {
     }
 }
 
-struct PlatformRelease: Codable, Hashable {
+nonisolated struct PlatformRelease: Codable, Hashable {
     init(platform: Platform, status: PlatformStatus, version: Field<String>? = nil, sizeBytes: Field<Int64>? = nil,
          liveAt: Field<Date>? = nil, bundles: [String] = [], verification: Verification) {
         self.platform = platform; self.status = status; self.version = version; self.sizeBytes = sizeBytes
@@ -182,7 +182,7 @@ struct PlatformRelease: Codable, Hashable {
 }
 
 /// One update as the studio announces it (for example "Update 1.1").
-struct Release: Codable, Hashable, Identifiable {
+nonisolated struct Release: Codable, Hashable, Identifiable {
     var id: String
     var gameID: String
     var displayName: String
@@ -311,7 +311,7 @@ struct Release: Codable, Hashable, Identifiable {
     }
 }
 
-struct ReleaseVideo: Codable, Hashable {
+nonisolated struct ReleaseVideo: Codable, Hashable {
     var youtubeID: String
     var label: String
     var duration: String?
@@ -323,17 +323,17 @@ struct ReleaseVideo: Codable, Hashable {
 
 // MARK: - PS5-only content (GR-2)
 
-enum PCOnly {
+nonisolated enum PCOnly {
     /// Terms that mark a line as PC-only: PC hardware, upscalers and frame generation, mouse and
     /// keyboard, Steam and Steam Deck, GPU vendors. Such lines never lead a PS5 page or a push.
-    static let pattern = try! Regex(#"(?i)\b(frame ?gen\w*|dlss|fsr|xess|amd|radeon|nvidia|geforce|rtx|intel arc|steam( deck)?|mouse|keyboard|ultrawide|vram|directx|dx1[12]|vulkan)\b"#)
+    nonisolated(unsafe) static let pattern = try! Regex(#"(?i)\b(frame ?gen\w*|dlss|fsr|xess|amd|radeon|nvidia|geforce|rtx|intel arc|steam( deck)?|mouse|keyboard|ultrawide|vram|directx|dx1[12]|vulkan)\b"#)
 
     static func matches(_ text: String) -> Bool { text.contains(pattern) }
 }
 
 /// Lines the feed quotes (headline, key changes), checked again in the app for data written before the feed learned the same rules
 /// (backend/src/notes.ts `LEAD_IN`).
-enum FeedLine {
+nonisolated enum FeedLine {
     static func key(_ t: String) -> String {
         LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()
     }
@@ -353,7 +353,7 @@ enum FeedLine {
     }
 }
 
-extension NoteItem {
+nonisolated extension NoteItem {
     /// Applies only to PC: tagged so, or naming PC-only hardware or features.
     var isPCOnly: Bool {
         if pcOnly { return true }
@@ -362,7 +362,7 @@ extension NoteItem {
     }
 }
 
-extension Release {
+nonisolated extension Release {
     /// Key changes fit for a PS5 page: PC-only lines removed.
     var ps5KeyChanges: [String] { (keyChanges ?? []).filter { !PCOnly.matches($0) } }
 
@@ -386,7 +386,7 @@ extension Release {
 
 // MARK: - PS5 state (docs/ux-acceptance.md, "PS5 verification states")
 
-enum PS5State: Hashable {
+nonisolated enum PS5State: Hashable {
     /// live + official: unread, badge, push.
     case onPS5
     /// official announcement for PS5.
@@ -399,7 +399,7 @@ enum PS5State: Hashable {
     case notPlanned
 }
 
-extension Release {
+nonisolated extension Release {
     var ps5: PlatformRelease? { platforms.first { $0.platform == .ps5 } }
     /// The date the 72 hour alert guard counts from: the feed's `alert.from`, else the PS5 date.
     var alertDate: Date { ps5?.alert?.from ?? ps5Date }

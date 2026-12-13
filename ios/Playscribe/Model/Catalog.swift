@@ -278,8 +278,8 @@ struct Fixtures {
     }
 }
 
-enum JSONCoding {
-    static let decoder: JSONDecoder = {
+nonisolated enum JSONCoding {
+    nonisolated(unsafe) static let decoder: JSONDecoder = {
         let d = JSONDecoder()
         // The feed writes fractional seconds ("2026-10-22T09:17:48.000Z"); fixtures don't.
         d.dateDecodingStrategy = .custom { decoder in
@@ -290,7 +290,7 @@ enum JSONCoding {
         }
         return d
     }()
-    static let encoder: JSONEncoder = {
+    nonisolated(unsafe) static let encoder: JSONEncoder = {
         let e = JSONEncoder()
         e.dateEncodingStrategy = .iso8601
         return e
@@ -353,9 +353,9 @@ struct PS5Index {
 
     /// Apostrophes players leave out: "assassins creed" must find "Assassin’s Creed" (bug-115), so they join their word
     /// instead of splitting it. Every other mark (colon, hyphen, full stop, ampersand) is a space.
-    private static let apostrophes: Set<Character> = ["'", "\u{2019}", "\u{2018}", "\u{02BC}", "\u{00B4}", "`"]
+    nonisolated private static let apostrophes: Set<Character> = ["'", "\u{2019}", "\u{2018}", "\u{02BC}", "\u{00B4}", "`"]
 
-    static func fold(_ s: String) -> String {
+    nonisolated static func fold(_ s: String) -> String {
         let plain = s.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: nil)
         let mapped = plain.compactMap { c -> Character? in apostrophes.contains(c) ? nil : c.isLetter || c.isNumber ? c : " " }
         return String(mapped).split(separator: " ").joined(separator: " ")
