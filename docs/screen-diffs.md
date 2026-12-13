@@ -43,9 +43,9 @@ that. The references still change only one way: by merging to main.
   differ. Stills are 1 px per pt.
 - A screen has also changed when its tappable-frames text differs, for example after a clipped word or a lost chip.
 - When a screen shows as changed, Iris signs the UI and Quinn signs the behaviour, both from the comment's images.
-- An unchanged screen needs no look, but unchanged does not mean signed. Release gates stay Mac stills of the exact SHA,
+- An unchanged screen needs no look, but unchanged does not mean signed. Release gates stay stills of the exact SHA from the Duo CI scenarios and Limrun (the Mac is retired),
   plus one whole-page still per pose.
-- These still need a Mac still, because the harness can't see them:
+- These still need a real-pose still from the Duo CI scenarios or Limrun, because the harness can't see them:
   - the real hinge position, and any frame claim about the hinge band (455-495) or the Tabletop fold (374-414)
   - the Tabletop system rail and toolbar
   - sheets and sheet bottoms, and navigation bar collapse
@@ -58,9 +58,9 @@ that. The references still change only one way: by merging to main.
 
 ## Trial (next 3 UI PRs)
 
-Run it side by side with the Mac reshoot. It passes when all three of these hold:
+Run it side by side with the cloud reshoot (Duo CI scenarios). It passes when all three of these hold:
 
-- every change the Mac finds is in the list
+- every change the reshoot finds is in the list
 - there are no more than 2 false alarms per PR
 - the run takes under 10 minutes
 
