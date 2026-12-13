@@ -501,7 +501,10 @@ final class AppModel {
     var feedStatus: FeedStatus = .idle
     /// Releases from the feed, merged over the curated fixtures.
     var feedReleases: [Release] = [] { didSet { rebuildMerged() } }
-    private(set) var allReleasesMerged: [Release] = []
+    private(set) var allReleasesMerged: [Release] = [] { didSet { mergedByGame = Dictionary(grouping: allReleasesMerged, by: \.gameID) } }
+    /// The merged releases by game, so one game's list reads only its own releases: `data.simulated + allReleasesMerged` copied every
+    /// release in the feed for each of the Library's per-game reads, a main-thread stall on a pop (bug-pop-start-stall).
+    private(set) var mergedByGame: [String: [Release]] = [:]
 
     let fixtures = Fixtures.shared
     private let storeURL: URL
@@ -674,7 +677,7 @@ final class AppModel {
     /// Every visible release for a game, newest first. Pending releases are never shown.
     func releases(_ gameID: String) -> [Release] {
         let now = clock
-        return (data.simulated + allReleasesMerged)
+        return (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
             // Steam is the source of truth (Terry, 26 Oct): a release only the press reports is not shown.
             // A PS4 patch is the exception (Terry, 6 Nov: PS4 history counts): it has no Steam post, so it shows,
             // tagged Reported, and never alerts or counts as unread.
