@@ -251,10 +251,32 @@ struct AddGameSheet: View {
     }
 
     private var statusPicker: some View {
-        Picker("Add as", selection: $status) {
-            ForEach(OwnershipStatus.allCases) { Text($0.label).tag($0) }
+        // The segmented control's labels stay caption size at AX sizes (Iris, #959): there it is a menu button that reads the choice
+        // in the sheet's own type, as Tabletop's is.
+        Group {
+            if typeSize.isAccessibilitySize {
+                Menu {
+                    Picker("Add as", selection: $status) {
+                        ForEach(OwnershipStatus.allCases) { Text($0.label).tag($0) }
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        Text("Add as \(status.label)").font(PlayscribeFont.headline).lineLimit(2).multilineTextAlignment(.leading)
+                        Image(systemName: "chevron.up.chevron.down").font(PlayscribeFont.footnote)
+                        Spacer(minLength: 0)
+                    }
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .foregroundStyle(PlayscribeRole.action)
+                .accessibilityIdentifier("statusMenu")
+            } else {
+                Picker("Add as", selection: $status) {
+                    ForEach(OwnershipStatus.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+            }
         }
-        .pickerStyle(.segmented)
     }
 
     /// A-3: one row per IGDB id; the curated record (with art) wins; added games go last.
