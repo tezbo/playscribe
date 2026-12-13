@@ -62,13 +62,21 @@ extension FeedClient {
 
     /// The same as `fetch`, but the download and the decode run off the main actor: index.json is 2.5 MB, and decoding it on the main
     /// actor held the page for a quarter second during a back swipe (bug-pop-start-stall). `base` is read on the caller's actor.
-    @concurrent static func fetchOffMain<T: Decodable>(_ path: String, as: T.Type, base: URL?) async throws -> sending (T, Data) {
+    @concurrent private static func rawOffMain(_ path: String, base: URL?) async throws -> Data {
         guard let url = base?.appending(path: path) else { throw URLError(.badURL) }
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadRevalidatingCacheData
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return (try JSONCoding.decoder.decode(T.self, from: data), data)
+        return data
+    }
+    @concurrent static func fetchIndexOffMain(base: URL?) async throws -> (Index, Data) {
+        let data = try await rawOffMain("index.json", base: base)
+        return (try JSONCoding.decoder.decode(Index.self, from: data), data)
+    }
+    @concurrent static func fetchHistoryOffMain(_ feedID: String, base: URL?) async throws -> (GameHistory, Data) {
+        let data = try await rawOffMain("games/\(feedID).json", base: base)
+        return (try JSONCoding.decoder.decode(GameHistory.self, from: data), data)
     }
 
     static func historyCacheURL(_ gameID: String) -> URL { URL.applicationSupportDirectory.appending(path: "feed-game-\(gameID).json") }
@@ -117,7 +125,7 @@ extension AppModel {
         if let reused = indexGate.reusable(force: !reuseRecentIndex) {
             index = reused
         } else {
-            guard let (fetched, rawIndex) = try? await FeedClient.fetchOffMain("index.json", as: FeedClient.Index.self, base: FeedClient.baseURL) else { return }
+            guard let (fetched, rawIndex) = try? await FeedClient.fetchIndexOffMain(base: FeedClient.baseURL) else { return }
             try? rawIndex.write(to: FeedClient.indexCacheURL, options: .atomic)
             indexGate.record(fetched)
             index = fetched
@@ -129,7 +137,7 @@ extension AppModel {
             guard let entry = index.games.first(where: { $0.id == gameID }) ?? index.games.first(where: { igdb != nil && $0.igdbId == igdb }) else { continue }
             let stamp = entry.updatedAt.map { String($0.timeIntervalSince1970) } ?? ""
             if gameReleases[gameID] != nil, historyStamps[gameID] == stamp { continue }
-            guard let (history, raw) = try? await FeedClient.fetchOffMain("games/\(entry.id).json", as: FeedClient.GameHistory.self, base: FeedClient.baseURL) else { continue }
+            guard let (history, raw) = try? await FeedClient.fetchHistoryOffMain(entry.id, base: FeedClient.baseURL) else { continue }
             try? raw.write(to: FeedClient.historyCacheURL(gameID), options: .atomic)
             let fresh = history.releases.map { $0.reassigned(to: gameID) }
             // A history seen for the first time is the past, not news: anything that went live
