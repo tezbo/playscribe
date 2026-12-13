@@ -1,19 +1,37 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tourgate-std tourgate-ax5 tourgate-std-closed tourgate-ax5-closed bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
 UDID=$1; OUT=$2; shift 2; FAILED=""; SCEN=${*:-continuity trailer closedax5 schemes video}
 SHA=$(git rev-parse --short HEAD 2>/dev/null || echo nosha); B=co.codeconnectors.playscribe; mkdir -p "$OUT"
 AX5=UICTContentSizeCategoryAccessibilityXXXL
+# Timing (Sprint 3 retro, card qa-gate-runs-fit-the-clock). Every still logs "+Ns" since the last launch or fold, with the wall
+# clock, so a first dispatch shows how long each state took to appear. DUO_DEADLINE (epoch seconds, set by the workflow a few
+# minutes inside the job cap) cuts the run cleanly: a scenario or tour pose that would not finish in time is not started, is named
+# under "CUT FOR TIME", and fails the run, so the artifacts upload and a part-shot run never reads as a pass.
+T0=$(date +%s); MARK=$T0; DEADLINE=${DUO_DEADLINE:-0}; CUT=""
+mark() { MARK=$(date +%s); }
+since() { echo "+$(( $(date +%s) - MARK ))s $(date -u +%H:%M:%S)Z"; }
+# timeleft SECONDS LABEL: true when SECONDS still fit before the deadline; otherwise records LABEL as cut.
+timeleft() { [ "$DEADLINE" -gt 0 ] || return 0; local left=$(( DEADLINE - $(date +%s) ))
+  [ "$left" -ge "$1" ] && return 0
+  echo "CUT FOR TIME: $2 needs about $1 s, $left s left before the job cap; not started"; CUT="$CUT $2"; return 1; }
+# burst SCENARIO STEP [COUNT] [GAP]: COUNT stills GAP s apart on the active display, no outline reads (a tree read takes seconds),
+# each named with its seconds since the last mark. For a new scenario's first dispatch and for short-lived UI (pills, banners):
+# start the slow action in the background with & and burst at once (lessons-qa, 12 Dec).
+burst() { local d n i; d=$(did); [ "$d" = 3 ] && n=inner || n=outer
+  for i in $(seq 1 "${3:-6}"); do local t=$(( $(date +%s) - MARK ))
+    xcrun simctl io "$UDID" screenshot --display=$d "$OUT/$SHA-$1-$2-b$i-t${t}s-$n-shot.png" >/dev/null 2>&1
+    echo "burst $1 $2 $i: $(since)"; sleep "${4:-0.5}"; done; }
 # Rotate first, fold second, then check the active display matches the angle (inner for any open angle, outer for 0); redo once if not.
 fold() {
   for try in 1 2 3; do
     sim-use ios rotate "${2:-portrait}" --device "$UDID" >/dev/null 2>&1; sim-use ios fold "$1" --device "$UDID" >/dev/null 2>&1; sleep 5
     local d o; read -r d o <<<"$(sim-use ios fold --json --device "$UDID" 2>/dev/null | python3 -c 'import json,sys;a=json.load(sys.stdin)["data"]["posture"]["activeDisplay"];print(a["id"],a["orientation"])' 2>/dev/null || echo "1 ?")"
     # inner display must also report the requested orientation (portrait above 0 deg is Tabletop below 140, landscape is Book)
-    LASTFOLD="$1 ${2:-portrait}"
+    LASTFOLD="$1 ${2:-portrait}"; mark
     { [ "$1" = 0 ] && [ "$d" = 1 ]; } || { [ "$1" != 0 ] && [ "$d" = 3 ] && [ "$o" = "${2:-portrait}" ]; } && return 0
     echo "fold $1 ${2:-portrait}: display $d orientation $o is wrong, retry $try"
   done
@@ -58,14 +76,14 @@ snap() { # scenario step
     xcrun simctl io "$UDID" screenshot --display=$d "$f-shot.png" >/dev/null 2>&1
   done
   [ "$(wc -c < "$f-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f"; FAILED="$FAILED black:$1-$2"; }
-  sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1; echo "$f: $(head -1 "$f-ui.txt" | cut -c1-80) | $(grep -o 'pose: [a-z]*[^"]*' "$f-ui.txt" | head -1)"; }
+  sim-use ui --device "$UDID" > "$f-ui.txt" 2>&1; echo "$f: $(since) | $(head -1 "$f-ui.txt" | cut -c1-80) | $(grep -o 'pose: [a-z]*[^"]*' "$f-ui.txt" | head -1)"; }
 # A turn left over from an open pose can keep the Closed scene in landscape-right even after "fold 0 portrait" (tour ax5 Closed
 # portrait and schemes light-1 on 3909126, as c46af75 and 39d2937 found for blocked and companion): when the last fold was not
 # Closed portrait, rotate the closed Duo away and back before the launch.
 launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
   [ "${LASTFOLD:-0 portrait}" = "0 portrait" ] || { fold 0 landscape-left; sleep 2; }
   fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
-  xcrun simctl launch "$UDID" $B "$@" >/dev/null; LAUNCHED="$*"; sleep 8
+  xcrun simctl launch "$UDID" $B "$@" >/dev/null; LAUNCHED="$*"; mark; sleep 8
   # Beta 8 gate: a still could catch the launch splash, because slower launches (AX5) are not drawn after 8 s. Wait up to 12 s more
   # until the outline lists a control, so the first still is of the app.
   local w; for w in 1 2 3 4 5 6; do [ "$(sim-use ui --device "$UDID" 2>/dev/null | grep -c ' Button ')" -ge 1 ] && break; sleep 2; done; }
@@ -122,7 +140,10 @@ appsize() { local l; l=$(grep -m1 -E 'App: .* [0-9]+x[0-9]+' <<<"$1")
 # Every scenario sets LOOP_OK=1 only after its case returns. A shell error inside a scenario abandons the rest of the loop; without
 # this the line after the loop saw no FAILED and exited 0, so a shoot that stopped early read as a pass.
 LOOP_OK=1
-for s in $SCEN; do echo "##### $s"; LOOP_OK=0; case $s in
+for s in $SCEN; do echo "##### $s ($(( $(date +%s) - T0 )) s into the run)"
+  # Once one scenario is cut for time, every later one is too (named, not silently dropped).
+  [ -n "$CUT" ] && { CUT="$CUT $s"; continue; }; timeleft "${DUO_SCENARIO_S:-240}" "$s" || continue
+  LOOP_OK=0; case $s in
 continuity) # row 8: open game scrolled mid-update, fold 0, 90, 180, 120, 0
   launch -qaRoute gamepage/dawnwalker -qaOverlay YES
   sim-use swipe --from 233,520 --to 233,220 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
@@ -745,7 +766,7 @@ browser-unfold) # s-07-in-app-browser, V-3a: fold and unfold with a page open. C
   launch -qaRoute browser; fold 180 landscape-left; sleep 25; snap browser-unfold 3-open-sheet
   fold 0 portrait; sleep 6; snap browser-unfold 4-folded-back-to-closed
   fold 0 portrait ;;
-tourgate-std|tourgate-ax5|tourgate-std-closed|tourgate-ax5-closed) # 0.6.0 gate (-closed: only the last two calls, Closed portrait replay and Skip, about 8 min; launch() folds to 0 portrait first): Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
+tourgate-std|tourgate-ax5|tourgate-std-*|tourgate-ax5-*) # 0.6.0 gate (-closed: only the last two calls, Closed portrait replay and Skip, about 8 min; launch() folds to 0 portrait first): Settings > Replay tour in all six poses (welcome, step 1, step 2, Done), then Skip tour. Fold poses first, cover display last: a landscape launch on the cover left the next folds stuck in the beta 8 gate. The Settings panel is not at the cover display's x, so scroll inside it
   tapId() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && return 1
     x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
     sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; sleep 3; return 0; }
@@ -791,19 +812,38 @@ tourgate-std|tourgate-ax5|tourgate-std-closed|tourgate-ax5-closed) # 0.6.0 gate 
     sleep 3
     if sim-use ui --device "$UDID" 2>/dev/null | grep -q "tourWelcome"; then sim-use tap --label "Skip" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-welcome"
     else sim-use tap --label "Skip tour" --device "$UDID" >/dev/null 2>&1; sleep 4; snap tourgate "$name-skip-tour"; fi; }
-  if [ "${s%-closed}" = tourgate-ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else TOURARGS=""; z=std; fi
+  # Per-pose runs (Sprint 3 retro): tourgate-<std|ax5>-<pose> shoots one pose, about 5 to 10 min, so each fits the 60-minute job
+  # cap with the build; list several in one dispatch to share a build. tourgate-<std|ax5> is the full sweep (often too long for one
+  # job: runs 48878697500, 48878693606) and tourgate-<std|ax5>-closed is Closed portrait plus its Skip.
+  rest=${s#tourgate-}; z=${rest%%-*}; pose=${rest#"$z"}; pose=${pose#-}
+  if [ "$z" = ax5 ]; then TOURARGS="-UIPreferredContentSizeCategoryName $AX5"; else TOURARGS=""; fi
+  # tourcheck NAME: the replay must have put the tour on screen at step 1 and reached the Done still; a pose that fell through
+  # (replay never found, a tap that missed) fails by name instead of passing on stills of Settings.
+  tourcheck() { local u1; u1=$(ls "$OUT/$SHA-tourgate-$1-1-"*-ui.txt 2>/dev/null | head -1)
+    { [ -n "$u1" ] && grep -q "Tour, step" "$u1"; } || { echo "FAIL tourgate $1: the tour was not on screen at step 1"; FAILED="$FAILED tourgate-$1-step1"; }
+    ls "$OUT/$SHA-tourgate-$1-3-done-"*-shot.png >/dev/null 2>&1 || { echo "FAIL tourgate $1: no Done still"; FAILED="$FAILED tourgate-$1-done"; }; }
+  skipcheck() { local u; u=$(ls "$OUT/$SHA-tourgate-$1-skip-"*-ui.txt 2>/dev/null | head -1)
+    { [ -n "$u" ] && ! grep -q "Tour, step" "$u"; } || { echo "FAIL tourgate $1: the tour still showed after Skip (or no Skip still)"; FAILED="$FAILED tourgate-$1-skip"; }; }
+  # Each pose and each Skip checks the time left first (TOUR_POSE_S, default 7 min), so a sweep is cut between poses, never inside one.
+  # Once a pose is cut, the rest of the sweep is cut with it (named), so a sweep never skips a pose and shoots a later one.
+  tpose() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name"; return 0; }; timeleft "${TOUR_POSE_S:-420}" "$s:$name" || return 0
+    gate2 "$name" "$@"; tourcheck "$name"; echo "tourgate $name: done at $(( $(date +%s) - T0 )) s"; }
+  tskip() { local name=$1; shift; [ -n "$CUT" ] && { CUT="$CUT $s:$name-skip"; return 0; }; timeleft "${TOUR_SKIP_S:-300}" "$s:$name-skip" || return 0
+    skipgate "$name" "$@"; skipcheck "$name"; }
   # Fold poses first, the cover display's two last: nothing a cover launch left behind can then reach a fold.
-  # tourgate-*-closed skips to the last two calls (the full sweep can hit the 60-minute job cap before Closed portrait, runs 48878697500, 48878693606).
-  if [ "${s%-closed}" = "$s" ]; then
-    gate2 "$z-book" 90 landscape-left
-    gate2 "$z-open-landscape" 180 landscape-left
-    gate2 "$z-tabletop" 120 portrait
-    gate2 "$z-open-portrait" 180 portrait
-    TOURARGS="$TOURARGS -qaOrientation landscape" gate2 "$z-closed-landscape"
-  fi
-  gate2 "$z-closed-portrait"
-  [ "${s%-closed}" = "$s" ] && skipgate "$z-tabletop" 120 portrait
-  skipgate "$z-closed-portrait" ;;
+  case "$pose" in
+    "") tpose "$z-book" 90 landscape-left; tpose "$z-open-landscape" 180 landscape-left; tpose "$z-tabletop" 120 portrait
+        tpose "$z-open-portrait" 180 portrait; TOURARGS="$TOURARGS -qaOrientation landscape" tpose "$z-closed-landscape"
+        tpose "$z-closed-portrait"; tskip "$z-tabletop" 120 portrait; tskip "$z-closed-portrait" ;;
+    closed) tpose "$z-closed-portrait"; tskip "$z-closed-portrait" ;;
+    book) tpose "$z-book" 90 landscape-left ;;
+    open-landscape) tpose "$z-open-landscape" 180 landscape-left ;;
+    tabletop) tpose "$z-tabletop" 120 portrait; tskip "$z-tabletop" 120 portrait ;;
+    open-portrait) tpose "$z-open-portrait" 180 portrait ;;
+    closed-landscape) TOURARGS="$TOURARGS -qaOrientation landscape" tpose "$z-closed-landscape" ;;
+    closed-portrait) tpose "$z-closed-portrait"; tskip "$z-closed-portrait" ;;
+    *) echo "FAIL unknown tour pose '$pose' in $s (book open-landscape tabletop open-portrait closed-landscape closed-portrait closed)"; FAILED="$FAILED unknown:$s" ;;
+  esac ;;
 welcomegate-std|welcomegate-ax5) # 0.6.0 gate: the first-run welcome card (tour/welcome) in six poses, then Skip. Fold poses first, with a settle before each fold.
   if [ "$s" = welcomegate-ax5 ]; then ex="-UIPreferredContentSizeCategoryName $AX5"; z=ax5; else ex=""; z=std; fi
   launch -qaRoute tour/welcome $ex; fold 90 landscape-left; sleep 4; snap welcomegate $z-book
@@ -996,4 +1036,6 @@ video) # row 9: hinge sweep recording with frame timing
     echo "FAIL unknown scenario '$s' on this ref: nothing was shot (dispatch from, or with the scripts of, the branch that has it)"; FAILED="$FAILED unknown:$s" ;;
 esac; LOOP_OK=1; done
 [ "$LOOP_OK" = 1 ] || { echo "FAILED: scenario '$s' stopped on a shell error (see the line above); later steps and scenarios never ran, so the stills are incomplete"; exit 1; }
+echo "scenarios took $(( $(date +%s) - T0 )) s"
+[ -z "$CUT" ] || { echo "CUT FOR TIME, not shot:$CUT (dispatch these on their own; tour poses run one per name, e.g. tourgate-std-tabletop)"; FAILED="$FAILED cut:$(echo $CUT | tr ' ' ,)"; }
 [ -z "${FAILED:-}" ] || { echo "FAILED:$FAILED"; exit 1; }
