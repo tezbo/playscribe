@@ -3,7 +3,7 @@ import Foundation
 /// The one formatter for text that comes from data (the feed, the catalogue), so it reads like the text in code:
 /// curly apostrophes and quote marks, never straight ones (copy-lint-feed-strings; #800 did genres). Web addresses inside the text
 /// are left exactly as they are, because changing them would break the link.
-enum DisplayText {
+nonisolated enum DisplayText {
     static func curly(_ s: String) -> String {
         guard s.contains("'") else { return s }
         var out = ""; out.reserveCapacity(s.utf8.count)

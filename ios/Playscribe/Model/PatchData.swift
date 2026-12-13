@@ -4,7 +4,7 @@ import Foundation
 // Field names and cases follow that spec exactly; the few app-only fields are optional
 // so records from the backend decode without them.
 
-enum Platform: String, Codable, CaseIterable, Hashable {
+nonisolated enum Platform: String, Codable, CaseIterable, Hashable {
     case ps5, xboxSeries, switch2, pc
 
     var label: String {
@@ -17,7 +17,7 @@ enum Platform: String, Codable, CaseIterable, Hashable {
     }
 }
 
-enum ReleaseKind: String, Codable, Hashable {
+nonisolated enum ReleaseKind: String, Codable, Hashable {
     case dayOne, hotfix, patch, major, silent
 
     var label: String {
@@ -34,11 +34,11 @@ enum ReleaseKind: String, Codable, Hashable {
     var countsAsMajor: Bool { self == .major || self == .dayOne }
 }
 
-enum KindBasis: String, Codable, Hashable { case studio, inferred }
+nonisolated enum KindBasis: String, Codable, Hashable { case studio, inferred }
 
-enum Trust: String, Codable, Hashable { case official, secondary }
+nonisolated enum Trust: String, Codable, Hashable { case official, secondary }
 
-enum Verification: String, Codable, Hashable, Comparable {
+nonisolated enum Verification: String, Codable, Hashable, Comparable {
     /// A person confirmed it against an official post that names this platform.
     case official
     /// Press only.
@@ -57,9 +57,9 @@ enum Verification: String, Codable, Hashable, Comparable {
     static func < (a: Self, b: Self) -> Bool { a.rank < b.rank }
 }
 
-enum PlatformStatus: String, Codable, Hashable { case live, announced, notPlanned, unknown }
+nonisolated enum PlatformStatus: String, Codable, Hashable { case live, announced, notPlanned, unknown }
 
-struct Field<T: Codable & Hashable>: Codable, Hashable {
+nonisolated struct Field<T: Codable & Hashable>: Codable, Hashable {
     var value: T
     var verification: Verification
     var sourceID: String
@@ -68,7 +68,7 @@ struct Field<T: Codable & Hashable>: Codable, Hashable {
     enum CodingKeys: String, CodingKey { case value, verification, sourceID = "sourceId", checkedAt }
 }
 
-struct NoteItem: Codable, Hashable {
+nonisolated struct NoteItem: Codable, Hashable {
     init(text: String, platforms: [Platform]? = nil, ps5ProOnly: Bool = false, spoiler: Bool? = nil) {
         self.text = text; self.platforms = platforms; self.ps5ProOnly = ps5ProOnly; self.spoiler = spoiler
     }
@@ -111,7 +111,7 @@ struct NoteItem: Codable, Hashable {
     var pcOnly: Bool = false
 }
 
-struct NoteSection: Codable, Hashable {
+nonisolated struct NoteSection: Codable, Hashable {
     var title: String
     var items: [NoteItem]
 
@@ -139,7 +139,7 @@ struct NoteSection: Codable, Hashable {
     }
 }
 
-struct PlatformRelease: Codable, Hashable {
+nonisolated struct PlatformRelease: Codable, Hashable {
     init(platform: Platform, status: PlatformStatus, version: Field<String>? = nil, sizeBytes: Field<Int64>? = nil,
          liveAt: Field<Date>? = nil, bundles: [String] = [], verification: Verification) {
         self.platform = platform; self.status = status; self.version = version; self.sizeBytes = sizeBytes
@@ -182,7 +182,7 @@ struct PlatformRelease: Codable, Hashable {
 }
 
 /// One update as the studio announces it (for example "Update 1.1").
-struct Release: Codable, Hashable, Identifiable {
+nonisolated struct Release: Codable, Hashable, Identifiable {
     var id: String
     var gameID: String
     var displayName: String
@@ -311,7 +311,7 @@ struct Release: Codable, Hashable, Identifiable {
     }
 }
 
-struct ReleaseVideo: Codable, Hashable {
+nonisolated struct ReleaseVideo: Codable, Hashable {
     var youtubeID: String
     var label: String
     var duration: String?
@@ -333,7 +333,7 @@ enum PCOnly {
 
 /// Lines the feed quotes (headline, key changes), checked again in the app for data written before the feed learned the same rules
 /// (backend/src/notes.ts `LEAD_IN`).
-enum FeedLine {
+nonisolated enum FeedLine {
     static func key(_ t: String) -> String {
         LinkedText.clean(t).trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters)).lowercased()
     }

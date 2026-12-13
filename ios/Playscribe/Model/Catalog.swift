@@ -278,8 +278,8 @@ struct Fixtures {
     }
 }
 
-enum JSONCoding {
-    static let decoder: JSONDecoder = {
+nonisolated enum JSONCoding {
+    nonisolated(unsafe) static let decoder: JSONDecoder = {
         let d = JSONDecoder()
         // The feed writes fractional seconds ("2026-10-22T09:17:48.000Z"); fixtures don't.
         d.dateDecodingStrategy = .custom { decoder in
@@ -290,7 +290,7 @@ enum JSONCoding {
         }
         return d
     }()
-    static let encoder: JSONEncoder = {
+    nonisolated(unsafe) static let encoder: JSONEncoder = {
         let e = JSONEncoder()
         e.dateEncodingStrategy = .iso8601
         return e
