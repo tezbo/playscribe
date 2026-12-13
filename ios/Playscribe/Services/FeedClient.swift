@@ -22,7 +22,7 @@ enum FeedClient {
     }
 
     /// Off the main actor: decoding the whole feed (every note line) on it stalled a pop by a quarter second or more (bug-pop-start-stall).
-    @concurrent static func fetchLatest() async throws -> (Latest, Data) {
+    @concurrent static func fetchLatest(baseURL: URL?) async throws -> (Latest, Data) {
         guard let url = baseURL?.appending(path: "latest.json") else { throw URLError(.badURL) }
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadRevalidatingCacheData
@@ -66,7 +66,7 @@ extension AppModel {
         let previous = lastFeedDate
         feedStatus = .refreshing
         do {
-            let (latest, raw) = try await FeedClient.fetchLatest()
+            let (latest, raw) = try await FeedClient.fetchLatest(baseURL: FeedClient.baseURL)
             try? raw.write(to: FeedClient.cacheURL, options: .atomic)
             applyLatest(releases: latest.releases, updatedAt: latest.updatedAt)
             await refreshHistories()
