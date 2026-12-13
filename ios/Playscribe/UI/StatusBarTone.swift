@@ -201,6 +201,8 @@ private final class ToneController: UIViewController {
 /// the light clock holds 4.5:1 and the glyphs 3:1 over bright art too (Iris, bug-064).
 private struct StatusBarArt: ViewModifier {
     let label: String
+    /// False for art drawn on another display: its frame is in that window's coordinates and says nothing about this clock.
+    let reports: Bool
     @Environment(\.colorScheme) private var scheme
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
@@ -229,11 +231,12 @@ private struct StatusBarArt: ViewModifier {
                 publish()
             }
             .onAppear { onScreen = true; publish() }
-            .onDisappear { onScreen = false; StatusBarTone.shared.report(id, frame: nil) }
+            .onDisappear { onScreen = false; if reports { StatusBarTone.shared.report(id, frame: nil) } }
     }
 
     private func publish() {
         let tone = StatusBarTone.shared
+        guard reports else { return }
         guard onScreen else { tone.report(id, frame: nil); return }
         // Only art that spans most of the bar counts: a tile or thumbnail scrolled under it does not.
         let wide = tone.width > 0 && frame.width >= tone.width * 0.6
@@ -251,7 +254,7 @@ extension View {
     }
 
     /// Marks art that can sit under the status bar (bug-064). The scrim draws in light mode only.
-    func statusBarArt(_ label: String = "art") -> some View { modifier(StatusBarArt(label: label)) }
+    func statusBarArt(_ label: String = "art", reports: Bool = true) -> some View { modifier(StatusBarArt(label: label, reports: reports)) }
 }
 
 /// Puts the tone window on this view's scene and tells it the app window's scheme, now and on every change. Used once, at the root.

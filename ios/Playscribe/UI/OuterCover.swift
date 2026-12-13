@@ -44,7 +44,7 @@ struct OuterCoverView: View {
         // OC-5: Reduce Motion and Low Power Mode always give the still.
         let animate = modeRaw == OuterCoverMode.animated.rawValue && !reduceMotion && !ProcessInfo.processInfo.isLowPowerModeEnabled
         ZStack(alignment: .bottomLeading) {
-            ArtView(asset: game?.coverAsset ?? game?.heroAsset, game: game, drift: animate)
+            ArtView(asset: game?.coverAsset ?? game?.heroAsset, game: game, drift: animate, tonesStatusBar: false)
                 .id(game?.id)
             LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
             HStack(spacing: 8) {
