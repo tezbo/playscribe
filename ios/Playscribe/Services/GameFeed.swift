@@ -7,7 +7,7 @@ extension FeedClient {
     /// Honest-miss state 3: when every source of a game was last read well; nil when one never was.
     nonisolated struct Unreachable: Equatable, Sendable { var since: Date? }
 
-    nonisolated struct Index: Decodable, Sendable {
+    nonisolated struct Index: Decodable {
         struct Game: Decodable, Equatable {
             var id: String; var igdbId: Int?; var name: String?; var updatedAt: Date?
             /// false: listed for its basics, but the feed has no patch source for it (docs/api.md), so the app does not track it.
@@ -36,7 +36,7 @@ extension FeedClient {
         var updatedAt: Date
         var games: [Game]
     }
-    nonisolated struct GameHistory: Decodable, Sendable {
+    nonisolated struct GameHistory: Decodable {
         var releases: [Release]
         var issues: [KnownIssue]
         /// Companion tips (s-07-tips-app-wire); absent for most games.
@@ -62,7 +62,7 @@ extension FeedClient {
 
     /// The same as `fetch`, but the download and the decode run off the main actor: index.json is 2.5 MB, and decoding it on the main
     /// actor held the page for a quarter second during a back swipe (bug-pop-start-stall). `base` is read on the caller's actor.
-    @concurrent static func fetchOffMain<T: Decodable & Sendable>(_ path: String, as: T.Type, base: URL?) async throws -> (T, Data) {
+    @concurrent static func fetchOffMain<T: Decodable>(_ path: String, as: T.Type, base: URL?) async throws -> sending (T, Data) {
         guard let url = base?.appending(path: path) else { throw URLError(.badURL) }
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadRevalidatingCacheData
