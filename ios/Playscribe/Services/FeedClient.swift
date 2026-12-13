@@ -68,7 +68,7 @@ extension AppModel {
             let (latest, raw) = try await FeedClient.fetchLatest()
             try? raw.write(to: FeedClient.cacheURL, options: .atomic)
             applyLatest(releases: latest.releases, updatedAt: latest.updatedAt)
-            await refreshHistories(force: true)
+            await refreshHistories()
             await PlusStore.shared.load()
         } catch let error as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(error.code) {
             feedStatus = .offline(previous)

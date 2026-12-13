@@ -101,9 +101,9 @@ extension AppModel {
 
     /// Fetches the full history of these library games (all of them when nil), skipping any whose
     /// index entry hasn't changed since the last fetch.
-    func refreshHistories(_ gameIDs: [String]? = nil, force: Bool = false) async {
+    func refreshHistories(_ gameIDs: [String]? = nil, reuseRecentIndex: Bool = false) async {
         let index: FeedClient.Index
-        if let reused = indexGate.reusable(force: force) {
+        if let reused = indexGate.reusable(force: !reuseRecentIndex) {
             index = reused
         } else {
             guard let (fetched, rawIndex) = try? await FeedClient.fetch("index.json", as: FeedClient.Index.self) else { return }
