@@ -35,7 +35,7 @@ jobs:
           STEPS: ${{ inputs.steps }}
           PUSH: ${{ inputs.push }}
           PUSH_GAME: ${{ inputs.push_game }}
-        run: ios/tools/qa/limrun-duo.sh out library/playing "$STEPS"
+        run: ios/tools/qa/limrun-outercover.sh out
       - uses: actions/upload-artifact@v4
         if: always() && steps.gate.outputs.run == 'yes'
         with: { name: limrun-duo, path: ios/out }   # limrun-duo.sh works from ios/, so a relative OUTDIR lands there (47723064812 uploaded nothing)
