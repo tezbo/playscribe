@@ -47,11 +47,10 @@ struct OuterCoverView: View {
             ArtView(asset: game?.coverAsset ?? game?.heroAsset, game: game, drift: animate, tonesStatusBar: false)
                 .id(game?.id)
             LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
-            HStack(spacing: 8) {
-                BrandMark(size: 26)
-                Wordmark()
-            }
-            .padding(24)
+            // One quiet mark says whose cover it is; the game's own title is the art's (Iris, bug-outercover-wordmark-contrast: the
+            // wordmark read dark on the scrim, and a second brand name competed with the art. HIG Branding: defer to content).
+            BrandMark(size: 26)
+                .padding(24)
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)

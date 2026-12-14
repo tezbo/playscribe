@@ -484,6 +484,20 @@ crashrow) # r070: the Send a crash report row under Version (a seeded sample rep
   n=$(grep -c '#crashReportRow' "$(ls "$OUT/$SHA"-crashrow-absent-*-ui.txt | head -1)")
   [ "$n" = 0 ] || { echo "FAIL crashrow: row shown with no report"; FAILED="$FAILED crashrow-absent"; }
   fold 0 portrait ;;
+outercover) # OC-5 (bug-outercover-wordmark-contrast): the open-pose outer cover on a dark cover (Dawnwalker) and a light one
+  # (Astro Bot), Still and Animated, light and dark mode. Opened at 130 portrait; display 1 is the outer display (its still is
+  # saved as a rotated framebuffer, so it reads sideways). Inner still beside it for which game is open.
+  for g in dawnwalker astro-bot; do for ap in light dark; do for m in still animated; do
+    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sim-use ios fold 0 --device "$UDID" >/dev/null 2>&1; sleep 3
+    xcrun simctl launch "$UDID" $B -qaRoute "gamepage/$g" -qaAppearance $ap -outerCoverMode $m >/dev/null; mark; sleep 8
+    sim-use ios fold 130 --device "$UDID" >/dev/null 2>&1; sleep 10
+    f="$OUT/$SHA-outercover-$g-$ap-$m"
+    xcrun simctl io "$UDID" screenshot --display=1 "$f-outer-shot.png" >/dev/null 2>&1
+    xcrun simctl io "$UDID" screenshot --display=3 "$f-inner-shot.png" >/dev/null 2>&1
+    echo "$f: $(since) outer $(wc -c < "$f-outer-shot.png" 2>/dev/null || echo 0) bytes, inner $(wc -c < "$f-inner-shot.png" 2>/dev/null || echo 0) bytes"
+    [ "$(wc -c < "$f-outer-shot.png" 2>/dev/null || echo 0)" -ge 20000 ] || { echo "BLACK FRAME: $f-outer"; FAILED="$FAILED black:outercover-$g-$ap-$m"; }
+  done; done; done
+  sim-use ios fold 0 --device "$UDID" >/dev/null 2>&1; LASTFOLD="0 portrait" ;;
 schemes) # dark and light for the pose set
   for ap in dark light; do
     launch -qaRoute library/playing -qaAppearance $ap -qaOverlay YES
