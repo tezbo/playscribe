@@ -159,6 +159,16 @@ struct AddGameSheet: View {
                 guard pose == .tabletop else { return }
                 searchFocused = false
                 KeyboardState.firstResponderInput?.resignFirstResponder()
+                // No field in Tabletop, so no keyboard: a hide that never arrives (the CI sim draws none) must not leave its height behind.
+                keyboardHeight = 0
+            }
+            // Internal runs only (-qaRoute): the state behind the Tabletop frame, for the Duo scenario's UI tree.
+            .overlay(alignment: .topLeading) {
+                if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                    Color.clear.frame(width: 1, height: 1)
+                        .accessibilityElement()
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
+                }
             }
             .onDisappear { model.addKeyboardUp = false }
             .onChange(of: searchFocused) { _, f in
