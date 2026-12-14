@@ -43,16 +43,6 @@ struct AddGameSheet: View {
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
     @State private var kbNote = "none"
-    /// The height of the screen the app is on now. `UIScreen` still reported the outer display's 466 pt after an unfold (diag: scr=466, keyboard top 601), so on the inner display
-    /// the keyboard's top read as "below the screen" and the keyboard counted as hidden: the Open
-    /// portrait sheet never stepped its header aside (imp-open-portrait-ax-typing-compact; diag: pose=flat kb=0 with the keyboard up).
-    private static var sceneScreenHeight: CGFloat {
-        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
-            ?? UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        // The keyboard's off-screen frame sits at the scene's own height (Book 669, Open 951, Closed 678 in the diag runs); UIScreen
-        // keeps the outer display's 466 or 678 after a fold, so it only backs up a missing scene.
-        return scene?.coordinateSpace.bounds.height ?? UIScreen.main.bounds.height
-    }
     @Environment(\.dynamicTypeSize) private var typeSize
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
     /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
@@ -159,18 +149,29 @@ struct AddGameSheet: View {
                     }
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+            // The keyboard is up from willShow (or didShow, if this sheet was built after the show: Open after a fold), follows its
+            // height through frame changes, and is down on willHide or a zero-height frame. No screen-height test: after a fold
+            // UIScreen and even the scene's size lag the keyboard's own frame (diag runs 49167849955 to 49224106220: Open AX5 read
+            // the scene as 466 pt with the keyboard top at 601, so the keyboard counted as hidden).
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                keyboardHeight = end.minY >= Self.sceneScreenHeight ? 0 : end.height
-                kbNote = "will end=\(Int(end.minY))+\(Int(end.height)) scr=\(Int(Self.sceneScreenHeight)) main=\(Int(UIScreen.main.bounds.height))"
-                Logger(subsystem: "co.codeconnectors.playscribe", category: "addsheet").info("addsheet: kbChange end=\(Int(end.minY), privacy: .public)+\(Int(end.height), privacy: .public) screenH=\(Int(Self.sceneScreenHeight), privacy: .public) main=\(Int(UIScreen.main.bounds.height), privacy: .public) kb=\(Int(keyboardHeight), privacy: .public) pose=\(duo.pose.rawValue, privacy: .public) ax=\(typeSize.isAccessibilitySize, privacy: .public) picked=\(picked.count, privacy: .public) custom=\(custom, privacy: .public) matches=\(matches?.count ?? -1, privacy: .public) method=\(String(describing: method), privacy: .public) compact=\(typingCompact, privacy: .public)")
+                keyboardHeight = end.height
+                kbNote = "willShow \(Int(end.minY))+\(Int(end.height))"
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                kbNote += " | did end=\(Int(end.minY))+\(Int(end.height)) scr=\(Int(Self.sceneScreenHeight))"
-                if keyboardHeight == 0, end.minY < Self.sceneScreenHeight { keyboardHeight = end.height }
+                if keyboardHeight == 0, end.height > 0 { keyboardHeight = end.height }
+                kbNote += " | didShow \(Int(end.minY))+\(Int(end.height))"
             }
-            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+                let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+                if end.height == 0 { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
+                kbNote += " | frame \(Int(end.minY))+\(Int(end.height))"
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+                keyboardHeight = 0
+                kbNote += " | hide"
+            }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
             .onChange(of: keyboardHeight > 0) { _, up in model.addKeyboardUp = up }
             .onDisappear { model.addKeyboardUp = false }
