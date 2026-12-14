@@ -49,7 +49,9 @@ struct AddGameSheet: View {
     private static var sceneScreenHeight: CGFloat {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
             ?? UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        return max(scene?.coordinateSpace.bounds.height ?? 0, scene?.screen.bounds.height ?? UIScreen.main.bounds.height)
+        let sizes = [scene?.coordinateSpace.bounds.size, scene?.screen.bounds.size, UIScreen.main.bounds.size].compactMap { $0 }
+        // Keyboard frames come in the screen's fixed (portrait) space whatever the scene's turn, so both sides count.
+        return sizes.map { max($0.width, $0.height) }.max() ?? UIScreen.main.bounds.height
     }
     @Environment(\.dynamicTypeSize) private var typeSize
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
