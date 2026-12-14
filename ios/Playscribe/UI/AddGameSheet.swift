@@ -43,13 +43,13 @@ struct AddGameSheet: View {
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
     @State private var kbNote = "none"
-    /// The height of the screen the app is on now. `UIScreen.main` stayed the outer display after an unfold, so on the inner display
-    /// the keyboard's top (taller than the outer screen) read as "below the screen" and the keyboard counted as hidden: the Open
+    /// The height of the screen the app is on now. `UIScreen` still reported the outer display's 466 pt after an unfold (diag: scr=466, keyboard top 601), so on the inner display
+    /// the keyboard's top read as "below the screen" and the keyboard counted as hidden: the Open
     /// portrait sheet never stepped its header aside (imp-open-portrait-ax-typing-compact; diag: pose=flat kb=0 with the keyboard up).
     private static var sceneScreenHeight: CGFloat {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
             ?? UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-        return scene?.screen.bounds.height ?? UIScreen.main.bounds.height
+        return max(scene?.coordinateSpace.bounds.height ?? 0, scene?.screen.bounds.height ?? UIScreen.main.bounds.height)
     }
     @Environment(\.dynamicTypeSize) private var typeSize
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
