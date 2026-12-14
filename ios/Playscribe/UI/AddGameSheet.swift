@@ -42,7 +42,6 @@ struct AddGameSheet: View {
     /// Keyboard height while it is up (Iris, 0.5.0 Tabletop sheets: if the lower half minus the
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
-    @State private var kbNote = "none"
     @Environment(\.dynamicTypeSize) private var typeSize
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
     /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
@@ -133,45 +132,23 @@ struct AddGameSheet: View {
                 }
             }
             .navigationTitle(titleHidden || typingCompact || twoPage || duo.pose == .tabletop ? "" : sheetTitle)
-            .overlay(alignment: .topLeading) {
-                // imp-open-portrait-ax-typing-compact diagnostic (internal runs only): the inputs of typingCompact, in the outline.
-                if ProcessInfo.processInfo.arguments.contains("-qaToneLog") {
-                    VStack(spacing: 0) {
-                        ForEach(Array([
-                            "diag1 kb=\(Int(keyboardHeight)) c=\(typingCompact) ax=\(typeSize.isAccessibilitySize)",
-                            "diag2 \(duo.pose.rawValue) p=\(picked.count) m=\(matches?.count ?? -1) \(String(describing: method))",
-                            "diag3 \(String(kbNote.prefix(34)))",
-                            "diag4 \(String(kbNote.dropFirst(34).prefix(34)))",
-                            "diag5 \(String(kbNote.dropFirst(68).prefix(34)))"
-                        ].enumerated()), id: \.offset) { _, t in
-                            Color.clear.frame(width: 2, height: 2).accessibilityElement().accessibilityLabel(t)
-                        }
-                    }
-                }
-            }
             // The keyboard is up from willShow (or didShow, if this sheet was built after the show: Open after a fold), follows its
             // height through frame changes, and is down on willHide or a zero-height frame. No screen-height test: after a fold
-            // UIScreen and even the scene's size lag the keyboard's own frame (diag runs 49167849955 to 49224106220: Open AX5 read
+            // UIScreen and even the scene's size lag the keyboard's own frame (Duo scenario runs: Open AX5 read
             // the scene as 466 pt with the keyboard top at 601, so the keyboard counted as hidden).
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.height
-                kbNote = "willShow \(Int(end.minY))+\(Int(end.height))"
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 if keyboardHeight == 0, end.height > 0 { keyboardHeight = end.height }
-                kbNote += " | didShow \(Int(end.minY))+\(Int(end.height))"
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 if end.height == 0 { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
-                kbNote += " | frame \(Int(end.minY))+\(Int(end.height))"
             }
-            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
-                keyboardHeight = 0
-                kbNote += " | hide"
-            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
             .onChange(of: keyboardHeight > 0) { _, up in model.addKeyboardUp = up }
             .onDisappear { model.addKeyboardUp = false }
