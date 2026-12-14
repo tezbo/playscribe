@@ -42,6 +42,7 @@ struct AddGameSheet: View {
     /// Keyboard height while it is up (Iris, 0.5.0 Tabletop sheets: if the lower half minus the
     /// keyboard leaves under 200 pt, hide the title and keep Done and search only).
     @State private var keyboardHeight: CGFloat = 0
+    @State private var kbNote = "none"
     /// The height of the screen the app is on now. `UIScreen.main` stayed the outer display after an unfold, so on the inner display
     /// the keyboard's top (taller than the outer screen) read as "below the screen" and the keyboard counted as hidden: the Open
     /// portrait sheet never stepped its header aside (imp-open-portrait-ax-typing-compact; diag: pose=flat kb=0 with the keyboard up).
@@ -143,14 +144,29 @@ struct AddGameSheet: View {
             .overlay(alignment: .topLeading) {
                 // imp-open-portrait-ax-typing-compact diagnostic (internal runs only): the inputs of typingCompact, in the outline.
                 if ProcessInfo.processInfo.arguments.contains("-qaToneLog") {
-                    Color.clear.frame(width: 2, height: 2).accessibilityElement()
-                        .accessibilityLabel("diag pose=\(duo.pose.rawValue) ax=\(typeSize.isAccessibilitySize) kb=\(Int(keyboardHeight)) picked=\(picked.count) custom=\(custom) matches=\(matches?.count ?? -1) method=\(String(describing: method)) compact=\(typingCompact)")
+                    VStack(spacing: 0) {
+                        ForEach(Array([
+                            "diag1 kb=\(Int(keyboardHeight)) c=\(typingCompact) ax=\(typeSize.isAccessibilitySize)",
+                            "diag2 \(duo.pose.rawValue) p=\(picked.count) m=\(matches?.count ?? -1) \(String(describing: method))",
+                            "diag3 \(String(kbNote.prefix(34)))",
+                            "diag4 \(String(kbNote.dropFirst(34).prefix(34)))",
+                            "diag5 \(String(kbNote.dropFirst(68).prefix(34)))"
+                        ].enumerated()), id: \.offset) { _, t in
+                            Color.clear.frame(width: 2, height: 2).accessibilityElement().accessibilityLabel(t)
+                        }
+                    }
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
                 keyboardHeight = end.minY >= Self.sceneScreenHeight ? 0 : end.height
+                kbNote = "will end=\(Int(end.minY))+\(Int(end.height)) scr=\(Int(Self.sceneScreenHeight)) main=\(Int(UIScreen.main.bounds.height))"
                 Logger(subsystem: "co.codeconnectors.playscribe", category: "addsheet").info("addsheet: kbChange end=\(Int(end.minY), privacy: .public)+\(Int(end.height), privacy: .public) screenH=\(Int(Self.sceneScreenHeight), privacy: .public) main=\(Int(UIScreen.main.bounds.height), privacy: .public) kb=\(Int(keyboardHeight), privacy: .public) pose=\(duo.pose.rawValue, privacy: .public) ax=\(typeSize.isAccessibilitySize, privacy: .public) picked=\(picked.count, privacy: .public) custom=\(custom, privacy: .public) matches=\(matches?.count ?? -1, privacy: .public) method=\(String(describing: method), privacy: .public) compact=\(typingCompact, privacy: .public)")
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
+                let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+                kbNote += " | did end=\(Int(end.minY))+\(Int(end.height)) scr=\(Int(Self.sceneScreenHeight))"
+                if keyboardHeight == 0, end.minY < Self.sceneScreenHeight { keyboardHeight = end.height }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
