@@ -13,6 +13,7 @@ on:
       lane_routes: { description: 'lane scenario: -qaRoute values, space separated', default: 'library/playing' }
       lane_scroll: { description: 'lane scenario: yes to also shoot scrolled to the end', default: 'no' }
       lane_ax: { description: 'lane scenario: AX5 or std', default: 'AX5' }
+      applog: { description: 'yes streams the app log (subsystem co.codeconnectors.playscribe) to out/app.log: use on a new scenario''s first dispatch', default: 'no' }
       app_ref: { description: 'Optional branch, tag or sha whose app source is built; the scripts stay from the dispatched ref', default: '' }
   push:
     branches: ['claude/**']
@@ -36,6 +37,9 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
+      # The script stops starting scenarios (and tour poses) that would not finish before this, 5 minutes inside the 60-minute
+      # cap, and fails naming them, so the stills upload and a cut run never reads as a pass (Sprint 3 retro).
+      - run: echo "DUO_DEADLINE=$(( $(date +%s) + 55 * 60 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - name: Build the app from another branch, keeping this ref's scripts
         env:
@@ -77,8 +81,13 @@ jobs:
           LANE_AX: ${{ inputs.lane_ax }}
           LANE_SCROLL: ${{ inputs.lane_scroll }}
           SCENARIOS: ${{ inputs.scenarios || 'continuity trailer closedax5 schemes video' }}
+          APPLOG: ${{ inputs.applog }}
         run: |
           mkdir -p out
+          if [ "$APPLOG" = yes ]; then
+            xcrun simctl spawn "$UDID" log stream --style compact --level debug \
+              --predicate 'subsystem == "co.codeconnectors.playscribe"' > out/app.log 2>&1 &
+          fi
           set -o pipefail   # a scenario check that fails (exit 1) fails the job, not just tee
           ios/tools/qa/duo-ci-scenarios.sh "$UDID" out $SCENARIOS 2>&1 | tee out/scenarios.log
       - name: Elements off screen (bug-095)
