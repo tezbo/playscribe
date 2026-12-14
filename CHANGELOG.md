@@ -5,23 +5,22 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. This beta fixes what you reported in beta 2: search, alerts, overlaps and the Open pose. On the 11 December feed, 223 of the 275 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. This beta fixes what Jun found in beta 3: the Add sheet, the Tabletop Library, tile dates, Sony games and Hogwarts Legacy. On the 14 December feed, 223 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 3
-1. Alerts: when an update lands, you get "New PS5 update". When its notes arrive, "Notes added", and the line names the game once. Tap either. That update’s notes open on the inner display.
-2. Open the Duo fully, then look at the outside screen. It shows the game you are reading, with the Playscribe mark. Settings, "While the Duo is open", has Off, Still and Animated. Off turns the outside screen back to normal.
-3. Search for a game without its punctuation, such as "assassins creed". It is found, and a game that is out ranks above one that is not out yet.
-4. Open a game with trophies or achievements. Its headline names the real news, never a trophy list.
-5. Open a few Sony games you play. Each lands on its newest update with notes, or says plainly that no notes were found yet.
-6. Library, Closed: fast flick over three hero cards gives one or two light ticks, never a buzz. Book: picking another update gives one soft tap, tapping the open one nothing.
-7. Hold a game in the Library. The "Press and hold" tip is one line under the tiles, never over the PlayStation Plus card.
-8. In the Add sheet, search twice. "Add N games" is slimmer and no result row hides behind it, in Closed, Tabletop and Book, also at the largest text size.
-9. PlayStation Plus card: every game has its cover. Tony Hawk’s Pro Skater 3 + 4 and Amnesia: The Bunker show art.
-10. Open held upright, on a game page: it reads like Book. Scroll a page and look above it: no dark strip.
-11. Tabletop at the largest text size, Companion, At a glance: scroll the lower panel. "Modes" is readable.
+Your Duo checks for 0.7.0 beta 4
+1. Library tiles: each date says what it is, "New update", "Updated", "Released" or "Expected". Nothing reads as a bare date.
+2. Add sheet, keyboard up, Closed and Book: pick a game. "Add N games" does not cover the first result, and tapping the middle of the row does not shut the sheet.
+3. Add sheet at the largest text size: the status (Owned, Wishlist, Watching) is a menu button, "Add as Owned". Book uses both pages.
+4. Tabletop Library: the tiles lead the lower half, whole, with the filter chips after them. The clock stays dark and readable on the pale page.
+5. Tabletop: a new update with the app open shows the alert on the open update, also over Add and Settings.
+6. Add a game you play from search. It reads its older updates at once, and a Dawnwalker update from October does not say "New update".
+7. Add a Sony game. After two minutes of looking, it says plainly that none were found. The welcome card no longer promises every patch.
+8. Open Hogwarts Legacy. No PC handheld post shows as a PS5 update. Open Destiny 2: its numbered updates are listed.
+9. Open a game, then swipe back. It feels quicker than beta 3. Open the same game three times in a row.
+10. Open the Duo fully: the outside screen shows the game cover with one quiet Playscribe mark. Settings, "While the Duo is open", has Off, Still and Animated.
 
 Optional, if you have a minute
-12. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
+11. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
