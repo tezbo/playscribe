@@ -484,6 +484,36 @@ crashrow) # r070: the Send a crash report row under Version (a seeded sample rep
   n=$(grep -c '#crashReportRow' "$(ls "$OUT/$SHA"-crashrow-absent-*-ui.txt | head -1)")
   [ "$n" = 0 ] || { echo "FAIL crashrow: row shown with no report"; FAILED="$FAILED crashrow-absent"; }
   fold 0 portrait ;;
+verify4) # Evidence only (beta 4 gate, Quinn's open items on main): bug-138, bug-133, Leah 5, Closed AX5 Add row tap, #969 menu.
+  vtap() { local f x y w h; f=$(sim-use ui --device "$UDID" 2>/dev/null | grep "#$1" | head -1 | grep -o '([0-9.,-]* [0-9.x]*)' | tr -d '()'); [ -z "$f" ] && { echo "vtap $1: not in the outline"; return 1; }
+    x=${f%%,*}; y=${f#*,}; y=${y%% *}; w=${f#* }; w=${w%x*}; h=${f##*x}
+    sim-use tap -x $((${x%.*} + ${w%.*} / 2)) -y $((${y%.*} + ${h%.*} / 2)) --device "$UDID" >/dev/null 2>&1; echo "vtap $1 at $((${x%.*} + ${w%.*} / 2)),$((${y%.*} + ${h%.*} / 2))"; sleep 3; }
+  # (1) bug-138 from a fresh install: a plain first launch (the first run marks the bundled releases known), then Add with
+  # Dawnwalker picked (add/picked), Add 1 game: Dawnwalker must come in read (no "New update", no badge).
+  xcrun simctl uninstall "$UDID" $B >/dev/null 2>&1; xcrun simctl install "$UDID" "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+  fold 0 portrait; xcrun simctl launch "$UDID" $B >/dev/null; mark; sleep 15; snap verify4 138-0-first-run
+  launch -qaRoute add/picked/zzzz; snap verify4 138-1-add-picked
+  sim-use tap --label "Add 1 game" --device "$UDID" >/dev/null 2>&1 || vtap addPicked; sleep 6; snap verify4 138-2-after-add
+  xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; xcrun simctl launch "$UDID" $B >/dev/null; mark; sleep 10; snap verify4 138-3-library-relaunch
+  u=$(ls "$OUT/$SHA"-verify4-138-3-library-relaunch-*-ui.txt | head -1)
+  echo "verify4 138: New update lines: $(grep -c 'New update' "$u"); Dawnwalker lines: $(grep -c -i 'dawnwalker' "$u")"
+  # (2) bug-133: the welcome copy (first run) and a source search on an index game with no source, ended by the clock at 2 min.
+  launch -qaRoute first-run; snap verify4 133-0-welcome
+  launch -qaRoute add-via-search/343335; snap verify4 133-1-searching; sleep 70; snap verify4 133-2-at-80s; sleep 55; snap verify4 133-3-at-135s
+  # (3) Leah 5: a cold alert landing in Closed, then unfold to Book: is the clock dark on a light page?
+  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
+  launch -qaRoute settings; xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 5; banner release; snap verify4 leah5-0-landing-closed
+  echo "verify4 leah5 landing: $(qresp)"; fold 90 landscape-left; sleep 6; snap verify4 leah5-1-book; sleep 4; snap verify4 leah5-2-book-settled
+  # (4) Closed AX5: Add sheet with a search typed, tap the first result row's centre (the CI sim shows no software keyboard).
+  launch -qaRoute add/picked/elden+ring -UIPreferredContentSizeCategoryName $AX5; snap verify4 addrow-0-ax5
+  vtap addRow; snap verify4 addrow-1-after-row-tap
+  # (5) #969 at AX5: the status menu, then Wishlist, then Watching.
+  launch -qaRoute add/type -UIPreferredContentSizeCategoryName $AX5; snap verify4 969-0-ax5
+  vtap statusMenu; snap verify4 969-1-menu-open
+  sim-use tap --label "Wishlist" --device "$UDID" >/dev/null 2>&1; sleep 3; snap verify4 969-2-wishlist
+  vtap statusMenu; sim-use tap --label "Watching" --device "$UDID" >/dev/null 2>&1; sleep 3; snap verify4 969-3-watching
+  echo "verify4 969: $(grep -ho 'Add as [A-Za-z]*' "$OUT/$SHA"-verify4-969-*-ui.txt | tr '\n' ';')"
+  fold 0 portrait ;;
 outercover) # OC-5 (bug-outercover-wordmark-contrast): the open-pose outer cover on a dark cover (Dawnwalker) and a light one
   # (Astro Bot), Still and Animated, light and dark mode. Opened at 130 portrait; display 1 is the outer display (its still is
   # saved as a rotated framebuffer, so it reads sideways). Inner still beside it for which game is open.
