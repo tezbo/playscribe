@@ -123,6 +123,7 @@ struct AddGameSheet: View {
                             try? await Task.sleep(for: .milliseconds(500))
                             // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
                             // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
+                            if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
                             if searchFocused && KeyboardState.fieldIsFirstResponder { break }
                             searchFocused = false
                             try? await Task.sleep(for: .milliseconds(60))
@@ -151,6 +152,14 @@ struct AddGameSheet: View {
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
             .onChange(of: keyboardHeight > 0) { _, up in model.addKeyboardUp = up }
+            // Iris (bug-tabletop-std-add-keyboard-up-rows-below-bar, revised 14 Dec): Tabletop has no text field ("typing needs the flat
+            // screen"), so a keyboard left up from another pose goes down when the pose becomes Tabletop. The typed text stays as the
+            // query, the picks stay, the panel shows its rows and the Add bar as on main, and unfolding does not refocus the field.
+            .onChange(of: duo.pose) { _, pose in
+                guard pose == .tabletop else { return }
+                searchFocused = false
+                KeyboardState.firstResponderInput?.resignFirstResponder()
+            }
             .onDisappear { model.addKeyboardUp = false }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
