@@ -40,8 +40,15 @@ export const pcBuildTitle = (title: string, body: string): boolean => {
 
 const LABEL: Record<ReleaseKind, string> = { dayOne: 'Day one patch', hotfix: 'Hotfix', patch: 'Patch', major: 'Update', silent: 'Update' }
 
+// data-hades-balatro: "Post-Launch Patch 2 - Hotfix 5" is a hotfix of Patch 2, not Patch 2 again. Named by its first number it shared Patch 2's version key,
+// so Hades II's three Steam hotfixes (3 Jun, 10 Jun and 28 Jul 2026) joined Patch 2 and the game's newest update still read 14 Apr. A numbered patch or
+// update followed by its own numbered hotfix keeps both numbers: "Patch 2 Hotfix 5", key "2-hotfix-5".
+const PATCH_HOTFIX = /\b(patch|update)\s+(\d+(?:\.\d+)*)\s*[-\u2013\u2014:,|]\s*hot\s*-?fix(?:es)?\s*#?(\d+)\b/i
+
 export const nameRelease = (title: string, publishedAt: string): Naming => {
   const studioKind = studioKindOf(title)
+  const ph = PATCH_HOTFIX.exec(title)
+  if (ph) return { displayName: `${ph[1]![0]!.toUpperCase()}${ph[1]!.slice(1).toLowerCase()} ${ph[2]} Hotfix ${ph[3]}`, versionKey: `${ph[2]}-hotfix-${ph[3]}`, studioKind: 'hotfix' }
   const m = title.match(VERSION) ?? title.match(BARE_VERSION)
   const version = m?.[1]
   // "Update 1.1", "Patch 1.04", "Hotfix 1.1.2": keep the studio's word for it when it gave one.
