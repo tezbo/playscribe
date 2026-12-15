@@ -970,7 +970,7 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
       echo "likely152 $1 tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
     done
     sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' || echo "likely152 $1: Status row NOT shown"
-    scroll_end 233,560 233,300; }
+    scroll_end 233,560 233,300 likely152; }
   for st in assumed pending; do
     launch -qaRoute ps5-state/dawnwalker/live-$st; sleep 6; snap likely152 $st-1-top-std
     details152 "$st std"; snap likely152 $st-2-details-std
