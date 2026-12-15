@@ -352,6 +352,8 @@ final class AppModel {
     var deckSelection: String?
     /// Tabletop's Links sheet (J-11).
     var linksSheetOpen = false
+    /// s-09-play-status: the game whose "Still playing?" card is on its reason step (the break is already set, so the card is no longer due).
+    var stillPlayingAsking: String?
     /// More > Share (0.5.6 hotfix): the update whose card the share sheet is showing.
     var shareReleaseID: String?
     /// More > Swap sides (D-10, 0.5.6 hotfix): each bump flips Contents and Page.
@@ -2156,6 +2158,7 @@ final class AppModel {
     func markStillPlayingAsked(_ gameID: String) {
         guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }) else { return }
         data.collection[i].stillPlayingAsked = true
+        if stillPlayingAsking == gameID { stillPlayingAsking = nil }
     }
 
     func setStatus(_ gameID: String, _ status: OwnershipStatus) {

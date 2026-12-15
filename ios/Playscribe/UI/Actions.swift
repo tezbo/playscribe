@@ -243,12 +243,43 @@ extension AppModel {
     func statusMenu(_ gameID: String) -> [ScreenAction.MenuSection] {
         let current = entry(gameID)?.status
         let name = game(gameID)?.name ?? "game"
-        return [
+        var out: [ScreenAction.MenuSection] = [
             .init(title: "Status", items: OwnershipStatus.allCases.map { s in
                 .init(id: s.rawValue, title: s.label, checked: s == current) { [weak self] in self?.setStatus(gameID, s) }
             }),
-            .init(items: [.init(id: "remove", title: "Remove from library", destructive: true, spoken: "Remove \(name) from library") { [weak self] in self?.removeGame(gameID) }]),
         ]
+        out += playStatusMenu(gameID)
+        out.append(
+            .init(items: [.init(id: "remove", title: "Remove from library", destructive: true, spoken: "Remove \(name) from library") { [weak self] in self?.removeGame(gameID) }]))
+        return out
+    }
+
+    /// s-09-play-status: "Play status" for an Owned game (Playing now, Taking a break, Finished, Not set); while on a break, its optional
+    /// reason is a second section. No toast: the status line on the page changes right away.
+    func playStatusMenu(_ gameID: String) -> [ScreenAction.MenuSection] {
+        guard entry(gameID)?.status == .owned else { return [] }
+        let now = playStatus(gameID)
+        var out: [ScreenAction.MenuSection] = [
+            .init(title: "Play status", items: PlayStatus.Choice.allCases.map { c in
+                .init(id: "play-\(c.rawValue)", title: c.label, checked: now.choice == c) { [weak self] in
+                    guard let self else { return }
+                    self.setPlayStatus(gameID, now.choice == c ? now : now.toggling(c))
+                }
+            } + [.init(id: "play-unset", title: "Not set", checked: now == .unset) { [weak self] in self?.setPlayStatus(gameID, .unset) }]),
+        ]
+        if now.choice == .onBreak {
+            out.append(.init(title: "What stopped you?", items: BreakReason.allCases.map { r in
+                .init(id: "reason-\(r.rawValue)", title: r.label, checked: now.reason == r) { [weak self] in self?.setPlayStatus(gameID, now.choosing(r)) }
+            }))
+        }
+        return out
+    }
+
+    /// "Still playing <Game>?" (s-09-play-status): the first unopened update's date when the card is due, else nil. Opened here = read.
+    func stillPlayingDue(_ gameID: String, now: Date = .now) -> Date? {
+        guard let e = entry(gameID) else { return nil }
+        let ups = ps5Releases(gameID).filter { $0.ps5State == .onPS5 && $0.launch != true }.map { (at: $0.ps5Date, opened: data.read[$0.id] != nil) }
+        return PlayStatus.stillPlayingDue(status: e.playStatus, asked: e.stillPlayingAsked ?? false, updates: ups, now: now)
     }
 
     /// Quick actions on a game anywhere it appears (Terry, 0.5.1; Iris's call): in the library it is the status menu

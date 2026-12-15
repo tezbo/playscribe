@@ -13,6 +13,7 @@ struct AddDraft {
     var customName: String
     var customPlatform: Platform
     var letter: String?
+    var play: PlayStatus = .unset
 }
 
 /// Add a game (A-1 to A-9). Manual add only: PlayStation account import is a later milestone and
@@ -25,6 +26,8 @@ struct AddGameSheet: View {
     private func dismiss() { if let panelClose { panelClose() } else { systemDismiss() } }
     @Environment(\.duo) private var duo
     @State private var status: OwnershipStatus = .owned
+    /// s-09-play-status: asked on add for Owned games only; unset unless the player chose (we ask, never guess).
+    @State private var play: PlayStatus = .unset
     @State private var query = ""
     @State private var debounced = ""
     /// Tabletop: first-letter filter instead of typing (the keyboard never opens there).
@@ -62,7 +65,7 @@ struct AddGameSheet: View {
     private var headerStepsAside: Bool { typingCompact || (twoPage && keyboardHeight > 0) }
     @FocusState private var searchFocused: Bool
     private var draftKey: String {
-        "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")"
+        "\(status)|\(query)|\(pickOrder)|\(String(describing: method))|\(matches?.count ?? -1)|\(custom)|\(customName)|\(customPlatform)|\(letter ?? "")|\(play)"
     }
     /// Tabletop Type it (gate #597, Mac 3030955b: two rows under the 56 pt header): the header row goes, as in the 0.2.0 design,
     /// and Back and Close sit in the search row, so the lower half shows three results.
@@ -101,13 +104,13 @@ struct AddGameSheet: View {
             .onChange(of: draftKey) { _, _ in
                 guard model.addSheetOpen else { return }
                 model.addDraft = AddDraft(status: status, query: query, picked: picked, pickOrder: pickOrder, method: method,
-                                          matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter)
+                                          matches: matches, custom: custom, customName: customName, customPlatform: customPlatform, letter: letter, play: play)
             }
             .onAppear {
                 if let d = model.addDraft {
                     status = d.status; query = d.query; debounced = d.query; picked = d.picked; pickOrder = d.pickOrder
                     method = d.method; matches = d.matches; custom = d.custom; customName = d.customName
-                    customPlatform = d.customPlatform; letter = d.letter
+                    customPlatform = d.customPlatform; letter = d.letter; play = d.play
                     // Not consumed: a fold can build two or three sheets in a row (Mac log, 2be7e23: onAppear at 12.88 s and again at
                     // 14.02 s), and the one that stays must still find the draft. It is dropped when Add opens or closes.
                 }
@@ -282,6 +285,11 @@ struct AddGameSheet: View {
         }
     }
 
+    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingCompact).
+    @ViewBuilder private var playRow: some View {
+        if status == .owned && !typingCompact { PlayStatusRows(play: $play) }
+    }
+
     private var statusPicker: some View {
         // The segmented control's labels stay caption size at AX sizes (Iris, #959): there it is a menu button that reads the choice
         // in the sheet's own type, as Tabletop's is.
@@ -419,8 +427,10 @@ struct AddGameSheet: View {
                             TabletopLetterStrip(letter: $letter).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         }
                         .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                        playRow
                     } else if !twoPage {
                         if !typingCompact { statusPicker }
+                        playRow
                         searchField
                     }
                     // Offline state 7: rows keep their placeholder covers; say why.
@@ -501,6 +511,7 @@ struct AddGameSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(sheetTitle).font(PlayscribeFont.title3).accessibilityAddTraits(.isHeader)
                     statusPicker
+                    playRow
                     searchField
                     if debounced.count < 2 && keyboardHeight == 0 {
                         ForEach(AddMethod.available.filter { $0 != .typeIt }) { m in
@@ -561,6 +572,7 @@ struct AddGameSheet: View {
         Form {
             CardSections {
                 Section { statusPicker }
+                if status == .owned { Section { PlayStatusRows(play: $play) } }
                 Section {
                     TextField("Game name", text: $customName).frame(minHeight: 44)
                         // Inside a Form row: the border sits 8 pt outside the text on each side, so the text does not move.
@@ -596,7 +608,7 @@ struct AddGameSheet: View {
     }
 
     private func add(_ g: CatalogGame) {
-        model.addGame(g, status: status)
+        model.addGames([g], status: status, play: play)
         dismiss()
     }
 
@@ -619,7 +631,7 @@ struct AddGameSheet: View {
     }
 
     private func addPicked() {
-        model.addGames(pickOrder.compactMap { picked[$0] }, status: status)
+        model.addGames(pickOrder.compactMap { picked[$0] }, status: status, play: play)
         dismiss()
     }
 }
