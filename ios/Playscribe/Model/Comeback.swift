@@ -1,0 +1,139 @@
+import Foundation
+
+// s-09-comeback-page (Sprint 5, Iris's spec part 2): what changed in a game since the player's break, for the comeback page.
+// The same rules as the feed's roll-up (backend/src/rollup.ts, GET /v1/games/:id/since), computed here from the releases the app
+// already holds, so the page works from the static feed and offline:
+//   - only updates with a LIVE PS5 row count; a PS4 update, an announced row, a launch marker and a PC-only line never do;
+//   - official or reported rows are `confirmed`, assumed ones `likely` (bug-141), and the words never say "Out on PS5" for those;
+//   - a spoiler line, a creator group, a heading or lead-in and a line quoted twice (same first 40 letters) are never shown.
+// Nothing is written by Playscribe: each line is the studio's own, captioned with the update it came from.
+
+/// Which group leads the page: fixes when the player said a bug stopped them, else what's new (spec part 2, "What changed").
+nonisolated enum ComebackLead: Hashable { case fixes, new }
+
+nonisolated struct ComebackLine: Hashable {
+    var text: String
+    var releaseID: String
+    /// The update it came from, as a small caption ("Patch 2").
+    var caption: String
+}
+
+nonisolated struct ComebackGroup: Hashable {
+    /// "Fixes since your break", "New since your break".
+    var heading: String
+    /// "Lists 38 fixes", "Lists 6 new things". A fix is only ever "lists N fixes" (spec copy rules).
+    var countLine: String
+    /// Up to `ComebackSummary.shown` lines.
+    var lines: [ComebackLine]
+}
+
+nonisolated struct ComebackSummary: Hashable {
+    static let shown = 5
+    /// The creator group the feed folds add-on and mod lines into (backend/src/sources/creator-groups.json `title`).
+    static let creatorGroup = "For creators and modders"
+
+    var since: Date
+    var finished: Bool
+    /// Counted updates, newest first.
+    var updates: [Release]
+    var confirmed = 0
+    var likely = 0
+    var newCount = 0
+    var fixedCount = 0
+    var newLines: [ComebackLine] = []
+    var fixLines: [ComebackLine] = []
+    var withoutNotes = 0
+
+    /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
+    var addsSomething: Bool { newCount > 0 }
+    var isEmpty: Bool { updates.isEmpty }
+
+    init(releases: [Release], since: Date, finished: Bool = false) {
+        self.since = since
+        self.finished = finished
+        let sinceDay = Self.day(since)
+        updates = releases
+            .filter { r in
+                r.ps4 != true && r.launch != true && Self.day(r.announcedAt) >= sinceDay
+                    && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
+            }
+            .sorted { $0.announcedAt > $1.announcedAt }
+        var seen = Set<String>()
+        for r in updates {
+            let ps5 = r.platforms.first { $0.platform == .ps5 }
+            if ps5?.verification == .assumed { likely += 1 } else { confirmed += 1 }
+            var lines = 0
+            for s in r.notes {
+                for i in s.items where !i.isPCOnly {
+                    lines += 1
+                    let c = i.category ?? "other"
+                    if c == "new" { newCount += 1 } else if c == "fixed" { fixedCount += 1 }
+                    guard c == "new" || c == "fixed", i.spoiler != true, s.title != Self.creatorGroup else { continue }
+                    let text = LinkedText.clean(i.text).trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard text.count >= 12, text.count <= 220, !FeedLine.isNotAChange(text), !NoteItem.isGreeting(text),
+                          !NoteItem.isSpoilerWarning(text) else { continue }
+                    let k = String(FeedLine.key(text).prefix(40))
+                    guard seen.insert(k).inserted else { continue }
+                    let line = ComebackLine(text: text, releaseID: r.id, caption: r.displayName)
+                    if c == "new" { newLines.append(line) } else { fixLines.append(line) }
+                }
+            }
+            if lines == 0 { withoutNotes += 1 }
+        }
+    }
+
+    // MARK: Words (spec part 2, "Words": never "since you last played", never claims what's on the player's PS5)
+
+    var eyebrow: String { finished ? "Since you finished" : "Since your break" }
+
+    /// "3 PS5 updates since 14 Aug 2026"; one update: "Patch 2 is out on PS5", or "Patch 2 is likely on PS5" when only assumed.
+    var stageLine: String {
+        if updates.count == 1, let r = updates.first {
+            return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
+        }
+        return "\(updates.count) PS5 updates since \(Self.dayMonthYear(since))"
+    }
+
+    /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
+    func groups(lead: ComebackLead) -> [ComebackGroup] {
+        let tail = finished ? "since you finished" : "since your break"
+        let fixes = ComebackGroup(heading: "Fixes \(tail)", countLine: Self.lists(fixedCount, "fix", "fixes"),
+                                  lines: Array((lead == .fixes ? Self.urgentFirst(fixLines) : fixLines).prefix(Self.shown)))
+        let new = ComebackGroup(heading: "New \(tail)", countLine: Self.lists(newCount, "new change", "new changes"),
+                                lines: Array(newLines.prefix(Self.shown)))
+        switch lead {
+        case .fixes:
+            // Fixes lead with their lines, then New with its own.
+            return (fixedCount > 0 ? [fixes] : []) + (newCount > 0 ? [new] : [])
+        case .new:
+            // New leads with its lines; Fixed follows as a count line only.
+            var out: [ComebackGroup] = []
+            if newCount > 0 { out.append(new) }
+            if fixedCount > 0 { out.append(ComebackGroup(heading: fixes.heading, countLine: fixes.countLine, lines: [])) }
+            return out
+        }
+    }
+
+    static func lists(_ n: Int, _ one: String, _ many: String) -> String {
+        n == 0 ? "" : "Lists \(n) \(n == 1 ? one : many)"
+    }
+
+    private static let urgent = try! NSRegularExpression(pattern: #"(?i)\b(crash\w*|freez\w*|hang\w*|save[sd]?|saving|corrupt\w*)\b"#)
+    /// Crash, freeze and save fixes first, the rest in feed order (stable).
+    static func urgentFirst(_ lines: [ComebackLine]) -> [ComebackLine] {
+        let isUrgent: (ComebackLine) -> Bool = { l in urgent.firstMatch(in: l.text, range: NSRange(l.text.startIndex..., in: l.text)) != nil }
+        return lines.filter(isUrgent) + lines.filter { !isUrgent($0) }
+    }
+
+    static func day(_ d: Date) -> String {
+        var c = Calendar(identifier: .gregorian); c.timeZone = .gmt
+        let p = c.dateComponents([.year, .month, .day], from: d)
+        return String(format: "%04d-%02d-%02d", p.year ?? 0, p.month ?? 0, p.day ?? 0)
+    }
+
+    static func dayMonthYear(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_GB"); f.timeZone = .gmt; f.dateFormat = "d MMM yyyy"
+        return f.string(from: d)
+    }
+}
