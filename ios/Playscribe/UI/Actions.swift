@@ -278,6 +278,7 @@ extension AppModel {
     /// "Still playing <Game>?" (s-09-play-status): the first unopened update's date when the card is due, else nil. Opened here = read.
     func stillPlayingDue(_ gameID: String, now: Date = .now) -> Date? {
         guard let e = entry(gameID) else { return nil }
+        if BuildChannel.showsInternalTools, qaForceStillPlaying, e.playStatus == .playing, e.stillPlayingAsked != true { return now }
         let ups = ps5Releases(gameID).filter { $0.ps5State == .onPS5 && $0.launch != true }.map { (at: $0.ps5Date, opened: data.read[$0.id] != nil) }
         return PlayStatus.stillPlayingDue(status: e.playStatus, asked: e.stillPlayingAsked ?? false, updates: ups, now: now)
     }

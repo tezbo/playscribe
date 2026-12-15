@@ -354,6 +354,8 @@ final class AppModel {
     var linksSheetOpen = false
     /// s-09-play-status: the game whose "Still playing?" card is on its reason step (the break is already set, so the card is no longer due).
     var stillPlayingAsking: String?
+    /// QA (INTERNAL, route playstatus/<game>/still): a game set to Playing now shows its "Still playing?" card without three real unopened updates.
+    var qaForceStillPlaying = false
     /// More > Share (0.5.6 hotfix): the update whose card the share sheet is showing.
     var shareReleaseID: String?
     /// More > Swap sides (D-10, 0.5.6 hotfix): each bump flips Contents and Page.
@@ -1401,6 +1403,13 @@ final class AppModel {
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
+            // add/break (s-09-play-status): Type it, no keyboard, with "Taking a break" chosen so the reason row shows.
+            if parts.first == "break" {
+                addSheetMethod = .typeIt
+                addDraft = AddDraft(status: .owned, query: "", picked: [:], pickOrder: [], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil,
+                                    play: .onBreak(reason: nil, since: Date(timeIntervalSince1970: 1_786_000_000)))
+            }
             if parts.first == "say" { addSheetMethod = .sayIt; simulatedSay = parts.count > 1 ? parts[1] : "idle" }
         case "cover":   // 0.7 front cover preview (duo-closed-cover): a full deck, or cover/one for a lone update
             // cover/<game> (Iris, focal-point check): that game's newest update leads the deck, unread.
@@ -1924,6 +1933,23 @@ final class AppModel {
         case "news-error" where parts.count == 1:
             NewsStore.shared.qaAlwaysFail = true
             openGame(parts[0], chapter: .news)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
+        // QA (INTERNAL): `playstatus/<game>/<playing|break|reason|finished|still>` (s-09-play-status): that game's page with the game Owned and its
+        // play status set (reason = a break for a bug or crash since Aug 2026; still = Playing now with the "Still playing?" card showing).
+        case "playstatus" where parts.count == 2:
+            if entry(parts[0]) == nil, let g = game(parts[0]) { addGames([g], status: .owned) }
+            setStatus(parts[0], .owned)
+            let aug = Date(timeIntervalSince1970: 1_786_000_000)
+            switch parts[1] {
+            case "playing": setPlayStatus(parts[0], .playing)
+            case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug))
+            case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug))
+            case "finished": setPlayStatus(parts[0], .finished(since: aug))
+            case "still": setPlayStatus(parts[0], .playing); qaForceStillPlaying = true
+            default: break
+            }
+            openGame(parts[0], chapter: .updates)
             nav.detailReleaseID = nil
             linksSheetOpen = false
         case "close": player = nil; addSheetOpen = false; simulatedScan = false; simulatedSay = nil; settingsOpen = false; linksSheetOpen = false; tagExplainer = nil; keepCurrentDetailsOpen = false; addSearchFocus = false

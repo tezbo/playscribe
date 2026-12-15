@@ -430,6 +430,19 @@ rails) # R-7: the four sideways rails, at rest (trailing fade only) and scrolled
   launch -qaRoute first-run; sim-use tap --label "Skip for now" --device "$UDID" >/dev/null 2>&1; sleep 3; rail 3-firstrun-popular '#popularAdd'   # the empty Library's Popular on PS5 row (sized to the tiles that fit, so it should fade nowhere)
   launch -qaRoute fill-library/12; fold 120 portrait; sleep 3; rail 4-tabletop-chips 'Button +"All '
   sim-use tap --label "Search" --device "$UDID" >/dev/null 2>&1; sleep 3; rail 5-tabletop-letters '#letter-A' ;;
+playstatus) # s-09-play-status: the Add sheet's "Playing it now?" row and reason row, and the game page's status line and "Still playing?" card, std and AX5
+  L=UICTContentSizeCategoryL
+  for ax in std:$L AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute add/type -UIPreferredContentSizeCategoryName $c; sleep 3; snap playstatus 1-add-closed-$n
+    launch -qaRoute add/break -UIPreferredContentSizeCategoryName $c; sleep 3; snap playstatus 2-add-break-closed-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "playing it now|what stopped|taking a break|a bug or crash" | head -8 | sed "s/^/playstatus add-break-$n words: /"
+    launch -qaRoute playstatus/dawnwalker/reason -UIPreferredContentSizeCategoryName $c; sleep 4; snap playstatus 3-page-break-closed-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "taking a break|playing now|owned" | head -4 | sed "s/^/playstatus page-$n words: /"
+    launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $c; sleep 4; snap playstatus 4-still-closed-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "still playing|unopened|taking a break" | head -4 | sed "s/^/playstatus still-$n words: /"
+  done
+  launch -qaRoute add/type -UIPreferredContentSizeCategoryName $L; fold 120 portrait; sleep 5; snap playstatus 5-add-tabletop-std
+  launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $L; fold 120 portrait; sleep 5; snap playstatus 6-still-tabletop-std ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'
