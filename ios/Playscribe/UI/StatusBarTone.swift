@@ -140,6 +140,12 @@ final class StatusBarTone {
     nonisolated static let clockZone: CGFloat = 110
     var clockMinX: CGFloat { width > 0 ? width - Self.clockZone : -.infinity }
 
+    /// The clock's band on the Closed cover display (a portrait window under 500 pt wide); nil everywhere else, where the status bar frame is the clock's.
+    var clockBand: ClosedRange<CGFloat>? {
+        guard let size = scene?.coordinateSpace.bounds.size, size.width < 500, size.height > size.width else { return nil }
+        return Self.closedClockBand
+    }
+
     /// The window's width, for telling wide art from a tile.
     var width: CGFloat { scene?.coordinateSpace.bounds.width ?? 0 }
 
@@ -150,10 +156,22 @@ final class StatusBarTone {
     /// hold the glyphs light over the cream page (Quinn and Iris, #703: near-white clock on cream at step 2). A real hero covers far more.
     nonisolated static let tourSliver: CGFloat = 24
 
+    /// bug-147 (Jun, beta 4, stills 31, 40, 41): on the Closed cover display the status bar frame is 2 pt tall but the clock and Wi-Fi
+    /// sit in a trailing pocket 90 to 140 pt down (CI cover: clock at 92, Wi-Fi arc to 139, game header art 24 to 154). Art that ends or starts above them is not under them, and art that starts below
+    /// the bar but covers them (a game page's header, 41 to 171 pt) is. The Library's cover leaving the screen turned the glyphs dark
+    /// only once it was gone (about a second late) because the test looked at the 2 pt bar.
+    nonisolated static let closedClockBand: ClosedRange<CGFloat> = 90...140
+
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
-                                    tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity) -> Bool {
+                                    tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity,
+                                    clockBand: ClosedRange<CGFloat>? = nil) -> Bool {
         if coverUp || !pageLight { return true }
         if sheetUp { return false }
+        if let band = clockBand {
+            let art = art.filter { $0.maxX > clockMinX }
+            let needed = (current ? band.upperBound : band.upperBound + hysteresis) + (tour ? tourSliver : 0)
+            return art.contains { $0.minY < band.lowerBound && $0.maxY > needed }
+        }
         guard bar > 0 else { return false }
         // bug-137 (still 21): the clock sits at the trailing edge, over the trailing page. Art on the leading page (Open, Book) is
         // not under it, so it cannot hold the glyphs light over the cream page beside it.
@@ -166,7 +184,7 @@ final class StatusBarTone {
     private static let logDecisions = ProcessInfo.processInfo.arguments.contains("-qaToneLog")
 
     private func recompute() {
-        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX)
+        let next = Self.isLight(current: light, barBottom: barBottom, art: Array(art.values), coverUp: coverUp, pageLight: pageLight, tour: tourUp, sheetUp: sheets > 0, clockMinX: clockMinX, clockBand: clockBand)
         // bug-137 diagnostic (Jun's white clock on pale pages): every decision with the art frames that drove it.
         if Self.logDecisions {
         let frames = art.map { "\(labels[$0.key] ?? "?"):x\(Int($0.value.minX))..\(Int($0.value.maxX)) y\(Int($0.value.minY))..\(Int($0.value.maxY))" }.sorted().joined(separator: ", ")
@@ -206,6 +224,8 @@ private struct StatusBarArt: ViewModifier {
     @Environment(\.colorScheme) private var scheme
     @State private var id = UUID()
     @State private var scrim: CGFloat = 0
+    /// The height of the Closed pocket's trailing scrim, from the art's top edge down past the clock and Wi-Fi.
+    @State private var pocketScrim: CGFloat = 0
     /// bug-137 (Jun, still 21): art whose page is covered (the Library under a pushed update page) still gets geometry updates when
     /// the window changes size, and re-reported itself after a fold, so a hidden cover held the clock white over the cream update
     /// page. Art counts only while its view is on screen.
@@ -222,6 +242,14 @@ private struct StatusBarArt: ViewModifier {
                                            .init(color: .black.opacity(0), location: 1)],
                                    startPoint: .top, endPoint: .bottom)
                         .frame(height: scrim)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if pocketScrim > 0 && scheme == .light {
+                    LinearGradient(colors: [.black.opacity(0.5), .black.opacity(0)], startPoint: .trailing, endPoint: .leading)
+                        .frame(width: StatusBarTone.clockZone + 40, height: pocketScrim)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                 }
@@ -244,6 +272,10 @@ private struct StatusBarArt: ViewModifier {
         let bar = tone.barBottom
         let next = wide && frame.minY < bar && frame.maxY > bar ? max(0, bar - frame.minY + 24) : 0
         if abs(next - scrim) > 0.5 { scrim = next }
+        // bug-147: art under the Closed pocket gets a soft trailing scrim so the light glyphs hold over bright art too.
+        let band = tone.clockBand
+        let pocket = wide && band != nil && frame.minY < band!.lowerBound && frame.maxY > band!.upperBound ? band!.upperBound + 24 - frame.minY : 0
+        if abs(pocket - pocketScrim) > 0.5 { pocketScrim = pocket }
     }
 }
 
