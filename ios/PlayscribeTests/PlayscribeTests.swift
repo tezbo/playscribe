@@ -1460,7 +1460,7 @@ struct SpoilerCountLineTests {
 
 @Suite("One release rule (bug-149)")
 struct ReleaseStateTests {
-    private let now = Date(timeIntervalSince1970: 1_797_300_000)   // 2026-12-15 01:20 UTC
+    private let now = Date(timeIntervalSince1970: 1_797_300_000)   // 2026-12-15 02:00 UTC
     private func game(_ isoDay: String?, _ precision: DatePrecision? = .day) -> CatalogGame {
         CatalogGame(id: "rs", name: "Release State", platforms: [.ps5], releaseDate: isoDay, releasePrecision: precision, coverage: .none)
     }
@@ -1480,7 +1480,7 @@ struct ReleaseStateTests {
         let today = game("2026-12-15"), later = game("2027-02-05"), past = game("2026-11-01")
         #expect(today.upcomingStage(now: now) == ("Out today", "Out today"))
         #expect(today.upcomingTileLine(now: now) == "Out today")
-        #expect(today.isOnUpcomingList && !today.isUpcoming)
+        #expect(today.releaseState(now: now) == .outToday && later.releaseState(now: now) == .upcoming)
         #expect(later.upcomingStage(now: now).eyebrow == "Not out yet")
         #expect(later.upcomingTileLine(now: now).hasPrefix("Out"))
         #expect(later.upcomingTileLine(now: now) != "Out today")

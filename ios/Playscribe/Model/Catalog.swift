@@ -174,9 +174,11 @@ struct CatalogGame: Codable, Hashable, Identifiable {
 
     /// The rule itself, for a caller that already holds the day (the Library's sort key).
     nonisolated static func releaseState(day d: Date, precision: DatePrecision?, now: Date) -> ReleaseState {
-        if d > now { return .upcoming }
-        // The same UTC day (86 400 s from the epoch, no calendar: this runs in the sort, off the main actor).
-        if (precision ?? .day) == .day, (d.timeIntervalSince1970 / 86_400).rounded(.down) == (now.timeIntervalSince1970 / 86_400).rounded(.down) { return .outToday }
+        // A date is held at 12:00 UTC (isoDay), so compare UTC days, not instants: the whole release day is out from its UTC midnight.
+        // 86 400 s from the epoch, no calendar: this runs in the sort, off the main actor.
+        let day = (d.timeIntervalSince1970 / 86_400).rounded(.down), today = (now.timeIntervalSince1970 / 86_400).rounded(.down)
+        if day > today { return .upcoming }
+        if day == today, (precision ?? .day) == .day { return .outToday }
         return .out
     }
 
