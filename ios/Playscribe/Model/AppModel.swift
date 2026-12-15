@@ -698,6 +698,23 @@ final class AppModel {
         return ComebackContent(summary: summary, lead: lead, reasonLine: reason)
     }
 
+    /// s-09 comeback alert: the words for a release's alert when its game is on a break or finished, or nil for the standard words.
+    /// The release may not be due yet when the alert is scheduled, so it is counted with the game's updates either way. A finished
+    /// game keeps the standard words unless something new arrived, as its page does.
+    func comebackAlertBody(for release: Release, gameID: String, name: String) -> String? {
+        let since: Date, finished: Bool, reason: BreakReason?
+        switch playStatus(gameID) {
+        case let .onBreak(r, s): since = s; finished = false; reason = r
+        case let .finished(s): since = s; finished = true; reason = nil
+        default: return nil
+        }
+        var all = releases(gameID)
+        if !all.contains(where: { $0.id == release.id }) { all.append(release) }
+        let summary = ComebackSummary(releases: all, since: since, finished: finished)
+        guard summary.updates.contains(where: { $0.id == release.id }), !finished || summary.addsSomething else { return nil }
+        return NotificationService.comebackBody(game: name, update: release, summary: summary, reason: reason)
+    }
+
     /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
     /// break"), only the game page's "Since your break" row reopens it until the next update.
     func comebackDue(_ gameID: String) -> Bool {
