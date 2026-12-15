@@ -39,23 +39,26 @@ jobs:
       - name: Open the Duo and shoot both displays per mode
         run: |
           set +e; mkdir -p out; B=co.codeconnectors.playscribe
-          xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "Playscribe" OR eventMessage CONTAINS[c] "accessory"' > out/log-stream.txt 2>&1 &
+          xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'process == "Playscribe" OR eventMessage CONTAINS[c] "accessory"' > out/log-stream.txt 2>&1 &
           LP=$!
-          for mode in animated still off; do
+          # Passes 1 and 4 are both Animated: pass 1 is the first launch after install (black at 130 degrees on 15 Dec), pass 4 repeats it.
+          for pass in 1-animated 2-still 3-off 4-animated; do mode=${pass#*-}
             xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
             sim-use ios fold closed --device "$UDID" >/dev/null 2>&1; sleep 3
             xcrun simctl launch "$UDID" $B -qaRoute library/playing -outerCoverMode $mode >/dev/null; sleep 8
-            xcrun simctl io "$UDID" screenshot --display=1 "out/$mode-0-closed-outer.png" 2>>out/errors.txt
+            xcrun simctl io "$UDID" screenshot --display=1 "out/$pass-0-closed-outer.png" 2>>out/errors.txt
             for ang in 130 90; do
               sim-use ios fold "$ang" --device "$UDID" >/dev/null 2>&1
               for t in 3 10; do
                 sleep $t
-                for d in 1 3; do xcrun simctl io "$UDID" screenshot --display=$d "out/$mode-a$ang-t$t-d$d.png" 2>>out/errors.txt; done
+                for d in 1 3; do xcrun simctl io "$UDID" screenshot --display=$d "out/$pass-a$ang-t$t-d$d.png" 2>>out/errors.txt; done
+                echo "$pass a$ang t$t outer: $(xcrun devicectl device info displays --device "$UDID" 2>/dev/null | sed -n '/^▿ 1:/,/^▿ 3:/p' | grep -o 'backlight is [a-z ]*' | head -1)" >> out/outer-backlight.txt
               done
-              xcrun devicectl device info displays --device "$UDID" > "out/$mode-a$ang-displays.txt" 2>&1
+              xcrun devicectl device info displays --device "$UDID" > "out/$pass-a$ang-displays.txt" 2>&1
             done
           done
           kill $LP 2>/dev/null
+          grep 'outer-cover' out/log-stream.txt > out/outer-cover-log.txt; cat out/outer-backlight.txt out/outer-cover-log.txt | tee -a "$GITHUB_STEP_SUMMARY"
           ls out | tee -a "$GITHUB_STEP_SUMMARY"; head -20 out/errors.txt || true; (md5 -r out/*.png | sort | tee out/md5.txt | tee -a "$GITHUB_STEP_SUMMARY") || true
           true
       - name: Scene 2 loop - official trailer on the outer display while open, frames over time

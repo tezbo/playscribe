@@ -1,4 +1,13 @@
+import OSLog
 import SwiftUI
+
+/// Diagnostics for the outer cover (bug: Animated black at 130 degrees on CI, 15 Dec): availability per accessory kind and when the
+/// cover view appears. Read with `log stream --predicate 'category == "outer-cover"'`.
+enum OuterCoverLog {
+    nonisolated static func note(_ text: String) {
+        Logger(subsystem: "co.codeconnectors.playscribe", category: "outer-cover").notice("\(text, privacy: .public)")
+    }
+}
 
 /// The outer display while the Duo is open (docs/cover-motion-open.md). Settings: Off, Still or Animated; on by default
 /// (Terry, 8 Dec). The cover is an enhancement the system can withdraw, never a control and never tappable.
@@ -105,6 +114,11 @@ struct OuterCoverView: View {
         .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
             lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
         }
+        .onAppear {
+            let kind = if case .loop = motion { "loop" } else { "still" }
+            OuterCoverLog.note("cover appear motion=\(kind) game=\(game?.id ?? "none")")
+        }
+        .onDisappear { OuterCoverLog.note("cover disappear") }
     }
 
     private var art: some View {
@@ -152,9 +166,15 @@ private struct OuterCoverModifier: ViewModifier {
         let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
         content.sceneAccessory {
             ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
-                .onAvailabilityChange { OuterCoverAvailability.shared.report($0) }
+                .onAvailabilityChange { v in
+                    OuterCoverLog.note("external available=\(v) mode=\(modeRaw)")
+                    OuterCoverAvailability.shared.report(v)
+                }
             CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
-                .onAvailabilityChange { OuterCoverAvailability.shared.report($0) }
+                .onAvailabilityChange { v in
+                    OuterCoverLog.note("camera available=\(v) mode=\(modeRaw)")
+                    OuterCoverAvailability.shared.report(v)
+                }
         }
     }
 }
