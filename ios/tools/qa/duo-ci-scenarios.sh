@@ -964,7 +964,7 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
 likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
   # Scroll to the end first so Details is on screen, open it, retry until the tree shows the Status row, then scroll to the end again.
   details152() { local i
-    scroll_end 233,560 233,300
+    scroll_end 233,560 233,300 likely152
     for i in 1 2 3; do
       sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' && { echo "likely152 $1: Status row shown"; break; }
       echo "likely152 $1 tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
