@@ -405,15 +405,18 @@ struct LibraryRoot: View {
         NavigationStack(path: Binding(
             // bug-070: the games opened from inside a game sit under the open one, so the edge swipe and Back both return to them.
             get: { (model.nav.gameID.map { (model.nav.gameTrail ?? []) + [$0] } ?? [])
-                + (model.nav.gameID != nil ? model.nav.detailReleaseID.map { ["release:" + $0] } ?? [] : []) },
+                + (model.nav.gameID != nil ? model.nav.detailReleaseID.map { ["release:" + $0] } ?? [] : [])
+                + (model.nav.gameID != nil && model.nav.comebackOpen == true && model.comebackPage != nil ? ["comeback"] : []) },
             set: { path in
-                let games = path.filter { !$0.hasPrefix("release:") }
+                let games = path.filter { !$0.hasPrefix("release:") && $0 != "comeback" }
+                model.nav.comebackOpen = path.last == "comeback" ? true : nil
+                if path.last != "comeback", model.comebackPage != nil { model.comebackPage = nil }
                 let current = (model.nav.gameTrail ?? []) + (model.nav.gameID.map { [$0] } ?? [])
                 // A swipe back from a game leaves it the way the Back button does (D-1: to where it was opened from; bug-070:
                 // the previous game first).
                 // Popped to the root (a Library tab re-tap): leave every game.
                 if games.isEmpty, model.nav.gameID != nil { model.nav.gameTrail = nil; model.closeGame(); return }
-                if games.count == current.count - 1, path.last?.hasPrefix("release:") != true, games == Array(current.prefix(games.count)) {
+                if games.count == current.count - 1, path.last?.hasPrefix("release:") != true, path.last != "comeback", games == Array(current.prefix(games.count)) {
                     model.closeGame(); return
                 }
                 model.nav.gameID = games.last
@@ -425,7 +428,13 @@ struct LibraryRoot: View {
                 .auditActive(model.nav.gameID == nil)
                 .tabletopChrome(duo)
                 .navigationDestination(for: String.self) { id in
-                    if id.hasPrefix("release:"), let gameID = model.nav.gameID {
+                    if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackPage {
+                        ComebackView(gameID: gameID, content: content,
+                                     onJumpBackIn: { model.comebackJumpBackIn(gameID) },
+                                     onStillOnBreak: { model.closeComeback() },
+                                     onAllNotes: { model.closeComeback() })
+                            .tabletopChrome(duo)
+                    } else if id.hasPrefix("release:"), let gameID = model.nav.gameID {
                         ReleaseDetailView(gameID: gameID, releaseID: String(id.dropFirst("release:".count))).tabletopChrome(duo)
                     } else {
                         // One view per game (Terry, beta 3): opening another game in place ("View game" at the end of a

@@ -1145,6 +1145,22 @@ selfadd) # bug-148: the "Add … yourself" form, its "Did you mean" alert (a rel
     sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Added by you"' || { tapline '#tile-custom-'; sleep 2; }
     snap selfadd "$n-5-page"
   done ;;
+comeback) # s-09-comeback-page: Dawnwalker's comeback page (bug break: fixes first, reason line) in Closed, Book and Tabletop, std and AX5,
+  # top and scrolled to the end (Jump back in, link row, Still on a break). Also the finished eyebrow in Closed std.
+  for size in large accessibility-extra-extra-extra-large; do
+    xcrun simctl ui "$UDID" content_size $size; [ $size = large ] && tag=std || tag=ax5
+    fold 0 landscape-left; sleep 2; fold 0 portrait; sleep 2
+    launch -qaRoute comeback/dawnwalker/bug; sleep 4; snap comeback 1-closed-$tag
+    scroll_end 233,560 233,160 comeback-$tag; snap comeback 2-closed-end-$tag
+    launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 4; snap comeback 3-book-$tag
+    scroll_end 700,560 700,160 comeback-book-$tag; snap comeback 4-book-end-$tag
+    launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 3; fold 90 portrait
+    for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done
+    sleep 2; snap comeback 5-tabletop-$tag
+    scroll_end 300,800 300,560 comeback-tt-$tag; snap comeback 6-tabletop-end-$tag  # starts above the pinned Jump back in bar (std), on the scroll
+  done
+  xcrun simctl ui "$UDID" content_size large; fold 0 portrait
+  launch -qaRoute comeback/dawnwalker/finished; sleep 4; snap comeback 7-closed-finished-std ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

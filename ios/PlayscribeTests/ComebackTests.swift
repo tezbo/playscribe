@@ -1,0 +1,113 @@
+import Testing
+import Foundation
+@testable import Playscribe
+
+/// s-09-comeback-page: what changed since a break, by the feed roll-up's rules (backend/test/rollup.test.ts mirrors these cases).
+struct ComebackTests {
+    private static func at(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T00:00:00Z")! }
+
+    private static func item(_ text: String, _ category: String, pcOnly: Bool = false, spoiler: Bool? = nil) -> NoteItem {
+        var i = NoteItem(text: text, spoiler: spoiler)
+        i.category = category
+        i.pcOnly = pcOnly
+        return i
+    }
+
+    private static func rel(_ id: String, _ day: String, _ notes: [NoteSection], ver: Verification = .official,
+                            status: PlatformStatus = .live, ps4: Bool = false) -> Release {
+        var r = Release(id: id, gameID: "g", displayName: id, kind: .patch, kindBasis: .studio, announcedAt: at(day), notes: notes,
+                        sourceIDs: [], platforms: [PlatformRelease(platform: .ps5, status: status, verification: ver)])
+        if ps4 { r.ps4 = true }
+        return r
+    }
+
+    private static let releases: [Release] = [
+        rel("Patch 3", "2026-12-10", [
+            NoteSection(title: "Fixes", items: [
+                item("Fixed the lighting in the harbour at night time", "fixed"),
+                item("Fixed a crash when opening the map on a new save file", "fixed"),
+                item("Fixed the shadows on the docks at sunset on PC", "fixed", pcOnly: true),
+            ]),
+            NoteSection(title: "New", items: [
+                item("Added a new boss fight in the sunken temple", "new"),
+                item("Added the secret ending cutscene to the finale", "new", spoiler: true),
+            ]),
+        ]),
+        rel("Patch 2", "2026-12-05", [NoteSection(title: "Content", items: [item("A whole new region to explore in the frozen north", "new")])], ver: .assumed),
+        rel("Patch 1", "2026-11-01", [NoteSection(title: "Fixes", items: [item("Fixed a crash when opening the map on a new save file", "fixed")])]),
+        rel("PS4 patch", "2026-12-06", [NoteSection(title: "Fixes", items: [item("Fixed an issue with saving on the older console", "fixed")])], ps4: true),
+        rel("Soon", "2026-12-07", [NoteSection(title: "Fixes", items: [item("Fixed an issue with the settings screen layout", "fixed")])], status: .announced),
+        rel("Silent", "2026-12-08", [], ver: .assumed),
+        rel("Mods", "2026-12-09", [NoteSection(title: ComebackSummary.creatorGroup, items: [item("Added a new scripting hook for map makers", "new")])]),
+    ]
+
+    @Test func countsOnlyLivePS5UpdatesSinceTheBreak() {
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        #expect(s.updates.map { $0.id } as [String] == ["Patch 3", "Mods", "Silent", "Patch 2"], "not the PS4 patch, the announced one or one before the day")
+        #expect(s.confirmed == 2 && s.likely == 2, "assumed rows are counted apart")
+        #expect(s.fixedCount == 2, "a PC-only line is not counted")
+        #expect(s.newCount == 4, "spoiler and creator lines are counted, never quoted (as the roll-up)")
+        #expect(s.withoutNotes == 1)
+        #expect(s.stageLine == "4 updates since 1 Dec 2026", "assumed updates in range: not called PS5 updates (Iris)")
+        #expect(ComebackSummary(releases: [Self.releases[0], Self.releases[6]], since: Self.at("2026-12-01")).stageLine == "2 PS5 updates since 1 Dec 2026")
+        #expect(s.eyebrow == "Since your break")
+    }
+
+    @Test func newLinesSkipSpoilersAndCreatorGroups() {
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        #expect(s.newLines.map { $0.text } as [String] == ["Added a new boss fight in the sunken temple", "A whole new region to explore in the frozen north"])
+        #expect(s.newLines.map { $0.caption } as [String] == ["Patch 3", "Patch 2, likely on PS5"], "each line is captioned with its update; an assumed one carries the hedge")
+    }
+
+    @Test func aBugBreakLeadsWithFixesCrashFirst() {
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        let g = s.groups(lead: .fixes)
+        #expect(g.map { $0.heading } as [String] == ["Fixes since your break", "New since your break"])
+        #expect(g[0].countLine == "Lists 2 fixes")
+        #expect(g[0].lines.first?.text == "Fixed a crash when opening the map on a new save file", "crash, freeze and save fixes come first")
+    }
+
+    @Test func otherwiseNewLeadsAndFixesAreACount() {
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), finished: true)
+        let g = s.groups(lead: .new)
+        #expect(g.map { $0.heading } as [String] == ["New since you finished", "Fixes since you finished"])
+        #expect(g[1].lines.isEmpty && g[1].countLine == "Lists 2 fixes")
+        #expect(s.eyebrow == "Since you finished")
+        #expect(s.addsSomething)
+    }
+
+    @Test func oneUpdateIsNamedAndAnAssumedOneIsOnlyLikely() {
+        let one = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-10"))
+        #expect(one.stageLine == "Patch 3 is out on PS5")
+        let assumed = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"))
+        #expect(assumed.stageLine == "Patch 2 is likely on PS5", "never Out on PS5 for an assumed row (bug-141)")
+    }
+
+    @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
+        let reason = "You took a break for a bug or crash."
+        let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"))
+        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists no fixes.")
+        let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"))
+        #expect(two.updates.count == 2 && two.fixedCount == 0)
+        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list no fixes.")
+        #expect(two.reasonLine(reason, lead: .new) == reason, "only a bug break adds the sentence")
+        let withFixes = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        #expect(withFixes.reasonLine(reason, lead: .fixes) == reason)
+        #expect(one.reasonLine(nil, lead: .fixes) == nil)
+    }
+
+    @Test func nothingSinceTheDayIsEmptyAndAFinishedGameWithNothingNewGetsNoPage() {
+        #expect(ComebackSummary(releases: Self.releases, since: Self.at("2027-01-01")).isEmpty)
+        let fixesOnly = ComebackSummary(releases: [Self.releases[2]], since: Self.at("2026-10-01"), finished: true)
+        #expect(!fixesOnly.addsSomething)
+    }
+
+    @Test func remindMeTonightIsSevenOrAnHourLater() {
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "Australia/Sydney")!
+        let noon = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 12))!
+        let seven = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 19))!
+        #expect(ComebackReminder.fireDate(now: noon, calendar: cal) == seven)
+        let late = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 18, minute: 30))!
+        #expect(ComebackReminder.fireDate(now: late, calendar: cal) == late.addingTimeInterval(3600), "after 6 pm: in 1 hour")
+    }
+}
