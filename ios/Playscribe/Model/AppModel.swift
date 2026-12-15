@@ -1404,6 +1404,8 @@ final class AppModel {
             // QA: `library/upcoming` and `library/playing` pick the Library's Playing / Upcoming switch;
             // `library/upcoming-seeded` also watches five upcoming games (3 out this week, 2 later) so the short sections pack.
             if parts.first == "upcoming-seeded" { resetDemo(); seedUpcomingWatchlist(); libraryTab = .upcoming }
+            // `library/upcoming-today` (bug-149): the same, with the soonest game out TODAY (UTC day), the rest 1, 4, 30 and 60 days out.
+            else if parts.first == "upcoming-today" { resetDemo(); seedUpcomingWatchlist(offsets: [0, 1, 4, 30, 60]); libraryTab = .upcoming }
             else if let t = parts.first.flatMap(LibraryTab.init(rawValue:)) { libraryTab = t }
         case "updates": nav.tab = .updates
         case "news": nav.tab = .news   // QA: the News tab
@@ -2109,8 +2111,7 @@ final class AppModel {
     }
 
     /// QA (INTERNAL, route `library/upcoming-seeded`): five watched games dated 1, 2 and 4 days out, then 30 and 60.
-    private func seedUpcomingWatchlist() {
-        let offsets = [1, 2, 4, 30, 60]
+    private func seedUpcomingWatchlist(offsets: [Int] = [1, 2, 4, 30, 60]) {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = .gmt
         for (source, days) in zip(upcomingMore.prefix(5), offsets) {
