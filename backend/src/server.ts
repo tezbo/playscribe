@@ -10,6 +10,7 @@ import { classify, nameRelease } from './ingest/classify.ts'
 import type { Apns } from './push/apns.ts'
 import { pushPs5Release } from './push/notify.ts'
 import * as store from './store.ts'
+import { rollupSince } from './rollup.ts'
 import { parseQuietHours } from './push/quiet.ts'
 import type { FetchFn } from './http.ts'
 import type { NotifyLevel, Platform } from './types.ts'
@@ -66,6 +67,15 @@ export const createApp = (deps: AppDeps) => {
     const id = c.req.param('id')
     if (!store.getGameRow(db, id)) return bad(c, 'unknown game', 404)
     return c.json({ releases: store.listReleases(db, [id], { limit: Number(c.req.query('limit') ?? 50) }) })
+  })
+
+  // s-09-since-rollup: counts and top lines across a game's live PS5 updates since a UTC day (YYYY-MM-DD).
+  app.get('/v1/games/:id/since', (c) => {
+    const id = c.req.param('id')
+    if (!store.getGameRow(db, id)) return bad(c, 'unknown game', 404)
+    const date = c.req.query('date') ?? ''
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return bad(c, 'date must be YYYY-MM-DD')
+    return c.json(rollupSince(id, store.listReleases(db, [id], { limit: 1000 }), date))
   })
 
   app.get('/v1/releases/:id', (c) => {

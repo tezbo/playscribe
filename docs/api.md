@@ -47,6 +47,7 @@ Games covered: the registry games (`backend/src/sources/registry.json`). Coverin
 | `GET /v1/feed?games=dawnwalker,kcd2&since=<cursor>` | `{ releases: Release[], cursor }`. Releases that changed after `since`, newest announcement first, at most 200. |
 | `GET /v1/games/:id` | `Game` |
 | `GET /v1/games/:id/releases?limit=50` | `{ releases: Release[] }` |
+| `GET /v1/games/:id/since?date=YYYY-MM-DD` | `Rollup` (`src/rollup.ts`, s-09): what changed since a UTC day, from the game's live PS5 updates only. `{ gameId, since, updates, confirmed, likely, counts: { new, fixed, balance, other }, newest?: { releaseId, name, at }, topNew, topFixes, dlc: [{ text, releaseId, at }] (up to 3 each, quoted, newest update first, never a spoiler, a PC-only line or a repeat), withoutNotes }`. `confirmed` counts updates official or reported on PS5, `likely` those only assumed from a PC post (bug-141): word the second as "Likely on PS5". A PS4 update, an announced row and a PC-only line never count. `dlc` holds new-content lines or update names that mention a DLC, expansion or season: a flag, never a promise. 400 for a bad date, 404 for an unknown game. The static feed has no such file: the app computes it from `games/<id>.json` with the same rules. |
 | `GET /v1/releases/:id` | `Release` (ids look like `dawnwalker@1.1`) |
 | `GET /v1/games/search?q=dawn` | `{ games: [{ igdbId, name, cover, ps5Release }] }`. Returns 503 without Twitch keys. The app searches its bundled PS5 index instead. |
 

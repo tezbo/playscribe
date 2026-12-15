@@ -64,7 +64,7 @@ const LABEL = /^[A-Z0-9][\w'’&/-]*(?:,?\s+(?:and|&|[A-Z0-9][\w'’&/-]*))*$/
 // A line of capitalised words and no sentence ("Multiplayer Balance – Nik Skandaro", "Parts and Abilities Fixes") is a sub-heading that slipped in as a line, never a change.
 const SMALL = /^(?:and|or|of|the|for|to|in|on|a|an|with|&|[–—-])$/i
 const headingLike = (t: string) => !/^(?:available|version)\b/i.test(t) && !/[.!?,;]$/.test(t) && !/^(?:fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)/i.test(t) && !/\b(?:is|are|was|were|has|have|can|will|now|no longer)\b/i.test(t) && t.split(/\s+/).every((w) => SMALL.test(w) || /^[A-Z0-9“"‘'(]/.test(w))
-const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
+export const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
 // bug-102: a line about menus, tabs, columns or other interface housekeeping is rarely what changed for a player ("Added the wage column
 // to the Contract Renewal tab" led FC 27's Update 1.3.0 over its dribbling and shooting changes), so it leads only when nothing else fits.
 // A code identifier (onNeighborChanged, minecraft:swing_sounds) marks a line for creators, not players (bug-102, Minecraft 26.60).
