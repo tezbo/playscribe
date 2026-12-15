@@ -578,7 +578,11 @@ struct AddGameSheet: View {
                     // bug-148 (Iris, pick B): a name the feed knows (Upcoming, release day) offers the real game first. In the form, not
                     // a system alert: the alert's glass fill left our label at 3.68:1 and at AX5 it ran off the left edge (01519b1 stills).
                     Section {
-                        Button("Add \(g.name)") { add(g) }
+                        // The one filled button (Iris): our own fill keeps the label at 4.5:1 in light and dark.
+                        Button { add(g) } label: { Text("Add \(g.name)").frame(maxWidth: .infinity, minHeight: 44) }
+                            .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
+                            .foregroundStyle(PlayscribeRole.onAction)
+                            .hitTarget()
                             .accessibilityIdentifier("addTypedMatch")
                         Button("Add as typed") { addAsTyped() }
                             .accessibilityIdentifier("addAsTyped")
