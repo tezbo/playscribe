@@ -34,10 +34,7 @@ struct PlayStatusRows: View {
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 8) { chips() }
             } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { chips() }
-                    VStack(alignment: .leading, spacing: 8) { chips() }
-                }
+                FlowLayout(spacing: 8) { chips() }
             }
         }
         .accessibilityElement(children: .contain)

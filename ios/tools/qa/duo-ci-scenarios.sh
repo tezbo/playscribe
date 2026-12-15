@@ -441,8 +441,14 @@ playstatus) # s-09-play-status: the Add sheet's "Playing it now?" row and reason
     launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $c; sleep 4; snap playstatus 4-still-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "still playing|unopened|taking a break" | head -4 | sed "s/^/playstatus still-$n words: /"
   done
-  launch -qaRoute add/type -UIPreferredContentSizeCategoryName $L; fold 120 portrait; sleep 5; snap playstatus 5-add-tabletop-std
-  launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $L; fold 120 portrait; sleep 5; snap playstatus 6-still-tabletop-std ;;
+;;
+playstatustt) # s-09-play-status in Tabletop (its own run: a fold can fail, and the Closed shoot should not wait on it): the Add panel and the Still playing card, std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute add/type -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; snap playstatustt 1-add-tabletop-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "playing it now|taking a break|pose:" | head -4 | sed "s/^/playstatustt add-$n words: /"
+    launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; snap playstatustt 2-still-tabletop-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "still playing|pose:" | head -4 | sed "s/^/playstatustt still-$n words: /"
+  done ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'
