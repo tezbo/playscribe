@@ -89,7 +89,7 @@ struct ComebackAlertTests {
         #expect(m.comebackAlertBody(for: newest, gameID: id, name: "Game") == nil, "an update from before the break is not a comeback")
     }
 
-    // MARK: Pushed alerts (s-09-comeback-push-reword): the extension's decision, from the App Group snapshot and the push's userInfo.
+    // MARK: Pushed alerts (s-09-comeback-push-reword): the extension's decision, from the shared snapshot and the push's userInfo.
 
     private static let snap = ComebackAlertSnapshot(games: [
         "hades2": .init(since: "2026-12-01", finished: false, reason: "bug", updates: ["hades2@p2"], addsSomething: true),

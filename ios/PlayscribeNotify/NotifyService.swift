@@ -2,7 +2,7 @@ import UserNotifications
 
 /// s-09-comeback-push-reword: rewrites a pushed "New PS5 update" alert for a game the player marked on a break or finished, on the
 /// device, with the comeback words (ComebackAlertWords, the same function as the app's local alerts). The push carries only public
-/// facts about the update; play status stays in the App Group snapshot the app writes. Anything missing, and the alert keeps the
+/// facts about the update; play status stays in the snapshot the app writes to a shared keychain item. Anything missing, and the alert keeps the
 /// words it was pushed with.
 final class NotifyService: UNNotificationServiceExtension {
     private var handler: ((UNNotificationContent) -> Void)?

@@ -6,6 +6,13 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array><string>applinks:playscribe.codeconnectors.co</string></array>
+	<!-- s-09-comeback-push-reword: the app's own group first, so its other keychain items keep their default group; the second is
+	     shared with the notification service extension (team profiles allow every group under the team prefix). -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(PLAYSCRIBE_BUNDLE_ID)</string>
+		<string>$(AppIdentifierPrefix)$(PLAYSCRIBE_BUNDLE_ID).shared</string>
+	</array>
 	<key>com.apple.security.application-groups</key>
 	<array><string>group.$(PLAYSCRIBE_BUNDLE_ID)</string></array>
 </dict>

@@ -1,4 +1,5 @@
 import Foundation
+import Security
 
 /// s-09 comeback alert words, in one place for both routes: the app's own local alerts (NotificationService) and pushed alerts, which
 /// the notification service extension (PlayscribeNotify) rewrites on the device. Spec part 3: option A, with C when the reason matches,
@@ -31,7 +32,7 @@ nonisolated enum ComebackAlertWords {
 }
 
 /// What the notification service extension needs to word a pushed alert for a game on a break or finished. The app writes it into
-/// the App Group whenever the feed or a play status changes; the extension only reads it. Play status never leaves the device: the
+/// a shared keychain item whenever the feed or a play status changes; the extension only reads it. Play status never leaves the device: the
 /// push carries only the update's public facts (its counts, its UTC day and its label).
 nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
     struct Game: Codable, Equatable, Sendable {
@@ -72,20 +73,31 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
         return body(gameID: gameID, releaseID: releaseID, day: day, label: label, fixed: fixed, new: new, hasNotes: !pending)
     }
 
-    /// The same App Group as the widget's (WidgetSnapshot.group), read here so this type stays nonisolated in the app target.
-    static var url: URL? {
-        let group = Bundle.main.object(forInfoDictionaryKey: "PlayscribeAppGroup") as? String ?? "group.co.codeconnectors.playscribe"
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appendingPathComponent(fileName)
+    // Shared through the keychain group in Info.plist `PlayscribeKeychainGroup` (both entitlements list it), readable after the first
+    // unlock so a push to a locked phone is worded too. One small item; nothing in it leaves the device.
+    private static let service = "comeback-alerts"
+    private static func query() -> [String: Any]? {
+        guard let group = Bundle.main.object(forInfoDictionaryKey: "PlayscribeKeychainGroup") as? String, !group.isEmpty else { return nil }
+        return [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+                kSecAttrAccount as String: "snapshot", kSecAttrAccessGroup as String: group]
     }
 
     static func load() -> ComebackAlertSnapshot {
-        guard let url, let data = try? Data(contentsOf: url),
+        guard var q = query() else { return .empty }
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var out: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data,
               let snap = try? JSONDecoder().decode(ComebackAlertSnapshot.self, from: data) else { return .empty }
         return snap
     }
 
     func save() {
-        guard let url = Self.url, let data = try? JSONEncoder().encode(self) else { return }
-        try? data.write(to: url, options: .atomic)
+        guard let q = Self.query(), let data = try? JSONEncoder().encode(self) else { return }
+        let attrs: [String: Any] = [kSecValueData as String: data,
+                                    kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
+        if SecItemUpdate(q as CFDictionary, attrs as CFDictionary) == errSecItemNotFound {
+            SecItemAdd(q.merging(attrs) { $1 } as CFDictionary, nil)
+        }
     }
 }

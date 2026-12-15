@@ -2485,6 +2485,8 @@ final class AppModel {
         toast = nil
         pill = nil
         NotificationService.shared.updateBadge(0)
+        // The shared keychain snapshot outlives the app's data: an old break list must never reword a new Library's alerts.
+        ComebackAlertSnapshot.empty.save()
     }
 
     func resetDemo() {
