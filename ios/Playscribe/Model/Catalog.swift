@@ -166,7 +166,7 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// the sorts, so no place says "Not out yet" while another says "Out today". A release date is a UTC calendar day (r060-utc-day-labels):
     /// the day is out from its UTC midnight, and `outToday` for the rest of that UTC day (day precision only; a month, quarter or year
     /// is never "today"). nil when the game has no date.
-    enum ReleaseState: Equatable { case upcoming, outToday, out }
+    nonisolated enum ReleaseState: Equatable { case upcoming, outToday, out }
 
     func releaseState(now: Date = .now) -> ReleaseState? {
         releaseDate?.isoDay.map { Self.releaseState(day: $0, precision: releasePrecision, now: now) }
@@ -175,7 +175,8 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// The rule itself, for a caller that already holds the day (the Library's sort key).
     nonisolated static func releaseState(day d: Date, precision: DatePrecision?, now: Date) -> ReleaseState {
         if d > now { return .upcoming }
-        if (precision ?? .day) == .day, Date.sameUTCDay(d, now) { return .outToday }
+        // The same UTC day (86 400 s from the epoch, no calendar: this runs in the sort, off the main actor).
+        if (precision ?? .day) == .day, (d.timeIntervalSince1970 / 86_400).rounded(.down) == (now.timeIntervalSince1970 / 86_400).rounded(.down) { return .outToday }
         return .out
     }
 
