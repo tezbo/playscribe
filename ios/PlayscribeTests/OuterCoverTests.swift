@@ -124,6 +124,141 @@ struct OuterCoverTests {
         #expect(await LoopRange.duration(of: missing) == nil)
     }
 
+    // MARK: LoopView on real AVFoundation playback (local movies, no network)
+
+    /// The Closed path is unchanged: an unbounded load starts its looper synchronously over the whole item.
+    @Test func unboundedLoadStartsAtOnce() async throws {
+        let url = try await Self.writeMovie(seconds: 3)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let view = TrailerLoopArt.LoopView(frame: CGRect(x: 0, y: 0, width: 64, height: 64))
+        let gate = DurationGate([url: 3])
+        view.durationReader = { await gate.read($0) }
+        view.load(url)
+        #expect(view.looperStarted && view.loopedRange == nil && view.looperInstalls == 1)
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(gate.started == 0)   // no duration read on the Closed path
+        view.stop()
+    }
+
+    /// A bounded load reads the duration first, then starts the looper and plays, although setPlaying(true) ran before the
+    /// looper existed; playback stays inside the range and wraps back to its start.
+    @Test func boundedLoadPlaysAfterTheDurationReadAndWraps() async throws {
+        let url = try await Self.writeMovie(seconds: 15)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let view = TrailerLoopArt.LoopView(frame: CGRect(x: 0, y: 0, width: 64, height: 64))
+        view.load(url, bounded: .some(2...5))
+        view.setPlaying(true)
+        #expect(!view.looperStarted)   // asynchronous: nothing is ranged before the duration is known
+        try await Self.waitUntil(seconds: 10) { view.looperStarted && view.isPlaying }
+        #expect(view.loopedRange == 2...5)
+        var samples: [Double] = []
+        for _ in 0..<40 {   // 8 s: more than two 3 s passes
+            try await Task.sleep(for: .milliseconds(200))
+            if let t = view.currentSeconds { samples.append(t) }
+        }
+        print("loopview samples", samples.map { String(format: "%.2f", $0) }.joined(separator: " "))
+        #expect(samples.allSatisfy { $0 >= 1.9 && $0 <= 5.1 })
+        let wraps = zip(samples, samples.dropFirst()).filter { $0.1 < $0.0 - 1 }.count
+        #expect(wraps >= 2)
+        view.stop()
+    }
+
+    /// Stale reads, with the duration read held open by a gate: each old read has begun and is suspended before the game
+    /// changes, then it is released and must neither install a looper nor start playback.
+    @Test func staleReadAfterGameChangeInstallsNothing() async throws {
+        let a = try await Self.writeMovie(seconds: 15), b = try await Self.writeMovie(seconds: 13)
+        defer { try? FileManager.default.removeItem(at: a); try? FileManager.default.removeItem(at: b) }
+        let gate = DurationGate([a: 15, b: 13])
+        let view = Self.gatedView(gate)
+        view.load(a, bounded: .some(2...5))
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 5) { gate.pending(a) == 1 }   // begun and suspended
+        view.load(b, bounded: .some(nil))                                // another game, spec default
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 5) { gate.pending(b) == 1 }
+        gate.releaseOldest(a)                                            // the old read completes late
+        try await Self.waitUntil(seconds: 5) { view.durationReadsFinished == 1 }
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(view.looperInstalls == 0 && !view.looperStarted && !view.isPlaying && view.url == b)
+        gate.releaseOldest(b)
+        try await Self.waitUntil(seconds: 10) { view.looperStarted && view.isPlaying }
+        #expect(view.looperInstalls == 1 && view.loopedRange == 10...13)
+        view.stop()
+    }
+
+    @Test func staleReadAfterRangeChangeInstallsNothing() async throws {
+        let a = try await Self.writeMovie(seconds: 15)
+        defer { try? FileManager.default.removeItem(at: a) }
+        let gate = DurationGate([a: 15])
+        let view = Self.gatedView(gate)
+        view.load(a, bounded: .some(2...5))
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 5) { gate.pending(a) == 1 }
+        view.load(a, bounded: .some(6...9))                              // same game and URL, new range
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 5) { gate.pending(a) == 2 }
+        gate.releaseOldest(a)
+        try await Self.waitUntil(seconds: 5) { view.durationReadsFinished == 1 }
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(view.looperInstalls == 0 && !view.looperStarted && !view.isPlaying)
+        gate.releaseOldest(a)
+        try await Self.waitUntil(seconds: 10) { view.looperStarted && view.isPlaying }
+        #expect(view.looperInstalls == 1 && view.loopedRange == 6...9)
+        view.stop()
+    }
+
+    /// Off, Still or Autoplay off dismantle the view (stop()) while a read is pending: releasing it later does nothing.
+    @Test func staleReadAfterStopInstallsNothing() async throws {
+        let a = try await Self.writeMovie(seconds: 15)
+        defer { try? FileManager.default.removeItem(at: a) }
+        let gate = DurationGate([a: 15])
+        let view = Self.gatedView(gate)
+        view.load(a, bounded: .some(2...5))
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 5) { gate.pending(a) == 1 }
+        view.stop()
+        gate.releaseOldest(a)
+        try await Self.waitUntil(seconds: 5) { view.durationReadsFinished == 1 }
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(view.looperInstalls == 0 && !view.looperStarted && !view.isPlaying && view.loopedRange == nil)
+    }
+
+    /// Paused while the read is pending (app inactive, cover off screen): the looper installs on release but stays paused,
+    /// and plays only when asked again.
+    @Test func pausedWhileReadPendingStaysPaused() async throws {
+        let a = try await Self.writeMovie(seconds: 15)
+        defer { try? FileManager.default.removeItem(at: a) }
+        let gate = DurationGate([a: 15])
+        let view = Self.gatedView(gate)
+        view.load(a, bounded: .some(2...5))
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 5) { gate.pending(a) == 1 }
+        view.setPlaying(false)
+        gate.releaseOldest(a)
+        try await Self.waitUntil(seconds: 5) { view.looperStarted }
+        #expect(view.looperInstalls == 1 && view.loopedRange == 2...5)
+        try await Task.sleep(for: .milliseconds(1500))
+        // Never advanced: still at (or seeking to) the range start, 2 s; playing would have passed 3 s by now.
+        #expect(!view.isPlaying && (view.currentSeconds ?? 0) < 2.3)
+        view.setPlaying(true)
+        try await Self.waitUntil(seconds: 10) { view.isPlaying }
+        view.stop()
+    }
+
+    private static func gatedView(_ gate: DurationGate) -> TrailerLoopArt.LoopView {
+        let view = TrailerLoopArt.LoopView(frame: CGRect(x: 0, y: 0, width: 64, height: 64))
+        view.durationReader = { await gate.read($0) }
+        return view
+    }
+
+    private static func waitUntil(seconds: Double, _ condition: () -> Bool) async throws {
+        let end = Date.now.addingTimeInterval(seconds)
+        while !condition() {
+            if Date.now > end { Issue.record("timed out after \(seconds) s"); return }
+            try await Task.sleep(for: .milliseconds(50))
+        }
+    }
+
     /// A short H.264 movie of blank 64 x 64 frames at 10 fps.
     nonisolated private static func writeMovie(seconds: Int) async throws -> URL {
         let url = URL.temporaryDirectory.appending(path: "loop-\(UUID().uuidString).mp4")
@@ -151,5 +286,29 @@ struct OuterCoverTests {
         await writer.finishWriting()
         guard writer.status == .completed else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
         return url
+    }
+}
+
+/// Holds each duration read open until the test releases it, oldest first.
+@MainActor
+final class DurationGate {
+    private let durations: [URL: Double]
+    private var waiting: [URL: [CheckedContinuation<Double?, Never>]] = [:]
+    private(set) var started = 0
+
+    init(_ durations: [URL: Double]) { self.durations = durations }
+
+    func read(_ url: URL) async -> Double? {
+        started += 1
+        return await withCheckedContinuation { waiting[url, default: []].append($0) }
+    }
+
+    func pending(_ url: URL) -> Int { waiting[url]?.count ?? 0 }
+
+    func releaseOldest(_ url: URL) {
+        guard var list = waiting[url], !list.isEmpty else { Issue.record("no pending read for \(url.lastPathComponent)"); return }
+        let first = list.removeFirst()
+        waiting[url] = list
+        first.resume(returning: durations[url])
     }
 }

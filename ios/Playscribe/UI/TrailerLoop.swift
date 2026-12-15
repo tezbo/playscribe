@@ -139,6 +139,19 @@ struct TrailerLoopArt: UIViewRepresentable {
         private var durationTask: Task<Void, Never>?
         /// The range the looper plays, for QA and tests (nil: the whole item).
         private(set) var loopedRange: ClosedRange<Double>?
+        /// True once the looper exists for the current load (a bounded load starts it after the duration read).
+        private(set) var looperStarted = false
+        /// Every looper this view has created, across loads (tests: a stale read must not add one).
+        private(set) var looperInstalls = 0
+        /// Duration reads that have returned, stale ones included (tests wait on this rather than on time).
+        private(set) var durationReadsFinished = 0
+        /// Reads an item's duration for a bounded load. Tests swap in a gated reader to hold a read open.
+        var durationReader: (URL) async -> Double? = { await LoopRange.duration(of: $0) }
+        /// What the view last asked for, so a looper that starts after an asynchronous duration read still plays.
+        private var wantsPlaying = false
+        /// For tests and QA: whether the player is actually advancing, and where it is.
+        var isPlaying: Bool { player?.timeControlStatus == .playing }
+        var currentSeconds: Double? { player.map { $0.currentTime().seconds } }
         var onReady: ((Bool) -> Void)?
 
         override init(frame: CGRect) {
@@ -179,8 +192,12 @@ struct TrailerLoopArt: UIViewRepresentable {
             if case .some(let requested) = bounded {
                 // Scene 2: read the duration first, so a range past the end is never handed to the looper (LoopRange.resolve).
                 durationTask = Task { [weak self] in
-                    let duration = await LoopRange.duration(of: url)
-                    guard let self, !Task.isCancelled, self.url == url, self.player === player else { return }
+                    guard let read = self?.durationReader else { return }
+                    let duration = await read(url)
+                    guard let self else { return }
+                    self.durationReadsFinished += 1
+                    // A read that finishes after a newer load, a range change or stop() must not install or play anything.
+                    guard !Task.isCancelled, self.url == url, self.player === player else { return }
                     let range = LoopRange.resolve(requested: requested, duration: duration)
                     OuterCoverLog.note("loop duration=\(duration.map { String($0) } ?? "unknown") range=\(range.map { "\($0.lowerBound)-\($0.upperBound)" } ?? "whole")")
                     self.startLooper(player: player, item: item, range: range)
@@ -194,6 +211,8 @@ struct TrailerLoopArt: UIViewRepresentable {
 
         private func startLooper(player: AVQueuePlayer, item: AVPlayerItem, range: ClosedRange<Double>?) {
             loopedRange = range
+            looperStarted = true
+            looperInstalls += 1
             if let range {
                 let timeRange = CMTimeRange(start: CMTime(seconds: range.lowerBound, preferredTimescale: 600),
                                             end: CMTime(seconds: range.upperBound, preferredTimescale: 600))
@@ -215,9 +234,12 @@ struct TrailerLoopArt: UIViewRepresentable {
             readyObservation = playerLayer.observe(\.isReadyForDisplay, options: [.new]) { [weak self] layer, _ in
                 self?.onReady?(layer.isReadyForDisplay)
             }
+            // A bounded load starts its looper after setPlaying(true) has already run on an empty queue: start it here.
+            if wantsPlaying { player.play() }
         }
 
         func setPlaying(_ on: Bool) {
+            wantsPlaying = on
             guard let player else { return }
             if on, player.timeControlStatus == .paused { player.play() }
             if !on, player.timeControlStatus != .paused { player.pause() }
@@ -227,6 +249,7 @@ struct TrailerLoopArt: UIViewRepresentable {
             durationTask?.cancel()
             durationTask = nil
             loopedRange = nil
+            looperStarted = false
             statusObservation = nil
             readyObservation = nil
             sizeObservation = nil
