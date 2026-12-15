@@ -79,6 +79,16 @@ jobs:
             done
             xcrun simctl io "$UDID" screenshot --display=3 "out/$run-a130-inner.png" 2>>out/errors.txt
           done
+          # Bounded loop (Scene 2) through the normal data path: no QA loop argument, so the bundled Dawnwalker outerLoop (46.3-55.3 s, cut to cut) is used. 16 shots (about 3.5 s apart on this runner) cross the 9 s wrap several times;
+          # each shot's wall time is logged so the analysis can find the period and the frames either side of each wrap.
+          xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
+          sim-use ios fold closed --device "$UDID" >/dev/null 2>&1; sleep 3
+          xcrun simctl launch "$UDID" $B -qaRoute gamepage/dawnwalker -outerCoverMode animated -autoplayVideos YES >/dev/null; sleep 8
+          sim-use ios fold 130 --device "$UDID" >/dev/null 2>&1; sleep 6
+          for i in $(seq -w 0 15); do
+            python3 -c 'import time; print(time.time())' >> out/range-times.txt
+            xcrun simctl io "$UDID" screenshot --display=1 "out/range-a130-f$i-d1.png" 2>>out/errors.txt
+          done
           # Pass bar: loop frames differ from each other (video plays); autoplay-off frames are byte-identical (still fallback).
           (cd out && md5 -r loop-a130-f*-d1.png autoplayoff-a130-f*-d1.png | tee -a "$GITHUB_STEP_SUMMARY")
           true

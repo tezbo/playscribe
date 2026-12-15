@@ -82,8 +82,11 @@ struct OuterCoverView: View {
         return model.featuredGame
     }
 
+    /// Scene 2's loop source and requested range (TrailerLoopRule.outerLoop): never the Closed cover's settings.
+    private var outerLoop: (url: URL, requested: ClosedRange<Double>?)? { game.flatMap { TrailerLoopRule.outerLoop(for: $0) } }
+
     private var motion: OuterCoverMotion {
-        let loop = game.flatMap { TrailerLoopRule.url(for: $0, lead: true) }
+        let loop = outerLoop?.url
         return OuterCoverMotion.resolve(mode: OuterCoverMode(rawValue: modeRaw) ?? .animated, reduceMotion: reduceMotion,
                                         lowPower: lowPower, autoplay: autoplay, loop: loop) ?? .still
     }
@@ -93,7 +96,7 @@ struct OuterCoverView: View {
             Group {
                 if case .loop(let url) = motion {
                     // CM-2: the still art is the first frame; the loop fades in over it once it plays, and the art stays if it fails.
-                    TrailerLoopCoverArt(url: url) { art }
+                    TrailerLoopCoverArt(url: url, bounded: .some(outerLoop?.requested)) { art }
                 } else {
                     art
                 }
