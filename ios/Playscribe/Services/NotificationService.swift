@@ -178,6 +178,19 @@ final class NotificationService: NSObject {
         Task { try? await center.setBadgeCount(count) }
     }
 
+    /// bug-146 (Aiko, defect 11): takes the alerts about these updates (out on PS5, notes added) out of Notification Centre once
+    /// they are read in the app, opened through the pill or not. Matched by the payload's `releaseId`, or a local alert's identifier.
+    func removeDelivered(releaseIDs: Set<String>) {
+        guard !releaseIDs.isEmpty else { return }
+        center.getDeliveredNotifications { [center] delivered in
+            let ids = delivered.filter { n in
+                let rid = n.request.content.userInfo["releaseId"] as? String
+                return rid.map(releaseIDs.contains) ?? releaseIDs.contains(n.request.identifier)
+            }.map(\.request.identifier)
+            if !ids.isEmpty { center.removeDeliveredNotifications(withIdentifiers: ids) }
+        }
+    }
+
     #if INTERNAL
     private var qaRequests: [String: UNNotificationRequest] = [:]
     /// Adds, logs, and retries a refused add (the request is kept here because it is not Sendable and cannot ride the completion).

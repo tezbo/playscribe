@@ -1418,6 +1418,18 @@ struct ReleaseDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 PageArtBand(gameID: gameID)
+                // bug-146 (Aiko, defect 10): an alert lands here, and nothing on the page said which game it was about. The game's
+                // name sits over the update's own heading, quiet, and VoiceOver reads it as a heading.
+                if let name = model.game(gameID)?.name {
+                    // One line, ending on a whole word (Iris, 15 Dec).
+                    WholeWordText(text: name, font: PlayscribeFont.subheadline.weight(.semibold), lines: 1, color: PlayscribeRole.textSecondary)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(name)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("releaseDetailGame")
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, -8)
+                }
                 if let r = model.release(gameID, releaseID) {
                     ReleasePage(release: r).padding(.horizontal, 20)
                 } else {
@@ -1463,6 +1475,30 @@ struct ReleaseDetailView: View {
         // mid-word ("The Grand Autumn Rebalancing, Qu…"). VoiceOver reads the heading; Back keeps the list's name.
         .navigationTitle("")
         .toolbarTitleDisplayMode(.inline)
+        // bug-146 (Aiko, defect 10): the system Back here was black with an empty label, as this bar has no title to borrow.
+        // Our own (Iris, 15 Dec): the chevron and the name of the screen it returns to, "‹ Blue Prince" (HIG, Going back), one line
+        // ending on a whole word; VoiceOver hears "Back to Blue Prince". The chevron alone keeps the 44 pt target.
+        .navigationBarBackButtonHidden(true)
+        .keepsSwipeBack()
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { model.closeReleaseDetail() } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "chevron.backward").font(PlayscribeFont.body.weight(.semibold))
+                            .frame(minWidth: 28, minHeight: 44)
+                        WholeWordText(text: model.releaseDetailBackName(gameID), font: PlayscribeFont.body, lines: 1, color: PlayscribeRole.textPrimary)
+                            .frame(maxWidth: max(80, duo.size.width * 0.45), alignment: .leading)
+                    }
+                    .foregroundStyle(PlayscribeRole.textPrimary)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Back to \(model.releaseDetailBackName(gameID))")
+                .accessibilityAddTraits(.isButton)
+                // The id the system's own Back had, so every pose's tests and tools still find it.
+                .accessibilityIdentifier("BackButton")
+            }
+        }
         .accessibilityIdentifier("releaseDetail")
         .foldAudited()
     }
