@@ -8,7 +8,7 @@ import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
 import { fetchPosts, looksLikePatch, type PageOpts } from './adapters.ts'
 import { isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from './claims.ts'
-import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5NamedAsCovered, ps5SizeOf, ps5StatusOf, sizeBytesOf, allSizesOf } from './classify.ts'
+import { classify, consoleVersionOf, pcBuildTitle, nameRelease, ps5LiveStated, ps5CoveredLine, ps5NamedAsCovered, ps5SizeOf, ps5StatusOf, sizeBytesOf, allSizesOf } from './classify.ts'
 import { IGDB_REV, type Igdb } from './igdb.ts'
 import { extractNotes, mentionsPs4, mentionsPs5, ps5PageOf, isPromoTitle } from './notes.ts'
 
@@ -622,6 +622,9 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
   const dropped = store.dropPreLaunchPs5(deps.db)
   lap('dropPreLaunch')
   if (dropped) deps.log?.(`ingest: dropped ${dropped} Steam-assumed PS5 rows dated before the game's PS5 launch`)
+  const named = store.promoteAssumedNamedOnPs5(deps.db, ps5CoveredLine)
+  lap('promoteNamed')
+  if (named) deps.log?.(`ingest: ${named} Steam-assumed PS5 rows now official, their notes name PS5 as covered (bug-141)`)
   const ps4Since = ps4SinceFromIndex()
   if (ps4Since) {
     const relabelled = store.labelPreLaunchPs4(deps.db, ps4Since)
