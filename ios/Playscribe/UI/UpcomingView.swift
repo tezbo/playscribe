@@ -26,7 +26,7 @@ extension AppModel {
     /// Watched games first (soonest first), then the catalogue's unreleased PS5 games.
     var upcomingWatched: [CatalogGame] {
         data.collection.compactMap { c -> CatalogGame? in
-            guard c.status == .wishlist || c.status == .watching, let g = game(c.gameID), g.isUpcoming || g.releasePrecision == .tbd else { return nil }
+            guard c.status == .wishlist || c.status == .watching, let g = game(c.gameID), g.isOnUpcomingList || g.releasePrecision == .tbd else { return nil }
             return g
         }.sorted { CatalogGame.upcomingOrder($0, $1) }
     }
@@ -34,12 +34,13 @@ extension AppModel {
     var upcomingMore: [CatalogGame] {
         let inLibrary = Set(data.collection.compactMap { game($0.gameID)?.igdbID })
         let source = UpcomingStore.shared.games.isEmpty ? Self.catalogueUpcoming : UpcomingStore.shared.games
-        return source.filter { g in g.igdbID.map { !inLibrary.contains($0) } ?? true }
+        // A stored game that has since come out (a list fetched yesterday) leaves the Upcoming tab; one out today still shows, as "Out today".
+        return source.filter { g in (g.igdbID.map { !inLibrary.contains($0) } ?? true) && g.releaseState() != .out }
     }
 
     @MainActor private static let catalogueUpcoming: [CatalogGame] = {
         let index = PS5Index.shared
-        return index.entries.map { index.game($0) }.filter(\.isUpcoming)
+        return index.entries.map { index.game($0) }.filter(\.isOnUpcomingList)
             .sorted { CatalogGame.upcomingOrder($0, $1) }
             .prefix(60).map { $0 }
     }()
@@ -268,15 +269,7 @@ struct UpcomingView: View {
         .gameQuickActions(g)
     }
 
-    private func dateLine(_ g: CatalogGame) -> String {
-        // Ezra's copy: "Out today" on release day, otherwise the date line ("Out" only for dated, near releases).
-        if (g.releasePrecision ?? .day) == .day, let d = g.releaseDate?.isoDay, Date.sameUTCDay(d, .now) { return "Out today" }
-        let line = g.ps5DateLine ?? "Date to be announced"
-        if line == "Release date TBA" { return "Date to be announced" }
-        // A date is one unit: "Out" may drop to its own line, but "5 Feb 2027" never splits (Quinn, #357).
-        if line.hasPrefix("Out ") { return "Out " + line.dropFirst(4).replacingOccurrences(of: " ", with: "\u{00A0}") }
-        return line
-    }
+    private func dateLine(_ g: CatalogGame) -> String { g.upcomingTileLine() }
 
     private func moveLine(_ g: CatalogGame) -> String? {
         g.igdbID.flatMap { UpcomingStore.shared.extras[$0]?.move?.line }

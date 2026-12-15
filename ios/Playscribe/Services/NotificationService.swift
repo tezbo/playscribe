@@ -90,7 +90,7 @@ final class NotificationService: NSObject {
         let due = model.data.collection.compactMap { c -> (CatalogGame, Date)? in
             guard c.status == .wishlist, !model.data.pauseAll, model.notifyLevel(c.gameID) != .off,
                   let g = model.game(c.gameID), (g.releasePrecision ?? .day) == .day,
-                  let day = g.releaseDate?.isoDay, day > .now else { return nil }
+                  let day = g.releaseDate?.isoDay, g.releaseState() == .upcoming else { return nil }
             return (g, day)
         }
         center.getPendingNotificationRequests { [center] pending in
