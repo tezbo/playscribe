@@ -32,6 +32,10 @@ jobs:
           xcodebuild build -project ios/Playscribe.xcodeproj -scheme Playscribe -destination "id=$UDID" \
             -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep error: build.log | head; exit 1; }
           xcrun simctl install "$UDID" "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app)"
+      - name: Zip the simulator app (to install on a running Limrun Duo for a visual check)
+        run: (cd build/dd/Build/Products/Debug-iphonesimulator && ditto -c -k --keepParent Playscribe.app "$GITHUB_WORKSPACE/Playscribe-sim.zip")
+      - uses: actions/upload-artifact@v4
+        with: { name: playscribe-sim-app, path: Playscribe-sim.zip, retention-days: 3 }
       - name: Open the Duo and shoot both displays per mode
         run: |
           set +e; mkdir -p out; B=co.codeconnectors.playscribe
