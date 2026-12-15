@@ -207,7 +207,10 @@ struct ComebackView: View {
         if let url = content.summary.updates.lazy.compactMap({ $0.links?.ps5Page }).first {
             return (LinkHost.label("PS5 update page", url), url)
         }
-        guard let name = model.game(gameID)?.name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
+        // The name up to a colon, without ™ or ®, so the search isn't empty (Iris).
+        let raw = (model.game(gameID)?.name ?? "").split(separator: ":").first.map(String.init) ?? ""
+        let plain = raw.replacingOccurrences(of: "™", with: "").replacingOccurrences(of: "®", with: "").trimmingCharacters(in: .whitespaces)
+        guard !plain.isEmpty, let name = plain.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
               let url = URL(string: "https://store.playstation.com/search/\(name)") else { return nil }
         return (LinkHost.label("Find this game", url), url)
     }
