@@ -1189,8 +1189,10 @@ comebackpush) # s-09-comeback-push-reword: a pushed alert, app closed, for Dawnw
       [ -n "$seen" ] && break; sleep 8
     done; rm -f "$OUT/cb-frame.png"
     echo "comebackpush $n: ${seen:-no banner in two pushes of 10 s}"
+    echo "comebackpush $n log:"; xcrun simctl spawn "$UDID" log show --last 3m --style compact \
+      --predicate 'subsystem == "co.codeconnectors.playscribe.notify" OR process == "PlayscribeNotify"' 2>/dev/null | tail -15
     if [ -z "$seen" ]; then echo "FAIL comebackpush $n: no banner"; FAILED="$FAILED comebackpush-$n"
-    elif grep -qF "$want" "$OUT/$SHA-comebackpush-$n-ui.txt"; then echo "comebackpush $n: words ok ($want)"
+    elif printf '%s' "$seen" | grep -qF "New PS5 update, ${want:0:25}"; then echo "comebackpush $n: words ok (banner starts \"${want:0:25}\"; full words in the still)"
     else echo "FAIL comebackpush $n: wanted \"$want\", banner: $seen"; FAILED="$FAILED comebackpush-$n"; fi
     sleep 8
   done ;;

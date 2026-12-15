@@ -736,8 +736,14 @@ final class AppModel {
     /// Writes the snapshot when it changed (after a feed refresh, on going to the background, and on a play status change).
     func publishComebackAlertSnapshot() {
         let snap = comebackAlertSnapshot
-        guard snap != ComebackAlertSnapshot.load() else { return }
+        let stored = ComebackAlertSnapshot.load()
+        guard snap != stored else { return }
         snap.save()
+        #if INTERNAL
+        // CI (comebackpush): did the write land where the extension reads it? Game ids are public feed ids.
+        Logger(subsystem: "co.codeconnectors.playscribe.notify", category: "comeback")
+            .notice("app wrote snapshot: \(snap.games.keys.sorted().joined(separator: ","), privacy: .public); reads back \(ComebackAlertSnapshot.load() == snap, privacy: .public)")
+        #endif
     }
 
     /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
