@@ -4,7 +4,7 @@ import Foundation
 // The same rules as the feed's roll-up (backend/src/rollup.ts, GET /v1/games/:id/since), computed here from the releases the app
 // already holds, so the page works from the static feed and offline:
 //   - only updates with a LIVE PS5 row count; a PS4 update, an announced row, a launch marker and a PC-only line never do;
-//   - official or reported rows are `confirmed`, assumed ones `likely` (bug-141), and the words never say "Out on PS5" for those;
+//   - official or reported rows are `confirmed`, assumed and pending ones `likely` (bug-141, bug-152), and the words never say "Out on PS5" for those;
 //   - a spoiler line, a creator group, a heading or lead-in and a line quoted twice (same first 40 letters) are never shown.
 // Nothing is written by Playscribe: each line is the studio's own, captioned with the update it came from.
 
@@ -67,8 +67,7 @@ nonisolated struct ComebackSummary: Hashable {
             .sorted { $0.announcedAt > $1.announcedAt }
         var seen = Set<String>()
         for r in updates {
-            let ps5 = r.platforms.first { $0.platform == .ps5 }
-            if ps5?.verification == .assumed { likely += 1 } else { confirmed += 1 }
+            if r.isLikelyOnPS5 { likely += 1 } else { confirmed += 1 }   // pending joins assumed (bug-152, Iris)
             var lines = 0
             for s in r.notes {
                 for i in s.items where !i.isPCOnly {
@@ -82,7 +81,7 @@ nonisolated struct ComebackSummary: Hashable {
                     let k = String(FeedLine.key(text).prefix(40))
                     guard seen.insert(k).inserted else { continue }
                     let line = ComebackLine(text: text, releaseID: r.id,
-                                            caption: ps5?.verification == .assumed ? "\(r.displayName), likely on PS5" : r.displayName)
+                                            caption: r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName)
                     if c == "new" { newLines.append(line) } else { fixLines.append(line) }
                 }
             }
