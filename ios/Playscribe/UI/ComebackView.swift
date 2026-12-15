@@ -35,13 +35,13 @@ struct ComebackView: View {
     var body: some View {
         Group {
             if duo.oneColumn {
-                scroll { stage; changed; gallery; world; if !pins { actions } }
+                scroll { stage; changed; gallery; world; if pins { secondaryActions } else { actions } }
                     .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
             } else if duo.pose == .book {
                 SplitArrangement {
                     scroll { stage; changed }
                 } secondary: {
-                    scroll { gallery; world; if !pins { actions } }
+                    scroll { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                 }
             } else {
@@ -52,7 +52,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { reasonOnly; changed; gallery; world; if !pins { actions } }
+                    scroll { reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -131,10 +131,7 @@ struct ComebackView: View {
     }
 
     /// A bug break whose updates list no fixes says so (Iris): New leads, and the reason line stays honest.
-    private var reasonText: String? {
-        guard let line = content.reasonLine else { return nil }
-        return content.lead == .fixes && content.summary.fixedCount == 0 ? line + " These updates list no fixes." : line
-    }
+    private var reasonText: String? { content.summary.reasonLine(content.reasonLine, lead: content.lead) }
 
     // MARK: 2. What changed
 
@@ -246,8 +243,9 @@ struct ComebackView: View {
 
     // MARK: 5. Actions
 
+    /// Only "Jump back in" pins at std (Iris, #993): the link and "Still on a break" end the scroll, as at AX sizes.
     private var pinnedActions: some View {
-        actions
+        primaryAction
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .frame(maxWidth: GamePageColumn.readingWidth + 40)
@@ -256,6 +254,13 @@ struct ComebackView: View {
     }
 
     private var actions: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            primaryAction
+            secondaryActions
+        }
+    }
+
+    private var primaryAction: some View {
         VStack(alignment: .leading, spacing: 8) {
             if backIn {
                 Text("Back in Playing now.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
@@ -287,6 +292,11 @@ struct ComebackView: View {
                 .tappableFrame()
                 .accessibilityIdentifier("comebackJumpBackIn")
             }
+        }
+    }
+
+    private var secondaryActions: some View {
+        VStack(alignment: .leading, spacing: 8) {
             if let (title, url) = playStationLink {
                 Link(destination: url) { Label(title, systemImage: "arrow.up.right.square").multilineTextAlignment(.leading) }
                     .font(PlayscribeFont.subheadline)

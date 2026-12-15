@@ -46,6 +46,13 @@ nonisolated struct ComebackSummary: Hashable {
 
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
     var addsSomething: Bool { newCount > 0 }
+
+    /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
+    func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
+        guard let base else { return nil }
+        guard lead == .fixes, fixedCount == 0 else { return base }
+        return base + (updates.count == 1 ? " This update lists no fixes." : " These updates list no fixes.")
+    }
     var isEmpty: Bool { updates.isEmpty }
 
     init(releases: [Release], since: Date, finished: Bool = false) {

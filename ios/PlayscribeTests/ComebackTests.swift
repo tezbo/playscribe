@@ -83,6 +83,19 @@ struct ComebackTests {
         #expect(assumed.stageLine == "Patch 2 is likely on PS5", "never Out on PS5 for an assumed row (bug-141)")
     }
 
+    @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
+        let reason = "You took a break for a bug or crash."
+        let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"))
+        #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists no fixes.")
+        let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"))
+        #expect(two.updates.count == 2 && two.fixedCount == 0)
+        #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list no fixes.")
+        #expect(two.reasonLine(reason, lead: .new) == reason, "only a bug break adds the sentence")
+        let withFixes = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        #expect(withFixes.reasonLine(reason, lead: .fixes) == reason)
+        #expect(one.reasonLine(nil, lead: .fixes) == nil)
+    }
+
     @Test func nothingSinceTheDayIsEmptyAndAFinishedGameWithNothingNewGetsNoPage() {
         #expect(ComebackSummary(releases: Self.releases, since: Self.at("2027-01-01")).isEmpty)
         let fixesOnly = ComebackSummary(releases: [Self.releases[2]], since: Self.at("2026-10-01"), finished: true)
