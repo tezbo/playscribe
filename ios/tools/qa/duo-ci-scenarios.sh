@@ -1109,12 +1109,18 @@ selfadd) # bug-148: the "Add … yourself" form, its "Did you mean" alert (a rel
     sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addCustomSave' || { sim-use swipe --from 200,520 --to 200,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; }
     tapline '#addCustomSave'; snap selfadd "$n-2-did-you-mean"
     # The match step is now a section of the form (not an alert): at AX5 its last button can sit below the first screen.
-    sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addAsTyped' || { sim-use swipe --from 200,520 --to 200,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap selfadd "$n-2b-did-you-mean-scrolled"; }
+    # Tabletop: the sheet is in the lower half, so the swipe starts low on the sheet (f9d0acd: a swipe from y 520 moved nothing).
+    if [ $pose = tabletop ]; then sw="300,900 300,620"; else sw="200,520 200,160"; fi
+    for k in 1 2 3; do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addAsTyped' && break
+      sim-use swipe --from ${sw% *} --to ${sw#* } --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap selfadd "$n-2b-did-you-mean-scrolled-$k"; done
     tapline '#addAsTyped'; sleep 2; snap selfadd "$n-3-library"
     # Closed: swipe on the cover, not the pinned alerts offer at the bottom, until the new tile is on screen.
     [ $pose = closed ] && { for k in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tile-custom-' && break
       sim-use swipe --from 200,300 --to 200,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap selfadd "$n-4-tile"; }
-    tapline '#tile-custom-'; sleep 2; snap selfadd "$n-5-page"
+    tapline '#tile-custom-'; sleep 2
+    # A tile tap can land while the Library is still settling (f9d0acd std): tap once more if the page is not up.
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Added by you"' || { tapline '#tile-custom-'; sleep 2; }
+    snap selfadd "$n-5-page"
   done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
