@@ -445,6 +445,42 @@ export const withoutSocialCalls = (text: string): string => {
 }
 export const isSocialLine = (text: string) => withoutSocialCalls(text) === ''
 
+/**
+ * bug-153 (EA Sports FC 27 1.3.1): the end of a post that is no change. A signature ("The EA SPORTS FC Team"), a thank-you with no change in
+ * it ("Thanks to those who've provided feedback…"), a survey invite ("Want to provide us direct feedback about EA SPORTS FC 27?") and the
+ * fragment a stripped survey link leaves ("and let us know what you think, it only takes a few minutes."). A line that names a change
+ * ("Thanks for your patience! We fixed the crash") stays.
+ */
+export const isSignOffLine = (text: string, atEnd = false): boolean => {
+  const t = text.trim()
+  if (OPENS_WITH_CHANGE.test(t) || CHANGE_VERB.test(t)) return false
+  const words = t.split(/\s+/).length
+  // A signature: names only (each word capitalised), so "Customize your Deviation team" is not one.
+  if (words <= 7 && /^[-–—\s]*(?:(?:[Tt]he|[Yy]our|[Oo]ur)\s+)?(?:[\p{Lu}\p{N}&][\p{L}\p{N}&.'’-]*\s+){0,4}(?:[Tt]eam|TEAM|[Ss]tudios?|STUDIOS?|[Cc]rew|[Dd]evs?|[Dd]evelopers)\.?$/u.test(t)) return true
+  if (/^(?:want|would you like|do you have|have you got|got|care)\b[^.!]*\b(?:feedback|survey)\b[^.!]*\?$/i.test(t)) return true
+  if (/^and let us know\b/i.test(t)) return true
+  // A thank-you is a sign-off only at the very end of the notes, beside the other sign-offs; mid-list it may carry news ("Thanks to these changes…").
+  return atEnd && /^(?:thanks|thank you)\b/i.test(t) && !/\b(?:hotfix|patch|version|here (?:is|are)|solv|fix|new|release|changes|effort)/i.test(t)
+}
+/** Items of a release's notes without its sign-off: the trailing run of sign-off lines (thank-yous included), and signatures or survey invites anywhere. */
+const withoutSignOff = <T extends { items: NoteItem[] }>(sections: T[]): T[] => {
+  let atEnd = true
+  const out = [...sections].reverse().map((sec) => {
+    const kept: NoteItem[] = []
+    for (const i of [...sec.items].reverse()) {
+      if (isSignOffLine(i.text, atEnd)) continue
+      atEnd = false
+      kept.unshift(i)
+    }
+    return { ...sec, items: kept }
+  })
+  return out.reverse()
+}
+
+/** bug-153: a group label that is the post's lead-in sentence ("Addressed the following issues", "Made the following changes"), not a name. */
+const LEAD_IN_TITLE = /(?:\bthe following(?: (?:changes|fixes|issues|updates|improvements|items|bugs))?|^the following [\p{L} ]{0,25} (?:have|has) been (?:made|fixed|addressed|implemented|applied|released))$/iu
+const leadInTitle = (title: string) => (LEAD_IN_TITLE.test(title.trim()) ? (/\b(?:issues?|fix(?:es|ed)?|bugs?|addressed|resolved)\b/i.test(title) ? 'Fixes' : 'Changes') : title)
+
 // Where an older parser deleted a studio's bracketed word, a backslash was left in its place (bug-092). Those the backfill
 // couldn't restore are tidied on read:
 // - a gap that isn't inside a sentence (one at the start, "\ FG42 bipod…", or one stuck to the end of a word, "…from the map\")
@@ -507,8 +543,8 @@ const demoteSentenceTitles = (sections: NoteSection[]): NoteSection[] =>
   })
 
 export const tagNotes = (sections: NoteSection[], steamOnly = false, keepGapLines = false): NoteSection[] =>
-  demoteSentenceTitles(sections).map((s0) => {
-    const s = { ...s0, title: cleanTitle(s0.title), items: stripStray(s0.items, keepGapLines) }
+  withoutSignOff(demoteSentenceTitles(sections)).map((s0) => {
+    const s = { ...s0, title: leadInTitle(cleanTitle(s0.title)), items: stripStray(s0.items, keepGapLines) }
     const section = sectionPlatforms(s.title)
     return {
       ...s,
