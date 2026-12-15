@@ -48,9 +48,28 @@ jobs:
         if: steps.ready.outputs.ok
         working-directory: ios
         run: bundle exec ruby fastlane/check_api.rb
+      - name: List the Development certificates before signing
+        if: steps.ready.outputs.ok
+        continue-on-error: true   # no list means the cleanup revokes nothing
+        # Automatic signing makes one new Development certificate below, as in testflight.yml. Without the cleanup every check left
+        # one behind, and four checks on 15 Dec filled the account ("maximum number of certificates", run 49661325588), which also
+        # blocks the release lane. Same snapshot and prune as testflight.yml: only the one new since this list is revoked.
+        run: |
+          python3 -m venv /tmp/certvenv
+          /tmp/certvenv/bin/pip install -q pyjwt cryptography requests
+          /tmp/certvenv/bin/python ios/tools/test_prune_certs.py
+          /tmp/certvenv/bin/python ios/tools/prune_certs.py snapshot /tmp/certs-before.txt
       - name: Archive, export and check the signing
         if: steps.ready.outputs.ok
         working-directory: ios
         env:
           VERSION: ${{ inputs.version }}
         run: bundle exec fastlane signing_check marketing_version:"$VERSION"
+      - name: Revoke the Development certificate this job created
+        # After the check, pass or fail. Only this runner's own certificate is revoked: never a Mac's, a person's or a Distribution
+        # one (prune_certs.py, bug-086).
+        if: always() && steps.ready.outputs.ok
+        continue-on-error: true
+        run: |
+          [ -x /tmp/certvenv/bin/python ] || { python3 -m venv /tmp/certvenv; /tmp/certvenv/bin/pip install -q pyjwt cryptography requests; }
+          /tmp/certvenv/bin/python ios/tools/prune_certs.py prune /tmp/certs-before.txt
