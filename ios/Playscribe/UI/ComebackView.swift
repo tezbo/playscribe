@@ -47,8 +47,7 @@ struct ComebackView: View {
             } else {
                 // Tabletop: the upper half is a view-only stage (G-4, TT-1); everything tappable is in the lower half.
                 SplitArrangement {
-                    // The same 20 pt leading inset as the game page's stage (Iris: the text sat at x 0).
-                    stage.padding(.horizontal, 20).frame(maxHeight: .infinity, alignment: .bottom)
+                    tabletopStage
                         .allowsHitTesting(false)
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
@@ -84,8 +83,16 @@ struct ComebackView: View {
             PageArtBand(gameID: gameID, extendsUnderRail: false)
                 .padding(.horizontal, -20)
                 .padding(.bottom, 10)
+            stageText
+            // Tabletop shows the reason under What changed instead: the stage is the art, name and count only.
+            if duo.pose != .tabletop { reasonOnly }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private var stageText: some View {
             // Capped at AX3 (Iris): at AX5 the eyebrow, name and count filled the whole first screen.
-            Group {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(content.summary.eyebrow)
                     .font(PlayscribeFont.subheadline.weight(.semibold))
                     .foregroundStyle(PlayscribeRole.textSecondary)
@@ -98,10 +105,22 @@ struct ComebackView: View {
                     .accessibilityIdentifier("comebackCount")
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-            // Tabletop shows the reason under What changed instead: the stage is the art, name and count only.
-            if duo.pose != .tabletop { reasonOnly }
+    }
+
+    /// Tabletop's upper half: the art runs full bleed to the top edge, behind the status bar (Iris, as the game page's Tabletop stage),
+    /// and ends above the eyebrow, name and count, which keep the game page's 20 pt inset.
+    private var tabletopStage: some View {
+        let game = model.game(gameID)
+        return VStack(alignment: .leading, spacing: 0) {
+            ArtView(asset: model.backdrop(gameID, chapter: model.section(gameID), tall: true), game: game)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // The game page's own fade: dark only; light keeps the art at full strength with a clean edge (Iris on #617).
+                .modifier(FadeMask())
+                .clipped()
+                .ignoresSafeArea(.container, edges: .top)
+                .accessibilityHidden(true)
+            stageText.padding(.horizontal, 20).padding(.vertical, 12)
         }
-        .accessibilityElement(children: .contain)
     }
 
     @ViewBuilder private var reasonOnly: some View {
@@ -136,6 +155,14 @@ struct ComebackView: View {
                         .accessibilityElement(children: .combine)
                     }
                 }
+            }
+            if let url = content.summary.updates.lazy.compactMap({ $0.links?.ps5Page }).first(where: { LinkHost.name($0) != "PlayStation" }) {
+                Link(destination: url) { Label(LinkHost.label("PS5 update page", url), systemImage: "arrow.up.right.square").multilineTextAlignment(.leading) }
+                    .font(PlayscribeFont.subheadline)
+                    .foregroundStyle(PlayscribeRole.action)
+                    .frame(minHeight: 44)
+                    .tappableFrame()
+                    .accessibilityHint("Opens in browser")
             }
             Button("All notes", action: onAllNotes)
                 .font(PlayscribeFont.headline)
@@ -204,7 +231,9 @@ struct ComebackView: View {
     /// The "… on PlayStation" row: the newest update's PS5 page in range when the feed has one, else a PlayStation Store search for
     /// the game (a plain public link; iOS decides where it opens, Nadia 15 Dec).
     private var playStationLink: (String, URL)? {
-        if let url = content.summary.updates.lazy.compactMap({ $0.links?.ps5Page }).first {
+        // Iris: the action row is about getting back to the game, so only a playstation.com page; a studio's PS5 page is about the
+        // notes and sits beside All notes instead.
+        if let url = content.summary.updates.lazy.compactMap({ $0.links?.ps5Page }).first(where: { LinkHost.name($0) == "PlayStation" }) {
             return (LinkHost.label("PS5 update page", url), url)
         }
         // The name up to a colon, without ™ or ®, so the search isn't empty (Iris).
