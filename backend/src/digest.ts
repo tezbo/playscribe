@@ -62,12 +62,17 @@ const NOT_A_CHANGE = /:\s*$|\b(?:this|the) (?:update|patch|hotfix) (?:also )?inc
 // bug-144 (Blue Prince led three updates with "Blue Prince is Out Now"): a store or launch banner is not a change. A short whole line that
 // only says something is out, live or here ("Our latest Hotfix 1.1.2 is now live!"), or that the game is available on a list of platforms.
 const LAUNCH_BANNER = /^(?:[^.!?:]|(?<=\d)\.(?=\d)){1,70}\b(?:is|are)\s+(?:now\s+)?(?:out(?:\s+now)?|live|here|available(?:\s+now)?)\s*[.!]*$|\b(?:is|are)\s+(?:now\s+)?(?:available|out)\s+on\b[^.]*\b(?:steam|ps4|ps5|xbox|pc|switch)\b/i
+// Only an uncategorised line (category other) that opens with no change verb and has no when/if clause is read as a banner: "Window mode is now
+// available" (a new feature) and "Fix crash on startup when no audio devices are available" are real lines (Quinn, #990).
+const CHANGE_START = /^(?:fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc|new\b|implement|restor|prevent|made|make|tweak|optimi[sz])/i
+const CONDITION = /\b(?:when|if|while|whenever|unless|after|before|where|once)\b/i
+export const isLaunchBanner = (t: string, c: NoteCategory) => c === 'other' && LAUNCH_BANNER.test(t) && !CHANGE_START.test(t) && !CONDITION.test(t)
 const LABEL = /^[A-Z0-9][\w'’&/-]*(?:,?\s+(?:and|&|[A-Z0-9][\w'’&/-]*))*$/
 /** A line fit to lead a page: a real sentence of a few words, not a greeting, a pointer to other text or a bare version. */
 // A line of capitalised words and no sentence ("Multiplayer Balance – Nik Skandaro", "Parts and Abilities Fixes") is a sub-heading that slipped in as a line, never a change.
 const SMALL = /^(?:and|or|of|the|for|to|in|on|a|an|with|&|[–—-])$/i
 const headingLike = (t: string) => !/^(?:available|version)\b/i.test(t) && !/[.!?,;]$/.test(t) && !/^(?:fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)/i.test(t) && !/\b(?:is|are|was|were|has|have|can|will|now|no longer)\b/i.test(t) && t.split(/\s+/).every((w) => SMALL.test(w) || /^[A-Z0-9“"‘'(]/.test(w))
-export const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LAUNCH_BANNER.test(t) && !LABEL.test(t)
+export const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
 // bug-102: a line about menus, tabs, columns or other interface housekeeping is rarely what changed for a player ("Added the wage column
 // to the Contract Renewal tab" led FC 27's Update 1.3.0 over its dribbling and shooting changes), so it leads only when nothing else fits.
 // A code identifier (onNeighborChanged, minecraft:swing_sounds) marks a line for creators, not players (bug-102, Minecraft 26.60).
@@ -110,7 +115,7 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
         t = first[1]!
         longLine = 10
       }
-      if (!usable(t)) continue
+      if (!usable(t) || isLaunchBanner(t, i.category ?? 'other')) continue
       const c: NoteCategory = i.category ?? 'other'
       // A "new" line under a heading that says new content is the strongest; fixes lead only when nothing else is usable.
       // A line that fits whole beats one that would be cut mid-sentence.
