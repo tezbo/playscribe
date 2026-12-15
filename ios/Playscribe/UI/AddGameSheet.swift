@@ -574,30 +574,41 @@ struct AddGameSheet: View {
                     // bug-148: "until coverage exists" promised a day that never comes for a game added by hand.
                     Text("\(Brand.name) won’t invent patch information for a game you add yourself.")
                 }
-                Section {
-                    Button("Add as \(status.label)") {
-                        // bug-148 (Iris, pick B): a name the feed knows (Upcoming, release day) offers the real game first.
-                        if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games + UpcomingStore.shared.releasedRecently), model.entry(g.id) == nil {
-                            typedMatch = g
-                        } else {
-                            addAsTyped()
-                        }
+                if let g = typedMatch {
+                    // bug-148 (Iris, pick B): a name the feed knows (Upcoming, release day) offers the real game first. In the form, not
+                    // a system alert: the alert's glass fill left our label at 3.68:1 and at AX5 it ran off the left edge (01519b1 stills).
+                    Section {
+                        Button("Add \(g.name)") { add(g) }
+                            .accessibilityIdentifier("addTypedMatch")
+                        Button("Add as typed") { addAsTyped() }
+                            .accessibilityIdentifier("addAsTyped")
+                        Button("Back to list") { custom = false }
+                    } header: {
+                        Text("Did you mean \(g.name)?").textCase(nil)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("didYouMean")
+                    } footer: {
+                        Text(g.ps5AvailabilityLine + ".")
                     }
-                    .disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
-                    .accessibilityIdentifier("addCustomSave")
-                    Button("Back to list") { custom = false }
+                } else {
+                    Section {
+                        Button("Add as \(status.label)") {
+                            if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games + UpcomingStore.shared.releasedRecently), model.entry(g.id) == nil {
+                                typedMatch = g
+                                AccessibilityNotification.Announcement("Did you mean \(g.name)?").post()
+                            } else {
+                                addAsTyped()
+                            }
+                        }
+                        .disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .accessibilityIdentifier("addCustomSave")
+                        Button("Back to list") { custom = false }
+                    }
                 }
             }
         }
-        // bug-148 (Iris, 15 Dec): short enough for AX5; no Cancel, as Back to list stays on the form.
-        .alert(typedMatch.map { "Did you mean \($0.name)?" } ?? "", isPresented: Binding(get: { typedMatch != nil }, set: { if !$0 { typedMatch = nil } }),
-               presenting: typedMatch) { g in
-            // First, not the system's default button: its blue fill under our orange label had no contrast (1a0f372 stills).
-            Button("Add \(g.name)") { typedMatch = nil; add(g) }
-            Button("Add as typed") { typedMatch = nil; addAsTyped() }
-        } message: { g in
-            Text(g.ps5AvailabilityLine + ".")
-        }
+        // A changed name asks again.
+        .onChange(of: customName) { typedMatch = nil }
         // The match step needs the Upcoming and release-day games, which only the Upcoming tab loads otherwise.
         .task { if UpcomingStore.shared.games.isEmpty { await UpcomingStore.shared.load() } }
     }

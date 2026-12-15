@@ -1101,12 +1101,16 @@ selfadd) # bug-148: the "Add … yourself" form, its "Did you mean" alert (a rel
     [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 3; }
   for v in std:UICTContentSizeCategoryL:closed AX5:$AX5:closed std:UICTContentSizeCategoryL:tabletop; do
     sz=${v%%:*}; rest=${v#*:}; c=${rest%:*}; pose=${rest##*:}; n="$sz-$pose"
-    launch -qaRoute "add/custom/$nm" -UIPreferredContentSizeCategoryName $c; [ $pose = tabletop ] && { fold 90 portrait; sleep 3; }
+    launch -qaRoute "add/custom/$nm" -UIPreferredContentSizeCategoryName $c
+    # Tabletop: after the fold sim-use can still see the old 466x678 scene, and every tap misses (01519b1); wait until it reads the new one.
+    [ $pose = tabletop ] && { fold 90 portrait; for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done; }
     sleep 4; snap selfadd "$n-1-form"
     # AX5 Closed: the Add button is below the first screen and not built until scrolled to.
     sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addCustomSave' || { sim-use swipe --from 200,520 --to 200,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; }
     tapline '#addCustomSave'; snap selfadd "$n-2-did-you-mean"
-    tapline 'Button +"Add as typed"'; sleep 2; snap selfadd "$n-3-library"
+    # The match step is now a section of the form (not an alert): at AX5 its last button can sit below the first screen.
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addAsTyped' || { sim-use swipe --from 200,520 --to 200,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap selfadd "$n-2b-did-you-mean-scrolled"; }
+    tapline '#addAsTyped'; sleep 2; snap selfadd "$n-3-library"
     # Closed: swipe on the cover, not the pinned alerts offer at the bottom, until the new tile is on screen.
     [ $pose = closed ] && { for k in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tile-custom-' && break
       sim-use swipe --from 200,300 --to 200,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap selfadd "$n-4-tile"; }
