@@ -1456,3 +1456,35 @@ struct SpoilerCountLineTests {
         #expect(NoteSectionView.countLine(total: 5, hidden: 0, spoilersShown: false, titleHidden: false) == "5")
     }
 }
+
+
+@Suite("One release rule (bug-149)")
+struct ReleaseStateTests {
+    private let now = Date(timeIntervalSince1970: 1_797_300_000)   // 2026-12-15 02:00 UTC
+    private func game(_ isoDay: String?, _ precision: DatePrecision? = .day) -> CatalogGame {
+        CatalogGame(id: "rs", name: "Release State", platforms: [.ps5], releaseDate: isoDay, releasePrecision: precision, coverage: .none)
+    }
+
+    @Test("a day-precision date is upcoming before its UTC midnight, out today all that UTC day, out after")
+    func threeStates() {
+        #expect(game("2026-12-16").releaseState(now: now) == .upcoming)
+        #expect(game("2026-12-15").releaseState(now: now) == .outToday)
+        #expect(game("2026-12-14").releaseState(now: now) == .out)
+        #expect(game(nil).releaseState(now: now) == nil)
+        // a month is never "today"
+        #expect(game("2026-12-01", .month).releaseState(now: now) == .out)
+    }
+
+    @Test("the stage eyebrow, stage line and tile line agree on every state")
+    func everyPlaceAgrees() {
+        let today = game("2026-12-15"), later = game("2027-02-05"), past = game("2026-11-01")
+        #expect(today.upcomingStage(now: now) == ("Out today", "Out today"))
+        #expect(today.upcomingTileLine(now: now) == "Out today")
+        #expect(today.releaseState(now: now) == .outToday && later.releaseState(now: now) == .upcoming)
+        #expect(later.upcomingStage(now: now).eyebrow == "Not out yet")
+        #expect(later.upcomingTileLine(now: now).hasPrefix("Out"))
+        #expect(later.upcomingTileLine(now: now) != "Out today")
+        #expect(past.upcomingStage(now: now).eyebrow == "Not out yet")   // never reached: the lists drop an out game
+        #expect(!past.isOnUpcomingList)
+    }
+}

@@ -98,7 +98,7 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         if let line = notOnPS5Line { return line }
         if releasePrecision == .tbd || releaseDate == nil && playableSince == nil { return "Release date TBA" }
         // GR-5: a future date never says "Released", and says only as much as is known.
-        if let d = releaseDate?.isoDay, d > .now { return Self.outLine(d, precision: releasePrecision ?? .day) }
+        if releaseState() == .upcoming, let d = releaseDate?.isoDay { return Self.outLine(d, precision: releasePrecision ?? .day) }
         if let d = releaseDate?.isoDay, let p = releasePrecision, p != .day, d >= Self.ps5Launch {
             return "Released " + Self.period(d, p)
         }
@@ -162,7 +162,45 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         }
     }
 
-    var isUpcoming: Bool { releaseDate?.isoDay.map { $0 > .now } ?? false }
+    /// bug-149: the one rule for "is the game out", read by the stage eyebrow, the tile line, the date line, the Upcoming lists and
+    /// the sorts, so no place says "Not out yet" while another says "Out today". A release date is a UTC calendar day (r060-utc-day-labels):
+    /// the day is out from its UTC midnight, and `outToday` for the rest of that UTC day (day precision only; a month, quarter or year
+    /// is never "today"). nil when the game has no date.
+    nonisolated enum ReleaseState: Equatable { case upcoming, outToday, out }
+
+    func releaseState(now: Date = .now) -> ReleaseState? {
+        releaseDate?.isoDay.map { Self.releaseState(day: $0, precision: releasePrecision, now: now) }
+    }
+
+    /// The rule itself, for a caller that already holds the day (the Library's sort key).
+    nonisolated static func releaseState(day d: Date, precision: DatePrecision?, now: Date) -> ReleaseState {
+        // A date is held at 12:00 UTC (isoDay), so compare UTC days, not instants: the whole release day is out from its UTC midnight.
+        // 86 400 s from the epoch, no calendar: this runs in the sort, off the main actor.
+        let day = (d.timeIntervalSince1970 / 86_400).rounded(.down), today = (now.timeIntervalSince1970 / 86_400).rounded(.down)
+        if day > today { return .upcoming }
+        if day == today, (precision ?? .day) == .day { return .outToday }
+        return .out
+    }
+
+    var isUpcoming: Bool { releaseState() == .upcoming }
+
+    /// The Upcoming tile's date line (Ezra's copy): "Out today" on the release day, otherwise the date line ("Out" only for dated, near
+    /// releases). A date is one unit: "Out" may drop to its own line, but "5 Feb 2027" never splits (Quinn, #357).
+    func upcomingTileLine(now: Date = .now) -> String {
+        if releaseState(now: now) == .outToday { return "Out today" }
+        let line = ps5DateLine ?? "Date to be announced"
+        if line == "Release date TBA" { return "Date to be announced" }
+        if line.hasPrefix("Out ") { return "Out " + line.dropFirst(4).replacingOccurrences(of: " ", with: "\u{00A0}") }
+        return line
+    }
+
+    /// The Upcoming stage's eyebrow and date line: "Not out yet" with the date, or "Out today" twice on the release day (bug-149).
+    func upcomingStage(now: Date = .now) -> (eyebrow: String, line: String) {
+        releaseState(now: now) == .outToday ? ("Out today", "Out today") : ("Not out yet", ps5DateLine ?? "Date to be announced")
+    }
+
+    /// The Upcoming tab's stage and lists: not out yet, or out today (the day it arrives it says so and leaves the list tomorrow).
+    var isOnUpcomingList: Bool { releaseState() == .upcoming || releaseState() == .outToday }
 
     /// GR-1: when the game is (or will be) out on PS5, for games with no notes yet.
     var ps5AvailabilityLine: String {

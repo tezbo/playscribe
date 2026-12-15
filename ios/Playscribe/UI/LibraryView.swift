@@ -102,8 +102,9 @@ struct LibraryStage: View {
         let deck = model.latestDeck
         // Upcoming tab: the stage fronts the soonest unreleased game, never an update of a game you already play.
         if model.libraryTab == .upcoming, let g = model.upcomingWatched.first ?? model.upcomingMore.first {
+            let stage = g.upcomingStage()
             DeckStage(card: DeckCard(game: g, release: nil, unread: false, date: g.releaseDate?.isoDay),
-                      upcomingLine: g.ps5DateLine ?? "Date to be announced")
+                      upcomingLine: stage.line, upcomingEyebrow: stage.eyebrow)
         } else if let card = deck.first(where: { $0.id == model.deckSelection }) ?? deck.first {
             DeckStage(card: card)
         } else {
@@ -1716,7 +1717,7 @@ extension AppModel {
         case .recent, .older: p.lead = "Updated"
         case .none:
             if state.text == "TBA" { p.date = "Release date TBA" }
-            else if let d = row.game.releaseDate?.isoDay, d <= .now { p.lead = "Released" }
+            else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
         case .playsOnPS5, .notOnPS5: break
         }
@@ -1779,7 +1780,7 @@ extension AppModel {
         case .none:
             // The pill is the short form; VoiceOver gets the full words (Iris, 6589abf).
             if state.text == "TBA" { when = "release date to be announced" }
-            else if let d = row.game.releaseDate?.isoDay, d <= .now { when = "released \(state.text)" }
+            else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { when = "released \(state.text)" }
             else { when = "expected \(state.text)" }
         }
         return "\(row.game.name), \(when), \(row.status.label.lowercased())"

@@ -47,7 +47,7 @@ extension AppModel {
         }
         if cards.isEmpty {
             let info = data.collection.compactMap { c -> DeckCard? in
-                guard let g = game(c.gameID), let d = g.releaseDate?.isoDay, d <= .now else { return nil }
+                guard let g = game(c.gameID), let d = g.releaseDate?.isoDay, g.releaseState() != .upcoming else { return nil }
                 return DeckCard(game: g, release: nil, unread: false, date: d)
             }
             return info.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
@@ -1041,6 +1041,8 @@ struct DeckStage: View {
     var card: DeckCard
     /// Upcoming tab: the stage fronts the soonest unreleased game, so it carries an eyebrow and the date line, not an update.
     var upcomingLine: String? = nil
+    /// The eyebrow over the Upcoming stage: "Not out yet", or "Out today" on the release day (bug-149).
+    var upcomingEyebrow: String = "Not out yet"
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -1073,7 +1075,7 @@ struct DeckStage: View {
             VStack(alignment: .leading, spacing: 6) {
                 // Wraps instead of squeezing "New update" away at accessibility sizes (28c6063 Tabletop AX3).
                 FlowLayout(spacing: 8) {
-                    if upcomingLine != nil { Text("Not out yet").foregroundStyle(PlayscribeColor.accent) }
+                    if upcomingLine != nil { Text(upcomingEyebrow).foregroundStyle(PlayscribeColor.accent) }
                     if card.unread { Text(card.chipText).foregroundStyle(PlayscribeColor.accent) }
                     if let v = card.release?.deckVersionChip { Text(v.keepingVersionsTogether).monospacedDigit().accessibilityLabel(v.spokenVersion).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.9)) }
                 }
