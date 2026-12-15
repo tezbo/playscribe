@@ -48,14 +48,15 @@ struct ComebackTests {
         #expect(s.fixedCount == 2, "a PC-only line is not counted")
         #expect(s.newCount == 4, "spoiler and creator lines are counted, never quoted (as the roll-up)")
         #expect(s.withoutNotes == 1)
-        #expect(s.stageLine == "4 PS5 updates since 1 Dec 2026")
+        #expect(s.stageLine == "4 updates since 1 Dec 2026", "assumed updates in range: not called PS5 updates (Iris)")
+        #expect(ComebackSummary(releases: [Self.releases[0], Self.releases[6]], since: Self.at("2026-12-01")).stageLine == "2 PS5 updates since 1 Dec 2026")
         #expect(s.eyebrow == "Since your break")
     }
 
     @Test func newLinesSkipSpoilersAndCreatorGroups() {
         let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
         #expect(s.newLines.map(\.text) == ["Added a new boss fight in the sunken temple", "A whole new region to explore in the frozen north"])
-        #expect(s.newLines.map(\.caption) == ["Patch 3", "Patch 2"], "each line is captioned with its update")
+        #expect(s.newLines.map(\.caption) == ["Patch 3", "Patch 2, likely on PS5"], "each line is captioned with its update; an assumed one carries the hedge")
     }
 
     @Test func aBugBreakLeadsWithFixesCrashFirst() {

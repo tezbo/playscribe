@@ -74,7 +74,8 @@ nonisolated struct ComebackSummary: Hashable {
                           !NoteItem.isSpoilerWarning(text) else { continue }
                     let k = String(FeedLine.key(text).prefix(40))
                     guard seen.insert(k).inserted else { continue }
-                    let line = ComebackLine(text: text, releaseID: r.id, caption: r.displayName)
+                    let line = ComebackLine(text: text, releaseID: r.id,
+                                            caption: ps5?.verification == .assumed ? "\(r.displayName), likely on PS5" : r.displayName)
                     if c == "new" { newLines.append(line) } else { fixLines.append(line) }
                 }
             }
@@ -91,7 +92,8 @@ nonisolated struct ComebackSummary: Hashable {
         if updates.count == 1, let r = updates.first {
             return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
         }
-        return "\(updates.count) PS5 updates since \(Self.dayMonthYear(since))"
+        // Iris (15 Dec): an assumed update is not called a PS5 update; its caption carries the hedge instead.
+        return "\(updates.count) \(likely == 0 ? "PS5 updates" : "updates") since \(Self.dayMonthYear(since))"
     }
 
     /// The groups in page order. Fixes lead only for a bug break; crash, freeze and save fixes come first in that case.
