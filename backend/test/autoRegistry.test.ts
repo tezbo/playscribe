@@ -163,3 +163,21 @@ test('an index game with no PS5 date is derived like a released one; only a date
   assert.deepEqual(r.games.map((g) => g.igdbId), [1, 2])
   assert.equal(r.skipped.notReleased, 1)
 })
+
+test('a game IGDB renames keeps its id and takes the new name; the unique IGDB id is never hit (15 Dec index rebuild)', () => {
+  const db = openDb(':memory:')
+  seedAutoGames(db, [auto('old-name-400', 400)])
+  // The slug carries the name, so the rebuilt index derives a new id for the same IGDB id.
+  const renamed = auto('new-name-400', 401, { igdbId: 400, name: 'New name' })
+  assert.deepEqual(seedAutoGames(db, [renamed]), { written: 1, retired: 0 })
+  assert.equal(store.getGameRow(db, 'old-name-400')!.name, 'New name')
+  assert.equal(store.getGameRow(db, 'new-name-400'), undefined)
+})
+
+test('an auto entry whose IGDB id a hand game holds under another id is skipped, not written', () => {
+  const db = openDb(':memory:')
+  store.upsertGame(db, { id: 'hand-game', name: 'Hand game', igdbId: 500 })
+  const dup = auto('hand-game-copy-500', 501, { igdbId: 500 })
+  assert.deepEqual(seedAutoGames(db, [dup]), { written: 0, retired: 0 })
+  assert.equal(store.getGameRow(db, 'hand-game-copy-500'), undefined)
+})

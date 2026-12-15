@@ -67,9 +67,16 @@ export const deriveAutoRegistry = (infoDir: string, indexUrl: URL = INDEX_URL, t
 /** Writes the auto entries as game rows (auto = 1), from the index's own cover, key art and PS5 date: no IGDB call. */
 export const seedAutoGames = (db: DB, games: AutoGame[]) => {
   let written = 0
+  const keep = new Set<string>()
   for (const g of games) {
-    if (store.upsertAutoGame(db, { id: g.id, name: g.name, igdbId: g.igdbId, steamAppId: g.steamAppId, coverImageId: g.coverImageId, artworkImageId: g.artworkImageId, ps5Release: g.ps5Release, ps5ReleasePrecision: g.ps5Release ? 'day' : null, steamIsPcPort: g.steamIsPcPort })) written++
+    // IGDB renames a game (Hyperdimension Neptunia Unlimited is now Hyperspace Neptunia: Unlimited) and the slug carries the name, so the new id
+    // would hit games.igdb_id, which is unique. A game already stored under that IGDB id keeps its id and takes the new name; a hand-registered one is left alone.
+    const held = g.igdbId ? store.getGameByIgdb(db, g.igdbId) : undefined
+    if (held && held.id !== g.id && !held.auto) continue
+    const id = held && held.id !== g.id ? String(held.id) : g.id
+    keep.add(id)
+    if (store.upsertAutoGame(db, { id, name: g.name, igdbId: g.igdbId, steamAppId: g.steamAppId, coverImageId: g.coverImageId, artworkImageId: g.artworkImageId, ps5Release: g.ps5Release, ps5ReleasePrecision: g.ps5Release ? 'day' : null, steamIsPcPort: g.steamIsPcPort })) written++
   }
-  const retired = store.retireAutoGames(db, new Set(games.map((g) => g.id)))
+  const retired = store.retireAutoGames(db, keep)
   return { written, retired }
 }
