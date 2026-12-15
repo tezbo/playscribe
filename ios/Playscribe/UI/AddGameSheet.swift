@@ -248,6 +248,8 @@ struct AddGameSheet: View {
     private var addPickedBar: some View {
         let slim = keyboardHeight > 0
         return addPickedButton(height: slim ? 44 : 56)
+            // The bar's label at AX5 was a 90 pt strip over the list (Jun, item 19): one step down while the keyboard is up.
+            .dynamicTypeSize(...(slim && typeSize.isAccessibilitySize ? DynamicTypeSize.accessibility1 : DynamicTypeSize.accessibility5))
             .padding(.horizontal, 16)
             .frame(minHeight: slim ? 52 : 72)
             .background(.bar)
@@ -448,6 +450,9 @@ struct AddGameSheet: View {
                         Button("Add ‘\(debounced)’ yourself") { customName = debounced; custom = true }.hitTarget()
                     }
                     ForEach(rows) { g in AddRow(game: g, status: status, selected: picked[g.id] != nil) { tap(g) } }
+                        // bug-156 theme 1 (Jun, items 19 and 20): at AX5 with the keyboard up one row was taller than the space above the
+                        // "Add 1 game" bar, so no whole name showed. Rows read at AX2 while the keyboard is up; they return to the full size with it.
+                        .dynamicTypeSize(...(keyboardHeight > 0 && typeSize.isAccessibilitySize ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
                 } header: {
                     if !headerStepsAside {
                         Text(letter != nil && duo.pose == .tabletop ? "Starting with \(letter ?? "")" : debounced.count >= 2 ? "Best matches" : "Popular on PS5")
