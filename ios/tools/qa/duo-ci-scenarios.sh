@@ -406,7 +406,10 @@ clockpale) # bug-137 (Jun, beta 3): the clock and Wi-Fi go white on a pale page.
   launch -qaToneLog YES -qaRoute gamepage/minecraft; sleep 4; snap clockpale 5b-closed-gamepage-bright-art; tonelog 5b-gp-bright 4
   (xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "tone"' > /tmp/tone5c.log 2>&1 &) ; sleep 1
   launch -qaToneLog YES -qaRoute library/playing; sleep 3; (sim-use swipe --from 233,560 --to 233,230 --duration 3 --device "$UDID" >/dev/null 2>&1 &); for k in 1 2 3 4 5 6; do snap clockpale 5c-closed-library-leaving-$k; done; sleep 2; pkill -f 'log stream' || true
-  grep 'tone:' /tmp/tone5c.log | sed 's/.*tone: /clockpale 5c tone: /; s/pageLight.*art=/art=/' | uniq | tail -40 ;;
+  grep 'tone:' /tmp/tone5c.log | sed 's/.*tone: /clockpale 5c tone: /; s/pageLight.*art=/art=/' | uniq | tail -40 
+  # bug-147 follow-up (Iris): the pocket scrim is light mode only; dark mode over bright and dark art, for her look.
+  launch -qaToneLog YES -qaRoute gamepage/minecraft -qaAppearance dark; sleep 4; snap clockpale 6a-closed-gamepage-bright-art-dark-mode; tonelog 6a-gp-bright-dark 3
+  launch -qaToneLog YES -qaRoute gamepage/dawnwalker -qaAppearance dark; sleep 4; snap clockpale 6b-closed-gamepage-dark-art-dark-mode; tonelog 6b-gp-dark-dark 3 ;;
 unfoldupdate) # bug-075: an update open in Closed stays the update through Open portrait, Book, Tabletop and back (J-1, pose parity)
   launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap unfoldupdate 1-closed
   fold 180 portrait; sleep 3; snap unfoldupdate 2-open-portrait
