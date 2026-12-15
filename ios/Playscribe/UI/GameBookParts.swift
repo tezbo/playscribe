@@ -275,7 +275,7 @@ struct ReleasePage: View {
         VStack(alignment: .leading, spacing: 6) {
             // r054-release-title-cap-std: at most 6 lines at standard sizes, 4 at accessibility sizes (a 40 pt title is tall); whole words
             // and "…", the full title stays in the VoiceOver label (WholeWordText keeps it).
-            WholeWordText(text: r.displayName, font: inPlace ? Self.inPlaceNameFont : Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
+            WholeWordText(text: r.displayName, font: inPlace || typeSize.isAccessibilitySize ? Self.inPlaceNameFont : Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("releaseTitle")
             if unread {
                 Text("New").font(PlayscribeFont.caption.weight(.bold)).foregroundStyle(PlayscribeRole.newText)
@@ -299,8 +299,8 @@ struct ReleasePage: View {
             // below keep the reader's full size (Iris, #529: AX5 still gates).
             VStack(alignment: .leading, spacing: 12) {
             // bug-156 theme 2 (Jun, items 2 and 3): at AX5 a three-line name took about 250 pt and the headline lost its end ("... (previously
-            // 10s)"), so no date or PS5 status reached the first screen. The name and the headline stop growing at AX3 (the date, the
-            // status and the notes keep the reader's size) and the headline may run to 6 lines, so its whole sentence shows.
+            // 10s)"), so no date or PS5 status reached the first screen. The name (28 pt, as in place) and the headline stop growing at AX2 (the date, the
+            // status and the notes keep the reader's size) and the headline may run to 5 lines, so its whole sentence shows.
             Group {
             HStack(alignment: .top, spacing: 8) {
                 nameRow(r)
@@ -309,10 +309,10 @@ struct ReleasePage: View {
             }
             if r.isPS5Listed && !shareBesideTitle && !inPlace { HStack { Spacer(minLength: 0); ShareUpdateButton(release: r) } }
             if let h = ps5Page ? r.ps5Headline : r.headline {
-                WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 6 : 3, color: nil)
+                WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 5 : 3, color: nil)
             }
             }
-            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             // No headline in the feed: no subtitle at all, never a filler (bug-078). Date and read time share one row (a gap, not a dot); at AX sizes they stack.
             let dateRow = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
             dateRow {
