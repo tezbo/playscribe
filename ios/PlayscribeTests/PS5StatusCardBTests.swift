@@ -140,21 +140,6 @@ struct PS5StatusCardBTests {
         #expect(!GameBasicsView.hasNoDetails(info: nil, summary: "About text", trailers: 0))
         #expect(!GameBasicsView.hasNoDetails(info: nil, summary: nil, trailers: 1))
     }
-}
-
-/// Iris's final hero heights for the update page (#529), std then AX5. Tabletop has no band (the art is the stage).
-struct HeroBandHeightTests {
-    @Test func heightsPerPose() {
-        #expect(PageArtBand.height(pose: .closed, landscape: false, ax: false) == 130)
-        #expect(PageArtBand.height(pose: .closed, landscape: false, ax: true) == 84)
-        #expect(PageArtBand.height(pose: .closed, landscape: true, ax: false) == 88)
-        #expect(PageArtBand.height(pose: .closed, landscape: true, ax: true) == 52)
-        #expect(PageArtBand.height(pose: .flat, landscape: false, ax: false) == 170)
-        #expect(PageArtBand.height(pose: .flat, landscape: true, ax: true) == 110)
-        #expect(PageArtBand.height(pose: .book, landscape: true, ax: false) == 170)
-        #expect(PageArtBand.height(pose: .book, landscape: true, ax: true) == 110)
-    }
-
     /// bug-152 (Jun, Takashi, beta 4): "Out on PS5" read the same for official, assumed and pending rows, and Details said only
     /// "Status Released". A row the publisher hasn't confirmed (assumed or pending) reads "Likely on PS5" on the page, the list row
     /// and the cover chip; Details says how we know (words by Iris, 15 Dec).
@@ -187,5 +172,19 @@ struct HeroBandHeightTests {
         // V-3: no source names in any of it.
         let words = [official, pending, assumed, reported].compactMap(PS5StatusLines.detailsStatus)
         #expect(words.count == 4 && words.allSatisfy { !$0.contains("Steam") && !$0.contains("http") })
+    }
+}
+
+/// Iris's final hero heights for the update page (#529), std then AX5. Tabletop has no band (the art is the stage).
+struct HeroBandHeightTests {
+    @Test func heightsPerPose() {
+        #expect(PageArtBand.height(pose: .closed, landscape: false, ax: false) == 130)
+        #expect(PageArtBand.height(pose: .closed, landscape: false, ax: true) == 84)
+        #expect(PageArtBand.height(pose: .closed, landscape: true, ax: false) == 88)
+        #expect(PageArtBand.height(pose: .closed, landscape: true, ax: true) == 52)
+        #expect(PageArtBand.height(pose: .flat, landscape: false, ax: false) == 170)
+        #expect(PageArtBand.height(pose: .flat, landscape: true, ax: true) == 110)
+        #expect(PageArtBand.height(pose: .book, landscape: true, ax: false) == 170)
+        #expect(PageArtBand.height(pose: .book, landscape: true, ax: true) == 110)
     }
 }
