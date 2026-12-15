@@ -962,15 +962,20 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
 likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
+  # Scroll to the end first so Details is on screen, open it, retry until the tree shows the Status row, then scroll to the end again.
+  details152() { local i
+    scroll_end 233,560 233,300
+    for i in 1 2 3; do
+      sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' && { echo "likely152 $1: Status row shown"; break; }
+      echo "likely152 $1 tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
+    done
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' || echo "likely152 $1: Status row NOT shown"
+    scroll_end 233,560 233,300; }
   for st in assumed pending; do
     launch -qaRoute ps5-state/dawnwalker/live-$st; sleep 6; snap likely152 $st-1-top-std
-    echo "likely152 $st std tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
-    snap likely152 $st-2-details-std
+    details152 "$st std"; snap likely152 $st-2-details-std
     launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
-    for i in 1 2 3; do sim-use tap --label "Details" --device "$UDID" >/dev/null 2>&1 && { echo "likely152 $st AX5 Details tapped"; break; }
-      sim-use swipe --from 233,560 --to 233,260 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1; done
-    sleep 2; snap likely152 $st-4-details-ax5
-    sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap likely152 $st-5-details-ax5-scrolled
+    details152 "$st ax5"; snap likely152 $st-4-details-ax5
   done ;;
 bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
   for g in minecraft dawnwalker; do
