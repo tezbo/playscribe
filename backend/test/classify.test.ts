@@ -492,3 +492,10 @@ test('ps5SizeOf: a storage figure next to PS5 is not a download size', () => {
   assert.equal(ps5SizeOf('Added: Workshop enabled for PS5 (25GB of storage allocated for mods).', true), null)
   assert.equal(ps5SizeOf('PS5 – 5 GB', true), 5e9)
 })
+
+test('data-hades-balatro: "Patch N - Hotfix M" is its own hotfix, not Patch N again', () => {
+  assert.deepEqual(nameRelease('Post-Launch Patch 2 - Hotfix 5', '2026-07-28T00:00:00Z'), { displayName: 'Patch 2 Hotfix 5', versionKey: '2-hotfix-5', studioKind: 'hotfix' })
+  assert.equal(nameRelease('Update 1.3: Hotfix #2', '2026-07-28T00:00:00Z').versionKey, '1.3-hotfix-2')
+  assert.equal(nameRelease('Post-Launch Patch 2', '2026-04-14T00:00:00Z').versionKey, '2')
+  assert.equal(nameRelease('Hotfix 1.1.2', '2026-04-14T00:00:00Z').versionKey, '1.1.2')
+})
