@@ -1157,7 +1157,7 @@ comeback) # s-09-comeback-page: Dawnwalker's comeback page (bug break: fixes fir
     launch -qaRoute comeback/dawnwalker/bug; fold 90 landscape-left; sleep 3; fold 90 portrait
     for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done
     sleep 2; snap comeback 5-tabletop-$tag
-    scroll_end 300,900 300,620 comeback-tt-$tag; snap comeback 6-tabletop-end-$tag
+    scroll_end 300,800 300,560 comeback-tt-$tag; snap comeback 6-tabletop-end-$tag  # starts above the pinned Jump back in bar (std), on the scroll
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait
   launch -qaRoute comeback/dawnwalker/finished; sleep 4; snap comeback 7-closed-finished-std ;;
