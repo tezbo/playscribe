@@ -1050,6 +1050,27 @@ tourplace) # bug-081: tour steps 1 and 2 (the words, the card whole, no ring at 
     tourpose "$size-tabletop" 120 portrait
     tourpose "$size-open-portrait" 180 portrait
   done ;;
+alertland) # bug-146: the N-7 pill (in the tree, tile already marked) and the page its tap lands on (game-name heading, "‹ Game" Back) in
+  # Closed and Tabletop at std and AX5, Open portrait at std; then a real push in Closed, shot about every second for 12 s (8 s pill), the pill
+  # tapped and the update read, and Notification Centre pulled down (the read alert is gone from it).
+  ptap() { sim-use tap "#newOnPS5Pill" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1 && echo "alertland: pill tapped" || echo "alertland: pill not tapped"; sleep 3; }
+  for sz in std AX5; do size=UICTContentSizeCategoryL; [ $sz = AX5 ] && size=$AX5
+    launch -qaRoute pill -UIPreferredContentSizeCategoryName $size; snap alertland "$sz-1-closed-pill"
+    ptap; snap alertland "$sz-2-closed-landing"
+    launch -qaRoute pill -UIPreferredContentSizeCategoryName $size; fold 90 portrait; sleep 3; snap alertland "$sz-3-tabletop-pill"
+    ptap; snap alertland "$sz-4-tabletop-landing"
+  done
+  launch -qaRoute pill; fold 180 portrait; sleep 3; snap alertland "std-5-openportrait-pill"
+  ptap; snap alertland "std-6-openportrait-landing"
+  launch; sleep 2; pd=$(did)
+  xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null 2>&1 &
+  t0=$(date +%s.%N)
+  for k in $(seq -w 0 11); do xcrun simctl io "$UDID" screenshot --display=$pd "$OUT/$SHA-alertland-push-t$k-inner-shot.png" >/dev/null 2>&1
+    echo "alertland push still $k at $(python3 -c "print(round($(date +%s.%N)-$t0,1))") s"; sleep 0.6; done
+  wait
+  launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null 2>&1 &
+  sleep 1; ptap; wait; snap alertland "push-2-landing"
+  sim-use swipe --from 233,2 --to 233,560 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap alertland "push-3-notification-centre" ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!
