@@ -308,6 +308,32 @@ struct ComebackView: View {
     }
 }
 
+/// s-09 (spec part 2): on a game on a break (or finished) with updates since, the game page leads with one row that reopens the
+/// comeback page: "Since your break: 3 PS5 updates". It goes once the status changes.
+struct ComebackRow: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+    var body: some View {
+        if let c = model.comebackContent(gameID) {
+            let n = c.summary.updates.count
+            let what = c.summary.likely == 0 ? "PS5 update" : "update"
+            Button { model.openComeback(gameID) } label: {
+                HStack {
+                    Text("\(c.summary.eyebrow): \(n) \(what)\(n == 1 ? "" : "s")").font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.action)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.forward").foregroundStyle(PlayscribeRole.textSecondary).accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .tappableFrame()
+            .accessibilityIdentifier("comebackRow")
+        }
+    }
+}
+
 /// "Remind me tonight": one local notification at 7 pm local time, or in 1 hour when it's already past 6 pm (spec part 2).
 enum ComebackReminder {
     static func fireDate(now: Date = .now, calendar: Calendar = .current) -> Date {

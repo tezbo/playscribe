@@ -406,10 +406,11 @@ struct LibraryRoot: View {
             // bug-070: the games opened from inside a game sit under the open one, so the edge swipe and Back both return to them.
             get: { (model.nav.gameID.map { (model.nav.gameTrail ?? []) + [$0] } ?? [])
                 + (model.nav.gameID != nil ? model.nav.detailReleaseID.map { ["release:" + $0] } ?? [] : [])
-                + (model.nav.gameID != nil && model.nav.comebackOpen == true ? ["comeback"] : []) },
+                + (model.nav.gameID != nil && model.nav.comebackOpen == true && model.comebackPage != nil ? ["comeback"] : []) },
             set: { path in
                 let games = path.filter { !$0.hasPrefix("release:") && $0 != "comeback" }
                 model.nav.comebackOpen = path.last == "comeback" ? true : nil
+                if path.last != "comeback", model.comebackPage != nil { model.comebackPage = nil }
                 let current = (model.nav.gameTrail ?? []) + (model.nav.gameID.map { [$0] } ?? [])
                 // A swipe back from a game leaves it the way the Back button does (D-1: to where it was opened from; bug-070:
                 // the previous game first).
@@ -427,7 +428,7 @@ struct LibraryRoot: View {
                 .auditActive(model.nav.gameID == nil)
                 .tabletopChrome(duo)
                 .navigationDestination(for: String.self) { id in
-                    if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackContent(gameID) {
+                    if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackPage {
                         ComebackView(gameID: gameID, content: content,
                                      onJumpBackIn: { model.comebackJumpBackIn(gameID) },
                                      onStillOnBreak: { model.closeComeback() },

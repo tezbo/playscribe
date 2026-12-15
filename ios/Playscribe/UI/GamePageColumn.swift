@@ -177,6 +177,7 @@ struct WhatsNewList: View {
                 Text(GameBasicsView.noDetailsLine).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("noDetailsLine")
             } else {
+                ComebackRow(gameID: gameID)
                 NotesSearchField(gameID: gameID)
                 if model.noteQuery.count >= 2 {
                     InlineNoteResults(gameID: gameID)
