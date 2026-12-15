@@ -59,7 +59,11 @@ jobs:
       - name: Rebuild
         if: ${{ !inputs.diagnose && !inputs.plus_names }}
         working-directory: backend
-        run: npm run ps5-index --silent
+        run: |
+          # bug-140: feed games IGDB lists only on PS4 are added too (they play on PS5), found by the live feed's index.
+          git fetch --depth 1 origin +feed:refs/remotes/origin/feed
+          git show refs/remotes/origin/feed:v1/index.json > "$RUNNER_TEMP/feed-index.json"
+          npm run ps5-index --silent -- --feed-index "$RUNNER_TEMP/feed-index.json"
       - name: Push for review
         if: ${{ !inputs.diagnose && !inputs.plus_names }}
         run: |
