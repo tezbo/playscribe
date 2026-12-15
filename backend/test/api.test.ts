@@ -67,3 +67,16 @@ test('admin: manual entry for a blocked source', async () => {
   assert.equal(r.json.release.kind, 'major')
   assert.equal(r.json.release.platforms[0].verification, 'pending')
 })
+
+test('s-09: GET /v1/games/:id/since rolls up a game since a day', async () => {
+  const { call } = await setup()
+  assert.equal((await call('GET', '/v1/games/wukong/since')).status, 400)
+  assert.equal((await call('GET', '/v1/games/wukong/since?date=yesterday')).status, 400)
+  assert.equal((await call('GET', '/v1/games/nope/since?date=2020-01-01')).status, 404)
+  const r = await call('GET', '/v1/games/wukong/since?date=2020-01-01')
+  assert.equal(r.status, 200)
+  assert.equal(r.json.gameId, 'wukong')
+  assert.equal(r.json.since, '2020-01-01')
+  assert.equal(r.json.updates, r.json.confirmed + r.json.likely)
+  assert.equal((await call('GET', '/v1/games/wukong/since?date=2099-01-01')).json.updates, 0)
+})
