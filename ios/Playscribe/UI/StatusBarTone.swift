@@ -157,10 +157,10 @@ final class StatusBarTone {
     nonisolated static let tourSliver: CGFloat = 24
 
     /// bug-147 (Jun, beta 4, stills 31, 40, 41): on the Closed cover display the status bar frame is 2 pt tall but the clock and Wi-Fi
-    /// sit in a trailing pocket 100 to 150 pt down. Art that ends or starts above them is not under them, and art that starts below
+    /// sit in a trailing pocket 90 to 140 pt down (CI cover: clock at 92, Wi-Fi arc to 139, game header art 24 to 154). Art that ends or starts above them is not under them, and art that starts below
     /// the bar but covers them (a game page's header, 41 to 171 pt) is. The Library's cover leaving the screen turned the glyphs dark
     /// only once it was gone (about a second late) because the test looked at the 2 pt bar.
-    nonisolated static let closedClockBand: ClosedRange<CGFloat> = 100...150
+    nonisolated static let closedClockBand: ClosedRange<CGFloat> = 90...140
 
     nonisolated static func isLight(current: Bool, barBottom bar: CGFloat, art: [CGRect], coverUp: Bool, pageLight: Bool = true,
                                     tour: Bool = false, sheetUp: Bool = false, clockMinX: CGFloat = -.infinity,
