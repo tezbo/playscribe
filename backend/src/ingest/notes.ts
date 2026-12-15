@@ -455,8 +455,9 @@ export const isSignOffLine = (text: string, atEnd = false): boolean => {
   const t = text.trim()
   if (OPENS_WITH_CHANGE.test(t) || CHANGE_VERB.test(t)) return false
   const words = t.split(/\s+/).length
-  if (words <= 7 && /^(?:the\s+)?(?:[\p{L}\p{N}&.'’-]+\s+){0,5}(?:team|studios?|crew|devs|developers)[.!]*$/iu.test(t)) return true
-  if (/\?$/.test(t) && /\b(?:feedback|survey)\b/i.test(t)) return true
+  // A signature: names only (each word capitalised), so "Customize your Deviation team" is not one.
+  if (words <= 7 && /^[-–—\s]*(?:(?:[Tt]he|[Yy]our|[Oo]ur)\s+)?(?:[\p{Lu}\p{N}&][\p{L}\p{N}&.'’-]*\s+){0,4}(?:[Tt]eam|TEAM|[Ss]tudios?|STUDIOS?|[Cc]rew|[Dd]evs?|[Dd]evelopers)\.?$/u.test(t)) return true
+  if (/^(?:want|would you like|do you have|have you got|got|care)\b[^.!]*\b(?:feedback|survey)\b[^.!]*\?$/i.test(t)) return true
   if (/^and let us know\b/i.test(t)) return true
   // A thank-you is a sign-off only at the very end of the notes, beside the other sign-offs; mid-list it may carry news ("Thanks to these changes…").
   return atEnd && /^(?:thanks|thank you)\b/i.test(t) && !/\b(?:hotfix|patch|version|here (?:is|are)|solv|fix|new|release|changes|effort)/i.test(t)
