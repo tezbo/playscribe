@@ -74,7 +74,6 @@ targets:
       - path: PlayscribeNotify
         excludes: ["Info.plist", "*.entitlements"]
       - path: Shared/ComebackAlertWords.swift
-      - path: Shared/WidgetSnapshot.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(PLAYSCRIBE_BUNDLE_ID).notify

@@ -72,8 +72,10 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
         return body(gameID: gameID, releaseID: releaseID, day: day, label: label, fixed: fixed, new: new, hasNotes: !pending)
     }
 
+    /// The same App Group as the widget's (WidgetSnapshot.group), read here so this type stays nonisolated in the app target.
     static var url: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: WidgetSnapshot.group)?.appendingPathComponent(fileName)
+        let group = Bundle.main.object(forInfoDictionaryKey: "PlayscribeAppGroup") as? String ?? "group.co.codeconnectors.playscribe"
+        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appendingPathComponent(fileName)
     }
 
     static func load() -> ComebackAlertSnapshot {
