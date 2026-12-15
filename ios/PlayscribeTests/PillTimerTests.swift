@@ -44,4 +44,15 @@ struct PillTimerTests {
             #expect(m.releaseDetailBackName(g) == name)
         }
     }
+
+    /// bug-146 (Aiko, defect 11): reading an update takes its alerts (out, notes added) out of Notification Centre, and only those.
+    @Test func readUpdateClearsOnlyItsAlerts() {
+        let delivered: [(identifier: String, releaseID: String?)] = [
+            ("apns-1", "blueprince@1.7.3"), ("apns-2", "blueprince@1.7.3"), ("apns-3", "hades2@patch2"),
+            ("dawnwalker@1.1", nil), ("release-day-silverpalace", nil),
+        ]
+        #expect(NotificationService.deliveredToRemove(delivered, releaseIDs: ["blueprince@1.7.3"]) == ["apns-1", "apns-2"])
+        #expect(NotificationService.deliveredToRemove(delivered, releaseIDs: ["dawnwalker@1.1"]) == ["dawnwalker@1.1"])
+        #expect(NotificationService.deliveredToRemove(delivered, releaseIDs: ["nothing"]).isEmpty)
+    }
 }

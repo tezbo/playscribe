@@ -183,12 +183,15 @@ final class NotificationService: NSObject {
     func removeDelivered(releaseIDs: Set<String>) {
         guard !releaseIDs.isEmpty else { return }
         center.getDeliveredNotifications { [center] delivered in
-            let ids = delivered.filter { n in
-                let rid = n.request.content.userInfo["releaseId"] as? String
-                return rid.map(releaseIDs.contains) ?? releaseIDs.contains(n.request.identifier)
-            }.map(\.request.identifier)
+            let ids = Self.deliveredToRemove(delivered.map { ($0.request.identifier, $0.request.content.userInfo["releaseId"] as? String) },
+                                             releaseIDs: releaseIDs)
             if !ids.isEmpty { center.removeDeliveredNotifications(withIdentifiers: ids) }
         }
+    }
+
+    /// The delivered alerts about these updates: by the payload's `releaseId`, or, for a local alert with none, by its identifier.
+    nonisolated static func deliveredToRemove(_ delivered: [(identifier: String, releaseID: String?)], releaseIDs: Set<String>) -> [String] {
+        delivered.filter { n in n.releaseID.map(releaseIDs.contains) ?? releaseIDs.contains(n.identifier) }.map(\.identifier)
     }
 
     #if INTERNAL
