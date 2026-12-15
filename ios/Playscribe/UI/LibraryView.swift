@@ -1280,7 +1280,7 @@ struct ContinueRow: View {
 
     var body: some View {
         let fresh = model.isUnread(release)
-        Button { model.openGame(game.id, chapter: .updates, releaseID: release.id) } label: {
+        Button { model.openGame(game.id, chapter: .updates, releaseID: release.id); model.openComebackIfDue(game.id) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HeroFrame(asset: game.keyArtAsset, game: game)
                 ContinueText(game: game, release: release, fresh: fresh, freshText: model.freshLabel(release) ?? FreshCopy.newUpdate)
@@ -1403,7 +1403,7 @@ struct GameRow: View {
     var body: some View {
         let stacked = typeSize.isAccessibilitySize
         HStack(spacing: 0) {
-            Button { model.openGame(row.id) } label: {
+            Button { model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
                 let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 layout {
                     CoverView(game: row.game, cornerRadius: 6).frame(width: 44)
@@ -1498,7 +1498,7 @@ struct GameTile: View {
     }
 
     private var tile: some View {
-        Button { model.openGame(row.id) } label: {
+        Button { model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
             // Height from the width (3:4), so the grid's row height is the tile's (J-5). A tile
             // sized only by its overlays measured ~50 pt in a flow layout and rows overlapped.
             VStack(alignment: .leading, spacing: 4) {
@@ -1977,7 +1977,7 @@ struct ContinueTile: View {
 
     var body: some View {
         let fresh = model.isUnread(release)
-        Button { model.openGame(game.id, chapter: .updates, releaseID: release.id) } label: {
+        Button { model.openGame(game.id, chapter: .updates, releaseID: release.id); model.openComebackIfDue(game.id) } label: {
             // A fixed-size clear base with the art as an overlay: the art is proposed exactly the
             // card's size and cannot widen the label (it once reported x -97.7, width 461).
             Color.clear

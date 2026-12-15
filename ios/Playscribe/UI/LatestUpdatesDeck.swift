@@ -373,7 +373,7 @@ struct DeckCardView: View {
         let game = card.game
         Button {
             if let r = card.release { model.openFromDeck(game.id, releaseID: r.id) }
-            else { model.openGame(game.id, chapter: .updates) }
+            else { model.openGame(game.id, chapter: .updates); model.openComebackIfDue(game.id) }
         } label: {
             if wide {
                 WideDeckCard(card: card, height: wideHeight, width: wideWidth)

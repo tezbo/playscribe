@@ -149,6 +149,8 @@ struct PersistedState: Codable {
     var customGames: [CatalogGame] = []
     var read: [String: Date] = [:]
     var bookmarks: [Bookmark] = []
+    /// s-09: per game, the newest update the comeback page last covered (it opens itself again only for a newer one).
+    var comebackSeen: [String: String]?
     var notes: [Note] = []
     /// Per-game overrides of the default (Settings, 0.2.0).
     var notify: [String: NotifyPref] = [:]
@@ -681,24 +683,49 @@ final class AppModel {
     func entry(_ gameID: String) -> CollectionEntry? { data.collection.first { $0.gameID == gameID } }
 
     /// Every visible release for a game, newest first. Pending releases are never shown.
-    /// s-09: the QA route's stand-in for a play status (break date, reason). The real one comes from the game's play status.
-    struct QAComeback { var since: Date; var finished: Bool; var lead: ComebackLead; var reasonLine: String? }
-    @ObservationIgnored var qaComeback: QAComeback?
-
-    /// s-09: what the comeback page shows for a game, or nil when it has nothing to show (no update since the break, or a finished game
-    /// whose updates add nothing new).
+    /// s-09: what the comeback page shows for a game, from the player's own play status (we ask, never guess): a break or a finish,
+    /// with live PS5 updates since that day. nil when there is nothing to show (no update since, or a finished game whose updates add
+    /// nothing new).
     func comebackContent(_ gameID: String) -> ComebackContent? {
-        guard let q = qaComeback else { return nil }
-        let summary = ComebackSummary(releases: releases(gameID), since: q.since, finished: q.finished)
-        guard !summary.isEmpty, !q.finished || summary.addsSomething else { return nil }
-        return ComebackContent(summary: summary, lead: q.lead, reasonLine: q.reasonLine)
+        let since: Date, finished: Bool, lead: ComebackLead, reason: String?
+        switch playStatus(gameID) {
+        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r.map { "You took a break for \($0.sentence)." }
+        case let .finished(s): since = s; finished = true; lead = .new; reason = nil
+        default: return nil
+        }
+        let summary = ComebackSummary(releases: releases(gameID), since: since, finished: finished)
+        guard !summary.isEmpty, !finished || summary.addsSomething else { return nil }
+        return ComebackContent(summary: summary, lead: lead, reasonLine: reason)
     }
 
-    func closeComeback() { nav.comebackOpen = nil }
+    /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
+    /// break"), only the game page's "Since your break" row reopens it until the next update.
+    func comebackDue(_ gameID: String) -> Bool {
+        guard let c = comebackContent(gameID), let newest = c.summary.updates.first?.id else { return false }
+        return data.comebackSeen?[gameID] != newest
+    }
 
-    /// "Jump back in": sets the game to Playing. Draft (#993): the play status it writes lands with #992; until then the page only
-    /// shows the "Back in Playing now." step.
-    func comebackJumpBackIn(_ gameID: String) {}
+    /// Opens the comeback page over the open game and records the newest update it covers.
+    func openComeback(_ gameID: String) {
+        guard nav.gameID == gameID, let c = comebackContent(gameID) else { return }
+        nav.detailReleaseID = nil
+        comebackPage = c
+        nav.comebackOpen = true
+        if let newest = c.summary.updates.first?.id { data.comebackSeen = (data.comebackSeen ?? [:]).merging([gameID: newest]) { $1 } }
+    }
+
+    /// After an alert, tile or New update card opened a game: the comeback page instead, when one is due.
+    func openComebackIfDue(_ gameID: String) {
+        if comebackDue(gameID) { openComeback(gameID) }
+    }
+
+    /// The page's content as it opened: "Jump back in" changes the play status, and the page stays as it was until it is left.
+    var comebackPage: ComebackContent?
+
+    func closeComeback() { nav.comebackOpen = nil; comebackPage = nil }
+
+    /// "Jump back in": the game is Playing again (the page then offers one reminder).
+    func comebackJumpBackIn(_ gameID: String) { setPlayStatus(gameID, .playing) }
 
     func releases(_ gameID: String) -> [Release] {
         let now = clock
@@ -1338,6 +1365,8 @@ final class AppModel {
         switch route {
         case let .release(gameID, releaseID):
             openRelease(gameID: gameID, releaseID: releaseID)
+            // s-09: a game on a break opens its comeback page instead (spec part 2).
+            openComebackIfDue(alertGameID(gameID))
         case let .game(gameID):
             tick()
             player = nil
@@ -1559,12 +1588,13 @@ final class AppModel {
                 .sorted { $0.announcedAt > $1.announcedAt }
             let since = (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
             let kind = parts.count > 1 ? parts[1] : ""
-            qaComeback = QAComeback(since: since, finished: kind == "finished", lead: kind == "bug" ? .fixes : .new,
-                                    reasonLine: ["bug": "You took a break for a bug or crash.", "waiting": "You took a break for new content.",
-                                                 "drifted": "You took a break for no particular reason."][kind])
+            if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
+            setStatus(gameID, .owned)
+            setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
+                          : .onBreak(reason: ([String: BreakReason](uniqueKeysWithValues: [("bug", .bug), ("waiting", .waitingForContent), ("drifted", .drifted)]))[kind], since: since))
+            data.comebackSeen?[gameID] = nil
             openGame(gameID, chapter: .updates)
-            nav.detailReleaseID = nil
-            nav.comebackOpen = true
+            openComeback(gameID)
         case "plus-demo": resetDemo(); PlusStore.shared.qaShowDemoMonth()
         // QA (INTERNAL, s-07-library-sorts): "sort/<updated|added|released|name>" is the demo Library with that sort active.
         case "sort" where parts.count == 1:
