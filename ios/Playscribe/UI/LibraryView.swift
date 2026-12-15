@@ -1716,7 +1716,7 @@ extension AppModel {
         case .unread: p.newUpdate = true; p.newUpdateInline = true
         case .recent, .older: p.lead = "Updated"
         case .none:
-            if state.text == "TBA" { p.date = "Release date TBA" }
+            if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
         case .playsOnPS5, .notOnPS5: break
@@ -1779,7 +1779,7 @@ extension AppModel {
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:
             // The pill is the short form; VoiceOver gets the full words (Iris, 6589abf).
-            if state.text == "TBA" { when = "release date to be announced" }
+            if state.text == "TBA" { when = row.game.isAddedByYou ? "added by you" : "release date to be announced" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { when = "released \(state.text)" }
             else { when = "expected \(state.text)" }
         }

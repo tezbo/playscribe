@@ -40,8 +40,15 @@ export const pcBuildTitle = (title: string, body: string): boolean => {
 
 const LABEL: Record<ReleaseKind, string> = { dayOne: 'Day one patch', hotfix: 'Hotfix', patch: 'Patch', major: 'Update', silent: 'Update' }
 
+// data-hades-balatro: "Post-Launch Patch 2 - Hotfix 5" is a hotfix of Patch 2, not Patch 2 again. Named by its first number it shared Patch 2's version key,
+// so Hades II's three Steam hotfixes (3 Jun, 10 Jun and 28 Jul 2026) joined Patch 2 and the game's newest update still read 14 Apr. A numbered patch or
+// update followed by its own numbered hotfix keeps both numbers: "Patch 2 Hotfix 5", key "2-hotfix-5".
+const PATCH_HOTFIX = /\b(patch|update)\s+(\d+(?:\.\d+)*)\s*[-\u2013\u2014:,|]\s*hot\s*-?fix(?:es)?\s*#?(\d+)\b/i
+
 export const nameRelease = (title: string, publishedAt: string): Naming => {
   const studioKind = studioKindOf(title)
+  const ph = PATCH_HOTFIX.exec(title)
+  if (ph) return { displayName: `${ph[1]![0]!.toUpperCase()}${ph[1]!.slice(1).toLowerCase()} ${ph[2]} Hotfix ${ph[3]}`, versionKey: `${ph[2]}-hotfix-${ph[3]}`, studioKind: 'hotfix' }
   const m = title.match(VERSION) ?? title.match(BARE_VERSION)
   const version = m?.[1]
   // "Update 1.1", "Patch 1.04", "Hotfix 1.1.2": keep the studio's word for it when it gave one.
@@ -157,6 +164,10 @@ const PLATFORM_ANY = /\b(?:console|PlayStation|PS5|Xbox|Switch)/i
 const CHANGE = /\b(?:fixed|resolved|improved|addressed|corrected|adjusted|no longer|reduced|restored|removed|updated|added|changed)\b/i
 const NOT_A_CHANGE = /\b(?:aware of|investigating|looking into|working on|cross-?play)\b/i
 
+// bug-141: a controller line names PS5 as a pad a PC player can plug in ("PS5, Switch Pro and off-brand controllers now work",
+// "[Gamepad] ... while a PS5 DualSense ..."), not as a platform the update is on, unless it also says "on PS5".
+const PC_PAD_LINE = (l: string) => /\b(?:controllers?|gamepads?|dualsense|pads?|touchpad|trackpad)\b/i.test(l) && !/\b(?:on|for|in|through)\s+(?:the\s+)?(?:PS5|PlayStation\s*®?\s*5)\b/i.test(l)
+
 /**
  * The note line that shows a studio or Steam post covers PS5 ("PS5: Fixed a crash on the map", "Fixed the lighting on
  * PS5"), so the PS5 row of a PC post is official, not assumed; null when none does. Not enough: a platform list
@@ -169,6 +180,6 @@ export const ps5CoveredLine = (text: string): string | null => {
   const lines = t.split(/\n|(?<=[.!?])\s*(?=[A-Z])/).map((l) => l.trim()).filter(Boolean)
   if (lines.some((l) => PLATFORM_ANY.test(l) && PLATFORM_DELAY.test(l))) return null
   if (lines.some((l) => /\bPC\b[^.\n]{0,20}\band\b[^.\n]{0,20}\bXbox\b/i.test(l) && !PS5_NAME.test(l))) return null
-  return lines.find((l) => PS5_NAME.test(l) && CHANGE.test(l) && !NOT_A_CHANGE.test(l) && l.replace(PLATFORM_WORDS, ' ').replace(/[^A-Za-z]+/g, ' ').trim().split(' ').filter((w) => w.length > 1).length >= 4) ?? null
+  return lines.find((l) => PS5_NAME.test(l) && !PC_PAD_LINE(l) && CHANGE.test(l) && !NOT_A_CHANGE.test(l) && l.replace(PLATFORM_WORDS, ' ').replace(/[^A-Za-z]+/g, ' ').trim().split(' ').filter((w) => w.length > 1).length >= 4) ?? null
 }
 export const ps5NamedAsCovered = (text: string): boolean => ps5CoveredLine(text) !== null

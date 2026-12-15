@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import { confirmPlatform } from '../src/confirm.ts'
 import { openDb } from '../src/db.ts'
 import { runIngest, seedGames, ps4SinceFromIndex } from '../src/ingest/pipeline.ts'
+import { ps5CoveredLine } from '../src/ingest/classify.ts'
+import { pcTitledPost } from '../src/ingest/claims.ts'
 import type { DatabaseSync } from 'node:sqlite'
 import { alertCopy, headlineOf, MAX_ALERT_BODY, notesAddedCopy, pushPs5Release, pushNewPs5, updateLabel } from '../src/push/notify.ts'
 
@@ -1010,4 +1012,42 @@ test('repair: two posts of one release a minute apart across midnight share one 
   const stated = '2026-09-23T08:00:00.000Z'
   store.repairOwnLiveAt(db, id, 'dawnwalker-steam', early, store.field(stated, 'assumed', 'dawnwalker-steam'), 'announced')
   assert.deepEqual([row()?.status, row()?.liveAt?.value], ['announced', stated])
+})
+
+test('bug-141: an assumed live PS5 row turns official when the update notes name PS5 as covered; platform lists, delays and PS4 updates stay assumed', async () => {
+  const { db } = await setup()
+  const t = new Date().toISOString()
+  const note = (text: string) => JSON.stringify([{ title: 'Fixes', items: [{ text, ps5ProOnly: false, pcOnly: false, category: 'fixed' }] }])
+  const add = (id: string, text: string, ps4 = 0) => {
+    db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at, ps4) VALUES (?, 'dawnwalker', ?, ?, 'patch', 'studio', ?, ?, '["dawnwalker-steam"]', 'x', ?, ?, ?)`).run(id, id, id, '2026-12-01T00:00:00.000Z', note(text), t, t, ps4)
+    db.prepare(`INSERT INTO platform_releases (release_id, platform, status, verification, live_at, updated_at) VALUES (?, 'ps5', 'live', 'assumed', ?, ?)`).run(id, JSON.stringify({ value: '2026-12-01T00:00:00.000Z', verification: 'assumed', sourceId: 'dawnwalker-steam', checkedAt: t }), t)
+  }
+  add('dawnwalker@named', 'Fixed a crash that stopped PS5 players opening the map screen')
+  add('dawnwalker@list', 'Cross-play between PC, PS5 and Xbox is now supported across every region')
+  add('dawnwalker@later', 'Fixed a crash on the map screen. The PS5 version is coming later')
+  add('dawnwalker@ps4', 'Fixed a crash that stopped PS5 players opening the map screen', 1)
+  const n = store.promoteAssumedNamedOnPs5(db, ps5CoveredLine)
+  const v = (id: string) => (db.prepare("SELECT verification, live_at FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(id) as { verification: string; live_at: string })
+  assert.equal(n, 1)
+  assert.equal(v('dawnwalker@named').verification, 'official')
+  assert.equal(JSON.parse(v('dawnwalker@named').live_at).verification, 'official')
+  for (const id of ['dawnwalker@list', 'dawnwalker@later', 'dawnwalker@ps4']) assert.equal(v(id).verification, 'assumed', id)
+  assert.equal(store.promoteAssumedNamedOnPs5(db, ps5CoveredLine), 0)
+})
+
+test('bug-142: an assumed PS5 row whose update name is for the PC build is dropped; official rows and other names stay', async () => {
+  const { db } = await setup()
+  const t = new Date().toISOString()
+  const add = (id: string, name: string, ver: 'assumed' | 'official') => {
+    db.prepare(`INSERT INTO releases (id, game_id, version_key, display_name, kind, kind_basis, announced_at, notes, source_ids, content_hash, created_at, updated_at) VALUES (?, 'dawnwalker', ?, ?, 'patch', 'studio', '2026-12-01T00:00:00.000Z', '[]', '[]', 'x', ?, ?)`).run(id, id, name, t, t)
+    db.prepare(`INSERT INTO platform_releases (release_id, platform, status, verification, updated_at) VALUES (?, 'ps5', 'live', ?, ?)`).run(id, ver, t)
+  }
+  add('dawnwalker@kit', 'Dawnwalker Game and Creator Kit Patch Notes - 1 Dec 2026', 'assumed')
+  add('dawnwalker@kit-official', 'Dawnwalker Creator Kit Patch', 'official')
+  add('dawnwalker@game', 'Update 2.0', 'assumed')
+  const row = (id: string) => db.prepare("SELECT 1 FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(id)
+  assert.equal(store.dropPcTitledAssumedPs5(db, pcTitledPost), 1)
+  assert.equal(row('dawnwalker@kit'), undefined)
+  assert.ok(row('dawnwalker@kit-official') && row('dawnwalker@game'))
+  assert.equal(store.dropPcTitledAssumedPs5(db, pcTitledPost), 0)
 })

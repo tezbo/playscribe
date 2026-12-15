@@ -80,9 +80,27 @@ export const steamOnlyTitle = (title: string) => {
   return feature && !/\+|&|,|\band\b|\balongside\b|\bplus\b|\badded\b|\bwith\b|\bmajor\b|\bbiggest\b|\bperformance\b|\bcontent\b|\bseason\b|\bchapter\b|\d+\.\d+/i.test(title)
 }
 
+/**
+ * bug-142 (Jun, 15 Dec: Hogwarts Legacy's newest PS5 update was "Game and Creator Kit Patch Notes"): a title that names a PC-only
+ * modding tool is about the PC build, not a PS5 update: the Creator Kit, a modding update, kit or tools, an SDK, a map, level or
+ * alpha editor, a Workshop hotfix. A Creator Kit title is PC whatever else it lists. For the other tools, a title that joins
+ * them to other work ("MW5 Clans Modding Editor and Game Update", "Custom Campaign Difficulty and Modding Tools Update") keeps its row: the other part may reach PS5.
+ */
+export const pcToolTitle = (title: string) => {
+  if (PLAYSTATION.test(title) || /\bconsoles?\b|\bcross[-\s]?platform\b|\ball\s+platforms\b/i.test(title)) return false
+  if (/\bcreator\s*kit\b/i.test(title)) return true
+  if (/\band\b|&|\+/i.test(title)) return false
+  return (
+    /\bmodding\s+(?:update|kit|tools?|editor|support)\b|\bmod\s*(?:kit|tools?)\b|\bmodkit\b|\bsdk\b/i.test(title) ||
+    /\b(?:map|level|alpha|beta)\s+editor\b/i.test(title) ||
+    /\bworkshop\s+(?:hot\s*-?fix|bug\s*-?fix(?:es)?|patch)\b/i.test(title)
+  )
+}
+
 export const pcTitledPost = (title: string) => {
   if (PLAYSTATION.test(title) || /\bconsoles?\b|\bpc\s+gaming\b|\bpc\s+performance\b/i.test(title)) return false
   return (
+    pcToolTitle(title) ||
     steamOnlyTitle(title) ||
     pcPlatformOnlyTitle(title) ||
     /\bpc\s+(?:only\s+|version\s+)?(?:hot\s*-?fix(?:es)?|update|patch(?:es)?)\b/i.test(title) ||
