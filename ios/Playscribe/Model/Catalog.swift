@@ -274,6 +274,112 @@ struct CollectionEntry: Codable, Hashable {
     var gameID: String
     var status: OwnershipStatus
     var addedAt: Date
+    /// s-09-play-status: what the player told us about playing this game. nil = never asked or skipped (`unset`); older saves have no key.
+    var play: PlayStatus?
+    /// "Still playing?" was asked or dismissed for this game: it is asked once, ever.
+    var stillPlayingAsked: Bool?
+
+    init(gameID: String, status: OwnershipStatus, addedAt: Date, play: PlayStatus? = nil, stillPlayingAsked: Bool? = nil) {
+        self.gameID = gameID; self.status = status; self.addedAt = addedAt; self.play = play; self.stillPlayingAsked = stillPlayingAsked
+    }
+
+    /// Only an Owned game has a play status; Wishlist and Watching read as unset whatever was stored.
+    var playStatus: PlayStatus { status == .owned ? (play ?? .unset) : .unset }
+}
+
+/// Why the player stopped (s-09-play-status): optional, only ever from the player's own tap.
+nonisolated enum BreakReason: String, Codable, CaseIterable, Hashable, Identifiable {
+    case bug, waitingForContent, drifted
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .bug: "A bug or crash"
+        case .waitingForContent: "Waiting for new content"
+        case .drifted: "Just drifted off"
+        }
+    }
+    /// The quiet line the comeback page shows back ("You took a break for a bug or crash.").
+    var sentence: String {
+        switch self {
+        case .bug: "a bug or crash"
+        case .waitingForContent: "new content"
+        case .drifted: "no particular reason"
+        }
+    }
+}
+
+/// We ask, never guess: Playscribe never infers a break, it only records what the player chose.
+nonisolated enum PlayStatus: Codable, Hashable {
+    case unset
+    case playing
+    case onBreak(reason: BreakReason?, since: Date)
+    case finished(since: Date)
+
+    /// The three chips of "Playing it now?" and the Play status menu.
+    nonisolated enum Choice: String, CaseIterable, Identifiable {
+        case playing, onBreak, finished
+        var id: String { rawValue }
+        var label: String {
+            switch self { case .playing: "Playing now"; case .onBreak: "Taking a break"; case .finished: "Finished" }
+        }
+    }
+
+    var choice: Choice? {
+        switch self {
+        case .unset: nil
+        case .playing: .playing
+        case .onBreak: .onBreak
+        case .finished: .finished
+        }
+    }
+
+    var reason: BreakReason? {
+        if case let .onBreak(reason, _) = self { return reason }
+        return nil
+    }
+
+    /// The new status for a tapped chip; tapping the chosen one again clears it. A break keeps its earlier reason and date.
+    func toggling(_ c: Choice, now: Date = .now) -> PlayStatus {
+        if choice == c { return .unset }
+        switch c {
+        case .playing: return .playing
+        case .onBreak: return .onBreak(reason: nil, since: now)
+        case .finished: return .finished(since: now)
+        }
+    }
+
+    /// The same break with another reason (tapping the chosen reason again clears it). Not a break: unchanged.
+    func choosing(_ r: BreakReason) -> PlayStatus {
+        guard case let .onBreak(old, since) = self else { return self }
+        return .onBreak(reason: old == r ? nil : r, since: since)
+    }
+
+    /// "Owned", "Owned, playing now", "Owned, taking a break since Aug 2026", "Owned, finished in Oct 2026" (UTC month, as release dates).
+    func ownedLine(monthFormat: (Date) -> String = PlayStatus.monthYear) -> String {
+        switch self {
+        case .unset: "Owned"
+        case .playing: "Owned, playing now"
+        case let .onBreak(_, since): "Owned, taking a break since \(monthFormat(since))"
+        case let .finished(since): "Owned, finished in \(monthFormat(since))"
+        }
+    }
+
+    nonisolated static func monthYear(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_GB"); f.timeZone = .gmt; f.dateFormat = "MMM yyyy"
+        return f.string(from: d)
+    }
+
+    /// "Still playing <Game>?": 3 PS5 updates in a row unopened, the first at least 21 days ago, asked once per game.
+    static let stillPlayingUnopened = 3
+    static let stillPlayingDays = 21
+    /// `updates` are the game's live PS5 update dates, newest first; `opened` says whether each was opened in Playscribe.
+    nonisolated static func stillPlayingDue(status: PlayStatus, asked: Bool, updates: [(at: Date, opened: Bool)], now: Date = .now) -> Date? {
+        guard status == .playing, !asked else { return nil }
+        let run = updates.prefix(stillPlayingUnopened)
+        guard run.count == stillPlayingUnopened, run.allSatisfy({ !$0.opened }), let first = run.last?.at else { return nil }
+        return now.timeIntervalSince(first) >= Double(stillPlayingDays) * 86_400 ? first : nil
+    }
 }
 
 /// Everything bundled with the app. The backend replaces releases and the catalogue later.

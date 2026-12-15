@@ -2049,7 +2049,8 @@ final class AppModel {
     }
 
     /// GR-7: add one or more games with a single Undo. A future game defaults to Wishlist (GR-5).
-    func addGames(_ list: [CatalogGame], status: OwnershipStatus) {
+    /// `play` (s-09-play-status): what the player said on the Add sheet; it sticks only to games that end up Owned (an upcoming game goes to Wishlist).
+    func addGames(_ list: [CatalogGame], status: OwnershipStatus, play: PlayStatus = .unset) {
         let new = list.filter { entry($0.id) == nil }
         guard !new.isEmpty else { return }
         #if INTERNAL
@@ -2059,7 +2060,7 @@ final class AppModel {
         func lap(_ name: String) { laps.append("\(name) \((ContinuousClock.now - clock0).formatted(.units(allowed: [.milliseconds], width: .narrow)))") }
         defer { Logger(subsystem: "co.codeconnectors.playscribe", category: "add").info("addGames \(laps.joined(separator: "; "), privacy: .public)") }
         #endif
-        for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status) }
+        for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status, play: play) }
         if showsNotificationCard && !tourActive { alertsOfferPending = true }
         #if INTERNAL
         lap("insert")
@@ -2100,13 +2101,13 @@ final class AppModel {
         #endif
     }
 
-    private func insertGame(_ game: CatalogGame, status: OwnershipStatus) {
+    private func insertGame(_ game: CatalogGame, status: OwnershipStatus, play: PlayStatus = .unset) {
         guard entry(game.id) == nil else { return }
         let isFirst = data.collection.isEmpty
         if fixtures.games.first(where: { $0.id == game.id }) == nil, !data.customGames.contains(where: { $0.id == game.id }) {
             data.customGames.append(game)
         }
-        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now), at: 0)
+        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now, play: status == .owned && play != .unset ? play : nil), at: 0)
         // A-9: Owned follows all updates; Wishlist and Watching follow major ones.
         // New games follow the default; a per-game level is only set from the game's bell.
         if isFirst { data.notificationCardShows = max(data.notificationCardShows, 0) }
@@ -2138,6 +2139,23 @@ final class AppModel {
             }
             insertGame(g, status: .wishlist)
         }
+    }
+
+    /// s-09-play-status: the player's own word on playing a game. Owned games only; `.unset` clears it. No toast: the status line shows it.
+    func playStatus(_ gameID: String) -> PlayStatus { entry(gameID)?.playStatus ?? .unset }
+
+    func setPlayStatus(_ gameID: String, _ play: PlayStatus) {
+        guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }), data.collection[i].status == .owned else { return }
+        let new: PlayStatus? = play == .unset ? nil : play
+        guard data.collection[i].play != new else { return }
+        data.collection[i].play = new
+        Haptics.selection()
+    }
+
+    /// "Still playing?" is asked once per game, ever; any answer or the close button ends it.
+    func markStillPlayingAsked(_ gameID: String) {
+        guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }) else { return }
+        data.collection[i].stillPlayingAsked = true
     }
 
     func setStatus(_ gameID: String, _ status: OwnershipStatus) {

@@ -1488,3 +1488,62 @@ struct ReleaseStateTests {
         #expect(!past.isOnUpcomingList)
     }
 }
+
+
+@Suite("Play status (s-09-play-status)")
+struct PlayStatusTests {
+    private let day: TimeInterval = 86_400
+    private let now = Date(timeIntervalSince1970: 1_797_300_000)
+
+    @Test("an old save with no play key reads as unset and decodes")
+    func oldSaveIsUnset() throws {
+        let old = #"{"gameID":"g","status":"owned","addedAt":0}"#
+        let e = try JSONDecoder().decode(CollectionEntry.self, from: Data(old.utf8))
+        #expect(e.playStatus == .unset)
+    }
+
+    @Test("a status survives a save and load, and Wishlist or Watching never carry one")
+    func roundTripAndOwnedOnly() throws {
+        let owned = CollectionEntry(gameID: "g", status: .owned, addedAt: now, play: .onBreak(reason: .bug, since: now))
+        let back = try JSONDecoder().decode(CollectionEntry.self, from: JSONEncoder().encode(owned))
+        #expect(back.playStatus == .onBreak(reason: .bug, since: now))
+        #expect(CollectionEntry(gameID: "g", status: .wishlist, addedAt: now, play: .playing).playStatus == .unset)
+    }
+
+    @Test("chips toggle: tap sets, tap again clears; a reason sticks to the break and clears on a second tap")
+    func chipsToggle() {
+        var s = PlayStatus.unset.toggling(.onBreak, now: now)
+        #expect(s == .onBreak(reason: nil, since: now))
+        s = s.choosing(.bug)
+        #expect(s.reason == .bug)
+        s = s.choosing(.bug)
+        #expect(s.reason == nil)
+        #expect(s.toggling(.onBreak, now: now) == .unset)
+        #expect(PlayStatus.playing.choosing(.bug) == .playing)
+        #expect(PlayStatus.playing.toggling(.finished, now: now) == .finished(since: now))
+    }
+
+    @Test("the status line reads the words in the spec")
+    func ownedLine() {
+        let aug = Date(timeIntervalSince1970: 1_786_000_000)   // 2026-08-06 UTC
+        #expect(PlayStatus.unset.ownedLine() == "Owned")
+        #expect(PlayStatus.playing.ownedLine() == "Owned, playing now")
+        #expect(PlayStatus.onBreak(reason: nil, since: aug).ownedLine() == "Owned, taking a break since Aug 2026")
+        #expect(PlayStatus.finished(since: aug).ownedLine() == "Owned, finished in Aug 2026")
+    }
+
+    @Test("Still playing is due only for playing, 3 unopened in a row, 21 days or more, and never twice")
+    func stillPlayingRule() {
+        func ups(_ ages: [Double], opened: [Bool]) -> [(at: Date, opened: Bool)] {
+            zip(ages, opened).map { (now.addingTimeInterval(-$0 * day), $1) }
+        }
+        let three = ups([2, 10, 25], opened: [false, false, false])
+        #expect(PlayStatus.stillPlayingDue(status: .playing, asked: false, updates: three, now: now) != nil)
+        #expect(PlayStatus.stillPlayingDue(status: .playing, asked: true, updates: three, now: now) == nil)
+        #expect(PlayStatus.stillPlayingDue(status: .unset, asked: false, updates: three, now: now) == nil)
+        #expect(PlayStatus.stillPlayingDue(status: .onBreak(reason: nil, since: now), asked: false, updates: three, now: now) == nil)
+        #expect(PlayStatus.stillPlayingDue(status: .playing, asked: false, updates: ups([2, 10, 20], opened: [false, false, false]), now: now) == nil)   // 20 days
+        #expect(PlayStatus.stillPlayingDue(status: .playing, asked: false, updates: ups([2, 10, 25], opened: [false, true, false]), now: now) == nil)   // one opened
+        #expect(PlayStatus.stillPlayingDue(status: .playing, asked: false, updates: ups([2, 25], opened: [false, false]), now: now) == nil)   // only 2
+    }
+}
