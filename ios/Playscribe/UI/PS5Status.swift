@@ -26,7 +26,7 @@ struct PS5StatusLines: Equatable {
     init(_ r: Release) {
         switch r.ps5State {
         case .onPS5:
-            primary = "Out on PS5"
+            primary = Self.liveWords(r)
             // A build number the backend read from the PS5 build list (source ps5-builds) is reported, not official: it says so
             // (Iris on #617). VoiceOver reads the same words.
             let reported = Self.isReportedBuild(r)
@@ -53,6 +53,30 @@ struct PS5StatusLines: Equatable {
         var s = PS5StatusLines(r)
         if isReportedBuild(r) { s.version = nil; s.note = nil }
         return s
+    }
+
+    /// bug-152 (Jun, Takashi, beta 4): the words for an update live on PS5 say how we know. A row assumed from a PC post (or one
+    /// counted live only because another platform has it) is "Likely on PS5", the wording the comeback page uses (bug-141, Iris);
+    /// every other live row is "Out on PS5". The update still counts as released either way (docs/ps5-patch-data.md).
+    static let outWords = "Out on PS5"
+    static let likelyWords = "Likely on PS5"
+
+    static func isLikely(_ r: Release) -> Bool {
+        guard r.ps5State == .onPS5, let p = r.ps5 else { return false }
+        return p.verification == .assumed || p.status != .live
+    }
+
+    static func liveWords(_ r: Release) -> String { isLikely(r) ? likelyWords : outWords }
+
+    /// The Details "Status" row (bug-152): the same words, then one plain sentence on how we know. No source names (V-3).
+    static func detailsStatus(_ r: Release) -> String? {
+        guard r.ps5State == .onPS5 else { return nil }
+        if isLikely(r) { return "Likely on PS5. The publisher posted this update for PC and didn’t mention PS5." }
+        switch r.ps5?.verification {
+        case .official: return "Out on PS5. The publisher says it’s out on PS5."
+        case .pending: return "Out on PS5. The publisher’s post doesn’t name PS5, and it isn’t confirmed yet."
+        default: return outWords
+        }
     }
 
     /// True when the PS5 number came from the PS5 build list (reported, not official).

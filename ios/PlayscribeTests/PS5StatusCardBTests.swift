@@ -154,4 +154,34 @@ struct HeroBandHeightTests {
         #expect(PageArtBand.height(pose: .book, landscape: true, ax: false) == 170)
         #expect(PageArtBand.height(pose: .book, landscape: true, ax: true) == 110)
     }
+
+    /// bug-152 (Jun, Takashi, beta 4): "Out on PS5" read the same for official, assumed and pending rows, and Details said only
+    /// "Status Released". An assumed row reads "Likely on PS5" on the page, the list row and the cover chip; Details says how we know.
+    @Test("bug-152: assumed reads Likely on PS5 everywhere; Details explains official, pending and assumed")
+    func statusByHowWeKnow() {
+        let game = CatalogGame(id: "g", name: "G", platforms: [.ps5], coverage: .none)
+        let official = release(ps5: .live), pending = release(ps5: .live, verification: .pending)
+        let assumed = release(ps5: .live, verification: .assumed)
+        #expect(PS5StatusLines(official).primary == "Out on PS5")
+        #expect(PS5StatusLines(pending).primary == "Out on PS5")
+        #expect(PS5StatusLines(assumed).primary == "Likely on PS5")
+        #expect(PS5StatusLines.inPlace(assumed).primary == "Likely on PS5")
+        #expect(UpdateRowText(assumed).status == "Likely on PS5")
+        #expect(UpdateRowText(official).status == "Out on PS5")
+        #expect(FrontCoverPlate.chips(DeckCard(game: game, release: assumed, unread: true, date: day)).first?.text == "Likely on PS5")
+        // A PS5 row still marked announced or unknown, counted live only because PC has it, is likely too.
+        let viaPC = release(ps5: .unknown, verification: .assumed, pcVersion: "1.1")
+        #expect(viaPC.ps5State == .onPS5)
+        #expect(PS5StatusLines(viaPC).primary == "Likely on PS5")
+        // Details: three different sentences, none of them the old bare "Released".
+        let words = [official, pending, assumed].compactMap(PS5StatusLines.detailsStatus)
+        #expect(words.count == 3 && Set(words).count == 3)
+        #expect(PS5StatusLines.detailsStatus(official) == "Out on PS5. The publisher says it’s out on PS5.")
+        #expect(PS5StatusLines.detailsStatus(pending) == "Out on PS5. The publisher’s post doesn’t name PS5, and it isn’t confirmed yet.")
+        #expect(PS5StatusLines.detailsStatus(assumed) == "Likely on PS5. The publisher posted this update for PC and didn’t mention PS5.")
+        // Not live on PS5: no Details sentence from here (the old state words stay).
+        #expect(PS5StatusLines.detailsStatus(release(ps5: .announced)) == nil)
+        // V-3: no source names in any of it.
+        #expect(words.allSatisfy { !$0.contains("Steam") && !$0.contains("http") })
+    }
 }

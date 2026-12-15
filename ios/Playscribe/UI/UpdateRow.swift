@@ -37,7 +37,7 @@ struct UpdateRowText: Equatable {
     /// The PS5 line, from the PS5 row's state only (spec acceptance 3). Pending is never shown to the player.
     static func status(_ r: Release) -> String? {
         switch r.ps5State {
-        case .onPS5: "Out on PS5"
+        case .onPS5: PS5StatusLines.liveWords(r)   // "Likely on PS5" when assumed (bug-152)
         case .announced: "Announced for PS5"
         case .reported: r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
         case .notPlanned: "Not planned for PS5"
