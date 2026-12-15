@@ -142,6 +142,32 @@ for (let offset = 0; ; offset += 500) {
   }
   if (page.length < 500) break
 }
+// bug-140: a game the feed tracks that the PS5 query above missed must still be found by search. A PS4 game (Stardew Valley, Monster Hunter: World)
+// plays on PS5: it gets `b` only ("Plays on PS5 since"). One IGDB no longer lists on PS5 (The Witcher 3: Wild Hunt Remastered, unreleased) gets neither date
+// and reads "Release date TBA". Never a PS5 release date. Only games in the feed's index are added, any type or edition.
+//   npm run ps5-index -- --feed-index /path/to/feed/v1/index.json
+if (args.includes('--feed-index')) {
+  const feedGames = (JSON.parse(readFileSync(args[args.indexOf('--feed-index') + 1]!, 'utf8')) as { games: { igdbId?: number }[] }).games
+  const have = new Set(games.map((g) => g.i))
+  const wanted = [...new Set(feedGames.map((g) => g.igdbId).filter((i): i is number => typeof i === 'number' && !have.has(i)))]
+  let added = 0
+  for (let i = 0; i < wanted.length; i += 100) {
+    const page = await igdb.query<any>(
+      'games',
+      `fields name,first_release_date,cover.image_id,${artworkFields(artworkType)},release_dates.date,release_dates.platform,release_dates.status,release_dates.date_format,` +
+        'alternative_names.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,total_rating_count;' +
+        `where id = (${wanted.slice(i, i + 100).join(',')}); limit 100;`,
+    )
+    for (const g of page) {
+      const company = (role: string) => (g.involved_companies ?? []).find((c: any) => c[role])?.company?.name
+      const dates = datesOf(g.id, g.release_dates)
+      if (dates.d) continue // IGDB gives it a PS5 date now, so the PS5 query above would have returned it
+      games.push({ i: g.id, n: g.name, b: dates.b, ...firstRelease(g, dates), ...aliasesField(g), v: company('developer'), p: company('publisher'), c: g.cover?.image_id, a: artOf(g.artworks), s: squareOf(g.artworks), t: tones.get(g.id), r: g.total_rating_count ?? 0 })
+      added++
+    }
+  }
+  console.log(`feed-index: ${added} PS4-only games with feed coverage added (${wanted.length} feed games were not on the PS5 list)`)
+}
 if (args.includes('--early-diagnostic')) {
   const today = new Date().toISOString().slice(0, 10)
   console.log(`early-diagnostic: ${earlyRows.length} of ${games.length} games have a PS5 row (any status) before their index date d`)
