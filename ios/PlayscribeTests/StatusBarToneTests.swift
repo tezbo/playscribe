@@ -138,4 +138,20 @@ struct StatusBarToneWindowTests {
         let hero = CGRect(x: 0, y: 0, width: 400, height: 300)
         #expect(StatusBarTone.isLight(current: false, barBottom: bar, art: [hero], coverUp: false, tour: true))
     }
+
+    /// bug-147: on the Closed cover the clock sits 100 to 150 pt down, so a game page's header (41 to 171 pt) is under it, and the Library cover
+    /// stops holding the glyphs light once its bottom passes the Wi-Fi, not once it has left the screen.
+    @Test func closedClockBandFollowsTheGlyphsNotTheBar() {
+        let band = StatusBarTone.closedClockBand
+        let header = CGRect(x: 0, y: 41, width: 466, height: 130)
+        #expect(StatusBarTone.isLight(current: false, barBottom: 2, art: [header], coverUp: false, clockMinX: 356, clockBand: band))
+        #expect(!StatusBarTone.isLight(current: false, barBottom: 2, art: [header], coverUp: false, clockMinX: 356))
+        let cover = CGRect(x: 0, y: -300, width: 466, height: 300 + 140)   // bottom at 140, above the Wi-Fi's foot
+        #expect(!StatusBarTone.isLight(current: true, barBottom: 2, art: [cover], coverUp: false, clockMinX: 356, clockBand: band))
+        let higher = CGRect(x: 0, y: -300, width: 466, height: 300 + 160)
+        #expect(StatusBarTone.isLight(current: true, barBottom: 2, art: [higher], coverUp: false, clockMinX: 356, clockBand: band))
+        // art that ends above the clock (a 20 to 90 pt strip) is not under it
+        let strip = CGRect(x: 0, y: 20, width: 466, height: 70)
+        #expect(!StatusBarTone.isLight(current: false, barBottom: 2, art: [strip], coverUp: false, clockMinX: 356, clockBand: band))
+    }
 }

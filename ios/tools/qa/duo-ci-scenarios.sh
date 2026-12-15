@@ -400,7 +400,11 @@ clockpale) # bug-137 (Jun, beta 3): the clock and Wi-Fi go white on a pale page.
   # bug-137b (Quinn, 13 Dec): Tabletop Library on a fresh launch and after a fold: the clock must read dark on the cream band.
   launch -qaToneLog YES -qaRoute library/playing; fold 90 portrait; sleep 1; snap clockpale 4a-tabletop-library-first; tonelog 4a-tt-first 8
   sleep 5; snap clockpale 4b-tabletop-library-settled; tonelog 4b-tt-settled 8
-  fold 180 portrait; sleep 3; fold 90 portrait; sleep 2; snap clockpale 4c-tabletop-library-after-fold; tonelog 4c-tt-after-fold 8 ;;
+  fold 180 portrait; sleep 3; fold 90 portrait; sleep 2; snap clockpale 4c-tabletop-library-after-fold; tonelog 4c-tt-after-fold 8
+  # bug-147 (Jun, beta 4): the Closed clock over a game page's art (dark art: dawnwalker; bright art: minecraft), and the Library clock while the cover leaves.
+  launch -qaToneLog YES -qaRoute gamepage/dawnwalker; sleep 4; snap clockpale 5a-closed-gamepage-dark-art; tonelog 5a-gp-dark 4
+  launch -qaToneLog YES -qaRoute gamepage/minecraft; sleep 4; snap clockpale 5b-closed-gamepage-bright-art; tonelog 5b-gp-bright 4
+  launch -qaToneLog YES -qaRoute library/playing; sleep 3; (sim-use swipe --from 233,560 --to 233,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1 &); for k in 1 2 3 4; do snap clockpale 5c-closed-library-leaving-$k; done; tonelog 5c-leaving 10 ;;
 unfoldupdate) # bug-075: an update open in Closed stays the update through Open portrait, Book, Tabletop and back (J-1, pose parity)
   launch -qaRoute release/dawnwalker/dawnwalker@1.1; snap unfoldupdate 1-closed
   fold 180 portrait; sleep 3; snap unfoldupdate 2-open-portrait
