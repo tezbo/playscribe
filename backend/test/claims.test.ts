@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
 import { looksLikePatch } from '../src/ingest/adapters.ts'
-import { isNewsOnlyTitle, isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcTitledPost, statedLiveTime } from '../src/ingest/claims.ts'
+import { isNewsOnlyTitle, isAnnouncementTitle, isTestBuildPost, pcScopedPost, pcToolTitle, pcTitledPost, statedLiveTime } from '../src/ingest/claims.ts'
 import { nameRelease } from '../src/ingest/classify.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import * as store from '../src/store.ts'
@@ -522,4 +522,12 @@ test('a title that names the PC build or a Steam-only feature alone is PC-only; 
     'Patch 1.4 notes: PS5 and PC versions', 'Hotfix now live on Steam', 'Steam Deck Support and Japanese Localization',
   ])
     assert.ok(!pcTitledPost(t), t)
+})
+
+
+test('bug-142: a title naming a PC-only modding tool is not a PS5 update; one joined to other work, or naming PlayStation, is', () => {
+  for (const t of ['Hogwarts Legacy Game and Creator Kit Patch Notes - 10 Jun 2025', 'Darkest Dungeon II - Darkside Modding Update', 'Exodus SDK Hotfix', 'Alpha Editor Patch', 'Level Editor Quick Patch!', 'Metal Suits Map Editor: Update Notes! #2.', 'Human: Fall Flat - 07/09 Workshop Hotfix', 'Free "Modding Tool" Update - Out Now!'])
+    assert.ok(pcToolTitle(t) && pcTitledPost(t), t)
+  for (const t of ['MW5 CLANS MODDING EDITOR AND GAME UPDATE', 'Custom Campaign Difficulty and Modding Tools Update', 'Patch 1.2: new level, editor tweaks and fixes', 'Creator Kit patch notes now on PS5', 'Update 1.4 for PC, PS5 and Xbox: Level Editor', 'Hotfix 1.0.5'])
+    assert.ok(!pcToolTitle(t), t)
 })
