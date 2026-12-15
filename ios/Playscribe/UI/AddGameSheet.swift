@@ -33,6 +33,8 @@ struct AddGameSheet: View {
     @State private var custom = false
     @State private var customName = ""
     @State private var customPlatform: Platform = .ps5
+    /// bug-148: the known game a typed name matched, offered before saving it as typed.
+    @State private var typedMatch: CatalogGame?
     /// GR-7: games picked so far; kept while the query changes.
     @State private var picked: [String: CatalogGame] = [:]
     @State private var pickOrder: [String] = []
@@ -569,19 +571,34 @@ struct AddGameSheet: View {
                         ForEach([Platform.ps5, .xboxSeries, .switch2, .pc], id: \.self) { Text($0.label).tag($0) }
                     }
                 } footer: {
-                    Text("\(Brand.name) won’t invent patch information for this game. Its journal stays empty until coverage exists.")
+                    // bug-148: "until coverage exists" promised a day that never comes for a game added by hand.
+                    Text("\(Brand.name) won’t invent patch information for a game you add yourself.")
                 }
                 Section {
                     Button("Add as \(status.label)") {
-                        let name = customName.trimmingCharacters(in: .whitespaces)
-                        add(CatalogGame(id: "custom-\(Int(Date.now.timeIntervalSince1970))", name: name, platforms: [customPlatform],
-                                        coverage: .none, custom: true))
+                        // bug-148 (Iris, pick B): a name the feed knows (Upcoming, release day) offers the real game first.
+                        if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games), model.entry(g.id) == nil {
+                            typedMatch = g
+                        } else {
+                            addAsTyped()
+                        }
                     }
                     .disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
                     Button("Back to list") { custom = false }
                 }
             }
         }
+        // bug-148 (Iris, 15 Dec): short enough for AX5; no Cancel, as Back to list stays on the form.
+        .alert(typedMatch.map { "Did you mean \($0.name)?" } ?? "", isPresented: Binding(get: { typedMatch != nil }, set: { if !$0 { typedMatch = nil } }),
+               presenting: typedMatch) { g in
+            Button("Add \(g.name)") { typedMatch = nil; add(g) }
+                .keyboardShortcut(.defaultAction)
+            Button("Add as typed") { typedMatch = nil; addAsTyped() }
+        } message: { g in
+            Text(g.ps5AvailabilityLine + ".")
+        }
+        // The match step needs the Upcoming and release-day games, which only the Upcoming tab loads otherwise.
+        .task { if UpcomingStore.shared.games.isEmpty { await UpcomingStore.shared.load() } }
     }
 
     /// Every method lands here: sure matches not yet in the library are pre-ticked, the rest wait.
@@ -593,6 +610,12 @@ struct AddGameSheet: View {
         for m in found { if let g = m.best, model.entry(g.id) == nil, picked[g.id] == nil { toggle(g) } }
         matches = found
         if found.isEmpty { Haptics.warning() }
+    }
+
+    /// The custom form's game, as typed (title case when typed all lowercase, bug-148).
+    private func addAsTyped() {
+        add(CatalogGame(id: "custom-\(Int(Date.now.timeIntervalSince1970))", name: CatalogGame.titleCased(customName),
+                        platforms: [customPlatform], coverage: .none, custom: true))
     }
 
     private func add(_ g: CatalogGame) {

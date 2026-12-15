@@ -141,6 +141,8 @@ struct NoUpdatesLine: View {
     @Environment(\.viewOnlyStage) private var viewOnly
     /// The "checked, nothing yet" line. Only a game in the library promises to tell the reader (Tabletop's lower half, Iris): a game
     /// that is only being browsed has no alert to promise, so it says the plain fact.
+    /// bug-148 (Iris): a game the player added by hand has no update source, and nothing will look for one; say so plainly.
+    static let addedByYouLine = "Added by you. \(Brand.name) can’t get PS5 updates for this game, so none will show here."
     static func checkedCopy(tabletop: Bool, inLibrary: Bool) -> String {
         "No PS5 updates found yet."   // bug-104 (Ezra): about what Playscribe has found, not a claim about the game
     }
@@ -158,7 +160,7 @@ struct NoUpdatesLine: View {
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         } else {
-            Text("\(Brand.name) isn’t tracking this game’s updates yet.")
+            Text(model.game(gameID)?.isAddedByYou == true ? Self.addedByYouLine : "\(Brand.name) isn’t tracking this game’s updates yet.")
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         }
     }

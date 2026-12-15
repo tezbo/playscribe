@@ -1716,7 +1716,7 @@ extension AppModel {
         case .unread: p.newUpdate = true; p.newUpdateInline = true
         case .recent, .older: p.lead = "Updated"
         case .none:
-            if state.text == "TBA" { p.date = "Release date TBA" }
+            if state.text == "TBA" { p.date = row.game.isAddedByYou ? CatalogGame.addedByYou : "Release date TBA" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { p.lead = "Released" }
             else { p.lead = "Expected" }
         case .playsOnPS5, .notOnPS5: break

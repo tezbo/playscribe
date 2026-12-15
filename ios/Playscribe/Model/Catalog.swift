@@ -96,6 +96,8 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     var ps5DateLine: String? {
         if earlyAccess == true { return "Early access" }
         if let line = notOnPS5Line { return line }
+        // bug-148 (Iris): a game the player typed in has no date to wait for; "Release date TBA" made it look broken.
+        if isAddedByYou { return Self.addedByYou }
         if releasePrecision == .tbd || releaseDate == nil && playableSince == nil { return "Release date TBA" }
         // GR-5: a future date never says "Released", and says only as much as is known.
         if releaseState() == .upcoming, let d = releaseDate?.isoDay { return Self.outLine(d, precision: releasePrecision ?? .day) }
@@ -111,6 +113,36 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         if let b = playableSince?.isoDay { return Self.playsLine(since: b) }
         if let d = releaseDate?.isoDay, d < launch { return Self.playsLine(since: nil) }
         return nil
+    }
+
+    /// bug-148: added by hand from Add's "Add … yourself", with no date of its own.
+    var isAddedByYou: Bool { custom == true && releaseDate == nil && playableSince == nil }
+    static let addedByYou = "Added by you"
+
+    /// bug-148 (Iris): a name typed all in lowercase is saved in title case ("dome keeper" → "Dome Keeper"); small joining words stay
+    /// lowercase unless first. Any other casing is the player's own ("eFootball", "NBA 2K26") and is kept.
+    static func titleCased(_ typed: String) -> String {
+        let name = typed.trimmingCharacters(in: .whitespaces)
+        guard name == name.lowercased(), name != name.uppercased() else { return name }
+        let small: Set<String> = ["a", "an", "and", "at", "for", "in", "of", "on", "or", "the", "to"]
+        return name.split(separator: " ", omittingEmptySubsequences: true).enumerated().map { i, w in
+            let word = String(w)
+            return i > 0 && small.contains(word) ? word : word.prefix(1).uppercased() + word.dropFirst()
+        }.joined(separator: " ")
+    }
+
+    /// bug-148: the words of a name for matching a typed one: lowercase letters and digits, everything else a space.
+    static func matchKey(_ name: String) -> String {
+        name.lowercased().map { $0.isLetter || $0.isNumber ? $0 : " " }.split(separator: " ").joined(separator: " ")
+    }
+
+    /// bug-148 (Iris, pick B): the game a typed name means, from games the feed knows but search may lack (Upcoming, release day).
+    static func typedMatch(_ typed: String, in games: [CatalogGame]) -> CatalogGame? {
+        let key = matchKey(typed)
+        guard !key.isEmpty else { return nil }
+        // Only a single match is offered (Iris): two games with that name would make the question a guess.
+        let found = games.filter { matchKey($0.name) == key }
+        return found.count == 1 ? found[0] : nil
     }
 
     /// "Plays on PS5 since Mar 2021" for a date on or after the PS5 launch (never a future one);
@@ -205,6 +237,7 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// GR-1: when the game is (or will be) out on PS5, for games with no notes yet.
     var ps5AvailabilityLine: String {
         if let line = notOnPS5Line { return line }
+        if isAddedByYou { return Self.addedByYou }
         // A PS4-only game that plays on PS5 has no PS5 date, and is not "TBA" (Terry: PS4 games on PS5 count).
         if playsOnPS5AsPS4, let b = playableSince?.isoDay { return Self.playsLine(since: b) }
         guard releasePrecision != .tbd, let d = releaseDate?.isoDay else { return "Release date TBA" }
