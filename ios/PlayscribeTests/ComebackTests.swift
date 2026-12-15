@@ -88,4 +88,13 @@ struct ComebackTests {
         let fixesOnly = ComebackSummary(releases: [Self.releases[2]], since: Self.at("2026-10-01"), finished: true)
         #expect(!fixesOnly.addsSomething)
     }
+
+    @Test func remindMeTonightIsSevenOrAnHourLater() {
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "Australia/Sydney")!
+        let noon = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 12))!
+        let seven = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 19))!
+        #expect(ComebackReminder.fireDate(now: noon, calendar: cal) == seven)
+        let late = cal.date(from: DateComponents(year: 2026, month: 12, day: 15, hour: 18, minute: 30))!
+        #expect(ComebackReminder.fireDate(now: late, calendar: cal) == late.addingTimeInterval(3600), "after 6 pm: in 1 hour")
+    }
 }

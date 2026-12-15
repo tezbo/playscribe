@@ -115,6 +115,8 @@ struct NavState: Codable, Hashable {
     var selected: [String: String]?
     /// J-1: a release pushed as its own screen (Closed and open portrait).
     var detailReleaseID: String?
+    /// s-09: the comeback page pushed over the open game (spec part 2). nil: not shown.
+    var comebackOpen: Bool?
     /// D-13: the chapter last opened, per game.
     var chapters: [String: Chapter]?
     /// R-7 (0.5.6): the Companion section's World / Tips filter, per game (only used when the game has both kinds).
@@ -675,6 +677,25 @@ final class AppModel {
     func entry(_ gameID: String) -> CollectionEntry? { data.collection.first { $0.gameID == gameID } }
 
     /// Every visible release for a game, newest first. Pending releases are never shown.
+    /// s-09: the QA route's stand-in for a play status (break date, reason). The real one comes from the game's play status.
+    struct QAComeback { var since: Date; var finished: Bool; var lead: ComebackLead; var reasonLine: String? }
+    @ObservationIgnored var qaComeback: QAComeback?
+
+    /// s-09: what the comeback page shows for a game, or nil when it has nothing to show (no update since the break, or a finished game
+    /// whose updates add nothing new).
+    func comebackContent(_ gameID: String) -> ComebackContent? {
+        guard let q = qaComeback else { return nil }
+        let summary = ComebackSummary(releases: releases(gameID), since: q.since, finished: q.finished)
+        guard !summary.isEmpty, !q.finished || summary.addsSomething else { return nil }
+        return ComebackContent(summary: summary, lead: q.lead, reasonLine: q.reasonLine)
+    }
+
+    func closeComeback() { nav.comebackOpen = nil }
+
+    /// "Jump back in": sets the game to Playing. Draft (#993): the play status it writes lands with #992; until then the page only
+    /// shows the "Back in Playing now." step.
+    func comebackJumpBackIn(_ gameID: String) {}
+
     func releases(_ gameID: String) -> [Release] {
         let now = clock
         return (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
@@ -1164,6 +1185,7 @@ final class AppModel {
         let back = nav.returnTab
         nav.gameID = nil
         nav.detailReleaseID = nil
+        nav.comebackOpen = nil
         nav.returnTab = nil
         if let back { nav.tab = back }
     }
@@ -1518,6 +1540,20 @@ final class AppModel {
             if let g = fixtures.games.first(where: { $0.id == parts[0] }) { addGames([g], status: .owned) }
             qaLaunchOnly = true
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
+        // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/drifted|/finished]" opens that game's comeback page, the break
+        // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
+        case "comeback" where !parts.isEmpty:
+            let gameID = parts[0]
+            let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
+                .sorted { $0.announcedAt > $1.announcedAt }
+            let since = (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
+            let kind = parts.count > 1 ? parts[1] : ""
+            qaComeback = QAComeback(since: since, finished: kind == "finished", lead: kind == "bug" ? .fixes : .new,
+                                    reasonLine: ["bug": "You took a break for a bug or crash.", "waiting": "You took a break for new content.",
+                                                 "drifted": "You took a break for no particular reason."][kind])
+            openGame(gameID, chapter: .updates)
+            nav.detailReleaseID = nil
+            nav.comebackOpen = true
         case "plus-demo": resetDemo(); PlusStore.shared.qaShowDemoMonth()
         // QA (INTERNAL, s-07-library-sorts): "sort/<updated|added|released|name>" is the demo Library with that sort active.
         case "sort" where parts.count == 1:
