@@ -592,8 +592,8 @@ struct AddGameSheet: View {
         // bug-148 (Iris, 15 Dec): short enough for AX5; no Cancel, as Back to list stays on the form.
         .alert(typedMatch.map { "Did you mean \($0.name)?" } ?? "", isPresented: Binding(get: { typedMatch != nil }, set: { if !$0 { typedMatch = nil } }),
                presenting: typedMatch) { g in
+            // First, not the system's default button: its blue fill under our orange label had no contrast (1a0f372 stills).
             Button("Add \(g.name)") { typedMatch = nil; add(g) }
-                .keyboardShortcut(.defaultAction)
             Button("Add as typed") { typedMatch = nil; addAsTyped() }
         } message: { g in
             Text(g.ps5AvailabilityLine + ".")

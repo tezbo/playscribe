@@ -1779,7 +1779,7 @@ extension AppModel {
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:
             // The pill is the short form; VoiceOver gets the full words (Iris, 6589abf).
-            if state.text == "TBA" { when = "release date to be announced" }
+            if state.text == "TBA" { when = row.game.isAddedByYou ? "added by you" : "release date to be announced" }
             else if row.game.releaseState().map({ $0 != .upcoming }) ?? false { when = "released \(state.text)" }
             else { when = "expected \(state.text)" }
         }

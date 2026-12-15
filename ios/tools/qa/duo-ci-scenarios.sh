@@ -1103,9 +1103,13 @@ selfadd) # bug-148: the "Add … yourself" form, its "Did you mean" alert (a rel
     sz=${v%%:*}; rest=${v#*:}; c=${rest%:*}; pose=${rest##*:}; n="$sz-$pose"
     launch -qaRoute "add/custom/$nm" -UIPreferredContentSizeCategoryName $c; [ $pose = tabletop ] && { fold 90 portrait; sleep 3; }
     sleep 4; snap selfadd "$n-1-form"
+    # AX5 Closed: the Add button is below the first screen and not built until scrolled to.
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addCustomSave' || { sim-use swipe --from 200,520 --to 200,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; }
     tapline '#addCustomSave'; snap selfadd "$n-2-did-you-mean"
     tapline 'Button +"Add as typed"'; sleep 2; snap selfadd "$n-3-library"
-    [ $pose = closed ] && { scroll_end 233,560 233,120 portrait; snap selfadd "$n-4-tile"; }
+    # Closed: swipe on the cover, not the pinned alerts offer at the bottom, until the new tile is on screen.
+    [ $pose = closed ] && { for k in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tile-custom-' && break
+      sim-use swipe --from 200,300 --to 200,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap selfadd "$n-4-tile"; }
     tapline '#tile-custom-'; sleep 2; snap selfadd "$n-5-page"
   done ;;
 video) # row 9: hinge sweep recording with frame timing
