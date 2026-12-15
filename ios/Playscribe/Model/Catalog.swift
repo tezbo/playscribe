@@ -133,7 +133,7 @@ struct CatalogGame: Codable, Hashable, Identifiable {
 
     /// bug-148: the words of a name for matching a typed one: lowercase letters and digits, everything else a space.
     static func matchKey(_ name: String) -> String {
-        name.lowercased().map { $0.isLetter || $0.isNumber ? $0 : " " }.split(separator: " ").joined(separator: " ")
+        String(name.lowercased().map { $0.isLetter || $0.isNumber ? $0 : " " }).split(separator: " ").joined(separator: " ")
     }
 
     /// bug-148 (Iris, pick B): the game a typed name means, from games the feed knows but search may lack (Upcoming, release day).

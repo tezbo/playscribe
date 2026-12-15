@@ -577,13 +577,14 @@ struct AddGameSheet: View {
                 Section {
                     Button("Add as \(status.label)") {
                         // bug-148 (Iris, pick B): a name the feed knows (Upcoming, release day) offers the real game first.
-                        if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games), model.entry(g.id) == nil {
+                        if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games + UpcomingStore.shared.releasedRecently), model.entry(g.id) == nil {
                             typedMatch = g
                         } else {
                             addAsTyped()
                         }
                     }
                     .disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .accessibilityIdentifier("addCustomSave")
                     Button("Back to list") { custom = false }
                 }
             }

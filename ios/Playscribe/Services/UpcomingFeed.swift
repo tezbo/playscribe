@@ -7,6 +7,8 @@ import Observation
 final class UpcomingStore {
     static let shared = UpcomingStore()
     private(set) var games: [CatalogGame] = []
+    /// bug-148: the feed's release-day games (status released, kept 3 days), which `games` leaves out.
+    private(set) var releasedRecently: [CatalogGame] = []
     private(set) var failed = false
     private(set) var extras: [Int: Extras] = [:]
     private(set) var loading = false
@@ -59,7 +61,7 @@ final class UpcomingStore {
         failed = !anyFresh && all.isEmpty
         extras = Dictionary(all.map { ($0.igdbId, Extras(summary: $0.summary, genres: ($0.genres ?? []).map(GameBasics.displayGenre), trailerId: $0.trailerId, move: $0.move)) },
                             uniquingKeysWith: { a, _ in a })
-        let mapped = all.filter { $0.status != "released" }.map { e -> CatalogGame in
+        let mapped = all.map { e -> CatalogGame in
             let precision = e.datePrecision.flatMap(DatePrecision.init(rawValue:)) ?? (e.date == nil ? .tbd : .day)
             var g = PS5Index.shared.entry(igdb: e.igdbId).map { PS5Index.shared.game($0) }
                 ?? CatalogGame(id: "igdb-\(e.igdbId)", name: e.name, platforms: [.ps5], igdbID: e.igdbId, coverImageID: e.coverId, coverage: .none)
@@ -67,7 +69,10 @@ final class UpcomingStore {
             g.releasePrecision = precision
             return g
         }
-        games = mapped.sorted { CatalogGame.upcomingOrder($0, $1) }.prefix(120).map { $0 }
+        let isReleased = Set(all.filter { $0.status == "released" }.map(\.igdbId))
+        games = mapped.filter { !isReleased.contains($0.igdbID ?? -1) }.sorted { CatalogGame.upcomingOrder($0, $1) }.prefix(120).map { $0 }
+        // bug-148: games whose exact day came in the last 3 days (release day), for Add's "Did you mean" step; not on the Upcoming list.
+        releasedRecently = mapped.filter { isReleased.contains($0.igdbID ?? -1) }
         NotificationService.shared.notifyDateMoves()
     }
 }
