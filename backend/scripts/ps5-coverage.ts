@@ -21,7 +21,11 @@ export type CoverageState = 'covered' | 'allowed' | 'allow expired' | 'no feed f
 
 export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOString().slice(0, 10)) => {
   const cutoff = new Date(Date.parse(today) - 365 * 86400_000).toISOString().slice(0, 10)
-  const index = (read(here('../../ios/Playscribe/Resources/Data/ps5-index.json')).games as { i: number; n: string; d?: string | null; b?: string | null; q?: string }[]).slice(0, top)
+  // The measured set is pinned (ps5-coverage-top300.json): the first 300 of the index as it stood before the 15 Dec 2026 rebuild. A rebuild re-ranks the
+  // index by popularity, and that alone moved the number from 223 of 276 to 173 of 251. A game the index no longer holds is not measured.
+  const all = read(here('../../ios/Playscribe/Resources/Data/ps5-index.json')).games as { i: number; n: string; d?: string | null; b?: string | null; q?: string }[]
+  const byId = new Map(all.map((g) => [g.i, g]))
+  const index = (read(here('ps5-coverage-top300.json')).ids as number[]).map((id) => byId.get(id)).filter((g): g is (typeof all)[number] => !!g).slice(0, top)
   const allow = new Map((read(here('./ps5-coverage-allow.json')) as { igdbId: number; reason: string; checked: string }[]).map((a) => [a.igdbId, a]))
   const recheckBy = new Date(Date.parse(today) - 90 * 86400_000).toISOString().slice(0, 10)
   const feed = read(`${dir}/v1/index.json`).games as { id: string; igdbId: number; name: string }[]

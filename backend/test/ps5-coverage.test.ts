@@ -12,9 +12,11 @@ test('coverage: games with a TBD PS5 date and no day are left out of the release
   writeFileSync(join(dir, 'v1', 'index.json'), JSON.stringify({ games: [] }))
   const { rows } = ps5Coverage(dir, 300, '2026-12-07')
   const names = new Set(rows.map((r) => r.name))
-  for (const n of ['Phantom Blade: Executioners', 'Rideshare "Stimulator"', 'Euro Truck Simulator 2', 'Supermarket Simulator', 'Pao Pao']) assert.ok(!names.has(n), `${n} is not out on PS5 yet`)
+  for (const n of ['Phantom Blade: Executioners', 'Rideshare "Stimulator"', 'Euro Truck Simulator 2', 'Pao Pao']) assert.ok(!names.has(n), `${n} is not out on PS5 yet`)
   assert.ok(names.has('Grand Theft Auto VI'), 'a dated, released game is still counted')
   assert.ok(names.has('Kingdom Hearts III'))
+  // Supermarket Simulator was TBD on 7 Dec; the 15 Dec index rebuild gives it PS5 release 12 Nov 2026, so it is a dated game now.
+  assert.ok(names.has('Supermarket Simulator'), 'a game IGDB now dates as out on PS5 is counted')
 })
 
 test('coverage: a TBD PS5 date with a PS4 date (DayZ, which plays on PS5) still counts', () => {
