@@ -38,7 +38,7 @@ struct ComebackAlertTests {
 
     @Test func aBugBreakHearsTheFixCountWhenTheUpdateListsFixes() {
         #expect(body(Self.fixes, [Self.fixes, Self.content], reason: .bug) == "Hades II Patch 3 lists 2 fixes.", "a PC-only line is not counted")
-        #expect(body(Self.content, [Self.content], reason: .bug) == "Hades II Patch 2 is out. 1 update since your break.",
+        #expect(body(Self.content, [Self.content], reason: .bug) == "Hades II Patch 2 is out, the first update since your break.",
                 "no fixes listed: the plain words, never a claim about the bug")
     }
 
@@ -52,6 +52,12 @@ struct ComebackAlertTests {
         #expect(body(Self.fixes, [Self.fixes, Self.content], reason: nil) == "Hades II Patch 3 is out. 2 updates since your break.")
         #expect(body(Self.content, [Self.fixes, Self.content], reason: nil, finished: true) == "Hades II Patch 2 is out. 2 updates since you finished.",
                 "a finished game: no reason, its own words")
+    }
+
+    @Test func oneUpdateIsTheFirstSince() {
+        #expect(body(Self.fixes, [Self.fixes], reason: nil) == "Hades II Patch 3 is out, the first update since your break.")
+        #expect(body(Self.content, [Self.content], reason: nil, finished: true) == "Hades II Patch 2 is out, the first update since you finished.")
+        #expect(body(Self.silent, [Self.silent], reason: nil) == "No patch notes found yet for Hades II Hotfix 4, the first update since your break.")
     }
 
     @Test func missingNotesStillLead() {
