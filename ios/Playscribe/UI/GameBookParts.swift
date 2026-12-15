@@ -307,7 +307,6 @@ struct ReleasePage: View {
                 Spacer(minLength: 0)
                 if r.isPS5Listed && shareBesideTitle { ShareUpdateButton(release: r) }
             }
-            if r.isPS5Listed && !shareBesideTitle && !inPlace { HStack { Spacer(minLength: 0); ShareUpdateButton(release: r) } }
             if let h = ps5Page ? r.ps5Headline : r.headline {
                 WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 5 : 3, color: nil)
             }
@@ -315,13 +314,23 @@ struct ReleasePage: View {
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             // No headline in the feed: no subtitle at all, never a filler (bug-078). Date and read time share one row (a gap, not a dot); at AX sizes they stack.
             let dateRow = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
-            dateRow {
-                Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
-                if let read = r.readTimeLabel(ps5Page: ps5Page) {
-                    Text(read.text).accessibilityLabel(read.spoken)
+            // bug-156 theme 2, second pass: at AX sizes Share no longer takes a row of its own (68 pt with its gaps): it ends the date row,
+            // and the date and read time stop at AX3, so the PS5 status reaches the first screen (lane stills 49670872690: the date
+            // was on it, the status still under the fold).
+            HStack(alignment: .top, spacing: 8) {
+                dateRow {
+                    Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
+                    if let read = r.readTimeLabel(ps5Page: ps5Page) {
+                        Text(read.text).accessibilityLabel(read.spoken)
+                    }
+                }
+                .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .dynamicTypeSize(...(typeSize.isAccessibilitySize ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+                if r.isPS5Listed && !shareBesideTitle && !inPlace {
+                    Spacer(minLength: 0)
+                    ShareUpdateButton(release: r)
                 }
             }
-            .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             // Closed's update page is a pushed page with no More: the copy glyph sits inline at the end of the version line, beside the
             // number it copies (Iris, #731). Other poses carry Copy PS5 version in More.
             if duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil {
