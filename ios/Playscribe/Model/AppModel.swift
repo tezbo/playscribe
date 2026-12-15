@@ -352,6 +352,10 @@ final class AppModel {
     var deckSelection: String?
     /// Tabletop's Links sheet (J-11).
     var linksSheetOpen = false
+    /// s-09-play-status: the game whose "Still playing?" card is on its reason step (the break is already set, so the card is no longer due).
+    var stillPlayingAsking: String?
+    /// QA (INTERNAL, route playstatus/<game>/still): a game set to Playing now shows its "Still playing?" card without three real unopened updates.
+    var qaForceStillPlaying = false
     /// More > Share (0.5.6 hotfix): the update whose card the share sheet is showing.
     var shareReleaseID: String?
     /// More > Swap sides (D-10, 0.5.6 hotfix): each bump flips Contents and Page.
@@ -1399,6 +1403,13 @@ final class AppModel {
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
+            // add/break (s-09-play-status): Type it, no keyboard, with "Taking a break" chosen so the reason row shows.
+            if parts.first == "break" {
+                addSheetMethod = .typeIt
+                addDraft = AddDraft(status: .owned, query: "", picked: [:], pickOrder: [], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil,
+                                    play: .onBreak(reason: nil, since: Date(timeIntervalSince1970: 1_786_000_000)))
+            }
             // add/custom/<name> (bug-148): the "Add … yourself" form with that name typed (`+` for a space), as from a search with no match.
             if parts.first == "custom" {
                 addSheetMethod = .typeIt
@@ -1931,6 +1942,23 @@ final class AppModel {
             openGame(parts[0], chapter: .news)
             nav.detailReleaseID = nil
             linksSheetOpen = false
+        // QA (INTERNAL): `playstatus/<game>/<playing|break|reason|finished|still>` (s-09-play-status): that game's page with the game Owned and its
+        // play status set (reason = a break for a bug or crash since Aug 2026; still = Playing now with the "Still playing?" card showing).
+        case "playstatus" where parts.count == 2:
+            if entry(parts[0]) == nil, let g = game(parts[0]) { addGames([g], status: .owned) }
+            setStatus(parts[0], .owned)
+            let aug = Date(timeIntervalSince1970: 1_786_000_000)
+            switch parts[1] {
+            case "playing": setPlayStatus(parts[0], .playing)
+            case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug))
+            case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug))
+            case "finished": setPlayStatus(parts[0], .finished(since: aug))
+            case "still": setPlayStatus(parts[0], .playing); qaForceStillPlaying = true
+            default: break
+            }
+            openGame(parts[0], chapter: .updates)
+            nav.detailReleaseID = nil
+            linksSheetOpen = false
         case "close": player = nil; addSheetOpen = false; simulatedScan = false; simulatedSay = nil; settingsOpen = false; linksSheetOpen = false; tagExplainer = nil; keepCurrentDetailsOpen = false; addSearchFocus = false
         case "fill-library" where parts.count == 1:
             // QA: a library of N games (the demo set plus popular PS5 games), for layout tests.
@@ -2056,7 +2084,8 @@ final class AppModel {
     }
 
     /// GR-7: add one or more games with a single Undo. A future game defaults to Wishlist (GR-5).
-    func addGames(_ list: [CatalogGame], status: OwnershipStatus) {
+    /// `play` (s-09-play-status): what the player said on the Add sheet; it sticks only to games that end up Owned (an upcoming game goes to Wishlist).
+    func addGames(_ list: [CatalogGame], status: OwnershipStatus, play: PlayStatus = .unset) {
         let new = list.filter { entry($0.id) == nil }
         guard !new.isEmpty else { return }
         #if INTERNAL
@@ -2066,7 +2095,7 @@ final class AppModel {
         func lap(_ name: String) { laps.append("\(name) \((ContinuousClock.now - clock0).formatted(.units(allowed: [.milliseconds], width: .narrow)))") }
         defer { Logger(subsystem: "co.codeconnectors.playscribe", category: "add").info("addGames \(laps.joined(separator: "; "), privacy: .public)") }
         #endif
-        for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status) }
+        for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status, play: play) }
         if showsNotificationCard && !tourActive { alertsOfferPending = true }
         #if INTERNAL
         lap("insert")
@@ -2107,13 +2136,13 @@ final class AppModel {
         #endif
     }
 
-    private func insertGame(_ game: CatalogGame, status: OwnershipStatus) {
+    private func insertGame(_ game: CatalogGame, status: OwnershipStatus, play: PlayStatus = .unset) {
         guard entry(game.id) == nil else { return }
         let isFirst = data.collection.isEmpty
         if fixtures.games.first(where: { $0.id == game.id }) == nil, !data.customGames.contains(where: { $0.id == game.id }) {
             data.customGames.append(game)
         }
-        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now), at: 0)
+        data.collection.insert(CollectionEntry(gameID: game.id, status: status, addedAt: .now, play: status == .owned && play != .unset ? play : nil), at: 0)
         // A-9: Owned follows all updates; Wishlist and Watching follow major ones.
         // New games follow the default; a per-game level is only set from the game's bell.
         if isFirst { data.notificationCardShows = max(data.notificationCardShows, 0) }
@@ -2145,6 +2174,24 @@ final class AppModel {
             }
             insertGame(g, status: .wishlist)
         }
+    }
+
+    /// s-09-play-status: the player's own word on playing a game. Owned games only; `.unset` clears it. No toast: the status line shows it.
+    func playStatus(_ gameID: String) -> PlayStatus { entry(gameID)?.playStatus ?? .unset }
+
+    func setPlayStatus(_ gameID: String, _ play: PlayStatus) {
+        guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }), data.collection[i].status == .owned else { return }
+        let new: PlayStatus? = play == .unset ? nil : play
+        guard data.collection[i].play != new else { return }
+        data.collection[i].play = new
+        Haptics.selection()
+    }
+
+    /// "Still playing?" is asked once per game, ever; any answer or the close button ends it.
+    func markStillPlayingAsked(_ gameID: String) {
+        guard let i = data.collection.firstIndex(where: { $0.gameID == gameID }) else { return }
+        data.collection[i].stillPlayingAsked = true
+        if stillPlayingAsking == gameID { stillPlayingAsking = nil }
     }
 
     func setStatus(_ gameID: String, _ status: OwnershipStatus) {

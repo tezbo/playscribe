@@ -1518,6 +1518,13 @@ struct GameTitleWithStatus: View {
             if model.entry(gameID)?.status == .wishlist, let g = model.game(gameID), g.isUpcoming || g.releasePrecision == .tbd {
                 Text("On your watchlist").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             }
+            // s-09-play-status: only what the player told us; an unset game shows no line, as today.
+            if let e = model.entry(gameID), e.status == .owned, e.playStatus != .unset {
+                Text(e.playStatus.ownedLine()).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility3)   // as the title: at AX5 the line was nearly as tall as the name
+                    .accessibilityIdentifier("playStatusLine")
+            }
+            if let since = model.stillPlayingDue(gameID) ?? (model.stillPlayingAsking == gameID ? .now : nil) { StillPlayingCard(gameID: gameID, name: name, since: since) }
         }
     }
 
