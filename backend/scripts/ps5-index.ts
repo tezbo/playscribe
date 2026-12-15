@@ -161,8 +161,8 @@ if (args.includes('--feed-index')) {
     for (const g of page) {
       const company = (role: string) => (g.involved_companies ?? []).find((c: any) => c[role])?.company?.name
       const dates = datesOf(g.id, g.release_dates)
-      if (dates.d) continue // IGDB gives it a PS5 date now, so the PS5 query above would have returned it
-      games.push({ i: g.id, n: g.name, b: dates.b, ...firstRelease(g, dates), ...aliasesField(g), v: company('developer'), p: company('publisher'), c: g.cover?.image_id, a: artOf(g.artworks), s: squareOf(g.artworks), t: tones.get(g.id), r: g.total_rating_count ?? 0 })
+      // A game with a PS5 date still missed the query above when IGDB folds it into another game as a version (The Witcher 3: Wild Hunt Remastered): it keeps its own dates.
+      games.push({ i: g.id, n: g.name, ...dates, ...firstRelease(g, dates), ...aliasesField(g), v: company('developer'), p: company('publisher'), c: g.cover?.image_id, a: artOf(g.artworks), s: squareOf(g.artworks), t: tones.get(g.id), r: g.total_rating_count ?? 0 })
       added++
     }
   }
