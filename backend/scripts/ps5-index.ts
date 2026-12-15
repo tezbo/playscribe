@@ -142,8 +142,9 @@ for (let offset = 0; ; offset += 500) {
   }
   if (page.length < 500) break
 }
-// bug-140: a game the feed tracks that IGDB lists on PS4 but not PS5 (Stardew Valley, Monster Hunter: World) plays on PS5, so search must find it.
-// It gets no `d`, only `b` (its PS4 release, "Plays on PS5 since"); it is never shown as a PS5 release. Only games in the feed's index are added.
+// bug-140: a game the feed tracks that the PS5 query above missed must still be found by search. A PS4 game (Stardew Valley, Monster Hunter: World)
+// plays on PS5: it gets `b` only ("Plays on PS5 since"). One IGDB no longer lists on PS5 (The Witcher 3: Wild Hunt Remastered, unreleased) gets neither date
+// and reads "Release date TBA". Never a PS5 release date. Only games in the feed's index are added, any type or edition.
 //   npm run ps5-index -- --feed-index /path/to/feed/v1/index.json
 if (args.includes('--feed-index')) {
   const feedGames = (JSON.parse(readFileSync(args[args.indexOf('--feed-index') + 1]!, 'utf8')) as { games: { igdbId?: number }[] }).games
@@ -155,12 +156,12 @@ if (args.includes('--feed-index')) {
       'games',
       `fields name,first_release_date,cover.image_id,${artworkFields(artworkType)},release_dates.date,release_dates.platform,release_dates.status,release_dates.date_format,` +
         'alternative_names.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher,total_rating_count;' +
-        `where id = (${wanted.slice(i, i + 100).join(',')}) & platforms = (${ps4.id}) & game_type = (${typeIds.join(',')}) & version_parent = null; limit 100;`,
+        `where id = (${wanted.slice(i, i + 100).join(',')}); limit 100;`,
     )
     for (const g of page) {
       const company = (role: string) => (g.involved_companies ?? []).find((c: any) => c[role])?.company?.name
       const dates = datesOf(g.id, g.release_dates)
-      if (dates.d || !dates.b) continue
+      if (dates.d) continue // IGDB gives it a PS5 date now, so the PS5 query above would have returned it
       games.push({ i: g.id, n: g.name, b: dates.b, ...firstRelease(g, dates), ...aliasesField(g), v: company('developer'), p: company('publisher'), c: g.cover?.image_id, a: artOf(g.artworks), s: squareOf(g.artworks), t: tones.get(g.id), r: g.total_rating_count ?? 0 })
       added++
     }
