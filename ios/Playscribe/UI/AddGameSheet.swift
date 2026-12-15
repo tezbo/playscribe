@@ -46,11 +46,12 @@ struct AddGameSheet: View {
     /// bug-closed-ax5-keyboard-results (Jun, Iris on #932): Closed at AX sizes with the keyboard up has no room for one result row
     /// under the title, the Owned/Wishlist/Watching segment and the section header, so while typing they step aside and the
     /// results lead. They return the moment the keyboard goes away; nothing is dropped from the sheet.
+    /// Open portrait at AX sizes too (imp-open-portrait-ax-typing-compact, Iris on #969): only the first row's cover and circle showed above the bar.
     /// Book too (bug-add-bar-covers-result-closed-ax5-book, Quinn on #947): its trailing panel is about as short above the keyboard.
     /// bug-131 (Jun, beta 3): the same at standard size once a game is picked. The "Add N games" bar then rides the keyboard and the
     /// header still left only the top of the first result above it, so a tap in that row's middle landed on the bar. Same rule, any size.
     private var typingCompact: Bool {
-        (duo.pose == .closed || duo.pose == .book) && (typeSize.isAccessibilitySize || !picked.isEmpty) && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
+        (duo.pose == .closed || duo.pose == .book || (duo.pose == .flat && typeSize.isAccessibilitySize)) && (typeSize.isAccessibilitySize || !picked.isEmpty) && keyboardHeight > 0 && !custom && matches == nil && method == .typeIt
     }
     /// imp-book-add-sheet-ax-width (Iris, design/book-add-sheet-ax/spec.md): in Book at AX sizes the Add sheet takes both pages. The
     /// host (AddPanel) then gives this view the whole container; the sheet puts itself on the right page, and while Type it shows,
@@ -122,6 +123,7 @@ struct AddGameSheet: View {
                             try? await Task.sleep(for: .milliseconds(500))
                             // SwiftUI can say "focused" while the field never became first responder (sheet still settling, hand check
                             // 1de7e9e: cold launch, no caret until a tap). Trust UIKit: if the keyboard isn't really up, toggle and ask again.
+                            if duo.pose == .tabletop { break }   // Tabletop never types (typing needs the flat screen)
                             if searchFocused && KeyboardState.fieldIsFirstResponder { break }
                             searchFocused = false
                             try? await Task.sleep(for: .milliseconds(60))
@@ -131,13 +133,43 @@ struct AddGameSheet: View {
                 }
             }
             .navigationTitle(titleHidden || typingCompact || twoPage || duo.pose == .tabletop ? "" : sheetTitle)
+            // The keyboard is up from willShow (or didShow, if this sheet was built after the show: Open after a fold), follows its
+            // height through frame changes, and is down on willHide or a zero-height frame. No screen-height test: after a fold
+            // UIScreen and even the scene's size lag the keyboard's own frame (Duo scenario runs: Open AX5 read
+            // the scene as 466 pt with the keyboard top at 601, so the keyboard counted as hidden).
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
+                let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+                keyboardHeight = end.height
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { note in
+                let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+                if keyboardHeight == 0, end.height > 0 { keyboardHeight = end.height }
+            }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
                 let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
-                keyboardHeight = end.minY >= UIScreen.main.bounds.height ? 0 : end.height
+                if end.height == 0 { keyboardHeight = 0 } else if keyboardHeight > 0 { keyboardHeight = end.height }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardHeight = 0 }
             // bug-136: a pill waits while the keyboard is up (AppModel.addKeyboardUp).
             .onChange(of: keyboardHeight > 0) { _, up in model.addKeyboardUp = up }
+            // Iris (bug-tabletop-std-add-keyboard-up-rows-below-bar, revised 14 Dec): Tabletop has no text field ("typing needs the flat
+            // screen"), so a keyboard left up from another pose goes down when the pose becomes Tabletop. The typed text stays as the
+            // query, the picks stay, the panel shows its rows and the Add bar as on main, and unfolding does not refocus the field.
+            .onChange(of: duo.pose) { _, pose in
+                guard pose == .tabletop else { return }
+                searchFocused = false
+                KeyboardState.firstResponderInput?.resignFirstResponder()
+                // No field in Tabletop, so no keyboard: a hide that never arrives (the CI sim draws none) must not leave its height behind.
+                keyboardHeight = 0
+            }
+            // Internal runs only (-qaRoute): the state behind the Tabletop frame, for the Duo scenario's UI tree.
+            .overlay(alignment: .topLeading) {
+                if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                    Color.clear.frame(width: 1, height: 1)
+                        .accessibilityElement()
+                        .accessibilityLabel("addstate pose=\(String(describing: duo.pose)) kb=\(Int(keyboardHeight)) picked=\(picked.count) q=\(query.count)")
+                }
+            }
             .onDisappear { model.addKeyboardUp = false }
             .onChange(of: searchFocused) { _, f in
                 // Wanted is set when the field takes focus. It is NOT cleared when focus is lost: a sheet that is rebuilt or
