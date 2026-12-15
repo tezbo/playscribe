@@ -1399,6 +1399,13 @@ final class AppModel {
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
+            // add/custom/<name> (bug-148): the "Add … yourself" form with that name typed (`+` for a space), as from a search with no match.
+            if parts.first == "custom" {
+                addSheetMethod = .typeIt
+                let name = (parts.count > 1 ? parts[1] : "dome+keeper").replacingOccurrences(of: "+", with: " ")
+                addDraft = AddDraft(status: .owned, query: name, picked: [:], pickOrder: [], method: .typeIt, matches: nil,
+                                    custom: true, customName: name, customPlatform: .ps5, letter: nil)
+            }
             if parts.first == "say" { addSheetMethod = .sayIt; simulatedSay = parts.count > 1 ? parts[1] : "idle" }
         case "cover":   // 0.7 front cover preview (duo-closed-cover): a full deck, or cover/one for a lone update
             // cover/<game> (Iris, focal-point check): that game's newest update leads the deck, unread.

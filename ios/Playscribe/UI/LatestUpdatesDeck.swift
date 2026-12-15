@@ -20,8 +20,10 @@ struct DeckCard: Identifiable, Hashable {
 
     /// The line under a hero headline for a card with no release: the headline is already the game name, so the line
     /// never repeats it (r053-hero-duplicate-title-no-notes). A game the feed does not follow says so, as the Page does.
-    static func noReleaseLine(tracked: Bool) -> String {
-        tracked ? "No PS5 updates found yet" : "\(Brand.name) isn’t tracking this game’s updates yet"   // no full stop, like its tracked neighbour (Quinn, #859)
+    static func noReleaseLine(tracked: Bool, addedByYou: Bool = false) -> String {
+        // bug-148: the page's own words for a game added by hand, without the full stop.
+        if addedByYou { return String(NoUpdatesLine.addedByYouLine.dropLast()) }
+        return tracked ? "No PS5 updates found yet" : "\(Brand.name) isn’t tracking this game’s updates yet"   // no full stop, like its tracked neighbour (Quinn, #859)
     }
 }
 
@@ -413,7 +415,7 @@ struct DeckCardView: View {
             let summary = (r.summary?.isEmpty == false) ? ", \(r.summary!)" : ""
             return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0.spokenVersion + ", " } ?? "")\(dateText)\(summary)"
         }
-        return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked).lowercased())"
+        return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: card.game.isAddedByYou).lowercased())"
     }
 }
 
@@ -695,7 +697,7 @@ struct DeckByline: View {
             SourceSearchLine(gameID: card.game.id, onArt: true, showsChecked: false, showsRetry: false, touchable: false, showsWait: false)
         } else if card.release == nil {
             // The headline is the game name already; say why there is no update instead of repeating it.
-            let line = DeckCard.noReleaseLine(tracked: model?.feedTracksGame(card.game.id) ?? true)
+            let line = DeckCard.noReleaseLine(tracked: model?.feedTracksGame(card.game.id) ?? true, addedByYou: card.game.isAddedByYou)
             if typeSize.isAccessibilitySize {
                 // Whole-word cut, trailing punctuation trimmed before the ellipsis (never mid-word).
                 WholeWordText(text: line, font: PlayscribeFont.subheadline, lines: tight ? 2 : 3, color: PlayscribeColor.textPrimary.opacity(0.9))
@@ -1092,7 +1094,7 @@ struct DeckStage: View {
                         SourceSearchLine(gameID: card.game.id, onArt: true, showsChecked: false, showsRetry: false, touchable: false, showsWait: false)
                     } else if card.release == nil {
                         // The stage headline is the game name already: the line says why there is no update (the date stays).
-                        let line = DeckCard.noReleaseLine(tracked: model.feedTracksGame(card.game.id))
+                        let line = DeckCard.noReleaseLine(tracked: model.feedTracksGame(card.game.id), addedByYou: card.game.isAddedByYou)
                         if let dateText {
                             // "Released 14 Apr" matches the Closed chip (same UTC day), after the line and a thin separator.
                             // Standard size: one line. Accessibility sizes: the date wraps to its own line and is never dropped.

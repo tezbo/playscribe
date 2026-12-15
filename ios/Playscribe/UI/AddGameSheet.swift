@@ -33,6 +33,8 @@ struct AddGameSheet: View {
     @State private var custom = false
     @State private var customName = ""
     @State private var customPlatform: Platform = .ps5
+    /// bug-148: the known game a typed name matched, offered before saving it as typed.
+    @State private var typedMatch: CatalogGame?
     /// GR-7: games picked so far; kept while the query changes.
     @State private var picked: [String: CatalogGame] = [:]
     @State private var pickOrder: [String] = []
@@ -569,19 +571,50 @@ struct AddGameSheet: View {
                         ForEach([Platform.ps5, .xboxSeries, .switch2, .pc], id: \.self) { Text($0.label).tag($0) }
                     }
                 } footer: {
-                    Text("\(Brand.name) won’t invent patch information for this game. Its journal stays empty until coverage exists.")
+                    // bug-148: "until coverage exists" promised a day that never comes for a game added by hand.
+                    Text("\(Brand.name) won’t invent patch information for a game you add yourself.")
                 }
-                Section {
-                    Button("Add as \(status.label)") {
-                        let name = customName.trimmingCharacters(in: .whitespaces)
-                        add(CatalogGame(id: "custom-\(Int(Date.now.timeIntervalSince1970))", name: name, platforms: [customPlatform],
-                                        coverage: .none, custom: true))
+                if let g = typedMatch {
+                    // bug-148 (Iris, pick B): a name the feed knows (Upcoming, release day) offers the real game first. In the form, not
+                    // a system alert: the alert's glass fill left our label at 3.68:1 and at AX5 it ran off the left edge (01519b1 stills).
+                    Section {
+                        // The one filled button (Iris): our own fill keeps the label at 4.5:1 in light and dark.
+                        Button { add(g) } label: { Text("Add \(g.name)").frame(maxWidth: .infinity, minHeight: 44) }
+                            .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
+                            .foregroundStyle(PlayscribeRole.onAction)
+                            .hitTarget()
+                            .accessibilityIdentifier("addTypedMatch")
+                        Button("Add as typed") { addAsTyped() }
+                            .accessibilityIdentifier("addAsTyped")
+                        Button("Back to list") { custom = false }
+                    } header: {
+                        Text("Did you mean \(g.name)?").textCase(nil)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("didYouMean")
+                    } footer: {
+                        Text(g.ps5AvailabilityLine + ".")
                     }
-                    .disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
-                    Button("Back to list") { custom = false }
+                } else {
+                    Section {
+                        Button("Add as \(status.label)") {
+                            if let g = CatalogGame.typedMatch(customName, in: UpcomingStore.shared.games + UpcomingStore.shared.releasedRecently), model.entry(g.id) == nil {
+                                typedMatch = g
+                                AccessibilityNotification.Announcement("Did you mean \(g.name)?").post()
+                            } else {
+                                addAsTyped()
+                            }
+                        }
+                        .disabled(customName.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .accessibilityIdentifier("addCustomSave")
+                        Button("Back to list") { custom = false }
+                    }
                 }
             }
         }
+        // A changed name asks again.
+        .onChange(of: customName) { typedMatch = nil }
+        // The match step needs the Upcoming and release-day games, which only the Upcoming tab loads otherwise.
+        .task { if UpcomingStore.shared.games.isEmpty { await UpcomingStore.shared.load() } }
     }
 
     /// Every method lands here: sure matches not yet in the library are pre-ticked, the rest wait.
@@ -593,6 +626,12 @@ struct AddGameSheet: View {
         for m in found { if let g = m.best, model.entry(g.id) == nil, picked[g.id] == nil { toggle(g) } }
         matches = found
         if found.isEmpty { Haptics.warning() }
+    }
+
+    /// The custom form's game, as typed (title case when typed all lowercase, bug-148).
+    private func addAsTyped() {
+        add(CatalogGame(id: "custom-\(Int(Date.now.timeIntervalSince1970))", name: CatalogGame.titleCased(customName),
+                        platforms: [customPlatform], coverage: .none, custom: true))
     }
 
     private func add(_ g: CatalogGame) {

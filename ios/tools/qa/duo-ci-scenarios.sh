@@ -1093,6 +1093,35 @@ alertland) # bug-146: the N-7 pill (in the tree, tile already marked) and the pa
   launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null 2>&1 &
   waitpill && ptap; wait; snap alertland "push-4-landing"
   nc "push-5-notification-centre-after" ;;
+selfadd) # bug-148: the "Add … yourself" form, its "Did you mean" alert (a release-day game from the live feed), then "Add as typed": the tile
+  # and the page. Closed at std and AX5, Tabletop at std. SELFADD_NAME (default "dome keeper", released 14 Dec, in the feed's release-day list to 17 Dec).
+  nm=$(echo "${SELFADD_NAME:-dome keeper}" | tr ' ' '+')
+  tapline() { local l; l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1); echo "selfadd tap: $l"
+    local x y w h; read -r x y w h <<<"$(echo "$l" | grep -o '([0-9.]*,[0-9.]* [0-9.]*x[0-9.]*)' | tail -1 | tr -d '()' | tr ',x' '  ')"
+    [ -n "${x:-}" ] && sim-use tap -x "$(python3 -c "print(int($x+$w/2))")" -y "$(python3 -c "print(int($y+$h/2))")" --device "$UDID" >/dev/null 2>&1; sleep 3; }
+  for v in std:UICTContentSizeCategoryL:closed AX5:$AX5:closed std:UICTContentSizeCategoryL:tabletop; do
+    sz=${v%%:*}; rest=${v#*:}; c=${rest%:*}; pose=${rest##*:}; n="$sz-$pose"
+    launch -qaRoute "add/custom/$nm" -UIPreferredContentSizeCategoryName $c
+    # Tabletop: after the fold sim-use can still see the old 466x678 scene, and every tap misses (01519b1); wait until it reads the new one.
+    [ $pose = tabletop ] && { fold 90 portrait; for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done; }
+    sleep 4; snap selfadd "$n-1-form"
+    # AX5 Closed: the Add button is below the first screen and not built until scrolled to.
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addCustomSave' || { sim-use swipe --from 200,520 --to 200,160 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; }
+    tapline '#addCustomSave'; snap selfadd "$n-2-did-you-mean"
+    # The match step is now a section of the form (not an alert): at AX5 its last button can sit below the first screen.
+    # Tabletop: the sheet is in the lower half, so the swipe starts low on the sheet (f9d0acd: a swipe from y 520 moved nothing).
+    if [ $pose = tabletop ]; then sw="300,900 300,620"; else sw="200,520 200,160"; fi
+    for k in 1 2 3; do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#addAsTyped' && break
+      sim-use swipe --from ${sw% *} --to ${sw#* } --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; snap selfadd "$n-2b-did-you-mean-scrolled-$k"; done
+    tapline '#addAsTyped'; sleep 2; snap selfadd "$n-3-library"
+    # Closed: swipe on the cover, not the pinned alerts offer at the bottom, until the new tile is on screen.
+    [ $pose = closed ] && { for k in 1 2 3 4 5; do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#tile-custom-' && break
+      sim-use swipe --from 200,300 --to 200,60 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 2; done; snap selfadd "$n-4-tile"; }
+    tapline '#tile-custom-'; sleep 2
+    # A tile tap can land while the Library is still settling (f9d0acd std): tap once more if the page is not up.
+    sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Added by you"' || { tapline '#tile-custom-'; sleep 2; }
+    snap selfadd "$n-5-page"
+  done ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!
