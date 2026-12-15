@@ -1068,9 +1068,17 @@ alertland) # bug-146: the N-7 pill (in the tree, tile already marked) and the pa
   for k in $(seq -w 0 11); do xcrun simctl io "$UDID" screenshot --display=$pd "$OUT/$SHA-alertland-push-t$k-inner-shot.png" >/dev/null 2>&1
     echo "alertland push still $k at $(python3 -c "print(round($(date +%s.%N)-$t0,1))") s"; sleep 0.6; done
   wait
+  # Notification Centre opens on the lock-screen view; its history is one swipe up from the middle.
+  nc() { sim-use swipe --from 233,2 --to 233,560 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2
+    sim-use swipe --from 233,520 --to 233,260 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap alertland "$1"
+    sim-use swipe --from 233,676 --to 233,300 --duration 0.3 --device "$UDID" >/dev/null 2>&1; sleep 2; }
+  waitpill() { local i; for i in $(seq 1 12); do sim-use ui --device "$UDID" 2>/dev/null | grep -q '#newOnPS5Pill' && { echo "alertland: pill up after try $i"; sleep 1; return 0; }; sleep 1; done; echo "alertland: pill never showed"; return 1; }
+  # Control: an alert that arrives with the app open is listed in Notification Centre (N-7, .list) until its update is opened.
+  launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null 2>&1; sleep 10; nc "push-3-notification-centre-control"
+  # The bug: open it through the pill, then Notification Centre no longer lists it.
   launch; sleep 2; xcrun simctl push "$UDID" $B "$(dirname "$0")/release.apns" >/dev/null 2>&1 &
-  sleep 1; ptap; wait; snap alertland "push-2-landing"
-  sim-use swipe --from 233,2 --to 233,560 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap alertland "push-3-notification-centre" ;;
+  waitpill && ptap; wait; snap alertland "push-4-landing"
+  nc "push-5-notification-centre-after" ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

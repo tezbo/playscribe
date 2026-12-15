@@ -1281,6 +1281,8 @@ final class AppModel {
     func openRelease(gameID: String, releaseID: String) {
         let gameID = alertGameID(gameID)
         tick()
+        // bug-146 (Aiko, defect 11): opened (pill, banner, link), its alerts leave Notification Centre even when it was already read.
+        NotificationService.shared.removeDelivered(releaseIDs: [releaseID])
         player = nil
         addSheetOpen = false
         if release(gameID, releaseID) == nil {
