@@ -1263,6 +1263,16 @@ final class AppModel {
         return "Back to \((nav.returnTab ?? .library).title)"
     }
 
+    /// bug-146: Back on a pushed update names where it goes: the Updates list it was opened from, or the game's page under it.
+    func releaseDetailBackName(_ gameID: String) -> String {
+        nav.tab == .updates ? AppTab.updates.title : game(gameID)?.name ?? AppTab.library.title
+    }
+
+    /// bug-146: Back from a pushed update, as the system Back popped it: to the Updates list, or to the game's page.
+    func closeReleaseDetail() {
+        if nav.tab == .updates { nav.updatesRelease = nil } else { nav.detailReleaseID = nil }
+    }
+
     /// J-1, R-7: the one-column poses (Closed, Open portrait) push an update as its own page; Book, Open held upright (two pages,
     /// bug-125) and Tabletop show it in place on the Page.
     var pushesReleases: Bool { livePose == .closed || (livePose == .flat && !liveRightPage) }
@@ -1271,6 +1281,8 @@ final class AppModel {
     func openRelease(gameID: String, releaseID: String) {
         let gameID = alertGameID(gameID)
         tick()
+        // bug-146 (Aiko, defect 11): opened (pill, banner, link), its alerts leave Notification Centre even when it was already read.
+        NotificationService.shared.removeDelivered(releaseIDs: [releaseID])
         player = nil
         addSheetOpen = false
         if release(gameID, releaseID) == nil {
@@ -1976,12 +1988,15 @@ final class AppModel {
         if read { data.read[releaseID] = .now; qaReads.insert(releaseID) } else { data.read[releaseID] = nil; qaReads.remove(releaseID) }
         if read, pill?.releaseID == releaseID { pill = nil }
         NotificationService.shared.updateBadge(badgeCount)
+        // bug-146 (Aiko, defect 11): an update read in the app takes its alerts (out, notes added) out of Notification Centre.
+        if read { NotificationService.shared.removeDelivered(releaseIDs: [releaseID]) }
     }
 
     func markAllRead(_ gameID: String) {
         let ids = releases(gameID).filter(isUnread).map(\.id)
         for id in ids { data.read[id] = .now; qaReads.insert(id) }
         NotificationService.shared.updateBadge(badgeCount)
+        NotificationService.shared.removeDelivered(releaseIDs: Set(ids))
         show(Toast(text: "\(ids.count) update\(ids.count == 1 ? "" : "s") marked read", undo: { [weak self] in
             guard let self else { return }
             for id in ids { self.data.read[id] = nil; self.qaReads.remove(id) }
@@ -2584,6 +2599,8 @@ final class AppModel {
         }
     }
     static let notesJustAddedLine = "Patch notes added just now"
+    /// bug-146: how long the pill stays (VoiceOver: until dismissed).
+    static let pillSeconds: Double = 8
     static let notesJustAddedSpoken = "Patch notes added"
     /// The update showing "Patch notes added just now", while it stays on screen.
     func showsNotesJustAdded(_ r: Release) -> Bool { notesJustAdded == ReleaseRef(gameID: r.gameID, releaseID: r.id) }
@@ -2599,19 +2616,33 @@ final class AppModel {
         "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
     }
 
-    /// The "New on PS5" pill dismisses itself after 4 s (Iris, 0.2.0 gate); a swipe also dismisses it.
+    /// The "New on PS5" pill dismisses itself after 8 s (bug-146: 4 s was missed with the phone on a desk; Iris, 0.2.0 gate set 4); a
+    /// swipe also dismisses it.
     /// Under VoiceOver it stays until dismissed.
-    func showPill(gameID: String, releaseID: String, after seconds: Double = 4, notesArrived: Bool = false) {
+    func showPill(gameID: String, releaseID: String, after seconds: Double = AppModel.pillSeconds, notesArrived: Bool = false) {
         if pillWaitsForAdd {
             heldPill = (gameID, releaseID, notesArrived)
             return
         }
         pill = (gameID, releaseID)
         pillIsNotesArrived = notesArrived
+        // bug-146 (Aiko, defect 9): VoiceOver hears the pill's words as it appears, as it does a toast's.
+        if let game = game(gameID), let r = release(gameID, releaseID) {
+            AccessibilityNotification.Announcement(Self.pillText(game: game.name, release: r.displayName, notesArrived: notesArrived)).post()
+        }
         guard !UIAccessibility.isVoiceOverRunning else { return }
+        pillTouched = false
+        // The clock stops while a finger is on the pill (Iris, bug-146), so reaching for it never races it.
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(seconds))
+            var left = seconds
+            while left > 0 {
+                try? await Task.sleep(for: .milliseconds(250))
+                guard let self, self.pill?.releaseID == releaseID else { return }
+                if !self.pillTouched { left -= 0.25 }
+            }
             if self?.pill?.releaseID == releaseID { self?.pill = nil }
         }
     }
+    /// bug-146: true while a finger is down on the pill (its button style reports the press); its timer waits meanwhile.
+    @ObservationIgnored var pillTouched = false
 }

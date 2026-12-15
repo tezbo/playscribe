@@ -700,13 +700,23 @@ struct NewOnPS5PillButton: View {
                 .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PlayscribeRole.chipFill))
                 .floatingControl(in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PillPressStyle())
             .tappableFrame()
             .accessibilityIdentifier("newOnPS5Pill")
             .highPriorityGesture(DragGesture(minimumDistance: 20).onEnded { _ in model.pill = nil })
             .accessibilityAction(named: "Dismiss") { model.pill = nil }
             .slideTransition(.bottom, fading: true)
         }
+    }
+}
+
+/// The pill's plain style, which also tells the model while a finger is down, so the pill's timer waits (bug-146, Iris).
+private struct PillPressStyle: ButtonStyle {
+    @Environment(AppModel.self) private var model
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .onChange(of: configuration.isPressed) { _, pressed in model.pillTouched = pressed }
     }
 }
 
