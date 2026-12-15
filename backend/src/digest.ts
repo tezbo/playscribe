@@ -59,12 +59,15 @@ const noteWords = (t: string) => t.split(/\s+/).filter((w) => /[a-z]/i.test(w)).
 // bug-102: lines that describe the post, not a change ("EA SPORTS FC 27 version 1.2.1 is now live and includes the updates below", a
 // question asking for feedback, "Stay tuned…"), and a bare group label ("General, Audio, and Visual") never lead or list.
 const NOT_A_CHANGE = /:\s*$|\b(?:this|the) (?:update|patch|hotfix) (?:also )?includes\b|\?(\s|$)|^an? (huge|big|massive|special) thanks?\b|\bis (now )?(live|available|out)\b.*\b(includes?|below|following)\b|\bincludes? the (updates?|changes|following|fixes)\b|^stay tuned\b|^here (are|is)\b|^that[’']?s (all|it)\b|\bplease check in-game\b|^pre-?(download|load)\b|\blet us know\b|\bit only takes\b|\b(survey|feedback form)\b|^[\u00b9\u00b2\u00b3\u2070-\u2079*†‡]|\b\d+(\.\d+)?\s?[GM]B\b/i
+// bug-144 (Blue Prince led three updates with "Blue Prince is Out Now"): a store or launch banner is not a change. A short whole line that
+// only says something is out, live or here ("Our latest Hotfix 1.1.2 is now live!"), or that the game is available on a list of platforms.
+const LAUNCH_BANNER = /^(?:[^.!?:]|(?<=\d)\.(?=\d)){1,70}\b(?:is|are)\s+(?:now\s+)?(?:out(?:\s+now)?|live|here|available(?:\s+now)?)\s*[.!]*$|\b(?:is|are)\s+(?:now\s+)?(?:available|out)\s+on\b[^.]*\b(?:steam|ps4|ps5|xbox|pc|switch)\b/i
 const LABEL = /^[A-Z0-9][\w'’&/-]*(?:,?\s+(?:and|&|[A-Z0-9][\w'’&/-]*))*$/
 /** A line fit to lead a page: a real sentence of a few words, not a greeting, a pointer to other text or a bare version. */
 // A line of capitalised words and no sentence ("Multiplayer Balance – Nik Skandaro", "Parts and Abilities Fixes") is a sub-heading that slipped in as a line, never a change.
 const SMALL = /^(?:and|or|of|the|for|to|in|on|a|an|with|&|[–—-])$/i
 const headingLike = (t: string) => !/^(?:available|version)\b/i.test(t) && !/[.!?,;]$/.test(t) && !/^(?:fix|add|improv|remov|chang|updat|resolv|adjust|increas|reduc|enabl|disabl|correct|rework|introduc)/i.test(t) && !/\b(?:is|are|was|were|has|have|can|will|now|no longer)\b/i.test(t) && t.split(/\s+/).every((w) => SMALL.test(w) || /^[A-Z0-9“"‘'(]/.test(w))
-export const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LABEL.test(t)
+export const usable = (t: string) => !headingLike(t) && t.length >= 12 && noteWords(t) >= 4 && !LEAD.test(t) && !/^https?:/i.test(t) && !/[|]{2}|…$/.test(t) && !NOT_A_CHANGE.test(t) && !LAUNCH_BANNER.test(t) && !LABEL.test(t)
 // bug-102: a line about menus, tabs, columns or other interface housekeeping is rarely what changed for a player ("Added the wage column
 // to the Contract Renewal tab" led FC 27's Update 1.3.0 over its dribbling and shooting changes), so it leads only when nothing else fits.
 // A code identifier (onNeighborChanged, minecraft:swing_sounds) marks a line for creators, not players (bug-102, Minecraft 26.60).
@@ -96,14 +99,24 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
       order++
       if (i.pcOnly || i.spoiler) continue
       // A leftover list marker or emoji from the post's own formatting is not part of the sentence.
-      const t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').replace(/\s*[(\[][A-Z][A-Z0-9]{1,9}-\d{2,8}(?:[,\s]+[A-Z][A-Z0-9]{1,9}-\d{2,8})*[)\]]\.?\s*$/, '').trim()
-      if (t.length > 220 || !usable(t)) continue
+      let t = i.text.replace(/\s+/g, ' ').replace(/^[\s\-\u2013\u2014\u2022*\u25cf\u25aa\u27a4>]+/, '').replace(/\s*[(\[][A-Z][A-Z0-9]{1,9}-\d{2,8}(?:[,\s]+[A-Z][A-Z0-9]{1,9}-\d{2,8})*[)\]]\.?\s*$/, '').trim()
+      // bug-144: a long line is quoted by its first full sentence ("Fixed a softlock that could occur … on a door."), never dropped whole: Blue Prince
+      // Hotfix 1.7.2 had one real fix of 320 characters and so no headline.
+      // It leads only when no whole line fits (r + 10), so no existing headline moves for it.
+      let longLine = 0
+      if (t.length > 220) {
+        const first = /^(.{20,220}?[.!])(?:\s|$)/.exec(t)
+        if (!first) continue
+        t = first[1]!
+        longLine = 10
+      }
+      if (!usable(t)) continue
       const c: NoteCategory = i.category ?? 'other'
       // A "new" line under a heading that says new content is the strongest; fixes lead only when nothing else is usable.
       // A line that fits whole beats one that would be cut mid-sentence.
       // A shop item (a bundle, a skin) is rarely what changed for a player, so it leads only when nothing else is usable.
       // An interface line leads only after every gameplay line of any kind (bug-102).
-      const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0) + (INTERFACE.test(t) || CODE.test(t) ? 4 : 0)
+      const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0) + (INTERFACE.test(t) || CODE.test(t) ? 4 : 0) + longLine
       picks.push({ text: t, r, order })
     }
   }

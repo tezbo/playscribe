@@ -187,3 +187,16 @@ test('bug-116 follow-up: a group of achievement fixes, a car-class trophy and a 
     assert.equal(h.headline, undefined, title)
   }
 })
+
+test('bug-144: a launch banner never leads or lists; a long real fix leads by its first sentence only when nothing shorter fits', () => {
+  const item = (text: string, category: 'fixed' | 'other' = 'other') => ({ text, category, ps5ProOnly: false, pcOnly: false })
+  const banner = headlinesOf([{ title: 'Changes', items: [item('Blue Prince is Out Now'), item('Aliens: Fireteam Elite is available on Steam, PS4, PS5, Xbox One and Xbox Series X|S.'), item('Our latest Hotfix 1.1.2 is now live!'), item('Fixed an issue that stopped the cursor showing in the main menu', 'fixed')] }])
+  assert.equal(banner.headline, 'Fixed an issue that stopped the cursor showing in the main menu')
+  assert.equal((banner.keyChanges ?? []).length, 0)
+  // A real change that says "now available" is not a banner.
+  assert.equal(headlinesOf([{ title: 'New', items: [item('Obsidian Mirror DLC now available with three new maps and a boss')] }]).headline, 'Obsidian Mirror DLC now available with three new maps and a boss')
+  const long = 'Fixed a softlock that could occur while unlocking the first door of the day if a player clicked the USE KEY button too quickly after hovering over the SPECIAL KEY button immediately after clicking on a door. Due to the frame precise nature of this issue, this bug effectively only ever occurred in speedrunning contexts.'
+  assert.equal(headlinesOf([{ title: 'Changelog', items: [item(long, 'fixed')] }]).headline, 'Fixed a softlock that could occur while unlocking the first door of the day if a player clicked the USE KEY button too quickly after hovering over the SPECIAL KEY button immediately after clicking on a door.'.slice(0, 100).replace(/\s+\S*$/, '…'))
+  const both = headlinesOf([{ title: 'Changelog', items: [item(long, 'fixed'), item('Fixed a crash when opening the map on a new save', 'fixed')] }])
+  assert.equal(both.headline, 'Fixed a crash when opening the map on a new save')
+})
