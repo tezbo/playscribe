@@ -1168,35 +1168,6 @@ video) # row 9: hinge sweep recording with frame timing
   sleep 2; kill -INT $rp 2>/dev/null; wait $rp 2>/dev/null
   if command -v ffprobe >/dev/null; then ffprobe -v error -select_streams v -show_entries frame=pts_time -of csv=p=0 "$OUT/$SHA-video-sweep.mp4" \
     | python3 -c 'import sys;t=[float(x) for x in sys.stdin if x.strip()];g=[(b-a)*1000 for a,b in zip(t,t[1:])];print("frames",len(t),"(frames are emitted only when the screen changes: gaps are NOT hitches; row 9 needs the app frame log) max gap ms",round(max(g),1) if g else 0,"gaps>100ms",sum(x>100 for x in g))' | tee "$OUT/$SHA-video-frame-gaps.txt"; fi ;;
-comebackpush) # s-09-comeback-push-reword: a pushed alert, app closed, for Dawnwalker on a bug break, is reworded on the device by the
-  # notification service extension ("… lists 14 fixes."); a second push for a game not on a break keeps its pushed words. Fails the
-  # job when the banner's words differ. Closed std.
-  fold 0 portrait; sleep 2
-  launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
-  launch -qaRoute comeback/dawnwalker/bug; sleep 5
-  echo "comebackpush extensions in the app: $(ls "$(xcrun simctl get_app_container "$UDID" $B 2>/dev/null)/PlugIns" 2>&1 | tr '\n' ' ')"
-  cbp() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"New PS5 update","body":"%s"},"sound":"default","thread-id":"%s","interruption-level":"active","mutable-content":1},"gameId":"%s","releaseId":"%s","kind":"patch","label":"%s","day":"2026-12-15","digest":{"new":0,"fixed":14,"balance":0,"ps5":0},"verification":"official"}' "$B" "$1" "$2" "$2" "$3" "$4"; }
-  cbp "The Blood of Dawnwalker has a new PS5 update." dawnwalker "dawnwalker@9.9" "The Blood of Dawnwalker Update 9.9" > "$OUT/cb-break.apns"
-  cbp "Somebody Else has a new PS5 update." somebody-else "somebody-else@1" "Somebody Else Update 1" > "$OUT/cb-other.apns"
-  for c in "cb-break|The Blood of Dawnwalker Update 9.9 lists 14 fixes." "cb-other|Somebody Else has a new PS5 update."; do
-    n=${c%%|*}; want=${c#*|}
-    xcrun simctl terminate "$UDID" $B >/dev/null 2>&1; sleep 3; sim-use app-state --reset --device "$UDID" >/dev/null 2>&1
-    seen=""; for try in 1 2; do
-      echo "comebackpush $n push $try: $(xcrun simctl push "$UDID" $B "$OUT/$n.apns" 2>&1 | tail -1)"
-      for k in $(seq 1 20); do xcrun simctl io "$UDID" screenshot --display=1 "$OUT/cb-frame.png" >/dev/null 2>&1
-        l=$(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'NotificationShortLookView' | head -1)
-        [ -n "$l" ] && { mv "$OUT/cb-frame.png" "$OUT/$SHA-comebackpush-$n-outer-shot.png"
-          sim-use ui --device "$UDID" > "$OUT/$SHA-comebackpush-$n-ui.txt" 2>/dev/null; seen="$l"; break; }; sleep 0.5; done
-      [ -n "$seen" ] && break; sleep 8
-    done; rm -f "$OUT/cb-frame.png"
-    echo "comebackpush $n: ${seen:-no banner in two pushes of 10 s}"
-    echo "comebackpush $n log:"; xcrun simctl spawn "$UDID" log show --last 3m --style compact \
-      --predicate 'subsystem == "co.codeconnectors.playscribe.notify" OR process CONTAINS "PlayscribeNotify" OR (eventMessage CONTAINS[c] "PlayscribeNotify")' 2>/dev/null | tail -20
-    if [ -z "$seen" ]; then echo "FAIL comebackpush $n: no banner"; FAILED="$FAILED comebackpush-$n"
-    elif printf '%s' "$seen" | grep -qF "New PS5 update, ${want:0:25}"; then echo "comebackpush $n: words ok (banner starts \"${want:0:25}\"; full words in the still)"
-    else echo "FAIL comebackpush $n: wanted \"$want\", banner: $seen"; FAILED="$FAILED comebackpush-$n"; fi
-    sleep 8
-  done ;;
   *) # qa-shoot-wrong-ref-fails-closed: a scenario this ref does not have used to match nothing and the run still passed, with no output.
     echo "FAIL unknown scenario '$s' on this ref: nothing was shot (dispatch from, or with the scripts of, the branch that has it)"; FAILED="$FAILED unknown:$s" ;;
 esac; LOOP_OK=1; done

@@ -83,9 +83,6 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
         SKIP_INSTALL: YES
-      configs:
-        Debug:
-          CODE_SIGN_ENTITLEMENTS: PlayscribeNotify/PlayscribeNotify-Debug.entitlements
   PlayscribeTests:
     type: bundle.unit-test
     platform: iOS

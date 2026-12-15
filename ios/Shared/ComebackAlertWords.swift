@@ -74,22 +74,16 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
     }
 
     // Shared through the keychain group in Info.plist `PlayscribeKeychainGroup` (both entitlements list it), readable after the first
-    // unlock so a push to a locked phone is worded too. One small item; nothing in it leaves the device. Also written to the App Group
-    // file, which the extension reads only where it has the App Group (the simulator, Debug): a simulator build is not signed with
-    // keychain groups (run 49638407883: the keychain write did not read back), and the release lane can't give the extension the App
-    // Group (signing check run 49628481671).
+    // unlock so a push to a locked phone is worded too. One small item; nothing in it leaves the device. Not the App Group: the release
+    // lane can't give the extension the App Group (signing check run 49628481671). The CI simulator builds unsigned, so neither route
+    // works there (run 49644669146: keychain -34018, no group container), and `simctl push` never started the extension.
     private static let service = "comeback-alerts"
     private static func query() -> [String: Any]? {
         guard let group = Bundle.main.object(forInfoDictionaryKey: "PlayscribeKeychainGroup") as? String, !group.isEmpty else { return nil }
         return [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
                 kSecAttrAccount as String: "snapshot", kSecAttrAccessGroup as String: group]
     }
-    private static var fileURL: URL? {
-        let group = Bundle.main.object(forInfoDictionaryKey: "PlayscribeAppGroup") as? String ?? "group.co.codeconnectors.playscribe"
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appendingPathComponent(fileName)
-    }
-
-    /// The last read's route and status, for the CI log ("keychain", "file", or "none <OSStatus>").
+    /// The last read's result, for the log ("keychain", or "none <OSStatus>").
     nonisolated(unsafe) static var lastRead = ""
 
     static func load() -> ComebackAlertSnapshot {
@@ -103,17 +97,13 @@ nonisolated struct ComebackAlertSnapshot: Codable, Equatable, Sendable {
                 lastRead = "keychain"; return snap
             }
         }
-        if let url = fileURL, let data = try? Data(contentsOf: url), let snap = try? JSONDecoder().decode(ComebackAlertSnapshot.self, from: data) {
-            lastRead = "file (keychain \(status))"; return snap
-        }
-        lastRead = "none (keychain \(status), file \(fileURL == nil ? "no group" : "missing"))"
+        lastRead = "none (keychain \(status))"
         return .empty
     }
 
-    /// Writes both routes; returns the keychain status for the CI log.
+    /// Returns the keychain status, for the log.
     @discardableResult func save() -> OSStatus {
         guard let data = try? JSONEncoder().encode(self) else { return errSecParam }
-        if let url = Self.fileURL { try? data.write(to: url, options: .atomic) }
         guard let q = Self.query() else { return errSecParam }
         let attrs: [String: Any] = [kSecValueData as String: data,
                                     kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]

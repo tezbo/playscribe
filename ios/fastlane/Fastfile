@@ -197,8 +197,19 @@ platform :ios do
       UI.message("#{name}: in the entitlements, app group #{ents.include?(group) ? 'present' : 'MISSING'} (#{group})")
       UI.message("#{name}: provisioning profile #{profile.empty? ? 'MISSING' : 'embedded'}; names the group: #{profile.include?(group)}")
       problems << "#{name} bundle id is #{id}, wanted #{want[name]}" unless id == want[name]
-      problems << "#{name} entitlements lack #{group}" unless ents.include?(group)
-      problems << "#{name} has no embedded provisioning profile naming #{group}" unless profile.include?(group)
+      # The notify extension shares the comeback snapshot through a keychain group, not the App Group, which automatic signing
+      # would not add to its App ID (s-09-comeback-push-reword, run 49628481671). The app holds both.
+      if name == :notify
+        problems << "notify has no embedded provisioning profile" if profile.empty?
+      else
+        problems << "#{name} entitlements lack #{group}" unless ents.include?(group)
+        problems << "#{name} has no embedded provisioning profile naming #{group}" unless profile.include?(group)
+      end
+      if %i[app notify].include?(name)
+        shared = "#{bundle_id}.shared"
+        UI.message("#{name}: keychain group #{shared} #{ents.include?(shared) ? 'present' : 'MISSING'}")
+        problems << "#{name} entitlements lack the keychain group #{shared}" unless ents.include?(shared)
+      end
     end
     # r070: without the app's dSYM, Apple's crash reports for this build could not be symbolicated.
     dsym = lane_context[SharedValues::DSYM_OUTPUT_PATH]
@@ -206,7 +217,7 @@ platform :ios do
     UI.message("dSYMs: #{dsym || 'none'}")
     problems << 'the archive exported no dSYM for Playscribe.app' unless dsym_list.include?('Playscribe.app.dSYM/')
     UI.user_error!("Signing check failed: #{problems.join('; ')}") unless problems.empty?
-    UI.success("Signing check passed: #{want.values.join(', ')} are signed with #{group}. Nothing was uploaded.")
+    UI.success("Signing check passed: #{want.values.join(', ')} are signed (app and widget with #{group}; app and notify with the shared keychain group). Nothing was uploaded.")
   ensure
     File.delete(key_path) if key_path && File.exist?(key_path)
   end
