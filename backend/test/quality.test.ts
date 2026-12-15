@@ -110,6 +110,32 @@ test('bug-123 follow-up: a leading sentence that is a notice to players stays as
   assert.equal(dropped[0]!.items.length, 1)
 })
 
+test('bug-153: a lead-in group label and the post’s sign-off are not changes (EA Sports FC 27 1.3.1)', async () => {
+  const { tagNotes } = await import('../src/ingest/notes.ts')
+  const item = (text: string) => ({ text, ps5ProOnly: false, pcOnly: false, category: 'other' as const })
+  const out = tagNotes([
+    { title: 'Made the following changes', items: [item('Updated some commentary audio.')] },
+    {
+      title: 'Addressed the following issues',
+      items: [
+        item('Addressed various stability issues that could have occurred.'),
+        item('Want to provide us direct feedback about EA SPORTS FC 27?'),
+        item('and let us know what you think, it only takes a few minutes.'),
+        item('Thanks to those who’ve provided and continue to provide feedback. Throughout the season we’ll provide more information.'),
+        item('The EA SPORTS FC Team'),
+      ],
+    },
+  ])
+  assert.deepEqual(out.map((s) => [s.title, s.items.length]), [['Changes', 1], ['Fixes', 1]])
+  // A thank-you in the middle, or one that carries news, stays; so does a label that names a platform.
+  const keep = tagNotes([
+    { title: 'Fixes', items: [item('Thanks to your feedback, here is a quick hotfix to solve the crash.'), item('Fixed a hang.')] },
+    { title: 'The following changes apply to the PC version of the game', items: [item('Fixed a PC-only crash.')] },
+  ])
+  assert.equal(keep[0]!.items.length, 2)
+  assert.equal(keep[1]!.title, 'The following changes apply to the PC version of the game')
+})
+
 test('bug-update-name-us-date-format: a date typed in an update name reads day month year, in whatever order the studio wrote it', async () => {
   const { dayMonthDates } = await import('../src/ingest/notes.ts')
   const at = (d: string) => `${d}T18:02:15.000Z`
