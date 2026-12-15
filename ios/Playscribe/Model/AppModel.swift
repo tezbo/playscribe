@@ -769,17 +769,18 @@ final class AppModel {
         var name: String
     }
 
-    /// Three groups, in this order: games with an On PS5 update (newest update first); games with none that are already out
-    /// (newest release first); games not out yet or with no date (soonest first, undated last). Then by name.
-    /// The sort used to fall back to the date the game was ADDED, so it ordered by when the Library was filled in: Terry's 47
-    /// games, none with an update, came out as Oct 2025, Mar 2025, Aug 2025, May 2025, Mar 2025, 31 Dec, 10 Nov ... (8 Nov).
+    /// Two groups (bug-145, Iris's call, Jun's beta 4 item 86). A game's date is its newest On PS5 update or, if it has none, its release
+    /// date when that is not in the future; those games come first, newest date first, so a game out today leads at today's date,
+    /// matching its tile's "Released 14 Dec". Then games not out yet (soonest first, undated last). Then by name.
+    /// The sort used to fall back to the date the game was ADDED (r053-sort-recent-updated); the three groups that replaced it put every
+    /// no-update game under every updated one, so Silver Palace, out that day, sat below games updated in Feb 2025.
     static func updatedFirst(_ a: UpdatedKey, _ b: UpdatedKey, now: Date = .now) -> Bool {
-        func group(_ k: UpdatedKey) -> Int { k.latest != nil ? 0 : (k.releaseDate.map { $0 <= now } ?? false) ? 1 : 2 }
-        let (ga, gb) = (group(a), group(b))
-        if ga != gb { return ga < gb }
-        switch ga {
-        case 0: if let x = a.latest, let y = b.latest, x != y { return x > y }
-        case 1: if let x = a.releaseDate, let y = b.releaseDate, x != y { return x > y }
+        func date(_ k: UpdatedKey) -> Date? { k.latest ?? k.releaseDate.flatMap { $0 <= now ? $0 : nil } }
+        let (da, db) = (date(a), date(b))
+        switch (da, db) {
+        case let (x?, y?): if x != y { return x > y }
+        case (_?, nil): return true
+        case (nil, _?): return false
         default:
             switch (a.releaseDate, b.releaseDate) {
             case let (x?, y?) where x != y: return x < y
