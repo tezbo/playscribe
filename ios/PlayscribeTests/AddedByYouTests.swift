@@ -29,6 +29,8 @@ struct AddedByYouTests {
         #expect(mine.isAddedByYou)
         #expect(mine.ps5DateLine == "Added by you")
         #expect(mine.ps5AvailabilityLine == "Added by you")
+        let lineup = CatalogGame(id: "plus-lineup-1", name: "Invented", platforms: [.ps5], coverage: .none, custom: true)
+        #expect(!lineup.isAddedByYou, "the PS Plus store-set titles are custom but nobody added them")
         let catalogue = CatalogGame(id: "x", name: "Unknown", platforms: [.ps5], coverage: .none)
         #expect(!catalogue.isAddedByYou)
         #expect(catalogue.ps5DateLine == "Release date TBA")

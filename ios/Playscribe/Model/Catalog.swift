@@ -115,8 +115,9 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         return nil
     }
 
-    /// bug-148: added by hand from Add's "Add … yourself", with no date of its own.
-    var isAddedByYou: Bool { custom == true && releaseDate == nil && playableSince == nil }
+    /// bug-148: added by hand from Add's "Add … yourself" (its id is "custom-<time>"), with no date of its own. The PS Plus lineup's
+    /// invented store-set titles are `custom` too, but nobody added them (screen diffs at 01519b1).
+    var isAddedByYou: Bool { custom == true && id.hasPrefix("custom-") && releaseDate == nil && playableSince == nil }
     static let addedByYou = "Added by you"
 
     /// bug-148 (Iris): a name typed all in lowercase is saved in title case ("dome keeper" → "Dome Keeper"); small joining words stay
