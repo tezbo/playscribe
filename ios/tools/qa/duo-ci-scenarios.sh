@@ -445,6 +445,10 @@ playstatus) # s-09-play-status: the Add sheet's "Playing it now?" row and reason
 playstatustt) # s-09-play-status in Tabletop (its own run: a fold can fail, and the Closed shoot should not wait on it): the Add panel and the Still playing card, std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute add/type -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; snap playstatustt 1-add-tabletop-$n
+    if [ "$n" = AX5 ]; then # the panel opens with the results leading; swipe down to the top and read the "Playing it now?" row (Iris)
+      sim-use swipe --from 335,640 --to 335,900 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap playstatustt 1b-add-tabletop-AX5-top
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "playing it now|playing now|taking a break|finished" | head -5 | sed "s/^/playstatustt add-AX5-top words: /"
+    fi
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "playing it now|taking a break|pose:" | head -4 | sed "s/^/playstatustt add-$n words: /"
     launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; snap playstatustt 2-still-tabletop-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "still playing|pose:" | head -4 | sed "s/^/playstatustt still-$n words: /"

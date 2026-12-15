@@ -81,20 +81,27 @@ struct StillPlayingCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Still playing \(name)?").font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Its last \(PlayStatus.stillPlayingUnopened) PS5 updates are unopened here.")
-                        .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-                Button { model.markStillPlayingAsked(gameID) } label: {
-                    Image(systemName: "xmark").font(PlayscribeFont.headline).frame(width: 44, height: 44).contentShape(Rectangle())
-                }
-                .buttonStyle(.plain).foregroundStyle(PlayscribeRole.textSecondary)
-                .accessibilityLabel("Not now").accessibilityIdentifier("stillPlayingClose").tappableFrame()
+            // At AX sizes the ✕ has its own row (corner space), so the title can use the card's full width and wrap on whole words.
+            let close = Button { model.markStillPlayingAsked(gameID) } label: {
+                Image(systemName: "xmark").font(PlayscribeFont.headline).frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).foregroundStyle(PlayscribeRole.textSecondary)
+            .accessibilityLabel("Not now").accessibilityIdentifier("stillPlayingClose").tappableFrame()
+            let words = VStack(alignment: .leading, spacing: 4) {
+                Text("Still playing \(name)?").font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Its last \(PlayStatus.stillPlayingUnopened) PS5 updates are unopened here.")
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            // Capped at AX3 as the page's title and status line are: at AX5 one long word is wider than the card.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+            if typeSize.isAccessibilitySize {
+                HStack(spacing: 0) { Spacer(minLength: 0); close }
+                    .padding(.bottom, -14)   // the ✕ keeps its 44 pt frame but the title starts under it
+                words
+            } else {
+                HStack(alignment: .top, spacing: 8) { words; Spacer(minLength: 0); close }
             }
             if asking {
                 PlayStatusReasonChips(gameID: gameID)
@@ -115,6 +122,7 @@ struct StillPlayingCard: View {
                 else { HStack(spacing: 8) { buttons } }
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)   // the whole card, buttons too: the first screen must show its answers
         .padding(14)
         .background(PlayscribeRole.chipFill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityIdentifier("stillPlayingCard")
