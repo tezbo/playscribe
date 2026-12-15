@@ -16,6 +16,8 @@ struct ComebackView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// Tabletop: the trailing rail's column; the lower half's content and pinned bar end before it (TT-1).
+    @Environment(\.railWidth) private var railWidth
     var gameID: String
     var content: ComebackContent
     /// Sets the game to Playing (play status, s-09-play-status).
@@ -52,6 +54,8 @@ struct ComebackView: View {
                 } secondary: {
                     scroll { reasonOnly; changed; gallery; world; if !pins { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
+                        // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
+                        .padding(.trailing, railWidth)
                 }
             }
         }
