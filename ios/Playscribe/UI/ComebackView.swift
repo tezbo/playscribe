@@ -47,7 +47,8 @@ struct ComebackView: View {
             } else {
                 // Tabletop: the upper half is a view-only stage (G-4, TT-1); everything tappable is in the lower half.
                 SplitArrangement {
-                    stage.frame(maxHeight: .infinity, alignment: .bottom)
+                    // The same 20 pt leading inset as the game page's stage (Iris: the text sat at x 0).
+                    stage.padding(.horizontal, 20).frame(maxHeight: .infinity, alignment: .bottom)
                         .allowsHitTesting(false)
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
@@ -83,16 +84,20 @@ struct ComebackView: View {
             PageArtBand(gameID: gameID, extendsUnderRail: false)
                 .padding(.horizontal, -20)
                 .padding(.bottom, 10)
-            Text(content.summary.eyebrow)
-                .font(PlayscribeFont.subheadline.weight(.semibold))
-                .foregroundStyle(PlayscribeRole.textSecondary)
-            WholeWordText(text: model.game(gameID)?.name ?? "", font: PlayscribeFont.title, lines: 3, color: PlayscribeRole.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("comebackName")
-            Text(content.summary.stageLine)
-                .font(PlayscribeFont.headline)
-                .foregroundStyle(PlayscribeRole.textPrimary)
-                .accessibilityIdentifier("comebackCount")
+            // Capped at AX3 (Iris): at AX5 the eyebrow, name and count filled the whole first screen.
+            Group {
+                Text(content.summary.eyebrow)
+                    .font(PlayscribeFont.subheadline.weight(.semibold))
+                    .foregroundStyle(PlayscribeRole.textSecondary)
+                WholeWordText(text: model.game(gameID)?.name ?? "", font: PlayscribeFont.title, lines: 3, color: PlayscribeRole.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("comebackName")
+                Text(content.summary.stageLine)
+                    .font(PlayscribeFont.headline)
+                    .foregroundStyle(PlayscribeRole.textPrimary)
+                    .accessibilityIdentifier("comebackCount")
+            }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             // Tabletop shows the reason under What changed instead: the stage is the art, name and count only.
             if duo.pose != .tabletop { reasonOnly }
         }
@@ -100,10 +105,16 @@ struct ComebackView: View {
     }
 
     @ViewBuilder private var reasonOnly: some View {
-        if let line = content.reasonLine {
+        if let line = reasonText {
             Text(line).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// A bug break whose updates list no fixes says so (Iris): New leads, and the reason line stays honest.
+    private var reasonText: String? {
+        guard let line = content.reasonLine else { return nil }
+        return content.lead == .fixes && content.summary.fixedCount == 0 ? line + " These updates list no fixes." : line
     }
 
     // MARK: 2. What changed
@@ -171,9 +182,11 @@ struct ComebackView: View {
         let full = CompanionModel.build(entries: model.companionEntries(gameID), links: nil, info: info)
         let firstEntry: BookEntry? = full.lazy.compactMap { if case .guide(let g) = $0 { g.entries.first } else { nil } }.first
         let hasGlance = full.contains { if case .glance = $0 { true } else { false } }
-        let shown = hasGlance ? CompanionModel.build(entries: [], links: nil, info: info)
-            : CompanionModel.build(entries: firstEntry.map { [$0] } ?? [], links: nil)
-        if hasGlance || firstEntry != nil {
+        // The world first (Iris: the world is the pull in the brief); At a glance only when the game has no story block.
+        let world = model.companionEntries(gameID).first { $0.chapter == .world && CompanionModel.sourceLabel(verification: $0.verification) != nil } ?? firstEntry
+        let shown = world != nil ? CompanionModel.build(entries: world.map { [$0] } ?? [], links: nil)
+            : CompanionModel.build(entries: [], links: nil, info: info)
+        if hasGlance || world != nil {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(shown, id: \.self) { slot in
                     switch slot {
@@ -186,6 +199,17 @@ struct ComebackView: View {
             }
             .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
         }
+    }
+
+    /// The "… on PlayStation" row: the newest update's PS5 page in range when the feed has one, else a PlayStation Store search for
+    /// the game (a plain public link; iOS decides where it opens, Nadia 15 Dec).
+    private var playStationLink: (String, URL)? {
+        if let url = content.summary.updates.lazy.compactMap({ $0.links?.ps5Page }).first {
+            return (LinkHost.label("PS5 update page", url), url)
+        }
+        guard let name = model.game(gameID)?.name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
+              let url = URL(string: "https://store.playstation.com/search/\(name)") else { return nil }
+        return (LinkHost.label("Find this game", url), url)
     }
 
     // MARK: 5. Actions
@@ -231,8 +255,8 @@ struct ComebackView: View {
                 .tappableFrame()
                 .accessibilityIdentifier("comebackJumpBackIn")
             }
-            if let url = content.summary.updates.first?.links?.ps5Page {
-                Link(destination: url) { Label(LinkHost.label("PS5 update page", url), systemImage: "arrow.up.right.square").multilineTextAlignment(.leading) }
+            if let (title, url) = playStationLink {
+                Link(destination: url) { Label(title, systemImage: "arrow.up.right.square").multilineTextAlignment(.leading) }
                     .font(PlayscribeFont.subheadline)
                     .foregroundStyle(PlayscribeRole.action)
                     .frame(minHeight: 44)
