@@ -438,6 +438,25 @@ export const promoteStated = (db: DB, at = new Date(), quiet = false) => {
 }
 
 /**
+ * bug-142: an assumed PS5 row whose update name says it is for the PC build (a Creator Kit post, a modding update, an SDK or
+ * editor patch, "Steam Deck Update") is not a PS5 update. Drops those rows only, assumed ones, the same as the rule does for a new
+ * post (`pcTitledPost`); official, reported and pending rows are someone's own word and stay. Safe to run every ingest.
+ */
+export const dropPcTitledAssumedPs5 = (db: DB, pcTitled: (title: string) => boolean) => {
+  const rows = db
+    .prepare("SELECT p.release_id, r.display_name FROM platform_releases p JOIN releases r ON r.id = p.release_id WHERE p.platform = 'ps5' AND p.verification = 'assumed'")
+    .all() as { release_id: string; display_name: string }[]
+  let n = 0
+  for (const r of rows) {
+    if (!pcTitled(r.display_name)) continue
+    db.prepare("DELETE FROM platform_releases WHERE release_id = ? AND platform = 'ps5' AND verification = 'assumed'").run(r.release_id)
+    db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(now(), r.release_id)
+    n++
+  }
+  return n
+}
+
+/**
  * bug-141: a PS5 row taken as out on PS5 from a PC post (`assumed`) is official once the update's own notes name PS5 as
  * covered ("Fixed a crash on PS5"; `covered` is classify's ps5CoveredLine, so a platform list, a delay word or a known issue
  * never counts). Ingest applies the same rule to each new post; this one catches rows made before the rule or from notes
