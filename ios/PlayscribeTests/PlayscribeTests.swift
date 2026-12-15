@@ -1241,13 +1241,21 @@ struct RecentlyUpdatedSortTests {
         keys.sorted { AppModel.updatedFirst($0, $1, now: now) }.map(\.name)
     }
 
-    @Test("games with an update come first, newest first; a newer release never outranks an update")
-    func updatesFirst() {
+    @Test("a game's date is its newest update, else its release date: a launch yesterday leads an update last week (bug-145)")
+    func releaseDayOutranksOlderUpdates() {
         #expect(order([key("Out, no update", released: -1), key("Patched last week", updated: -7, released: -400), key("Patched today", updated: 0, released: -30)])
-                == ["Patched today", "Patched last week", "Out, no update"])
+                == ["Patched today", "Out, no update", "Patched last week"])
+        // Silver Palace, out on the day: above a game last updated 10 months ago, below one updated that day.
+        #expect(order([key("Balatro", updated: -300), key("Silver Palace", released: 0), key("Fortnite", updated: 0, released: -900)])
+                == ["Fortnite", "Silver Palace", "Balatro"])
     }
 
-    @Test("games with no update that are out follow, newest release first (Terry's 47 games)")
+    @Test("a release date after an update is not the game's date: the update still counts")
+    func updateBeatsAnOlderReleaseDate() {
+        #expect(order([key("Old game, new patch", updated: -2, released: -2000), key("Out last month", released: -30)]) == ["Old game, new patch", "Out last month"])
+    }
+
+    @Test("games with no update that are out sort by release date, newest first (Terry's 47 games)")
     func releasedGroupByReleaseDate() {
         let list = order([key("Mar 2025", released: -600), key("Oct 2025", released: -20), key("Aug 2025", released: -100), key("May 2025", released: -300)])
         #expect(list == ["Oct 2025", "Aug 2025", "May 2025", "Mar 2025"])
@@ -1262,7 +1270,7 @@ struct RecentlyUpdatedSortTests {
     @Test("a game with an update but no release date still sorts by its update, ahead of every game without one")
     func updateWithoutReleaseDate() {
         let list = order([key("Out, no update", released: -1), key("Dateless, patched long ago", updated: -90), key("Dateless, patched today", updated: 0), key("TBA")])
-        #expect(list == ["Dateless, patched today", "Dateless, patched long ago", "Out, no update", "TBA"])
+        #expect(list == ["Dateless, patched today", "Out, no update", "Dateless, patched long ago", "TBA"])
     }
 
     @Test("equal dates fall back to name")
