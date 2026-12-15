@@ -437,6 +437,34 @@ export const promoteStated = (db: DB, at = new Date(), quiet = false) => {
   return n
 }
 
+/**
+ * bug-141: a PS5 row taken as out on PS5 from a PC post (`assumed`) is official once the update's own notes name PS5 as
+ * covered ("Fixed a crash on PS5"; `covered` is classify's ps5CoveredLine, so a platform list, a delay word or a known issue
+ * never counts). Ingest applies the same rule to each new post; this one catches rows made before the rule or from notes
+ * that arrived later. Only live rows move, only verification and the date's tag change, and a release never pushes twice
+ * (pushed_at), so no alert follows. Safe to run every ingest.
+ */
+export const promoteAssumedNamedOnPs5 = (db: DB, covered: (text: string) => string | null) => {
+  const rows = db
+    .prepare(
+      `SELECT p.release_id, p.live_at, r.notes FROM platform_releases p JOIN releases r ON r.id = p.release_id
+       WHERE p.platform = 'ps5' AND p.verification = 'assumed' AND p.status = 'live' AND r.ps4 = 0`,
+    )
+    .all() as { release_id: string; live_at: string | null; notes: string }[]
+  let n = 0
+  for (const r of rows) {
+    const text = json<NoteSection[]>(r.notes, []).flatMap((s) => [s.title ?? '', ...s.items.map((i) => i.text)]).filter(Boolean).join('\n')
+    if (!covered(text)) continue
+    const f = json<Field<string> | null>(r.live_at, null)
+    const liveAt = f?.value ? JSON.stringify({ ...f, verification: 'official' }) : r.live_at
+    const t = now()
+    db.prepare("UPDATE platform_releases SET verification = 'official', live_at = ?, updated_at = ? WHERE release_id = ? AND platform = 'ps5'").run(liveAt, t, r.release_id)
+    db.prepare('UPDATE releases SET updated_at = ? WHERE id = ?').run(t, r.release_id)
+    n++
+  }
+  return n
+}
+
 /** PS5 rows held announced until a time their post stated (r050, #466): promoteStated takes each live once the time passes. */
 export const heldPs5Rows = (db: DB) =>
   (db.prepare("SELECT COUNT(*) AS n FROM platform_releases WHERE platform = 'ps5' AND status = 'announced' AND live_at IS NOT NULL AND live_at != 'null'").get() as { n: number }).n
