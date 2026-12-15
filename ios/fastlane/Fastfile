@@ -163,7 +163,7 @@ platform :ios do
     )
   end
 
-  desc 'Archive and export Release with the widget, signed automatically, and check the result. Uploads NOTHING.'
+  desc 'Archive and export Release with the widget and notify extension, signed automatically, and check the result. Uploads NOTHING.'
   lane :signing_check do |options|
     api_key
     key_path = File.expand_path('../build/AuthKey.p8')
@@ -178,10 +178,15 @@ platform :ios do
     sh("unzip -q '#{ipa}' -d '#{dir}'", log: false)
     app = Dir["#{dir}/Payload/*.app"].first || UI.user_error!('No .app inside the .ipa')
     targets = { app: app }
-    Dir["#{app}/PlugIns/*.appex"].each { |x| targets[:widget] = x }
+    # The widget and (s-09-comeback-push-reword) the notification service extension, each by its own name.
+    Dir["#{app}/PlugIns/*.appex"].each do |x|
+      targets[:widget] = x if File.basename(x) == 'PlayscribeWidget.appex'
+      targets[:notify] = x if File.basename(x) == 'PlayscribeNotify.appex'
+    end
     UI.user_error!('The exported app has no widget extension in PlugIns/') unless targets[:widget]
+    UI.user_error!('The exported app has no notification service extension in PlugIns/') unless targets[:notify]
 
-    want = { app: bundle_id, widget: "#{bundle_id}.widget" }
+    want = { app: bundle_id, widget: "#{bundle_id}.widget", notify: "#{bundle_id}.notify" }
     group = "group.#{bundle_id}"
     problems = []
     targets.each do |name, path|
@@ -201,7 +206,7 @@ platform :ios do
     UI.message("dSYMs: #{dsym || 'none'}")
     problems << 'the archive exported no dSYM for Playscribe.app' unless dsym_list.include?('Playscribe.app.dSYM/')
     UI.user_error!("Signing check failed: #{problems.join('; ')}") unless problems.empty?
-    UI.success("Signing check passed: #{want[:app]} and #{want[:widget]} are signed with #{group}. Nothing was uploaded.")
+    UI.success("Signing check passed: #{want.values.join(', ')} are signed with #{group}. Nothing was uploaded.")
   ensure
     File.delete(key_path) if key_path && File.exist?(key_path)
   end

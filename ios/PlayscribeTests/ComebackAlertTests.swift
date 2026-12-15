@@ -88,4 +88,62 @@ struct ComebackAlertTests {
         m.setPlayStatus(id, .onBreak(reason: .drifted, since: Date(timeIntervalSince1970: 4_000_000_000)))
         #expect(m.comebackAlertBody(for: newest, gameID: id, name: "Game") == nil, "an update from before the break is not a comeback")
     }
+
+    // MARK: Pushed alerts (s-09-comeback-push-reword): the extension's decision, from the App Group snapshot and the push's userInfo.
+
+    private static let snap = ComebackAlertSnapshot(games: [
+        "hades2": .init(since: "2026-12-01", finished: false, reason: "bug", updates: ["hades2@p2"], addsSomething: true),
+        "drift": .init(since: "2026-12-01", finished: false, reason: nil, updates: [], addsSomething: false),
+        "done": .init(since: "2026-12-01", finished: true, reason: nil, updates: ["done@1"], addsSomething: false),
+    ])
+
+    private static func push(_ game: String, _ id: String, day: String = "2026-12-10", fixed: Int = 0, new: Int = 0,
+                             pending: Bool = false, kind: String = "patch", label: String = "Hades II Patch 3") -> [AnyHashable: Any] {
+        var u: [AnyHashable: Any] = ["gameId": game, "releaseId": id, "kind": kind, "label": label, "day": day,
+                                     "digest": ["new": new, "fixed": fixed, "balance": 0, "ps5": 0]]
+        if pending { u["notesPending"] = true }
+        return u
+    }
+
+    @Test func aPushForABugBreakWithFixesSaysTheCount() {
+        #expect(Self.snap.body(userInfo: Self.push("hades2", "hades2@p3", fixed: 14)) == "Hades II Patch 3 lists 14 fixes.")
+        #expect(Self.snap.body(userInfo: Self.push("hades2", "hades2@p3", new: 2)) == "Hades II Patch 3 is out. 2 updates since your break.",
+                "no fixes listed: the plain words, counting the update the app already knew and this one")
+        #expect(Self.snap.body(userInfo: Self.push("hades2", "hades2@p2", fixed: 0)) == "Hades II Patch 3 is out, the first update since your break.",
+                "an update the app already knew is not counted twice")
+    }
+
+    @Test func aPushWithNoNotesYetStillLeadsWithThat() {
+        #expect(Self.snap.body(userInfo: Self.push("drift", "drift@9", pending: true, label: "Drift 9"))
+                == "No patch notes found yet for Drift 9, the first update since your break.")
+    }
+
+    @Test func aPushKeepsItsWordsWhenItIsNotAComeback() {
+        #expect(Self.snap.body(userInfo: Self.push("other", "other@1")) == nil, "a game not on a break")
+        #expect(Self.snap.body(userInfo: Self.push("hades2", "hades2@p0", day: "2026-11-30")) == nil, "an update from before the break day")
+        #expect(Self.snap.body(userInfo: Self.push("done", "done@2", fixed: 3)) == nil, "a finished game with nothing new")
+        #expect(Self.snap.body(userInfo: Self.push("done", "done@2", new: 1, label: "Done 2")) == "Done 2 is out. 2 updates since you finished.")
+        #expect(Self.snap.body(userInfo: Self.push("hades2", "hades2@p3", fixed: 4, kind: "notes-arrived")) == nil, "Notes added keeps its words")
+        var noLabel = Self.push("hades2", "hades2@p3", fixed: 4); noLabel["label"] = nil
+        #expect(Self.snap.body(userInfo: noLabel) == nil, "an older relay without the label: the pushed words")
+        #expect(ComebackAlertSnapshot.empty.body(userInfo: Self.push("hades2", "hades2@p3", fixed: 4)) == nil, "no snapshot yet")
+        let long = String(repeating: "Long Name ", count: 12)
+        #expect(Self.snap.body(userInfo: Self.push("hades2", "hades2@p3", fixed: 4, label: long)) == nil, "over 110 characters")
+    }
+
+    @Test func theAppsSnapshotHasOnlyBreaksAndFinishesAndRoundTrips() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "comeback-snap-\(UUID().uuidString).json"))
+        m.resetDemo()
+        let ids = m.data.collection.map(\.gameID)
+        let a = try #require(ids.first), b = try #require(ids.dropFirst().first)
+        m.setStatus(a, .owned); m.setStatus(b, .owned)
+        m.setPlayStatus(a, .onBreak(reason: .bug, since: Date(timeIntervalSince1970: 0)))
+        m.setPlayStatus(b, .playing)
+        let snap = m.comebackAlertSnapshot
+        #expect(Array(snap.games.keys) == [a], "playing and unset games are not in it")
+        #expect(snap.games[a]?.since == "1970-01-01" && snap.games[a]?.reason == "bug")
+        #expect(snap.games[a]?.updates == ComebackSummary(releases: m.releases(a), since: Date(timeIntervalSince1970: 0)).updates.map(\.id))
+        let data = try JSONEncoder().encode(snap)
+        #expect(try JSONDecoder().decode(ComebackAlertSnapshot.self, from: data) == snap)
+    }
 }

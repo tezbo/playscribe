@@ -335,32 +335,14 @@ final class NotificationService: NSObject {
         release.noteCount == 0 ? noNotesBody(game: game, update: release.displayName) : updateBody(game: game)
     }
 
-    /// s-09 comeback alert (spec part 3; Terry hasn't picked, so Nadia's default 15 Dec: A, with C when the reason matches). The title
-    /// stays "New PS5 update". All the words live here, so Terry's pick is a change to this function only.
-    /// - C, when the update's own notes answer the reason the player gave: a bug break and the update lists fixes ("<Game> <update>
-    ///   lists 14 fixes."), or a wait for content and it lists new changes ("… lists 6 new changes."). "Lists", never "fixed your bug".
-    /// - A otherwise: "<Game> <update> is out. 3 updates since your break.", or for one "…is out, the first update since your break."
-    ///   ("since you finished" for a finished game). Before any
-    ///   notes the missing notes still lead (N-12): "No patch notes found yet for <Game> <update>. 3 updates since your break."
-    /// - Past 110 characters: the standard alert words.
+    /// s-09 comeback alert: the words are `ComebackAlertWords` (Shared), the same function the notification service extension uses
+    /// for pushed alerts. Past 110 characters, the standard words.
     static func comebackBody(game: String, update: Release, summary: ComebackSummary, reason: BreakReason?) -> String {
-        let label = updateLabel(game: game, update: update.displayName)
         let own = ComebackSummary(releases: [update], since: .distantPast)
-        let n = summary.updates.count
-        let when = summary.finished ? "since you finished" : "since your break"
-        // One update: "…, the first update since your break." (Iris, #995); several: ". 3 updates since your break."
-        let since = n == 1 ? ", the first update \(when)." : ". \(n) updates \(when)."
-        let line: String
-        if !summary.finished, reason == .bug, own.fixedCount > 0 {
-            line = "\(label) lists \(own.fixedCount) fix\(own.fixedCount == 1 ? "" : "es")."
-        } else if !summary.finished, reason == .waitingForContent, own.newCount > 0 {
-            line = "\(label) lists \(own.newCount) new change\(own.newCount == 1 ? "" : "s")."
-        } else if update.noteCount == 0 {
-            line = "No patch notes found yet for \(label)" + since
-        } else {
-            line = "\(label) is out" + since
-        }
-        return fit(line, else: body(for: update, game: game))
+        return ComebackAlertWords.body(label: updateLabel(game: game, update: update.displayName), ownFixed: own.fixedCount,
+                                       ownNew: own.newCount, hasNotes: update.noteCount > 0, count: summary.updates.count,
+                                       finished: summary.finished, reason: reason?.rawValue)
+            ?? body(for: update, game: game)
     }
 
     /// "New PS5 updates" when several arrive at once, "New PS5 update" otherwise; the body names the game.

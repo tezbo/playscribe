@@ -189,6 +189,10 @@ test('every update live on PS5 earns one standard alert; a press-only report ear
   const p = sent.find((x) => x.releaseId === id)
   assert.deepEqual(p.aps.alert, { title: 'New PS5 update', body: `${gameName(db, p.gameId)} has a new PS5 update.` })
   assert.ok(p.digest && typeof p.digest.new === 'number', 'payload carries digest counts')
+  // s-09-comeback-push-reword: the extension may reword it on the device, from the label, the UTC day and the digest counts.
+  assert.equal(p.aps['mutable-content'], 1)
+  assert.equal(p.label, updateLabel(gameName(db, p.gameId), getRelease(db, id)!.displayName))
+  assert.equal(p.day, getRelease(db, id)!.announcedAt.slice(0, 10))
   assert.equal(p.aps['interruption-level'], 'active')
   assert.equal((await pushNewPs5(db, apns, { maxAgeHours: 1e6 })).length, 0)
 

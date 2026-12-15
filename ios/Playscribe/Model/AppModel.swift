@@ -715,6 +715,31 @@ final class AppModel {
         return NotificationService.comebackBody(game: name, update: release, summary: summary, reason: reason)
     }
 
+    /// What the notification service extension needs to word pushed alerts (ComebackAlertSnapshot): every Owned game on a break or
+    /// finished, its day, reason and the live PS5 updates known since. Nothing here leaves the device.
+    var comebackAlertSnapshot: ComebackAlertSnapshot {
+        var games: [String: ComebackAlertSnapshot.Game] = [:]
+        for e in data.collection {
+            let since: Date, finished: Bool, reason: BreakReason?
+            switch playStatus(e.gameID) {
+            case let .onBreak(r, s): since = s; finished = false; reason = r
+            case let .finished(s): since = s; finished = true; reason = nil
+            default: continue
+            }
+            let summary = ComebackSummary(releases: releases(e.gameID), since: since, finished: finished)
+            games[e.gameID] = .init(since: ComebackSummary.day(since), finished: finished, reason: reason?.rawValue,
+                                    updates: summary.updates.map(\.id), addsSomething: summary.addsSomething)
+        }
+        return ComebackAlertSnapshot(games: games)
+    }
+
+    /// Writes the snapshot when it changed (after a feed refresh, on going to the background, and on a play status change).
+    func publishComebackAlertSnapshot() {
+        let snap = comebackAlertSnapshot
+        guard snap != ComebackAlertSnapshot.load() else { return }
+        snap.save()
+    }
+
     /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
     /// break"), only the game page's "Since your break" row reopens it until the next update.
     func comebackDue(_ gameID: String) -> Bool {
@@ -2268,6 +2293,7 @@ final class AppModel {
         guard data.collection[i].play != new else { return }
         data.collection[i].play = new
         Haptics.selection()
+        publishComebackAlertSnapshot()
     }
 
     /// "Still playing?" is asked once per game, ever; any answer or the close button ends it.
