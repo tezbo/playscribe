@@ -72,7 +72,7 @@ struct SettingsView: View {
             } header: {
                 Text("When iPhone Duo is open")
             } footer: {
-                Text("Shows the game you’re reading on the outer display, with the Playscribe mark. Animated moves slowly. It stays still with Reduce Motion or Low Power Mode on. iPhone can hide it at any time.")
+                Text("Shows the game you’re reading on the outer display, with its latest PS5 update and the Playscribe mark. Animated plays the game’s trailer without sound when Autoplay videos is on and the game has one. It stays still with Reduce Motion or Low Power Mode on. iPhone can hide it at any time.")
             }
         }
     }

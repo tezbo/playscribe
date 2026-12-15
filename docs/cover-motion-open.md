@@ -1,6 +1,6 @@
 # Open-pose outer cover (scene 2)
 
-Status: built in beta 3 (PR #916), on by default, TestFlight only until the camera route below is resolved.
+Status: built in beta 3 (PR #916), on by default, TestFlight only until the camera route below is resolved. Scene 2 prototype (Terry, 15 Dec, branch `claude/project-thread-7ae96s`, not merged): Animated plays the official trailer loop with the Closed cover's plate over it; see "Scene 2 prototype" below.
 
 Terry, 8 Dec 2026 20:18 UTC, comment on the cover mock-up (https://claude.ai/artifact/E3BFLUojqyY5dzJEcoMve2):
 "This is what I want shipped - the option to have either a static or animated outer display when using the duo in any open pose."
@@ -43,3 +43,14 @@ The simulator probe is not proof for hardware. On a real Duo with the device ope
 ## Camera route before App Store submission (coordinator, 8 Dec)
 
 Beta 3 (TestFlight only) registers both the external non-interactive and the camera accessory, so a real Duo shows which one the system draws. Apple DTS says camera accessories are for camera use only, so the camera route must be resolved before any App Store submission (card `s-08-outer-cover-drop-camera-route`): removed, unless a real Duo shows it is the only one that works and Nadia and Terry accept that. Beta 3 must-check: no camera permission prompt and no camera-in-use indicator while reading.
+
+## Scene 2 prototype (Terry, 15 Dec 2026; not merged)
+Terry: Scene 2 of the mock-up is the target: the trailer loop with the game title and PS5 details over it, not a slow zoom.
+- **Animated** plays the game's official loop (`coverLoop`, the Closed cover's Trailer loop player) muted, when Autoplay videos is on and
+  neither Reduce Motion nor Low Power Mode is; otherwise the still art (`OuterCoverMotion.resolve`, OuterCoverTests). The art is the first
+  frame and stays if the stream fails (CM-2). Still never plays; Off is off.
+- **Plate:** the Closed cover's `FrontCoverPlate` (patch name, game and day, "Out on PS5", the PS5 version) for the game's newest update
+  live on PS5; a game with none shows its name and PS5 date line. This replaces OC-5's "no text"; OC-7 still holds (no notes, wishlist or alerts).
+- No feed change: no game has `coverLoop` yet, so outside QA (`-qaCoverLoop`) Animated shows the still today.
+- Real-Duo blocker unchanged: Apple presents `CameraCaptureAccessory` only with an active capture session and the capture interface on the
+  inner display. Reading a game has neither, so on hardware the cover is expected not to appear while reading. Never fake a session.

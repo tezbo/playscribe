@@ -54,6 +54,27 @@ jobs:
           kill $LP 2>/dev/null
           ls out | tee -a "$GITHUB_STEP_SUMMARY"; head -20 out/errors.txt || true; (md5 -r out/*.png | sort | tee out/md5.txt | tee -a "$GITHUB_STEP_SUMMARY") || true
           true
+      - name: Scene 2 loop - official trailer on the outer display while open, frames over time
+        run: |
+          set +e; B=co.codeconnectors.playscribe
+          # The official Steam trailer stream for The Blood of Dawnwalker (app 3751260), read fresh: QA launch argument only,
+          # the production feed is unchanged (docs/cover-motion.md streaming rule: played from its source, never re-hosted).
+          LOOP=$(curl -s "https://store.steampowered.com/api/appdetails?appids=3751260&filters=movies" | python3 -c "import json,sys; print(json.load(sys.stdin)['3751260']['data']['movies'][0]['hls_h264'])")
+          echo "loop source: ${LOOP%%\?*}" | tee -a "$GITHUB_STEP_SUMMARY"
+          for run in loop autoplayoff; do
+            AP=YES; [ $run = autoplayoff ] && AP=NO
+            xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
+            sim-use ios fold closed --device "$UDID" >/dev/null 2>&1; sleep 3
+            xcrun simctl launch "$UDID" $B -qaRoute gamepage/dawnwalker -outerCoverMode animated -autoplayVideos $AP -qaCoverLoop "$LOOP" >/dev/null; sleep 8
+            sim-use ios fold 130 --device "$UDID" >/dev/null 2>&1; sleep 4
+            for i in 0 1 2 3 4 5; do
+              xcrun simctl io "$UDID" screenshot --display=1 "out/$run-a130-f$i-d1.png" 2>>out/errors.txt; sleep 1.5
+            done
+            xcrun simctl io "$UDID" screenshot --display=3 "out/$run-a130-inner.png" 2>>out/errors.txt
+          done
+          # Pass bar: loop frames differ from each other (video plays); autoplay-off frames are byte-identical (still fallback).
+          (cd out && md5 -r loop-a130-f*-d1.png autoplayoff-a130-f*-d1.png | tee -a "$GITHUB_STEP_SUMMARY")
+          true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: duo-outer-cover, path: out }
