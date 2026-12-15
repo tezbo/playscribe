@@ -238,7 +238,7 @@ final class NotificationService: NSObject {
         if model.data.knownReported?.contains(release.id) == true, model.data.notified[release.id] != nil {
             // N-11: the quiet Reported alert was this release's one push. Replace it in place,
             // silently, with the On PS5 text.
-            let c = Self.content(for: release, game: game, badge: model.badgeCount)
+            let c = Self.content(for: release, game: game, badge: model.badgeCount, body: model.comebackAlertBody(for: release, gameID: game.id, name: game.name))
             c.interruptionLevel = .passive
             c.sound = nil
             c.badge = nil
@@ -248,7 +248,9 @@ final class NotificationService: NSObject {
         guard model.data.notified[release.id] == nil else { return }
         model.data.notified[release.id] = .now
 
-        let content = Self.content(for: release, game: game, badge: model.badgeCount + 1)
+        // s-09: a game on a break or finished gets the comeback words; its tap opens the comeback page (N-6).
+        let content = Self.content(for: release, game: game, badge: model.badgeCount + 1,
+                                   body: model.comebackAlertBody(for: release, gameID: game.id, name: game.name))
         // Quiet hours: arrive silently in Notification Center, never held back past the window end.
         if model.data.quietHours?.contains(Date().addingTimeInterval(max(1, delay))) == true {
             content.interruptionLevel = .passive
@@ -288,10 +290,11 @@ final class NotificationService: NSObject {
         }
     }
 
-    static func content(for release: Release, game: CatalogGame, badge: Int) -> UNMutableNotificationContent {
+    /// `body` replaces the standard words for a game on a break or finished (s-09 comeback alert, `comebackBody`).
+    static func content(for release: Release, game: CatalogGame, badge: Int, body: String? = nil) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
         c.title = alertTitle
-        c.body = body(for: release, game: game.name)
+        c.body = body ?? Self.body(for: release, game: game.name)
         c.threadIdentifier = game.id
         // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
         // own quiet hours make it passive (schedule), and the per-game "Major only" level still decides whether it is sent at all.
@@ -330,6 +333,31 @@ final class NotificationService: NSObject {
 
     static func body(for release: Release, game: String) -> String {
         release.noteCount == 0 ? noNotesBody(game: game, update: release.displayName) : updateBody(game: game)
+    }
+
+    /// s-09 comeback alert (spec part 3; Terry hasn't picked, so Nadia's default 15 Dec: A, with C when the reason matches). The title
+    /// stays "New PS5 update". All the words live here, so Terry's pick is a change to this function only.
+    /// - C, when the update's own notes answer the reason the player gave: a bug break and the update lists fixes ("<Game> <update>
+    ///   lists 14 fixes."), or a wait for content and it lists new changes ("… lists 6 new changes."). "Lists", never "fixed your bug".
+    /// - A otherwise: "<Game> <update> is out. 3 updates since your break." ("since you finished" for a finished game). Before any
+    ///   notes the missing notes still lead (N-12): "No patch notes found yet for <Game> <update>. 3 updates since your break."
+    /// - Past 110 characters: the standard alert words.
+    static func comebackBody(game: String, update: Release, summary: ComebackSummary, reason: BreakReason?) -> String {
+        let label = updateLabel(game: game, update: update.displayName)
+        let own = ComebackSummary(releases: [update], since: .distantPast)
+        let n = summary.updates.count
+        let since = "\(n) update\(n == 1 ? "" : "s") \(summary.finished ? "since you finished" : "since your break")."
+        let line: String
+        if !summary.finished, reason == .bug, own.fixedCount > 0 {
+            line = "\(label) lists \(own.fixedCount) fix\(own.fixedCount == 1 ? "" : "es")."
+        } else if !summary.finished, reason == .waitingForContent, own.newCount > 0 {
+            line = "\(label) lists \(own.newCount) new change\(own.newCount == 1 ? "" : "s")."
+        } else if update.noteCount == 0 {
+            line = "No patch notes found yet for \(label). " + since
+        } else {
+            line = "\(label) is out. " + since
+        }
+        return fit(line, else: body(for: update, game: game))
     }
 
     /// "New PS5 updates" when several arrive at once, "New PS5 update" otherwise; the body names the game.
