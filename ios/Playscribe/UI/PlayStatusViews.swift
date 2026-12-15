@@ -103,13 +103,13 @@ struct StillPlayingCard: View {
             } else {
                 let buttons = Group {
                     Button("Still playing") { model.markStillPlayingAsked(gameID) }
-                        .buttonStyle(.bordered).frame(minHeight: 44).accessibilityIdentifier("stillPlayingYes").tappableFrame()
+                        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlBorder(.outlinedButton, in: Capsule()).frame(minHeight: 44).accessibilityIdentifier("stillPlayingYes").tappableFrame()
                     Button("Taking a break") {
                         model.setPlayStatus(gameID, .onBreak(reason: nil, since: since))
                         model.markStillPlayingAsked(gameID)
                         model.stillPlayingAsking = gameID
                     }
-                    .buttonStyle(.bordered).frame(minHeight: 44).accessibilityIdentifier("stillPlayingBreak").tappableFrame()
+                    .buttonStyle(.bordered).buttonBorderShape(.capsule).controlBorder(.outlinedButton, in: Capsule()).frame(minHeight: 44).accessibilityIdentifier("stillPlayingBreak").tappableFrame()
                 }
                 if typeSize.isAccessibilitySize { VStack(alignment: .leading, spacing: 8) { buttons } }
                 else { HStack(spacing: 8) { buttons } }
