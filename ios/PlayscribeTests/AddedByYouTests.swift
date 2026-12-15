@@ -32,7 +32,7 @@ struct AddedByYouTests {
         let catalogue = CatalogGame(id: "x", name: "Unknown", platforms: [.ps5], coverage: .none)
         #expect(!catalogue.isAddedByYou)
         #expect(catalogue.ps5DateLine == "Release date TBA")
-        #expect(DeckCard.noReleaseLine(tracked: false, addedByYou: true) == "Added by you. Playscribe can’t get PS5 updates for this game, so none will show here")
+        #expect(DeckCard.noReleaseLine(tracked: false, addedByYou: true) == "Added by you. Playscribe can’t get PS5 updates for this game, so none show here")
         #expect(NoUpdatesLine.addedByYouLine.hasSuffix("."))
     }
 }
