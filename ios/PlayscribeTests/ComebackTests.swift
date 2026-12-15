@@ -43,8 +43,8 @@ struct ComebackTests {
 
     @Test func countsOnlyLivePS5UpdatesSinceTheBreak() {
         let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
-        #expect(s.updates.map(\.id) == ["Patch 3", "Mods", "Silent", "Patch 2"], "not the PS4 patch, the announced one or one before the day")
-        #expect([s.confirmed, s.likely] == [2, 2], "assumed rows are counted apart")
+        #expect(s.updates.map { $0.id } as [String] == ["Patch 3", "Mods", "Silent", "Patch 2"], "not the PS4 patch, the announced one or one before the day")
+        #expect(s.confirmed == 2 && s.likely == 2, "assumed rows are counted apart")
         #expect(s.fixedCount == 2, "a PC-only line is not counted")
         #expect(s.newCount == 4, "spoiler and creator lines are counted, never quoted (as the roll-up)")
         #expect(s.withoutNotes == 1)
@@ -55,14 +55,14 @@ struct ComebackTests {
 
     @Test func newLinesSkipSpoilersAndCreatorGroups() {
         let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
-        #expect(s.newLines.map(\.text) == ["Added a new boss fight in the sunken temple", "A whole new region to explore in the frozen north"])
-        #expect(s.newLines.map(\.caption) == ["Patch 3", "Patch 2, likely on PS5"], "each line is captioned with its update; an assumed one carries the hedge")
+        #expect(s.newLines.map { $0.text } as [String] == ["Added a new boss fight in the sunken temple", "A whole new region to explore in the frozen north"])
+        #expect(s.newLines.map { $0.caption } as [String] == ["Patch 3", "Patch 2, likely on PS5"], "each line is captioned with its update; an assumed one carries the hedge")
     }
 
     @Test func aBugBreakLeadsWithFixesCrashFirst() {
         let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
         let g = s.groups(lead: .fixes)
-        #expect(g.map(\.heading) == ["Fixes since your break", "New since your break"])
+        #expect(g.map { $0.heading } as [String] == ["Fixes since your break", "New since your break"])
         #expect(g[0].countLine == "Lists 2 fixes")
         #expect(g[0].lines.first?.text == "Fixed a crash when opening the map on a new save file", "crash, freeze and save fixes come first")
     }
@@ -70,7 +70,7 @@ struct ComebackTests {
     @Test func otherwiseNewLeadsAndFixesAreACount() {
         let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), finished: true)
         let g = s.groups(lead: .new)
-        #expect(g.map(\.heading) == ["New since you finished", "Fixes since you finished"])
+        #expect(g.map { $0.heading } as [String] == ["New since you finished", "Fixes since you finished"])
         #expect(g[1].lines.isEmpty && g[1].countLine == "Lists 2 fixes")
         #expect(s.eyebrow == "Since you finished")
         #expect(s.addsSomething)
