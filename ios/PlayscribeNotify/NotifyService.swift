@@ -19,7 +19,7 @@ final class NotifyService: UNNotificationServiceExtension {
         Self.log.notice("""
             push \(request.content.userInfo["gameId"] as? String ?? "-", privacy: .public) \
             snapshot games \(snap.games.count, privacy: .public), has game \(snap.games[request.content.userInfo["gameId"] as? String ?? ""] != nil, privacy: .public), \
-            reworded \(body != nil, privacy: .public)
+            reworded \(body != nil, privacy: .public), read \(ComebackAlertSnapshot.lastRead, privacy: .public)
             """)
         guard let content = request.content.mutableCopy() as? UNMutableNotificationContent, let body else {
             contentHandler(request.content)

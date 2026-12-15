@@ -738,11 +738,11 @@ final class AppModel {
         let snap = comebackAlertSnapshot
         let stored = ComebackAlertSnapshot.load()
         guard snap != stored else { return }
-        snap.save()
+        let status = snap.save()
         #if INTERNAL
         // CI (comebackpush): did the write land where the extension reads it? Game ids are public feed ids.
         Logger(subsystem: "co.codeconnectors.playscribe.notify", category: "comeback")
-            .notice("app wrote snapshot: \(snap.games.keys.sorted().joined(separator: ","), privacy: .public); reads back \(ComebackAlertSnapshot.load() == snap, privacy: .public)")
+            .notice("app wrote snapshot: \(snap.games.keys.sorted().joined(separator: ","), privacy: .public); keychain \(status, privacy: .public); reads back \(ComebackAlertSnapshot.load() == snap, privacy: .public) via \(ComebackAlertSnapshot.lastRead, privacy: .public)")
         #endif
     }
 

@@ -1174,6 +1174,7 @@ comebackpush) # s-09-comeback-push-reword: a pushed alert, app closed, for Dawnw
   fold 0 portrait; sleep 2
   launch -qaRoute ask-notifications; sleep 3; sim-use tap --label "Allow" --device "$UDID" >/dev/null 2>&1; sleep 2
   launch -qaRoute comeback/dawnwalker/bug; sleep 5
+  echo "comebackpush extensions in the app: $(ls "$(xcrun simctl get_app_container "$UDID" $B 2>/dev/null)/PlugIns" 2>&1 | tr '\n' ' ')"
   cbp() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"New PS5 update","body":"%s"},"sound":"default","thread-id":"%s","interruption-level":"active","mutable-content":1},"gameId":"%s","releaseId":"%s","kind":"patch","label":"%s","day":"2026-12-15","digest":{"new":0,"fixed":14,"balance":0,"ps5":0},"verification":"official"}' "$B" "$1" "$2" "$2" "$3" "$4"; }
   cbp "The Blood of Dawnwalker has a new PS5 update." dawnwalker "dawnwalker@9.9" "The Blood of Dawnwalker Update 9.9" > "$OUT/cb-break.apns"
   cbp "Somebody Else has a new PS5 update." somebody-else "somebody-else@1" "Somebody Else Update 1" > "$OUT/cb-other.apns"
@@ -1190,7 +1191,7 @@ comebackpush) # s-09-comeback-push-reword: a pushed alert, app closed, for Dawnw
     done; rm -f "$OUT/cb-frame.png"
     echo "comebackpush $n: ${seen:-no banner in two pushes of 10 s}"
     echo "comebackpush $n log:"; xcrun simctl spawn "$UDID" log show --last 3m --style compact \
-      --predicate 'subsystem == "co.codeconnectors.playscribe.notify" OR process == "PlayscribeNotify"' 2>/dev/null | tail -15
+      --predicate 'subsystem == "co.codeconnectors.playscribe.notify" OR process CONTAINS "PlayscribeNotify" OR (eventMessage CONTAINS[c] "PlayscribeNotify")' 2>/dev/null | tail -20
     if [ -z "$seen" ]; then echo "FAIL comebackpush $n: no banner"; FAILED="$FAILED comebackpush-$n"
     elif printf '%s' "$seen" | grep -qF "New PS5 update, ${want:0:25}"; then echo "comebackpush $n: words ok (banner starts \"${want:0:25}\"; full words in the still)"
     else echo "FAIL comebackpush $n: wanted \"$want\", banner: $seen"; FAILED="$FAILED comebackpush-$n"; fi
