@@ -169,9 +169,13 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     enum ReleaseState: Equatable { case upcoming, outToday, out }
 
     func releaseState(now: Date = .now) -> ReleaseState? {
-        guard let d = releaseDate?.isoDay else { return nil }
+        releaseDate?.isoDay.map { Self.releaseState(day: $0, precision: releasePrecision, now: now) }
+    }
+
+    /// The rule itself, for a caller that already holds the day (the Library's sort key).
+    nonisolated static func releaseState(day d: Date, precision: DatePrecision?, now: Date) -> ReleaseState {
         if d > now { return .upcoming }
-        if (releasePrecision ?? .day) == .day, Date.sameUTCDay(d, now) { return .outToday }
+        if (precision ?? .day) == .day, Date.sameUTCDay(d, now) { return .outToday }
         return .out
     }
 

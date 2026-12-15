@@ -775,7 +775,7 @@ final class AppModel {
     /// The sort used to fall back to the date the game was ADDED (r053-sort-recent-updated); the three groups that replaced it put every
     /// no-update game under every updated one, so Silver Palace, out that day, sat below games updated in Feb 2025.
     static func updatedFirst(_ a: UpdatedKey, _ b: UpdatedKey, now: Date = .now) -> Bool {
-        func date(_ k: UpdatedKey) -> Date? { k.latest ?? k.releaseDate.flatMap { $0 <= now ? $0 : nil } }
+        func date(_ k: UpdatedKey) -> Date? { k.latest ?? k.releaseDate.flatMap { CatalogGame.releaseState(day: $0, precision: nil, now: now) != .upcoming ? $0 : nil } }
         let (da, db) = (date(a), date(b))
         switch (da, db) {
         case let (x?, y?): if x != y { return x > y }
