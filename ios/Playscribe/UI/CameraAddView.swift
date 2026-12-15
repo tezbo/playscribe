@@ -51,7 +51,15 @@ struct CameraAddView: View {
                             .overlay { Image(systemName: "camera.viewfinder").font(.largeTitle).foregroundStyle(PlayscribeRole.textSecondary) }
                             .onAppear { seen = ["Hades", "Celeste", "Blue Prince"] }
                     } else {
+                        #if SCAN_LAB
+                        // Scan lab builds only (OuterCoverScope): the camera accessory declared on the genuine scanner's view,
+                        // and the scanner's own start and stop logged. Normal builds compile the line in the #else.
+                        ScannerView(logs: OuterCoverScope.atLaunch) { seen = $0 } onNew: { Haptics.recognisedTitle() }
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .modifier(ScannerCoverAccessory(model: model))
+                        #else
                         ScannerView { seen = $0 } onNew: { Haptics.recognisedTitle() }.clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        #endif
                     }
                 }
                 .aspectRatio(4 / 3, contentMode: .fit)
@@ -95,6 +103,10 @@ struct CameraAddView: View {
 }
 
 private struct ScannerView: UIViewControllerRepresentable {
+    #if SCAN_LAB
+    /// Scan lab builds only: log the scanner's own start and stop (observation only; when and how it runs is unchanged).
+    var logs = false
+    #endif
     var onChange: ([String]) -> Void
     var onNew: () -> Void
 
@@ -105,13 +117,25 @@ private struct ScannerView: UIViewControllerRepresentable {
                                            recognizesMultipleItems: true, isHighFrameRateTrackingEnabled: false,
                                            isPinchToZoomEnabled: true, isGuidanceEnabled: true, isHighlightingEnabled: true)
         vc.delegate = context.coordinator
+        #if SCAN_LAB
+        if logs {
+            do { try vc.startScanning(); OuterCoverLog.note("scan start ok scanning=\(vc.isScanning)") }
+            catch { OuterCoverLog.note("scan start failed \(String(describing: error))") }
+            return vc
+        }
+        #endif
         try? vc.startScanning()
         return vc
     }
 
     func updateUIViewController(_ vc: DataScannerViewController, context: Context) {}
 
-    static func dismantleUIViewController(_ vc: DataScannerViewController, coordinator: Coordinator) { vc.stopScanning() }
+    static func dismantleUIViewController(_ vc: DataScannerViewController, coordinator: Coordinator) {
+        vc.stopScanning()
+        #if SCAN_LAB
+        if OuterCoverScope.atLaunch { OuterCoverLog.note("scan stop scanning=\(vc.isScanning)") }
+        #endif
+    }
 
     final class Coordinator: NSObject, DataScannerViewControllerDelegate {
         var onChange: ([String]) -> Void

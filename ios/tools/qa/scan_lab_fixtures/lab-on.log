@@ -1,0 +1,23 @@
+◇ Test run started.
+↳ Testing Library Version: 6.1.2 (d6b70f9ef9eb207)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite ScanLabLaunchTests started.
+◇ Suite OuterCoverScopeTests started.
+◇ Test onlyTheGenuineScannerRegisters() started.
+◇ Test launchValueIsFrozenAsStated() started.
+✘ Test normalLaunchWithTheOptInStaysOff() skipped.
+◇ Test defaultOffWithoutTheBuildOrTheOptIn() started.
+✘ Test normalBuildIgnoresTheOptIn() skipped.
+◇ Test externalAccessoryAlwaysStaysAtTheRoot() started.
+◇ Test neverTwoCameraRegistrations() started.
+◇ Test buildMatchesDeclaredRun() started.
+scan-lab-case expect=on launch=on
+✔ Test defaultOffWithoutTheBuildOrTheOptIn() passed after 0.002 seconds.
+✔ Test launchValueIsFrozenAsStated() passed after 0.002 seconds.
+✔ Suite ScanLabLaunchTests passed after 0.003 seconds.
+✔ Test externalAccessoryAlwaysStaysAtTheRoot() passed after 0.003 seconds.
+✔ Test neverTwoCameraRegistrations() passed after 0.003 seconds.
+✔ Test onlyTheGenuineScannerRegisters() passed after 0.004 seconds.
+✔ Test buildMatchesDeclaredRun() passed after 0.003 seconds.
+✔ Suite OuterCoverScopeTests passed after 0.004 seconds.
+✔ Test run with 8 tests passed after 0.004 seconds.

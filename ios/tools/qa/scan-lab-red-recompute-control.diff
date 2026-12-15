@@ -1,0 +1,18 @@
+--- a/ios/Playscribe/UI/OuterCover.swift
++++ b/ios/Playscribe/UI/OuterCover.swift
+@@ -215,12 +215,13 @@
+ 
+     /// Read once per launch, the first time anything asks (the root, as it builds its accessories); never re-read, so
+     /// registration never changes in a launch. A normal build reads neither the defaults key nor the environment.
+-    static let atLaunch: Bool = {
++    static var atLaunch: Bool { atLaunchRecomputed() }
++    static func atLaunchRecomputed() -> Bool {
+         guard labCompiled else { return false }
+         let on = scannerScoped(labCompiled: true, optIn: currentOptIn())
+         OuterCoverLog.note("scan lab build optIn=\(on ? 1 : 0): root registers \(on ? "external only" : "external + camera")")
+         return on
+-    }()
++    }
+ }
+ 
+ private struct OuterCoverModifier: ViewModifier {

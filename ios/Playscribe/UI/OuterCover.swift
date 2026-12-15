@@ -161,12 +161,107 @@ extension View {
     }
 }
 
+/// Scan lab (experiment, Terry 16 Dec): where the camera capture accessory is registered.
+///
+/// Normal builds are untouched: the lab exists only when the app is compiled with the extra Swift condition SCAN_LAB, which no
+/// configuration in ios/project.yml, no scheme and no workflow or fastlane lane defines (normal Debug = DEBUG INTERNAL, Release =
+/// INTERNAL; TestFlight = Release app-store export). An isolated QA build adds it on the command line, for example
+/// `xcodebuild ... OTHER_SWIFT_FLAGS='-DSCAN_LAB'`. Without SCAN_LAB the root registers both accessories exactly as #916 did, the
+/// scanner registers nothing, and nothing here runs.
+///
+/// In a SCAN_LAB build the opt-in (`-qaScanAccessory YES`, or the lab switch in Settings, next launch) is read once, before the
+/// root registers anything, and holds for the whole launch. Opted in: the root keeps only ExternalNonInteractiveAccessory, and
+/// CameraCaptureAccessory is declared on the view that shows the genuine VisionKit scanner, as Apple's "Registering a camera
+/// capture accessory on iPhone Duo" describes. One camera registration at most, never two. Nothing here starts, fakes or prolongs
+/// a capture session.
+enum OuterCoverScope {
+    enum Kind: Equatable { case external, camera }
+    static let qaKey = "qaScanAccessory"
+
+    /// The raw compile condition, with or without INTERNAL: only so tests can tell a leaked SCAN_LAB from an absent one.
+    static let scanLabFlagCompiled: Bool = {
+        #if SCAN_LAB
+        true
+        #else
+        false
+        #endif
+    }()
+
+    /// True only in a build compiled with SCAN_LAB (and INTERNAL).
+    static let labCompiled: Bool = {
+        #if SCAN_LAB && INTERNAL
+        true
+        #else
+        false
+        #endif
+    }()
+
+    /// Pure, unit tested.
+    static func scannerScoped(labCompiled: Bool, optIn: Bool) -> Bool { labCompiled && optIn }
+    static func rootKinds(scannerScoped: Bool) -> [Kind] { scannerScoped ? [.external] : [.external, .camera] }
+    /// Only the genuine scanner (never the simulator's fixed feed, which is not a capture).
+    static func scannerKinds(scannerScoped: Bool, genuineScanner: Bool) -> [Kind] { scannerScoped && genuineScanner ? [.camera] : [] }
+
+    /// SCAN_LAB builds only: the opt-in can also come from this process's environment, so a test run states it per process
+    /// (xcodebuild passes `TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN=1` to the test host as `PLAYSCRIBE_SCAN_LAB_OPT_IN=1`) and two
+    /// runs can never share or race on a stored value.
+    static let optInEnvironmentKey = "PLAYSCRIBE_SCAN_LAB_OPT_IN"
+
+    /// The opt-in's inputs as they are right now (stored key, or the process environment read live with getenv), never cached.
+    /// Only `atLaunch` uses it in the app, once; the tests use it to show their stimulus really changed after that read.
+    static func currentOptIn() -> Bool {
+        UserDefaults.standard.bool(forKey: qaKey) || getenv(optInEnvironmentKey).map { String(cString: $0) } == "1"
+    }
+
+    /// Read once per launch, the first time anything asks (the root, as it builds its accessories); never re-read, so
+    /// registration never changes in a launch. A normal build reads neither the defaults key nor the environment.
+    static let atLaunch: Bool = {
+        guard labCompiled else { return false }
+        let on = scannerScoped(labCompiled: true, optIn: currentOptIn())
+        OuterCoverLog.note("scan lab build optIn=\(on ? 1 : 0): root registers \(on ? "external only" : "external + camera")")
+        return on
+    }()
+}
+
 private struct OuterCoverModifier: ViewModifier {
     let model: AppModel
     @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
 
     func body(content: Content) -> some View {
         let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
+        #if SCAN_LAB
+        // Constant for the launch (OuterCoverScope.atLaunch), so only one branch is ever built.
+        if !OuterCoverScope.rootKinds(scannerScoped: OuterCoverScope.atLaunch).contains(.camera) {
+            content.sceneAccessory {
+                ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                    .onAvailabilityChange { v in
+                        OuterCoverLog.note("external available=\(v) mode=\(modeRaw)")
+                        OuterCoverAvailability.shared.report(v)
+                    }
+            }
+        } else {
+            registerBoth(content, on: on)
+        }
+        #else
+        // Normal builds: the production registration (#916), unchanged.
+        content.sceneAccessory {
+            ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                .onAvailabilityChange { v in
+                    OuterCoverLog.note("external available=\(v) mode=\(modeRaw)")
+                    OuterCoverAvailability.shared.report(v)
+                }
+            CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                .onAvailabilityChange { v in
+                    OuterCoverLog.note("camera available=\(v) mode=\(modeRaw)")
+                    OuterCoverAvailability.shared.report(v)
+                }
+        }
+        #endif
+    }
+
+    #if SCAN_LAB
+    /// Scan lab build, not opted in: the same registration as normal builds.
+    private func registerBoth(_ content: Content, on: Binding<Bool>) -> some View {
         content.sceneAccessory {
             ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
                 .onAvailabilityChange { v in
@@ -180,4 +275,34 @@ private struct OuterCoverModifier: ViewModifier {
                 }
         }
     }
+    #endif
 }
+
+#if SCAN_LAB
+/// Scan lab only: the camera capture accessory declared on the view that shows the genuine scanner (OuterCoverScope). SwiftUI
+/// removes the declaration with the view. Content and Off switch are the root cover's.
+struct ScannerCoverAccessory: ViewModifier {
+    let model: AppModel
+    @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
+
+    func body(content: Content) -> some View {
+        let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
+        if OuterCoverScope.scannerKinds(scannerScoped: OuterCoverScope.atLaunch, genuineScanner: true).contains(.camera) {
+            content
+                .sceneAccessory {
+                    CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                        .onAvailabilityChange { v in
+                            OuterCoverLog.note("scan camera available=\(v) mode=\(modeRaw)")
+                            OuterCoverAvailability.shared.report(v)
+                        }
+                }
+                // Only that the view carrying the declaration appeared; whether the system accepted or presents it is what
+                // "scan camera available=" reports.
+                .onAppear { OuterCoverLog.note("scan accessory declared: scanner view appeared") }
+                .onDisappear { OuterCoverLog.note("scan scanner view gone") }
+        } else {
+            content
+        }
+    }
+}
+#endif

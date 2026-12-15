@@ -26,6 +26,9 @@ struct SettingsView: View {
     private var outerAvail = OuterCoverAvailability.shared
     @AppStorage(PushRegistrar.teamKey) private var teamAlerts = false
     @AppStorage(VideoReflection.idleKey) private var tallIdleReflection = false
+    #if SCAN_LAB
+    @AppStorage(OuterCoverScope.qaKey) private var scanAccessory = false
+    #endif
     @State private var simGame: String = ""
     @State private var simKind: AppModel.SimKind = .major
     @State private var simDelay: Double = 10
@@ -264,6 +267,19 @@ struct SettingsView: View {
                     } footer: {
                         Text("In Tabletop, while a video plays and its controls have faded, the reflection grows to about twice its height. It returns to normal when the controls show.")
                     }
+                    }
+                    #endif
+
+                    #if SCAN_LAB
+                    // Scan lab builds only (OuterCoverScope): never compiled into a normal Debug, Release or TestFlight build.
+                    Section {
+                        Toggle("Experimental: outer display cover while scanning", isOn: $scanAccessory)
+                            .frame(minHeight: 52)
+                            .accessibilityIdentifier("scanAccessoryLab")
+                    } header: {
+                        Text("Scan lab (experimental build)")
+                    } footer: {
+                        Text("Experimental. Ties the outer display cover to Scan with camera instead of the whole app. The system decides whether it shows, and it may never show. Takes effect the next time Playscribe opens.")
                     }
                     #endif
 

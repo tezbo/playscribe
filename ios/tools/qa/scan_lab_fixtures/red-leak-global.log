@@ -1,0 +1,34 @@
+◇ Test run started.
+↳ Testing Library Version: 6.1.2 (d6b70f9ef9eb207)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite OuterCoverScopeTests started.
+◇ Suite ScanLabLaunchTests started.
+◇ Test externalAccessoryAlwaysStaysAtTheRoot() started.
+◇ Test normalBuildIgnoresTheOptIn() started.
+◇ Test buildMatchesDeclaredRun() started.
+◇ Test neverTwoCameraRegistrations() started.
+◇ Test launchValueIsFrozenAsStated() started.
+◇ Test onlyTheGenuineScannerRegisters() started.
+✘ Test normalLaunchWithTheOptInStaysOff() skipped.
+◇ Test defaultOffWithoutTheBuildOrTheOptIn() started.
+✘ Test buildMatchesDeclaredRun() recorded an issue at OuterCoverScopeTests.swift:27:9: Expectation failed: (OuterCoverScope.scanLabFlagCompiled → true) == (DeclaredRun.isLab → false)
+↳ // The raw app-side flag, independent of INTERNAL, and the lab gate the app uses (SCAN_LAB && INTERNAL).
+↳ app target SCAN_LAB flag does not match the declared run
+✘ Test buildMatchesDeclaredRun() recorded an issue at OuterCoverScopeTests.swift:28:9: Expectation failed: (OuterCoverScope.labCompiled → true) == (DeclaredRun.isLab → false)
+↳ app target lab gate does not match the declared run
+✘ Test buildMatchesDeclaredRun() recorded an issue at OuterCoverScopeTests.swift:29:9: Expectation failed: (testsCompiledWithLab → true) == (DeclaredRun.isLab → false)
+↳ test target SCAN_LAB flag does not match the declared run
+✘ Test launchValueIsFrozenAsStated() recorded an issue at ScanLabLaunchTests.swift:19:13: Expectation failed: (env["SCAN_LAB_RUN"] → nil) == "lab"
+↳ SCAN_LAB_RUN=lab did not reach the test host
+✔ Test normalBuildIgnoresTheOptIn() passed after 0.003 seconds.
+✔ Test externalAccessoryAlwaysStaysAtTheRoot() passed after 0.003 seconds.
+✔ Test onlyTheGenuineScannerRegisters() passed after 0.003 seconds.
+✔ Test neverTwoCameraRegistrations() passed after 0.004 seconds.
+✘ Test launchValueIsFrozenAsStated() failed after 0.003 seconds with 1 issue.
+✔ Test defaultOffWithoutTheBuildOrTheOptIn() passed after 0.003 seconds.
+✘ Test buildMatchesDeclaredRun() failed after 0.003 seconds with 3 issues.
+↳ /// Always compiled, whatever the flags. The app module and this test module must both match the declared run: a normal run
+↳ /// with SCAN_LAB in either target fails here, and so does a lab run built without it.
+✘ Suite ScanLabLaunchTests failed after 0.004 seconds with 1 issue.
+✘ Suite OuterCoverScopeTests failed after 0.004 seconds with 3 issues.
+✘ Test run with 8 tests failed after 0.004 seconds with 4 issues.

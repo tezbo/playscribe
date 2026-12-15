@@ -1,0 +1,27 @@
+◇ Test run started.
+↳ Testing Library Version: 6.1.2 (d6b70f9ef9eb207)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite OuterCoverScopeTests started.
+◇ Test onlyTheGenuineScannerRegisters() started.
+◇ Test defaultOffWithoutTheBuildOrTheOptIn() started.
+✘ Test normalBuildIgnoresTheOptIn() skipped.
+◇ Test neverTwoCameraRegistrations() started.
+◇ Test buildMatchesDeclaredRun() started.
+◇ Test externalAccessoryAlwaysStaysAtTheRoot() started.
+✘ Test normalLaunchWithTheOptInStaysOff() skipped.
+✘ Test buildMatchesDeclaredRun() recorded an issue at OuterCoverScopeTests.swift:27:9: Expectation failed: (OuterCoverScope.scanLabFlagCompiled → false) == (DeclaredRun.isLab → true)
+↳ // The raw app-side flag, independent of INTERNAL, and the lab gate the app uses (SCAN_LAB && INTERNAL).
+↳ app target SCAN_LAB flag does not match the declared run
+✘ Test buildMatchesDeclaredRun() recorded an issue at OuterCoverScopeTests.swift:28:9: Expectation failed: (OuterCoverScope.labCompiled → false) == (DeclaredRun.isLab → true)
+↳ app target lab gate does not match the declared run
+✘ Test buildMatchesDeclaredRun() recorded an issue at OuterCoverScopeTests.swift:29:9: Expectation failed: (testsCompiledWithLab → false) == (DeclaredRun.isLab → true)
+↳ test target SCAN_LAB flag does not match the declared run
+✔ Test onlyTheGenuineScannerRegisters() passed after 0.005 seconds.
+✔ Test externalAccessoryAlwaysStaysAtTheRoot() passed after 0.004 seconds.
+✔ Test neverTwoCameraRegistrations() passed after 0.005 seconds.
+✔ Test defaultOffWithoutTheBuildOrTheOptIn() passed after 0.005 seconds.
+✘ Test buildMatchesDeclaredRun() failed after 0.004 seconds with 3 issues.
+↳ /// Always compiled, whatever the flags. The app module and this test module must both match the declared run: a normal run
+↳ /// with SCAN_LAB in either target fails here, and so does a lab run built without it.
+✘ Suite OuterCoverScopeTests failed after 0.006 seconds with 3 issues.
+✘ Test run with 7 tests failed after 0.006 seconds with 3 issues.

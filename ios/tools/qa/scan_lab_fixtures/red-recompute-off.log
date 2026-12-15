@@ -1,0 +1,25 @@
+◇ Test run started.
+↳ Testing Library Version: 6.1.2 (d6b70f9ef9eb207)
+↳ Target Platform: x86_64-unknown-linux-gnu
+◇ Suite OuterCoverScopeTests started.
+◇ Suite ScanLabLaunchTests started.
+◇ Test neverTwoCameraRegistrations() started.
+◇ Test externalAccessoryAlwaysStaysAtTheRoot() started.
+◇ Test buildMatchesDeclaredRun() started.
+✘ Test normalLaunchWithTheOptInStaysOff() skipped.
+◇ Test onlyTheGenuineScannerRegisters() started.
+◇ Test launchValueIsFrozenAsStated() started.
+✘ Test normalBuildIgnoresTheOptIn() skipped.
+◇ Test defaultOffWithoutTheBuildOrTheOptIn() started.
+scan-lab-case expect=off launch=off
+✘ Test launchValueIsFrozenAsStated() recorded an issue at ScanLabLaunchTests.swift:48:9: Expectation failed: (OuterCoverScope.atLaunch → true) == (first → false)
+↳ the launch value moved after the opt-in changed
+✔ Test neverTwoCameraRegistrations() passed after 0.004 seconds.
+✔ Test onlyTheGenuineScannerRegisters() passed after 0.004 seconds.
+✔ Test externalAccessoryAlwaysStaysAtTheRoot() passed after 0.004 seconds.
+✔ Test buildMatchesDeclaredRun() passed after 0.004 seconds.
+✔ Test defaultOffWithoutTheBuildOrTheOptIn() passed after 0.004 seconds.
+✔ Suite OuterCoverScopeTests passed after 0.005 seconds.
+✘ Test launchValueIsFrozenAsStated() failed after 0.004 seconds with 1 issue.
+✘ Suite ScanLabLaunchTests failed after 0.005 seconds with 1 issue.
+✘ Test run with 8 tests failed after 0.006 seconds with 1 issue.
