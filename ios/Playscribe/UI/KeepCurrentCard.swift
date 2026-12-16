@@ -84,11 +84,11 @@ struct KeepCurrentCard: View {
                 WholeWordText(text: KeepCurrentCopy.cardTitle, font: PlayscribeFont.headline, lines: 4, color: nil)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(KeepCurrentCopy.cardVoiceOver) \(KeepCurrentCopy.shortLine)")
+                    .accessibilityAddTraits(.isHeader)
                 // The trade before the buttons (Iris): the gain line stays even here; only the privacy line moves to the sheet.
                 Text(KeepCurrentCopy.cardGain).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityHidden(true)
-                    .accessibilityAddTraits(.isHeader)
                 whatIsSent
                 VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 2)
             } else {
