@@ -1933,11 +1933,13 @@ final class AppModel {
         // that PS5 state, so every status wording can be shot without the network. live-version carries a PS5 number (01.004.000)
         // and a PC number is on the page's PC row (never shown as PS5's). The name is neutral so no PC number reads as PS5's.
         // "none" (no PS5 row) is `.pending`, which `releases()` hides, so no page opens: that wording is unit-tested only.
-        case "ps5-state" where parts.count == 2:
+        // bug-154: a last part "stale" reads the PS5 status six days ago, so Details shows "Status as of <date>" under Status.
+        case "ps5-state" where parts.count == 2 || (parts.count == 3 && parts[2] == "stale"):
             let gameID = parts[0], state = parts[1]
             let now = Date.now
             func text(_ v: String) -> Field<String> { Field(value: v, verification: .official, sourceID: "simulated", checkedAt: now) }
-            let liveAt = Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now)
+            let liveAt = Field(value: now, verification: .official, sourceID: "simulated",
+                               checkedAt: parts.count == 3 ? now.addingTimeInterval(-6 * 86_400) : now)
             var platforms = [PlatformRelease(platform: .pc, status: .live, version: text("3.2.1"), liveAt: liveAt, verification: .official)]
             switch state {
             case "live": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .official))
