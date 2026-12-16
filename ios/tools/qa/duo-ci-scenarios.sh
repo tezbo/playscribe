@@ -1016,11 +1016,14 @@ lead22) # bug-156 item 22 (Iris): at AX3+ the newest update leads the one-column
   done
   launch -qaRoute add-via-search/408819 -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 30; l22 "408819 open portrait ax5"; snap lead22 408819-4-openportrait-ax5 ;;
 check159) # bug-159: the Outer display check in Settings after the Duo was opened (Closed std + AX5): the answer line and each row, whole words
-  c159() { echo "check159 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Cause|Offered now|Ever offered|Cover drew|Registered|Screens with' | cut -c1-160 | tr '\n' ';')"; }
-  tocheck() { local i; for i in $(seq 1 40); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Copy these lines' && [ $i -gt 2 ] && break; sim-use swipe --from 233,560 --to 233,200 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 0.6; done; sleep 2; }
+  c159() { echo "check159 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Answer|Cause|Offered now|Ever offered|Cover drew|Registered|Screens with' | cut -c1-160 | tr '\n' ';')"; }
+  # Swipe until the section's header sits in the top part of the screen (small swipes, so it stops there), then shoot the
+  # answer and the first rows; a second shot after more swipes shows the rest and Copy.
+  tocheck() { local i y; for i in $(seq 1 60); do y=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 -E 'OUTER DISPLAY CHECK|Outer display check' | grep -o '([0-9-]*,[0-9-]*' | cut -d, -f2); [ -n "$y" ] && [ "$y" -le 220 ] && break; sim-use swipe --from 233,560 --to 233,400 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 0.8; done; echo "tocheck: header y=${y:-none} after $i"; sleep 2; }
+  torest() { local i; for i in $(seq 1 20); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Copy these lines' && break; sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 0.8; done; sleep 2; }
   for c in std ax5; do
     ax=""; [ $c = ax5 ] && ax="-UIPreferredContentSizeCategoryName $AX5"
-    launch -qaRoute settings $ax; fold 180 portrait; sleep 30; fold 0 portrait; sleep 4; tocheck; c159 "closed $c"; snap check159 1-closed-$c
+    launch -qaRoute settings $ax; fold 180 portrait; sleep 30; fold 0 portrait; sleep 4; tocheck; c159 "closed $c"; snap check159 1-closed-$c; torest; c159 "closed $c rest"; snap check159 2-closed-$c-rest
   done ;;
 likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam holds the pill "New update, likely on PS5: …" (Closed std and AX5, Book std); whole words, clear of the rail
   for c in std ax5; do
