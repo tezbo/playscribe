@@ -1439,6 +1439,8 @@ struct ReleaseDetailView: View {
 
     /// Where this pushed release was read (0.5.6): unfolding moves it onto the Page, which picks this up (RootView).
     static func anchorKey(_ releaseID: String) -> String { "detail-\(releaseID)" }
+    /// The first section in view while no section is at the top yet (bug-156: Tabletop lands on it, not on the overview).
+    static func seenKey(_ releaseID: String) -> String { "detail-seen-\(releaseID)" }
     /// Set when folding back to one column pushes this release again (AppModel.enterOneColumn): the pushed page comes up at that place,
     /// once. A normal open still starts at the top (bug-075).
     static func restoreKey(_ releaseID: String) -> String { "detail-restore-\(releaseID)" }
@@ -1478,6 +1480,8 @@ struct ReleaseDetailView: View {
             // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none).
             let place = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode) ?? (y > 0 ? String(Int(y)) : nil)
             if model.nav.anchors[Self.anchorKey(releaseID)] != place { model.nav.anchors[Self.anchorKey(releaseID)] = place }
+            let seen = ReadingPlace.firstVisible(marks.tops, slack: insetTop + 1, within: 600).map(ReadingPlace.encode)
+            if model.nav.anchors[Self.seenKey(releaseID)] != seen { model.nav.anchors[Self.seenKey(releaseID)] = seen }
         }
         .onScrollPhaseChange { old, phase in
             guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }

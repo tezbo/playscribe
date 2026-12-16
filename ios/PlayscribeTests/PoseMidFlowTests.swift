@@ -94,6 +94,12 @@ struct PoseMidFlowTests {
         #expect(AppModel.readerSectionIndex(forAnchor: "420", sections: ids) == 0, "a pixel offset above the groups: the overview")
         #expect(AppModel.readerSectionIndex(forAnchor: nil, sections: ids) == 0)
         #expect(AppModel.readerSectionIndex(forAnchor: "mark:mark-r1-fixed", sections: ["overview", "facts"]) == 0, "no Fixes section: overview")
+        // bug-156: scrolled into the body with a group in view but none at the top yet: that group, not the overview.
+        #expect(AppModel.readerPlace(anchor: "460", seen: "mark:mark-r1-fixed-0") == "mark:mark-r1-fixed-0")
+        #expect(AppModel.readerPlace(anchor: nil, seen: "mark:mark-r1-fixed-0") == nil, "at the top: unchanged")
+        #expect(AppModel.readerPlace(anchor: "mark:mark-about", seen: "mark:mark-r1-fixed-0") == "mark:mark-about", "a section at the top wins")
+        #expect(AppModel.readerPlace(anchor: "460", seen: nil) == "460")
+        #expect(ReadingPlace.firstVisible(["mark-r1-fixed-0": 300, "mark-r1-fixed-1": 900, "row-x": 100], within: 600) == "mark-r1-fixed-0")
 
         let m = model()
         let r = try history(m).first { m.readerSections($0).contains { $0.id == "fixes" } }
