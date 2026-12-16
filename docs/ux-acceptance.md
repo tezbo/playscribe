@@ -198,7 +198,7 @@ Decision: the native launch screen is a plain background colour matching the Lib
 - **E-3** A game's notes fail to load (no cache): inline "Can’t load updates" plus Retry, in the reading pane.
 - **E-4** Image failure: a placeholder cover with the game title in the display font. Layout never shifts.
 - **E-5** Errors that block a user action (for example, adding a game fails) use a system alert with one action.
-- **E-6** Stale data: if a release was checked more than 24 h ago, its facts show "Checked <date>" in the secondary text style. One Checked format everywhere (bug-104, Ezra): under 24 h relative ("Checked just now", "Checked 27 min ago", "Checked 3 hours ago"), otherwise the date with its year and no clock time ("Checked 5 Dec 2026"); VoiceOver reads "Checked 27 minutes ago" and "Checked 5 December 2026" (`AppModel.checkedLabel`, `HonestMissCheckedTests`; copy-lint C5 and C6).
+- **E-6** Stale data: if a release's PS5 status was last read more than 24 h ago, its facts show "Status as of <date>" directly under Status, in the secondary text style; never a second "Checked", which is the feed's check of the game (bug-154, Iris: "as of" is true for every state, Likely on PS5 included). One Checked format everywhere (bug-104, Ezra): under 24 h relative ("Checked just now", "Checked 27 min ago", "Checked 3 hours ago"), otherwise the date with its year and no clock time ("Checked 5 Dec 2026"); VoiceOver reads "Checked 27 minutes ago" and "Checked 5 December 2026" (`AppModel.checkedLabel`, `HonestMissCheckedTests`; copy-lint C5 and C6).
 
 ## 9. Open pose ("the Spread") and pose transitions — SUPERSEDED by section 11 (v2.0). Kept for history: O-1..O-6 and T-6..T-9 no longer apply. TT-0, TT-2, TT-4, VB-1..VB-3, T-2..T-5 and T-10 still apply.
 
