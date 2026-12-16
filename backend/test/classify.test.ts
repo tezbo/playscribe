@@ -506,4 +506,10 @@ test('live check 16 Dec: a bullet mark or a short label before the verb keeps th
   assert.equal(liveCheckCategoryOf('Pebble Beach: Fix for incorrect color on some tournament structures', 'other'), 'fixed')
   assert.equal(liveCheckCategoryOf('PS5: Added a new photo mode filter', 'other'), 'new')
   assert.equal(liveCheckCategoryOf('Map editor: the map now loads faster', 'other'), 'other')
+  // Quinn's cases: the verb is the label, so the plain line decides.
+  assert.equal(liveCheckCategoryOf('Fixed: crash on startup', 'other'), 'fixed')
+  assert.equal(liveCheckCategoryOf('New: photo mode filters', 'other'), 'new')
+  assert.equal(liveCheckCategoryOf('Added: a harbour map', 'other'), 'new')
+  assert.equal(liveCheckCategoryOf('Increased Damage: 10 => 14', 'other'), 'balance')
+  assert.equal(liveCheckCategoryOf('Fix: Added a missing door', 'other'), 'fixed')
 })
