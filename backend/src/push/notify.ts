@@ -144,10 +144,16 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
       'thread-id': release.gameId,
       'interruption-level': 'active',
       'relevance-score': release.kind === 'major' ? 1 : 0.5,
+      // s-09-comeback-push-reword: the app's notification service extension may reword the body on the device for a game the player
+      // marked on a break or finished (play status never leaves the device). Anything it can't read, and the body stays as sent.
+      'mutable-content': 1,
     },
     gameId: release.gameId,
     releaseId: release.id,
     kind: release.kind,
+    // For that rewording: the update named as the standard alert names it, and its UTC day (compared with the break's day).
+    label: updateLabel(game.name, release.displayName),
+    day: release.announcedAt.slice(0, 10),
     digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5 },
     verification: row.verification,
     // The app shows "No patch notes found yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).

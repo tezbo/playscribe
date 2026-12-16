@@ -12,7 +12,7 @@ settings:
     MARKETING_VERSION: "0.6.0"
     CURRENT_PROJECT_VERSION: "2"
     DEVELOPMENT_TEAM: ""
-    # One setting drives the app and widget bundle IDs and the App Group. The release lane overrides it.
+    # One setting drives the app, widget and notify extension bundle IDs and the App Group. The release lane overrides it.
     PLAYSCRIBE_BUNDLE_ID: co.codeconnectors.playscribe
 targets:
   Playscribe:
@@ -23,6 +23,8 @@ targets:
       - path: Shared
     dependencies:
       - target: PlayscribeWidget
+        embed: true
+      - target: PlayscribeNotify
         embed: true
     postBuildScripts:
       - name: Stamp git SHA
@@ -60,6 +62,23 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(PLAYSCRIBE_BUNDLE_ID).widget
         INFOPLIST_FILE: PlayscribeWidget/Info.plist
         CODE_SIGN_ENTITLEMENTS: PlayscribeWidget/PlayscribeWidget.entitlements
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        SKIP_INSTALL: YES
+  # s-09-comeback-push-reword: the notification service extension that words pushed alerts for games on a break (on the device).
+  PlayscribeNotify:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PlayscribeNotify
+        excludes: ["Info.plist", "*.entitlements"]
+      - path: Shared/ComebackAlertWords.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PLAYSCRIBE_BUNDLE_ID).notify
+        INFOPLIST_FILE: PlayscribeNotify/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PlayscribeNotify/PlayscribeNotify.entitlements
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated

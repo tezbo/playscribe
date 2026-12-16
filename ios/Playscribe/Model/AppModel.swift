@@ -715,6 +715,37 @@ final class AppModel {
         return NotificationService.comebackBody(game: name, update: release, summary: summary, reason: reason)
     }
 
+    /// What the notification service extension needs to word pushed alerts (ComebackAlertSnapshot): every Owned game on a break or
+    /// finished, its day, reason and the live PS5 updates known since. Nothing here leaves the device.
+    var comebackAlertSnapshot: ComebackAlertSnapshot {
+        var games: [String: ComebackAlertSnapshot.Game] = [:]
+        for e in data.collection {
+            let since: Date, finished: Bool, reason: BreakReason?
+            switch playStatus(e.gameID) {
+            case let .onBreak(r, s): since = s; finished = false; reason = r
+            case let .finished(s): since = s; finished = true; reason = nil
+            default: continue
+            }
+            let summary = ComebackSummary(releases: releases(e.gameID), since: since, finished: finished)
+            games[e.gameID] = .init(since: ComebackSummary.day(since), finished: finished, reason: reason?.rawValue,
+                                    updates: summary.updates.map(\.id), addsSomething: summary.addsSomething)
+        }
+        return ComebackAlertSnapshot(games: games)
+    }
+
+    /// Writes the snapshot when it changed (after a feed refresh, on going to the background, and on a play status change).
+    func publishComebackAlertSnapshot() {
+        let snap = comebackAlertSnapshot
+        let stored = ComebackAlertSnapshot.load()
+        guard snap != stored else { return }
+        let status = snap.save()
+        #if INTERNAL
+        // CI (comebackpush): did the write land where the extension reads it? Game ids are public feed ids.
+        Logger(subsystem: "co.codeconnectors.playscribe.notify", category: "comeback")
+            .notice("app wrote snapshot: \(snap.games.keys.sorted().joined(separator: ","), privacy: .public); keychain \(status, privacy: .public); reads back \(ComebackAlertSnapshot.load() == snap, privacy: .public) via \(ComebackAlertSnapshot.lastRead, privacy: .public)")
+        #endif
+    }
+
     /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
     /// break"), only the game page's "Since your break" row reopens it until the next update.
     func comebackDue(_ gameID: String) -> Bool {
@@ -2307,6 +2338,7 @@ final class AppModel {
         guard data.collection[i].play != new else { return }
         data.collection[i].play = new
         Haptics.selection()
+        publishComebackAlertSnapshot()
     }
 
     /// "Still playing?" is asked once per game, ever; any answer or the close button ends it.
@@ -2498,6 +2530,8 @@ final class AppModel {
         toast = nil
         pill = nil
         NotificationService.shared.updateBadge(0)
+        // The shared keychain snapshot outlives the app's data: an old break list must never reword a new Library's alerts.
+        ComebackAlertSnapshot.empty.save()
     }
 
     func resetDemo() {
