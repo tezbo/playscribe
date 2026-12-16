@@ -105,10 +105,16 @@ export const categoryOf = (title: string): NoteCategory =>
 /** A section titled "Changes" or "Patch Notes" says nothing about its items, so an item whose own first words name the kind of change decides for itself. */
 export const itemCategoryOf = (text: string, section: NoteCategory): NoteCategory => {
   if (section !== 'other') return section
-  if (/^(fix(ed|es)?|resolved|corrected|addressed|prevented)\b/i.test(text)) return 'fixed'
-  if (/^(added|adds|new|introduced|implemented|improved|enhanced|now (supports?|includes?|has))\b/i.test(text)) return 'new'
-  if (/^(adjusted|increased|decreased|reduced|reworked|tuned|nerfed|buffed|rebalanced|lowered|raised)\b/i.test(text)) return 'balance'
-  return 'other'
+  // The line's own first words decide first ("Fixed: crash", "Increased Damage: 10 => 14"). Only when they name no kind do a bullet mark
+  // or a short "Label:" before the verb get stripped ("· Dream Dives: Fixed …", "PS5: Fixed …", "Pebble Beach: Fix for …").
+  const kind = (t: string): NoteCategory => {
+    if (/^(fix(ed|es)?|resolved|corrected|addressed|prevented)\b/i.test(t)) return 'fixed'
+    if (/^(added|adds|new|introduced|implemented|improved|enhanced|now (supports?|includes?|has))\b/i.test(t)) return 'new'
+    if (/^(adjusted|increased|decreased|reduced|reworked|tuned|nerfed|buffed|rebalanced|lowered|raised)\b/i.test(t)) return 'balance'
+    return 'other'
+  }
+  const bare = text.replace(/^[\s·•*\-–—]+/, '')
+  return kind(bare) !== 'other' ? kind(bare) : kind(bare.replace(/^[^:.!?]{1,40}:\s+(?=\S)/, ''))
 }
 
 const sectionPlatforms = (title: string): Platform[] | undefined => {

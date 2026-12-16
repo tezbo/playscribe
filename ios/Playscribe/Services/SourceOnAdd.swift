@@ -73,6 +73,9 @@ extension AppModel {
     /// it, and no history is held. (A tracked game with no notes is the honest-miss states' job, not this one's.)
     func needsSourceSearch(_ game: CatalogGame) -> Bool {
         guard game.igdbID != nil, feedIndexGames != nil else { return false }
+        // bug-150: the index already lists a sourceless game (patchSource false: the Call of Duty games); searching for two minutes
+        // would only end where it starts, so it says "can’t get PS5 updates" at once (Jun: "Looking for…" at 16 s, then a different line).
+        if hasNoPatchSource(game.id) { return false }
         return !feedTracksGame(game.id) && (gameReleases[game.id] ?? []).isEmpty
     }
 

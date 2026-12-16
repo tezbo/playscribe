@@ -47,6 +47,17 @@ test('s-09 roll-up: nothing since the day reads zero, with no newest', () => {
   assert.equal(r.newest, undefined)
 })
 
+test('s-09 roll-up (live check, 16 Dec): in-game Season Pass fixes are no DLC flag, and change-verb lines lead the new list', () => {
+  const r = rollupSince('g', [rel('g@c', '2026-12-01T00:00:00Z', [{ title: 'Changes', items: [
+    item('Removed Season Pass level up screen after playing Career Mode matches', 'other'),
+    item('Map input opening the Season Pass: We are testing a potential fix', 'other'),
+    item('Reactivate the weapon and take those fiends out of our skies!', 'new'),
+    item('Added a wage column to the Contract Renewal tab', 'new'),
+  ] }])], '2026-12-01')
+  assert.equal(r.dlc.length, 0)
+  assert.equal(r.topNew[0]?.text, 'Added a wage column to the Contract Renewal tab')
+})
+
 test('bug-152 roll-up: pending joins assumed as likely; only official and reported are confirmed (Iris)', () => {
   const at = '2026-12-02T00:00:00Z'
   const r = rollupSince('g', [rel('g@o', at, []), rel('g@r', at, [], { ver: 'reported' }), rel('g@p', at, [], { ver: 'pending' }), rel('g@a', at, [], { ver: 'assumed' })], '2026-12-01')
