@@ -1879,7 +1879,7 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
-        // QA (INTERNAL, 0.5.6 Card B): "ps5-state/<game>/<live|live-version|live-reported|announced|not-planned|none>" opens a simulated update in
+        // QA (INTERNAL, 0.5.6 Card B): "ps5-state/<game>/<live|live-version|live-reported|live-assumed|live-pending|announced|not-planned|none>" opens a simulated update in
         // that PS5 state, so every status wording can be shot without the network. live-version carries a PS5 number (01.004.000)
         // and a PC number is on the page's PC row (never shown as PS5's). The name is neutral so no PC number reads as PS5's.
         // "none" (no PS5 row) is `.pending`, which `releases()` hides, so no page opens: that wording is unit-tested only.
@@ -1896,13 +1896,19 @@ final class AppModel {
             case "live-reported":
                 let build = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: now)
                 platforms.append(PlatformRelease(platform: .ps5, status: .live, version: build, liveAt: liveAt, verification: .official))
+            // bug-152: a live row the publisher hasn't confirmed, "Likely on PS5" with its Details sentence.
+            case "live-assumed": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .assumed))
+            case "live-pending": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .pending))
             case "announced": platforms.append(PlatformRelease(platform: .ps5, status: .announced, verification: .official))
             case "not-planned": platforms.append(PlatformRelease(platform: .ps5, status: .notPlanned, verification: .official))
             default: break
             }
             let release = Release(
                 id: "qa-ps5-state-\(gameID)-\(state)", gameID: gameID, displayName: "Simulated update", kind: .patch, kindBasis: .studio,
-                announcedAt: now, notes: [], sourceIDs: [], platforms: platforms,
+                // bug-152: the likely states carry one note, so the page has its Details group (a no-notes page has none).
+                announcedAt: now, notes: state.hasPrefix("live-a") || state.hasPrefix("live-p")
+                    ? [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])] : [],
+                sourceIDs: [], platforms: platforms,
                 headline: "A simulated update for \(state)", summary: "QA fixture. Not a real release.", keyChanges: [],
                 simulated: true, arrivesAt: now)
             data.simulated.removeAll { $0.id == release.id }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -961,6 +961,29 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute gamepage/dawnwalker; sleep 6; snap reported744 5-gamepage-row
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
+likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
+  # Swipe down in small steps until the Details button sits mid-screen, open it once, then keep stepping until the Status row is
+  # mid-screen. The tree also lists off-screen items with their y, so read the y rather than whether a label appears.
+  y152() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  mid152() { local y; y=$(y152 "$1"); [ -n "$y" ] && awk -v y="$y" 'BEGIN{exit !(y>140 && y<420)}'; }
+  details152() { local i
+    for i in $(seq 1 20); do mid152 'Button +"Details"' && break
+      sim-use swipe --from 233,500 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    # Let the scroll settle first: a tap during the swipe's momentum only stops the scroll (AX5, run 49692970171).
+    sleep 3
+    for i in 1 2 3; do
+      echo "likely152 $1: Details at y=$(y152 'Button +"Details"'); tap $i: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 3
+      [ -n "$(y152 'StaticText +"Status"')" ] && break
+    done
+    for i in $(seq 1 10); do mid152 'StaticText +"Status"' && { echo "likely152 $1: Status row at y=$(y152 'StaticText +"Status"')"; return 0; }
+      sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "likely152 $1: Status row NOT mid-screen (y=$(y152 'StaticText +"Status"'))"; }
+  for st in assumed pending; do
+    launch -qaRoute ps5-state/dawnwalker/live-$st; sleep 6; snap likely152 $st-1-top-std
+    details152 "$st std"; snap likely152 $st-2-details-std
+    launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
+    details152 "$st ax5"; snap likely152 $st-4-details-ax5
+  done ;;
 bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
   for g in minecraft dawnwalker; do
     launch -qaRoute gamepage/$g -qaOrientation landscape; snap bug090 $g-landscape

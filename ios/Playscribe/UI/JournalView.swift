@@ -356,12 +356,16 @@ struct FactsCard: View {
 /// R-3 facts.
 struct Facts: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var release: Release
     /// The Margin column stacks each label over its value; the inline card uses two columns.
     var stacked = false
+    /// bug-152 (AX5 still): at accessibility sizes the inline card stacks too. Two columns left the value about 177 pt wide, and the
+    /// Status sentence broke mid-word ("publishe" / "r’s").
+    private var isStacked: Bool { stacked || typeSize.isAccessibilitySize }
 
     var body: some View {
-        if stacked {
+        if isStacked {
             VStack(alignment: .leading, spacing: 14) { rows }
         } else {
             Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 8) { rows }
@@ -403,7 +407,9 @@ struct Facts: View {
     }
 
     private var status: String {
-        switch release.ps5State {
+        // bug-152: a live update says how we know ("Status Released" told Jun nothing).
+        if let words = PS5StatusLines.detailsStatus(release) { return words }
+        return switch release.ps5State {
         case .onPS5: "Released"
         case .announced: "Announced for PS5"
         case .reported: release.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
@@ -413,7 +419,7 @@ struct Facts: View {
     }
 
     @ViewBuilder private func row(_ label: String, _ value: some View) -> some View {
-        if stacked {
+        if isStacked {
             VStack(alignment: .leading, spacing: 3) {
                 Text(label).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textTertiary)
                 value
