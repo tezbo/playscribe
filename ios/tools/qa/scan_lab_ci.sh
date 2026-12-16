@@ -1,5 +1,6 @@
 #!/bin/bash
 # Scan lab CI driver (test-only). Called by .github/workflows/scan-lab-ci.yml, one subcommand per step:
+#   xcodegen-fallback  (approval-gated) install XcodeGen from Homebrew core only if every guard passes first
 #   preflight  check the runner and tools, pick the device type and runtime, snapshot existing simulators
 #   scratch    make the three red-control worktrees of this commit under this run's own temp folder
 #   build      build five configurations; every exit is recorded in logs/build-<name>.exit, failures continue
@@ -104,6 +105,91 @@ for devs in json.load(sys.stdin)["devices"].values():
         if u in created or (before is not None and u not in before): print(u)
         else: print("leaving " + d["name"] + " " + u + ": not provably created by this run", file=sys.stderr)
 ' "$TAG" "$STATE/sims.created" "$STATE/sims.before"
+}
+
+# ------------------------------------------------------------------------------------- xcodegen-fallback
+# Homebrew core `xcodegen` BOTTLE only, used only when XcodeGen is absent. In order, failing closed at each:
+#  1. GitHub-hosted runner only. On GitHub (GITHUB_ACTIONS=true) brew is always the image's /opt/homebrew/bin/brew;
+#     a SCAN_LAB_BREW override there is refused, not ignored. The override exists only for the offline mock tests.
+#  2. brew's formula data: homebrew/core xcodegen, stable == XCODEGEN_VERSION, revision 0, no runtime dependencies,
+#     not installed, not deprecated, a bottle for XCODEGEN_BOTTLE_TAG (and == XCODEGEN_BOTTLE_SHA256 when pinned).
+#  3. `brew fetch --force-bottle` downloads the bottle only (no build, no install). The cached file must be named for
+#     this version and tag, and its locally computed sha256 must equal the formula's (and the pin).
+#  4. `brew install --force-bottle` pours it. Afterwards brew must record version == XCODEGEN_VERSION and
+#     poured_from_bottle, and the xcodegen on PATH must be brew's and report XCODEGEN_VERSION; else the job fails
+#     before XcodeGen is used.
+# Auto-update, API refresh, upgrades, dependents checks, cleanup and analytics are off for every brew call.
+BREW_IMAGE=/opt/homebrew/bin/brew
+XCODEGEN_BOTTLE_TAG="${XCODEGEN_BOTTLE_TAG:-arm64_golden_gate}"   # the tag ios.yml's 15 Dec log poured on this image
+FORMULA=homebrew/core/xcodegen
+
+formula_check() {   # mode (pre|post); reads brew's formula JSON on stdin; prints "OK <sha256>" or the problems
+  python3 -c '
+import json, sys
+mode, want, tag, pin = sys.argv[1:5]
+try: f = json.load(sys.stdin)["formulae"]
+except Exception as e: print("unreadable formula data: %s" % e); sys.exit(0)
+if len(f) != 1: print("expected one formula, got %d" % len(f)); sys.exit(0)
+f = f[0]; p = []
+if f.get("full_name") != "xcodegen" or f.get("tap") != "homebrew/core": p.append("not homebrew/core xcodegen: %s %s" % (f.get("full_name"), f.get("tap")))
+v = (f.get("versions") or {}).get("stable")
+if v != want: p.append("formula stable version is %s, not %s" % (v, want))
+if f.get("revision", 0) != 0: p.append("formula revision %s" % f.get("revision"))
+if not (f.get("versions") or {}).get("bottle"): p.append("no bottle")
+if f.get("dependencies"): p.append("runtime dependencies %s" % f["dependencies"])
+if f.get("disabled") or f.get("deprecated"): p.append("disabled or deprecated")
+b = ((((f.get("bottle") or {}).get("stable") or {}).get("files")) or {}).get(tag)
+if not b: p.append("no bottle for %s" % tag)
+elif pin and b.get("sha256") != pin: p.append("bottle sha256 %s, pinned %s" % (b.get("sha256"), pin))
+inst = f.get("installed") or []
+if mode == "pre" and inst: p.append("already installed by brew: %s" % [i.get("version") for i in inst])
+if mode == "post":
+    if len(inst) != 1 or inst[0].get("version") != want: p.append("brew records installed %s" % [i.get("version") for i in inst])
+    elif inst[0].get("poured_from_bottle") is not True: p.append("not poured from a bottle (built from source?)")
+print("OK %s" % b.get("sha256") if not p else "; ".join(p))
+' "$1" "$XCODEGEN_VERSION" "$XCODEGEN_BOTTLE_TAG" "${XCODEGEN_BOTTLE_SHA256:-}"
+}
+
+xcodegen_fallback() {
+  [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ] || { err "runner is '${RUNNER_ENVIRONMENT:-unset}', not github-hosted: refusing to install anything"; return 1; }
+  if [ "${GITHUB_ACTIONS:-}" = true ]; then
+    [ -z "${SCAN_LAB_BREW:-}" ] || { err "SCAN_LAB_BREW is set on GitHub Actions: refusing (only $BREW_IMAGE is allowed here)"; return 1; }
+    BREW=$BREW_IMAGE
+  else
+    BREW="${SCAN_LAB_BREW:-$BREW_IMAGE}"
+  fi
+  if command -v xcodegen > /dev/null; then say "xcodegen already on PATH: nothing to install (preflight checks its version)"; return 0; fi
+  [ -x "$BREW" ] || { err "no Homebrew at $BREW: refusing (this fallback uses only the image's Homebrew)"; return 1; }
+  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1 \
+    HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 HOMEBREW_API_AUTO_UPDATE_SECS=31536000
+  info=""; info=$("$BREW" info --json=v2 --formula "$FORMULA" 2> "$LOGS/brew-info.err") || { err "brew info failed: $(head -c 300 "$LOGS/brew-info.err")"; return 1; }
+  printf '%s' "$info" > "$LOGS/brew-info-xcodegen.json"
+  verdict=""; verdict=$(printf '%s' "$info" | formula_check pre)
+  case "$verdict" in OK*) ;; *) err "refusing to fetch or install: $verdict"; return 1 ;; esac
+  sha=${verdict#OK }
+  say "formula check passed: xcodegen $XCODEGEN_VERSION, bottle $XCODEGEN_BOTTLE_TAG sha256 $sha"
+  rc=0; run_logged "$LOGS/brew-fetch.log" "$BREW" fetch --force-bottle --formula "$FORMULA" || rc=$?
+  cat "$LOGS/brew-fetch.log"
+  [ "$rc" = 0 ] || { err "brew fetch of the bottle failed (exit $rc): nothing installed"; return 1; }
+  file=""; file=$("$BREW" --cache --force-bottle --formula "$FORMULA") || { err "brew --cache failed: nothing installed"; return 1; }
+  case "$(basename "$file")" in
+    xcodegen--"$XCODEGEN_VERSION.$XCODEGEN_BOTTLE_TAG".bottle.tar.gz|*--xcodegen--"$XCODEGEN_VERSION.$XCODEGEN_BOTTLE_TAG".bottle.tar.gz) ;;
+    *) err "brew would use '$(basename "$file")', not the $XCODEGEN_VERSION $XCODEGEN_BOTTLE_TAG bottle: nothing installed"; return 1 ;;
+  esac
+  [ -f "$file" ] || { err "fetched bottle $file is missing: nothing installed"; return 1; }
+  got=""; got=$(shasum -a 256 "$file" | cut -d' ' -f1) || { err "could not hash $file: nothing installed"; return 1; }
+  [ "$got" = "$sha" ] || { err "bottle sha256 $got differs from the formula's $sha: nothing installed"; return 1; }
+  say "bottle verified before install: $(basename "$file") sha256 $got"
+  rc=0; run_logged "$LOGS/brew-install.log" "$BREW" install --force-bottle --formula "$FORMULA" || rc=$?
+  cat "$LOGS/brew-install.log"
+  [ "$rc" = 0 ] || { err "brew install failed (exit $rc)"; return 1; }
+  post=""; post=$("$BREW" info --json=v2 --formula "$FORMULA" 2>> "$LOGS/brew-info.err" | formula_check post) || post="brew info after install failed"
+  case "$post" in OK*) ;; *) err "after install: $post"; return 1 ;; esac
+  where=$(command -v xcodegen) || where=""
+  [ "$where" = "$(dirname "$BREW")/xcodegen" ] || { err "xcodegen on PATH is '${where:-none}', not brew's $(dirname "$BREW")/xcodegen"; return 1; }
+  xv=""; xv=$(xcodegen --version 2>&1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1) || xv=""
+  [ "$xv" = "$XCODEGEN_VERSION" ] || { err "installed xcodegen reports '${xv:-nothing}', expected $XCODEGEN_VERSION"; return 1; }
+  say "installed and verified: xcodegen $XCODEGEN_VERSION poured from bottle $XCODEGEN_BOTTLE_TAG at $where"
 }
 
 # ---------------------------------------------------------------------------------------------- preflight
@@ -301,5 +387,6 @@ cleanup() {
 
 case "${1:-}" in
   preflight|scratch|build|cases|judge|cleanup) "$1" ;;
-  *) echo "usage: $0 preflight|scratch|build|cases|judge|cleanup" >&2; exit 2 ;;
+  xcodegen-fallback) xcodegen_fallback ;;
+  *) echo "usage: $0 xcodegen-fallback|preflight|scratch|build|cases|judge|cleanup" >&2; exit 2 ;;
 esac

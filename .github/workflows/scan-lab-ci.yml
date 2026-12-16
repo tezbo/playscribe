@@ -6,7 +6,7 @@ name: Scan lab (experiment, branch only)
 # configurations, runs ten cases, each in its own test process on its own new simulator, and judges every case by exit
 # expectation plus exact test names, counts and failure reasons (ios/tools/qa/scan_lab_check.py). The shell lives in
 # ios/tools/qa/scan_lab_ci.sh, tested locally with mocks (ios/tools/qa/test_scan_lab_ci.sh). No secrets, no signing, no
-# upload to Apple, no deployment, nothing installed: the only output is a logs artifact kept 7 days. Simulator evidence only:
+# upload to Apple, no deployment; the only install is the guarded XcodeGen fallback step; the only output is a logs artifact kept 7 days. Simulator evidence only:
 # it says nothing about SwiftUI's registration lifecycle, what the system presents, a real Duo or App Review.
 on:
   push:
@@ -35,14 +35,26 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
       XCODE_VERSION: '27.1'
       # XcodeGen is NOT on the xcode-27-arm64 image (its Readme lists none; ios.yml brew-installs 2.48.0 each run).
-      # This job installs nothing, so preflight fails early unless the plan's approval-gated fallback is approved.
+      # The guarded fallback step below installs exactly this version from Homebrew core, or fails before installing.
       XCODEGEN_VERSION: '2.48.0'
+      # Bottle tag ios.yml's 15 Dec log poured on this image. Set the sha256 from a reviewed run log to pin the exact
+      # bottle; empty = brew's own check against the formula's sha256 only.
+      XCODEGEN_BOTTLE_TAG: arm64_golden_gate
+      XCODEGEN_BOTTLE_SHA256: ''
     # Each script step is `exec bash ...`: GitHub sends a cancel's SIGINT to the step's entry shell only, so the script
     # must be that process for its trap to record the cancelled case and delete its simulator within the 7.5 s grace.
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # APPROVAL-GATED FALLBACK (needs Terry's yes): the only step that installs anything. Bottle only, from the
+      # image's /opt/homebrew/bin/brew (an override is refused on GitHub). It fails closed before any fetch on a
+      # non-GitHub-hosted runner, or unless brew's formula data says homebrew/core xcodegen XCODEGEN_VERSION, no
+      # dependencies, a bottle for XCODEGEN_BOTTLE_TAG; then `brew fetch --force-bottle` and a local sha256 check of
+      # the file before `brew install --force-bottle`; then it verifies version, poured_from_bottle and PATH.
+      # Hosts: the bottle from ghcr.io (homebrew/core); formulae.brew.sh only if brew has no cached formula data.
+      - name: XcodeGen 2.48.0 from Homebrew core, only if absent (guarded; verified after install)
+        run: exec bash ios/tools/qa/scan_lab_ci.sh xcodegen-fallback
       - name: Preflight (hosted runner, Xcode 27.1, XcodeGen 2.48.0, iPhone Duo + iOS 27.1; installs nothing)
         id: pre
         run: exec bash ios/tools/qa/scan_lab_ci.sh preflight

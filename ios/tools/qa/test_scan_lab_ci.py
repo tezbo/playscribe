@@ -11,6 +11,8 @@ step evaluation and signal timing. Usage: python3 ios/tools/qa/test_scan_lab_ci.
 """
 import json, os, shutil, signal, stat, subprocess, sys, tempfile, time, unittest
 
+import hashlib
+GOOD = hashlib.sha256(b"mock bottle xcodegen 2.48.0").hexdigest()      # the mock bottle's sha256, as in MOCK
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 WORKFLOW = os.path.join(ROOT, ".github", "workflows", "scan-lab-ci.yml")
@@ -34,6 +36,13 @@ EXPECT = {
 
 MOCK = r'''#!/usr/bin/env python3
 import json, os, sys, time, uuid
+import hashlib
+BOTTLE = b"mock bottle xcodegen 2.48.0"
+GOOD = hashlib.sha256(BOTTLE).hexdigest()
+FORMULA = {"name": "xcodegen", "full_name": "xcodegen", "tap": "homebrew/core", "revision": 0,
+           "versions": {"stable": "2.48.0", "head": "HEAD", "bottle": True}, "dependencies": [], "build_dependencies": [],
+           "installed": [], "deprecated": False, "disabled": False,
+           "bottle": {"stable": {"rebuild": 0, "files": {"arm64_golden_gate": {"sha256": GOOD}, "arm64_sequoia": {"sha256": "bb" * 32}}}}}
 tool = os.path.basename(sys.argv[0]); a = sys.argv[1:]
 cfg = json.load(open(os.environ["MOCK_CONFIG"]))
 state_path = os.environ["MOCK_STATE"]
@@ -42,6 +51,32 @@ def save(s): json.dump(s, open(state_path, "w"))
 def calls(line):
     with open(os.environ["MOCK_CALLS"], "a") as f: f.write(line + "\n")
 calls(tool + " " + " ".join(a))
+if tool == "brew":
+    calls("brew-env " + " ".join(k + "=" + os.environ.get(k, "") for k in ("HOMEBREW_NO_AUTO_UPDATE", "HOMEBREW_API_AUTO_UPDATE_SECS", "HOMEBREW_NO_INSTALL_UPGRADE")))
+    f = dict(FORMULA, **cfg.get("formula", {}))
+    cache = os.path.join(os.environ["MOCK_CACHE"], "0123abcd--xcodegen--%s.%s.bottle.tar.gz" % (f["versions"]["stable"], cfg.get("cache_tag", "arm64_golden_gate")))
+    if a == ["info", "--json=v2", "--formula", "homebrew/core/xcodegen"]:
+        if cfg.get("brew_info_fail"): print("Error: mock API unavailable", file=sys.stderr); sys.exit(1)
+        if "brew_installed" in cfg: f["installed"] = [{"version": cfg["brew_installed"], "poured_from_bottle": cfg["poured"], "built_as_bottle": cfg["poured"]}]
+        print(json.dumps({"formulae": [f], "casks": []})); sys.exit(0)
+    if a == ["fetch", "--force-bottle", "--formula", "homebrew/core/xcodegen"]:
+        if cfg.get("fetch_fail"): print("Error: mock download failed", file=sys.stderr); sys.exit(1)
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        open(cache, "wb").write(cfg.get("bottle_content", BOTTLE.decode()).encode())
+        print("==> Downloading bottle (mock, no network)"); sys.exit(0)
+    if a == ["--cache", "--force-bottle", "--formula", "homebrew/core/xcodegen"]:
+        print(cache); sys.exit(0)
+    if a[:1] == ["install"] and a[-2:] == ["--formula", "homebrew/core/xcodegen"] and set(a[1:-2]) <= {"--force-bottle"}:
+        forced = "--force-bottle" in a
+        # Model: a bottle brew judges unusable for this OS is built from source unless --force-bottle is given.
+        poured = (forced or not cfg.get("bottle_unusable")) and not cfg.get("pour_from_source")
+        v = cfg.get("pour_version", f["versions"]["stable"])
+        c = json.load(open(os.environ["MOCK_CONFIG"])); c.update(xcodegen_version=v, brew_installed=v, poured=poured)
+        json.dump(c, open(os.environ["MOCK_CONFIG"], "w"))
+        d = os.environ["MOCK_OTHERBIN"] if cfg.get("install_elsewhere") else os.path.dirname(sys.argv[0])
+        os.symlink(os.path.realpath(sys.argv[0]), os.path.join(d, "xcodegen"))
+        print("==> Pouring xcodegen--%s.arm64_golden_gate.bottle.tar.gz" % v if poured else "==> swift build (from source)"); sys.exit(0)
+    print("mock brew: unexpected arguments " + " ".join(a), file=sys.stderr); sys.exit(2)
 if tool == "xcodegen":
     if a[:1] == ["--version"]: print("Version: " + cfg.get("xcodegen_version", "2.48.0")); sys.exit(0)
     if a[:1] == ["generate"]:
@@ -127,7 +162,7 @@ def cond_true(cond, outcomes, cancelled):
 
 
 class Run:
-    def __init__(self, test, cfg, no_xcodegen=False, env=None, mutate=None):
+    def __init__(self, test, cfg, no_xcodegen=False, env=None, mutate=None, brew=False):
         self.t = tempfile.mkdtemp(prefix="sl-ci-")
         self.repo = os.path.join(self.t, "work", "playscribe")
         subprocess.run(["git", "clone", "-q", BASE, self.repo], check=True)
@@ -139,7 +174,7 @@ class Run:
         self.bin = os.path.join(self.t, "bin"); os.makedirs(self.bin)
         mock = os.path.join(self.t, "mock.py"); open(mock, "w").write(MOCK)
         os.chmod(mock, 0o755)
-        for tool in ["xcodebuild", "xcrun"] + ([] if no_xcodegen else ["xcodegen"]):
+        for tool in ["xcodebuild", "xcrun"] + ([] if no_xcodegen else ["xcodegen"]) + (["brew"] if brew else []):
             os.symlink(mock, os.path.join(self.bin, tool))
         for tool in ["git", "python3", "bash", "env", "cat", "grep", "sed", "sort", "head", "tr", "wc", "cut", "mkdir",
                      "sleep", "kill", "dirname", "basename", "ls"]:
@@ -161,14 +196,17 @@ class Run:
         devdir = os.path.join(self.t, "Xcode_27.1.app", "Contents", "Developer"); os.makedirs(devdir)
         wf = YAML
         # Mocks first, then this machine's PATH (which has no xcodebuild, xcrun, xcodegen or brew; asserted below).
-        self.env = {"PATH": self.bin + os.pathsep + os.environ["PATH"], "HOME": self.t, "LANG": "C.UTF-8", "GITHUB_RUN_ID": "4242", "GITHUB_RUN_ATTEMPT": "1",
+        self.otherbin = os.path.join(self.t, "otherbin"); os.makedirs(self.otherbin)   # empty unless a test installs there
+        self.env = {"PATH": self.otherbin + os.pathsep + self.bin + os.pathsep + os.environ["PATH"], "HOME": self.t, "LANG": "C.UTF-8", "GITHUB_RUN_ID": "4242", "GITHUB_RUN_ATTEMPT": "1",
                     "RUNNER_TEMP": self.temp, "RUNNER_ENVIRONMENT": "github-hosted", "GITHUB_STEP_SUMMARY": self.summary,
-                    "MOCK_CONFIG": cfgp, "MOCK_STATE": self.state, "MOCK_CALLS": self.calls,
+                    "MOCK_CONFIG": cfgp, "MOCK_CACHE": os.path.join(self.t, "brew-cache"), "MOCK_OTHERBIN": self.otherbin, "MOCK_STATE": self.state, "MOCK_CALLS": self.calls,
                     "MOCK_FIXTURES": os.path.join(self.repo, "ios", "tools", "qa", "scan_lab_fixtures"),
                     "MOCK_EXPECT": json.dumps(EXPECT), "SCAN_LAB_RETRY_SLEEP": "0", "PYTHONDONTWRITEBYTECODE": "1"}
         self.env.update({k: str(v) for k, v in wf["jobs"]["scan-lab"]["env"].items()})
         self.env["DEVELOPER_DIR"] = devdir
+        self.env["SCAN_LAB_BREW"] = os.path.join(self.bin, "brew")       # stands in for /opt/homebrew/bin/brew
         self.env.update(env or {})
+        self.env = {k: v for k, v in self.env.items() if v is not None}        # a None value removes a variable
         assert wf["defaults"]["run"]["shell"] == "bash"
         for tool in ("xcodebuild", "xcrun", "xcodegen", "brew"):
             found = shutil.which(tool, path=self.env["PATH"])
@@ -184,7 +222,7 @@ class Run:
     def play(self, cancel_in=None):
         cancelled = False
         for i, step in enumerate(self.steps):
-            sid = step.get("id") or "s%d" % i
+            sid = step.get("id") or (step["run"].split("scan_lab_ci.sh ")[1].split()[0] if "scan_lab_ci.sh " in step["run"] else "s%d" % i)
             if not cond_true(step.get("if"), self.outcomes, cancelled):
                 self.outcomes[sid] = "skipped"; continue
             p = self.run_step(step)
@@ -254,7 +292,7 @@ class ScanLabCITests(unittest.TestCase):
         r = self.go({"exit": {"red-leak-global": 1}})          # any nonzero is "expected"; the log decides
         self.assertEqual(r.exitfile("red-leak-global"), "1")
         self.assertEqual(r.exitfile("red-recompute-off"), "65")
-        self.assertEqual(r.rc["s4"], 0)
+        self.assertEqual(r.rc["cases"], 0)
         self.assertEqual(r.conclusion, "success")
 
     def test_failed_build_makes_its_cases_infrastructure_and_others_still_run(self):
@@ -272,7 +310,7 @@ class ScanLabCITests(unittest.TestCase):
         r = self.go({"create_fail": ["red-leak-app"]})
         self.assertEqual(r.exitfile("red-leak-app"), "infra:simctl-create")
         self.assertEqual(r.exitfile("red-leak-test"), "65")
-        self.assertNotEqual(r.rc["s4"], 0)
+        self.assertNotEqual(r.rc["cases"], 0)
         self.assertIn("NOT MATCHED", r.verdicts())
         self.assertEqual(r.conclusion, "failure")
         self.assertConfined(r)
@@ -302,8 +340,8 @@ class ScanLabCITests(unittest.TestCase):
     def test_undeletable_simulator_fails_the_job_and_others_are_still_deleted(self):
         r = self.go({"delete_fail_always": ["normal-optin"]})
         self.assertEqual(r.exitfile("red-recompute-off"), "65")      # later cases still ran
-        self.assertNotEqual(r.rc["s4"], 0)                           # cases step reports the leak
-        self.assertNotEqual(r.rc["s6"], 0)                           # so does cleanup
+        self.assertNotEqual(r.rc["cases"], 0)                           # cases step reports the leak
+        self.assertNotEqual(r.rc["cleanup"], 0)                           # so does cleanup
         left = [d["name"] for d in r.devices().values() if d["name"].startswith("scanlab-4242-1-") and d["udid"] != "SAME-TAG-PREEXISTING"]
         self.assertEqual(left, ["scanlab-4242-1-normal-optin"])
         self.assertEqual(r.conclusion, "failure")
@@ -313,7 +351,7 @@ class ScanLabCITests(unittest.TestCase):
             p = os.path.join(repo, "ios", "project.yml"); s = open(p).read()
             open(p, "w").write(s.replace("SWIFT_ACTIVE_COMPILATION_CONDITIONS: INTERNAL\n", "SWIFT_ACTIVE_COMPILATION_CONDITIONS: INTERNAL OTHER\n"))
         r = self.go(mutate=mutate)
-        self.assertNotEqual(r.rc["s2"], 0)
+        self.assertNotEqual(r.rc["scratch"], 0)
         self.assertEqual(r.exitfile("red-leak-app"), "infra:build-leak-app-infra:no-project")
         self.assertEqual(r.exitfile("normal"), "0")
         self.assertEqual(r.conclusion, "failure")
@@ -322,11 +360,11 @@ class ScanLabCITests(unittest.TestCase):
     def test_cancel_records_the_case_deletes_its_simulator_and_cleanup_runs(self):
         r = self.go({"sleep_case": "red-leak-app"}, cancel_in="scan_lab_ci.sh cases")
         self.assertLess(r.cancel_secs, 7.5)
-        self.assertEqual(r.rc["s4"], 130)
+        self.assertEqual(r.rc["cases"], 130)
         self.assertEqual(r.exitfile("red-leak-app"), "infra:cancelled")
         self.assertIsNone(r.exitfile("red-leak-test"))
-        self.assertEqual(r.outcomes["s5"], "skipped")                # judge does not run on cancel
-        self.assertEqual(r.rc["s6"], 0)                              # cleanup does
+        self.assertEqual(r.outcomes["judge"], "skipped")                # judge does not run on cancel
+        self.assertEqual(r.rc["cleanup"], 0)                              # cleanup does
         self.assertEqual(r.conclusion, "cancelled")
         self.assertConfined(r)
 
@@ -339,26 +377,129 @@ class ScanLabCITests(unittest.TestCase):
                          ("self-hosted", {"env": {"RUNNER_ENVIRONMENT": "self-hosted"}})]:
             with self.subTest(name):
                 r = self.go(kw.pop("cfg", None), **kw)
-                self.assertNotEqual(r.rc["pre"], 0)
+                failed = [k for k in ("xcodegen-fallback", "pre") if r.outcomes.get(k) == "failure"]
+                self.assertEqual(len(failed), 1, r.outcomes)
                 self.assertEqual(r.outcomes["gen"], "skipped")
-                for s in ("s2", "s3", "s4", "s5"): self.assertEqual(r.outcomes[s], "skipped")
-                self.assertEqual(r.rc["s6"], 0)
+                for s in ("scratch", "build", "cases", "judge"): self.assertEqual(r.outcomes[s], "skipped")
+                self.assertEqual(r.rc["cleanup"], 0)
                 self.assertNotIn("simctl create", open(r.calls).read())
-                self.assertNotIn("brew", r.out)
+                self.assertNotIn("brew install", open(r.calls).read())
                 self.assertEqual(r.conclusion, "failure")
                 self.assertConfined(r)
 
     def test_cleanup_alone_removes_leftovers_after_a_killed_step(self):
         r = Run(self, {})
         self.addCleanup(shutil.rmtree, r.t, True)
-        for s in r.steps[:4]:                                        # preflight, gen, scratch, build
+        for s in r.steps[:5]:                                        # fallback (skips), preflight, gen, scratch, build
             p = r.run_step(s); p.communicate(timeout=120); self.assertEqual(p.returncode, 0)
         st = json.load(open(r.state))                                # a case's simulator, left behind by a kill
         st["devices"].append({"name": "scanlab-4242-1-lab-on", "udid": "LEFT-BEHIND", "state": "Booted"}); json.dump(st, open(r.state, "w"))
-        p = r.run_step(r.steps[6]); out, _ = p.communicate(timeout=120)
+        p = r.run_step(r.steps[7]); out, _ = p.communicate(timeout=120)
         self.assertEqual(p.returncode, 0, out)
         self.assertNotIn("LEFT-BEHIND", r.devices())
         self.assertConfined(r)
+
+    # ----- approval-gated XcodeGen fallback (fallback diff only) -----
+    def fb(self, cfg=None, **kw):
+        return self.go(cfg or {}, no_xcodegen=True, brew=True, **kw)
+
+    def brew_calls(self, r):
+        return [l for l in open(r.calls).read().splitlines() if l.startswith("brew ")]
+
+    def assertRefusedBeforeInstall(self, r, why):
+        self.assertEqual(r.outcomes["xcodegen-fallback"], "failure")
+        self.assertIn(why, r.out)
+        self.assertFalse(any(l.startswith("brew install") for l in self.brew_calls(r)), self.brew_calls(r))
+        self.assertFalse(os.path.exists(os.path.join(r.bin, "xcodegen")) or os.path.exists(os.path.join(r.otherbin, "xcodegen")))
+        self.assertEqual(r.outcomes["pre"], "skipped")
+        self.assertNotIn("simctl create", open(r.calls).read())
+        self.assertEqual(r.rc["cleanup"], 0)
+        self.assertEqual(r.conclusion, "failure")
+        self.assertConfined(r)
+
+    def test_fallback_installs_exactly_the_pinned_version_then_the_run_is_green(self):
+        r = self.fb()
+        self.assertEqual(r.conclusion, "success", r.out[-3000:])
+        self.assertEqual(self.brew_calls(r), ["brew info --json=v2 --formula homebrew/core/xcodegen",
+                                              "brew fetch --force-bottle --formula homebrew/core/xcodegen",
+                                              "brew --cache --force-bottle --formula homebrew/core/xcodegen",
+                                              "brew install --force-bottle --formula homebrew/core/xcodegen",
+                                              "brew info --json=v2 --formula homebrew/core/xcodegen"])
+        envs = [l for l in open(r.calls).read().splitlines() if l.startswith("brew-env ")]
+        self.assertTrue(all("HOMEBREW_NO_AUTO_UPDATE=1" in l and "HOMEBREW_API_AUTO_UPDATE_SECS=31536000" in l and "HOMEBREW_NO_INSTALL_UPGRADE=1" in l for l in envs))
+        self.assertIn("installed and verified: xcodegen 2.48.0 poured from bottle arm64_golden_gate", r.out)
+        self.assertIn("bottle verified before install", r.out)
+        self.assertIn("ALL TEN CASES MATCHED", r.verdicts())
+
+    def test_fallback_never_runs_brew_on_a_non_hosted_runner(self):
+        r = self.fb(env={"RUNNER_ENVIRONMENT": "self-hosted"})
+        self.assertEqual(self.brew_calls(r), [])
+        self.assertRefusedBeforeInstall(r, "refusing to install anything")
+
+    def test_fallback_refuses_before_install(self):
+        cases = [("newer formula", {"formula": {"versions": {"stable": "2.49.0", "head": "HEAD", "bottle": True}}}, "formula stable version is 2.49.0"),
+                 ("older formula", {"formula": {"versions": {"stable": "2.47.1", "head": "HEAD", "bottle": True}}}, "formula stable version is 2.47.1"),
+                 ("dependencies", {"formula": {"dependencies": ["openssl@3"]}}, "runtime dependencies"),
+                 ("other tap", {"formula": {"tap": "someone/tap", "full_name": "someone/tap/xcodegen"}}, "not homebrew/core xcodegen"),
+                 ("revision", {"formula": {"revision": 1}}, "formula revision 1"),
+                 ("no bottle for this image", {"formula": {"bottle": {"stable": {"files": {"arm64_sequoia": {"sha256": "bb" * 32}}}}}}, "no bottle for arm64_golden_gate"),
+                 ("already brew-installed off PATH", {"formula": {"installed": [{"version": "2.40.0"}]}}, "already installed by brew"),
+                 ("deprecated", {"formula": {"deprecated": True}}, "disabled or deprecated"),
+                 ("brew info fails", {"brew_info_fail": True}, "brew info failed"),
+                 ("bottle download fails", {"fetch_fail": True}, "brew fetch of the bottle failed"),
+                 ("tampered bottle", {"bottle_content": "something else"}, "differs from the formula's"),
+                 ("brew picks another bottle tag", {"cache_tag": "arm64_sequoia"}, "not the 2.48.0 arm64_golden_gate bottle")]
+        for name, cfg, why in cases:
+            with self.subTest(name):
+                self.assertRefusedBeforeInstall(self.fb(cfg), why)
+        with self.subTest("pinned sha256 differs"):
+            self.assertRefusedBeforeInstall(self.fb(env={"XCODEGEN_BOTTLE_SHA256": "cc" * 32}), "pinned")
+        with self.subTest("pinned sha256 matches"):
+            self.assertEqual(self.fb(env={"XCODEGEN_BOTTLE_SHA256": GOOD}).conclusion, "success")
+        with self.subTest("no Homebrew at the image path"):
+            self.assertRefusedBeforeInstall(self.fb(env={"SCAN_LAB_BREW": "/nonexistent/brew"}), "no Homebrew at")
+
+    def test_fallback_on_github_always_uses_the_image_brew(self):
+        with self.subTest("override set on GitHub is refused, mock brew never called"):
+            r = self.fb(env={"GITHUB_ACTIONS": "true"})                    # SCAN_LAB_BREW still points at the mock
+            self.assertEqual(self.brew_calls(r), [])
+            self.assertRefusedBeforeInstall(r, "SCAN_LAB_BREW is set on GitHub Actions: refusing")
+        with self.subTest("no override on GitHub: only /opt/homebrew/bin/brew (absent here)"):
+            r = self.fb(env={"GITHUB_ACTIONS": "true", "SCAN_LAB_BREW": None})
+            self.assertEqual(self.brew_calls(r), [])
+            self.assertRefusedBeforeInstall(r, "no Homebrew at /opt/homebrew/bin/brew")
+
+    def test_fallback_forces_the_bottle(self):
+        r = self.fb({"bottle_unusable": True})                             # unforced, brew would build from source
+        self.assertEqual(r.conclusion, "success", r.out[-2000:])
+        self.assertIn("brew install --force-bottle --formula homebrew/core/xcodegen", self.brew_calls(r))
+        self.assertNotIn("swift build", r.out)
+
+    def test_fallback_fails_if_brew_did_not_pour_a_bottle(self):
+        r = self.fb({"pour_from_source": True})
+        self.assertIn("after install: not poured from a bottle", r.out)
+        self.assertEqual(r.outcomes["pre"], "skipped")
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_fallback_fails_if_another_xcodegen_shadows_brews(self):
+        r = self.fb({"install_elsewhere": True})
+        self.assertIn("not brew's", r.out)
+        self.assertEqual(r.outcomes["pre"], "skipped")
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_fallback_fails_after_install_if_brew_pours_another_version(self):
+        r = self.fb({"pour_version": "2.49.0"})
+        self.assertIn("brew install --force-bottle --formula homebrew/core/xcodegen", self.brew_calls(r))
+        self.assertIn("after install: brew records installed ['2.49.0']", r.out)
+        self.assertEqual(r.outcomes["pre"], "skipped")
+        self.assertEqual(r.outcomes["gen"], "skipped")              # the wrong XcodeGen is never used
+        self.assertEqual(r.conclusion, "failure")
+        self.assertConfined(r)
+
+    def test_fallback_does_nothing_when_xcodegen_is_present(self):
+        r = self.go({}, brew=True)
+        self.assertEqual(self.brew_calls(r), [])
+        self.assertEqual(r.conclusion, "success")
 
 
 def make_base():
