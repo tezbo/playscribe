@@ -33,6 +33,9 @@ struct PlayscribeApp: App {
                     // reading. A notification tap opens its update after this.
                     model.startFresh()
                     model.loadCachedFeed()
+                    // A keychain item survives an uninstall: each launch rewrites the comeback snapshot from this install's own state,
+                    // so a list an earlier install left never words a push (s-09-comeback-push-reword).
+                    model.publishComebackAlertSnapshot()
                     #if INTERNAL
                     // QA: `simctl launch <device> co.codeconnectors.playscribe -qaRoute add` opens a
                     // screen without the system's "Open in" prompt that URL schemes trigger.

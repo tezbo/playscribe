@@ -353,8 +353,9 @@ struct LibraryShelf: View {
                     .readingMark("card-notify")   // inside the `if`: no gap when absent
             }
             // N-9: one ask per screen. Shows only once the alerts card has been answered, on a later Library appearance (Iris).
-            // Book and Tabletop place it higher up (keepCurrentAsk); Closed and Open keep it here.
-            if model.showsKeepCurrentCard && duo.pose != .book && duo.pose != .tabletop { KeepCurrentCard() }
+            // bug-155: after the games in every pose, as the other cards are. Above the tiles in Book and Tabletop it pushed them to
+            // the bottom edge with their captions cut (Jun's beta 4 Takashi run, stills 30 and 56).
+            if model.showsKeepCurrentCard { KeepCurrentCard(compactTabletop: duo.pose == .tabletop) }
             CatchUpCard()
             // A mark on a card that renders nothing still takes a stack gap (screen diffs: libraryCards 14 pt taller, no pixel change),
             // so the mark goes on only while the card shows; the plain id stays for the notification scroll.
@@ -395,18 +396,6 @@ struct LibraryShelf: View {
     /// its hero (Quinn and Iris). It returns when the field is empty and unfocused.
     private var closedSearchCollapse: Bool {
         duo.pose == .closed && (searchFocused || !model.libraryQuery.trimmingCharacters(in: .whitespaces).isEmpty)
-    }
-
-    /// N-9 in Book and Tabletop (Iris, #455 at f55062a). Book: at the top of the left page above the search field, one page
-    /// wide, so its right edge stays 24 pt clear of the hinge band. Tabletop: directly under the Playing/Upcoming switch, in
-    /// the lower half, with the first tile row still in view below it.
-    @ViewBuilder private var keepCurrentAsk: some View {
-        if model.showsKeepCurrentCard && (duo.pose == .book || duo.pose == .tabletop) {
-            let pageWidth: CGFloat? = duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil
-            KeepCurrentCard(compactTabletop: duo.pose == .tabletop)
-                .frame(width: pageWidth, alignment: .leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
     }
 
     /// The library search field; one page wide in Book, and reported to the fold audit.
@@ -561,10 +550,6 @@ struct LibraryShelf: View {
                         }
                     }
                 } else if !heroOnRightPage {
-                    // Tabletop at AX5 (Iris, #455 at 0877dfc and a8859d3): the compact card keeps the lower half to itself, first; the
-                    // switch and the chips follow by normal page scroll. Below AX5 it sits under the switch as signed.
-                    let cardFirst = duo.pose == .tabletop && typeSize >= .accessibility5
-                    if cardFirst && model.libraryTab == .playing { keepCurrentAsk }
                     // Tabletop: Previous and Next for the stage's card lead the lower half (Iris on #616).
                     if duo.pose == .tabletop && model.libraryTab == .playing && model.latestDeck.count > 1 {
                         let deck = model.latestDeck
@@ -574,7 +559,6 @@ struct LibraryShelf: View {
                         .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-top")
-                    if !cardFirst && model.libraryTab == .playing { keepCurrentAsk }
                 }
                 if model.libraryTab == .upcoming {
                     UpcomingSortLabel()
@@ -634,8 +618,6 @@ struct LibraryShelf: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             if model.libraryTab == .playing { FeedStatusLine().padding(.top, -8) }
                             LibraryTabPicker()
-                            // N-9 above the search field (Iris, #455); the other cards stay below it.
-                            keepCurrentAsk
                             if !all.isEmpty { searchField(binding: $model.libraryQuery) }
                             if all.count >= 2 && layout == .tiles {
                                 FilterBar().frame(maxWidth: .infinity, alignment: .leading).clipped().contentShape(Rectangle())
