@@ -100,7 +100,7 @@ struct PageView: View {
         // Saved only when the reader scrolled: a restore's own scroll in a new layout settled at the top and saved that,
         // so the next pose change opened at the top (0.5.6, Mac walk 1c5ebfc steps 5 and 6).
         .onScrollPhaseChange { old, phase in
-            guard phase == .idle, old == .interacting || old == .decelerating else { return }
+            guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }
             let key = anchorKey
             model.nav.anchors[ReadingPlace.offsetKey(key)] = String(Int(liveOffset))
             model.nav.anchors[key] = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode)
@@ -919,7 +919,7 @@ struct ContentsView: View {
             .onChange(of: duo.pose) { restoreList() }
             // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
-                guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
+                guard phase == .idle, old == .interacting || old == .decelerating || old == .animating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
             }
             .accessibilityIdentifier("contentsScroll")
@@ -1474,7 +1474,7 @@ struct ReleaseDetailView: View {
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
         .onScrollPhaseChange { old, phase in
-            guard phase == .idle, old == .interacting || old == .decelerating else { return }
+            guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }
             // The section the reader is in; between the title and the first section there is none, so the pixel offset stands in for
             // it (bug-075: that place was lost, and Book opened the update at its top).
             model.nav.anchors[Self.anchorKey(releaseID)] = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode)
