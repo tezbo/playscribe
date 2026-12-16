@@ -962,15 +962,16 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
 likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
-  # Scroll to the end first so Details is on screen, open it, retry until the tree shows the Status row, then scroll to the end again.
+  # Scroll to the end, open Details once, then scroll back up in small steps until the Status row is on screen (the tree lists only
+  # what is visible, so at AX5 the row sits above the end of the page).
   details152() { local i
     scroll_end 233,560 233,300 likely152
-    for i in 1 2 3; do
-      sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' && { echo "likely152 $1: Status row shown"; break; }
-      echo "likely152 $1 tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
+    echo "likely152 $1 tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
+    for i in $(seq 1 12); do
+      sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' && { echo "likely152 $1: Status row on screen after $i checks"; return 0; }
+      sim-use swipe --from 233,300 --to 233,420 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
     done
-    sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' || echo "likely152 $1: Status row NOT shown"
-    scroll_end 233,560 233,300 likely152; }
+    echo "likely152 $1: Status row NOT on screen"; }
   for st in assumed pending; do
     launch -qaRoute ps5-state/dawnwalker/live-$st; sleep 6; snap likely152 $st-1-top-std
     details152 "$st std"; snap likely152 $st-2-details-std
