@@ -205,7 +205,8 @@ enum OuterCoverScope {
     /// SCAN_LAB builds only: the opt-in can also come from this process's environment, so a test run states it per process
     /// (xcodebuild passes `TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN=1` to the test host as `PLAYSCRIBE_SCAN_LAB_OPT_IN=1`) and two
     /// runs can never share or race on a stored value.
-    static let optInEnvironmentKey = "PLAYSCRIBE_SCAN_LAB_OPT_IN"
+    /// `nonisolated` (a constant): test traits read it outside the main actor.
+    nonisolated static let optInEnvironmentKey = "PLAYSCRIBE_SCAN_LAB_OPT_IN"
 
     /// The opt-in's inputs as they are right now (stored key, or the process environment read live with getenv), never cached.
     /// Only `atLaunch` uses it in the app, once; the tests use it to show their stimulus really changed after that read.

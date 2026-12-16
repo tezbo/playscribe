@@ -5,7 +5,8 @@ import Testing
 /// The kind of run this test process was started as, declared independently of the flag under test. Every ordinary run (CI,
 /// Xcode, the Mac) declares nothing and is a normal run; a Scan lab run must say so with `SCAN_LAB_RUN=lab` (from xcodebuild:
 /// `TEST_RUNNER_SCAN_LAB_RUN=lab`). So a SCAN_LAB flag that leaks into an ordinary build is caught, not skipped.
-enum DeclaredRun {
+/// `nonisolated`: `.enabled(if:)` conditions run outside the main actor, and this target defaults to MainActor.
+nonisolated enum DeclaredRun {
     static var isLab: Bool { ProcessInfo.processInfo.environment["SCAN_LAB_RUN"] == "lab" }
 }
 

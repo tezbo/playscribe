@@ -390,11 +390,12 @@ class ScanLabCITests(unittest.TestCase):
     def test_cleanup_alone_removes_leftovers_after_a_killed_step(self):
         r = Run(self, {})
         self.addCleanup(shutil.rmtree, r.t, True)
-        for s in r.steps[:5]:                                        # fallback (skips), preflight, gen, scratch, build
+        names = [s["run"].split("scan_lab_ci.sh ")[1].split()[0] if "scan_lab_ci.sh " in s["run"] else s.get("id", "") for s in r.steps]
+        for s in r.steps[:names.index("build") + 1]:                 # parse check, fallback (skips), preflight, gen, scratch, build
             p = r.run_step(s); p.communicate(timeout=120); self.assertEqual(p.returncode, 0)
         st = json.load(open(r.state))                                # a case's simulator, left behind by a kill
         st["devices"].append({"name": "scanlab-4242-1-lab-on", "udid": "LEFT-BEHIND", "state": "Booted"}); json.dump(st, open(r.state, "w"))
-        p = r.run_step(r.steps[7]); out, _ = p.communicate(timeout=120)
+        p = r.run_step(r.steps[names.index("cleanup")]); out, _ = p.communicate(timeout=120)
         self.assertEqual(p.returncode, 0, out)
         self.assertNotIn("LEFT-BEHIND", r.devices())
         self.assertConfined(r)
@@ -500,6 +501,52 @@ class ScanLabCITests(unittest.TestCase):
         r = self.go({}, brew=True)
         self.assertEqual(self.brew_calls(r), [])
         self.assertEqual(r.conclusion, "success")
+
+    # ----- bash 3.2 regressions (run 49754732533). bash 3.2 itself is not available here: these are static rules. -----
+    def test_driver_has_no_case_inside_command_substitution(self):
+        hits = case_in_command_substitution(open(os.path.join(ROOT, "ios", "tools", "qa", "scan_lab_ci.sh")).read())
+        self.assertEqual(hits, [], "case inside $( ) breaks macOS /bin/bash 3.2")
+
+    def test_case_rule_catches_the_line_that_broke_run_49754732533(self):
+        bad = 'wts=$(git worktree list | while read -r p; do\n    case "$p" in "$SCRATCH"/*) echo "$p" ;; esac; done) || true\n'
+        self.assertEqual(len(case_in_command_substitution(bad)), 1)                     # negative control: flagged
+        self.assertEqual(case_in_command_substitution('x=$(f "case")\ncase "$1" in a) ;; esac\ny=$(echo \'case\')\n'), [])
+        self.assertEqual(case_in_command_substitution('f() {\n  case "$1" in a) return 0 ;; esac\n}\nw=$(f x)\n'), [])
+
+    def test_workflow_parses_the_driver_with_runner_bash_first(self):
+        steps = YAML["jobs"]["scan-lab"]["steps"]
+        runs = [s for s in steps if "run" in s]
+        self.assertIn("/bin/bash -n ios/tools/qa/scan_lab_ci.sh", runs[0]["run"])
+        self.assertNotIn("if", runs[0])
+        self.assertEqual(steps.index(runs[0]), 1)                                       # right after checkout
+
+
+def case_in_command_substitution(src):
+    """Lines where the word `case` appears as code inside $( ... ), ignoring quoted text and comments."""
+    hits, depth, q, i, line, word = [], [], None, 0, 1, ""
+    while i < len(src):
+        c = src[i]
+        if c == "\n": line += 1
+        if q:
+            if c == "\\" and q == '"': i += 2; continue
+            if c == q: q = None
+            i += 1; continue
+        if c in "'\"": q = c; i += 1; continue
+        if c == "#" and (i == 0 or src[i - 1] in " \t\n;("):
+            while i < len(src) and src[i] != "\n": i += 1
+            continue
+        if src.startswith("$(", i): depth.append(0); i += 2; continue
+        if depth:
+            if c == "(": depth[-1] += 1
+            elif c == ")":
+                if depth[-1] == 0: depth.pop()
+                else: depth[-1] -= 1
+        if c.isalnum() or c == "_": word += c
+        else:
+            if word == "case" and depth: hits.append(line)
+            word = ""
+        i += 1
+    return hits
 
 
 def make_base():

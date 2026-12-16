@@ -47,6 +47,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # First check: the runner's own /bin/bash (3.2 on this image) must parse the driver. Linux mocks use bash 5,
+      # which accepted a construct 3.2 rejects (run 49754732533). Nothing is installed or run before this.
+      - name: Parse the driver with the runner's /bin/bash
+        run: /bin/bash -c 'echo "runner /bin/bash $BASH_VERSION"' && /bin/bash -n ios/tools/qa/scan_lab_ci.sh
       # APPROVAL-GATED FALLBACK (needs Terry's yes): the only step that installs anything. Bottle only, from the
       # image's /opt/homebrew/bin/brew (an override is refused on GitHub). It fails closed before any fetch on a
       # non-GitHub-hosted runner, or unless brew's formula data says homebrew/core xcodegen XCODEGEN_VERSION, no

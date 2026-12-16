@@ -11,7 +11,8 @@
 #
 # The steps run under `bash --noprofile --norc -eo pipefail` (the workflow sets `shell: bash`). Nothing here
 # relies on -e to stop at an expected failure: each command whose exit matters is captured with `|| rc=$?`.
-# Written for macOS /bin/bash 3.2 (the runner image's bash): no arrays under -u, mapfile, ${x,,} or wait -n.
+# Written for macOS /bin/bash 3.2 (the runner image's bash): no arrays under -u, mapfile, ${x,,} or wait -n, and
+# no `case` inside $( ) (3.2 mis-parses it; test_scan_lab_ci.py rejects it). The workflow runs /bin/bash -n first.
 #
 # Owned resources, and nothing else is touched:
 #   simulators named "$TAG<case>" (TAG = scanlab-<run id>-<attempt>-), never one in the preflight snapshot
@@ -358,6 +359,12 @@ judge() {
 }
 
 # ------------------------------------------------------------------------------------------------ cleanup
+# A helper, so no `case` sits inside a $( ): macOS /bin/bash 3.2 reads a pattern's `)` there as the end of the $(.
+in_scratch() {
+  case "$1" in "$SCRATCH"/*) return 0 ;; esac
+  return 1
+}
+
 cleanup() {
   fail=0
   if command -v xcrun > /dev/null && xcrun simctl help > /dev/null 2>&1; then
@@ -372,7 +379,7 @@ cleanup() {
   # Worktrees: only paths under this run's own scratch folder, from git's own list and from our ledger.
   wts=""
   wts=$(git worktree list --porcelain 2> /dev/null | sed -n 's/^worktree //p' | while read -r p; do
-    case "$p" in "$SCRATCH"/*) echo "$p" ;; esac; done) || true
+    if in_scratch "$p"; then echo "$p"; fi; done) || true
   for p in $wts $(cat "$STATE/worktrees.created" 2> /dev/null); do
     case "$p" in "$SCRATCH"/*) ;; *) warn "refusing to remove $p: outside $SCRATCH"; fail=1; continue ;; esac
     git worktree remove --force --force "$p" > /dev/null 2>&1 || true
