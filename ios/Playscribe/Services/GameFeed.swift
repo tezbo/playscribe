@@ -109,7 +109,7 @@ extension AppModel {
         for c in data.collection {
             if let raw = try? Data(contentsOf: FeedClient.historyCacheURL(c.gameID)),
                let h = try? JSONCoding.decoder.decode(FeedClient.GameHistory.self, from: raw) {
-                out[c.gameID] = h.releases.map { $0.reassigned(to: c.gameID) }
+                out[c.gameID] = h.releases.map { $0.reassigned(to: c.gameID).shownFor(game: game(c.gameID)?.name) }
                 gameIssues[c.gameID] = h.issues
                 gameTips[c.gameID] = h.tips
                 markPastAsRead(out[c.gameID] ?? [])
@@ -139,7 +139,7 @@ extension AppModel {
             if gameReleases[gameID] != nil, historyStamps[gameID] == stamp { continue }
             guard let (history, raw) = try? await FeedClient.fetchHistoryOffMain(entry.id, base: FeedClient.baseURL) else { continue }
             try? raw.write(to: FeedClient.historyCacheURL(gameID), options: .atomic)
-            let fresh = history.releases.map { $0.reassigned(to: gameID) }
+            let fresh = history.releases.map { $0.reassigned(to: gameID).shownFor(game: game(gameID)?.name) }
             // A history seen for the first time is the past, not news: anything that went live
             // more than 72 hours ago is read and never alerts (docs/api.md).
             markPastAsRead(fresh, backCatalogue: true)
@@ -169,6 +169,17 @@ extension AppModel {
         if gameReleases[gameID] != nil { return true }
         guard feedIndexGames != nil else { return true }
         return entry != nil
+    }
+
+    /// bug-150: no update source Playscribe can read: a game the player added by hand (bug-148), or a feed game with
+    /// `patchSource: false` and nothing served (the Call of Duty games, UFC 6, Roblox). Both say the plain fact, "can’t get",
+    /// never "isn’t tracking … yet", which reads as a promise.
+    func hasNoPatchSource(_ gameID: String) -> Bool {
+        if game(gameID)?.isAddedByYou == true { return true }
+        if qaNoSource { return true }
+        guard (gameReleases[gameID] ?? []).isEmpty else { return false }
+        let igdb = game(gameID)?.igdbID
+        return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.patchSource == false
     }
 
     /// Honest-miss state 3: the feed says one of this game's sources could not be read last time, so what shows may be behind.
@@ -239,4 +250,24 @@ extension Release {
 
     /// Feed releases carry the feed's game id; a game added from the catalogue has its own.
     func reassigned(to gameID: String) -> Release { var r = self; r.gameID = gameID; return r }
+
+    /// bug-156 item 21: a title that repeats the game's name before a colon or dash ("Apex Legends: Latest Update - 14 Dec 2026")
+    /// is shown without it, since every place that shows an update already names its game; at AX5 the repeat was all that fit.
+    /// The separator is required, so a name that only starts the same ("Hades II" under Hades) is kept. Same rule as the relay's
+    /// alert label (backend/src/push/notify.ts updateLabel).
+    static func nameWithoutGame(_ name: String, game: String?) -> String {
+        guard let game, !game.isEmpty, name.count > game.count,
+              name.lowercased().hasPrefix(game.lowercased()) else { return name }
+        let rest = name.dropFirst(game.count)
+        guard let sep = rest.first(where: { !$0.isWhitespace }), ":-–—|".contains(sep) else { return name }
+        let trimmed = rest.drop { $0.isWhitespace || ":-–—|".contains($0) }
+        // Iris: never strip when nothing, or only a version number, would be left; capitalise what remains.
+        guard trimmed.contains(where: \.isLetter), !trimmed.allSatisfy({ $0.isNumber || $0 == "." || $0 == "v" || $0 == "V" || $0.isWhitespace })
+        else { return name }
+        return trimmed.prefix(1).uppercased() + trimmed.dropFirst()
+    }
+
+    func shownFor(game: String?) -> Release {
+        var r = self; r.displayName = Self.nameWithoutGame(displayName, game: game); return r
+    }
 }

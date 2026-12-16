@@ -161,7 +161,7 @@ struct NoUpdatesLine: View {
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         } else {
-            Text(model.game(gameID)?.isAddedByYou == true ? Self.addedByYouLine : "\(Brand.name) isn’t tracking this game’s updates yet.")
+            Text(model.hasNoPatchSource(gameID) ? Self.addedByYouLine : "\(Brand.name) isn’t tracking this game’s updates yet.")
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
         }
     }
