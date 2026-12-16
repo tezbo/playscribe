@@ -217,7 +217,7 @@ Each `upcoming/<n>.json` entry also carries, when IGDB has them: `summary` (cut 
 
 ### Push alert payload: digest counts (r050-richer-alerts)
 
-Alert copy (Terry's pick, 8 Dec 2026, checked by Ezra): the title says what happened ("New PS5 update", or "Notes added" for notes-arrived) and the body names the game once: "{Game} has a new PS5 update.", "No patch notes found yet for {Game} {update name}.", or "{Game} {update name} now has patch notes." No "See what changed." Over 110 characters the update's name is dropped ("{Game} has a new PS5 update. No patch notes found yet.", "Patch notes for {Game} are here."), never the game's. Nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner. The app's own alert uses the same strings.
+Alert copy (Terry's pick, 8 Dec 2026, checked by Ezra): the title says what happened ("New PS5 update", or "Notes added" for notes-arrived) and the body names the game once: "{Game} has a new PS5 update.", "No patch notes found yet for {Game} {update name}.", or "{Game} {update name} now has patch notes." An update whose PS5 row is assumed or pending (seen only on Steam, or a post that doesn't name PS5) alerts as title "New update", body "{Game} {update name} is out on PC and likely on PS5." (product owner, 16 Dec 2026), with or without notes; `notesPending` is still set when it has none. No "See what changed." Over 110 characters the update's name is dropped ("{Game} has a new PS5 update. No patch notes found yet.", "Patch notes for {Game} are here."), never the game's. Nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner. The app's own alert uses the same strings.
 
 ### Quiet hours on the relay (r050-quiet-hours-push)
 
