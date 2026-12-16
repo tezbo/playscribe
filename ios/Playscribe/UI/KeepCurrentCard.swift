@@ -5,7 +5,10 @@ import SwiftUI
 /// that list, so a change to what is sent changes this file and the list together. N-9 in docs/ux-acceptance.md.
 enum KeepCurrentCopy {
     // The one-time card.
-    static let cardTitle = "Help keep your games up to date?"
+    // copy-alerts-promise-vs-14-hours-setting (Takashi 5, Aiko 14; Iris 16 Dec): the card says what the switch gains before it asks.
+    // The Settings row and caption keep the approved privacy words.
+    static let cardTitle = "Check your games every hour?"
+    static let cardGain = "When this is off, a new update can take up to 14 hours to show up here."
     static let cardIntro = "\(Brand.name) can tell our server which games you follow, so it checks those games every hour. Without this, new updates for them can take up to about 14 hours to show up."
     static let sentHeading = "What is sent"
     static let sentItems = [
@@ -23,7 +26,7 @@ enum KeepCurrentCopy {
     static let keptBody = "Until you turn this off. If you stop using the app, it is removed within 90 days. Deleting the app and installing it again also removes it. If you also have alerts on, the games you follow stay on our server for your alerts until you turn alerts off too."
     static let turnOn = "Turn on"
     static let notNow = "Not now"
-    static let cardVoiceOver = "Help keep your games up to date? \(Brand.name) can send the games you follow, and a random code, to our server. Details follow."
+    static let cardVoiceOver = "Check your games every hour? \(cardGain) \(Brand.name) can send the games you follow, and a random code, to our server. Details follow."
     static let turnOnVoiceOver = "Turn on, sends the games you follow"
     static let notNowVoiceOver = "Not now, sends nothing"
 
@@ -81,6 +84,10 @@ struct KeepCurrentCard: View {
                 WholeWordText(text: KeepCurrentCopy.cardTitle, font: PlayscribeFont.headline, lines: 4, color: nil)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(KeepCurrentCopy.cardVoiceOver) \(KeepCurrentCopy.shortLine)")
+                // The trade before the buttons (Iris): the gain line stays even here; only the privacy line moves to the sheet.
+                Text(KeepCurrentCopy.cardGain).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityHidden(true)
                     .accessibilityAddTraits(.isHeader)
                 whatIsSent
                 VStack(alignment: .leading, spacing: 12) { buttons }.padding(.top, 2)
@@ -124,6 +131,12 @@ struct KeepCurrentCard: View {
                     .accessibilityLabel(KeepCurrentCopy.cardVoiceOver)
                     .accessibilityAddTraits(.isHeader)
             }
+            // What the switch gains, then what it sends (Iris): the trade is clear before the buttons. VoiceOver reads the gain
+            // in the title's label, so it is hidden here.
+            Text(KeepCurrentCopy.cardGain)
+                .font(PlayscribeFont.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
             Text(KeepCurrentCopy.shortLine)
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
