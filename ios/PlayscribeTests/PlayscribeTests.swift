@@ -1454,6 +1454,10 @@ struct SpoilerCountLineTests {
         #expect(NoteSectionView.countLine(total: 5, hidden: 2, spoilersShown: false, titleHidden: false) == "5, 2 hidden for spoilers")
         #expect(NoteSectionView.countLine(total: 5, hidden: 2, spoilersShown: true, titleHidden: false) == "5")
         #expect(NoteSectionView.countLine(total: 5, hidden: 0, spoilersShown: false, titleHidden: false) == "5")
+        // bug-156 theme 3: a bare number reads as a count of changes; longer lines are left alone.
+        #expect(NoteSectionView.countWords("2") == "2 changes")
+        #expect(NoteSectionView.countWords("1") == "1 change")
+        #expect(NoteSectionView.countWords("5, 2 hidden for spoilers") == "5, 2 hidden for spoilers")
     }
 }
 

@@ -473,6 +473,13 @@ struct NoteSectionView: View {
         return "\(total), \(hidden) hidden for spoilers"
     }
 
+    /// bug-156 theme 3 (Jun, item 4): a folded group read "Multiplayer Improvements and Fixes   2", a bare number. A plain count now says
+    /// what it counts ("2 changes", "1 change"); a line that already says more ("5, 2 hidden for spoilers") stays as it is.
+    nonisolated static func countWords(_ line: String) -> String {
+        guard let n = Int(line) else { return line }
+        return n == 1 ? "1 change" : "\(n) changes"
+    }
+
     var body: some View {
         let key = "cat:\(release.id):\(section.title)"
         let open = model.isExpanded(key)
@@ -488,7 +495,7 @@ struct NoteSectionView: View {
                 // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
                 let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
                 let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
-                let count = Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden)
+                let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {
                     // Stacked (Iris, r054 Closed AX5): the name on its own full-width lines in whole words, the count and the
