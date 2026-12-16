@@ -961,6 +961,29 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute gamepage/dawnwalker; sleep 6; snap reported744 5-gamepage-row
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
+asof154) # bug-154: Details reads "Status as of <date>" directly under Status, never a second "Checked" (Closed std and AX5, Likely on PS5 row)
+  # The likely152 walk (proved at AX5): step until Details is mid-screen, settle, tap until a Status row exists, then step until
+  # "Status as of" is mid-screen. Each tap logs the Details y and whether the rows exist, so a miss names its cause.
+  y154() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  mid154() { local y; y=$(y154 "$1"); [ -n "$y" ] && awk -v y="$y" -v lo="$2" -v hi="$3" 'BEGIN{exit !(y>lo && y<hi)}'; }
+  for c in std ax5; do
+    if [ $c = std ]; then launch -qaRoute ps5-state/dawnwalker/live-assumed/stale; else launch -qaRoute ps5-state/dawnwalker/live-assumed/stale -UIPreferredContentSizeCategoryName $AX5; fi
+    sleep 6; snap asof154 1-top-$c
+    for i in $(seq 1 20); do mid154 'Button +"Details"' 140 420 && break
+      sim-use swipe --from 233,500 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    sleep 3
+    for i in 1 2 3; do
+      echo "asof154 $c: Details at y=$(y154 'Button +"Details"'); tap $i: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 3
+      echo "asof154 $c: after tap $i, Status rows: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'StaticText +"Status')"
+      # Break on any Status row: at AX5 (run 49734300871) tap 2 opened Details with only "Status" listed yet, and tap 3 closed it again.
+      [ -n "$(y154 'StaticText +"Status')" ] && break
+    done
+    sleep 2; echo "asof154 $c: rows now: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'StaticText +"Status' | cut -c1-80 | tr '\n' ';')"
+    for i in $(seq 1 10); do mid154 'StaticText +"Status as of"' 140 480 && break
+      sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "asof154 $c: Status as of at y=$(y154 'StaticText +"Status as of"'), Checked rows: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'StaticText +"Checked"$')"
+    snap asof154 2-details-$c
+  done ;;
 likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
   # Swipe down in small steps until the Details button sits mid-screen, open it once, then keep stepping until the Status row is
   # mid-screen. The tree also lists off-screen items with their y, so read the y rather than whether a label appears.

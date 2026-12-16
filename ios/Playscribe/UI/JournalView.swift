@@ -355,6 +355,7 @@ struct FactsCard: View {
 
 /// R-3 facts.
 struct Facts: View {
+    static let statusAsOfLabel = "Status as of"
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     var release: Release
@@ -377,6 +378,12 @@ struct Facts: View {
         let p = r.ps5
         Group {
             row("Status", Text(status))
+            // bug-154 (Iris): when this update's PS5 status was last read, only once that is over a day old. "Status as of", never
+            // "Checked": the page's own "Checked 31 min ago." is the feed's check of the game, and two "Checked" values read as a
+            // contradiction (Jun's Takashi run). "As of" is true for every state, "Likely on PS5" included.
+            if let checked = p?.liveAt?.checkedAt, Date.now.timeIntervalSince(checked) > 86_400 {
+                row(Self.statusAsOfLabel, Text(checked.localShortDay).foregroundStyle(PlayscribeRole.textSecondary))
+            }
             if r.isPS5Listed, let v = p?.version?.value {
                 row("PS5 version", Text(v))
             }
@@ -399,9 +406,6 @@ struct Facts: View {
                 })
             }
             row("Video", VideoFact(release: r))
-            if let checked = p?.liveAt?.checkedAt, Date.now.timeIntervalSince(checked) > 86_400 {
-                row("Checked", Text(checked.localShortDay).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary))
-            }
         }
         .font(PlayscribeFont.subheadline)
     }
