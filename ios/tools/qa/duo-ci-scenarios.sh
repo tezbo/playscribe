@@ -1007,6 +1007,14 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
     launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
     details152 "$st ax5"; snap likely152 $st-4-details-ax5
   done ;;
+lead22) # bug-156 item 22 (Iris): at AX3+ the newest update leads the one-column game page, search and Mark n read after it: FC 27 and Apex, Closed std + AX5, Tabletop AX5, Open portrait AX5
+  l22() { echo "lead22 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E '#newestInPlace|Search notes|Mark [0-9]+ read|Out on PS5|Likely on PS5|#releaseTitle' | cut -c1-120 | tr '\n' ';')"; }
+  for g in 408819 114795; do
+    launch -qaRoute add-via-search/$g; sleep 30; l22 "$g closed std"; snap lead22 $g-1-closed-std
+    launch -qaRoute add-via-search/$g -UIPreferredContentSizeCategoryName $AX5; sleep 30; l22 "$g closed ax5"; snap lead22 $g-2-closed-ax5
+    launch -qaRoute add-via-search/$g -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 30; l22 "$g tabletop ax5"; snap lead22 $g-3-tabletop-ax5
+  done
+  launch -qaRoute add-via-search/408819 -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 30; l22 "408819 open portrait ax5"; snap lead22 408819-4-openportrait-ax5 ;;
 likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam holds the pill "New update, likely on PS5: …" (Closed std and AX5, Book std); whole words, clear of the rail
   for c in std ax5; do
     if [ $c = std ]; then launch -qaRoute pill/likely; else launch -qaRoute pill/likely -UIPreferredContentSizeCategoryName $AX5; fi
