@@ -206,6 +206,8 @@ struct FeedContractTests {
         #expect(m.hasNoPatchSource("cod-mw4"))
         #expect(!m.hasNoPatchSource("re4"), "a game with a source and nothing found says No PS5 updates found yet")
         #expect(!m.hasNoPatchSource("not-in-index"), "outside the index keeps isn't tracking")
+        #expect(!m.needsSourceSearch(CatalogGame(id: "cod-mw4", name: "Call of Duty: Modern Warfare 4", platforms: [.ps5], igdbID: 403310, coverage: .none)),
+                "a sourceless game never shows Looking for PS5 updates")
         #expect(DeckCard.noReleaseLine(tracked: false, addedByYou: m.hasNoPatchSource("cod-mw4")) == "Playscribe can’t get PS5 updates for this game, so none show here")
     }
 }
