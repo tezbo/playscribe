@@ -1218,8 +1218,16 @@ struct ReleaseTimeline: View {
             // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
             // keep the selected row filled, beside the page that shows it.
             let first = (ps5.first ?? pc.first)?.id
+            // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
+            let run = HonestMiss.noNotesRunLine(ps5All) == nil ? Set<String>() : Set(HonestMiss.noNotesRun(ps5All).map(\.id))
+            if let line = HonestMiss.noNotesRunLine(ps5All) {
+                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 8)
+                    .accessibilityIdentifier("noNotesRunLine")
+            }
             ForEach(ps5) { r in
-                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
+                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
                 if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
             }
@@ -1235,7 +1243,7 @@ struct ReleaseTimeline: View {
             .accessibilityIdentifier("checkedLine")
     }
 
-    private func row(_ r: Release, selected: Bool, divided: Bool) -> some View {
+    private func row(_ r: Release, selected: Bool, divided: Bool, noNotesSaid: Bool = false) -> some View {
         Button {
             // J-1: Book (and Tabletop, where the Page is the standing half) the Page shows it; the one-column poses (Closed, Open
             // both ways) push it as its own screen without selecting it, so Back returns to the update underneath (0.5.6 hotfix).
@@ -1244,7 +1252,7 @@ struct ReleaseTimeline: View {
             model.listTap(gameID, releaseID: r.id, pushes: duo.oneColumn)
         } label: {
             // s-06: patch name first, headline second, then the date and the PS5 line (UpdateRow.swift).
-            UpdateRowLabel(release: r, unread: model.isUnread(r), selected: selected, divided: divided)
+            UpdateRowLabel(release: r, unread: model.isUnread(r), selected: selected, divided: divided, noNotesSaid: noNotesSaid)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("releaseRow-\(r.displayName)")

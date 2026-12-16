@@ -1831,6 +1831,25 @@ final class AppModel {
             tick()   // releases() hides anything arriving after the model's clock
             if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
+        // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
+        // than everything the game has, then opens its game page: one "No patch notes found yet for the last n PS5 updates." line over rows
+        // that leave out their own "No notes".
+        case "no-notes-run" where parts.count == 1 || parts.count == 2:
+            let gameID = parts[0], n = max(1, min(12, Int(parts.count == 2 ? parts[1] : "6") ?? 6))
+            let now = Date.now
+            for i in 0..<n {
+                let at = now.addingTimeInterval(-Double(i) * 3_600)
+                let live = Field(value: at, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+                let release = Release(
+                    id: "qa-no-notes-run-\(gameID)-\(i)", gameID: gameID, displayName: "Update 4\(9 - i).00",
+                    kind: .patch, kindBasis: .studio, announcedAt: at, notes: [], sourceIDs: [],
+                    platforms: [PlatformRelease(platform: .ps5, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)],
+                    headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: at)
+                data.simulated.removeAll { $0.id == release.id }
+                data.simulated.insert(release, at: 0)
+            }
+            tick()
+            openGame(gameID, chapter: .updates); nav.detailReleaseID = nil
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:
