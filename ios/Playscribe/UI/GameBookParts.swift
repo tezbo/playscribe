@@ -1472,7 +1472,13 @@ struct ReleaseDetailView: View {
         }
         .scrollPosition($position)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
+            liveOffset = y
+            // Any move of the page keeps the place, not only a finger's or an animated one: a scroll with no phase change
+            // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none).
+            let place = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode) ?? (y > 0 ? String(Int(y)) : nil)
+            if model.nav.anchors[Self.anchorKey(releaseID)] != place { model.nav.anchors[Self.anchorKey(releaseID)] = place }
+        }
         .onScrollPhaseChange { old, phase in
             guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }
             // The section the reader is in; between the title and the first section there is none, so the pixel offset stands in for
