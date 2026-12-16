@@ -2248,12 +2248,14 @@ struct EarlyOfferCard: View {
                     LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
                         .frame(height: 20).offset(y: -20).allowsHitTesting(false)
                 }
+                // bug-158 (Iris, A): the pill lifts to sit above this card while it shows, so its buttons never sit under the pill.
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.pinnedCardFrame = $0 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Alerts offer")
                 .accessibilityIdentifier("alertsOffer")
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
-                .onDisappear { model.earlyOfferHeight = 0 }
+                .onDisappear { model.earlyOfferHeight = 0; model.pinnedCardFrame = nil }
         }
     }
 }

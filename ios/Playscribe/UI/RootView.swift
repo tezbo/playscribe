@@ -615,6 +615,33 @@ struct LowerMessages: View {
         duo.pose == .flat && !duo.isLandscape ? 96 : duo.pose == .tabletop ? 12 : 16
     }
 
+    /// This layer's frame in global coordinates, for lifting the messages above a pinned card.
+    @State private var area: CGRect = .zero
+
+    /// bug-158 (Iris, A): how far the pill and toasts rise so they sit 8 pt above a card pinned at the bottom (the first alerts
+    /// offer) instead of over its buttons. Only where the card and the messages' column overlap sideways. In Tabletop the
+    /// lift stops where the messages would reach the fold, so they never go above it (G-4). 0 with no card: they drop back
+    /// to the bottom edge as soon as the card goes.
+    static func lift(card: CGRect?, area: CGRect, column: ClosedRange<CGFloat>, bottomPadding: CGFloat,
+                     messagesHeight: CGFloat, foldMaxY: CGFloat?) -> CGFloat {
+        guard let card, area.height > 0, card.minX < column.upperBound, card.maxX > column.lowerBound else { return 0 }
+        var lift = max(0, (area.maxY - bottomPadding) - (card.minY - 8))
+        if let foldMaxY {
+            // The messages' top stays at least 8 pt under the fold; with no room above the card they sit over the tiles.
+            let room = (area.maxY - bottomPadding) - messagesHeight - (area.minY + foldMaxY + 8)
+            lift = min(lift, max(0, room))
+        }
+        return lift
+    }
+
+    private var currentLift: CGFloat {
+        let trailing = duo.pose == .tabletop ? TabletopRail.width : 0
+        let right = duo.pose == .book ? min(area.maxX, area.minX + max(0, (duo.division?.minX ?? 0) - 8)) : area.maxX - trailing - 16
+        let column = (area.minX + 16)...max(area.minX + 16, right)
+        return Self.lift(card: model.pinnedCardFrame, area: area, column: column, bottomPadding: Self.bottomPadding(duo),
+                         messagesHeight: model.messageFrame?.height ?? 0, foldMaxY: duo.pose == .tabletop ? duo.division?.maxY : nil)
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             Spacer()
@@ -659,7 +686,7 @@ struct LowerMessages: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                 let h = frame.height
                 // Everything from the bottom edge up to the top of the messages, plus 8 pt of air.
-                let inset = h > 0 ? h + Self.bottomPadding(duo) + 8 : 0
+                let inset = h > 0 ? h + Self.bottomPadding(duo) + currentLift + 8 : 0
                 if model.messageInset != inset { model.messageInset = inset }
                 let shown: CGRect? = h > 0 ? frame : nil
                 if model.messageFrame != shown { model.messageFrame = shown }
@@ -667,12 +694,13 @@ struct LowerMessages: View {
         }
         // Above the bottom tab bar only where the bars are horizontal (open portrait).
         // Tabletop: 12 pt above the bottom, left of the rail (0.5.1 spec 2).
-        .padding(.bottom, Self.bottomPadding(duo))
+        .padding(.bottom, Self.bottomPadding(duo) + currentLift)
         .padding(.trailing, duo.pose == .tabletop ? TabletopRail.width : 0)
         .padding(.horizontal, 16)
         // Book: the pill and toasts stay on the left page; they never straddle the fold.
         .frame(maxWidth: duo.pose == .book ? max(0, (duo.division?.minX ?? 0) - 8) : .infinity)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
         // Under Reduce Motion the pill and toast cross-fade (slideTransition), on a plain ease.
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.toast)
         .animation(Motion.reduced ? .easeInOut(duration: 0.2) : .snappy, value: model.pill?.releaseID)
