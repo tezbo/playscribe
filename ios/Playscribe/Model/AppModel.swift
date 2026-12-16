@@ -2145,7 +2145,7 @@ final class AppModel {
             resetDemo()
             NotificationService.shared.qaForcedAuthorization = url.host() == "alerts" ? .notDetermined : .denied
         case "keep-current":
-            // QA: the Library with the "Help keep your games up to date?" card (N-9); `keep-current/on` has the switch on, so
+            // QA: the Library with the "Check your games every hour?" card (N-9); `keep-current/on` has the switch on, so
             // Settings shows the row on with its "Last sent" line, and the model's next save sends the real request.
             resetDemo()
             data.keepCurrentCardDismissed = nil
@@ -2480,7 +2480,7 @@ final class AppModel {
                               asks: data.notificationAsks ?? 0, snoozedUntil: data.notificationSnoozedUntil)
     }
 
-    /// The one-time "Help keep your games up to date?" card (N-9): once a game is in the Library and the alerts card (N-1) has been
+    /// The one-time "Check your games every hour?" card (N-9): once a game is in the Library and the alerts card (N-1) has been
     /// answered, on a later Library appearance than the answer, until it is answered itself or the switch is on. One ask per screen.
     var showsKeepCurrentCard: Bool {
         KeepCurrentAsk.shows(hasGames: !data.collection.isEmpty, on: data.keepCurrent == true, dismissed: data.keepCurrentCardDismissed == true,

@@ -1026,6 +1026,17 @@ likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam 
     sleep 6; echo "likelypill $c: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 1-closed-$c
   done
   launch -qaRoute pill/likely; fold 120 landscape-left; sleep 9; echo "likelypill book: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 2-book-std ;;
+offerwords) # copy-alerts-offer-and-about-wording + copy-alerts-promise-vs-14-hours-setting: the alerts offer ("Know when your games update on PS5") and the hourly card ("Check your games every hour?" + the 14 hours line), Closed std + AX5, Tabletop std + AX5
+  # Small swipes until the card's heading (or, for the offer, its first button) sits in the top part of the screen, so the whole card shows.
+  tocard() { local i y; for i in $(seq 1 14); do y=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 -E "$1" | grep -o '([0-9]*,[0-9]*' | cut -d, -f2); [ -n "$y" ] && [ "$y" -ge "${4:-0}" ] && [ "$y" -le "$3" ] && break; sim-use swipe --from "$2" --to "${2%,*},$(( ${2#*,} - 160 ))" --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1.5; done; echo "tocard $1: y=${y:-none} after $i"; }
+  ow() { echo "offerwords $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Know when|One alert|every hour|14 hours|Turn on|Not now' | cut -c1-120 | tr '\n' ';')"; }
+  for c in std ax5; do
+    ax=""; [ $c = ax5 ] && ax="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute add-game-offer $ax; sleep 6; ow "offer closed $c"; snap offerwords 1-offer-closed-$c
+    launch -qaRoute add-game-offer -qaOrientation portrait $ax; fold 90 portrait; sleep 9; [ $c = ax5 ] && tocard 'Know when your games' 300,880 700 545; ow "offer tabletop $c"; snap offerwords 2-offer-tabletop-$c
+    launch -qaRoute keep-current $ax; sleep 6; tocard 'Check your games every hour' 120,640 250; ow "keep closed $c"; snap offerwords 3-keep-closed-$c
+    launch -qaRoute keep-current -qaOrientation portrait $ax; fold 90 portrait; sleep 9; tocard 'Check your games every hour' 300,880 700 545; ow "keep tabletop $c"; snap offerwords 4-keep-tabletop-$c
+  done ;;
 src150) # bug-150 + bug-156 items 1, 21, 22: a sourceless game says "can't get PS5 updates" (CoD page and tile), the CoD line shows on Closed's first screen at AX5, Apex's title without its repeated game name, FC 27's first screen (Closed std + AX5, Tabletop AX5)
   ui150() { echo "src150 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'can.t get PS5|isn.t tracking|Out on PS5 since|Latest Update|Apex Legends:' | cut -c1-140 | tr '\n' ';')"; }
   for c in std ax5; do
@@ -1037,7 +1048,7 @@ src150) # bug-150 + bug-156 items 1, 21, 22: a sourceless game says "can't get P
     launch -qaRoute add-via-search/408819 $ax; sleep 30; ui150 "fc27 page $c"; snap src150 5-fc27-page-$c
   done
   launch -qaRoute add-via-search/114795 -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 30; ui150 "apex tabletop ax5"; snap src150 6-apex-tabletop-ax5 ;;
-kc155) # bug-155: the "Help keep your games up to date?" card (N-9) after the tiles in every pose, so the first tile row and its captions stay whole (Tabletop and Book std + AX5, Closed std)
+kc155) # bug-155: the "Check your games every hour?" card (N-9) after the tiles in every pose, so the first tile row and its captions stay whole (Tabletop and Book std + AX5, Closed std)
   kf155() { echo "kc155 $1: card $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#keepCurrentCard' | grep -o '([0-9, x]*)') | games $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#libraryGames' | grep -o '([0-9, x]*)') | first tile $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#lib-' | grep -o '([0-9, x]*)')"; }
   launch -qaRoute keep-current; sleep 6; kf155 "closed std"; snap kc155 1-closed-std
   launch -qaRoute keep-current -qaOrientation portrait; fold 90 portrait; sleep 9; kf155 "tabletop std"; snap kc155 2-tabletop-std

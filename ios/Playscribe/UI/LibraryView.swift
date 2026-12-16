@@ -939,6 +939,13 @@ extension AppModel {
     }
 }
 
+/// The alerts offer's words (N-1; copy-alerts-offer-and-about-wording, Iris 2a A): what the player gets, the two alerts we send
+/// ("New PS5 update", "Notes added"), with no "first", which Sony's own alert beats, and no slang.
+enum AlertsOfferCopy {
+    static let headline = "Know when your games update on PS5"
+    static let body = "One alert when a PS5 update is out, and another when its patch notes are added."
+}
+
 /// D-12: the View menu under Add: Tiles or List. Sort lives in the list-controls row above the tiles (s-07-library-sorts) and the
 /// status filter in the chips, so each choice is in one place.
 struct LibraryViewMenu: View {
@@ -1385,7 +1392,7 @@ struct GameRow: View {
     var body: some View {
         let stacked = typeSize.isAccessibilitySize
         HStack(spacing: 0) {
-            Button { model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
+            Button { Haptics.tileTap(); model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
                 let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 layout {
                     CoverView(game: row.game, cornerRadius: 6).frame(width: 44)
@@ -1480,7 +1487,7 @@ struct GameTile: View {
     }
 
     private var tile: some View {
-        Button { model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
+        Button { Haptics.tileTap(); model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
             // Height from the width (3:4), so the grid's row height is the tile's (J-5). A tile
             // sized only by its overlays measured ~50 pt in a flow layout and rows overlapped.
             VStack(alignment: .leading, spacing: 4) {
@@ -1838,7 +1845,7 @@ struct NotificationInviteCard: View {
     private var bodyText: String {
         denied
             ? "Turn notifications on in Settings and \(Brand.name) will tell you when " + (gameName.map { "\($0) and your other games" } ?? "your games") + " update on PS5."  // copy-lint: ok, conditional on the person turning notifications on, which is true
-            : "Get a note the moment any game in your library gets an update on PS5."
+            : AlertsOfferCopy.body
     }
 
     var body: some View {
@@ -1847,7 +1854,7 @@ struct NotificationInviteCard: View {
 
     /// The early offer at standard text: the title on one line, both buttons in a row beside it where they fit, else under it.
     private var compactBody: some View {
-        let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
+        let headline = denied ? "Alerts are off" : AlertsOfferCopy.headline
         return ViewThatFits(in: .horizontal) {
             HStack(spacing: 12) {
                 Text(headline).font(PlayscribeFont.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
@@ -1875,14 +1882,14 @@ struct NotificationInviteCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 // r060-alerts-headline-cap: at most 4 lines at accessibility sizes, whole words then "…" (the label below says it all).
                 Group {
-                    let headline = denied ? "Alerts are off" : "Be first to know when a patch drops"
+                    let headline = denied ? "Alerts are off" : AlertsOfferCopy.headline
                     if typeSize.isAccessibilitySize { WholeWordText(text: headline, font: PlayscribeFont.headline, lines: compact ? 3 : 4, color: nil) }
                     else { Text(headline).font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true) }
                 }
                     // The body is dropped from view at AX sizes, never from VoiceOver (Iris): the heading reads it, and the body
                     // text below is hidden from VoiceOver so it is not read twice. On its own, under the card's swipe and "Not now"
                     // action, the system audit took the 18 pt line for a control too small to hit (#588, Mac 75e96041 Tabletop).
-                    .accessibilityLabel((denied ? "Alerts are off. " : "Be first to know when a patch drops. ") + bodyText)
+                    .accessibilityLabel((denied ? "Alerts are off. " : AlertsOfferCopy.headline + ". ") + bodyText)
                     .accessibilityAddTraits(.isHeader)
                 // At the largest sizes the ask card keeps its title and buttons only; denied keeps one short line.
                 if !typeSize.isAccessibilitySize && !compact {

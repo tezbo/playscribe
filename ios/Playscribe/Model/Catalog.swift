@@ -248,6 +248,33 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         return "Out on PS5 since \(since.shortDay)"
     }
 
+    /// copy-alerts-offer-and-about-wording (Aiko 15, Iris 2b A): About text written before release ("an upcoming open-world…")
+    /// reads wrong under "Out on PS5 since …". Once the game is out, only the word "upcoming" goes, in the first sentence only;
+    /// "an upcoming" becomes "a" or "an" by the next word. Everything else is the text as served.
+    func aboutText(_ summary: String, now: Date = .now) -> String {
+        guard !isAddedByYou, releasePrecision != .tbd, let d = releaseDate?.isoDay, d <= now else { return summary }
+        return Self.withoutUpcoming(summary)
+    }
+
+    static func withoutUpcoming(_ text: String) -> String {
+        let end = text.range(of: ". ")?.lowerBound ?? text.endIndex
+        var first = String(text[..<end])
+        guard first.range(of: "upcoming ", options: .caseInsensitive) != nil else { return text }
+        let vowel: (Character?) -> Bool = { $0.map { "aeiouAEIOU".contains($0) } ?? false }
+        // "an upcoming X" / "a upcoming X": the article follows X.
+        while let r = first.range(of: #"\b([Aa])n? upcoming (?=\S)"#, options: .regularExpression) {
+            let capital = first[r].first == "A"
+            let next = first[r.upperBound...].first
+            first.replaceSubrange(r, with: (capital ? "A" : "a") + (vowel(next) ? "n " : " "))
+        }
+        // "Upcoming X" opening the sentence: X takes the capital.
+        if first.hasPrefix("Upcoming "), let next = first.dropFirst(9).first {
+            first = String(next).uppercased() + first.dropFirst(10)
+        }
+        first = first.replacingOccurrences(of: #"\b[Uu]pcoming "#, with: "", options: .regularExpression)
+        return first + text[end...]
+    }
+
     /// The tile form of the availability line (D-12): month and year, never a day.
     var ps5ShortLine: String {
         if notOnPS5Line != nil { return "Not on PS5" }

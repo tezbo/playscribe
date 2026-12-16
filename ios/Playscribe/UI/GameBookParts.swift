@@ -517,7 +517,7 @@ struct TabletopGameTail: View {
     var game: CatalogGame
     var body: some View {
         let info = game.igdbID.flatMap { GameInfoStore.shared.basics[$0] }
-        let summary = info?.summary ?? game.igdbID.flatMap { UpcomingStore.shared.extras[$0] }?.summary
+        let summary = (info?.summary ?? game.igdbID.flatMap { UpcomingStore.shared.extras[$0] }?.summary).map { game.aboutText($0) }
         VStack(alignment: .leading, spacing: 14) {
             if let summary {
                 Text("About").font(PlayscribeFont.headline).accessibilityAddTraits(.isHeader)
@@ -578,7 +578,7 @@ struct GameBasicsView: View {
         // A game not in the catalogue still opens with what the upcoming feed carries.
         let fallback = game.igdbID.flatMap { UpcomingStore.shared.extras[$0] }
         let genres = info?.genres ?? fallback?.genres ?? []
-        let summary = info?.summary ?? fallback?.summary
+        let summary = (info?.summary ?? fallback?.summary).map { game.aboutText($0) }
         let videos = Self.trailers(game)
         VStack(alignment: .leading, spacing: 14) {
             if let move = fallback?.move?.line {
