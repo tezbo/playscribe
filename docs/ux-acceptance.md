@@ -365,6 +365,7 @@ Open becomes Book, and Open portrait becomes Tabletop, with nothing moving excep
   - "Mark n read" when something is unread;
   - the release timeline (one 44 pt row per release with date, tag and unread dot; the selected row highlighted; GR-1 rows for releases with no notes);
   - in Tabletop only, the section outline and Previous/Next (TT-2).
+  - One column (Closed, Open portrait), where the newest update shows in place under the section bar: at AX3 and up, the newest update leads and search and "Mark n read" follow it, so its name, headline, date and PS5 status reach the first screen (bug-156 item 22, Iris, G-1). Standard sizes keep the order above. While a search is typed (2+ letters) the field stays first, with its results. Book and Tabletop keep the order: the newest update is already on the Page or the stage beside them.
   - Tapping a release changes the Page in place, with no navigation push. By default the Contents sit leading, under the left thumb, and the Page sits beside the rail that holds its actions (D-10 can swap them).
 - **D-5 Library: one grid, every pose.** There is a single `LazyVGrid` with one large title, "Library", shown once. The Continue tile is the first and largest (B-4).
   - Closed: rows (B-1).

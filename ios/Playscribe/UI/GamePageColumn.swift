@@ -165,7 +165,20 @@ struct GamePageColumn: View {
 /// (each row pushes its page), then the game's basics. A game with no notes leads with its release instead (GR-1).
 struct WhatsNewList: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
+
+    @ViewBuilder private var markRead: some View {
+        let unread = model.releases(gameID).filter(model.isUnread).count
+        if unread > 0 {
+            Button { model.markAllRead(gameID) } label: {
+                Label("Mark \(unread) read", systemImage: "envelope.open")
+                    .font(PlayscribeFont.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+            }
+            .tappableFrame()
+        }
+    }
 
     var body: some View {
         let hasNotes = !model.ps5Releases(gameID).isEmpty || !model.pcOnlyReleases(gameID).isEmpty
@@ -178,26 +191,23 @@ struct WhatsNewList: View {
                     .accessibilityIdentifier("noDetailsLine")
             } else {
                 ComebackRow(gameID: gameID)
-                NotesSearchField(gameID: gameID)
+                // bug-156 item 22 (Iris, G-1): at AX3 and up the newest update leads, so its name, headline, date and PS5 status reach
+                // Closed's first screen; search and Mark n read follow it. A search in progress keeps the field first, with its results.
+                let updateLeads = typeSize >= .accessibility3 && model.noteQuery.count < 2
+                if !updateLeads { NotesSearchField(gameID: gameID) }
                 if model.noteQuery.count >= 2 {
                     InlineNoteResults(gameID: gameID)
                 } else {
-                    let unread = model.releases(gameID).filter(model.isUnread).count
-                    if unread > 0 {
-                        Button { model.markAllRead(gameID) } label: {
-                            Label("Mark \(unread) read", systemImage: "envelope.open")
-                                .font(PlayscribeFont.subheadline.weight(.semibold))
-                                .frame(minHeight: 44)
-                        }
-                        .tappableFrame()
-                    }
+                    if !updateLeads { markRead }
                     // bug-106b (Iris, R-1): opening a game lands on its newest update's notes, shown in place under the section bar;
                     // All updates follows with the older rows (one column only: Book's right page and Tabletop's stage already show it).
                     if let r = model.selectedRelease(gameID), r.isPS5Listed {
                         ReleasePage(release: r, inPlace: true)
                             .accessibilityIdentifier("newestInPlace")
+                        if updateLeads { NotesSearchField(gameID: gameID); markRead }
                         ReleaseTimeline(gameID: gameID, skipping: r.id)
                     } else {
+                        if updateLeads { NotesSearchField(gameID: gameID); markRead }
                         ReleaseTimeline(gameID: gameID)
                     }
                 }
