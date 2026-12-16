@@ -122,11 +122,14 @@ Sent once per release, when its PS5 row becomes live, to followers whose `notify
 {
   "aps": {
     "alert": { "title": "New PS5 update", "body": "The Blood of Dawnwalker has a new PS5 update." },
-    "sound": "default", "thread-id": "dawnwalker", "interruption-level": "active", "relevance-score": 1
+    "sound": "default", "thread-id": "dawnwalker", "interruption-level": "active", "relevance-score": 1, "mutable-content": 1
   },
-  "gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "major", "verification": "official"
+  "gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "major", "verification": "official",
+  "label": "The Blood of Dawnwalker Update 1.1", "day": "2026-12-10", "digest": { "new": 4, "fixed": 12, "balance": 0, "ps5": 0 }
 }
 ```
+
+`mutable-content`, `label` (the update named as the alert names it, `updateLabel`) and `day` (the update's UTC day) are for the app's notification service extension (s-09-comeback-push-reword). For a game the player marked on a break or finished, it rewords the body on the device with the comeback words (ux-acceptance N-4), using `digest.fixed`, `digest.new` and `notesPending`. Play status never leaves the device, so the relay doesn't know which pushes get reworded. When the extension can't read something, or runs out of time, the body stays as sent. The notes-arrived push is never reworded.
 
 An update that is live on PS5 before any notes exist alerts at once (s-notes-build-seen-alert, N-12): title "New PS5 update", body "No patch notes found yet for {Game} {update name}.", no counts, and `notesPending: true` in the payload. The notes-arrived push below follows when the notes appear. Payloads with notes leave `notesPending` out.
 

@@ -5,6 +5,8 @@ import WidgetKit
 /// Publishes the Latest updates to the Home Screen widget (r050-widget).
 enum WidgetBridge {
     @MainActor static func publish(_ model: AppModel) {
+        // s-09: the pushed-alert words for games on a break read the same moments' state (ComebackAlertSnapshot).
+        model.publishComebackAlertSnapshot()
         let cards = model.latestDeck.filter { $0.release != nil }
         var rows = cards.prefix(WidgetLayout.largeRowLimit).compactMap { c -> WidgetSnapshot.Row? in
             guard let r = c.release else { return nil }

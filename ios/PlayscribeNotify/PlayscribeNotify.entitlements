@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The comeback snapshot is shared through the keychain, not the App Group: automatic signing would not add the App Group to
+	     this extension's App ID (signing check run 49628481671), while team profiles allow every keychain group under the prefix. -->
+	<key>keychain-access-groups</key>
+	<array><string>$(AppIdentifierPrefix)$(PLAYSCRIBE_BUNDLE_ID).shared</string></array>
+</dict>
+</plist>
