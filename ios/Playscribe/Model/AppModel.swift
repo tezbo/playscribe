@@ -1296,7 +1296,7 @@ final class AppModel {
 
     /// bug-156: a reader who scrolled into the body but has no section at the top yet (a pixel offset) lands on the first section
     /// in view, so unfolding to Tabletop shows a change, not the overview. At the top (no offset) nothing changes.
-    nonisolated static func readerPlace(anchor: String?, seen: String?) -> String? {
+    static func readerPlace(anchor: String?, seen: String?) -> String? {
         guard ReadingPlace.mark(anchor) == nil, let a = anchor, let y = Double(a), y > 0, let seen else { return anchor }
         return seen
     }
