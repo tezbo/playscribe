@@ -13,6 +13,19 @@ enum HonestMiss {
     /// The row's secondary line, where the summary would be (game page list, Library tile or row).
     static let rowNoNotes = "No notes"
 
+    /// bug-143 (Jun's beta 4 players, Aiko and Marcus): the newest PS5 updates in a row that have no notes, newest first. Fortnite
+    /// showed six rows each saying "No notes".
+    static func noNotesRun(_ newestFirst: [Release]) -> [Release] { Array(newestFirst.prefix { hasNoNotes($0) }) }
+    static let noNotesRunMinimum = 3
+
+    /// One line above the list for a run of three or more, said once in place of "No notes" on each of those rows. The rows stay
+    /// (state 1: never hidden), each still opens its update, and VoiceOver still says "No notes" on each row (Iris: a reader who
+    /// swipes straight to a row may never hear this line). "Yet", as N-12: Playscribe keeps looking. Nil for a shorter run.
+    static func noNotesRunLine(_ newestFirst: [Release]) -> String? {
+        let n = noNotesRun(newestFirst).count
+        return n >= noNotesRunMinimum ? "No patch notes found yet for the last \(n) PS5 updates." : nil
+    }
+
     /// The update page, where the notes would be.
     static let pageNoNotes = "No patch notes found for this update yet."
 

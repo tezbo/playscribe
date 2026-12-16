@@ -39,7 +39,7 @@ const MAX_HEADLINE = 60
  * No "See what changed." (HIG: no task instructions). Curly apostrophes in what we write; the game's name is used whole. The app's own
  * alerts and its in-app pill use the same words (NotificationService, AppModel.pillText).
  */
-export const ALERT_TITLE = { update: 'New PS5 update', notesAdded: 'Notes added' } as const
+export const ALERT_TITLE = { update: 'New PS5 update', likely: 'New update', notesAdded: 'Notes added' } as const
 
 /** A body past this falls back to the short form without the update's name (Ezra's 110-character cap). */
 export const MAX_ALERT_BODY = 110
@@ -61,6 +61,9 @@ export const ALERT_BODY = {
   /** Update out before any notes: the missing notes lead, so a banner cut to two lines still says it (Iris and Nadia, 8 Dec). */
   noNotes: (game: string, update = '') =>
     fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
+  /** Seen only on Steam or a post that doesn't name PS5 (assumed or pending): what we know, and that PS5 is likely (product owner, 16 Dec). */
+  likely: (game: string, update = '') =>
+    fit(`${updateLabel(game, update)} is out on PC and likely on PS5.`, `${curly(game)} is out on PC and likely on PS5.`),
   /** Notes arrived for an update that alerted without them. */
   notesAdded: (game: string, update = '') => fit(`${updateLabel(game, update)} now has patch notes.`, `Patch notes for ${curly(game)} are here.`),
 }
@@ -75,11 +78,17 @@ export const headlineOf = (line: string | undefined): string | null => {
   return `${(at > 20 ? cut.slice(0, at) : cut).replace(/[\s,;.-]+$/, '')}…`
 }
 
-/** The update-out alert: title "New PS5 update", the body naming the game (and, before notes, the update). */
-export const alertCopy = (gameName: string, hasNotes = true, updateName = ''): { title: string; body: string } => ({
-  title: ALERT_TITLE.update,
-  body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName, updateName),
-})
+/** A live PS5 row the publisher hasn't confirmed: the app reads it "Likely on PS5" (bug-152), and so does its alert. */
+export const isLikelyOnPs5 = (verification: string | undefined) => verification === 'assumed' || verification === 'pending'
+
+/**
+ * The update-out alert: title "New PS5 update", the body naming the game (and, before notes, the update). An update seen only on Steam
+ * (assumed or pending) is "New update", "<Game> <update> is out on PC and likely on PS5." (copy-alert-steam-only-likely-on-ps5).
+ */
+export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string): { title: string; body: string } =>
+  isLikelyOnPs5(verification)
+    ? { title: ALERT_TITLE.likely, body: ALERT_BODY.likely(gameName, updateName) }
+    : { title: ALERT_TITLE.update, body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName, updateName) }
 
 /** The notes-added alert: its own title, so the two alerts for one update never look like duplicates (Ezra, HIG). */
 export const notesAddedCopy = (gameName: string, updateName = ''): { title: string; body: string } => ({
@@ -130,15 +139,21 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, hasNotes, release.displayName),
+      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
       'relevance-score': release.kind === 'major' ? 1 : 0.5,
+      // s-09-comeback-push-reword: the app's notification service extension may reword the body on the device for a game the player
+      // marked on a break or finished (play status never leaves the device). Anything it can't read, and the body stays as sent.
+      'mutable-content': 1,
     },
     gameId: release.gameId,
     releaseId: release.id,
     kind: release.kind,
+    // For that rewording: the update named as the standard alert names it, and its UTC day (compared with the break's day).
+    label: updateLabel(game.name, release.displayName),
+    day: release.announcedAt.slice(0, 10),
     digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5 },
     verification: row.verification,
     // The app shows "No patch notes found yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).

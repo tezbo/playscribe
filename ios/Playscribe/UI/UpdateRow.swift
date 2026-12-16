@@ -37,7 +37,7 @@ struct UpdateRowText: Equatable {
     /// The PS5 line, from the PS5 row's state only (spec acceptance 3). Pending is never shown to the player.
     static func status(_ r: Release) -> String? {
         switch r.ps5State {
-        case .onPS5: "Out on PS5"
+        case .onPS5: PS5StatusLines.liveWords(r)   // "Likely on PS5" when assumed (bug-152)
         case .announced: "Announced for PS5"
         case .reported: r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
         case .notPlanned: "Not planned for PS5"
@@ -56,6 +56,9 @@ struct UpdateRowLabel: View {
     var selected: Bool
     /// A hairline above this row, set on every row but the first.
     var divided = false
+    /// bug-143: the list already says "No patch notes found yet for the last N PS5 updates" above, so this row leaves out its "No
+    /// notes" on screen (VoiceOver still reads it).
+    var noNotesSaid = false
 
     static let nameFont = Font.custom("InstrumentSans-Bold", size: 17, relativeTo: .headline)
     static let newFont = Font.custom("InstrumentSans-Bold", size: 13, relativeTo: .footnote)
@@ -75,7 +78,7 @@ struct UpdateRowLabel: View {
             if let h = t.headline {
                 WholeWordText(text: h, font: PlayscribeFont.subheadline, lines: ax ? 3 : 2, color: PlayscribeRole.textPrimary)
             }
-            if t.noNotes {
+            if t.noNotes && !noNotesSaid {
                 Text(HonestMiss.rowNoNotes).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             }
             ViewThatFits(in: .horizontal) {
@@ -111,6 +114,7 @@ struct UpdateRowLabel: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
+        // VoiceOver keeps "No notes" inside a run too (Iris): a reader may reach this row without hearing the line above.
         .accessibilityLabel(Self.spoken(t, unread: unread, release: release))
     }
 

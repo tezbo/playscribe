@@ -154,6 +154,11 @@ struct ModelTests {
         #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update.")
         #expect(NotificationService.notesAddedBody(game: long, update: "Update 1.0.4") == "Patch notes for \(long) are here.")
         #expect(NotificationService.noNotesBody(game: long, update: "Update 1.0.4") == "No patch notes found yet for \(long).")
+        // copy-alert-steam-only-likely-on-ps5: an update seen only on Steam keeps its own words, long names too.
+        #expect(NotificationService.likelyBody(game: "EA Sports FC 27", update: "Update 1.3.1") == "EA Sports FC 27 Update 1.3.1 is out on PC and likely on PS5.")
+        #expect(NotificationService.likelyBody(game: long, update: "Update 1.0.4") == "\(long) is out on PC and likely on PS5.")
+        #expect(AppModel.pillText(game: "EA Sports FC 27", release: "Update 1.3.1", notesArrived: false, likely: true) == "New update, likely on PS5: EA Sports FC 27 Update 1.3.1")
+        #expect(AppModel.pillText(game: "Fortnite", release: "Update 44.00", notesArrived: false) == "New PS5 update: Fortnite Update 44.00")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "New PS5 updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
@@ -1454,6 +1459,10 @@ struct SpoilerCountLineTests {
         #expect(NoteSectionView.countLine(total: 5, hidden: 2, spoilersShown: false, titleHidden: false) == "5, 2 hidden for spoilers")
         #expect(NoteSectionView.countLine(total: 5, hidden: 2, spoilersShown: true, titleHidden: false) == "5")
         #expect(NoteSectionView.countLine(total: 5, hidden: 0, spoilersShown: false, titleHidden: false) == "5")
+        // bug-156 theme 3: a bare number reads as a count of changes; longer lines are left alone.
+        #expect(NoteSectionView.countWords("2") == "2 changes")
+        #expect(NoteSectionView.countWords("1") == "1 change")
+        #expect(NoteSectionView.countWords("5, 2 hidden for spoilers") == "5, 2 hidden for spoilers")
     }
 }
 

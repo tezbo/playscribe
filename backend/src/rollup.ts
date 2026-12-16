@@ -3,7 +3,7 @@
 // what the feed sends (`Release.notes`, `platforms`), so the app can compute it from games/<id>.json with the same rules, and the
 // server serves it at GET /v1/games/:id/since?date=YYYY-MM-DD. Nothing is written by us: a line is quoted, cut at a word.
 //   - Only releases with a LIVE PS5 row count. A PS4 update (`ps4: true`) and a PC-only line are left out.
-//   - Each update says how sure we are: `confirmed` (official or reported) and `likely` (assumed, bug-141) are counted apart, so
+//   - Each update says how sure we are: `confirmed` (official or reported) and `likely` (assumed, bug-141, or pending, bug-152) are counted apart, so
 //     the app words the second as "Likely on PS5" and never says "Out on PS5" for it.
 //   - Spoiler lines are never quoted. A line quoted twice (same first 40 letters) is shown once.
 import { cutAtWord, usable } from './digest.ts'
@@ -23,7 +23,7 @@ export interface Rollup {
   since: string
   /** Live PS5 updates announced on or after `since`. */
   updates: number
-  /** Of those, official or reported on PS5 / only assumed from a PC post. */
+  /** Of those, official or reported on PS5 / assumed from a PC post or pending (not confirmed by the publisher). */
   confirmed: number
   likely: number
   /** Lines the updates carry, PC-only ones left out. */
@@ -67,7 +67,8 @@ export const rollupSince = (gameId: string, releases: Release[], since: string):
   for (const r of live) {
     const ps5 = r.platforms.find((p) => p.platform === 'ps5')!
     out.updates++
-    if (ps5.verification === 'assumed') out.likely++
+    // bug-152 (Iris): pending joins assumed; only official and reported rows are called PS5 updates.
+    if (ps5.verification === 'assumed' || ps5.verification === 'pending') out.likely++
     else out.confirmed++
     if (!out.newest) out.newest = { releaseId: r.id, name: r.displayName, at: day(r.announcedAt) }
     // An update named for a DLC or expansion ("The Frozen Isles DLC is out") is flagged by its own name.

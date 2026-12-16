@@ -26,7 +26,7 @@ struct PS5StatusLines: Equatable {
     init(_ r: Release) {
         switch r.ps5State {
         case .onPS5:
-            primary = "Out on PS5"
+            primary = Self.liveWords(r)
             // A build number the backend read from the PS5 build list (source ps5-builds) is reported, not official: it says so
             // (Iris on #617). VoiceOver reads the same words.
             let reported = Self.isReportedBuild(r)
@@ -53,6 +53,28 @@ struct PS5StatusLines: Equatable {
         var s = PS5StatusLines(r)
         if isReportedBuild(r) { s.version = nil; s.note = nil }
         return s
+    }
+
+    /// bug-152 (Jun, Takashi, beta 4): the words for an update live on PS5 say how we know. A row the publisher hasn't confirmed
+    /// (`Release.isLikelyOnPS5`: assumed, pending, or live only because another platform has it) is "Likely on PS5", the wording
+    /// the comeback page uses (bug-141, Iris); official and reported rows are "Out on PS5". The update still counts as released
+    /// either way (docs/ps5-patch-data.md).
+    static let outWords = "Out on PS5"
+    static let likelyWords = "Likely on PS5"
+
+    static func liveWords(_ r: Release) -> String { r.isLikelyOnPS5 ? likelyWords : outWords }
+
+    /// The Details "Status" row (bug-152, words by Iris 15 Dec): the same words, then one plain sentence on how we know. "Hasn't",
+    /// not "didn't": it can still change, and the line changes when the row turns official. No source names (V-3).
+    static func detailsStatus(_ r: Release) -> String? {
+        guard r.ps5State == .onPS5 else { return nil }
+        if r.isLikelyOnPS5 {
+            return r.ps5?.verification == .pending && r.ps5?.status == .live
+                ? "Likely on PS5. The publisher’s post doesn’t name PS5 yet."
+                : "Likely on PS5. The publisher posted this update for PC and hasn’t mentioned PS5."
+        }
+        // Reported keeps the bare words: its number already says "Reported as …" beside it.
+        return r.ps5?.verification == .official ? "Out on PS5. The publisher confirms it." : outWords
     }
 
     /// True when the PS5 number came from the PS5 build list (reported, not official).

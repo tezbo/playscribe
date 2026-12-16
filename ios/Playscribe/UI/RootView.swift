@@ -691,7 +691,7 @@ struct NewOnPS5PillButton: View {
             } label: {
                 HStack(spacing: 8) {
                     UnreadDot()
-                    Text(versionsTogether: AppModel.pillText(game: game.name.gluingTrailingNumeral, release: r.displayName, notesArrived: model.pillIsNotesArrived))
+                    Text(versionsTogether: AppModel.pillText(game: game.name.gluingTrailingNumeral, release: r.displayName, notesArrived: model.pillIsNotesArrived, likely: r.isLikelyOnPS5))
                         .font(PlayscribeFont.subheadline.weight(.semibold))
                         // Never cut: up to three lines at the capped size (Iris, 0.5.1 spec 2).
                         .lineLimit(3)

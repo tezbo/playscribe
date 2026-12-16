@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: kc155 norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -961,6 +961,77 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute gamepage/dawnwalker; sleep 6; snap reported744 5-gamepage-row
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
+asof154) # bug-154: Details reads "Status as of <date>" directly under Status, never a second "Checked" (Closed std and AX5, Likely on PS5 row)
+  # The likely152 walk (proved at AX5): step until Details is mid-screen, settle, tap until a Status row exists, then step until
+  # "Status as of" is mid-screen. Each tap logs the Details y and whether the rows exist, so a miss names its cause.
+  y154() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  mid154() { local y; y=$(y154 "$1"); [ -n "$y" ] && awk -v y="$y" -v lo="$2" -v hi="$3" 'BEGIN{exit !(y>lo && y<hi)}'; }
+  for c in std ax5; do
+    if [ $c = std ]; then launch -qaRoute ps5-state/dawnwalker/live-assumed/stale; else launch -qaRoute ps5-state/dawnwalker/live-assumed/stale -UIPreferredContentSizeCategoryName $AX5; fi
+    sleep 6; snap asof154 1-top-$c
+    for i in $(seq 1 20); do mid154 'Button +"Details"' 140 420 && break
+      sim-use swipe --from 233,500 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    sleep 3
+    for i in 1 2 3; do
+      echo "asof154 $c: Details at y=$(y154 'Button +"Details"'); tap $i: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 3
+      echo "asof154 $c: after tap $i, Status rows: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'StaticText +"Status')"
+      # Break on any Status row: at AX5 (run 49734300871) tap 2 opened Details with only "Status" listed yet, and tap 3 closed it again.
+      [ -n "$(y154 'StaticText +"Status')" ] && break
+    done
+    sleep 2; echo "asof154 $c: rows now: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'StaticText +"Status' | cut -c1-80 | tr '\n' ';')"
+    for i in $(seq 1 10); do mid154 'StaticText +"Status as of"' 140 480 && break
+      sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "asof154 $c: Status as of at y=$(y154 'StaticText +"Status as of"'), Checked rows: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'StaticText +"Checked"$')"
+    snap asof154 2-details-$c
+  done ;;
+likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
+  # Swipe down in small steps until the Details button sits mid-screen, open it once, then keep stepping until the Status row is
+  # mid-screen. The tree also lists off-screen items with their y, so read the y rather than whether a label appears.
+  y152() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  mid152() { local y; y=$(y152 "$1"); [ -n "$y" ] && awk -v y="$y" 'BEGIN{exit !(y>140 && y<420)}'; }
+  details152() { local i
+    for i in $(seq 1 20); do mid152 'Button +"Details"' && break
+      sim-use swipe --from 233,500 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    # Let the scroll settle first: a tap during the swipe's momentum only stops the scroll (AX5, run 49692970171).
+    sleep 3
+    for i in 1 2 3; do
+      echo "likely152 $1: Details at y=$(y152 'Button +"Details"'); tap $i: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 3
+      [ -n "$(y152 'StaticText +"Status"')" ] && break
+    done
+    for i in $(seq 1 10); do mid152 'StaticText +"Status"' && { echo "likely152 $1: Status row at y=$(y152 'StaticText +"Status"')"; return 0; }
+      sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "likely152 $1: Status row NOT mid-screen (y=$(y152 'StaticText +"Status"'))"; }
+  for st in assumed pending; do
+    launch -qaRoute ps5-state/dawnwalker/live-$st; sleep 6; snap likely152 $st-1-top-std
+    details152 "$st std"; snap likely152 $st-2-details-std
+    launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
+    details152 "$st ax5"; snap likely152 $st-4-details-ax5
+  done ;;
+likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam holds the pill "New update, likely on PS5: …" (Closed std and AX5, Book std); whole words, clear of the rail
+  for c in std ax5; do
+    if [ $c = std ]; then launch -qaRoute pill/likely; else launch -qaRoute pill/likely -UIPreferredContentSizeCategoryName $AX5; fi
+    sleep 6; echo "likelypill $c: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 1-closed-$c
+  done
+  launch -qaRoute pill/likely; fold 120 landscape-left; sleep 9; echo "likelypill book: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 2-book-std ;;
+kc155) # bug-155: the "Help keep your games up to date?" card (N-9) after the tiles in every pose, so the first tile row and its captions stay whole (Tabletop and Book std + AX5, Closed std)
+  kf155() { echo "kc155 $1: card $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#keepCurrentCard' | grep -o '([0-9, x]*)') | games $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#libraryGames' | grep -o '([0-9, x]*)') | first tile $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#lib-' | grep -o '([0-9, x]*)')"; }
+  launch -qaRoute keep-current; sleep 6; kf155 "closed std"; snap kc155 1-closed-std
+  launch -qaRoute keep-current -qaOrientation portrait; fold 90 portrait; sleep 9; kf155 "tabletop std"; snap kc155 2-tabletop-std
+  scroll_end 300,900 300,520 tabletop; kf155 "tabletop std end"; snap kc155 3-tabletop-std-end
+  launch -qaRoute keep-current -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 9; kf155 "tabletop ax5"; snap kc155 4-tabletop-ax5
+  launch -qaRoute keep-current; fold 120 landscape-left; sleep 9; kf155 "book std"; snap kc155 5-book-std
+  launch -qaRoute keep-current -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9; kf155 "book ax5"; snap kc155 6-book-ax5 ;;
+norun143) # bug-143: six newest updates with no notes read as one line over the update list (Closed std and AX5, Book std)
+  yid143() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  to143() { local i y; for i in $(seq 1 25); do y=$(yid143 '#noNotesRunLine')
+      [ -n "$y" ] && awk -v y="$y" 'BEGIN{exit !(y>130 && y<300)}' && { echo "norun143 $1: run line at y=$y after $i steps"; sleep 2; return 0; }
+      sim-use swipe --from 233,520 --to 233,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "norun143 $1: run line NOT mid-screen (y=$(yid143 '#noNotesRunLine'))"; }
+  launch -qaRoute no-notes-run/dawnwalker; sleep 6; snap norun143 1-closed-std-top
+  to143 "closed std"; snap norun143 2-closed-std-run
+  launch -qaRoute no-notes-run/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap norun143 3-closed-ax5-top
+  to143 "closed ax5"; snap norun143 4-closed-ax5-run
+  launch -qaRoute no-notes-run/dawnwalker; fold 120 landscape-left; sleep 9; snap norun143 5-book-std ;;
 bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
   for g in minecraft dawnwalker; do
     launch -qaRoute gamepage/$g -qaOrientation landscape; snap bug090 $g-landscape

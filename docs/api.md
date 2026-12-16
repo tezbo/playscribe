@@ -47,7 +47,7 @@ Games covered: the registry games (`backend/src/sources/registry.json`). Coverin
 | `GET /v1/feed?games=dawnwalker,kcd2&since=<cursor>` | `{ releases: Release[], cursor }`. Releases that changed after `since`, newest announcement first, at most 200. |
 | `GET /v1/games/:id` | `Game` |
 | `GET /v1/games/:id/releases?limit=50` | `{ releases: Release[] }` |
-| `GET /v1/games/:id/since?date=YYYY-MM-DD` | `Rollup` (`src/rollup.ts`, s-09): what changed since a UTC day, from the game's live PS5 updates only. `{ gameId, since, updates, confirmed, likely, counts: { new, fixed, balance, other }, newest?: { releaseId, name, at }, topNew, topFixes, dlc: [{ text, releaseId, at }] (up to 3 each, quoted, newest update first, never a spoiler, a PC-only line or a repeat), withoutNotes }`. `confirmed` counts updates official, reported or pending on PS5 (every row that is not assumed), `likely` those only assumed from a PC post (bug-141): word the second as "Likely on PS5". A PS4 update, an announced row and a PC-only line never count. `dlc` holds new-content lines or update names that mention a DLC, expansion or season: a flag, never a promise. 400 for a bad date, 404 for an unknown game. The static feed has no such file: the app computes it from `games/<id>.json` with the same rules. |
+| `GET /v1/games/:id/since?date=YYYY-MM-DD` | `Rollup` (`src/rollup.ts`, s-09): what changed since a UTC day, from the game's live PS5 updates only. `{ gameId, since, updates, confirmed, likely, counts: { new, fixed, balance, other }, newest?: { releaseId, name, at }, topNew, topFixes, dlc: [{ text, releaseId, at }] (up to 3 each, quoted, newest update first, never a spoiler, a PC-only line or a repeat), withoutNotes }`. `confirmed` counts updates official or reported on PS5, `likely` those assumed from a PC post (bug-141) or pending, not confirmed by the publisher (bug-152): word the second as "Likely on PS5". A PS4 update, an announced row and a PC-only line never count. `dlc` holds new-content lines or update names that mention a DLC, expansion or season: a flag, never a promise. 400 for a bad date, 404 for an unknown game. The static feed has no such file: the app computes it from `games/<id>.json` with the same rules. |
 | `GET /v1/releases/:id` | `Release` (ids look like `dawnwalker@1.1`) |
 | `GET /v1/games/search?q=dawn` | `{ games: [{ igdbId, name, cover, ps5Release }] }`. Returns 503 without Twitch keys. The app searches its bundled PS5 index instead. |
 
@@ -122,11 +122,14 @@ Sent once per release, when its PS5 row becomes live, to followers whose `notify
 {
   "aps": {
     "alert": { "title": "New PS5 update", "body": "The Blood of Dawnwalker has a new PS5 update." },
-    "sound": "default", "thread-id": "dawnwalker", "interruption-level": "active", "relevance-score": 1
+    "sound": "default", "thread-id": "dawnwalker", "interruption-level": "active", "relevance-score": 1, "mutable-content": 1
   },
-  "gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "major", "verification": "official"
+  "gameId": "dawnwalker", "releaseId": "dawnwalker@1.1", "kind": "major", "verification": "official",
+  "label": "The Blood of Dawnwalker Update 1.1", "day": "2026-12-10", "digest": { "new": 4, "fixed": 12, "balance": 0, "ps5": 0 }
 }
 ```
+
+`mutable-content`, `label` (the update named as the alert names it, `updateLabel`) and `day` (the update's UTC day) are for the app's notification service extension (s-09-comeback-push-reword). For a game the player marked on a break or finished, it rewords the body on the device with the comeback words (ux-acceptance N-4), using `digest.fixed`, `digest.new` and `notesPending`. Play status never leaves the device, so the relay doesn't know which pushes get reworded. When the extension can't read something, or runs out of time, the body stays as sent. The notes-arrived push is never reworded.
 
 An update that is live on PS5 before any notes exist alerts at once (s-notes-build-seen-alert, N-12): title "New PS5 update", body "No patch notes found yet for {Game} {update name}.", no counts, and `notesPending: true` in the payload. The notes-arrived push below follows when the notes appear. Payloads with notes leave `notesPending` out.
 
@@ -217,7 +220,7 @@ Each `upcoming/<n>.json` entry also carries, when IGDB has them: `summary` (cut 
 
 ### Push alert payload: digest counts (r050-richer-alerts)
 
-Alert copy (Terry's pick, 8 Dec 2026, checked by Ezra): the title says what happened ("New PS5 update", or "Notes added" for notes-arrived) and the body names the game once: "{Game} has a new PS5 update.", "No patch notes found yet for {Game} {update name}.", or "{Game} {update name} now has patch notes." No "See what changed." Over 110 characters the update's name is dropped ("{Game} has a new PS5 update. No patch notes found yet.", "Patch notes for {Game} are here."), never the game's. Nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner. The app's own alert uses the same strings.
+Alert copy (Terry's pick, 8 Dec 2026, checked by Ezra): the title says what happened ("New PS5 update", or "Notes added" for notes-arrived) and the body names the game once: "{Game} has a new PS5 update.", "No patch notes found yet for {Game} {update name}.", or "{Game} {update name} now has patch notes." An update whose PS5 row is assumed or pending (seen only on Steam, or a post that doesn't name PS5) alerts as title "New update", body "{Game} {update name} is out on PC and likely on PS5." (product owner, 16 Dec 2026), with or without notes; `notesPending` is still set when it has none. No "See what changed." Over 110 characters the update's name is dropped ("{Game} has a new PS5 update. No patch notes found yet.", "Patch notes for {Game} are here."), never the game's. Nothing is quoted from the notes, so no heading, spoiler or half sentence reaches a banner. The app's own alert uses the same strings.
 
 ### Quiet hours on the relay (r050-quiet-hours-push)
 

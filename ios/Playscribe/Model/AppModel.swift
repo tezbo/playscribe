@@ -715,6 +715,37 @@ final class AppModel {
         return NotificationService.comebackBody(game: name, update: release, summary: summary, reason: reason)
     }
 
+    /// What the notification service extension needs to word pushed alerts (ComebackAlertSnapshot): every Owned game on a break or
+    /// finished, its day, reason and the live PS5 updates known since. Nothing here leaves the device.
+    var comebackAlertSnapshot: ComebackAlertSnapshot {
+        var games: [String: ComebackAlertSnapshot.Game] = [:]
+        for e in data.collection {
+            let since: Date, finished: Bool, reason: BreakReason?
+            switch playStatus(e.gameID) {
+            case let .onBreak(r, s): since = s; finished = false; reason = r
+            case let .finished(s): since = s; finished = true; reason = nil
+            default: continue
+            }
+            let summary = ComebackSummary(releases: releases(e.gameID), since: since, finished: finished)
+            games[e.gameID] = .init(since: ComebackSummary.day(since), finished: finished, reason: reason?.rawValue,
+                                    updates: summary.updates.map(\.id), addsSomething: summary.addsSomething)
+        }
+        return ComebackAlertSnapshot(games: games)
+    }
+
+    /// Writes the snapshot when it changed (after a feed refresh, on going to the background, and on a play status change).
+    func publishComebackAlertSnapshot() {
+        let snap = comebackAlertSnapshot
+        let stored = ComebackAlertSnapshot.load()
+        guard snap != stored else { return }
+        let status = snap.save()
+        #if INTERNAL
+        // CI (comebackpush): did the write land where the extension reads it? Game ids are public feed ids.
+        Logger(subsystem: "co.codeconnectors.playscribe.notify", category: "comeback")
+            .notice("app wrote snapshot: \(snap.games.keys.sorted().joined(separator: ","), privacy: .public); keychain \(status, privacy: .public); reads back \(ComebackAlertSnapshot.load() == snap, privacy: .public) via \(ComebackAlertSnapshot.lastRead, privacy: .public)")
+        #endif
+    }
+
     /// The comeback page opens itself from the alert, tile or New update card once per new update: after it has shown (or "Still on a
     /// break"), only the game page's "Since your break" row reopens it until the next update.
     func comebackDue(_ gameID: String) -> Bool {
@@ -1626,6 +1657,20 @@ final class AppModel {
             nav.genre = parts[0].replacingOccurrences(of: "+", with: " ")
             if parts.count > 1, let sort = LibrarySort(rawValue: parts[1]) { nav.sort = sort }
             showLibrary()
+        // "pill/likely" (copy-alert-steam-only-likely-on-ps5): first a simulated Dawnwalker update seen only on Steam (assumed), so the
+        // held pill reads "New update, likely on PS5: …" and the Library line the same.
+        case "pill" where parts.first == "likely":
+            let now = Date.now
+            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            let release = Release(
+                id: "qa-pill-likely", gameID: "dawnwalker", displayName: "Update 1.3.1", kind: .patch, kindBasis: .studio,
+                announcedAt: now, notes: [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live, liveAt: live, verification: .assumed)],
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            tick()
+            holdQAPill()
         case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the
         // 6 s Undo toast shows. The long-press menu and the yellow Wishlist disc show on the demo library as is.
@@ -1831,6 +1876,25 @@ final class AppModel {
             tick()   // releases() hides anything arriving after the model's clock
             if parts.count == 2 && !old { openGame(gameID, chapter: .updates); nav.detailReleaseID = nil }
             else { openRelease(gameID: gameID, releaseID: release.id) }
+        // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
+        // than everything the game has, then opens its game page: one "No patch notes found yet for the last n PS5 updates." line over rows
+        // that leave out their own "No notes".
+        case "no-notes-run" where parts.count == 1 || parts.count == 2:
+            let gameID = parts[0], n = max(1, min(12, Int(parts.count == 2 ? parts[1] : "6") ?? 6))
+            let now = Date.now
+            for i in 0..<n {
+                let at = now.addingTimeInterval(-Double(i) * 3_600)
+                let live = Field(value: at, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+                let release = Release(
+                    id: "qa-no-notes-run-\(gameID)-\(i)", gameID: gameID, displayName: "Update 4\(9 - i).00",
+                    kind: .patch, kindBasis: .studio, announcedAt: at, notes: [], sourceIDs: [],
+                    platforms: [PlatformRelease(platform: .ps5, status: .live, version: nil, liveAt: live, bundles: [], verification: .official)],
+                    headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: at)
+                data.simulated.removeAll { $0.id == release.id }
+                data.simulated.insert(release, at: 0)
+            }
+            tick()
+            openGame(gameID, chapter: .updates); nav.detailReleaseID = nil
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:
@@ -1879,15 +1943,17 @@ final class AppModel {
             data.simulated.removeAll { $0.id == release.id }
             data.simulated.insert(release, at: 0)
             openRelease(gameID: gameID, releaseID: release.id)
-        // QA (INTERNAL, 0.5.6 Card B): "ps5-state/<game>/<live|live-version|live-reported|announced|not-planned|none>" opens a simulated update in
+        // QA (INTERNAL, 0.5.6 Card B): "ps5-state/<game>/<live|live-version|live-reported|live-assumed|live-pending|announced|not-planned|none>" opens a simulated update in
         // that PS5 state, so every status wording can be shot without the network. live-version carries a PS5 number (01.004.000)
         // and a PC number is on the page's PC row (never shown as PS5's). The name is neutral so no PC number reads as PS5's.
         // "none" (no PS5 row) is `.pending`, which `releases()` hides, so no page opens: that wording is unit-tested only.
-        case "ps5-state" where parts.count == 2:
+        // bug-154: a last part "stale" reads the PS5 status six days ago, so Details shows "Status as of <date>" under Status.
+        case "ps5-state" where parts.count == 2 || (parts.count == 3 && parts[2] == "stale"):
             let gameID = parts[0], state = parts[1]
             let now = Date.now
             func text(_ v: String) -> Field<String> { Field(value: v, verification: .official, sourceID: "simulated", checkedAt: now) }
-            let liveAt = Field(value: now, verification: .official, sourceID: "simulated", checkedAt: now)
+            let liveAt = Field(value: now, verification: .official, sourceID: "simulated",
+                               checkedAt: parts.count == 3 ? now.addingTimeInterval(-6 * 86_400) : now)
             var platforms = [PlatformRelease(platform: .pc, status: .live, version: text("3.2.1"), liveAt: liveAt, verification: .official)]
             switch state {
             case "live": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .official))
@@ -1896,13 +1962,19 @@ final class AppModel {
             case "live-reported":
                 let build = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: now)
                 platforms.append(PlatformRelease(platform: .ps5, status: .live, version: build, liveAt: liveAt, verification: .official))
+            // bug-152: a live row the publisher hasn't confirmed, "Likely on PS5" with its Details sentence.
+            case "live-assumed": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .assumed))
+            case "live-pending": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .pending))
             case "announced": platforms.append(PlatformRelease(platform: .ps5, status: .announced, verification: .official))
             case "not-planned": platforms.append(PlatformRelease(platform: .ps5, status: .notPlanned, verification: .official))
             default: break
             }
             let release = Release(
                 id: "qa-ps5-state-\(gameID)-\(state)", gameID: gameID, displayName: "Simulated update", kind: .patch, kindBasis: .studio,
-                announcedAt: now, notes: [], sourceIDs: [], platforms: platforms,
+                // bug-152: the likely states carry one note, so the page has its Details group (a no-notes page has none).
+                announcedAt: now, notes: state.hasPrefix("live-a") || state.hasPrefix("live-p")
+                    ? [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])] : [],
+                sourceIDs: [], platforms: platforms,
                 headline: "A simulated update for \(state)", summary: "QA fixture. Not a real release.", keyChanges: [],
                 simulated: true, arrivesAt: now)
             data.simulated.removeAll { $0.id == release.id }
@@ -2268,6 +2340,7 @@ final class AppModel {
         guard data.collection[i].play != new else { return }
         data.collection[i].play = new
         Haptics.selection()
+        publishComebackAlertSnapshot()
     }
 
     /// "Still playing?" is asked once per game, ever; any answer or the close button ends it.
@@ -2459,6 +2532,8 @@ final class AppModel {
         toast = nil
         pill = nil
         NotificationService.shared.updateBadge(0)
+        // The shared keychain snapshot outlives the app's data: an old break list must never reword a new Library's alerts.
+        ComebackAlertSnapshot.empty.save()
     }
 
     func resetDemo() {
@@ -2751,9 +2826,12 @@ final class AppModel {
 
     /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
     /// banner read alike. "New PS5 update: Game Update 1.1", or "Notes added: Game Update 1.1" for a notes-arrived alert.
-    static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
+    static func pillText(game: String, release: String, notesArrived: Bool, likely: Bool = false) -> String {
+        let title = notesArrived ? NotificationService.notesAddedTitle : likely ? Self.likelyPillTitle : NotificationService.alertTitle
+        return "\(title): \(NotificationService.updateLabel(game: game, update: release))"
     }
+    /// copy-alert-steam-only-likely-on-ps5: the pill has no body, so it carries the state the alert's body gives ("Likely on PS5", bug-152).
+    static let likelyPillTitle = "New update, likely on PS5"
 
     /// The "New on PS5" pill dismisses itself after 8 s (bug-146: 4 s was missed with the phone on a desk; Iris, 0.2.0 gate set 4); a
     /// swipe also dismisses it.
@@ -2767,7 +2845,7 @@ final class AppModel {
         pillIsNotesArrived = notesArrived
         // bug-146 (Aiko, defect 9): VoiceOver hears the pill's words as it appears, as it does a toast's.
         if let game = game(gameID), let r = release(gameID, releaseID) {
-            AccessibilityNotification.Announcement(Self.pillText(game: game.name, release: r.displayName, notesArrived: notesArrived)).post()
+            AccessibilityNotification.Announcement(Self.pillText(game: game.name, release: r.displayName, notesArrived: notesArrived, likely: r.isLikelyOnPS5)).post()
         }
         guard !UIAccessibility.isVoiceOverRunning else { return }
         pillTouched = false

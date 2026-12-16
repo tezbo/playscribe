@@ -404,6 +404,14 @@ nonisolated extension Release {
     /// The date the 72 hour alert guard counts from: the feed's `alert.from`, else the PS5 date.
     var alertDate: Date { ps5?.alert?.from ?? ps5Date }
 
+    /// bug-152 (Iris, 15 Dec): live on PS5 but not confirmed by the publisher: assumed from a PC post, pending (the post doesn't
+    /// name PS5 yet), or counted live only because another platform has it. Worded "Likely on PS5", never "Out on PS5", and never
+    /// called a PS5 update on the comeback page. It still counts as released (alerts, badge).
+    var isLikelyOnPS5: Bool {
+        guard ps5State == .onPS5, let p = ps5 else { return false }
+        return p.verification == .assumed || p.verification == .pending || p.status != .live
+    }
+
     var ps5State: PS5State {
         // Terry, 26 Oct: Steam is the source of truth. A release live on Steam counts as released
         // on PS5 unless we can confirm otherwise.

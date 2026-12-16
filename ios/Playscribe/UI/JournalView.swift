@@ -355,13 +355,18 @@ struct FactsCard: View {
 
 /// R-3 facts.
 struct Facts: View {
+    static let statusAsOfLabel = "Status as of"
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     var release: Release
     /// The Margin column stacks each label over its value; the inline card uses two columns.
     var stacked = false
+    /// bug-152 (AX5 still): at accessibility sizes the inline card stacks too. Two columns left the value about 177 pt wide, and the
+    /// Status sentence broke mid-word ("publishe" / "r’s").
+    private var isStacked: Bool { stacked || typeSize.isAccessibilitySize }
 
     var body: some View {
-        if stacked {
+        if isStacked {
             VStack(alignment: .leading, spacing: 14) { rows }
         } else {
             Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 8) { rows }
@@ -373,6 +378,12 @@ struct Facts: View {
         let p = r.ps5
         Group {
             row("Status", Text(status))
+            // bug-154 (Iris): when this update's PS5 status was last read, only once that is over a day old. "Status as of", never
+            // "Checked": the page's own "Checked 31 min ago." is the feed's check of the game, and two "Checked" values read as a
+            // contradiction (Jun's Takashi run). "As of" is true for every state, "Likely on PS5" included.
+            if let checked = p?.liveAt?.checkedAt, Date.now.timeIntervalSince(checked) > 86_400 {
+                row(Self.statusAsOfLabel, Text(checked.localShortDay).foregroundStyle(PlayscribeRole.textSecondary))
+            }
             if r.isPS5Listed, let v = p?.version?.value {
                 row("PS5 version", Text(v))
             }
@@ -395,15 +406,14 @@ struct Facts: View {
                 })
             }
             row("Video", VideoFact(release: r))
-            if let checked = p?.liveAt?.checkedAt, Date.now.timeIntervalSince(checked) > 86_400 {
-                row("Checked", Text(checked.localShortDay).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary))
-            }
         }
         .font(PlayscribeFont.subheadline)
     }
 
     private var status: String {
-        switch release.ps5State {
+        // bug-152: a live update says how we know ("Status Released" told Jun nothing).
+        if let words = PS5StatusLines.detailsStatus(release) { return words }
+        return switch release.ps5State {
         case .onPS5: "Released"
         case .announced: "Announced for PS5"
         case .reported: release.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
@@ -413,7 +423,7 @@ struct Facts: View {
     }
 
     @ViewBuilder private func row(_ label: String, _ value: some View) -> some View {
-        if stacked {
+        if isStacked {
             VStack(alignment: .leading, spacing: 3) {
                 Text(label).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textTertiary)
                 value
@@ -473,6 +483,13 @@ struct NoteSectionView: View {
         return "\(total), \(hidden) hidden for spoilers"
     }
 
+    /// bug-156 theme 3 (Jun, item 4): a folded group read "Multiplayer Improvements and Fixes   2", a bare number. A plain count now says
+    /// what it counts ("2 changes", "1 change"); a line that already says more ("5, 2 hidden for spoilers") stays as it is.
+    nonisolated static func countWords(_ line: String) -> String {
+        guard let n = Int(line) else { return line }
+        return n == 1 ? "1 change" : "\(n) changes"
+    }
+
     var body: some View {
         let key = "cat:\(release.id):\(section.title)"
         let open = model.isExpanded(key)
@@ -488,7 +505,7 @@ struct NoteSectionView: View {
                 // A group whose every line is a spoiler hides its name too: a sub-heading can name a character or a reveal (R-5).
                 let titleHidden = !ps5Items.isEmpty && hidden == ps5Items.count && !model.isRevealed(key, gameID: release.gameID)
                 let title = titleHidden ? "Hidden for spoilers" : LinkedText.clean(section.title)
-                let count = Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden)
+                let count = Self.countWords(Self.countLine(total: ps5Items.count, hidden: hidden, spoilersShown: model.spoilersShown(release.gameID), titleHidden: titleHidden))
                 let chevron = Image(systemName: "chevron.down").rotationEffect(.degrees(open ? 180 : 0)).foregroundStyle(PlayscribeRole.textSecondary)
                 if typeSize.isAccessibilitySize {
                     // Stacked (Iris, r054 Closed AX5): the name on its own full-width lines in whole words, the count and the

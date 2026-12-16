@@ -83,6 +83,18 @@ struct ComebackTests {
         #expect(assumed.stageLine == "Patch 2 is likely on PS5", "never Out on PS5 for an assumed row (bug-141)")
     }
 
+    /// bug-152 (Iris, 15 Dec): a pending row (the publisher's post doesn't name PS5 yet) joins assumed: counted as likely, its
+    /// lines carry the hedge, and the stage never calls it a PS5 update.
+    @Test func aPendingUpdateIsOnlyLikelyToo() {
+        let pending = Self.rel("Patch 4", "2026-12-11", [NoteSection(title: "New", items: [Self.item("Added a lighthouse to climb on the cliffs", "new")])], ver: .pending)
+        let one = ComebackSummary(releases: [pending], since: Self.at("2026-12-01"))
+        #expect(one.likely == 1 && one.confirmed == 0)
+        #expect(one.stageLine == "Patch 4 is likely on PS5")
+        #expect(one.newLines.map { $0.caption } as [String] == ["Patch 4, likely on PS5"])
+        let two = ComebackSummary(releases: [Self.releases[0], pending], since: Self.at("2026-12-01"))
+        #expect(two.stageLine == "2 updates since 1 Dec 2026", "a pending update is not called a PS5 update")
+    }
+
     @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
         let reason = "You took a break for a bug or crash."
         let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"))
