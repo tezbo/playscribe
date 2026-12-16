@@ -315,7 +315,7 @@ struct ReleasePage: View {
             // No headline in the feed: no subtitle at all, never a filler (bug-078). Date and read time share one row (a gap, not a dot); at AX sizes they stack.
             let dateRow = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
             // bug-156 theme 2, second pass: at AX sizes Share no longer takes a row of its own (68 pt with its gaps): it ends the date row,
-            // and the date and read time stop at AX3, so the PS5 status reaches the first screen (lane stills 49670872690: the date
+            // and the date and read time stop at AX2 (Iris: not larger than the headline), so the PS5 status reaches the first screen (lane stills 49670872690: the date
             // was on it, the status still under the fold).
             HStack(alignment: .top, spacing: 8) {
                 dateRow {
@@ -325,7 +325,7 @@ struct ReleasePage: View {
                     }
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                .dynamicTypeSize(...(typeSize.isAccessibilitySize ? DynamicTypeSize.accessibility3 : DynamicTypeSize.accessibility5))
+                .dynamicTypeSize(...(typeSize.isAccessibilitySize ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
                 if r.isPS5Listed && !shareBesideTitle && !inPlace {
                     Spacer(minLength: 0)
                     ShareUpdateButton(release: r)
@@ -1443,6 +1443,7 @@ struct ReleaseDetailView: View {
                         .accessibilityLabel(name)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("releaseDetailGame")
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility2)   // Iris, #996: at AX5 this line was title-size and repeated Back
                         .padding(.horizontal, 20)
                         .padding(.bottom, -8)
                 }
