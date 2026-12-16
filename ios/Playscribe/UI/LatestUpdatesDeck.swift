@@ -91,6 +91,7 @@ struct LatestUpdatesDeck: View {
     @State private var swiping = false
     /// The card under the player's finger when a swipe began; a tick plays only if the swipe ends on another card.
     @State private var swipeStart: String?
+    @State private var swipeFired = false
     /// Accessibility sizes: each card's measured height. The deck's frame grows to the tallest, so a long headline
     /// grows the card instead of overflowing it upwards.
     @State private var captionH: CGFloat = 0
@@ -295,10 +296,11 @@ struct LatestUpdatesDeck: View {
                 swiping = phase != .idle
                 // Only the player's own swipe ticks, once, when it settles on a new card: never mid-drag, never when the
                 // selection moves from code (launch, an alert, mark read) (m-motion-haptics-1-touch).
-                if old == .idle, phase == .tracking || phase == .interacting { swipeStart = current }
+                if old == .idle, phase == .tracking || phase == .interacting { swipeStart = current; swipeFired = false }
                 if phase == .idle {
-                    if HapticThrottle.swipeLanded(from: swipeStart, on: current) { Haptics.cardSettled() }
+                    if HapticThrottle.swipeShouldFire(from: swipeStart, on: current, alreadyFired: swipeFired) { Haptics.cardSettled() }
                     swipeStart = nil
+                    swipeFired = false
                 }
             }
             .environment(\.deckSwiping, swiping)
@@ -306,7 +308,11 @@ struct LatestUpdatesDeck: View {
                 g.contentSize.width > g.containerSize.width + 1
                     && g.contentOffset.x + g.containerSize.width >= g.contentSize.width + g.contentInsets.trailing - 1
             }, action: { _, end in atEnd = end })
-            .onChange(of: current) { _, new in model.deckSelection = new }
+            .onChange(of: current) { _, new in
+                model.deckSelection = new
+                // The card changed under the player's own swipe: tick now, not only once the scroll has gone idle (bug-160).
+                if HapticThrottle.swipeShouldFire(from: swipeStart, on: new, alreadyFired: swipeFired) { swipeFired = true; Haptics.cardSettled() }
+            }
             // One card per flick, however fast (Iris on #512: a 120 pt flick in Open landscape jumped KCD to Phantom Blade).
             .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
             .contentMargins(.trailing, 0, for: .scrollContent)

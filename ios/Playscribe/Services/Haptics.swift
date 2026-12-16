@@ -1,4 +1,17 @@
 import UIKit
+import Observation
+
+/// bug-160: how many haptics each gesture asked the system for, shown in Settings on TestFlight and development builds, so a
+/// tester can tell "fired but too soft" (the count rises, nothing felt) from "never fired" (the count stays put).
+@MainActor @Observable
+final class HapticLog {
+    static let shared = HapticLog()
+    private(set) var counts: [String: Int] = [:]
+    func note(_ key: String) { counts[key, default: 0] += 1 }
+    var summary: String {
+        "Swipes \(counts["swipe", default: 0]), taps \(counts["tile", default: 0]), add pops \(counts["pop", default: 0]), test \(counts["test", default: 0])"
+    }
+}
 
 /// Scan and Add feedback (handoff/0.5.0-scan-haptics.md). Light touches only, no sound, nothing on a loop.
 /// Reduce Motion does not silence haptics: it is about movement on screen, and the system Haptics switch (Settings > Sounds
@@ -15,6 +28,9 @@ struct HapticThrottle {
     /// A deck swipe the player began (`from` is the card when the drag started; nil when the scroll came from code) that came
     /// to rest on another card.
     static func swipeLanded(from: String?, on: String?) -> Bool { from != nil && from != on }
+    /// bug-160: the card can change while the scroll is still coming to rest, before the idle phase, so a swipe fires the moment its
+    /// card changes and the idle check only fires what that missed. Never twice for one swipe.
+    static func swipeShouldFire(from: String?, on: String?, alreadyFired: Bool) -> Bool { !alreadyFired && swipeLanded(from: from, on: on) }
 }
 
 @MainActor
@@ -42,6 +58,7 @@ enum Haptics {
     static func pop(first: Bool) {
         guard enabled, Date.now.timeIntervalSince(lastPop) >= (first ? 0 : 0.12) else { return }
         lastPop = .now
+        HapticLog.shared.note("pop")
         UIImpactFeedbackGenerator(style: first ? .light : .soft).impactOccurred()
     }
     private static var turns = HapticThrottle(minGap: 0.12)
@@ -53,7 +70,27 @@ enum Haptics {
     /// A hero deck card settling after the player's own swipe: one selection tick, at most every 120 ms (shares the turn throttle).
     static func cardSettled() {
         guard enabled, turns.allow() else { return }
-        UISelectionFeedbackGenerator().selectionChanged()
+        HapticLog.shared.note("swipe")
+        // A light impact, not a selection tick: Terry felt nothing on his Duo from the tick (beta 4, bug-160), while the Add pop,
+        // a light impact, he did feel. Prepared first so the engine is awake.
+        let g = UIImpactFeedbackGenerator(style: .light)
+        g.prepare()
+        g.impactOccurred(intensity: 0.8)
+    }
+    /// Opening a game from the Library: one light tap (bug-160: there was none).
+    static func tileTap() {
+        guard enabled else { return }
+        HapticLog.shared.note("tile")
+        let g = UIImpactFeedbackGenerator(style: .light)
+        g.prepare()
+        g.impactOccurred(intensity: 0.8)
+    }
+    /// Settings' "Feel a tap" row: the same light impact, on demand, whatever the gesture.
+    static func test() {
+        HapticLog.shared.note("test")
+        let g = UIImpactFeedbackGenerator(style: .light)
+        g.prepare()
+        g.impactOccurred(intensity: 0.8)
     }
     static func success() {
         guard enabled else { return }

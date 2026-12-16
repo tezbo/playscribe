@@ -1385,7 +1385,7 @@ struct GameRow: View {
     var body: some View {
         let stacked = typeSize.isAccessibilitySize
         HStack(spacing: 0) {
-            Button { model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
+            Button { Haptics.tileTap(); model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
                 let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 layout {
                     CoverView(game: row.game, cornerRadius: 6).frame(width: 44)
@@ -1480,7 +1480,7 @@ struct GameTile: View {
     }
 
     private var tile: some View {
-        Button { model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
+        Button { Haptics.tileTap(); model.openGame(row.id); model.openComebackIfDue(row.id) } label: {
             // Height from the width (3:4), so the grid's row height is the tile's (J-5). A tile
             // sized only by its overlays measured ~50 pt in a flow layout and rows overlapped.
             VStack(alignment: .leading, spacing: 4) {
