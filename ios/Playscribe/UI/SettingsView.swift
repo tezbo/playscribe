@@ -267,6 +267,24 @@ struct SettingsView: View {
                     }
                     #endif
 
+                    #if INTERNAL
+                    if BuildChannel.showsTeamAlerts {
+                    // bug-160: Terry felt no haptics on the hero swipe or a Library tap. The count says whether the app asked for one.
+                    Section {
+                        Text(HapticLog.shared.summary)
+                            .frame(minHeight: 52, alignment: .leading)
+                            .accessibilityIdentifier("hapticCounts")
+                        Button("Feel a tap") { Haptics.test() }
+                            .frame(minHeight: 52)
+                            .accessibilityIdentifier("hapticTest")
+                    } header: {
+                        Text("Haptics check (TestFlight and development builds)")
+                    } footer: {
+                        Text("Each swipe of the hero cards, tap on a game and Add pop counts here when the app asks for a haptic. If the count rises and you feel nothing, check Settings, Sounds and Haptics, System Haptics. “Feel a tap” fires one on demand.")
+                    }
+                    }
+                    #endif
+
                     // 0.7 front cover (s-07-cover-go-live): the Library wraps it in Closed; the motion choice is live.
                     CoverMotionSection()
 

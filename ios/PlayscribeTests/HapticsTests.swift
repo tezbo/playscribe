@@ -28,5 +28,21 @@ struct HapticsTests {
         #expect(HapticThrottle.swipeLanded(from: "a", on: "b"))
         #expect(!HapticThrottle.swipeLanded(from: "a", on: "a"))
         #expect(!HapticThrottle.swipeLanded(from: nil, on: "b"))
+        // bug-160: one tick per swipe, whether the card changed before or after the scroll came to rest.
+        #expect(HapticThrottle.swipeShouldFire(from: "a", on: "b", alreadyFired: false))
+        #expect(!HapticThrottle.swipeShouldFire(from: "a", on: "b", alreadyFired: true), "never twice for one swipe")
+        #expect(!HapticThrottle.swipeShouldFire(from: nil, on: "b", alreadyFired: false), "a move from code never ticks")
+    }
+
+    @MainActor @Test func everyGestureAsksForAHaptic() {
+        // bug-160: the gestures Terry named each call one entry point that counts, so the Settings count can tell "never fired" apart.
+        let log = HapticLog.shared
+        let tiles = log.counts["tile", default: 0], swipes = log.counts["swipe", default: 0], tests = log.counts["test", default: 0]
+        Haptics.tileTap()
+        #expect(log.counts["tile", default: 0] == tiles + 1)
+        Haptics.cardSettled()
+        #expect(log.counts["swipe", default: 0] == swipes + 1)
+        Haptics.test()
+        #expect(log.counts["test", default: 0] == tests + 1)
     }
 }
