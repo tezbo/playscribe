@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: kc155 norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -984,6 +984,14 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
     launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
     details152 "$st ax5"; snap likely152 $st-4-details-ax5
   done ;;
+kc155) # bug-155: the "Help keep your games up to date?" card (N-9) after the tiles in every pose, so the first tile row and its captions stay whole (Tabletop and Book std + AX5, Closed std)
+  kf155() { echo "kc155 $1: card $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#keepCurrentCard' | grep -o '([0-9, x]*)') | games $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#libraryGames' | grep -o '([0-9, x]*)') | first tile $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#lib-' | grep -o '([0-9, x]*)')"; }
+  launch -qaRoute keep-current; sleep 6; kf155 "closed std"; snap kc155 1-closed-std
+  launch -qaRoute keep-current -qaOrientation portrait; fold 90 portrait; sleep 9; kf155 "tabletop std"; snap kc155 2-tabletop-std
+  scroll_end 300,900 300,520 tabletop; kf155 "tabletop std end"; snap kc155 3-tabletop-std-end
+  launch -qaRoute keep-current -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 9; kf155 "tabletop ax5"; snap kc155 4-tabletop-ax5
+  launch -qaRoute keep-current; fold 120 landscape-left; sleep 9; kf155 "book std"; snap kc155 5-book-std
+  launch -qaRoute keep-current -UIPreferredContentSizeCategoryName $AX5; fold 120 landscape-left; sleep 9; kf155 "book ax5"; snap kc155 6-book-ax5 ;;
 norun143) # bug-143: six newest updates with no notes read as one line over the update list (Closed std and AX5, Book std)
   yid143() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
   to143() { local i y; for i in $(seq 1 25); do y=$(yid143 '#noNotesRunLine')
