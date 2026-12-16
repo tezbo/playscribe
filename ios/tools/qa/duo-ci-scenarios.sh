@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quinn's five cloud runs on a booted, app-installed iPhone Duo (hosted runner or Mac). Needs sim-use.
-#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
+#   ios/tools/qa/duo-ci-scenarios.sh UDID OUTDIR [scenario ...]    (default: all)   scenarios: norun143 likely152 tourgate-std tourgate-ax5 tourgate-<std|ax5>-<book|open-landscape|tabletop|open-portrait|closed-landscape|closed-portrait|closed> bug090 reported744 readtime tour libplace listplace noart headerart continuity trailer closedax5 schemes video axchips deckwide plusend switchax switchtt rails heroswipe herolong removemenu lane fullscreen inline blocked tour notify personapush companion fsxctest foldfails
 # Pose sweeps shoot the fold poses first and the cover display last (tourgate, welcomegate): a landscape launch on the cover left later folds stuck.
 # Every step saves <sha>-<scenario>-<step>-<display>-shot.png and -ui.txt (outline with frames, ids and the pose line).
 set -uo pipefail
@@ -984,6 +984,17 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
     launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
     details152 "$st ax5"; snap likely152 $st-4-details-ax5
   done ;;
+norun143) # bug-143: six newest updates with no notes read as one line over the update list (Closed std and AX5, Book std)
+  yid143() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  to143() { local i y; for i in $(seq 1 25); do y=$(yid143 '#noNotesRunLine')
+      [ -n "$y" ] && awk -v y="$y" 'BEGIN{exit !(y>130 && y<300)}' && { echo "norun143 $1: run line at y=$y after $i steps"; sleep 2; return 0; }
+      sim-use swipe --from 233,520 --to 233,380 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "norun143 $1: run line NOT mid-screen (y=$(yid143 '#noNotesRunLine'))"; }
+  launch -qaRoute no-notes-run/dawnwalker; sleep 6; snap norun143 1-closed-std-top
+  to143 "closed std"; snap norun143 2-closed-std-run
+  launch -qaRoute no-notes-run/dawnwalker -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap norun143 3-closed-ax5-top
+  to143 "closed ax5"; snap norun143 4-closed-ax5-run
+  launch -qaRoute no-notes-run/dawnwalker; fold 120 landscape-left; sleep 9; snap norun143 5-book-std ;;
 bug090) # bug-090: Closed landscape rail clear of the status area, game page and update page, std, AX5 and dark, settled frames
   for g in minecraft dawnwalker; do
     launch -qaRoute gamepage/$g -qaOrientation landscape; snap bug090 $g-landscape

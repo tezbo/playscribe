@@ -56,6 +56,8 @@ struct UpdateRowLabel: View {
     var selected: Bool
     /// A hairline above this row, set on every row but the first.
     var divided = false
+    /// bug-143: the list already said "No patch notes found for the last N updates" above, so this row leaves out its "No notes".
+    var noNotesSaid = false
 
     static let nameFont = Font.custom("InstrumentSans-Bold", size: 17, relativeTo: .headline)
     static let newFont = Font.custom("InstrumentSans-Bold", size: 13, relativeTo: .footnote)
@@ -75,7 +77,7 @@ struct UpdateRowLabel: View {
             if let h = t.headline {
                 WholeWordText(text: h, font: PlayscribeFont.subheadline, lines: ax ? 3 : 2, color: PlayscribeRole.textPrimary)
             }
-            if t.noNotes {
+            if t.noNotes && !noNotesSaid {
                 Text(HonestMiss.rowNoNotes).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             }
             ViewThatFits(in: .horizontal) {
@@ -111,15 +113,15 @@ struct UpdateRowLabel: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Self.spoken(t, unread: unread, release: release))
+        .accessibilityLabel(Self.spoken(t, unread: unread, release: release, noNotesSaid: noNotesSaid))
     }
 
     /// VoiceOver reads the row in its visual order: patch, New, headline, date, PS5 line.
-    static func spoken(_ t: UpdateRowText, unread: Bool, release: Release) -> String {
+    static func spoken(_ t: UpdateRowText, unread: Bool, release: Release, noNotesSaid: Bool = false) -> String {
         var parts = [t.title]
         if unread { parts.append("New") }
         if let h = t.headline { parts.append(h) }
-        if t.noNotes { parts.append(HonestMiss.rowNoNotes) }
+        if t.noNotes && !noNotesSaid { parts.append(HonestMiss.rowNoNotes) }
         parts.append(t.spokenDate)
         if let s = t.status { parts.append(s) }
         if let l = release.ps4Label, !release.isPS4PlayingOnPS5 { parts.append(l) }
