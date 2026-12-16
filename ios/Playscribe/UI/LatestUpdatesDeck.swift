@@ -405,17 +405,17 @@ struct DeckCardView: View {
     }
 
     private var dateText: String { card.date.map(AppModel.tileDay) ?? "" }
-    private var label: String { Self.label(card, tracked: model.feedTracksGame(card.game.id)) }
+    private var label: String { Self.label(card, tracked: model.feedTracksGame(card.game.id), noSource: model.hasNoPatchSource(card.game.id)) }
 
     /// The card's one VoiceOver element. It never reads the type size: at AX3 and above the visible summary is dropped (Iris: by
     /// design), and this label is where the summary stays (r054-deck-card-voiceover-label-ax3, Iris's condition).
-    static func label(_ card: DeckCard, tracked: Bool) -> String {
+    static func label(_ card: DeckCard, tracked: Bool, noSource: Bool? = nil) -> String {
         let dateText = card.date.map(AppModel.tileDay) ?? ""
         if let r = card.release {
             let summary = (r.summary?.isEmpty == false) ? ", \(r.summary!)" : ""
             return "\(card.unread ? card.chipText + ", " : "")\(r.ps5Headline ?? r.displayName), \(card.game.name), \(r.deckVersionChip.map { $0.spokenVersion + ", " } ?? "")\(dateText)\(summary)"
         }
-        return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: card.game.isAddedByYou).lowercased())"
+        return "\(card.game.name), released \(dateText), \(DeckCard.noReleaseLine(tracked: tracked, addedByYou: noSource ?? card.game.isAddedByYou).lowercased())"
     }
 }
 
@@ -697,7 +697,7 @@ struct DeckByline: View {
             SourceSearchLine(gameID: card.game.id, onArt: true, showsChecked: false, showsRetry: false, touchable: false, showsWait: false)
         } else if card.release == nil {
             // The headline is the game name already; say why there is no update instead of repeating it.
-            let line = DeckCard.noReleaseLine(tracked: model?.feedTracksGame(card.game.id) ?? true, addedByYou: card.game.isAddedByYou)
+            let line = DeckCard.noReleaseLine(tracked: model?.feedTracksGame(card.game.id) ?? true, addedByYou: model?.hasNoPatchSource(card.game.id) ?? card.game.isAddedByYou)
             if typeSize.isAccessibilitySize {
                 // Whole-word cut, trailing punctuation trimmed before the ellipsis (never mid-word).
                 WholeWordText(text: line, font: PlayscribeFont.subheadline, lines: tight ? 2 : 3, color: PlayscribeColor.textPrimary.opacity(0.9))
@@ -1094,7 +1094,7 @@ struct DeckStage: View {
                         SourceSearchLine(gameID: card.game.id, onArt: true, showsChecked: false, showsRetry: false, touchable: false, showsWait: false)
                     } else if card.release == nil {
                         // The stage headline is the game name already: the line says why there is no update (the date stays).
-                        let line = DeckCard.noReleaseLine(tracked: model.feedTracksGame(card.game.id), addedByYou: card.game.isAddedByYou)
+                        let line = DeckCard.noReleaseLine(tracked: model.feedTracksGame(card.game.id), addedByYou: model.hasNoPatchSource(card.game.id))
                         if let dateText {
                             // "Released 14 Apr" matches the Closed chip (same UTC day), after the line and a thin separator.
                             // Standard size: one line. Accessibility sizes: the date wraps to its own line and is never dropped.

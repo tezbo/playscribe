@@ -428,6 +428,8 @@ final class AppModel {
     var qaLaunchOnly = false
     /// QA (route `no-notes/<game>/untracked`): the feed is treated as not tracking any game, for the untracked line.
     var qaUntracked = false
+    /// QA (route `no-notes/<game>/nosource`): the game reads as having no source Playscribe can read (bug-150, the Call of Duty games).
+    var qaNoSource = false
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
     var sourceSearches: [String: SourceSearch] = [:]
     @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
@@ -1611,14 +1613,16 @@ final class AppModel {
             qaUntracked = parts.contains("nofeed")
             if parts[1] == "tracked" { openGame(g.id, chapter: .updates) } else { browseGame(g) }
             nav.detailReleaseID = nil; linksSheetOpen = false
-        // "no-notes-page/<game>[/untracked]": the same, then the game's page itself (the pose parity guard needs the page, PP-1).
+        // "/nosource": the bug-150 line for a game with no readable source ("Playscribe can’t get PS5 updates for this game…").
+        // "no-notes-page/<game>[/untracked|/nosource]": the same, then the game's page itself (the pose parity guard needs the page, PP-1).
         case "no-notes", "no-notes-page":
             guard parts.count == 1 || parts.count == 2 else { break }
             resetDemo()
             data = PersistedState(collection: [])
             if let g = fixtures.games.first(where: { $0.id == parts[0] }) { addGames([g], status: .owned) }
             qaNoReleases = true
-            qaUntracked = parts.count == 2 && parts[1] == "untracked"
+            qaUntracked = parts.count == 2 && (parts[1] == "untracked" || parts[1] == "nosource")
+            qaNoSource = parts.count == 2 && parts[1] == "nosource"
             if url.host() == "no-notes-page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         // QA (INTERNAL, bug-061): "launch-only/<game>[/page]": only that game in the Library, its history cut to the Launch marker.
         // The game needs a launch marker (dawnwalker has one). Without /page it stays on the Library; with it the game's page opens.

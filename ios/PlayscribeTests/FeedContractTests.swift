@@ -193,6 +193,42 @@ struct FeedContractTests {
         #expect(!m.feedTracksGame("astro-bot"))
         #expect(m.feedTracksGame("ninja-gaiden-4"))
     }
+
+    /// bug-150: a sourceless game (the Call of Duty games, UFC 6, Roblox) says the plain fact, "can’t get", like a game added by
+    /// hand; a tracked game with nothing found (Resident Evil 4) and a game the index doesn't list at all keep their own lines.
+    @Test("hasNoPatchSource: patchSource false with nothing served reads as can't get")
+    func sourcelessSaysCantGet() throws {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "nosource150-\(UUID().uuidString).json"))
+        let idx = try decoder.decode(FeedClient.Index.self, from: Data(#"{ "updatedAt": "2026-12-16T00:00:00.000Z", "games": [ { "id": "cod-mw4", "igdbId": 403310, "patchSource": false }, { "id": "re4", "igdbId": 1 } ] }"#.utf8))
+        m.feedIndexGames = idx.games
+        m.gameReleases["cod-mw4"] = []
+        m.gameReleases["re4"] = []
+        #expect(m.hasNoPatchSource("cod-mw4"))
+        #expect(!m.hasNoPatchSource("re4"), "a game with a source and nothing found says No PS5 updates found yet")
+        #expect(!m.hasNoPatchSource("not-in-index"), "outside the index keeps isn't tracking")
+        #expect(DeckCard.noReleaseLine(tracked: false, addedByYou: m.hasNoPatchSource("cod-mw4")) == "Playscribe can’t get PS5 updates for this game, so none show here")
+    }
+}
+
+/// bug-156 item 21: an update title that repeats its game's name is shown without it (Iris's three guards).
+struct TitleWithoutGameNameTests {
+    @Test("A title that repeats the game name before a colon or dash drops it")
+    func dropsRepeat() {
+        #expect(Release.nameWithoutGame("Apex Legends: Latest Update - 14 Dec 2026", game: "Apex Legends") == "Latest Update - 14 Dec 2026")
+        #expect(Release.nameWithoutGame("apex legends - season 27 patch", game: "Apex Legends") == "Season 27 patch", "first letter capitalised")
+        #expect(Release.nameWithoutGame("EA SPORTS FC 27 – Title Update 3", game: "EA Sports FC 27") == "Title Update 3")
+    }
+
+    @Test("Kept: no separator, nothing or only a version left, or no game")
+    func keeps() {
+        #expect(Release.nameWithoutGame("Hades II Patch 3", game: "Hades") == "Hades II Patch 3")
+        #expect(Release.nameWithoutGame("Hades II: Patch 3", game: "Hades") == "Hades II: Patch 3", "a longer name that starts the same is kept")
+        #expect(Release.nameWithoutGame("Apex Legends", game: "Apex Legends") == "Apex Legends")
+        #expect(Release.nameWithoutGame("Apex Legends: 1.21", game: "Apex Legends") == "Apex Legends: 1.21")
+        #expect(Release.nameWithoutGame("Apex Legends - v2.0.1", game: "Apex Legends") == "Apex Legends - v2.0.1")
+        #expect(Release.nameWithoutGame("Update 1.3.1", game: "Dawnwalker") == "Update 1.3.1")
+        #expect(Release.nameWithoutGame("Apex Legends: Latest", game: nil) == "Apex Legends: Latest")
+    }
 }
 
 @MainActor

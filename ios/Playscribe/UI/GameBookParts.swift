@@ -443,7 +443,10 @@ struct NoNotesPage<Contents: View>: View {
         // Terry: a game never opens blank. With no updates, it leads with its release.
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
+                // bug-156 item 1: at AX5 this line took three lines in title size and pushed the honest-miss line under the
+                // bottom edge of Closed's first screen. Capped at AX1, the release date stays first and the line under it shows.
                 Text(game.ps5AvailabilityLine).font(PlayscribeFont.title3)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 NoUpdatesLine(gameID: game.id)
             }
             contents()

@@ -1013,6 +1013,17 @@ likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam 
     sleep 6; echo "likelypill $c: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 1-closed-$c
   done
   launch -qaRoute pill/likely; fold 120 landscape-left; sleep 9; echo "likelypill book: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 2-book-std ;;
+src150) # bug-150 + bug-156 items 1, 21, 22: a sourceless game says "can't get PS5 updates" (CoD page and tile), the CoD line shows on Closed's first screen at AX5, Apex's title without its repeated game name, FC 27's first screen (Closed std + AX5, Tabletop AX5)
+  ui150() { echo "src150 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'can.t get PS5|isn.t tracking|Out on PS5 since|Latest Update|Apex Legends:' | cut -c1-140 | tr '\n' ';')"; }
+  for c in std ax5; do
+    ax=""; [ $c = ax5 ] && ax="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute add-via-search/403310 $ax; sleep 45; ui150 "cod page $c"; snap src150 1-cod-page-$c
+    launch -qaRoute add-via-search/403310/library $ax; sleep 45; ui150 "cod library $c"; snap src150 2-cod-library-$c
+    launch -qaRoute no-notes-page/dawnwalker/nosource $ax; sleep 6; ui150 "nosource page $c"; snap src150 3-nosource-page-$c
+    launch -qaRoute add-via-search/114795 $ax; sleep 30; ui150 "apex page $c"; snap src150 4-apex-page-$c
+    launch -qaRoute add-via-search/408819 $ax; sleep 30; ui150 "fc27 page $c"; snap src150 5-fc27-page-$c
+  done
+  launch -qaRoute add-via-search/114795 -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 30; ui150 "apex tabletop ax5"; snap src150 6-apex-tabletop-ax5 ;;
 kc155) # bug-155: the "Help keep your games up to date?" card (N-9) after the tiles in every pose, so the first tile row and its captions stay whole (Tabletop and Book std + AX5, Closed std)
   kf155() { echo "kc155 $1: card $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#keepCurrentCard' | grep -o '([0-9, x]*)') | games $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#libraryGames' | grep -o '([0-9, x]*)') | first tile $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#lib-' | grep -o '([0-9, x]*)')"; }
   launch -qaRoute keep-current; sleep 6; kf155 "closed std"; snap kc155 1-closed-std
