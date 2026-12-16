@@ -969,7 +969,12 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
   details152() { local i
     for i in $(seq 1 20); do mid152 'Button +"Details"' && break
       sim-use swipe --from 233,500 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
-    echo "likely152 $1: Details at y=$(y152 'Button +"Details"') after $i steps; tap: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
+    # Let the scroll settle first: a tap during the swipe's momentum only stops the scroll (AX5, run 49692970171).
+    sleep 3
+    for i in 1 2 3; do
+      echo "likely152 $1: Details at y=$(y152 'Button +"Details"'); tap $i: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 3
+      [ -n "$(y152 'StaticText +"Status"')" ] && break
+    done
     for i in $(seq 1 10); do mid152 'StaticText +"Status"' && { echo "likely152 $1: Status row at y=$(y152 'StaticText +"Status"')"; return 0; }
       sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
     echo "likely152 $1: Status row NOT mid-screen (y=$(y152 'StaticText +"Status"'))"; }
