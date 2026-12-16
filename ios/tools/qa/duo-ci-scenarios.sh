@@ -1007,6 +1007,12 @@ likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Deta
     launch -qaRoute ps5-state/dawnwalker/live-$st -UIPreferredContentSizeCategoryName $AX5; sleep 6; snap likely152 $st-3-top-ax5
     details152 "$st ax5"; snap likely152 $st-4-details-ax5
   done ;;
+likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam holds the pill "New update, likely on PS5: …" (Closed std and AX5, Book std); whole words, clear of the rail
+  for c in std ax5; do
+    if [ $c = std ]; then launch -qaRoute pill/likely; else launch -qaRoute pill/likely -UIPreferredContentSizeCategoryName $AX5; fi
+    sleep 6; echo "likelypill $c: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 1-closed-$c
+  done
+  launch -qaRoute pill/likely; fold 120 landscape-left; sleep 9; echo "likelypill book: $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'likely on PS5' | cut -c1-160)"; snap likelypill 2-book-std ;;
 kc155) # bug-155: the "Help keep your games up to date?" card (N-9) after the tiles in every pose, so the first tile row and its captions stay whole (Tabletop and Book std + AX5, Closed std)
   kf155() { echo "kc155 $1: card $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#keepCurrentCard' | grep -o '([0-9, x]*)') | games $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#libraryGames' | grep -o '([0-9, x]*)') | first tile $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 '#lib-' | grep -o '([0-9, x]*)')"; }
   launch -qaRoute keep-current; sleep 6; kf155 "closed std"; snap kc155 1-closed-std

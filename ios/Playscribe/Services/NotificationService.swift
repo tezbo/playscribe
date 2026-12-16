@@ -293,7 +293,7 @@ final class NotificationService: NSObject {
     /// `body` replaces the standard words for a game on a break or finished (s-09 comeback alert, `comebackBody`).
     static func content(for release: Release, game: CatalogGame, badge: Int, body: String? = nil) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
-        c.title = alertTitle
+        c.title = title(for: release)
         c.body = body ?? Self.body(for: release, game: game.name)
         c.threadIdentifier = game.id
         // s-notes-alerts-never-quiet (N-3): every PS5 update alert is a full alert, hotfix and patch included. Only the player's
@@ -311,6 +311,10 @@ final class NotificationService: NSObject {
     /// (backend notify.ts `ALERT_TITLE`, `ALERT_BODY`), and so does the in-app pill (`AppModel.pillText`). The game's name is used whole;
     /// past 110 characters the update's name is dropped, never the game's.
     static let alertTitle = "New PS5 update"
+    /// copy-alert-steam-only-likely-on-ps5 (product owner, 16 Dec): an update whose PS5 row is assumed or pending ("Likely on PS5" on its
+    /// page, bug-152) alerts as "New update", "<Game> <update> is out on PC and likely on PS5." The relay sends the same (notify.ts).
+    static let likelyTitle = "New update"
+    static func title(for release: Release) -> String { release.isLikelyOnPS5 ? likelyTitle : alertTitle }
     static let notesAddedTitle = "Notes added"
     static let maxBody = 110
 
@@ -331,8 +335,12 @@ final class NotificationService: NSObject {
         fit("\(updateLabel(game: game, update: update)) now has patch notes.", else: "Patch notes for \(DisplayText.curly(game)) are here.")
     }
 
+    static func likelyBody(game: String, update: String = "") -> String {
+        fit("\(updateLabel(game: game, update: update)) is out on PC and likely on PS5.", else: "\(DisplayText.curly(game)) is out on PC and likely on PS5.")
+    }
     static func body(for release: Release, game: String) -> String {
-        release.noteCount == 0 ? noNotesBody(game: game, update: release.displayName) : updateBody(game: game)
+        if release.isLikelyOnPS5 { return likelyBody(game: game, update: release.displayName) }
+        return release.noteCount == 0 ? noNotesBody(game: game, update: release.displayName) : updateBody(game: game)
     }
 
     /// s-09 comeback alert: the words are `ComebackAlertWords` (Shared), the same function the notification service extension uses

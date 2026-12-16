@@ -121,7 +121,7 @@ struct LibraryStage: View {
                 if let game {
                     Text(game.name.gluingTrailingNumeral).font(PlayscribeFont.title2.bold()).lineLimit(3)
                     if let c = model.continueItem, c.game.id == game.id {
-                        Text(versionsTogether: "New on PS5: \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        Text(versionsTogether: "\(c.release.isLikelyOnPS5 ? AppModel.likelyPillTitle : "New on PS5"): \(c.release.displayName)").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 }
                 if !model.data.collection.isEmpty {

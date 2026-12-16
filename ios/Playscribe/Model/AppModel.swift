@@ -1657,6 +1657,20 @@ final class AppModel {
             nav.genre = parts[0].replacingOccurrences(of: "+", with: " ")
             if parts.count > 1, let sort = LibrarySort(rawValue: parts[1]) { nav.sort = sort }
             showLibrary()
+        // "pill/likely" (copy-alert-steam-only-likely-on-ps5): first a simulated Dawnwalker update seen only on Steam (assumed), so the
+        // held pill reads "New update, likely on PS5: …" and the Library line the same.
+        case "pill" where parts.first == "likely":
+            let now = Date.now
+            let live = Field(value: now, verification: Verification.official, sourceID: "simulated", checkedAt: now)
+            let release = Release(
+                id: "qa-pill-likely", gameID: "dawnwalker", displayName: "Update 1.3.1", kind: .patch, kindBasis: .studio,
+                announcedAt: now, notes: [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])], sourceIDs: [],
+                platforms: [PlatformRelease(platform: .ps5, status: .live, liveAt: live, verification: .assumed)],
+                headline: nil, summary: nil, keyChanges: [], simulated: true, arrivesAt: now)
+            data.simulated.removeAll { $0.id == release.id }
+            data.simulated.insert(release, at: 0)
+            tick()
+            holdQAPill()
         case "pill": holdQAPill(notesArrived: parts.first == "notes")
         // QA (INTERNAL, B-10): "quick/tip" shows the press-and-hold tip; "quick/undo" removes the first game so the
         // 6 s Undo toast shows. The long-press menu and the yellow Wishlist disc show on the demo library as is.
@@ -2812,9 +2826,12 @@ final class AppModel {
 
     /// The pill's words are the alert's (Terry's pick, 8 Dec 2026): its title, then the game and update, so the pill, VoiceOver and the
     /// banner read alike. "New PS5 update: Game Update 1.1", or "Notes added: Game Update 1.1" for a notes-arrived alert.
-    static func pillText(game: String, release: String, notesArrived: Bool) -> String {
-        "\(notesArrived ? NotificationService.notesAddedTitle : NotificationService.alertTitle): \(NotificationService.updateLabel(game: game, update: release))"
+    static func pillText(game: String, release: String, notesArrived: Bool, likely: Bool = false) -> String {
+        let title = notesArrived ? NotificationService.notesAddedTitle : likely ? Self.likelyPillTitle : NotificationService.alertTitle
+        return "\(title): \(NotificationService.updateLabel(game: game, update: release))"
     }
+    /// copy-alert-steam-only-likely-on-ps5: the pill has no body, so it carries the state the alert's body gives ("Likely on PS5", bug-152).
+    static let likelyPillTitle = "New update, likely on PS5"
 
     /// The "New on PS5" pill dismisses itself after 8 s (bug-146: 4 s was missed with the phone on a desk; Iris, 0.2.0 gate set 4); a
     /// swipe also dismisses it.
@@ -2828,7 +2845,7 @@ final class AppModel {
         pillIsNotesArrived = notesArrived
         // bug-146 (Aiko, defect 9): VoiceOver hears the pill's words as it appears, as it does a toast's.
         if let game = game(gameID), let r = release(gameID, releaseID) {
-            AccessibilityNotification.Announcement(Self.pillText(game: game.name, release: r.displayName, notesArrived: notesArrived)).post()
+            AccessibilityNotification.Announcement(Self.pillText(game: game.name, release: r.displayName, notesArrived: notesArrived, likely: r.isLikelyOnPS5)).post()
         }
         guard !UIAccessibility.isVoiceOverRunning else { return }
         pillTouched = false

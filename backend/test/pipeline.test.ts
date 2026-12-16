@@ -90,13 +90,15 @@ test('a Steam patch is taken as out on PS5 too, unless it says consoles get it l
   assert.equal((await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })).sent, 1)
   const bare = sent[1] as { aps: { alert: { title: string; body: string } }; notesPending?: boolean }
   assert.deepEqual([bare.aps.alert.title, bare.aps.alert.body, bare.notesPending],
-    ['New PS5 update', `No patch notes found yet for ${updateLabel(gameName(db, 'dawnwalker'), getRelease(db, 'dawnwalker@1.1.1')!.displayName)}.`, true])
-  // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also says none yet.
+    // A Steam patch is assumed on PS5, so its alert says so (copy-alert-steam-only-likely-on-ps5); notes still pending.
+    ['New update', `${updateLabel(gameName(db, 'dawnwalker'), getRelease(db, 'dawnwalker@1.1.1')!.displayName)} is out on PC and likely on PS5.`, true])
+  // Quinn's edge: notes that are all PC-only are not PS5 notes, so that alert also waits for notes (notesPending); being a Steam
+  // patch, its words are the likely-on-PS5 ones.
   db.prepare("UPDATE releases SET notes = ? WHERE id = 'dawnwalker@1.1.1'").run(JSON.stringify([{ title: 'PC', items: [{ text: 'Fixed a DLSS crash on PC', category: 'fixed', pcOnly: true, ps5ProOnly: false }] }]))
   db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = 'dawnwalker@1.1.1' AND platform = 'ps5'").run()
   await pushPs5Release(db, apns, 'dawnwalker@1.1.1', { maxAgeHours: 72 })
   const pcOnly = sent[2] as { aps: { alert: { body: string } }; notesPending?: boolean }
-  assert.deepEqual([pcOnly.aps.alert.body.startsWith('No patch notes found yet for '), pcOnly.notesPending], [true, true])
+  assert.deepEqual([pcOnly.aps.alert.body.endsWith(' is out on PC and likely on PS5.'), pcOnly.notesPending], [true, true])
   // A studio post that names PS5 is that update's PS5 page.
   assert.equal(getRelease(db, 'kcd2@1.6')!.links.ps5Page, 'https://blog.playstation.com/kcd2-1-6')
 })
@@ -528,6 +530,18 @@ test('alert copy, Terry\'s pick (8 Dec 2026): a title saying what happened, the 
   assert.equal(alertCopy(longName, false, 'Update 1.0.4').body, `No patch notes found yet for ${longName}.`)
   assert.equal(notesAddedCopy(longName, 'Update 1.0.4').body, `Patch notes for ${longName} are here.`)
   assert.ok(notesAddedCopy('Assassin\'s Creed Valhalla', 'Update 1.8.0').body.length <= MAX_ALERT_BODY)
+})
+
+test('alert copy for an update seen only on Steam (assumed or pending): "New update", out on PC and likely on PS5', () => {
+  for (const v of ['assumed', 'pending']) {
+    assert.deepEqual(alertCopy('EA Sports FC 27', true, 'Update 1.3.1', v), { title: 'New update', body: 'EA Sports FC 27 Update 1.3.1 is out on PC and likely on PS5.' })
+    // With or without notes, the same words: the likely state leads.
+    assert.deepEqual(alertCopy('EA Sports FC 27', false, 'Update 1.3.1', v), { title: 'New update', body: 'EA Sports FC 27 Update 1.3.1 is out on PC and likely on PS5.' })
+  }
+  // Confirmed updates keep "New PS5 update".
+  for (const v of ['official', 'reported', undefined]) assert.equal(alertCopy('Fortnite', true, 'Update 44.00', v).title, 'New PS5 update')
+  const longName = 'Game: The Strongest Job Is Apparently Not a Hero, So I Took a Quiet Life Among the Villagers and the Fields Anyway'
+  assert.equal(alertCopy(longName, true, 'Update 1.0.4', 'assumed').body, `${longName} is out on PC and likely on PS5.`)
 })
 
 test('headline: text before a colon, 60 characters at a word boundary, ellipsis only when cut', () => {
