@@ -460,6 +460,7 @@ private struct OuterCoverCheckSection: View {
     private var a = OuterCoverAvailability.shared
     @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private func yesNo(_ v: Bool?) -> String { v.map { $0 ? "Yes" : "No" } ?? "No answer yet" }
     private func time(_ d: Date?) -> String { d?.formatted(date: .abbreviated, time: .standard) ?? "Never" }
@@ -481,7 +482,7 @@ private struct OuterCoverCheckSection: View {
             ("Offered now, external kind", yesNo(a.external)),
             ("Ever offered on this iPhone", OuterCoverAvailability.everOffered ? "Yes" : "No"),
             ("Last change", time(a.lastChange)),
-            ("Cover drew", "\(a.drawCount) times, last \(time(a.lastDrawn))"),
+            ("Cover drew", a.drawCount == 0 ? "Never" : "\(a.drawCount) \(a.drawCount == 1 ? "time" : "times"), last \(time(a.lastDrawn))"),
             ("Screens with Playscribe", scenes.isEmpty ? "None" : scenes),
         ]
     }
@@ -489,7 +490,8 @@ private struct OuterCoverCheckSection: View {
     var body: some View {
         Section {
             ForEach(rows, id: \.0) { row in
-                LabeledContent(row.0) { Text(row.1).multilineTextAlignment(.trailing) }
+                // At accessibility sizes the value stacks under its label, so it reads from the leading edge.
+                LabeledContent(row.0) { Text(row.1).multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing) }
             }
             Button("Copy these lines") {
                 UIPasteboard.general.string = rows.map { "\($0.0): \($0.1)" }.joined(separator: "\n")

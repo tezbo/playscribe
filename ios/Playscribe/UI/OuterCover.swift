@@ -26,7 +26,9 @@ enum OuterCoverMode: String, CaseIterable, Identifiable {
     #endif
     func report(_ value: Bool) {
         available = value
-        if value && !seen { seen = true; UserDefaults.standard.set(true, forKey: OuterCoverMode.seenKey) }
+        if value && !seen { seen = true }
+        // Remembered even where `seen` starts on (the simulator), so the check's "Ever offered" tells the truth everywhere.
+        if value { UserDefaults.standard.set(true, forKey: OuterCoverMode.seenKey) }
     }
 
     // bug-159 (Terry's real Duo, beta 4: the open cover shows nothing outside). What the outer display check in Settings reads,
