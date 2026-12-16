@@ -1433,11 +1433,25 @@ struct ReleaseDetailView: View {
     @State private var position = ScrollPosition(idType: String.self)
     @State private var insetTop: CGFloat = 0
     @State private var marks = ReadingPlace.Marks()
+    /// Holds the pending save of the reading place; a reference box so changing it never re-renders the page.
+    @MainActor final class PlaceSaver { var task: Task<Void, Never>? }
+    @State private var placeSaver = PlaceSaver()
     @State private var liveOffset: CGFloat = 0
     var gameID: String
     var releaseID: String
 
     /// Where this pushed release was read (0.5.6): unfolding moves it onto the Page, which picks this up (RootView).
+    private func savePlace() {
+        let y = liveOffset
+        let place = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode) ?? (y > 0 ? String(Int(y)) : nil)
+        if model.nav.anchors[Self.anchorKey(releaseID)] != place { model.nav.anchors[Self.anchorKey(releaseID)] = place }
+        let seen = ReadingPlace.firstVisible(marks.tops, slack: insetTop + 1, within: 600).map(ReadingPlace.encode)
+        if model.nav.anchors[Self.seenKey(releaseID)] != seen { model.nav.anchors[Self.seenKey(releaseID)] = seen }
+        #if INTERNAL
+        NotificationService.shared.qaScheduleLog += "; saved place \(place ?? "none") seen \(seen ?? "none") tops \(marks.tops.count)"
+        #endif
+    }
+
     static func anchorKey(_ releaseID: String) -> String { "detail-\(releaseID)" }
     /// The first section in view while no section is at the top yet (bug-156: Tabletop lands on it, not on the overview).
     static func seenKey(_ releaseID: String) -> String { "detail-seen-\(releaseID)" }
@@ -1477,11 +1491,15 @@ struct ReleaseDetailView: View {
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
             liveOffset = y
             // Any move of the page keeps the place, not only a finger's or an animated one: a scroll with no phase change
-            // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none).
-            let place = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode) ?? (y > 0 ? String(Int(y)) : nil)
-            if model.nav.anchors[Self.anchorKey(releaseID)] != place { model.nav.anchors[Self.anchorKey(releaseID)] = place }
-            let seen = ReadingPlace.firstVisible(marks.tops, slack: insetTop + 1, within: 600).map(ReadingPlace.encode)
-            if model.nav.anchors[Self.seenKey(releaseID)] != seen { model.nav.anchors[Self.seenKey(releaseID)] = seen }
+            // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none). Saved a
+            // moment after the last move, because the section tops (a plain box) catch up with the offset a frame later: saved
+            // on the move itself they were the previous place's (run 49909722549: saved 509, no section).
+            placeSaver.task?.cancel()
+            placeSaver.task = Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled else { return }
+                savePlace()
+            }
         }
         .onScrollPhaseChange { old, phase in
             guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }
