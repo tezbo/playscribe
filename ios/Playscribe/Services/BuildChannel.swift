@@ -50,4 +50,7 @@ enum BuildChannel {
     }
 
     static func showsCrashTest(receiptName: String?) -> Bool { receiptName != "receipt" }
+
+    /// bug-159: the outer display check in Settings, on TestFlight and development builds, never the App Store (as the crash test).
+    static var showsOuterCoverCheck: Bool { showsCrashTest }
 }
