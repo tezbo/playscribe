@@ -975,8 +975,10 @@ asof154) # bug-154: Details reads "Status as of <date>" directly under Status, n
     for i in 1 2 3; do
       echo "asof154 $c: Details at y=$(y154 'Button +"Details"'); tap $i: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 3
       echo "asof154 $c: after tap $i, Status rows: $(sim-use ui --device "$UDID" 2>/dev/null | grep -cE 'StaticText +"Status')"
-      [ -n "$(y154 'StaticText +"Status as of"')" ] && break
+      # Break on any Status row: at AX5 (run 49734300871) tap 2 opened Details with only "Status" listed yet, and tap 3 closed it again.
+      [ -n "$(y154 'StaticText +"Status')" ] && break
     done
+    sleep 2; echo "asof154 $c: rows now: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'StaticText +"Status' | cut -c1-80 | tr '\n' ';')"
     for i in $(seq 1 10); do mid154 'StaticText +"Status as of"' 140 480 && break
       sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
     echo "asof154 $c: Status as of at y=$(y154 'StaticText +"Status as of"'), Checked rows: $(sim-use ui --device "$UDID" 2>/dev/null | grep -c 'StaticText +"Checked"$')"
