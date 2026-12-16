@@ -962,16 +962,17 @@ reported744) # copy-update-list-year-and-reported: "Reported as 01.006.000 on PS
   launch -qaRoute ps5-state/dawnwalker/live-reported -qaOverlay YES; sleep 6; snap reported744 7-overlay-tappable-frames
   launch -qaRoute ps5-state/dawnwalker/live-reported; sleep 6; fold 120 portrait; sleep 4; snap reported744 6-tabletop ;;
 likely152) # bug-152: "Likely on PS5" for assumed and pending rows, and the Details Status sentence (Iris: Closed std and AX5)
-  # Scroll to the end, open Details once, then scroll back up in small steps until the Status row is on screen (the tree lists only
-  # what is visible, so at AX5 the row sits above the end of the page).
+  # Swipe down in small steps until the Details button sits mid-screen, open it once, then keep stepping until the Status row is
+  # mid-screen. The tree also lists off-screen items with their y, so read the y rather than whether a label appears.
+  y152() { sim-use ui --device "$UDID" 2>/dev/null | grep -E "$1" | head -1 | sed -E 's/.*\(-?[0-9.]+,(-?[0-9.]+) .*/\1/'; }
+  mid152() { local y; y=$(y152 "$1"); [ -n "$y" ] && awk -v y="$y" 'BEGIN{exit !(y>140 && y<420)}'; }
   details152() { local i
-    scroll_end 233,560 233,300 likely152
-    echo "likely152 $1 tap Details: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
-    for i in $(seq 1 12); do
-      sim-use ui --device "$UDID" 2>/dev/null | grep -q '"Status"' && { echo "likely152 $1: Status row on screen after $i checks"; return 0; }
-      sim-use swipe --from 233,300 --to 233,420 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 1
-    done
-    echo "likely152 $1: Status row NOT on screen"; }
+    for i in $(seq 1 20); do mid152 'Button +"Details"' && break
+      sim-use swipe --from 233,500 --to 233,360 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "likely152 $1: Details at y=$(y152 'Button +"Details"') after $i steps; tap: $(sim-use tap --label "Details" --device "$UDID" 2>&1 | head -1)"; sleep 2
+    for i in $(seq 1 10); do mid152 'StaticText +"Status"' && { echo "likely152 $1: Status row at y=$(y152 'StaticText +"Status"')"; return 0; }
+      sim-use swipe --from 233,500 --to 233,400 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 1; done
+    echo "likely152 $1: Status row NOT mid-screen (y=$(y152 'StaticText +"Status"'))"; }
   for st in assumed pending; do
     launch -qaRoute ps5-state/dawnwalker/live-$st; sleep 6; snap likely152 $st-1-top-std
     details152 "$st std"; snap likely152 $st-2-details-std
