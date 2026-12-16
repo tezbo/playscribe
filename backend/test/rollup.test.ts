@@ -4,7 +4,7 @@ import { rollupSince } from '../src/rollup.ts'
 import type { NoteCategory, Release } from '../src/types.ts'
 
 const item = (text: string, category: NoteCategory, extra: object = {}) => ({ text, category, ps5ProOnly: false, pcOnly: false, ...extra })
-const rel = (id: string, at: string, notes: Release['notes'], over: Partial<Release> & { ver?: 'official' | 'assumed'; status?: 'live' | 'announced' } = {}): Release =>
+const rel = (id: string, at: string, notes: Release['notes'], over: Partial<Release> & { ver?: 'official' | 'assumed' | 'pending' | 'reported'; status?: 'live' | 'announced' } = {}): Release =>
   ({
     id, gameId: 'g', displayName: over.displayName ?? id, kind: 'patch', kindBasis: 'studio', announcedAt: at, notes, sourceIds: [], links: {},
     platforms: [{ platform: 'ps5', status: over.status ?? 'live', version: null, sizeBytes: null, liveAt: null, bundles: [], verification: over.ver ?? 'official' }],
@@ -45,4 +45,11 @@ test('s-09 roll-up: nothing since the day reads zero, with no newest', () => {
   const r = rollupSince('g', rs, '2027-01-01')
   assert.equal(r.updates, 0)
   assert.equal(r.newest, undefined)
+})
+
+test('bug-152 roll-up: pending joins assumed as likely; only official and reported are confirmed (Iris)', () => {
+  const at = '2026-12-02T00:00:00Z'
+  const r = rollupSince('g', [rel('g@o', at, []), rel('g@r', at, [], { ver: 'reported' }), rel('g@p', at, [], { ver: 'pending' }), rel('g@a', at, [], { ver: 'assumed' })], '2026-12-01')
+  assert.equal(r.updates, 4)
+  assert.deepEqual([r.confirmed, r.likely], [2, 2])
 })

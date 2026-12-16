@@ -275,7 +275,7 @@ struct ReleasePage: View {
         VStack(alignment: .leading, spacing: 6) {
             // r054-release-title-cap-std: at most 6 lines at standard sizes, 4 at accessibility sizes (a 40 pt title is tall); whole words
             // and "…", the full title stays in the VoiceOver label (WholeWordText keeps it).
-            WholeWordText(text: r.displayName, font: inPlace ? Self.inPlaceNameFont : Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
+            WholeWordText(text: r.displayName, font: inPlace || typeSize.isAccessibilitySize ? Self.inPlaceNameFont : Self.nameFont, lines: typeSize.isAccessibilitySize ? 4 : 6, color: nil)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("releaseTitle")
             if unread {
                 Text("New").font(PlayscribeFont.caption.weight(.bold)).foregroundStyle(PlayscribeRole.newText)
@@ -298,24 +298,39 @@ struct ReleasePage: View {
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
             VStack(alignment: .leading, spacing: 12) {
+            // bug-156 theme 2 (Jun, items 2 and 3): at AX5 a three-line name took about 250 pt and the headline lost its end ("... (previously
+            // 10s)"), so no date or PS5 status reached the first screen. The name (28 pt, as in place) and the headline stop growing at AX2 (the date, the
+            // status and the notes keep the reader's size) and the headline may run to 5 lines, so its whole sentence shows.
+            Group {
             HStack(alignment: .top, spacing: 8) {
                 nameRow(r)
                 Spacer(minLength: 0)
                 if r.isPS5Listed && shareBesideTitle { ShareUpdateButton(release: r) }
             }
-            if r.isPS5Listed && !shareBesideTitle && !inPlace { HStack { Spacer(minLength: 0); ShareUpdateButton(release: r) } }
             if let h = ps5Page ? r.ps5Headline : r.headline {
-                WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 4 : 3, color: nil)
+                WholeWordText(text: h, font: PlayscribeFont.title2, lines: typeSize.isAccessibilitySize ? 5 : 3, color: nil)
             }
+            }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             // No headline in the feed: no subtitle at all, never a filler (bug-078). Date and read time share one row (a gap, not a dot); at AX sizes they stack.
             let dateRow = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
-            dateRow {
-                Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
-                if let read = r.readTimeLabel(ps5Page: ps5Page) {
-                    Text(read.text).accessibilityLabel(read.spoken)
+            // bug-156 theme 2, second pass: at AX sizes Share no longer takes a row of its own (68 pt with its gaps): it ends the date row,
+            // and the date and read time stop at AX2 (Iris: not larger than the headline), so the PS5 status reaches the first screen (lane stills 49670872690: the date
+            // was on it, the status still under the fold).
+            HStack(alignment: .top, spacing: 8) {
+                dateRow {
+                    Text((r.isPS5Listed ? r.ps5Date : r.latestDate).shortDay)
+                    if let read = r.readTimeLabel(ps5Page: ps5Page) {
+                        Text(read.text).accessibilityLabel(read.spoken)
+                    }
+                }
+                .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                .dynamicTypeSize(...(typeSize.isAccessibilitySize ? DynamicTypeSize.accessibility2 : DynamicTypeSize.accessibility5))
+                if r.isPS5Listed && !shareBesideTitle && !inPlace {
+                    Spacer(minLength: 0)
+                    ShareUpdateButton(release: r)
                 }
             }
-            .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             // Closed's update page is a pushed page with no More: the copy glyph sits inline at the end of the version line, beside the
             // number it copies (Iris, #731). Other poses carry Copy PS5 version in More.
             if duo.pose == .closed, status.version != nil, r.copyablePS5Version != nil {
@@ -1203,8 +1218,16 @@ struct ReleaseTimeline: View {
             // One column pushes the update, so no row stands for an open page: plain rows, as in s3.png. Book and Tabletop
             // keep the selected row filled, beside the page that shows it.
             let first = (ps5.first ?? pc.first)?.id
+            // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
+            let run = HonestMiss.noNotesRunLine(ps5All) == nil ? Set<String>() : Set(HonestMiss.noNotesRun(ps5All).map(\.id))
+            if let line = HonestMiss.noNotesRunLine(ps5All) {
+                Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 8)
+                    .accessibilityIdentifier("noNotesRunLine")
+            }
             ForEach(ps5) { r in
-                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first)
+                row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
                 // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
                 if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
             }
@@ -1220,7 +1243,7 @@ struct ReleaseTimeline: View {
             .accessibilityIdentifier("checkedLine")
     }
 
-    private func row(_ r: Release, selected: Bool, divided: Bool) -> some View {
+    private func row(_ r: Release, selected: Bool, divided: Bool, noNotesSaid: Bool = false) -> some View {
         Button {
             // J-1: Book (and Tabletop, where the Page is the standing half) the Page shows it; the one-column poses (Closed, Open
             // both ways) push it as its own screen without selecting it, so Back returns to the update underneath (0.5.6 hotfix).
@@ -1229,7 +1252,7 @@ struct ReleaseTimeline: View {
             model.listTap(gameID, releaseID: r.id, pushes: duo.oneColumn)
         } label: {
             // s-06: patch name first, headline second, then the date and the PS5 line (UpdateRow.swift).
-            UpdateRowLabel(release: r, unread: model.isUnread(r), selected: selected, divided: divided)
+            UpdateRowLabel(release: r, unread: model.isUnread(r), selected: selected, divided: divided, noNotesSaid: noNotesSaid)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("releaseRow-\(r.displayName)")
@@ -1428,6 +1451,7 @@ struct ReleaseDetailView: View {
                         .accessibilityLabel(name)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("releaseDetailGame")
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility2)   // Iris, #996: at AX5 this line was title-size and repeated Back
                         .padding(.horizontal, 20)
                         .padding(.bottom, -8)
                 }
