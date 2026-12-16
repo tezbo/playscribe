@@ -3,7 +3,7 @@ import Security
 
 /// s-09 comeback alert words, in one place for both routes: the app's own local alerts (NotificationService) and pushed alerts, which
 /// the notification service extension (PlayscribeNotify) rewrites on the device. Spec part 3: option A, with C when the reason matches,
-/// until the product owner picks; the pick is a change to `body` only. The title stays "New PS5 update".
+/// until the product owner picks; the pick is a change to `body` only. The title stays as pushed ("New PS5 update", or "New update" for one only likely on PS5).
 /// - C, when the update's own notes answer the reason the player gave: a bug break and the update lists fixes ("<Game> <update> lists
 ///   14 fixes."), or a wait for content and it lists new changes ("… lists 6 new changes."). "Lists", never "fixed your bug".
 /// - A otherwise: "<Game> <update> is out. 3 updates since your break.", or for one "… is out, the first update since your break."
