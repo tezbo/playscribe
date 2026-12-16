@@ -107,7 +107,12 @@ struct PageView: View {
                 ?? String(Int(liveOffset))
         }
         .onAppear(perform: restore)
-        .onChange(of: duo.pose) { restore() }
+        .onChange(of: duo.pose) {
+            #if INTERNAL
+            NotificationService.shared.qaScheduleLog += "; place pose \(duo.pose) key \(anchorKey) saved \(model.nav.anchors[anchorKey] ?? "none") offset \(model.nav.anchors[ReadingPlace.offsetKey(anchorKey)] ?? "none") selected \(model.nav.selected?[gameID] ?? "none") paged \(model.nav.pagedPush?.ref.releaseID ?? "none")"
+            #endif
+            restore()
+        }
         .onChange(of: duo.isLandscape) { restore() }
         // A new update on the Page starts at its top. A pushed release moved onto the Page by unfolding keeps the section it was
         // read at (RootView copies it here; 0.5.6 hotfix).
