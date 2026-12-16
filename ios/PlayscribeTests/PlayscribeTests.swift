@@ -154,6 +154,11 @@ struct ModelTests {
         #expect(NotificationService.updateBody(game: long) == "\(long) has a new PS5 update.")
         #expect(NotificationService.notesAddedBody(game: long, update: "Update 1.0.4") == "Patch notes for \(long) are here.")
         #expect(NotificationService.noNotesBody(game: long, update: "Update 1.0.4") == "No patch notes found yet for \(long).")
+        // copy-alert-steam-only-likely-on-ps5: an update seen only on Steam keeps its own words, long names too.
+        #expect(NotificationService.likelyBody(game: "EA Sports FC 27", update: "Update 1.3.1") == "EA Sports FC 27 Update 1.3.1 is out on PC and likely on PS5.")
+        #expect(NotificationService.likelyBody(game: long, update: "Update 1.0.4") == "\(long) is out on PC and likely on PS5.")
+        #expect(AppModel.pillText(game: "EA Sports FC 27", release: "Update 1.3.1", notesArrived: false, likely: true) == "New update, likely on PS5: EA Sports FC 27 Update 1.3.1")
+        #expect(AppModel.pillText(game: "Fortnite", release: "Update 44.00", notesArrived: false) == "New PS5 update: Fortnite Update 44.00")
         #expect(NotificationService.title(game: m.game("dawnwalker")!, count: 3) == "New PS5 updates")
         #expect(c.threadIdentifier == "dawnwalker")
         #expect(c.interruptionLevel == .active)
