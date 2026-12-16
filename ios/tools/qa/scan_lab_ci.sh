@@ -1,0 +1,305 @@
+#!/bin/bash
+# Scan lab CI driver (test-only). Called by .github/workflows/scan-lab-ci.yml, one subcommand per step:
+#   preflight  check the runner and tools, pick the device type and runtime, snapshot existing simulators
+#   scratch    make the three red-control worktrees of this commit under this run's own temp folder
+#   build      build five configurations; every exit is recorded in logs/build-<name>.exit, failures continue
+#   cases      run ten cases, each in its own process on its own new simulator; every exit is recorded in
+#              logs/<case>.exit (a number, or "infra:<why>"); expected test failures continue
+#   judge      strict verdict: exit expectation per case, then the exact-outcome checker on every log
+#   cleanup    delete only this run's simulators and scratch worktrees (always runs, also after a cancel)
+#
+# The steps run under `bash --noprofile --norc -eo pipefail` (the workflow sets `shell: bash`). Nothing here
+# relies on -e to stop at an expected failure: each command whose exit matters is captured with `|| rc=$?`.
+# Written for macOS /bin/bash 3.2 (the runner image's bash): no arrays under -u, mapfile, ${x,,} or wait -n.
+#
+# Owned resources, and nothing else is touched:
+#   simulators named "$TAG<case>" (TAG = scanlab-<run id>-<attempt>-), never one in the preflight snapshot
+#   worktrees and files under $STATE (= $RUNNER_TEMP/scanlab-<run id>-<attempt>)
+#   ./logs and ./dd in this job's checkout
+
+set -eo pipefail
+
+: "${GITHUB_RUN_ID:?}" "${GITHUB_RUN_ATTEMPT:?}" "${RUNNER_TEMP:?}"
+TAG="scanlab-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-"
+STATE="$RUNNER_TEMP/scanlab-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+SCRATCH="$STATE/scratch"
+LOGS="${SCAN_LAB_LOGS:-logs}"
+XCODE_VERSION="${XCODE_VERSION:-27.1}"
+XCODEGEN_VERSION="${XCODEGEN_VERSION:-2.48.0}"
+LAB_FLAGS='OTHER_SWIFT_FLAGS=$(inherited) -DSCAN_LAB'
+RETRY_SLEEP="${SCAN_LAB_RETRY_SLEEP:-5}"
+O=-only-testing:PlayscribeTests/OuterCoverScopeTests
+B="$O -only-testing:PlayscribeTests/ScanLabLaunchTests"
+mkdir -p "$LOGS" "$STATE"
+
+say() { echo "$*"; }
+err() { echo "::error::$*"; }
+warn() { echo "::warning::$*"; }
+
+# name build selection [env...]; the project comes from the build (normal and lab use the checkout).
+case_table() {
+  cat <<EOF
+normal normal O
+normal-optin normal O TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN=1
+lab-off lab B TEST_RUNNER_SCAN_LAB_RUN=lab TEST_RUNNER_SCAN_LAB_EXPECT=off
+lab-on lab B TEST_RUNNER_SCAN_LAB_RUN=lab TEST_RUNNER_SCAN_LAB_EXPECT=on TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN=1
+red-leak-global lab B
+red-leak-app leak-app O
+red-leak-test leak-test B
+red-declared-lab-normal-build normal O TEST_RUNNER_SCAN_LAB_RUN=lab TEST_RUNNER_SCAN_LAB_EXPECT=off
+red-recompute-on recompute B TEST_RUNNER_SCAN_LAB_RUN=lab TEST_RUNNER_SCAN_LAB_EXPECT=on TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN=1
+red-recompute-off recompute B TEST_RUNNER_SCAN_LAB_RUN=lab TEST_RUNNER_SCAN_LAB_EXPECT=off
+EOF
+}
+CASES=$(case_table | cut -d' ' -f1 | tr '\n' ' ')
+BUILDS="normal lab leak-app leak-test recompute"
+
+project_for() {
+  case "$1" in
+    normal|lab) echo ios/Playscribe.xcodeproj ;;
+    *) echo "$SCRATCH/$1/ios/Playscribe.xcodeproj" ;;
+  esac
+}
+
+# Run a command in the background with output to a file and wait for it, so a cancel signal reaches our
+# trap at once instead of after xcodebuild finishes. Returns the command's own exit status.
+CHILD=""
+run_logged() {
+  out=$1; shift
+  "$@" > "$out" 2>&1 &
+  CHILD=$!
+  rc=0; wait "$CHILD" || rc=$?
+  CHILD=""
+  return "$rc"
+}
+
+# Shut down (a failure here, e.g. "current state: Shutdown", is expected and ignored) then delete, retried.
+release_sim() {
+  u=$1
+  xcrun simctl shutdown "$u" >> "$LOGS/simctl.log" 2>&1 || say "shutdown $u: not running or refused; deleting anyway" >> "$LOGS/simctl.log"
+  n=0
+  while [ "$n" -lt 3 ]; do
+    if xcrun simctl delete "$u" >> "$LOGS/simctl.log" 2>&1; then echo "$u" >> "$STATE/sims.deleted"; return 0; fi
+    n=$((n + 1)); sleep "$RETRY_SLEEP"
+  done
+  warn "could not delete simulator $u after 3 tries"
+  return 1
+}
+
+# UDIDs of this run's simulators that still exist. Ours = named with this run's TAG and either in the ledger of
+# simulators this run created, or (only when preflight's snapshot exists) absent from that snapshot. A TAG-named
+# simulator that is in the snapshot, or that we cannot prove we made, is never touched.
+own_sims() {
+  xcrun simctl list -j devices | python3 -c '
+import json, sys
+tag = sys.argv[1]
+def words(p):
+    try: return set(open(p).read().split())
+    except OSError: return None
+created, before = words(sys.argv[2]) or set(), words(sys.argv[3])
+for devs in json.load(sys.stdin)["devices"].values():
+    for d in devs:
+        u = d["udid"]
+        if not d["name"].startswith(tag): continue
+        if u in created or (before is not None and u not in before): print(u)
+        else: print("leaving " + d["name"] + " " + u + ": not provably created by this run", file=sys.stderr)
+' "$TAG" "$STATE/sims.created" "$STATE/sims.before"
+}
+
+# ---------------------------------------------------------------------------------------------- preflight
+preflight() {
+  bad=0
+  [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ] || { err "runner is '${RUNNER_ENVIRONMENT:-unset}', not github-hosted: this job assumes a VM discarded after the job"; bad=1; }
+  if [ -z "${DEVELOPER_DIR:-}" ] || [ ! -d "$DEVELOPER_DIR" ]; then err "DEVELOPER_DIR '${DEVELOPER_DIR:-}' is not on this runner"; bad=1; fi
+  for t in git python3 xcrun xcodebuild; do command -v "$t" > /dev/null || { err "$t not found"; bad=1; }; done
+  if command -v xcodegen > /dev/null; then
+    v=$(xcodegen --version 2>&1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1) || v=""
+    [ "$v" = "$XCODEGEN_VERSION" ] || { err "xcodegen is '${v:-unknown}', expected $XCODEGEN_VERSION"; bad=1; }
+  else
+    err "xcodegen $XCODEGEN_VERSION is not installed on this runner, and this workflow installs nothing (see the plan's approval-gated fallback)"; bad=1
+  fi
+  [ "$bad" = 0 ] || return 1
+  xv=""; xv=$(xcodebuild -version 2>&1 | head -1) || { err "xcodebuild -version failed: $xv"; return 1; }
+  [ "$xv" = "Xcode $XCODE_VERSION" ] || { err "DEVELOPER_DIR gives '$xv', expected Xcode $XCODE_VERSION"; return 1; }
+  say "$xv; xcodegen $XCODEGEN_VERSION; $(git --version); $(python3 --version)"
+  json=""; json=$(xcrun simctl list -j devicetypes runtimes) || { err "simctl list failed"; return 1; }
+  printf '%s' "$json" | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+t = [x["identifier"] for x in d["devicetypes"] if x["name"] == "iPhone Duo"]
+r = [x["identifier"] for x in d["runtimes"] if x.get("isAvailable") and x["identifier"].endswith("iOS-27-1")]
+if not t or not r: sys.exit("no iPhone Duo device type or available iOS 27.1 runtime")
+print("DEVTYPE=" + t[0]); print("RUNTIME=" + r[0])
+' > "$STATE/dev.env" || { err "no iPhone Duo device type or available iOS 27.1 runtime on this runner"; return 1; }
+  # Every simulator that existed before this run: cleanup never deletes one of these, whatever its name.
+  xcrun simctl list -j devices | python3 -c '
+import json, sys
+for devs in json.load(sys.stdin)["devices"].values():
+    for d in devs: print(d["udid"])
+' > "$STATE/sims.before" || { err "could not snapshot existing simulators"; return 1; }
+  say "existing simulators before this run: $(wc -l < "$STATE/sims.before" | tr -d ' ')"
+}
+
+# ------------------------------------------------------------------------------------------------ scratch
+scratch() {
+  mkdir -p "$SCRATCH"
+  for x in leak-app leak-test recompute; do
+    echo "$SCRATCH/$x" >> "$STATE/worktrees.created"   # ledger first, so cleanup sees a half-made one
+    git worktree add --detach "$SCRATCH/$x" HEAD
+  done
+  # RED1a: SCAN_LAB in the app target only (both configurations). RED1b: in the unit-test target only.
+  python3 - "$SCRATCH/leak-app/ios/project.yml" "$SCRATCH/leak-test/ios/project.yml" <<'PY'
+import sys
+app, test = sys.argv[1], sys.argv[2]
+s = open(app).read()
+for old in ("SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG INTERNAL\n", "SWIFT_ACTIVE_COMPILATION_CONDITIONS: INTERNAL\n"):
+    assert s.count(old) == 1, "app configuration line changed; refusing to guess: " + old
+    s = s.replace(old, old[:-1] + " SCAN_LAB\n")
+open(app, "w").write(s)
+s = open(test).read()
+old = ("  PlayscribeTests:\n    type: bundle.unit-test\n    platform: iOS\n    sources:\n      - path: PlayscribeTests\n"
+       "    dependencies:\n      - target: Playscribe\n    settings:\n      base:\n        GENERATE_INFOPLIST_FILE: YES\n")
+assert s.count(old) == 1, "PlayscribeTests block changed; refusing to guess"
+open(test, "w").write(s.replace(old, old + '        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SCAN_LAB"\n'))
+PY
+  # RED3: atLaunch recomputed on every read (the reviewed red-control diff).
+  (cd "$SCRATCH/recompute" && git apply ios/tools/qa/scan-lab-red-recompute-control.diff)
+  for x in leak-app leak-test recompute; do
+    (cd "$SCRATCH/$x/ios" && xcodegen generate) > "$LOGS/xcodegen-$x.log" 2>&1
+    git -C "$SCRATCH/$x" diff --stat
+  done
+}
+
+# -------------------------------------------------------------------------------------------------- build
+build() {
+  failed=0
+  for name in $BUILDS; do
+    proj=$(project_for "$name"); exitf="$LOGS/build-$name.exit"
+    echo "infra:not-finished" > "$exitf"
+    if [ ! -d "$proj" ]; then echo "infra:no-project" > "$exitf"; err "build $name: no project at $proj"; failed=1; continue; fi
+    rc=0
+    case "$name" in
+      lab|recompute) run_logged "$LOGS/build-$name.log" xcodebuild build-for-testing -project "$proj" -scheme Playscribe \
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath "dd/$name" CODE_SIGNING_ALLOWED=NO "$LAB_FLAGS" || rc=$? ;;
+      *) run_logged "$LOGS/build-$name.log" xcodebuild build-for-testing -project "$proj" -scheme Playscribe \
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath "dd/$name" CODE_SIGNING_ALLOWED=NO || rc=$? ;;
+    esac
+    echo "$rc" > "$exitf"
+    grep -E 'error:|\*\* (BUILD|TEST)' "$LOGS/build-$name.log" | sort -u | head -20 || true
+    say "build $name exit $rc"
+    [ "$rc" = 0 ] || { err "build $name failed (exit $rc); its cases will be infrastructure failures"; failed=1; }
+  done
+  return "$failed"
+}
+
+# -------------------------------------------------------------------------------------------------- cases
+CUR_CASE=""; CUR_SIM=""
+on_signal() {
+  trap - INT TERM
+  warn "cancelled during ${CUR_CASE:-no case}"
+  if [ -n "$CHILD" ]; then kill "$CHILD" 2> /dev/null || true; fi
+  if [ -n "$CUR_CASE" ]; then echo "infra:cancelled" > "$LOGS/$CUR_CASE.exit"; fi
+  if [ -n "$CUR_SIM" ]; then release_sim "$CUR_SIM" || true; fi
+  exit 130
+}
+
+run_case() {
+  name=$1; build=$2; selkey=$3; shift 3
+  exitf="$LOGS/$name.exit"; CUR_CASE=$name
+  echo "infra:not-finished" > "$exitf"
+  bx=$(cat "$LOGS/build-$build.exit" 2> /dev/null) || bx=missing
+  if [ "$bx" != 0 ]; then echo "infra:build-$build-$bx" > "$exitf"; err "case $name: build $build is $bx"; CUR_CASE=""; return 1; fi
+  if [ "$selkey" = B ]; then sel=$B; else sel=$O; fi
+  sim=""
+  if ! sim=$(xcrun simctl create "$TAG$name" "$DEVTYPE" "$RUNTIME" 2>> "$LOGS/simctl.log"); then
+    echo "infra:simctl-create" > "$exitf"; err "case $name: could not create a simulator"; CUR_CASE=""; return 1
+  fi
+  CUR_SIM=$sim; echo "$sim $TAG$name" >> "$STATE/sims.created"
+  say "case $name on new simulator $sim"
+  rc=0
+  # $sel is unquoted on purpose: one or two -only-testing: words, no spaces or globs inside them.
+  run_logged "$LOGS/$name.log" env "$@" xcodebuild test-without-building -project "$(project_for "$build")" \
+    -scheme Playscribe -destination "id=$sim" -derivedDataPath "dd/$build" $sel CODE_SIGNING_ALLOWED=NO || rc=$?
+  echo "$rc" > "$exitf"
+  say "case $name xcodebuild exit $rc"
+  sr=0; release_sim "$sim" || sr=1
+  CUR_SIM=""; CUR_CASE=""
+  return "$sr"
+}
+
+cases() {
+  [ -f "$STATE/dev.env" ] || { err "no device type: preflight did not finish"; return 1; }
+  . "$STATE/dev.env"
+  trap on_signal INT TERM
+  infra=0
+  # Read the table on fd 3 so nothing in a case (xcodebuild, simctl) can swallow the remaining lines.
+  while read -r line <&3; do
+    set -- $line
+    run_case "$@" || infra=1
+  done 3<<EOF
+$(case_table)
+EOF
+  trap - INT TERM
+  return "$infra"
+}
+
+# -------------------------------------------------------------------------------------------------- judge
+judge() {
+  bad=0; : > "$LOGS/verdicts.txt"
+  python3 ios/tools/qa/test_scan_lab_check.py > "$LOGS/checker-selftest.txt" 2>&1 || { err "checker self-test failed"; bad=1; }
+  for name in $CASES; do
+    rc=$(cat "$LOGS/$name.exit" 2> /dev/null) || rc=missing
+    case "$name" in red-*) want=nonzero ;; *) want=0 ;; esac
+    case "$rc" in
+      ''|missing) v="$name: NO EXIT RECORDED (infrastructure)"; bad=1 ;;
+      infra:*) v="$name: INFRASTRUCTURE ${rc#infra:}"; bad=1 ;;
+      *[!0-9]*) v="$name: unreadable exit '$rc'"; bad=1 ;;
+      *)
+        if [ "$want" = 0 ] && [ "$rc" != 0 ]; then v="$name: xcodebuild exit $rc, expected 0"; bad=1
+        elif [ "$want" = nonzero ] && [ "$rc" = 0 ]; then v="$name: xcodebuild exit 0, expected the intended test failure"; bad=1
+        else v="$name: exit $rc as expected"; fi ;;
+    esac
+    echo "$v" >> "$LOGS/verdicts.txt"
+    case "$rc" in ''|missing|infra:*) continue ;; esac
+    cr=0; python3 ios/tools/qa/scan_lab_check.py "$name" "$LOGS/$name.log" > "$LOGS/verdict-$name.txt" 2>&1 || cr=$?
+    cat "$LOGS/verdict-$name.txt" >> "$LOGS/verdicts.txt"
+    [ "$cr" = 0 ] || bad=1
+  done
+  if [ "$bad" = 0 ]; then echo "ALL TEN CASES MATCHED" >> "$LOGS/verdicts.txt"; else echo "NOT MATCHED" >> "$LOGS/verdicts.txt"; fi
+  cat "$LOGS/verdicts.txt"
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then cat "$LOGS/verdicts.txt" >> "$GITHUB_STEP_SUMMARY" || true; fi
+  return "$bad"
+}
+
+# ------------------------------------------------------------------------------------------------ cleanup
+cleanup() {
+  fail=0
+  if command -v xcrun > /dev/null && xcrun simctl help > /dev/null 2>&1; then
+    left=""; left=$(own_sims) || { warn "could not list simulators"; fail=1; }
+    for u in $left; do release_sim "$u" || fail=1; done
+    still=""; still=$(own_sims) || fail=1
+    if [ -n "$still" ]; then err "simulators of this run still present: $still"; fail=1; fi
+  elif [ -s "$STATE/sims.created" ]; then
+    err "simctl is unavailable but this run created simulators"; fail=1
+  fi
+  say "simulators created $(cat "$STATE/sims.created" 2> /dev/null | wc -l | tr -d ' '), deleted $(cat "$STATE/sims.deleted" 2> /dev/null | wc -l | tr -d ' ')"
+  # Worktrees: only paths under this run's own scratch folder, from git's own list and from our ledger.
+  wts=""
+  wts=$(git worktree list --porcelain 2> /dev/null | sed -n 's/^worktree //p' | while read -r p; do
+    case "$p" in "$SCRATCH"/*) echo "$p" ;; esac; done) || true
+  for p in $wts $(cat "$STATE/worktrees.created" 2> /dev/null); do
+    case "$p" in "$SCRATCH"/*) ;; *) warn "refusing to remove $p: outside $SCRATCH"; fail=1; continue ;; esac
+    git worktree remove --force --force "$p" > /dev/null 2>&1 || true
+    if [ -e "$p" ]; then rm -rf "$p" || { warn "could not remove $p"; fail=1; }; fi
+  done
+  git worktree prune || fail=1
+  if git worktree list --porcelain 2> /dev/null | grep -q "^worktree $SCRATCH/"; then err "scratch worktrees still registered"; fail=1; fi
+  rm -rf "$SCRATCH" || fail=1
+  say "cleanup $( [ "$fail" = 0 ] && echo complete || echo INCOMPLETE )"
+  return "$fail"
+}
+
+case "${1:-}" in
+  preflight|scratch|build|cases|judge|cleanup) "$1" ;;
+  *) echo "usage: $0 preflight|scratch|build|cases|judge|cleanup" >&2; exit 2 ;;
+esac

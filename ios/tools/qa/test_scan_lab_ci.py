@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Local mock tests for the Scan lab CI shell (scan_lab_ci.sh) and the step logic of scan-lab-ci.yml.
+
+Runs on Linux with no Xcode: xcodebuild, xcrun simctl and xcodegen are mocks on PATH; git and python3 are real.
+Each scenario runs the workflow's own `run:` lines, in order, each under `bash --noprofile --norc -eo pipefail`
+(what `shell: bash` runs), with the step `if:` conditions this workflow uses, then checks exit files, the judge's
+verdict, cleanup, and that only the all-good scenario ends green.
+
+What it cannot show: macOS bash 3.2 behaviour, real xcodebuild exit codes, real simctl messages, GitHub's own
+step evaluation and signal timing. Usage: python3 ios/tools/qa/test_scan_lab_ci.py [-k name]
+"""
+import json, os, shutil, signal, stat, subprocess, sys, tempfile, time, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+WORKFLOW = os.path.join(ROOT, ".github", "workflows", "scan-lab-ci.yml")
+CASES = ["normal", "normal-optin", "lab-off", "lab-on", "red-leak-global", "red-leak-app", "red-leak-test",
+         "red-declared-lab-normal-build", "red-recompute-on", "red-recompute-off"]
+# What the mock xcodebuild requires to see for each case, so a case run with the wrong build, selection or env fails.
+EXPECT = {
+    "normal": ("normal", 1, {}),
+    "normal-optin": ("normal", 1, {"TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN": "1"}),
+    "lab-off": ("lab", 2, {"TEST_RUNNER_SCAN_LAB_RUN": "lab", "TEST_RUNNER_SCAN_LAB_EXPECT": "off"}),
+    "lab-on": ("lab", 2, {"TEST_RUNNER_SCAN_LAB_RUN": "lab", "TEST_RUNNER_SCAN_LAB_EXPECT": "on",
+                          "TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN": "1"}),
+    "red-leak-global": ("lab", 2, {}),
+    "red-leak-app": ("leak-app", 1, {}),
+    "red-leak-test": ("leak-test", 2, {}),
+    "red-declared-lab-normal-build": ("normal", 1, {"TEST_RUNNER_SCAN_LAB_RUN": "lab", "TEST_RUNNER_SCAN_LAB_EXPECT": "off"}),
+    "red-recompute-on": ("recompute", 2, {"TEST_RUNNER_SCAN_LAB_RUN": "lab", "TEST_RUNNER_SCAN_LAB_EXPECT": "on",
+                                          "TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN": "1"}),
+    "red-recompute-off": ("recompute", 2, {"TEST_RUNNER_SCAN_LAB_RUN": "lab", "TEST_RUNNER_SCAN_LAB_EXPECT": "off"}),
+}
+
+MOCK = r'''#!/usr/bin/env python3
+import json, os, sys, time, uuid
+tool = os.path.basename(sys.argv[0]); a = sys.argv[1:]
+cfg = json.load(open(os.environ["MOCK_CONFIG"]))
+state_path = os.environ["MOCK_STATE"]
+def load(): return json.load(open(state_path))
+def save(s): json.dump(s, open(state_path, "w"))
+def calls(line):
+    with open(os.environ["MOCK_CALLS"], "a") as f: f.write(line + "\n")
+calls(tool + " " + " ".join(a))
+if tool == "xcodegen":
+    if a[:1] == ["--version"]: print("Version: " + cfg.get("xcodegen_version", "2.48.0")); sys.exit(0)
+    if a[:1] == ["generate"]:
+        if not os.path.exists("project.yml"): print("no project.yml", file=sys.stderr); sys.exit(1)
+        os.makedirs("Playscribe.xcodeproj", exist_ok=True); print("Created project"); sys.exit(0)
+    sys.exit(2)
+if tool == "xcrun":
+    assert a[0] == "simctl", a
+    a = a[1:]; s = load()
+    if a[0] == "help": sys.exit(0)
+    if a[:2] == ["list", "-j"]:
+        if a[2:] == ["devicetypes", "runtimes"]:
+            types = [{"name": "iPhone 17", "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17"}]
+            if not cfg.get("no_duo"): types.append({"name": "iPhone Duo", "identifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo"})
+            print(json.dumps({"devicetypes": types, "runtimes": [{"identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-1", "isAvailable": True}]})); sys.exit(0)
+        if a[2:] == ["devices"]:
+            print(json.dumps({"devices": {"com.apple.CoreSimulator.SimRuntime.iOS-27-1": s["devices"]}})); sys.exit(0)
+    if a[0] == "create":
+        name = a[1]
+        if any(name.endswith("-" + c) for c in cfg.get("create_fail", [])):
+            print("An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405)", file=sys.stderr); sys.exit(1)
+        u = str(uuid.uuid4()).upper(); s["devices"].append({"name": name, "udid": u, "state": "Shutdown"}); save(s); print(u); sys.exit(0)
+    def find(u): return next((d for d in s["devices"] if d["udid"] == u), None)
+    if a[0] == "shutdown":
+        d = find(a[1])
+        if d is None: print("Invalid device: " + a[1], file=sys.stderr); sys.exit(148)
+        if d["state"] != "Booted": print("Unable to shutdown device in current state: Shutdown", file=sys.stderr); sys.exit(149)
+        d["state"] = "Shutdown"; save(s); sys.exit(0)
+    if a[0] == "delete":
+        d = find(a[1])
+        if d is None: print("Invalid device: " + a[1], file=sys.stderr); sys.exit(148)
+        key = d["name"].split("-", 3)[-1]
+        if key in cfg.get("delete_fail_always", []): print("delete refused (mock)", file=sys.stderr); sys.exit(1)
+        if key in cfg.get("delete_fail_once", []) and not d.get("failed_once"):
+            d["failed_once"] = True; save(s); print("delete refused once (mock)", file=sys.stderr); sys.exit(1)
+        s["devices"].remove(d); save(s); sys.exit(0)
+    sys.exit(2)
+if tool == "xcodebuild":
+    if a == ["-version"]: print("Xcode " + cfg.get("xcode_version", "27.1")); print("Build version 27A9275"); sys.exit(0)
+    def opt(k): return a[a.index(k) + 1]
+    dd = opt("-derivedDataPath")
+    if a[0] == "build-for-testing":
+        name = os.path.basename(dd)
+        lab = any(x == "OTHER_SWIFT_FLAGS=$(inherited) -DSCAN_LAB" for x in a)
+        if lab != (name in ("lab", "recompute")): print("error: mock: lab flag mismatch for " + name); sys.exit(65)
+        if name in cfg.get("build_fail", []): print("error: mock compile error"); print("** TEST BUILD FAILED **"); sys.exit(65)
+        os.makedirs(dd, exist_ok=True); print("** TEST BUILD SUCCEEDED **"); sys.exit(0)
+    if a[0] == "test-without-building":
+        case = os.path.basename(os.readlink("/proc/self/fd/1"))[:-4]
+        build, nsel, env = json.loads(os.environ["MOCK_EXPECT"])[case]
+        sel = [x for x in a if x.startswith("-only-testing:")]
+        if os.path.basename(dd) != build or len(sel) != nsel or not os.path.isdir(dd):
+            print("mock: wrong build or selection for " + case + ": " + dd + " " + str(sel)); sys.exit(70)
+        for k in ["TEST_RUNNER_PLAYSCRIBE_SCAN_LAB_OPT_IN", "TEST_RUNNER_SCAN_LAB_RUN", "TEST_RUNNER_SCAN_LAB_EXPECT"]:
+            if os.environ.get(k) != env.get(k): print("mock: env " + k + " wrong for " + case); sys.exit(70)
+        s = load(); u = opt("-destination")[3:]
+        d = next((d for d in s["devices"] if d["udid"] == u), None)
+        if d is None: print("mock: no such simulator"); sys.exit(70)
+        if CASES_BOOTED := cfg.get("leave_booted", []):
+            if case in CASES_BOOTED: d["state"] = "Booted"; save(s)
+        if case == cfg.get("sleep_case"):
+            open(os.environ["MOCK_STATE"] + ".sleeping", "w").write(case); time.sleep(60)
+        if case in cfg.get("infra_case", []):
+            print("xcodebuild: error: Failed to prepare device for impending launch. (Underlying Error: Unable to boot the Simulator.)"); print("** TEST EXECUTE FAILED **"); sys.exit(70)
+        src = cfg.get("swap_log", {}).get(case, case)
+        sys.stdout.write(open(os.path.join(os.environ["MOCK_FIXTURES"], src + ".log")).read())
+        code = cfg.get("exit", {}).get(case, 65 if case.startswith("red-") else 0)
+        print("** TEST EXECUTE " + ("SUCCEEDED" if code == 0 else "FAILED") + " **"); sys.exit(code)
+    sys.exit(2)
+sys.exit(2)
+'''
+
+
+def cond_true(cond, outcomes, cancelled):
+    if cond is None:
+        return not cancelled and all(o == "success" for o in outcomes.values() if o != "skipped") and all(o != "failure" for o in outcomes.values())
+    c = cond.replace("${{", "").replace("}}", "").strip()
+    if c == "always()":
+        return True
+    if c == "!cancelled() && steps.gen.outcome == 'success'":
+        return not cancelled and outcomes.get("gen") == "success"
+    raise AssertionError("condition this harness does not model: " + c)
+
+
+class Run:
+    def __init__(self, test, cfg, no_xcodegen=False, env=None, mutate=None):
+        self.t = tempfile.mkdtemp(prefix="sl-ci-")
+        self.repo = os.path.join(self.t, "work", "playscribe")
+        subprocess.run(["git", "clone", "-q", BASE, self.repo], check=True)
+        subprocess.run(["git", "-C", self.repo, "config", "user.email", "t@example.invalid"], check=True)
+        subprocess.run(["git", "-C", self.repo, "config", "user.name", "t"], check=True)
+        if mutate:
+            mutate(self.repo)
+            subprocess.run(["git", "-C", self.repo, "commit", "-qam", "mutate"], check=True)
+        self.bin = os.path.join(self.t, "bin"); os.makedirs(self.bin)
+        mock = os.path.join(self.t, "mock.py"); open(mock, "w").write(MOCK)
+        os.chmod(mock, 0o755)
+        for tool in ["xcodebuild", "xcrun"] + ([] if no_xcodegen else ["xcodegen"]):
+            os.symlink(mock, os.path.join(self.bin, tool))
+        for tool in ["git", "python3", "bash", "env", "cat", "grep", "sed", "sort", "head", "tr", "wc", "cut", "mkdir",
+                     "sleep", "kill", "dirname", "basename", "ls"]:
+            p = shutil.which(tool)
+            if p: os.symlink(p, os.path.join(self.bin, tool))
+        self.temp = os.path.join(self.t, "runner_temp"); os.makedirs(self.temp)
+        # Not ours: another run's scratch folder and an unrelated worktree of the same checkout.
+        self.other_temp = os.path.join(self.temp, "scanlab-999-1", "scratch", "keep"); os.makedirs(self.other_temp)
+        self.user_wt = os.path.join(self.t, "user-worktree")
+        subprocess.run(["git", "-C", self.repo, "worktree", "add", "-q", "--detach", self.user_wt, "HEAD"], check=True)
+        self.state = os.path.join(self.t, "sim.json")
+        json.dump({"devices": [
+            {"name": "iPhone Duo", "udid": "USER-BOOTED", "state": "Booted"},
+            {"name": "scanlab-999-1-normal", "udid": "OTHER-RUN", "state": "Shutdown"},
+            {"name": "scanlab-4242-1-normal", "udid": "SAME-TAG-PREEXISTING", "state": "Shutdown"}]}, open(self.state, "w"))
+        cfgp = os.path.join(self.t, "cfg.json"); json.dump(cfg, open(cfgp, "w"))
+        self.calls = os.path.join(self.t, "calls.txt")
+        self.summary = os.path.join(self.t, "summary.md")
+        devdir = os.path.join(self.t, "Xcode_27.1.app", "Contents", "Developer"); os.makedirs(devdir)
+        wf = YAML
+        # Mocks first, then this machine's PATH (which has no xcodebuild, xcrun, xcodegen or brew; asserted below).
+        self.env = {"PATH": self.bin + os.pathsep + os.environ["PATH"], "HOME": self.t, "LANG": "C.UTF-8", "GITHUB_RUN_ID": "4242", "GITHUB_RUN_ATTEMPT": "1",
+                    "RUNNER_TEMP": self.temp, "RUNNER_ENVIRONMENT": "github-hosted", "GITHUB_STEP_SUMMARY": self.summary,
+                    "MOCK_CONFIG": cfgp, "MOCK_STATE": self.state, "MOCK_CALLS": self.calls,
+                    "MOCK_FIXTURES": os.path.join(self.repo, "ios", "tools", "qa", "scan_lab_fixtures"),
+                    "MOCK_EXPECT": json.dumps(EXPECT), "SCAN_LAB_RETRY_SLEEP": "0", "PYTHONDONTWRITEBYTECODE": "1"}
+        self.env.update({k: str(v) for k, v in wf["jobs"]["scan-lab"]["env"].items()})
+        self.env["DEVELOPER_DIR"] = devdir
+        self.env.update(env or {})
+        assert wf["defaults"]["run"]["shell"] == "bash"
+        for tool in ("xcodebuild", "xcrun", "xcodegen", "brew"):
+            found = shutil.which(tool, path=self.env["PATH"])
+            assert found is None or found.startswith(self.bin), "a real " + tool + " is on PATH: " + found
+        self.steps = [s for s in wf["jobs"]["scan-lab"]["steps"] if "run" in s]
+        self.outcomes, self.rc = {}, {}
+
+    def run_step(self, step):
+        script = os.path.join(self.t, "step.sh"); open(script, "w").write(step["run"])
+        return subprocess.Popen(["bash", "--noprofile", "--norc", "-eo", "pipefail", script], cwd=self.repo, env=self.env,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+    def play(self, cancel_in=None):
+        cancelled = False
+        for i, step in enumerate(self.steps):
+            sid = step.get("id") or "s%d" % i
+            if not cond_true(step.get("if"), self.outcomes, cancelled):
+                self.outcomes[sid] = "skipped"; continue
+            p = self.run_step(step)
+            if cancel_in and cancel_in in step["run"] and not cancelled:
+                deadline = time.time() + 30
+                while not os.path.exists(self.state + ".sleeping") and time.time() < deadline: time.sleep(0.05)
+                t0 = time.time(); p.send_signal(signal.SIGINT)
+                out, _ = p.communicate(timeout=7.5)     # GitHub escalates after 7.5 s; we must be out before that
+                self.cancel_secs = time.time() - t0
+                cancelled = True
+            else:
+                out, _ = p.communicate(timeout=120)
+            self.rc[sid] = p.returncode
+            self.out = getattr(self, "out", "") + "\n### " + step.get("name", sid) + " (exit %d)\n" % p.returncode + out
+            self.outcomes[sid] = "success" if p.returncode == 0 else ("cancelled" if cancelled and p.returncode == 130 else "failure")
+        ran = [o for o in self.outcomes.values() if o != "skipped"]
+        self.conclusion = "cancelled" if cancelled else ("success" if all(o == "success" for o in ran) else "failure")
+        return self
+
+    def exitfile(self, case):
+        p = os.path.join(self.repo, "logs", case + ".exit")
+        return open(p).read().strip() if os.path.exists(p) else None
+
+    def devices(self):
+        return {d["udid"]: d for d in json.load(open(self.state))["devices"]}
+
+    def verdicts(self):
+        p = os.path.join(self.repo, "logs", "verdicts.txt")
+        return open(p).read() if os.path.exists(p) else ""
+
+
+class ScanLabCITests(unittest.TestCase):
+    def go(self, cfg=None, **kw):
+        cancel = kw.pop("cancel_in", None)
+        r = Run(self, cfg or {}, **kw).play(cancel_in=cancel)
+        self.addCleanup(shutil.rmtree, r.t, True)
+        self.addCleanup(lambda: print(r.out[-6000:]) if self._outcome and not self._outcome.success else None)
+        return r
+
+    def assertConfined(self, r):
+        """Cleanup left nothing of this run and touched nothing else."""
+        dev = r.devices()
+        self.assertEqual(sorted(dev), ["OTHER-RUN", "SAME-TAG-PREEXISTING", "USER-BOOTED"])
+        self.assertEqual(dev["USER-BOOTED"]["state"], "Booted")
+        for line in open(r.calls).read().splitlines():
+            for u in ("USER-BOOTED", "OTHER-RUN", "SAME-TAG-PREEXISTING"):
+                self.assertNotIn(u, line, "touched a simulator this run did not create")
+        wts = subprocess.run(["git", "-C", r.repo, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
+        self.assertNotIn("scanlab-4242-1", wts)
+        self.assertIn(r.user_wt, wts)
+        self.assertTrue(os.path.isdir(r.user_wt))
+        self.assertTrue(os.path.isdir(r.other_temp))
+        self.assertFalse(os.path.exists(os.path.join(r.temp, "scanlab-4242-1", "scratch")))
+
+    def test_all_good_is_the_only_green(self):
+        r = self.go({"leave_booted": ["normal", "lab-on", "red-leak-app"], "delete_fail_once": ["lab-off"]})
+        self.assertEqual(r.conclusion, "success", r.out[-3000:])
+        self.assertEqual([r.exitfile(c) for c in CASES], ["0"] * 4 + ["65"] * 6)
+        self.assertIn("ALL TEN CASES MATCHED", r.verdicts())
+        self.assertIn("ALL TEN CASES MATCHED", open(r.summary).read())
+        simlog = open(os.path.join(r.repo, "logs", "simctl.log")).read()
+        self.assertIn("current state: Shutdown", simlog)       # already-shutdown simulators still got deleted
+        self.assertIn("delete refused once", simlog)           # and a refused delete was retried
+        self.assertConfined(r)
+
+    def test_expected_red_exit_does_not_stop_later_cases(self):
+        r = self.go({"exit": {"red-leak-global": 1}})          # any nonzero is "expected"; the log decides
+        self.assertEqual(r.exitfile("red-leak-global"), "1")
+        self.assertEqual(r.exitfile("red-recompute-off"), "65")
+        self.assertEqual(r.rc["s4"], 0)
+        self.assertEqual(r.conclusion, "success")
+
+    def test_failed_build_makes_its_cases_infrastructure_and_others_still_run(self):
+        r = self.go({"build_fail": ["lab"]})
+        for c in ("lab-off", "lab-on", "red-leak-global"):
+            self.assertEqual(r.exitfile(c), "infra:build-lab-65")
+        self.assertEqual(r.exitfile("red-recompute-off"), "65")
+        self.assertEqual(r.exitfile("normal"), "0")
+        self.assertIn("lab-on: INFRASTRUCTURE build-lab-65", r.verdicts())
+        self.assertIn("NOT MATCHED", r.verdicts())
+        self.assertEqual(r.conclusion, "failure")
+        self.assertConfined(r)
+
+    def test_simulator_create_failure_is_infrastructure(self):
+        r = self.go({"create_fail": ["red-leak-app"]})
+        self.assertEqual(r.exitfile("red-leak-app"), "infra:simctl-create")
+        self.assertEqual(r.exitfile("red-leak-test"), "65")
+        self.assertNotEqual(r.rc["s4"], 0)
+        self.assertIn("NOT MATCHED", r.verdicts())
+        self.assertEqual(r.conclusion, "failure")
+        self.assertConfined(r)
+
+    def test_infrastructure_failure_inside_a_red_case_is_not_green(self):
+        r = self.go({"infra_case": ["red-leak-app"]})
+        self.assertEqual(r.exitfile("red-leak-app"), "70")
+        self.assertIn("red-leak-app: exit 70 as expected", r.verdicts())   # the exit alone would pass...
+        self.assertIn("NOT MATCHED", r.verdicts())                         # ...the exact-outcome checker does not
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_red_case_that_passes_is_not_green(self):
+        r = self.go({"exit": {"red-recompute-on": 0}})
+        self.assertIn("red-recompute-on: xcodebuild exit 0, expected the intended test failure", r.verdicts())
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_green_case_with_a_failing_log_is_not_green(self):
+        r = self.go({"swap_log": {"lab-on": "red-recompute-on"}})
+        self.assertIn("NOT MATCHED", r.verdicts())
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_wrong_reason_is_not_green(self):
+        r = self.go({"swap_log": {"red-leak-app": "red-declared-lab-normal-build"}})
+        self.assertIn("NOT MATCHED", r.verdicts())
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_undeletable_simulator_fails_the_job_and_others_are_still_deleted(self):
+        r = self.go({"delete_fail_always": ["normal-optin"]})
+        self.assertEqual(r.exitfile("red-recompute-off"), "65")      # later cases still ran
+        self.assertNotEqual(r.rc["s4"], 0)                           # cases step reports the leak
+        self.assertNotEqual(r.rc["s6"], 0)                           # so does cleanup
+        left = [d["name"] for d in r.devices().values() if d["name"].startswith("scanlab-4242-1-") and d["udid"] != "SAME-TAG-PREEXISTING"]
+        self.assertEqual(left, ["scanlab-4242-1-normal-optin"])
+        self.assertEqual(r.conclusion, "failure")
+
+    def test_scratch_failure_half_way_is_cleaned_and_not_green(self):
+        def mutate(repo):
+            p = os.path.join(repo, "ios", "project.yml"); s = open(p).read()
+            open(p, "w").write(s.replace("SWIFT_ACTIVE_COMPILATION_CONDITIONS: INTERNAL\n", "SWIFT_ACTIVE_COMPILATION_CONDITIONS: INTERNAL OTHER\n"))
+        r = self.go(mutate=mutate)
+        self.assertNotEqual(r.rc["s2"], 0)
+        self.assertEqual(r.exitfile("red-leak-app"), "infra:build-leak-app-infra:no-project")
+        self.assertEqual(r.exitfile("normal"), "0")
+        self.assertEqual(r.conclusion, "failure")
+        self.assertConfined(r)
+
+    def test_cancel_records_the_case_deletes_its_simulator_and_cleanup_runs(self):
+        r = self.go({"sleep_case": "red-leak-app"}, cancel_in="scan_lab_ci.sh cases")
+        self.assertLess(r.cancel_secs, 7.5)
+        self.assertEqual(r.rc["s4"], 130)
+        self.assertEqual(r.exitfile("red-leak-app"), "infra:cancelled")
+        self.assertIsNone(r.exitfile("red-leak-test"))
+        self.assertEqual(r.outcomes["s5"], "skipped")                # judge does not run on cancel
+        self.assertEqual(r.rc["s6"], 0)                              # cleanup does
+        self.assertEqual(r.conclusion, "cancelled")
+        self.assertConfined(r)
+
+    def test_missing_prerequisites_fail_early_and_nothing_is_created(self):
+        for name, kw in [("no xcodegen", {"no_xcodegen": True}),
+                         ("wrong xcodegen", {"cfg": {"xcodegen_version": "2.49.0"}}),
+                         ("wrong Xcode", {"cfg": {"xcode_version": "27.0"}}),
+                         ("no DEVELOPER_DIR", {"env": {"DEVELOPER_DIR": "/nonexistent/Xcode_27.1.app/Contents/Developer"}}),
+                         ("no Duo", {"cfg": {"no_duo": True}}),
+                         ("self-hosted", {"env": {"RUNNER_ENVIRONMENT": "self-hosted"}})]:
+            with self.subTest(name):
+                r = self.go(kw.pop("cfg", None), **kw)
+                self.assertNotEqual(r.rc["pre"], 0)
+                self.assertEqual(r.outcomes["gen"], "skipped")
+                for s in ("s2", "s3", "s4", "s5"): self.assertEqual(r.outcomes[s], "skipped")
+                self.assertEqual(r.rc["s6"], 0)
+                self.assertNotIn("simctl create", open(r.calls).read())
+                self.assertNotIn("brew", r.out)
+                self.assertEqual(r.conclusion, "failure")
+                self.assertConfined(r)
+
+    def test_cleanup_alone_removes_leftovers_after_a_killed_step(self):
+        r = Run(self, {})
+        self.addCleanup(shutil.rmtree, r.t, True)
+        for s in r.steps[:4]:                                        # preflight, gen, scratch, build
+            p = r.run_step(s); p.communicate(timeout=120); self.assertEqual(p.returncode, 0)
+        st = json.load(open(r.state))                                # a case's simulator, left behind by a kill
+        st["devices"].append({"name": "scanlab-4242-1-lab-on", "udid": "LEFT-BEHIND", "state": "Booted"}); json.dump(st, open(r.state, "w"))
+        p = r.run_step(r.steps[6]); out, _ = p.communicate(timeout=120)
+        self.assertEqual(p.returncode, 0, out)
+        self.assertNotIn("LEFT-BEHIND", r.devices())
+        self.assertConfined(r)
+
+
+def make_base():
+    base = tempfile.mkdtemp(prefix="sl-ci-base-")
+    shutil.copytree(os.path.join(ROOT, "ios"), os.path.join(base, "ios"), ignore=shutil.ignore_patterns("__pycache__", "*.xcodeproj", "build", "DerivedData"))
+    os.makedirs(os.path.join(base, ".github", "workflows"))
+    shutil.copy(WORKFLOW, os.path.join(base, ".github", "workflows"))
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+    subprocess.run(["git", "init", "-q", base], check=True)
+    subprocess.run(["git", "-C", base, "add", "-A"], check=True)
+    subprocess.run(["git", "-C", base, "commit", "-qm", "base"], check=True, env=env)
+    return base
+
+
+if __name__ == "__main__":
+    import yaml
+    YAML = yaml.safe_load(open(WORKFLOW))
+    BASE = make_base()
+    try:
+        unittest.main(verbosity=2)
+    finally:
+        shutil.rmtree(BASE, True)

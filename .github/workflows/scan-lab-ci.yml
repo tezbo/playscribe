@@ -1,0 +1,73 @@
+name: Scan lab (experiment, branch only)
+
+# Test-only validation of the Scan lab experiment (OuterCoverScope, docs: qa/outercover-trailer/scan-accessory-test-plan.md).
+# Runs ONLY on a push to claude/scan-lab-ci-v5 that touches this file; never on main, a tag, a PR or a schedule, and it has no
+# workflow_dispatch. It builds the app and unit tests for the simulator, unsigned (CODE_SIGNING_ALLOWED=NO), in five
+# configurations, runs ten cases, each in its own test process on its own new simulator, and judges every case by exit
+# expectation plus exact test names, counts and failure reasons (ios/tools/qa/scan_lab_check.py). The shell lives in
+# ios/tools/qa/scan_lab_ci.sh, tested locally with mocks (ios/tools/qa/test_scan_lab_ci.sh). No secrets, no signing, no
+# upload to Apple, no deployment, nothing installed: the only output is a logs artifact kept 7 days. Simulator evidence only:
+# it says nothing about SwiftUI's registration lifecycle, what the system presents, a real Duo or App Review.
+on:
+  push:
+    branches: ['claude/scan-lab-ci-v5']
+    paths: ['.github/workflows/scan-lab-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan-lab-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    # Explicit bash = `bash --noprofile --norc -eo pipefail {0}` (the unspecified default is `bash -e {0}`, no pipefail).
+    shell: bash
+
+jobs:
+  scan-lab:
+    if: github.ref == 'refs/heads/claude/scan-lab-ci-v5'
+    runs-on: xcode-27
+    timeout-minutes: 150
+    env:
+      # Job-scoped Xcode choice: no sudo, no xcode-select, nothing changed on the machine.
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      XCODE_VERSION: '27.1'
+      # XcodeGen is NOT on the xcode-27-arm64 image (its Readme lists none; ios.yml brew-installs 2.48.0 each run).
+      # This job installs nothing, so preflight fails early unless the plan's approval-gated fallback is approved.
+      XCODEGEN_VERSION: '2.48.0'
+    # Each script step is `exec bash ...`: GitHub sends a cancel's SIGINT to the step's entry shell only, so the script
+    # must be that process for its trap to record the cancelled case and delete its simulator within the 7.5 s grace.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preflight (hosted runner, Xcode 27.1, XcodeGen 2.48.0, iPhone Duo + iOS 27.1; installs nothing)
+        id: pre
+        run: exec bash ios/tools/qa/scan_lab_ci.sh preflight
+      - name: Generate the project
+        id: gen
+        run: (cd ios && xcodegen generate)
+      - name: Scratch worktrees for the red builds (under this run's own RUNNER_TEMP folder)
+        if: ${{ !cancelled() && steps.gen.outcome == 'success' }}
+        run: exec bash ios/tools/qa/scan_lab_ci.sh scratch
+      - name: Build five configurations for testing (simulator, unsigned; every exit recorded)
+        if: ${{ !cancelled() && steps.gen.outcome == 'success' }}
+        run: exec bash ios/tools/qa/scan_lab_ci.sh build
+      - name: Run ten cases, each in its own process on its own new simulator (every exit recorded)
+        if: ${{ !cancelled() && steps.gen.outcome == 'success' }}
+        run: exec bash ios/tools/qa/scan_lab_ci.sh cases
+      - name: Judge every case (exit expectation, exact names, counts, reasons; infrastructure is never green)
+        if: ${{ !cancelled() && steps.gen.outcome == 'success' }}
+        run: exec bash ios/tools/qa/scan_lab_ci.sh judge
+      - name: Delete only this run's simulators and scratch worktrees
+        if: always()
+        run: exec bash ios/tools/qa/scan_lab_ci.sh cleanup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scan-lab-logs
+          path: logs/
+          retention-days: 7
+          if-no-files-found: warn
