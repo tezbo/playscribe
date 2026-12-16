@@ -43,6 +43,11 @@ const TOP = 3
 const MAX_LINE = 140
 const DLC = /\b(?:DLC|expansion|season pass|new (?:story|campaign|chapter|adventure|map|region|season))\b/i
 
+// A line that fixes or removes something, or says a thing is only being tested, never offers content ("Removed Season Pass level up screen", "Map input opening the Season Pass: We are testing a potential fix").
+const NOT_AN_OFFER = /^(?:[^:]{1,40}:\s*)?(?:remov|fix|resolv|address|correct|adjust|tweak)|\b(?:we are|we're) testing\b|\bpotential fix\b/i
+// A line that opens with a change verb is a new thing; prose ("Reactivate the weapon and take those fiends out of our skies!") only fills.
+const CHANGE_OPEN = /^(?:[^:]{1,40}:\s*)?(?:add|new|introduc|improv|enhanc|implement|now\b|you can|players can|unlock)/i
+
 const day = (iso: string) => iso.slice(0, 10)
 const clean = (t: string) => t.replace(/\s+/g, ' ').replace(/^[\s\-–—•*●▪➤>]+/, '').trim()
 
@@ -58,6 +63,7 @@ export const rollupSince = (gameId: string, releases: Release[], since: string):
     seen.add(k)
     list.push(line)
   }
+  const newCands: { line: RollupLine; open: boolean }[] = []
   for (const r of live) {
     const ps5 = r.platforms.find((p) => p.platform === 'ps5')!
     out.updates++
@@ -77,12 +83,14 @@ export const rollupSince = (gameId: string, releases: Release[], since: string):
         const text = clean(i.text)
         if (text.length > 220 || !usable(text)) continue
         const line = { text: cutAtWord(text, MAX_LINE), releaseId: r.id, at: day(r.announcedAt) }
-        if (c !== 'fixed' && (DLC.test(text) || DLC.test(s.title))) add(out.dlc, line)
-        else if (c === 'new') add(out.topNew, line)
+        if (c !== 'fixed' && !NOT_AN_OFFER.test(text) && (DLC.test(text) || DLC.test(s.title))) add(out.dlc, line)
+        else if (c === 'new') newCands.push({ line, open: CHANGE_OPEN.test(text) })
         else if (c === 'fixed') add(out.topFixes, line)
       }
     }
     if (!lines) out.withoutNotes++
   }
+  for (const c of newCands) if (c.open) add(out.topNew, c.line)
+  for (const c of newCands) if (!c.open) add(out.topNew, c.line)
   return out
 }
