@@ -72,21 +72,20 @@ struct HonestMissTests {
     }
 
     /// bug-143 (Jun, beta 4): Fortnite had six newest updates in a row with no notes, each row saying "No notes". A run of three or
-    /// more is said once above the list; its rows stay (state 1: never hidden) and drop their own "No notes", on screen and spoken.
+    /// more is said once above the list; its rows stay (state 1: never hidden) and drop their own "No notes" on screen, while
+    /// VoiceOver keeps it on each row (Iris).
     @Test func aRunOfThreeOrMoreNoNotesUpdatesIsOneLine() {
         let six = (0..<6).map { release("f\($0)", "Update 4\($0).00", .ps5, daysAgo: Double($0 * 7 + 1), notes: false) }
         let older = release("old", "Update 39.00", .ps5, daysAgo: 60, notes: true)
         #expect(HonestMiss.noNotesRun(six + [older]).count == 6)
-        #expect(HonestMiss.noNotesRunLine(six + [older]) == "No patch notes found for the last 6 updates.")
+        #expect(HonestMiss.noNotesRunLine(six + [older]) == "No patch notes found yet for the last 6 PS5 updates.")
         // The run starts at the newest: an update with notes on top means no run.
         #expect(HonestMiss.noNotesRunLine([older] + six) == nil)
         // Two in a row is not a run: each row keeps its own "No notes".
         #expect(HonestMiss.noNotesRunLine(Array(six.prefix(2)) + [older]) == nil)
-        #expect(HonestMiss.noNotesRunLine(Array(six.prefix(3))) == "No patch notes found for the last 3 updates.")
-        // A row inside the run leaves out "No notes" for VoiceOver too; outside a run it still says it.
-        let t = UpdateRowText(six[1])
-        #expect(!UpdateRowLabel.spoken(t, unread: false, release: six[1], noNotesSaid: true).contains("No notes"))
-        #expect(UpdateRowLabel.spoken(t, unread: false, release: six[1]).contains("No notes"))
+        #expect(HonestMiss.noNotesRunLine(Array(six.prefix(3))) == "No patch notes found yet for the last 3 PS5 updates.")
+        // VoiceOver still says "No notes" on a row inside the run (Iris): the spoken label does not depend on the run.
+        #expect(UpdateRowLabel.spoken(UpdateRowText(six[1]), unread: false, release: six[1]).contains("No notes"))
         // PC-only patches never count towards a PS5 run.
         let pc = (0..<3).map { release("p\($0)", "Patch \($0)", .pc, daysAgo: Double($0 + 1), notes: false) }
         #expect(HonestMiss.noNotesRunLine(pc) == nil)

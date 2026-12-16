@@ -56,7 +56,8 @@ struct UpdateRowLabel: View {
     var selected: Bool
     /// A hairline above this row, set on every row but the first.
     var divided = false
-    /// bug-143: the list already said "No patch notes found for the last N updates" above, so this row leaves out its "No notes".
+    /// bug-143: the list already says "No patch notes found yet for the last N PS5 updates" above, so this row leaves out its "No
+    /// notes" on screen (VoiceOver still reads it).
     var noNotesSaid = false
 
     static let nameFont = Font.custom("InstrumentSans-Bold", size: 17, relativeTo: .headline)
@@ -113,15 +114,16 @@ struct UpdateRowLabel: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Self.spoken(t, unread: unread, release: release, noNotesSaid: noNotesSaid))
+        // VoiceOver keeps "No notes" inside a run too (Iris): a reader may reach this row without hearing the line above.
+        .accessibilityLabel(Self.spoken(t, unread: unread, release: release))
     }
 
     /// VoiceOver reads the row in its visual order: patch, New, headline, date, PS5 line.
-    static func spoken(_ t: UpdateRowText, unread: Bool, release: Release, noNotesSaid: Bool = false) -> String {
+    static func spoken(_ t: UpdateRowText, unread: Bool, release: Release) -> String {
         var parts = [t.title]
         if unread { parts.append("New") }
         if let h = t.headline { parts.append(h) }
-        if t.noNotes && !noNotesSaid { parts.append(HonestMiss.rowNoNotes) }
+        if t.noNotes { parts.append(HonestMiss.rowNoNotes) }
         parts.append(t.spokenDate)
         if let s = t.status { parts.append(s) }
         if let l = release.ps4Label, !release.isPS4PlayingOnPS5 { parts.append(l) }

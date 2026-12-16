@@ -19,10 +19,11 @@ enum HonestMiss {
     static let noNotesRunMinimum = 3
 
     /// One line above the list for a run of three or more, said once in place of "No notes" on each of those rows. The rows stay
-    /// (state 1: never hidden), each still opens its update. Nil for a shorter run.
+    /// (state 1: never hidden), each still opens its update, and VoiceOver still says "No notes" on each row (Iris: a reader who
+    /// swipes straight to a row may never hear this line). "Yet", as N-12: Playscribe keeps looking. Nil for a shorter run.
     static func noNotesRunLine(_ newestFirst: [Release]) -> String? {
         let n = noNotesRun(newestFirst).count
-        return n >= noNotesRunMinimum ? "No patch notes found for the last \(n) updates." : nil
+        return n >= noNotesRunMinimum ? "No patch notes found yet for the last \(n) PS5 updates." : nil
     }
 
     /// The update page, where the notes would be.
