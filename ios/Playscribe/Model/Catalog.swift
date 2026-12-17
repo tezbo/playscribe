@@ -361,6 +361,15 @@ nonisolated enum BreakReason: String, Codable, CaseIterable, Hashable, Identifia
         case .drifted: "Just drifted off"
         }
     }
+    /// bug-164 (Jun, Takashi): the reason after the date on the game page's status line, so the player sees it was heard
+    /// ("Owned, taking a break since Oct 2026, waiting for new content").
+    var statusClause: String {
+        switch self {
+        case .bug: "after a bug or crash"
+        case .waitingForContent: "waiting for new content"
+        case .drifted: "drifted off"
+        }
+    }
     /// The quiet line the comeback page shows back ("You took a break for a bug or crash.").
     var sentence: String {
         switch self {
@@ -446,6 +455,16 @@ nonisolated enum PlayStatus: Codable, Hashable {
         }
     }
 
+    /// bug-164 (Iris): what the rail's Status button adds after the ownership ("Status: Owned, taking a break").
+    var spokenClause: String {
+        switch self {
+        case .unset: ""
+        case .playing: ", playing now"
+        case .onBreak: ", taking a break"
+        case .finished: ", finished"
+        }
+    }
+
     var since: Date? {
         switch self {
         case let .onBreak(_, s), let .finished(s): s
@@ -476,7 +495,7 @@ nonisolated enum PlayStatus: Codable, Hashable {
         switch self {
         case .unset: "Owned"
         case .playing: "Owned, playing now"
-        case let .onBreak(_, since): "Owned, taking a break since \(monthFormat(since))"
+        case let .onBreak(reason, since): "Owned, taking a break since \(monthFormat(since))\(reason.map { ", \($0.statusClause)" } ?? "")"
         case let .finished(since): "Owned, finished in \(monthFormat(since))"
         }
     }

@@ -462,6 +462,23 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
     launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
   done ;;
+reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names the break reason, and the rail Status menu on a break shows every row (taller popover, scroll indicator flash): Closed std + AX5, Book std, Tabletop std + AX5
+  menuopen() { sim-use tap "#rail.status" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; }
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    for r in reason content drifted; do
+      launch -qaRoute playstatus/dawnwalker/$r -UIPreferredContentSizeCategoryName $c; sleep 4; snap reasonmenu 1-line-$r-closed-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "taking a break|rail.status" | head -3 | sed "s/^/reasonmenu line-$r-$n words: /"
+      [ "$n" = AX5 ] && break
+    done
+    menuopen; snap reasonmenu 2-menu-closed-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E "railMenuRow|railMenuList" | head -20 | sed "s/^/reasonmenu menu-closed-$n: /"
+  done
+  launch -qaRoute playstatus/dawnwalker/content -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; menuopen; snap reasonmenu 3-menu-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -E "railMenuRow|railMenuList|pose:" | head -20 | sed "s/^/reasonmenu menu-book-std: /"
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute playstatus/dawnwalker/content -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; menuopen; snap reasonmenu 4-menu-tabletop-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -E "railMenuRow|railMenuList|pose:" | head -20 | sed "s/^/reasonmenu menu-tabletop-$n: /"
+  done ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'
