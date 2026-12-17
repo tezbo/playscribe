@@ -71,4 +71,17 @@ struct ReaderPlateFitTests {
         #expect(!AppModel.nameCarriesVersion("Respec with Draught of Mind", version: "9.9"))
         #expect(!AppModel.nameCarriesVersion("Update 9.9", version: nil))
     }
+
+    /// The headline is the last text the plate cuts: three lines at accessibility sizes, then two, then one, each only after the
+    /// body line, the update name and the title have stepped down (bug-tabletop-update-page-headline-cut).
+    @Test func headlineStepsThreeToTwoToOneAfterEverythingElse() {
+        let levels = ReaderPlateFit.levels
+        #expect(ReaderBody.axHeadlineLines == 3)
+        let two = levels.firstIndex { $0.subtitleLines == 2 }!
+        let one = levels.firstIndex { $0.subtitleLines == 1 }!
+        let titleCut = levels.firstIndex { $0.titleLines == 1 }!
+        let nameCut = levels.firstIndex { $0.nameLines == 1 }!
+        #expect(nameCut < titleCut && titleCut <= two && two < one)
+        #expect(levels.dropFirst(one).allSatisfy { $0.subtitleLines == 1 })
+    }
 }

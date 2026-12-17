@@ -138,6 +138,11 @@ enum ReaderBody {
     /// half empty ("Introduced Brittle Ice, a fragile ice block that cracks…" with room beside it, Jun beta 3 still 17), so
     /// its character ceiling is the two lines and the line cap does the rest.
     static let headlineLimit = 130
+    /// bug-tabletop-update-page-headline-cut (Jun, Takashi): at accessibility sizes the stage drew the headline on one line
+    /// ("Power to Thrusters trait lasts for 15s…") with 100 pt of empty stage above the plate. It starts on three whole-word
+    /// lines and the plate fit (ReaderPlateFit) steps it to two and then one only when the room needs it, after the body line, the
+    /// update name and the title.
+    static let axHeadlineLines = 3
     static func title(_ t: String, limit: Int = titleLimit) -> String {
         guard t.count > limit else { return t }
         let head = String(t.prefix(limit))
@@ -352,7 +357,7 @@ struct TabletopReaderStage: View {
                 // in every pose). The stage takes no touches, so it cannot scroll. VoiceOver and the full text keep everything.
                 let fit = ReaderPlateFit.levels[min(plateLevel, ReaderPlateFit.levels.count - 1)]
                 readerPlate(section, release: release, titleLines: fit.titleLines ?? (typeSize.isAccessibilitySize ? 2 : 4),
-                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? 1 : 2), dropsBody: fit.dropsBody,
+                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? ReaderBody.axHeadlineLines : 2), dropsBody: fit.dropsBody,
                             nameLines: fit.nameLines)
                     .dynamicTypeSize(...fit.typeCap)
                     .fixedSize(horizontal: false, vertical: true)
@@ -525,6 +530,7 @@ nonisolated enum ReaderPlateFit {
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true),
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1, dropsBody: true, nameLines: 1),
