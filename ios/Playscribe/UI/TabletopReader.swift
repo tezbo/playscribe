@@ -56,6 +56,14 @@ enum ReaderTitle {
 }
 
 extension AppModel {
+    /// True when `name` already carries `version` as a whole word ("Update 9.9" and "9.9"), as the version chip's rule does
+    /// (`Release.versionChip(beside:)`): outer punctuation is ignored, the dots inside the number are not.
+    nonisolated static func nameCarriesVersion(_ name: String, version: String?) -> Bool {
+        guard let v = version?.trimmingCharacters(in: .whitespaces), !v.isEmpty else { return false }
+        let words = name.replacingOccurrences(of: "\u{2060}", with: "").split(whereSeparator: { $0 == " " || $0 == "\u{00A0}" })
+        return words.contains { $0.trimmingCharacters(in: .punctuationCharacters) == v }
+    }
+
     /// The release the Reader shows: the focused one, else the newest On PS5 release.
     func readerRelease(_ gameID: String) -> Release? {
         // QA "no-notes" hides the whole history, so the stage agrees with the lower half (it showed a real release headline over "No updates yet").
@@ -165,7 +173,7 @@ struct TabletopReaderStage: View {
     /// The stage's text block on its ink plate (see the body): eyebrow, PS5 status, title, the overview's headline and one body
     /// cut. `titleLines` and `subtitleLines` let the body pick the first version that fits the stage.
     @ViewBuilder
-    private func readerPlate(_ section: ReaderSection, release: Release?, titleLines: Int, subtitleLines: Int, dropsBody: Bool = false) -> some View {
+    private func readerPlate(_ section: ReaderSection, release: Release?, titleLines: Int, subtitleLines: Int, dropsBody: Bool = false, nameLines: Int? = nil) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             // Eyebrow: the game and the date; the release itself is the title below.
             // At accessibility sizes the name is one line cut on a whole word ("The Blood of…"), never "The Blood of Daw…", and the date keeps its place.
@@ -192,12 +200,26 @@ struct TabletopReaderStage: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(release.map { r in "\(eyebrow), \((r.isPS5Listed ? r.ps5Date : r.latestDate).dayMonthOrYear)" } ?? eyebrow)
             .accessibilityAddTraits(.isStaticText)
+            // bug-161 (Iris): on a section page (not the overview, whose title is the name) the update's name sits right under the
+            // eyebrow, in full ink at the eyebrow's weight (the patch name stays the most prominent line), whole words only: two
+            // lines at accessibility sizes, one otherwise. VoiceOver reads it through the release title element below, so it is hidden here.
+            if let r = release, section.id != "overview", !r.displayName.trimmingCharacters(in: .whitespaces).isEmpty {
+                WholeWordText(text: r.displayName.trimmingCharacters(in: .whitespaces), font: PlayscribeFont.subheadline.weight(.semibold),
+                              lines: nameLines ?? (typeSize.isAccessibilitySize ? 2 : 1), color: PlayscribeRole.textPrimary)
+                    .accessibilityHidden(true)
+                    .accessibilityIdentifier("stageUpdateName")
+            }
             // Pose parity (gate #592, Card B): the stage says the update's PS5 state, as the update page does in every
             // other pose, with the PS5 number only when the PS5 row has one (never a PC number). Two words apart, never a dot.
             // At accessibility sizes it is one short line, "Out on PS5  01.004.000", capped at AX3 so the half-height stage
             // keeps the eyebrow (fccccaa); VoiceOver reads the full wording either way.
             if let r = release {
-                let status = PS5StatusLines(r)
+                // bug-161 (Iris): a name that already carries the PS5 version ("Update 9.9") takes it off the status line.
+                let status: PS5StatusLines = {
+                    var s = PS5StatusLines(r)
+                    if section.id != "overview", AppModel.nameCarriesVersion(r.displayName, version: r.ps5Version) { s.version = nil }
+                    return s
+                }()
                 Group {
                     if typeSize.isAccessibilitySize {
                         // A reported build is longer ("Reported as 01.006.000", Iris on #619): it drops below the status rather
@@ -330,7 +352,8 @@ struct TabletopReaderStage: View {
                 // in every pose). The stage takes no touches, so it cannot scroll. VoiceOver and the full text keep everything.
                 let fit = ReaderPlateFit.levels[min(plateLevel, ReaderPlateFit.levels.count - 1)]
                 readerPlate(section, release: release, titleLines: fit.titleLines ?? (typeSize.isAccessibilitySize ? 2 : 4),
-                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? 1 : 2), dropsBody: fit.dropsBody)
+                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? 1 : 2), dropsBody: fit.dropsBody,
+                            nameLines: fit.nameLines)
                     .dynamicTypeSize(...fit.typeCap)
                     .fixedSize(horizontal: false, vertical: true)
                     // Keyed on the level too, so a step that leaves the height unchanged (a title already on one line) is
@@ -490,6 +513,9 @@ nonisolated enum ReaderPlateFit {
         /// bug-156 item 14: at accessibility sizes the plate first tries one body line under the title; the first step down drops
         /// it again, so the line is only ever drawn whole and never pushes the title, status or eyebrow out of the room.
         var dropsBody: Bool = false
+        /// bug-161: the update name on a section page is 2 lines at accessibility sizes (1 otherwise); the step after the body is
+        /// to draw it on one line, before the title is cut.
+        var nameLines: Int? = nil
     }
 
     nonisolated struct Measure: Equatable, Sendable { var level: Int; var height: CGFloat }
@@ -497,10 +523,11 @@ nonisolated enum ReaderPlateFit {
     static let levels: [Level] = [
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5),
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true),
-        Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5, dropsBody: true),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3, dropsBody: true),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1, dropsBody: true),
+        Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1, dropsBody: true, nameLines: 1),
     ]
 
     /// The level to draw next: one step down while the drawn plate is taller than the room (half a point of slack), never past

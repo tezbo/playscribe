@@ -53,4 +53,22 @@ struct ReaderPlateFitTests {
         for l in levels.dropFirst() { #expect(l.dropsBody) }
         #expect(ReaderPlateFit.next(level: 0, plateHeight: 240, room: 170) == 1)
     }
+
+    /// bug-161 (Iris): after the body line the update name goes to one line, and only then is the title cut.
+    @Test func updateNameStepsToOneLineBeforeTheTitleIsCut() {
+        let levels = ReaderPlateFit.levels
+        let nameStep = levels.firstIndex { $0.nameLines == 1 }!
+        let titleCut = levels.firstIndex { $0.titleLines == 1 }!
+        #expect(levels.firstIndex { $0.dropsBody }! < nameStep)
+        #expect(nameStep < titleCut)
+        for l in levels[nameStep...] { #expect(l.nameLines == 1) }
+    }
+
+    @Test func nameCarriesVersionIsAWholeWordMatch() {
+        #expect(AppModel.nameCarriesVersion("Update 9.9", version: "9.9"))
+        #expect(AppModel.nameCarriesVersion("Patch 1.0302256.", version: "1.0302256"))
+        #expect(!AppModel.nameCarriesVersion("Update 9.99", version: "9.9"))
+        #expect(!AppModel.nameCarriesVersion("Respec with Draught of Mind", version: "9.9"))
+        #expect(!AppModel.nameCarriesVersion("Update 9.9", version: nil))
+    }
 }
