@@ -77,8 +77,10 @@ export const notesUnreadable = (gameId: string, releases: Release[]): boolean =>
  * s-notes-barred-games-link-the-notes: the studio's own notes page (registry `notesLink`) while the game's newest live PS5 update has no
  * notes, or the game has no live PS5 update at all. Absent once notes arrive, so a link never sits beside notes we can read.
  */
+const looseLinks = JSON.parse(readFileSync(new URL('./sources/notes-links.json', import.meta.url), 'utf8')) as Record<string, string>
+
 export const notesLinkOf = (gameId: string, releases: Release[]): string | undefined => {
-  const url = registry.games[gameId]?.notesLink
+  const url = registry.games[gameId]?.notesLink ?? looseLinks[gameId]
   if (!url || !url.startsWith('https://')) return undefined
   const newest = releases.find((r) => !r.ps4 && r.platforms.some((p) => p.platform === 'ps5' && p.status === 'live'))
   return newest && newest.notes.some((s) => s.items.length > 0) ? undefined : url
