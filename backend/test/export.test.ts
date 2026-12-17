@@ -121,5 +121,7 @@ test('s-notes-barred-games-link-the-notes: notesLink shows only while the newest
   assert.equal(notesLinkOf('fortnite', []), 'https://www.fortnite.com/news', 'no live PS5 update yet still links')
   assert.equal(notesLinkOf('fortnite', [rel(2)]), undefined, 'notes arrived: no link beside them')
   assert.equal(notesLinkOf('dawnwalker', [rel(0)]), undefined, 'a game with no notesLink')
+  assert.equal(notesLinkOf('fall-guys-119313', [rel(0)]), 'https://fallguys.com/news', 'a game with no registry entry links from notes-links.json')
+  for (const [id, u] of Object.entries(JSON.parse(readFileSync(new URL('../src/sources/notes-links.json', import.meta.url), 'utf8')) as Record<string, string>)) if (!id.startsWith('_')) assert.match(u, /^https:\/\/[^/ ]+\//, `${id} link is a plain https address`)
   for (const [id, g] of Object.entries(registry.games)) if (g.notesLink) assert.match(g.notesLink, /^https:\/\/[^/ ]+\//, `${id} notesLink is a plain https address`)
 })
