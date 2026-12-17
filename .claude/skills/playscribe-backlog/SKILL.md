@@ -30,7 +30,7 @@ Every sprint states one goal in plain words, with no team shorthand: the value e
 
 ## Largest text (AX5) in proportion
 
-Terry, 18 Dec 2026. Largest text stays in the release gate, unchanged. A PR shoots at AX5 only the poses it touches. A cut or covered page is a bug and ranks high. Largest-text polish that is neither ranks by player value like any other card; it never jumps the queue because of its text size.
+Terry, 18 Dec 2026. Largest text stays in the release gate, unchanged. A PR shoots at AX5 only the poses it touches; a change to a shared component (a font role, chips, a stage plate, the rail, a shared card) touches every pose and screen that uses it. The screen-diffs compare keeps running on every UI PR. A cut or covered page is a bug and ranks high. Largest-text polish that is neither ranks by player value like any other card; it never jumps the queue because of its text size.
 
 ## Grooming, twice a sprint (day two and at the close)
 
