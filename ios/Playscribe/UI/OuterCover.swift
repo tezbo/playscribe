@@ -1,3 +1,4 @@
+import AVFoundation
 import OSLog
 import SwiftUI
 
@@ -220,6 +221,7 @@ private struct OuterCoverModifier: ViewModifier {
                 ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
                     .onAvailabilityChange { OuterCoverAvailability.shared.report(.external, $0) }
             }
+            .overlay(alignment: .bottomTrailing) { ReadingCameraHost(model: model) }
             .onAppear { OuterCoverAvailability.shared.registered = true }
         }
     }
@@ -250,8 +252,12 @@ enum OuterCoverScope {
     static func scannerScoped(receiptName: String?) -> Bool { BuildChannel.showsCrashTest(receiptName: receiptName) }
     static func rootKinds(scannerScoped: Bool) -> [Kind] { scannerScoped ? [.external] : [.external, .camera] }
     /// Only the genuine scanner, never the simulated scan's fixed feed, which is not a capture.
-    static func scannerKinds(scannerScoped: Bool, genuineScanner: Bool) -> [Kind] {
-        scannerScoped && genuineScanner ? [.camera] : []
+    /// With the beta's reading camera on, the reading preview carries the camera kind instead (one declaration at most).
+    static func scannerKinds(scannerScoped: Bool, genuineScanner: Bool, readingCamera: Bool = false) -> [Kind] {
+        scannerScoped && genuineScanner && !readingCamera ? [.camera] : []
+    }
+    static func readingKinds(scannerScoped: Bool, readingCamera: Bool) -> [Kind] {
+        ReadingCamera.active(scannerScoped: scannerScoped, switchOn: readingCamera) ? [.camera] : []
     }
 }
 
@@ -260,9 +266,11 @@ enum OuterCoverScope {
 struct ScannerCoverAccessory: ViewModifier {
     let model: AppModel
     @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
+    @AppStorage(ReadingCamera.key) private var readingCamera = false
 
     @ViewBuilder func body(content: Content) -> some View {
-        if OuterCoverScope.scannerKinds(scannerScoped: OuterCoverScope.scannerScoped, genuineScanner: true).contains(.camera) {
+        if OuterCoverScope.scannerKinds(scannerScoped: OuterCoverScope.scannerScoped, genuineScanner: true,
+                                        readingCamera: readingCamera).contains(.camera) {
             let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
             content.sceneAccessory {
                 CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
@@ -270,6 +278,111 @@ struct ScannerCoverAccessory: ViewModifier {
             }
         } else {
             content
+        }
+    }
+}
+
+/// TestFlight beta only (Terry 18 Dec: "Let's fake it for the beta and keep thinking about the right way to go about it prior to
+/// App Store release"). With the Settings switch "Keep the outer cover on while reading" on, a small live camera preview sits in
+/// the inner display's corner while the app is active, and the camera capture accessory is declared on it, so a real Duo can show
+/// the outer cover while the player reads. The camera light is on while it runs; nothing is recorded or kept. Never in App Store
+/// builds or on the simulator (OuterCoverScope.scannerScoped), and off until the tester turns it on. Must be replaced before any
+/// App Store submission (s-08-outer-cover-drop-camera-route).
+enum ReadingCamera {
+    static let key = "outerCoverReadingCamera"
+    /// Terry 18 Dec: "Try to hide the camera preview". Off (default): the preview is 2 pt and nearly transparent. iPhone may
+    /// refuse the outer display without visible capture UI; then this switch shows the 44 pt preview without a new build.
+    static let visibleKey = "outerCoverReadingCameraVisible"
+    static func side(visible: Bool) -> CGFloat { visible ? 44 : 2 }
+    static func opacity(visible: Bool) -> Double { visible ? 1 : 0.02 }
+    static func active(scannerScoped: Bool, switchOn: Bool) -> Bool { scannerScoped && switchOn }
+}
+
+/// The preview's capture session, run off the main thread. Video input only, no outputs: frames are shown, never kept.
+nonisolated final class ReadingCameraSession: @unchecked Sendable {
+    let session = AVCaptureSession()
+    private let queue = DispatchQueue(label: "co.codeconnectors.playscribe.reading-camera")
+    private var configured = false
+
+    func start() {
+        queue.async { [self] in
+            guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
+                OuterCoverLog.note("reading camera: no camera permission"); return
+            }
+            if !configured { configure() }
+            if !session.isRunning { session.startRunning() }
+            OuterCoverLog.note("reading camera running=\(session.isRunning)")
+        }
+    }
+
+    func stop() {
+        queue.async { [self] in
+            if session.isRunning { session.stopRunning(); OuterCoverLog.note("reading camera stopped") }
+        }
+    }
+
+    private func configure() {
+        configured = true
+        session.beginConfiguration()
+        session.sessionPreset = .low
+        if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+           let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) {
+            session.addInput(input)
+        } else {
+            OuterCoverLog.note("reading camera: no camera input")
+        }
+        session.commitConfiguration()
+    }
+}
+
+private struct ReadingCameraPreview: UIViewRepresentable {
+    let session: AVCaptureSession
+
+    func makeUIView(context: Context) -> PreviewView {
+        let v = PreviewView()
+        v.previewLayer.session = session
+        v.previewLayer.videoGravity = .resizeAspectFill
+        return v
+    }
+
+    func updateUIView(_ v: PreviewView, context: Context) {}
+
+    final class PreviewView: UIView {
+        override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+        var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+    }
+}
+
+/// The reading camera's preview, in the corner of every screen while the switch is on. Not a control: it takes no touches.
+private struct ReadingCameraHost: View {
+    let model: AppModel
+    @AppStorage(ReadingCamera.key) private var switchOn = false
+    @AppStorage(ReadingCamera.visibleKey) private var visible = false
+    @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
+    @Environment(\.scenePhase) private var phase
+    @State private var camera = ReadingCameraSession()
+
+    var body: some View {
+        if OuterCoverScope.readingKinds(scannerScoped: OuterCoverScope.scannerScoped, readingCamera: switchOn).contains(.camera) {
+            let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
+            ReadingCameraPreview(session: camera.session)
+                .frame(width: ReadingCamera.side(visible: visible), height: ReadingCamera.side(visible: visible))
+                .clipShape(RoundedRectangle(cornerRadius: visible ? 10 : 1, style: .continuous))
+                .overlay {
+                    if visible { RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(.white.opacity(0.7), lineWidth: 1) }
+                }
+                .opacity(ReadingCamera.opacity(visible: visible))
+                .padding(visible ? 12 : 0)
+                .allowsHitTesting(false)
+                .accessibilityElement()
+                .accessibilityLabel("Camera on for the outer cover, beta test")
+                .sceneAccessory {
+                    CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                        .onAvailabilityChange { OuterCoverAvailability.shared.report(.camera, $0) }
+                }
+                .onAppear { camera.start() }
+                .onDisappear { camera.stop() }
+                .onChange(of: phase) { _, p in if p == .active { camera.start() } else { camera.stop() } }
         }
     }
 }

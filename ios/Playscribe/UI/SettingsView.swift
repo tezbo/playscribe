@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import UIKit
 
@@ -307,6 +308,7 @@ struct SettingsView: View {
 
                     #if INTERNAL
                     if BuildChannel.showsCrashTest { CrashTestSection() }
+                    if OuterCoverScope.scannerScoped { ReadingCameraSection() }
                     if BuildChannel.showsOuterCoverCheck { OuterCoverCheckSection() }
                     #endif
 
@@ -468,6 +470,36 @@ private struct CrashTestSection: View {
             Text("Crash report test (TestFlight and development builds)")
         } footer: {
             Text("Checks whether Apple delivers a crash report when “Share with App Developers” is off. Reports can take up to a day to arrive.")
+        }
+    }
+}
+
+/// TestFlight beta only (ReadingCamera): the switch that keeps a small camera preview running so the outer cover can show while
+/// reading. Asks for camera access when first turned on.
+private struct ReadingCameraSection: View {
+    @AppStorage(ReadingCamera.key) private var switchOn = false
+    @AppStorage(ReadingCamera.visibleKey) private var visible = false
+
+    var body: some View {
+        Section {
+            Toggle("Keep the outer cover on while reading", isOn: $switchOn)
+                .frame(minHeight: 52)
+                .accessibilityIdentifier("readingCamera")
+                .onChange(of: switchOn) { _, on in
+                    guard on, AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else { return }
+                    Task {
+                        if !(await AVCaptureDevice.requestAccess(for: .video)) { switchOn = false }
+                    }
+                }
+            if switchOn {
+                Toggle("Show the camera preview", isOn: $visible)
+                    .frame(minHeight: 52)
+                    .accessibilityIdentifier("readingCameraVisible")
+            }
+        } header: {
+            Text("Outer cover test (TestFlight only)")
+        } footer: {
+            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery. Nothing is recorded.")
         }
     }
 }

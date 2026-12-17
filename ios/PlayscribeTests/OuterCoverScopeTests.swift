@@ -42,4 +42,27 @@ struct OuterCoverScopeTests {
         #expect(!S.scannerScoped)
         #endif
     }
+
+    @Test("Beta reading camera: only on scoped builds with the switch on, and then the scanner declares nothing")
+    func readingCamera() {
+        #expect(S.readingKinds(scannerScoped: true, readingCamera: true) == [.camera])
+        #expect(S.readingKinds(scannerScoped: true, readingCamera: false).isEmpty)
+        #expect(S.readingKinds(scannerScoped: false, readingCamera: true).isEmpty)
+        #expect(S.scannerKinds(scannerScoped: true, genuineScanner: true, readingCamera: true).isEmpty)
+        for scoped in [true, false] {
+            for reading in [true, false] {
+                let n = (S.rootKinds(scannerScoped: scoped) + S.scannerKinds(scannerScoped: scoped, genuineScanner: true, readingCamera: reading)
+                         + S.readingKinds(scannerScoped: scoped, readingCamera: reading)).filter { $0 == .camera }.count
+                #expect(n == 1)
+            }
+        }
+    }
+
+    @Test("The reading preview is hidden unless the tester shows it")
+    func readingPreviewSize() {
+        #expect(ReadingCamera.side(visible: false) == 2)
+        #expect(ReadingCamera.opacity(visible: false) < 0.05)
+        #expect(ReadingCamera.side(visible: true) == 44)
+        #expect(ReadingCamera.opacity(visible: true) == 1)
+    }
 }
