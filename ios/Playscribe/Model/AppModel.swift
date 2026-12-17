@@ -272,7 +272,8 @@ final class AppModel {
     var messageFrame: CGRect?
     /// Frame, in global coordinates, of a card pinned at the bottom of the screen (the first alerts offer), nil while none
     /// shows. The pill and toasts sit 8 pt above it wherever they overlap it sideways (bug-158, Iris).
-    var pinnedCardFrame: CGRect?
+    var pinnedCard: (id: UUID, frame: CGRect)?
+    var pinnedCardFrame: CGRect? { pinnedCard?.frame }
     /// The tab Search was opened from, so Search can go back to it (Terry, 0.2.0 build 5).
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
