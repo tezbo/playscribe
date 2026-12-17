@@ -92,6 +92,9 @@ export const headlineOf = (line: string | undefined): string | null => {
  * that isn't a status page (Epic's status incident for a Fortnite version is the version's evidence, not its notes). Terry, 17 Dec.
  */
 /** What the tap-through shows for an unreadable game: the update's own notes page (exact), the studio's general page, or nothing. */
+/** The app doesn't show the `notesLink` row yet (Theo, 17 Dec), so "Official page linked." would promise a link the player can't find. Set true in the PR that ships the app row. */
+export const GENERAL_LINK_ALERT = false
+
 export type NotesLinked = false | 'exact' | 'general'
 
 export const linksOfficialNotes = (links: { ps5Page?: string } | undefined): boolean => {
@@ -170,7 +173,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes && !unreadable) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable, linksOfficialNotes(release.links) ? 'exact' : registry.games[release.gameId]?.notesLink ? 'general' : false),
+      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable, linksOfficialNotes(release.links) ? 'exact' : GENERAL_LINK_ALERT && registry.games[release.gameId]?.notesLink ? 'general' : false),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
