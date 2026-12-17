@@ -1015,6 +1015,13 @@ lead22) # bug-156 item 22 (Iris): at AX3+ the newest update leads the one-column
     launch -qaRoute add-via-search/$g -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 30; l22 "$g tabletop ax5"; snap lead22 $g-3-tabletop-ax5
   done
   launch -qaRoute add-via-search/408819 -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 180 portrait; sleep 30; l22 "408819 open portrait ax5"; snap lead22 408819-4-openportrait-ax5 ;;
+pill158) # bug-158 (Iris A): the N-7 pill sits 8 pt above the pinned alerts offer, never over its buttons (Closed std + AX5, Tabletop std); in Tabletop it stays below the fold
+  pf158() { echo "pill158 $1: pill $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'newOnPS5Pill' | grep -o '([0-9, x]*)') | offer $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'alertsOffer' | grep -o '([0-9, x]*)') | buttons $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Turn on|Not now' | grep -o '([0-9, x]*)' | tr '\n' ' ')"; }
+  launch -qaRoute add-game-offer/pill; sleep 7; pf158 "closed std"; snap pill158 1-closed-std
+  launch -qaRoute add-game-offer/pill -UIPreferredContentSizeCategoryName $AX5; sleep 7; pf158 "closed ax5"; snap pill158 2-closed-ax5
+  launch -qaRoute add-game-offer/pill -qaOrientation portrait; fold 90 portrait; sleep 9; pf158 "tabletop std"; snap pill158 3-tabletop-std
+  # Iris: at AX sizes in Tabletop the offer sits in the page (bug-135), so the pill stays at the bottom edge and the page ends above it.
+  launch -qaRoute add-game-offer/pill -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 9; snap pill158 4-tabletop-ax5 ;;
 check159) # bug-159: the Outer display check in Settings after the Duo was opened (Closed std + AX5): the answer line and each row, whole words
   c159() { echo "check159 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Answer|Cause|Offered now|Ever offered|Cover drew|Registered|Screens with' | cut -c1-160 | tr '\n' ';')"; }
   # Swipe until the section's header sits in the top part of the screen (small swipes, so it stops there), then shoot the

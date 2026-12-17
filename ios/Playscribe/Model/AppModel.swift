@@ -270,6 +270,10 @@ final class AppModel {
     /// Frame of the pill and toasts in global coordinates, nil while none shows. A Library page that the frame overlaps ends
     /// its scroll view 12 pt above its top edge.
     var messageFrame: CGRect?
+    /// Frame, in global coordinates, of a card pinned at the bottom of the screen (the first alerts offer), nil while none
+    /// shows. The pill and toasts sit 8 pt above it wherever they overlap it sideways (bug-158, Iris).
+    var pinnedCard: (id: UUID, frame: CGRect)?
+    var pinnedCardFrame: CGRect? { pinnedCard?.frame }
     /// The tab Search was opened from, so Search can go back to it (Terry, 0.2.0 build 5).
     var searchReturnTab: AppTab = .library
     func leaveSearch() { if nav.tab == .search { nav.tab = searchReturnTab == .search ? .library : searchReturnTab } }
@@ -1590,7 +1594,11 @@ final class AppModel {
         case "add-game-3-updates": resetToAddGameDemo(gameID: parts.first)
         // QA (INTERNAL): as add-game-3-updates with the "Added ... Undo" toast already gone, so a still shows the pinned alerts offer
         // (and the front cover under it in Closed portrait) instead of the toast holding it back. `add-game-offer/<game>`.
-        case "add-game-offer": resetToAddGameDemo(gameID: parts.first); toastClear()
+        // `add-game-offer[/<game>]/pill` also holds the N-7 pill, which sits above the pinned offer (bug-158).
+        case "add-game-offer":
+            let game = parts.first == "pill" ? nil : parts.first
+            resetToAddGameDemo(gameID: game); toastClear()
+            if parts.contains("pill") { holdQAPill() }
         // QA (INTERNAL, #436): "tile-states" is the one-update demo plus a "Plays on PS5" tile, a "Not on PS5" tile, and the
         // unread game turned into a Wishlist tile, so every tile pill kind shows in the Library.
         case "tile-states":

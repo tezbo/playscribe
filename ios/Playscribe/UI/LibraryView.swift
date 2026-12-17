@@ -2231,6 +2231,7 @@ private struct EarlyAlertsOffer: ViewModifier {
 /// The first alerts offer's card: pinned as the Library's bottom inset, or (Tabletop at accessibility sizes, bug-135) in the page.
 struct EarlyOfferCard: View {
     @Environment(AppModel.self) private var model
+    @State private var pinID = UUID()
     @Environment(\.duo) private var duo
     @Environment(\.railWidth) private var railWidth
     var inPage: Bool
@@ -2255,12 +2256,16 @@ struct EarlyOfferCard: View {
                     LinearGradient(colors: [PlayscribeRole.bg.opacity(0), PlayscribeRole.bg], startPoint: .top, endPoint: .bottom)
                         .frame(height: 20).offset(y: -20).allowsHitTesting(false)
                 }
+                // bug-158 (Iris, A): the pill lifts to sit above this card while it shows, so its buttons never sit under the pill.
+                // Tagged with this card's id: on a pose change the old card's onDisappear can run after the new card has
+                // reported, so it clears the frame only if it is still its own (Tabletop still, 5c7041c).
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.pinnedCard = (pinID, $0) }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Alerts offer")
                 .accessibilityIdentifier("alertsOffer")
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { model.earlyOfferHeight = $0 }
-                .onDisappear { model.earlyOfferHeight = 0 }
+                .onDisappear { model.earlyOfferHeight = 0; if model.pinnedCard?.id == pinID { model.pinnedCard = nil } }
         }
     }
 }
