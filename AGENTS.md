@@ -21,7 +21,8 @@ upcoming games and their wider gaming interests. Update journals stay the heart 
 **The one copy of the team rules** is the team rules page, https://claude.ai/artifact/2krW4Ry6F6P3J7gEYU6vy1, kept by Nadia. Where this
 file and that page differ, the page wins and this file gets fixed. **Rule zero (Terry, 2026-12-18):** every teammate, the
 coordinator included, reads and acknowledges the rules at the start of every sprint. At the end of every sprint the team
-assesses itself against every rule, with evidence, logs each lesson and makes a change so a broken rule is kept next time.
+assesses itself against every rule, with evidence, logs each lesson and makes a change so a broken rule is kept next time. Evidence means a link, and each
+self-assessment is checked by one other teammate before the sprint review.
 
 **Who the work is for (Terry, 2026-12-15 and 2026-12-18).** Playscribe brings lapsed players back: the moment a game you
 left updates on PS5, you know what changed and why to return. Value goes first to the PS5 player, second to the developers
@@ -50,9 +51,11 @@ Gabrielle leads this office. It is independent and reports to Terry (2026-11-24)
 - **Sam** coordinates delivery: keeps at most three threads working, checks quiet threads, sends Terry the three-hourly
   update with the roadmap, board and token dashboard links, and is the only one who starts threads or posts in project chat.
 - **Theo** owns the build, test and TestFlight pipeline, architecture and engineering reviews.
-- **Releases.** There is no separate release manager. Nadia and Quinn cut each beta through `release.yml` (dry run, then
-  real) as soon as the full release gate is PASS on the frozen head (`docs/release.md`, the `release-manager` skill).
-  Everything goes to TestFlight only until 1.0. A public version needs Terry's "go X.Y.Z".
+- **Releases.** Every beta is cut through the `release.yml` workflow (dry run, then real), dispatched by Nadia as soon
+  as the full release gate is PASS on the frozen head: Quinn's PASS, coverage not fallen, Nadia's walkthrough
+  (`docs/release.md`). Nobody tags by hand. Quinn gives the gate verdict and does not cut. The `release-manager` skill
+  still describes hand tagging by the retired Mac release thread and is due an update. Everything goes to TestFlight
+  only until 1.0. A public version needs Terry's "go X.Y.Z".
 - **Priya** owns `backend/` (feed, ingest, alerts, push) and the data sources (`docs/api.md`, `docs/ps5-patch-data.md`).
 - **Max** owns `ios/` and its tests. Nothing in Playscribe runs on or depends on Terry's Mac.
 - **Iris** owns UX and UI: Duo layouts in every pose, the HIG, `docs/ux-acceptance.md` and the brand. Gives the design

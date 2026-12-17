@@ -19,7 +19,7 @@ Terry's structure (18 Dec 2026). The product owner (Nadia) owns it; every agent 
 
 - `kind` is `story`, `bug` or `task`. Nothing else.
 - `epic` is an epic card id. A bug or task may say `none`; a story may not.
-- Columns: `backlog`, `ready`, `doing`, `review`, `terry`, `done`, plus `ideas` and `archived`. No others.
+- Columns: `backlog`, `ready`, `doing`, `review`, `terry`, `done`, plus `ideas` and `archived`. Epic cards alone sit in `open`. No others.
 - **Sprint entry:** a card enters a sprint only with an epic (or `none`), acceptance ("done when"), and `est_work`, `est_wait`, `basis` from the `playscribe-estimate` skill. No size, no sprint.
 - **Doing is true:** a card is in Doing only while its owner is working on it now. A teammate's "Next:" names their Doing card.
 - A bug card names `introducedBy`.
