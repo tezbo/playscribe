@@ -306,7 +306,13 @@ nonisolated final class ReadingCameraSession: @unchecked Sendable {
 
     func start() {
         queue.async { [self] in
-            guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
+            switch AVCaptureDevice.authorizationStatus(for: .video) {
+            case .authorized: break
+            case .notDetermined:
+                // First switch-on: start once iPhone's own prompt is answered, so no off-and-on is needed (Quinn, #1029).
+                AVCaptureDevice.requestAccess(for: .video) { [self] granted in if granted { start() } }
+                return
+            default:
                 OuterCoverLog.note("reading camera: no camera permission"); return
             }
             if !configured { configure() }

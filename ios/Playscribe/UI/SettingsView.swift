@@ -486,7 +486,8 @@ private struct ReadingCameraSection: View {
                 .frame(minHeight: 52)
                 .accessibilityIdentifier("readingCamera")
                 .onChange(of: switchOn) { _, on in
-                    guard on, AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined else { return }
+                    // The session asks for access itself and starts once it is granted; a refusal turns the switch back off.
+                    guard on, AVCaptureDevice.authorizationStatus(for: .video) != .authorized else { return }
                     Task {
                         if !(await AVCaptureDevice.requestAccess(for: .video)) { switchOn = false }
                     }
@@ -499,7 +500,7 @@ private struct ReadingCameraSection: View {
         } header: {
             Text("Outer cover test (TestFlight only)")
         } footer: {
-            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery. Nothing is recorded.")
+            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery. Nothing is recorded. iPhone’s camera prompt mentions reading game titles; here the camera is used only to keep the outer display on.")
         }
     }
 }
