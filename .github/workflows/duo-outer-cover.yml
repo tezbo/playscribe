@@ -1,4 +1,5 @@
 name: Duo outer cover proof
+# Evidence branch for #1029 (Iris's stills, 17 Dec): Scene 2 trailer frame + plate (dawnwalker, autoplay on) and the still.
 
 # Evidence only (14 Dec 2026): does the beta 3 outer-display cover (#916) draw on the OUTER display while the
 # Duo simulator is open? Builds the real app, folds open, shoots BOTH displays for Animated, Still and Off, plus
@@ -37,10 +38,10 @@ jobs:
           set +e; mkdir -p out; B=co.codeconnectors.playscribe
           xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "Playscribe" OR eventMessage CONTAINS[c] "accessory"' > out/log-stream.txt 2>&1 &
           LP=$!
-          for mode in animated still off; do
+          for mode in animated still; do
             xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
             sim-use ios fold closed --device "$UDID" >/dev/null 2>&1; sleep 3
-            xcrun simctl launch "$UDID" $B -qaRoute library/playing -outerCoverMode $mode >/dev/null; sleep 8
+            xcrun simctl launch "$UDID" $B -qaRoute gamepage/dawnwalker -autoplayVideos YES -outerCoverMode $mode >/dev/null; sleep 8
             xcrun simctl io "$UDID" screenshot --display=1 "out/$mode-0-closed-outer.png" 2>>out/errors.txt
             for ang in 130 90; do
               sim-use ios fold "$ang" --device "$UDID" >/dev/null 2>&1
