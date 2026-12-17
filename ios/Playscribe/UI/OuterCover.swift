@@ -26,7 +26,45 @@ enum OuterCoverMode: String, CaseIterable, Identifiable {
     #endif
     func report(_ value: Bool) {
         available = value
-        if value && !seen { seen = true; UserDefaults.standard.set(true, forKey: OuterCoverMode.seenKey) }
+        if value && !seen { seen = true }
+        // Remembered even where `seen` starts on (the simulator), so the check's "Ever offered" tells the truth everywhere.
+        if value { UserDefaults.standard.set(true, forKey: OuterCoverMode.seenKey) }
+    }
+
+    // bug-159 (Terry's real Duo, beta 4: the open cover shows nothing outside). What the outer display check in Settings reads,
+    // so a look at a TestFlight build names the cause. nil: that accessory has not reported since launch.
+    var camera: Bool?
+    var external: Bool?
+    var lastChange: Date?
+    /// Times the cover's content appeared since launch, and when it last did.
+    var drawCount = 0
+    var lastDrawn: Date?
+    /// The scene accessories were registered (the root view's modifier ran) since launch.
+    var registered = false
+
+    enum Accessory: String { case camera, external }
+    func report(_ kind: Accessory, _ value: Bool) {
+        switch kind { case .camera: camera = value; case .external: external = value }
+        lastChange = .now
+        report((camera ?? false) || (external ?? false))
+    }
+    func drew() { drawCount += 1; lastDrawn = .now }
+
+    /// Whether the system has ever offered the outer display on this device (persisted; the simulator's `seen` is forced on).
+    static var everOffered: Bool { UserDefaults.standard.bool(forKey: OuterCoverMode.seenKey) }
+
+    /// The check's one-line answer, from what the system reported (bug-159). Cause A: never offered. B: offered, nothing drew.
+    /// C: offered and drawn, so the content exists and the system is not showing it.
+    static func verdict(mode: OuterCoverMode, registered: Bool, camera: Bool?, external: Bool?, everOffered: Bool,
+                        drawCount: Int) -> String {
+        let now = (camera ?? false) || (external ?? false)
+        if mode == .off { return "Outer display is set to Off, so Playscribe asks for nothing." }
+        if !registered { return "The cover was never registered with iPhone in this launch." }
+        if now && drawCount == 0 { return "Cause B: iPhone offers the outer display, but the cover has not drawn." }
+        if now { return "Cause C: iPhone offers the outer display and the cover drew. If the outer screen is blank, iPhone is not showing it." }
+        if everOffered { return "Offered before on this iPhone, not now. Open the Duo with Playscribe in front and look again." }
+        if camera == nil && external == nil { return "Cause A: iPhone has not answered yet. Open the Duo with Playscribe in front and look again." }
+        return "Cause A: iPhone has never offered the outer display to Playscribe, so nothing can show there."
     }
 }
 
@@ -55,6 +93,7 @@ struct OuterCoverView: View {
         .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+        .onAppear { OuterCoverAvailability.shared.drew() }
     }
 }
 
@@ -74,9 +113,10 @@ private struct OuterCoverModifier: ViewModifier {
         let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
         content.sceneAccessory {
             ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
-                .onAvailabilityChange { OuterCoverAvailability.shared.report($0) }
+                .onAvailabilityChange { OuterCoverAvailability.shared.report(.external, $0) }
             CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
-                .onAvailabilityChange { OuterCoverAvailability.shared.report($0) }
+                .onAvailabilityChange { OuterCoverAvailability.shared.report(.camera, $0) }
         }
+        .onAppear { OuterCoverAvailability.shared.registered = true }
     }
 }
