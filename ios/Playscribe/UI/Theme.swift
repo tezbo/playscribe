@@ -107,7 +107,9 @@ extension Date {
     /// "22 October 2026": the day VoiceOver reads for a patch date (UTC day, day first, the month in full).
     var spokenDay: String { formatted(Date.FormatStyle(locale: Self.dayFirst, timeZone: .gmt).day().month(.wide).year()) }
     /// "16 Oct" this year, "16 Oct 2025" before (years counted in UTC too).
-    var dayMonthOrYear: String { Self.utc.isDate(self, equalTo: .now, toGranularity: .year) ? dayMonth : shortDay }
+    var dayMonthOrYear: String { dayMonthOrYear(now: .now) }
+    /// The same, with the year counted from `now` (tests pin it).
+    func dayMonthOrYear(now: Date) -> String { Self.utc.isDate(self, equalTo: now, toGranularity: .year) ? dayMonth : shortDay }
     /// A moment on this device ("Checked 7 Nov, 11:20"): the device's own zone, not the patch rule above.
     var localDayMonth: String { formatted(Date.FormatStyle(locale: Self.dayFirst).day().month(.abbreviated)) }
     var localShortDay: String { formatted(Date.FormatStyle(locale: Self.dayFirst).day().month(.abbreviated).year()) }

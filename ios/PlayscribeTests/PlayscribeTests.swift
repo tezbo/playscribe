@@ -1487,7 +1487,9 @@ struct ReleaseStateTests {
     @Test("the stage eyebrow, stage line and tile line agree on every state")
     func everyPlaceAgrees() {
         let today = game("2026-12-15"), later = game("2027-02-05"), past = game("2026-11-01")
-        #expect(today.upcomingStage(now: now) == ("Out today", "Out today"))
+        // Iris on #985: "Out today" once, over the title; the line under it is the day itself, not the same words again.
+        #expect(today.upcomingStage(now: now).eyebrow == "Out today")
+        #expect(today.upcomingStage(now: now).line == "15 Dec")
         #expect(today.upcomingTileLine(now: now) == "Out today")
         #expect(today.releaseState(now: now) == .outToday && later.releaseState(now: now) == .upcoming)
         #expect(later.upcomingStage(now: now).eyebrow == "Not out yet")
