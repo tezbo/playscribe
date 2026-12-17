@@ -1521,6 +1521,17 @@ final class AppModel {
                 addDraft = AddDraft(status: .owned, query: "", picked: [:], pickOrder: [], method: .typeIt, matches: nil,
                                     custom: false, customName: "", customPlatform: .ps5, letter: nil,
                                     play: .onBreak(reason: nil, since: Date(timeIntervalSince1970: 1_786_000_000)))
+                // add/break/stop (s-09-break-since-when): the tallest case, a reason and "About 3 months ago" chosen.
+                if parts.count > 1, parts[1] == "stop" {
+                    addDraft?.play = .onBreak(reason: .bug, since: PlayStatus.StopEstimate.threeMonths.date(from: .now))
+                }
+            }
+            // add/finished (s-09-break-since-when): Type it, no keyboard, "Finished" with "A year or more" chosen; the row follows the chips.
+            if parts.first == "finished" {
+                addSheetMethod = .typeIt
+                addDraft = AddDraft(status: .owned, query: "", picked: [:], pickOrder: [], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil,
+                                    play: .finished(since: PlayStatus.StopEstimate.yearOrMore.date(from: .now)))
             }
             // add/custom/<name> (bug-148): the "Add … yourself" form with that name typed (`+` for a space), as from a search with no match.
             if parts.first == "custom" {

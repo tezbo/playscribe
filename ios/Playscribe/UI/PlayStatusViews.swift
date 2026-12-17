@@ -23,6 +23,14 @@ struct PlayStatusRows: View {
                     }
                 }
             }
+            // s-09-break-since-when (Iris): after the reasons on a break, straight after the chips when finished. Optional.
+            if let question = play.stopQuestion {
+                group(question, id: "stopEstimateRow") {
+                    ForEach(PlayStatus.StopEstimate.allCases) { e in
+                        PlayChip(title: e.label, on: play.stopEstimate() == e) { play = play.choosing(e) }
+                    }
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

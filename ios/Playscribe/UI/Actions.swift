@@ -272,6 +272,12 @@ extension AppModel {
                 .init(id: "reason-\(r.rawValue)", title: r.label, checked: now.reason == r) { [weak self] in self?.setPlayStatus(gameID, now.choosing(r)) }
             }))
         }
+        // s-09-break-since-when (Iris): under the reasons (break) or alone (finished), in the same menu; no new sheet.
+        if let question = now.stopQuestion {
+            out.append(.init(title: question, items: PlayStatus.StopEstimate.allCases.map { e in
+                .init(id: "stop-\(e.rawValue)", title: e.label, checked: now.stopEstimate() == e) { [weak self] in self?.setPlayStatus(gameID, now.choosing(e)) }
+            }))
+        }
         return out
     }
 
