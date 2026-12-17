@@ -6,7 +6,7 @@ import Testing
 /// 12 months; no chip leaves it today, and the chosen chip tapped again clears it.
 @MainActor
 struct StopEstimateTests {
-    private let now = Date(timeIntervalSince1970: 1_797_300_000)   // 2026-12-14 UTC
+    private let now = Date(timeIntervalSince1970: 1_797_300_000)   // 2026-12-15 02:00 UTC
     private var utc: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = .gmt; return c }
 
     @Test("the four chips read the spec's words and back-date by 1, 3, 6 and 12 UTC months")
@@ -15,7 +15,7 @@ struct StopEstimateTests {
         for (e, months) in zip(PlayStatus.StopEstimate.allCases, [1, 3, 6, 12]) {
             let d = e.date(from: now)
             #expect(utc.dateComponents([.month], from: d, to: now).month == months)
-            #expect(utc.component(.day, from: d) == 14)
+            #expect(utc.component(.day, from: d) == 15, "same day of the month")
         }
     }
 
