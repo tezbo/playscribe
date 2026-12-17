@@ -735,7 +735,7 @@ struct AddRow: View {
     private var subtitle: String {
         // bug-165 (Iris): said before adding, so nobody adds a game expecting updates or alerts that never come. Still pickable.
         if model.cantGetUpdates(game) { return AppModel.cantGetSearchLine }
-        switch game.coverage {
+        return switch game.coverage {
         case .full: "Full PS5 update coverage"
         case .partial: "Latest official posts"
         case .none: game.ps5DateLine ?? "Release date TBA"
