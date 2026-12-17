@@ -43,4 +43,14 @@ struct ReaderPlateFitTests {
         #expect(firstTitleCut < firstHeadlineCut)
         for (a, b) in zip(levels, levels.dropFirst()) { #expect(b.typeCap <= a.typeCap) }
     }
+
+    /// bug-156 item 14: at accessibility sizes the plate first tries one body line; the first step down only drops that line, so the
+    /// title and headline keep their lines until the body is gone.
+    @Test func firstStepDownDropsTheBodyLineBeforeCuttingAnythingElse() {
+        let levels = ReaderPlateFit.levels
+        #expect(!levels[0].dropsBody)
+        #expect(levels[1].dropsBody && levels[1].titleLines == levels[0].titleLines && levels[1].subtitleLines == levels[0].subtitleLines && levels[1].typeCap == levels[0].typeCap)
+        for l in levels.dropFirst() { #expect(l.dropsBody) }
+        #expect(ReaderPlateFit.next(level: 0, plateHeight: 240, room: 170) == 1)
+    }
 }

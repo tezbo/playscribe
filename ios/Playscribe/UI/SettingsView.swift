@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     /// "0.2.0, build 12, abc1234", from the bundle, so it always matches the build.
@@ -306,6 +307,7 @@ struct SettingsView: View {
 
                     #if INTERNAL
                     if BuildChannel.showsCrashTest { CrashTestSection() }
+                    if BuildChannel.showsOuterCoverCheck { OuterCoverCheckSection() }
                     #endif
 
                     #if INTERNAL
@@ -467,6 +469,61 @@ private struct CrashTestSection: View {
         } footer: {
             Text("Checks whether Apple delivers a crash report when “Share with App Developers” is off. Reports can take up to a day to arrive.")
         }
+    }
+}
+
+/// bug-159: what iPhone told Playscribe about the outer display while open, so a look at a TestFlight build on a real Duo names
+/// the cause of a blank outer screen. Read-only; Copy puts the same lines on the clipboard.
+private struct OuterCoverCheckSection: View {
+    private var a = OuterCoverAvailability.shared
+    @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private func yesNo(_ v: Bool?) -> String { v.map { $0 ? "Yes" : "No" } ?? "No answer yet" }
+    private func time(_ d: Date?) -> String { d?.formatted(date: .abbreviated, time: .standard) ?? "Never" }
+
+    private var scenes: String {
+        let s = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return s.map { "\(Int($0.screen.bounds.width)) x \(Int($0.screen.bounds.height))" }.joined(separator: ", ")
+    }
+
+    private var rows: [(String, String)] {
+        let mode = OuterCoverMode(rawValue: modeRaw) ?? .animated
+        let forcedStill = reduceMotion || ProcessInfo.processInfo.isLowPowerModeEnabled
+        return [
+            ("Answer", OuterCoverAvailability.verdict(mode: mode, registered: a.registered, camera: a.camera, external: a.external,
+                                                     everOffered: OuterCoverAvailability.everOffered, drawCount: a.drawCount)),
+            ("Setting", mode.title + (mode == .animated && forcedStill ? " (still for now: Reduce Motion or Low Power Mode)" : "")),
+            ("Registered", a.registered ? "Yes" : "No"),
+            ("Camera kind asked for", OuterCoverScope.scannerScoped ? "Only during Scan with camera" : "Whole app"),
+            ("Offered now, camera kind", yesNo(a.camera)),
+            ("Offered now, external kind", yesNo(a.external)),
+            ("Ever offered on this iPhone", OuterCoverAvailability.everOffered ? "Yes" : "No"),
+            ("Last change", time(a.lastChange)),
+            ("Cover drew", a.drawCount == 0 ? "Never" : "\(a.drawCount) \(a.drawCount == 1 ? "time" : "times"), last \(time(a.lastDrawn))"),
+            ("Screens with Playscribe", scenes.isEmpty ? "None" : scenes),
+        ]
+    }
+
+    var body: some View {
+        Section {
+            ForEach(rows, id: \.0) { row in
+                // At accessibility sizes the value stacks under its label, so it reads from the leading edge.
+                LabeledContent(row.0) { Text(row.1).multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing) }
+            }
+            Button("Copy these lines") {
+                UIPasteboard.general.string = rows.map { "\($0.0): \($0.1)" }.joined(separator: "\n")
+            }
+            .frame(minHeight: 44)
+        } header: {
+            Text("Outer display check (TestFlight and development builds)")
+        } footer: {
+            Text(OuterCoverScope.scannerScoped
+                 ? "Open iPhone Duo, then in Add game choose Scan with camera and look at the outer screen while it scans. Come back here: these lines say whether iPhone offered the outer display and whether the cover drew."
+                 : "Open iPhone Duo with Playscribe in front, then come back here. These lines say whether iPhone offered the outer display and whether the cover drew.")
+        }
+        .accessibilityIdentifier("outerCoverCheck")
     }
 }
 

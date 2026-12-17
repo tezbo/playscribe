@@ -1019,7 +1019,19 @@ pill158) # bug-158 (Iris A): the N-7 pill sits 8 pt above the pinned alerts offe
   pf158() { echo "pill158 $1: pill $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'newOnPS5Pill' | grep -o '([0-9, x]*)') | offer $(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'alertsOffer' | grep -o '([0-9, x]*)') | buttons $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Turn on|Not now' | grep -o '([0-9, x]*)' | tr '\n' ' ')"; }
   launch -qaRoute add-game-offer/pill; sleep 7; pf158 "closed std"; snap pill158 1-closed-std
   launch -qaRoute add-game-offer/pill -UIPreferredContentSizeCategoryName $AX5; sleep 7; pf158 "closed ax5"; snap pill158 2-closed-ax5
-  launch -qaRoute add-game-offer/pill -qaOrientation portrait; fold 90 portrait; sleep 9; pf158 "tabletop std"; snap pill158 3-tabletop-std ;;
+  launch -qaRoute add-game-offer/pill -qaOrientation portrait; fold 90 portrait; sleep 9; pf158 "tabletop std"; snap pill158 3-tabletop-std
+  # Iris: at AX sizes in Tabletop the offer sits in the page (bug-135), so the pill stays at the bottom edge and the page ends above it.
+  launch -qaRoute add-game-offer/pill -qaOrientation portrait -UIPreferredContentSizeCategoryName $AX5; fold 90 portrait; sleep 9; snap pill158 4-tabletop-ax5 ;;
+check159) # bug-159: the Outer display check in Settings after the Duo was opened (Closed std + AX5): the answer line and each row, whole words
+  c159() { echo "check159 $1: $(sim-use ui --device "$UDID" 2>/dev/null | grep -E 'Answer|Cause|Offered now|Ever offered|Cover drew|Registered|Screens with' | cut -c1-160 | tr '\n' ';')"; }
+  # Swipe until the section's header sits in the top part of the screen (small swipes, so it stops there), then shoot the
+  # answer and the first rows; a second shot after more swipes shows the rest and Copy.
+  tocheck() { local i y; for i in $(seq 1 60); do y=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 -E 'OUTER DISPLAY CHECK|Outer display check' | grep -o '([0-9-]*,[0-9-]*' | cut -d, -f2); [ -n "$y" ] && [ "$y" -le 220 ] && break; sim-use swipe --from 233,560 --to 233,400 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 0.8; done; echo "tocheck: header y=${y:-none} after $i"; sleep 2; }
+  torest() { local i; for i in $(seq 1 20); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'Copy these lines' && break; sim-use swipe --from 233,560 --to 233,300 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 0.8; done; sleep 2; }
+  for c in std ax5; do
+    ax=""; [ $c = ax5 ] && ax="-UIPreferredContentSizeCategoryName $AX5"
+    launch -qaRoute settings $ax; fold 180 portrait; sleep 30; fold 0 portrait; sleep 4; tocheck; c159 "closed $c"; snap check159 1-closed-$c; torest; c159 "closed $c rest"; snap check159 2-closed-$c-rest
+  done ;;
 likelypill) # copy-alert-steam-only-likely-on-ps5: an update seen only on Steam holds the pill "New update, likely on PS5: …" (Closed std and AX5, Book std); whole words, clear of the rail
   for c in std ax5; do
     if [ $c = std ]; then launch -qaRoute pill/likely; else launch -qaRoute pill/likely -UIPreferredContentSizeCategoryName $AX5; fi

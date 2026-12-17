@@ -52,6 +52,7 @@ struct CameraAddView: View {
                             .onAppear { seen = ["Hades", "Celeste", "Blue Prince"] }
                     } else {
                         ScannerView { seen = $0 } onNew: { Haptics.recognisedTitle() }.clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .modifier(ScannerCoverAccessory(model: model))
                     }
                 }
                 .aspectRatio(4 / 3, contentMode: .fit)

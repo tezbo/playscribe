@@ -1294,10 +1294,17 @@ final class AppModel {
             select(gameID, releaseID: id)
             // Tabletop pages through sections instead of scrolling: the reader lands on the section that holds the place (bug-099).
             if let r = release(gameID, id) {
-                readerIndex[gameID] = Self.readerSectionIndex(forAnchor: nav.anchors[pageKey], sections: readerSections(r).map(\.id))
+                readerIndex[gameID] = Self.readerSectionIndex(forAnchor: Self.readerPlace(anchor: nav.anchors[pageKey], seen: nav.anchors[ReleaseDetailView.seenKey(id)]), sections: readerSections(r).map(\.id))
             }
         }
         nav.detailReleaseID = nil
+    }
+
+    /// bug-156: a reader who scrolled into the body but has no section at the top yet (a pixel offset) lands on the first section
+    /// in view, so unfolding to Tabletop shows a change, not the overview. At the top (no offset) nothing changes.
+    static func readerPlace(anchor: String?, seen: String?) -> String? {
+        guard ReadingPlace.mark(anchor) == nil, let a = anchor, let y = Double(a), y > 0, let seen else { return anchor }
+        return seen
     }
 
     /// bug-099: where a reading place in the scrolling update page falls in Tabletop's sections. The grouped notes are the

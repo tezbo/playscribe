@@ -100,14 +100,19 @@ struct PageView: View {
         // Saved only when the reader scrolled: a restore's own scroll in a new layout settled at the top and saved that,
         // so the next pose change opened at the top (0.5.6, Mac walk 1c5ebfc steps 5 and 6).
         .onScrollPhaseChange { old, phase in
-            guard phase == .idle, old == .interacting || old == .decelerating else { return }
+            guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }
             let key = anchorKey
             model.nav.anchors[ReadingPlace.offsetKey(key)] = String(Int(liveOffset))
             model.nav.anchors[key] = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode)
                 ?? String(Int(liveOffset))
         }
         .onAppear(perform: restore)
-        .onChange(of: duo.pose) { restore() }
+        .onChange(of: duo.pose) {
+            #if INTERNAL
+            NotificationService.shared.qaScheduleLog += "; place pose \(duo.pose) key \(anchorKey) saved \(model.nav.anchors[anchorKey] ?? "none") offset \(model.nav.anchors[ReadingPlace.offsetKey(anchorKey)] ?? "none") selected \(model.nav.selected?[gameID] ?? "none") paged \(model.nav.pagedPush?.ref.releaseID ?? "none")"
+            #endif
+            restore()
+        }
         .onChange(of: duo.isLandscape) { restore() }
         // A new update on the Page starts at its top. A pushed release moved onto the Page by unfolding keeps the section it was
         // read at (RootView copies it here; 0.5.6 hotfix).
@@ -917,7 +922,7 @@ struct ContentsView: View {
             .onChange(of: duo.pose) { restoreList() }
             // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
-                guard phase == .idle, old == .interacting || old == .decelerating, model.section(gameID) == .updates else { return }
+                guard phase == .idle, old == .interacting || old == .decelerating || old == .animating, model.section(gameID) == .updates else { return }
                 model.nav.anchors[ReadingPlace.listKey(gameID)] = ReadingPlace.rowPlace(marks.tops, slack: insetTop + 1)
             }
             .accessibilityIdentifier("contentsScroll")
@@ -1431,12 +1436,28 @@ struct ReleaseDetailView: View {
     @State private var position = ScrollPosition(idType: String.self)
     @State private var insetTop: CGFloat = 0
     @State private var marks = ReadingPlace.Marks()
+    /// Holds the pending save of the reading place; a reference box so changing it never re-renders the page.
+    @MainActor final class PlaceSaver { var task: Task<Void, Never>? }
+    @State private var placeSaver = PlaceSaver()
     @State private var liveOffset: CGFloat = 0
     var gameID: String
     var releaseID: String
 
     /// Where this pushed release was read (0.5.6): unfolding moves it onto the Page, which picks this up (RootView).
+    private func savePlace() {
+        let y = liveOffset
+        let place = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode) ?? (y > 0 ? String(Int(y)) : nil)
+        if model.nav.anchors[Self.anchorKey(releaseID)] != place { model.nav.anchors[Self.anchorKey(releaseID)] = place }
+        let seen = ReadingPlace.firstVisible(marks.tops, slack: insetTop + 1, within: 600).map(ReadingPlace.encode)
+        if model.nav.anchors[Self.seenKey(releaseID)] != seen { model.nav.anchors[Self.seenKey(releaseID)] = seen }
+        #if INTERNAL
+        NotificationService.shared.qaScheduleLog += "; saved place \(place ?? "none") seen \(seen ?? "none") tops \(marks.tops.count)"
+        #endif
+    }
+
     static func anchorKey(_ releaseID: String) -> String { "detail-\(releaseID)" }
+    /// The first section in view while no section is at the top yet (bug-156: Tabletop lands on it, not on the overview).
+    static func seenKey(_ releaseID: String) -> String { "detail-seen-\(releaseID)" }
     /// Set when folding back to one column pushes this release again (AppModel.enterOneColumn): the pushed page comes up at that place,
     /// once. A normal open still starts at the top (bug-075).
     static func restoreKey(_ releaseID: String) -> String { "detail-restore-\(releaseID)" }
@@ -1470,9 +1491,21 @@ struct ReleaseDetailView: View {
         }
         .scrollPosition($position)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentInsets.top } action: { _, top in insetTop = top }
-        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
+            liveOffset = y
+            // Any move of the page keeps the place, not only a finger's or an animated one: a scroll with no phase change
+            // (a jump) left none, and unfolding to Tabletop landed on the overview (bug-156, run 49876390994: saved none). Saved a
+            // moment after the last move, because the section tops (a plain box) catch up with the offset a frame later: saved
+            // on the move itself they were the previous place's (run 49909722549: saved 509, no section).
+            placeSaver.task?.cancel()
+            placeSaver.task = Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled else { return }
+                savePlace()
+            }
+        }
         .onScrollPhaseChange { old, phase in
-            guard phase == .idle, old == .interacting || old == .decelerating else { return }
+            guard phase == .idle, old == .interacting || old == .decelerating || old == .animating else { return }
             // The section the reader is in; between the title and the first section there is none, so the pixel offset stands in for
             // it (bug-075: that place was lost, and Book opened the update at its top).
             model.nav.anchors[Self.anchorKey(releaseID)] = ReadingPlace.current(marks.tops, slack: insetTop + 1).map(ReadingPlace.encode)

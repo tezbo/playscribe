@@ -14,6 +14,12 @@ enum ReadingPlace {
         tops.filter { $0.value <= slack }.max { $0.value < $1.value }?.key
     }
 
+    /// The first section whose top is on screen when none is at or above the top yet (the reader sits between the title and the
+    /// first group, with a group in view). `within` is how far down the screen counts as seen.
+    nonisolated static func firstVisible(_ tops: [String: CGFloat], slack: CGFloat = 1, within: CGFloat) -> String? {
+        tops.filter { $0.key.hasPrefix("mark-") && $0.value > slack && $0.value <= within }.min { $0.value < $1.value }?.key
+    }
+
     /// The anchor string kept in `nav.anchors`.
     static func encode(_ mark: String) -> String { "mark:" + mark }
 
