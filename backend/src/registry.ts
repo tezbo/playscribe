@@ -63,6 +63,11 @@ export interface RegistryGame {
    * index marks it `notesReadable: false` while its newest live PS5 update has no notes, so the app says it can't read this game's
    * notes instead of "No patch notes found yet … we keep looking" (bug-169). Same shape as `sourceGap`; the key goes by itself once notes appear. */
   notesGap?: SourceGap
+  /** A public address of the studio's own notes or news page (https), never read by machine. The index carries it as `notesLink` while
+   * the game's newest live PS5 update has no notes, so the app can link out ("Official news page") instead of showing nothing. A
+   * general page: it may not list that update, so it never counts as coverage and never earns "Patch notes linked." (that needs a
+   * release's own `links.ps5Page`). */
+  notesLink?: string
 }
 
 export interface Registry {

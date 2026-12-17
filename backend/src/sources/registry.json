@@ -289,6 +289,7 @@
     },
     "fortnite": {
       "name": "Fortnite",
+      "notesLink": "https://www.fortnite.com/news",
       "notesGap": {
         "reason": "Epic's patch notes are news posts on fortnite.com, which answers our reader with a bot challenge (403, even on robots.txt), and Epic's terms were unreadable to an automated client (8 and 12 Dec); the creator docs on dev.epicgames.com are a script shell behind a challenge and their robots file bars the API. The versions come from Epic's status page, which carries no notes. Press only reports that a build exists.",
         "next": "Epic permission draft (drafts/epic-fortnite-notes-permission-draft.md) for 0.9, sent by Terry.",
@@ -326,6 +327,7 @@
     },
     "cod-mw4": {
       "name": "Call of Duty: Modern Warfare 4",
+      "notesLink": "https://www.callofduty.com/patchnotes",
       "aliases": [
         "Modern Warfare 4",
         "MW4",
@@ -645,6 +647,7 @@
     },
     "genshin-impact": {
       "name": "Genshin Impact",
+      "notesLink": "https://genshin.hoyoverse.com/en/news",
       "aliases": [
         "Genshin"
       ],
@@ -1132,6 +1135,7 @@
     },
     "astro-bot": {
       "name": "Astro Bot",
+      "notesLink": "https://www.playstation.com/en-us/games/astro-bot/",
       "igdbId": 303811,
       "ps5TitleIds": [],
       "sources": [],
@@ -1433,6 +1437,7 @@
     },
     "wolverine": {
       "name": "Marvel's Wolverine",
+      "notesLink": "https://www.playstation.com/en-us/games/marvels-wolverine/",
       "notesGap": {
         "reason": "Sony first-party (Insomniac): the PS5 patch notes are on playstation.com and the studio's help centre, whose terms (s.10) bar automated access. marvel.com answers our client with a CloudFront 403 (10 Dec). No Steam port.",
         "next": "Only if Terry clears an SIE route; barred 10 Dec (#930).",
@@ -2594,6 +2599,7 @@
     },
     "roblox": {
       "name": "Roblox",
+      "notesLink": "https://devforum.roblox.com/c/updates/release-notes/62",
       "aliases": [],
       "igdbId": 17269,
       "ps5TitleIds": [],
@@ -2717,6 +2723,7 @@
     },
     "cod-bo7": {
       "name": "Call of Duty: Black Ops 7",
+      "notesLink": "https://www.callofduty.com/patchnotes",
       "aliases": [
         "Black Ops 7",
         "BO7"
@@ -2746,6 +2753,7 @@
     },
     "cod-bo6": {
       "name": "Call of Duty: Black Ops 6",
+      "notesLink": "https://www.callofduty.com/patchnotes",
       "aliases": [
         "Black Ops 6",
         "BO6"
@@ -2775,6 +2783,7 @@
     },
     "cod-mw3": {
       "name": "Call of Duty: Modern Warfare III",
+      "notesLink": "https://www.callofduty.com/patchnotes",
       "aliases": [
         "Modern Warfare III",
         "MWIII",
@@ -2805,6 +2814,7 @@
     },
     "cod-warzone": {
       "name": "Call of Duty: Warzone",
+      "notesLink": "https://www.callofduty.com/patchnotes",
       "aliases": [
         "Warzone"
       ],

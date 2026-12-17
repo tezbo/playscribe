@@ -63,10 +63,13 @@ export const ALERT_BODY = {
   noNotes: (game: string, update = '') =>
     fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
   /** A game whose notes no allowed source carries (registry `notesGap`, bug-169): the update is out, and we say we can't read its notes. Terry's pick, 17 Dec. */
-  unreadable: (game: string, update = '', linked = false) =>
-    linked
+  unreadable: (game: string, update = '', linked: NotesLinked = false) =>
+    linked === 'exact'
       ? fit(`${updateLabel(game, update)} is out. Patch notes linked.`, `${curly(game)} is out. Patch notes linked.`)
-      : fit(`${updateLabel(game, update)} is out. Playscribe can\u2019t read this game\u2019s notes.`, `${curly(game)} is out. Playscribe can\u2019t read this game\u2019s notes.`),
+      : linked === 'general'
+        // A general page (registry `notesLink`) may not list this update, so it is "Official page linked." (Terry, 17 Dec). One string, easy to set.
+        ? fit(`${updateLabel(game, update)} is out. Official page linked.`, `${curly(game)} is out. Official page linked.`)
+        : fit(`${updateLabel(game, update)} is out. Playscribe can\u2019t read this game\u2019s notes.`, `${curly(game)} is out. Playscribe can\u2019t read this game\u2019s notes.`),
   /** Seen only on Steam or a post that doesn't name PS5 (assumed or pending): what we know, and that PS5 is likely (product owner, 16 Dec). */
   likely: (game: string, update = '') =>
     fit(`${updateLabel(game, update)} is out on PC and likely on PS5.`, `${curly(game)} is out on PC and likely on PS5.`),
@@ -88,6 +91,9 @@ export const headlineOf = (line: string | undefined): string | null => {
  * True only when tapping through really shows a link row to the studio's own page for this update: the release's `ps5Page` on a host
  * that isn't a status page (Epic's status incident for a Fortnite version is the version's evidence, not its notes). Terry, 17 Dec.
  */
+/** What the tap-through shows for an unreadable game: the update's own notes page (exact), the studio's general page, or nothing. */
+export type NotesLinked = false | 'exact' | 'general'
+
 export const linksOfficialNotes = (links: { ps5Page?: string } | undefined): boolean => {
   if (!links?.ps5Page) return false
   try {
@@ -106,7 +112,7 @@ export const isLikelyOnPs5 = (verification: string | undefined) => verification 
  * whose notes we can't read (registry `notesGap`, bug-169) and a release with no notes says "<Game> <update> is out. Playscribe can't read
  * this game's notes." under the same title (Terry, 17 Dec); when the update links the studio's own notes page (`linksOfficialNotes`) the second sentence is "Patch notes linked." instead, and never otherwise; a likely row keeps the likely words, since they say what we know of PS5.
  */
-export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string, notesUnreadable = false, notesLinked = false): { title: string; body: string } =>
+export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string, notesUnreadable = false, notesLinked: NotesLinked = false): { title: string; body: string } =>
   isLikelyOnPs5(verification)
     ? { title: ALERT_TITLE.likely, body: ALERT_BODY.likely(gameName, updateName) }
     : notesUnreadable && !hasNotes
@@ -164,7 +170,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes && !unreadable) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable, linksOfficialNotes(release.links)),
+      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable, linksOfficialNotes(release.links) ? 'exact' : registry.games[release.gameId]?.notesLink ? 'general' : false),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
