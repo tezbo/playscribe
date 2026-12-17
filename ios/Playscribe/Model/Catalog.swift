@@ -415,6 +415,60 @@ nonisolated enum PlayStatus: Codable, Hashable {
         return .onBreak(reason: old == r ? nil : r, since: since)
     }
 
+    /// s-09-break-since-when (Iris, comeback spec "When did you stop?"): an optional estimate that back-dates a break or a finish,
+    /// so a player who adds or marks a game they stopped long ago sees "Since your break" at once. No chip: `since` stays today.
+    nonisolated enum StopEstimate: Int, CaseIterable, Identifiable {
+        case month = 1, threeMonths = 3, sixMonths = 6, yearOrMore = 12
+        var id: Int { rawValue }
+        var label: String {
+            switch self {
+            case .month: "About a month ago"
+            case .threeMonths: "About 3 months ago"
+            case .sixMonths: "About 6 months ago"
+            case .yearOrMore: "A year or more"
+            }
+        }
+        /// `now` less this many months (UTC calendar, as release dates).
+        func date(from now: Date) -> Date {
+            var cal = Calendar(identifier: .gregorian); cal.timeZone = .gmt
+            return cal.date(byAdding: .month, value: -rawValue, to: now) ?? now
+        }
+    }
+
+    /// The row's question: "When did you stop?" on a break, "When did you finish?" when finished, nil otherwise.
+    var stopQuestion: String? {
+        switch self {
+        case .onBreak: "When did you stop?"
+        case .finished: "When did you finish?"
+        default: nil
+        }
+    }
+
+    var since: Date? {
+        switch self {
+        case let .onBreak(_, s), let .finished(s): s
+        default: nil
+        }
+    }
+
+    /// The estimate this status was back-dated with today, if any (same UTC day as `now` less its months). After a day passes nothing
+    /// shows as chosen, and the stored month-only date stands.
+    func stopEstimate(now: Date = .now) -> StopEstimate? {
+        guard let since else { return nil }
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = .gmt
+        return StopEstimate.allCases.first { cal.isDate(since, inSameDayAs: $0.date(from: now)) }
+    }
+
+    /// The same break or finish back-dated by `e`; choosing the chosen estimate again clears it (since = today). Reason kept.
+    func choosing(_ e: StopEstimate, now: Date = .now) -> PlayStatus {
+        let since = stopEstimate(now: now) == e ? now : e.date(from: now)
+        switch self {
+        case let .onBreak(r, _): return .onBreak(reason: r, since: since)
+        case .finished: return .finished(since: since)
+        default: return self
+        }
+    }
+
     /// "Owned", "Owned, playing now", "Owned, taking a break since Aug 2026", "Owned, finished in Oct 2026" (UTC month, as release dates).
     func ownedLine(monthFormat: (Date) -> String = PlayStatus.monthYear) -> String {
         switch self {

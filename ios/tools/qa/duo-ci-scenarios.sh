@@ -453,6 +453,15 @@ playstatustt) # s-09-play-status in Tabletop (its own run: a fold can fail, and 
     launch -qaRoute playstatus/dawnwalker/still -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; snap playstatustt 2-still-tabletop-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "still playing|pose:" | head -4 | sed "s/^/playstatustt still-$n words: /"
   done ;;
+stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a reason + "About 3 months ago" (the tallest case), and Finished + "A year or more", Closed std and AX5; scrolled so the "When did you stop?" row shows whole
+  torow() { local i y; for i in $(seq 1 12); do y=$(sim-use ui --device "$UDID" 2>/dev/null | grep -m1 'A year or more' | grep -o '([0-9-]*,[0-9-]*' | cut -d, -f2); [ -n "$y" ] && [ "$y" -le 600 ] && break; sim-use swipe --from 233,560 --to 233,380 --duration 0.5 --device "$UDID" >/dev/null 2>&1; sleep 0.8; done; echo "stopwhen torow: chip y=${y:-none} after $i"; sleep 2; }
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute add/break/stop -UIPreferredContentSizeCategoryName $c; sleep 3; snap stopwhen 1-break-closed-$n
+    torow; snap stopwhen 2-break-row-closed-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "what stopped|a bug or crash|when did you|months ago|month ago|a year or more" | head -10 | sed "s/^/stopwhen break-$n words: /"
+    launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
+  done ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'
