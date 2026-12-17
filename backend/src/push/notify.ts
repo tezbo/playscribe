@@ -3,6 +3,7 @@ import type { Digest } from '../digest.ts'
 import { inQuietHours } from './quiet.ts'
 import { alertFromOf, alertStyleOf, type AlertStyle } from '../alerts.ts'
 import { now, type DB } from '../db.ts'
+import { registry } from '../registry.ts'
 import { getPlatformRow, getRelease } from '../store.ts'
 import type { Apns, ApnsEnvironment } from './apns.ts'
 import { tokenIsDead } from './apns.ts'
@@ -61,6 +62,9 @@ export const ALERT_BODY = {
   /** Update out before any notes: the missing notes lead, so a banner cut to two lines still says it (Iris and Nadia, 8 Dec). */
   noNotes: (game: string, update = '') =>
     fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
+  /** A game whose notes no allowed source carries (registry `notesGap`, bug-169): the update is out, and we say we can't read its notes. Terry's pick, 17 Dec. */
+  unreadable: (game: string, update = '') =>
+    fit(`${updateLabel(game, update)} is out. Playscribe can\u2019t read this game\u2019s notes.`, `${curly(game)} is out. Playscribe can\u2019t read this game\u2019s notes.`),
   /** Seen only on Steam or a post that doesn't name PS5 (assumed or pending): what we know, and that PS5 is likely (product owner, 16 Dec). */
   likely: (game: string, update = '') =>
     fit(`${updateLabel(game, update)} is out on PC and likely on PS5.`, `${curly(game)} is out on PC and likely on PS5.`),
@@ -83,12 +87,16 @@ export const isLikelyOnPs5 = (verification: string | undefined) => verification 
 
 /**
  * The update-out alert: title "New PS5 update", the body naming the game (and, before notes, the update). An update seen only on Steam
- * (assumed or pending) is "New update", "<Game> <update> is out on PC and likely on PS5." (copy-alert-steam-only-likely-on-ps5).
+ * (assumed or pending) is "New update", "<Game> <update> is out on PC and likely on PS5." (copy-alert-steam-only-likely-on-ps5). A game
+ * whose notes we can't read (registry `notesGap`, bug-169) and a release with no notes says "<Game> <update> is out. Playscribe can't read
+ * this game's notes." under the same title (Terry, 17 Dec); a likely row keeps the likely words, since they say what we know of PS5.
  */
-export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string): { title: string; body: string } =>
+export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string, notesUnreadable = false): { title: string; body: string } =>
   isLikelyOnPs5(verification)
     ? { title: ALERT_TITLE.likely, body: ALERT_BODY.likely(gameName, updateName) }
-    : { title: ALERT_TITLE.update, body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName, updateName) }
+    : notesUnreadable && !hasNotes
+      ? { title: ALERT_TITLE.update, body: ALERT_BODY.unreadable(gameName, updateName) }
+      : { title: ALERT_TITLE.update, body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName, updateName) }
 
 /** The notes-added alert: its own title, so the two alerts for one update never look like duplicates (Ezra, HIG). */
 export const notesAddedCopy = (gameName: string, updateName = ''): { title: string; body: string } => ({
@@ -136,10 +144,12 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
 
   // PC-only lines never count as PS5 notes (V-2): a release whose notes are all PC-only alerts as having none yet.
   const hasNotes = release.notes.some((sec) => sec.items.some((i) => !i.pcOnly))
-  if (!hasNotes) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
+  // bug-169: a game whose notes no allowed source carries gets the "can't read" alert and never waits for a Notes added one.
+  const unreadable = !!registry.games[release.gameId]?.notesGap && !hasNotes
+  if (!hasNotes && !unreadable) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification),
+      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
@@ -157,7 +167,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
     digest: { new: release.digest.new, fixed: release.digest.fixed, balance: release.digest.balance, ps5: release.digest.ps5 },
     verification: row.verification,
     // The app shows "No patch notes found yet" on the update page and waits for the notes-arrived push (s-notes-build-seen-alert).
-    ...(hasNotes ? {} : { notesPending: true }),
+    ...(hasNotes ? {} : unreadable ? { notesReadable: false } : { notesPending: true }),
   }
   return {
     outcome: out,
@@ -201,6 +211,7 @@ export const prepareNotesArrived = (db: DB, releaseId: string, opts: { maxAgeHou
   const out: PushOutcome = { releaseId, sent: 0, failed: 0, kind: 'notes-arrived' }
   const row = db.prepare("SELECT * FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(releaseId) as { notes_pending: number; pushed_at: string | null; alert_from: string | null; live_at: string | null; verification: string } | undefined
   const release = getRelease(db, releaseId)
+  if (release && registry.games[release.gameId]?.notesGap) return { outcome: { ...out, skipped: 'notLive' } } // bug-169: these games never get a Notes added alert
   if (!row || !release || !row.notes_pending || !row.pushed_at || !release.notes.some((s) => s.items.some((i) => !i.pcOnly))) return { outcome: { ...out, skipped: 'notLive' } }
   const claimed = db.prepare("UPDATE platform_releases SET notes_pushed_at = ? WHERE release_id = ? AND platform = 'ps5' AND notes_pushed_at IS NULL").run(now(), releaseId)
   if (!Number(claimed.changes)) return { outcome: { ...out, skipped: 'alreadyPushed' } }
