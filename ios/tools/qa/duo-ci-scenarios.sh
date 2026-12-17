@@ -170,6 +170,14 @@ addpicked) # bug-121: Type it with a game picked and a second search typed, keyb
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addpicked "3-open-portrait-$n"
     launch -qaRoute add/picked/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addpicked "4-tabletop-$n"
   done ;;
+addtyped) # bug-163: Type it, "co" typed, no game picked, keyboard up: a whole result above the keyboard and the play-status questions out of the way; Closed, Book, Open portrait, Tabletop, std and AX5. Pass bar: an addRow frame lies above the keyboard top; no playStatusRow frame; the search field keeps focus (keyboard stays up).
+  for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
+    n=${sz%%:*}; c=${sz#*:}
+    launch -qaRoute add/typed/co -UIPreferredContentSizeCategoryName $c; sleep 9; snap addtyped "1-closed-portrait-$n"
+    launch -qaRoute add/typed/co -UIPreferredContentSizeCategoryName $c; fold 120 landscape-left; sleep 9; snap addtyped "2-book-$n"
+    launch -qaRoute add/typed/co -UIPreferredContentSizeCategoryName $c; fold 180 portrait; sleep 9; snap addtyped "3-open-portrait-$n"
+    launch -qaRoute add/typed/co -UIPreferredContentSizeCategoryName $c; fold 90 portrait; sleep 9; snap addtyped "4-tabletop-$n"
+  done ;;
 tabax) # bug-tabletop-ax5-add-panel-no-results (Iris spec): Tabletop Add panel, L and AX5, one game picked (route add/picked/co: keyboard up). Pass bar (written first): (1) keyboard up at AX5: pinned Back and Close, then the first result's top shows (an addRow frame whose top is inside the sheet, above the sheet bottom) and its title is readable; (2) a swipe up dismisses the keyboard, then at least one addRow frame lies WHOLE between the pinned row and the Add bar; (3) after tapping letter C the results header leads; (4) swiping down shows the menu, Search and the strip whole. Frames of addRow, addPicked, back, close, letters printed per step.
   for sz in L:UICTContentSizeCategoryL AX5:$AX5; do
     n=${sz%%:*}; c=${sz#*:}

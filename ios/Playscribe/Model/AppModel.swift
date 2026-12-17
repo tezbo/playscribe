@@ -1512,6 +1512,14 @@ final class AppModel {
                 addDraft = AddDraft(status: .owned, query: q, picked: [g.id: g], pickOrder: [g.id], method: .typeIt, matches: nil,
                                     custom: false, customName: "", customPlatform: .ps5, letter: nil)
             }
+            // add/typed[/<query>] (bug-163, Jun beta 5): Type it with a search typed and NO game picked, keyboard up: results must show
+            // above the keyboard with the play-status questions out of the way. `+` for a space, default "co".
+            if parts.first == "typed" {
+                addSheetMethod = .typeIt; addSearchFocus = true; addKeyboardWanted = true
+                let q = (parts.count > 1 ? parts[1] : "co").replacingOccurrences(of: "+", with: " ")
+                addDraft = AddDraft(status: .owned, query: q, picked: [:], pickOrder: [], method: .typeIt, matches: nil,
+                                    custom: false, customName: "", customPlatform: .ps5, letter: nil)
+            }
             // add/type (gate #592): Type it without focusing the field, as a tap on Type it in the chooser does (Tabletop shows
             // letters, not the keyboard). Plain "add" opens the chooser.
             if parts.first == "type" { addSheetMethod = .typeIt }
