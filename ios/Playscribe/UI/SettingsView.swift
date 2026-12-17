@@ -308,7 +308,7 @@ struct SettingsView: View {
 
                     #if INTERNAL
                     if BuildChannel.showsCrashTest { CrashTestSection() }
-                    if OuterCoverScope.scannerScoped { ReadingCameraSection() }
+                    if OuterCoverScope.showsReadingSection { ReadingCameraSection() }
                     if BuildChannel.showsOuterCoverCheck { OuterCoverCheckSection() }
                     #endif
 
@@ -500,7 +500,7 @@ private struct ReadingCameraSection: View {
         } header: {
             Text("Outer cover test (TestFlight only)")
         } footer: {
-            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery. Nothing is recorded. iPhone’s camera prompt mentions reading game titles; here the camera is used only to keep the outer display on.")
+            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Nothing is recorded. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery.")
         }
     }
 }

@@ -247,6 +247,16 @@ enum OuterCoverScope {
         #endif
     }()
 
+    /// The beta's "Outer cover test" Settings section: where the reading camera can run, and on the simulator too so CI stills can
+    /// show it for design review (there the switch does nothing: the simulator is never scoped and has no camera).
+    static let showsReadingSection: Bool = {
+        #if targetEnvironment(simulator)
+        true
+        #else
+        scannerScoped
+        #endif
+    }()
+
     /// TestFlight ("sandboxReceipt") and development builds (no receipt), never the App Store ("receipt"): the same channels as
     /// the Outer display check (BuildChannel.showsOuterCoverCheck).
     static func scannerScoped(receiptName: String?) -> Bool { BuildChannel.showsCrashTest(receiptName: receiptName) }
