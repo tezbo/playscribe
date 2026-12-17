@@ -56,7 +56,9 @@ struct ActionMenuContent: View {
     private var accessibilityText: Bool { typeSize.isAccessibilitySize || UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory }
     var body: some View {
         ForEach(sections) { section in
-            Section(section.title ?? "") {
+            // bug-165: a section with no items is a plain line (the bell of a game we can't get updates for); a menu shows it as text.
+            if section.items.isEmpty, let line = section.title { Text(line) }
+            else { Section(section.title ?? "") {
                 ForEach(section.items) { item in
                     Button(role: item.destructive ? .destructive : nil, action: item.action) {
                         if item.checked && (inDialog || accessibilityText) { Text("\u{2713} \(item.title)") }
@@ -66,7 +68,7 @@ struct ActionMenuContent: View {
                     .accessibilityLabel(item.checked && inDialog ? "\(item.title), selected" : (item.spoken ?? item.title))
                     .accessibilityAddTraits(item.checked ? .isSelected : [])
                 }
-            }
+            } }
         }
     }
 }
@@ -216,6 +218,8 @@ struct RailButton: View {
 
 extension AppModel {
     func notifyMenu(_ gameID: String, header: String = "Notify me about") -> [ScreenAction.MenuSection] {
+        // bug-165 (Iris): no alert levels for a game Playscribe can't get PS5 updates for, only the plain fact, not tappable.
+        if hasNoPatchSource(gameID) { return [.init(title: Self.noAlertsLine, items: [])] }
         let level = notifyLevel(gameID), own = hasOwnNotify(gameID)
         let useDefault = ScreenAction.MenuItem(id: "default", title: "Use default (\(notifyDefault.label))", checked: !own) { [weak self] in
             self?.setNotify(gameID, nil)
@@ -238,6 +242,8 @@ extension AppModel {
         }
         return sections
     }
+
+    static let noAlertsLine = "\(Brand.name) can’t get PS5 updates for this game, so there are no alerts."
 
     /// Status and Remove only. Notifications have their own bell menu (Terry, 0.2.0 build 5: the controller icon showed both).
     func statusMenu(_ gameID: String) -> [ScreenAction.MenuSection] {

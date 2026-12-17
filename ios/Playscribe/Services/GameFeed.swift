@@ -15,8 +15,11 @@ extension FeedClient {
             /// Honest-miss state 3 (docs/api.md "Couldn't check"): present only while the latest read of one of the game's own
             /// sources failed. `since` is when all of them were last read well, nil when one never was.
             var unreachable: Unreachable?
+            /// bug-169 (Priya, #1031): false when the feed knows the game's PS5 versions but no allowed source carries their notes
+            /// (Fortnite, Spider-Man 2). Present only when false; it goes by itself once the newest live PS5 update has notes.
+            var notesReadable: Bool?
 
-            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck }
+            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable }
             init(from decoder: Decoder) throws {
                 let c = try decoder.container(keyedBy: CodingKeys.self)
                 id = try c.decode(String.self, forKey: .id)
@@ -24,13 +27,15 @@ extension FeedClient {
                 name = try c.decodeIfPresent(String.self, forKey: .name)
                 updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt)
                 patchSource = try c.decodeIfPresent(Bool.self, forKey: .patchSource)
+                notesReadable = try c.decodeIfPresent(Bool.self, forKey: .notesReadable)
                 // The key's presence is the signal: a null value means a source was never read.
                 unreachable = c.contains(.lastSuccessfulCheck)
                     ? Unreachable(since: try? c.decodeIfPresent(Date.self, forKey: .lastSuccessfulCheck)) : nil
             }
-            init(id: String, igdbId: Int? = nil, name: String? = nil, updatedAt: Date? = nil, patchSource: Bool? = nil, unreachable: Unreachable? = nil) {
+            init(id: String, igdbId: Int? = nil, name: String? = nil, updatedAt: Date? = nil, patchSource: Bool? = nil, unreachable: Unreachable? = nil,
+                 notesReadable: Bool? = nil) {
                 self.id = id; self.igdbId = igdbId; self.name = name; self.updatedAt = updatedAt
-                self.patchSource = patchSource; self.unreachable = unreachable
+                self.patchSource = patchSource; self.unreachable = unreachable; self.notesReadable = notesReadable
             }
         }
         var updatedAt: Date
@@ -181,6 +186,18 @@ extension AppModel {
         let igdb = game(gameID)?.igdbID
         return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.patchSource == false
     }
+
+    /// bug-169: the feed knows this game's PS5 versions but can never read their notes, so its pages say so plainly, never "yet".
+    /// A sourceless game (patchSource false) is the other case and never carries this flag.
+    func notesUnreadable(_ gameID: String) -> Bool {
+        if qaNotesUnreadable.contains(gameID) { return true }
+        let igdb = game(gameID)?.igdbID
+        return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.notesReadable == false
+    }
+
+    /// bug-165: a game in a search or the Library that Playscribe can't get PS5 updates for (no patch source, nothing served).
+    /// Same rule as hasNoPatchSource, for a catalogue game that may not be in the Library yet.
+    func cantGetUpdates(_ game: CatalogGame) -> Bool { hasNoPatchSource(game.id) }
 
     /// Honest-miss state 3: the feed says one of this game's sources could not be read last time, so what shows may be behind.
     func feedUnreachable(_ gameID: String) -> FeedClient.Unreachable? {

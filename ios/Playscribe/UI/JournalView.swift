@@ -294,13 +294,17 @@ struct ReleaseBody: View {
             }
             if HonestMiss.hasNoNotes(r) {
                 // Honest-miss state 1: said plainly, with the Checked time (state 4), as one element for VoiceOver.
+                // bug-169 (Ezra): a game whose notes no allowed source carries says two plain lines, never "found yet".
+                let unreadable = model.notesUnreadable(r.gameID)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(HonestMiss.pageLine(r))
+                    Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
+                    if unreadable { Text(HonestMiss.pageUnreadableDetail) }
                     Text(model.timeLine(r.gameID))
                 }
                 .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
+                .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(r.gameID))"
+                                    : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
                 .accessibilityIdentifier("noPatchNotes")
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).

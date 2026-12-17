@@ -462,6 +462,24 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
     launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
   done ;;
+honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose notes we cannot read (QA flag on Dawnwalker; Fortnite on the live feed) (game page run line, update page), and a game we can't get updates for (Call of Duty MW4, igdb 403310): the search row, the tile and the bell menu; Closed std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute no-notes-run/dawnwalker/6/unreadable -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 1-unreadable-page-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t show|found yet|noNotesRunLine" | head -3 | sed "s/^/honestsrc page-$n words: /"
+    launch -qaRoute no-notes-run/dawnwalker/1/unreadable/open -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 2-unreadable-update-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "aren’t available|new version is out|found yet|noPatchNotes" | head -3 | sed "s/^/honestsrc update-$n words: /"
+    launch -qaRoute add/picked/call+of+duty+modern -UIPreferredContentSizeCategoryName $c; sleep 4
+    sim-use swipe --from 233,420 --to 233,620 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 3-search-row-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|call of duty" | head -4 | sed "s/^/honestsrc search-$n words: /"
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-tile-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestsrc tile-$n words: /"
+    if [ "$n" = std ]; then
+      t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+      [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+      sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|notify me|railMenu" | head -4 | sed "s/^/honestsrc bell-$n words: /"
+    fi
+  done ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'

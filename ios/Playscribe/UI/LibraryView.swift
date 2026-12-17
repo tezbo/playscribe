@@ -1695,6 +1695,8 @@ extension AppModel {
         var p = TileCaptionParts(date: state.text)
         if row.status != .owned { p.status = row.status.label; p.statusSymbol = StatusCircle.symbol(row.status) }
         if sourceSearches[row.id]?.isSearching == true { p.status = nil; p.statusSymbol = nil; return p }
+        // bug-165 (Iris): a game Playscribe can't get PS5 updates for says so in place of its date, under every sort.
+        if state.kind == .none, cantGetUpdates(row.game) { p.date = Self.cantGetCaption; return p }
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             let words = line.split(separator: " ", maxSplits: 1).map(String.init)
             p.lead = words.first; p.date = words.count > 1 ? words[1] : ""
@@ -1753,9 +1755,14 @@ extension AppModel {
     }
 
     /// "Elden Ring, updated Jul 2025, owned".
+    /// bug-165 (Iris): the tile caption, and the Add sheet's search row line, for a game Playscribe can't get PS5 updates for.
+    static let cantGetCaption = "Can’t get PS5 updates"
+    static let cantGetSearchLine = "Can’t get PS5 updates for this game"
+
     func tileAccessibilityLabel(_ row: LibraryRow) -> String {
         let state = tileDate(row)
         if sourceSearches[row.id]?.isSearching == true { return "\(row.game.name), looking for PS5 updates, \(row.status.label.lowercased())" }
+        if state.kind == .none, cantGetUpdates(row.game) { return "\(row.game.name), can’t get PS5 updates, \(row.status.label.lowercased())" }
         // Under Date added and Release date the caption is that date, so VoiceOver says it (and the new-update cue the spark carries).
         if let line = Self.sortDateLine(nav.sort, addedAt: row.addedAt, releaseDate: row.game.releaseDate?.isoDay) {
             let words = line.prefix(1).lowercased() + line.dropFirst()
@@ -1763,7 +1770,10 @@ extension AppModel {
         }
         let when: String
         switch state.kind {
-        case .unread, .recent, .older: when = Self.tileUpdateWords(state.kind, state.text)
+        case .unread, .recent, .older:
+            when = Self.tileUpdateWords(state.kind, state.text)
+                // bug-169 (Iris): no new visible text on the tile; VoiceOver hears it after the New update chip.
+                + (state.kind == .unread && notesUnreadable(row.id) ? ", \(HonestMiss.spokenUnreadable)" : "")
         case .notOnPS5: return "\(row.game.name), not on PS5, \(row.status.label.lowercased())"
         case .playsOnPS5: return "\(row.game.name), plays on PS5 as the PS4 version, \(row.status.label.lowercased())"
         case .none:

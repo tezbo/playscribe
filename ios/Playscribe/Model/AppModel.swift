@@ -434,6 +434,8 @@ final class AppModel {
     var qaUntracked = false
     /// QA (route `no-notes/<game>/nosource`): the game reads as having no source Playscribe can read (bug-150, the Call of Duty games).
     var qaNoSource = false
+    /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
+    var qaNotesUnreadable: Set<String> = []
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
     var sourceSearches: [String: SourceSearch] = [:]
     @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
@@ -1909,8 +1911,11 @@ final class AppModel {
         // QA (INTERNAL, bug-143): "no-notes-run/<game>[/<n>]" adds n (default 6) live PS5 updates with no notes, an hour apart, newer
         // than everything the game has, then opens its game page: one "No patch notes found yet for the last n PS5 updates." line over rows
         // that leave out their own "No notes".
-        case "no-notes-run" where parts.count == 1 || parts.count == 2:
-            let gameID = parts[0], n = max(1, min(12, Int(parts.count == 2 ? parts[1] : "6") ?? 6))
+        // `/unreadable` (bug-169): the same, for a game whose notes no allowed source carries (Fortnite): the honest lines.
+        // `/open` with it opens the newest update's page instead of the game page.
+        case "no-notes-run" where parts.count >= 1:
+            let gameID = parts[0], n = max(1, min(12, Int(parts.count >= 2 ? parts[1] : "6") ?? 6))
+            if parts.contains("unreadable") { qaNotesUnreadable.insert(gameID) }
             let now = Date.now
             for i in 0..<n {
                 let at = now.addingTimeInterval(-Double(i) * 3_600)
@@ -1924,7 +1929,7 @@ final class AppModel {
                 data.simulated.insert(release, at: 0)
             }
             tick()
-            openGame(gameID, chapter: .updates); nav.detailReleaseID = nil
+            openGame(gameID, chapter: .updates); nav.detailReleaseID = parts.contains("open") ? "qa-no-notes-run-\(gameID)-0" : nil
         // QA (INTERNAL, honest-miss state 3): "unreachable/<game>[/never]" says the feed could not read the game's sources; its time line
         // reads "Couldn’t check for new PS5 updates since <date>." (two days ago; "/never": no date). `/page` opens the game's page.
         case "unreachable" where parts.count >= 1:
@@ -2281,7 +2286,8 @@ final class AppModel {
         defer { Logger(subsystem: "co.codeconnectors.playscribe", category: "add").info("addGames \(laps.joined(separator: "; "), privacy: .public)") }
         #endif
         for g in new { insertGame(g, status: status == .owned && g.isUpcoming ? .wishlist : status, play: play) }
-        if showsNotificationCard && !tourActive { alertsOfferPending = true }
+        // bug-165 (Iris): no alerts promise for a game Playscribe can't get PS5 updates for, so adding only such games skips the offer.
+        if showsNotificationCard && !tourActive && new.contains(where: { !cantGetUpdates($0) }) { alertsOfferPending = true }
         #if INTERNAL
         lap("insert")
         #endif
