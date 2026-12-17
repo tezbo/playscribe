@@ -59,6 +59,10 @@ export interface RegistryGame {
   sources: SourceDef[]
   /** Set only when `sources` is empty: the reason and next step. A registry game with neither fails the registry test. */
   sourceGap?: SourceGap
+  /** A game whose PS5 versions the feed knows (a status page, a Steam post, the press) but whose notes no allowed source carries: the
+   * index marks it `notesReadable: false` while its newest live PS5 update has no notes, so the app says it can't read this game's
+   * notes instead of "No patch notes found yet … we keep looking" (bug-169). Same shape as `sourceGap`; the key goes by itself once notes appear. */
+  notesGap?: SourceGap
 }
 
 export interface Registry {

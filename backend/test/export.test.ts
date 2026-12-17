@@ -102,3 +102,13 @@ test('honest miss: while a game\'s source fails, its index entry and game file s
   exportStatic(db, out)
   assert.equal('lastSuccessfulCheck' in entry(), false)
 })
+
+test('bug-169: notesUnreadable is true only while a notesGap game\'s newest live PS5 update has no notes', async () => {
+  const { notesUnreadable } = await import('../src/export.ts')
+  const rel = (id: string, items: number, over: object = {}) => ({ id, gameId: 'fortnite', notes: items ? [{ title: 'Changes', items: Array.from({ length: items }, () => ({ text: 'Fixed a crash on the map', category: 'fixed', ps5ProOnly: false, pcOnly: false })) }] : [], platforms: [{ platform: 'ps5', status: 'live', verification: 'official' }], ...over }) as never
+  assert.equal(notesUnreadable('fortnite', [rel('a', 0), rel('b', 0)]), true)
+  assert.equal(notesUnreadable('fortnite', [rel('a', 3), rel('b', 0)]), false, 'notes arrived for the newest update: the key goes')
+  assert.equal(notesUnreadable('fortnite', [rel('p', 0, { ps4: true }), rel('a', 0)]), true, 'a PS4 patch is not the newest PS5 update')
+  assert.equal(notesUnreadable('fortnite', []), false, 'nothing known yet')
+  assert.equal(notesUnreadable('dawnwalker', [rel('a', 0)]), false, 'a game with a readable notes source never claims it')
+})
