@@ -5,22 +5,24 @@ so write it for testers. Release steps are in docs/release.md.
 
 ## 0.7.0 candidate
 
-Playscribe 0.7 is about finding what changed the moment your PS5 updates. This beta fixes what Jun found in beta 3: the Add sheet, the Tabletop Library, tile dates, Sony games and Hogwarts Legacy. On the 14 December feed, 223 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
+Playscribe 0.7 is about finding what changed the moment your PS5 updates. Beta 5 adds a reason to come back: tell Playscribe you are taking a break from a game, and its next update makes the case for returning. It also fixes what Jun found in beta 4: search, "Out on PS5" on updates only seen on Steam, the alert pill, the clock and the largest text size. On the 17 December feed, 223 of the 276 most popular PS5 games that are out show their newest PS5 update with notes, or have no newer patch. Each line says what to do, then what you should see. Reply with the numbers that failed, or "all good".
 
-Your Duo checks for 0.7.0 beta 4
-1. Library tiles: each date says what it is, "New update", "Updated", "Released" or "Expected". Nothing reads as a bare date.
-2. Add sheet, keyboard up, Closed and Book: pick a game. "Add N games" does not cover the first result, and tapping the middle of the row does not shut the sheet.
-3. Add sheet at the largest text size: the status (Owned, Wishlist, Watching) is a menu button, "Add as Owned". Book uses both pages.
-4. Tabletop Library: the tiles lead the lower half, whole, with the filter chips after them. The clock stays dark and readable on the pale page.
-5. Tabletop: a new update with the app open shows the alert on the open update, also over Add and Settings.
-6. Add a game you play from search. It reads its older updates at once, and a Dawnwalker update from October does not say "New update".
-7. Add a Sony game. After two minutes of looking, it says plainly that none were found. The welcome card no longer promises every patch.
-8. Open Hogwarts Legacy. No PC handheld post shows as a PS5 update. Open Destiny 2: its numbered updates are listed.
-9. Open a game, then swipe back. It feels quicker than beta 3. Open the same game three times in a row.
-10. Open the Duo fully: the outside screen shows the game cover with one quiet Playscribe mark. Settings, "While the Duo is open", has Off, Still and Animated.
+Your Duo checks for 0.7.0 beta 5
+1. Coming back: open a game you own that has three PS5 updates you have not opened, the oldest three weeks old or more. Its page asks "Still playing?". Tap "Taking a break". A "Since your break" row appears; tap it. The page sums up what changed, shows the gallery and ends with "Jump back in".
+2. Play status: on any owned game, tap its Status button and choose Playing now, Taking a break (with a reason if you like) or Finished. A break set here starts today, so its comeback page arrives with the game's next PS5 update.
+3. Break alert: for a game on a break because of a bug, the next alert, also when the app is shut, names the fixes, for example "Hades II Patch 3 lists 2 fixes."
+4. Add: search for Dome Keeper and Stardew Valley. Both are found.
+5. Open Blue Prince or Hades II. An update only seen on Steam reads "Likely on PS5", and Details says how we know. Confirmed updates still read "Out on PS5".
+6. With the app open, a new update shows a pill for 8 seconds, above any card at the bottom, never over its buttons. Tap it: the page names the game and Back says where it goes.
+7. Closed, on a game page with dark art: the clock and Wi-Fi are light and readable. Scroll the Library cover away: no white flash.
+8. Haptics: swipe the hero cards, one light tick per card. Tap a game in the Library, one soft tap.
+9. Largest text size: open an update. Its name, whole headline, date and PS5 status are on the first screen. In Add with the keyboard up, a whole game name shows above the Add bar.
+10. Read an update Closed, then stand the Duo half open: you keep your place.
+11. A game out today says "Out today" everywhere and sits with the newest in the Library.
+12. Outside screen: while you read with the Duo open it stays blank, because iPhone only lends it during camera use. In Add game choose Scan with camera and look at the outside screen while it scans; it may show the game cover. Then Settings, Outer display check, says what your Duo offered. Tell us what you saw.
 
 Optional, if you have a minute
-11. Settings, Replay tour, and follow every step in each pose, at your usual text size and at the largest.
+13. Add a game by hand that search cannot find. It says "Added by you" and offers the known game first.
 
 Feedback you send through TestFlight, including its comment, may appear in our public issue tracker, so leave out personal details.
 
