@@ -39,6 +39,10 @@ enum HonestMiss {
     /// VoiceOver, after a Library tile's New update chip (Iris: no new visible text on the tile).
     static let spokenUnreadable = "patch notes not available"
 
+    /// s-notes-link-row-in-app (card wording): the general link row under the no-notes lines, and its caption.
+    static let notesLinkLabel = "Official news page"
+    static let notesLinkCaption = "Opens the game’s own site. It may not list this update."
+
     /// The update page, where the notes would be.
     static let pageNoNotes = "No patch notes found for this update yet."
 

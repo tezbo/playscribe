@@ -980,6 +980,7 @@ struct TabletopUpdateState: View {
             .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(gameID))"
                                 : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
             .accessibilityIdentifier("noPatchNotes")
+            NotesLinkRow(gameID: gameID)
         } else if !model.ps5Releases(gameID).isEmpty {
             // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
             // own line under its newest row is not drawn there (one time line per screen).

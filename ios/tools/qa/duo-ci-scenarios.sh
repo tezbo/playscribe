@@ -466,8 +466,8 @@ honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose 
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute no-notes-run/dawnwalker/6/unreadable -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 1-unreadable-page-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t show|found yet|noNotesRunLine" | head -3 | sed "s/^/honestsrc page-$n words: /"
-    launch -qaRoute no-notes-run/dawnwalker/1/unreadable/open -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 2-unreadable-update-$n
-    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "aren’t available|new version is out|found yet|noPatchNotes" | head -3 | sed "s/^/honestsrc update-$n words: /"
+    launch -qaRoute no-notes-run/dawnwalker/1/unreadable/open/link -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 2-unreadable-update-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "aren’t available|new version is out|found yet|noPatchNotes|notesLinkRow|official news" | head -4 | sed "s/^/honestsrc update-$n words: /"
     launch -qaRoute add/picked/call+of+duty+modern -UIPreferredContentSizeCategoryName $c; sleep 4
     sim-use swipe --from 233,420 --to 233,620 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 3-search-row-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|call of duty" | head -4 | sed "s/^/honestsrc search-$n words: /"

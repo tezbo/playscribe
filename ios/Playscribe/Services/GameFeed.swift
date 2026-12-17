@@ -18,8 +18,11 @@ extension FeedClient {
             /// bug-169 (Priya, #1031): false when the feed knows the game's PS5 versions but no allowed source carries their notes
             /// (Fortnite, Spider-Man 2). Present only when false; it goes by itself once the newest live PS5 update has notes.
             var notesReadable: Bool?
+            /// s-notes-link-row-in-app (Priya, #1033): the game's own news page, present only while its newest live PS5 update has no
+            /// notes. Always a general page, never this update's own.
+            var notesLink: URL?
 
-            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable }
+            enum CodingKeys: String, CodingKey { case id, igdbId, name, updatedAt, patchSource, lastSuccessfulCheck, notesReadable, notesLink }
             init(from decoder: Decoder) throws {
                 let c = try decoder.container(keyedBy: CodingKeys.self)
                 id = try c.decode(String.self, forKey: .id)
@@ -28,6 +31,9 @@ extension FeedClient {
                 updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt)
                 patchSource = try c.decodeIfPresent(Bool.self, forKey: .patchSource)
                 notesReadable = try c.decodeIfPresent(Bool.self, forKey: .notesReadable)
+                // https only; anything else is dropped rather than shown.
+                let link: URL? = (try? c.decodeIfPresent(URL.self, forKey: .notesLink)) ?? nil
+                notesLink = link?.scheme == "https" ? link : nil
                 // The key's presence is the signal: a null value means a source was never read.
                 unreachable = c.contains(.lastSuccessfulCheck)
                     ? Unreachable(since: try? c.decodeIfPresent(Date.self, forKey: .lastSuccessfulCheck)) : nil
@@ -193,6 +199,13 @@ extension AppModel {
         if qaNotesUnreadable.contains(gameID) { return true }
         let igdb = game(gameID)?.igdbID
         return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.notesReadable == false
+    }
+
+    /// s-notes-link-row-in-app: the game's own news page when the feed gives one (no notes on its newest PS5 update).
+    func notesLink(_ gameID: String) -> URL? {
+        if let q = qaNotesLink[gameID] { return q }
+        let igdb = game(gameID)?.igdbID
+        return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.notesLink
     }
 
     /// bug-165: a game in a search or the Library that Playscribe can't get PS5 updates for (no patch source, nothing served).

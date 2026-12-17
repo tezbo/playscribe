@@ -306,6 +306,7 @@ struct ReleaseBody: View {
                 .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(r.gameID))"
                                     : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(r.gameID))")
                 .accessibilityIdentifier("noPatchNotes")
+                NotesLinkRow(gameID: r.gameID)
             }
             // A-reader: changes grouped New, Fixed, Balance; the heading has no count, the sub-sections keep theirs (Terry, 0.5.4).
             let groups = ChangeKind.grouped(r.notes, ps5Only: ps5Page)
@@ -733,5 +734,33 @@ enum LinkHost {
     /// "All patch notes on Steam" on a game whose PS5 notes come from elsewhere (God of War Ragnarök, Jun beta 2).
     static func patchNotesLabel(_ url: URL, steamHasPS5Notes: Bool) -> String {
         name(url) == "Steam" && !steamHasPS5Notes ? "PC patch notes on Steam" : label("All patch notes", url)
+    }
+}
+
+/// s-notes-link-row-in-app (Terry 18 Dec: where we may not read the notes, link them): under the no-notes lines, the game's own
+/// news page from the feed. It opens in the in-app browser where that is used (the app's openURL). No row when there is no link.
+struct NotesLinkRow: View {
+    @Environment(AppModel.self) private var model
+    var gameID: String
+
+    var body: some View {
+        if let url = model.notesLink(gameID) {
+            Link(destination: url) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Label(HonestMiss.notesLinkLabel, systemImage: "arrow.up.right.square")
+                        .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.action)
+                    Text(HonestMiss.notesLinkCaption)
+                        .font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .tappableFrame()
+            .accessibilityElement(children: .combine)
+            .accessibilityHint("Opens in browser")
+            .accessibilityIdentifier("notesLinkRow")
+        }
     }
 }

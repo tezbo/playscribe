@@ -436,6 +436,8 @@ final class AppModel {
     var qaNoSource = false
     /// QA (route `no-notes-run/<game>/<n>/unreadable`): the game reads as notesReadable false (bug-169, Fortnite).
     var qaNotesUnreadable: Set<String> = []
+    /// QA (`.../link` on that route): the game's notesLink (s-notes-link-row-in-app), a fixed https page.
+    var qaNotesLink: [String: URL] = [:]
     /// Source on add (s-07-source-on-add-app): games added this session that the feed had no page for, being read now.
     var sourceSearches: [String: SourceSearch] = [:]
     @ObservationIgnored var sourceSearchTasks: [String: Task<Void, Never>] = [:]
@@ -1916,6 +1918,7 @@ final class AppModel {
         case "no-notes-run" where parts.count >= 1:
             let gameID = parts[0], n = max(1, min(12, Int(parts.count >= 2 ? parts[1] : "6") ?? 6))
             if parts.contains("unreadable") { qaNotesUnreadable.insert(gameID) }
+            if parts.contains("link") { qaNotesLink[gameID] = URL(string: "https://www.example.com/news") }
             let now = Date.now
             for i in 0..<n {
                 let at = now.addingTimeInterval(-Double(i) * 3_600)

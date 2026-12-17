@@ -20,6 +20,17 @@ struct HonestSourceLinesTests {
         #expect(flagged.notesReadable == false)
         let plain = try JSONDecoder().decode(FeedClient.Index.Game.self, from: Data(#"{"id":"apex"}"#.utf8))
         #expect(plain.notesReadable == nil)
+        #expect(plain.notesLink == nil)
+    }
+
+    @Test("notesLink decodes an https page and drops anything else; the row's words are the card's")
+    func notesLink() throws {
+        let https = try JSONDecoder().decode(FeedClient.Index.Game.self, from: Data(#"{"id":"fortnite","notesLink":"https://www.fortnite.com/news"}"#.utf8))
+        #expect(https.notesLink?.absoluteString == "https://www.fortnite.com/news")
+        let http = try JSONDecoder().decode(FeedClient.Index.Game.self, from: Data(#"{"id":"x","notesLink":"http://example.com"}"#.utf8))
+        #expect(http.notesLink == nil)
+        #expect(HonestMiss.notesLinkLabel == "Official news page")
+        #expect(HonestMiss.notesLinkCaption == "Opens the game’s own site. It may not list this update.")
     }
 
     @Test("the unreadable run line says it from one update up, in Ezra's words, never 'yet'")
