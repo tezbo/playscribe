@@ -63,8 +63,10 @@ export const ALERT_BODY = {
   noNotes: (game: string, update = '') =>
     fit(`No patch notes found yet for ${updateLabel(game, update)}.`, `No patch notes found yet for ${curly(game)}.`),
   /** A game whose notes no allowed source carries (registry `notesGap`, bug-169): the update is out, and we say we can't read its notes. Terry's pick, 17 Dec. */
-  unreadable: (game: string, update = '') =>
-    fit(`${updateLabel(game, update)} is out. Playscribe can\u2019t read this game\u2019s notes.`, `${curly(game)} is out. Playscribe can\u2019t read this game\u2019s notes.`),
+  unreadable: (game: string, update = '', linked = false) =>
+    linked
+      ? fit(`${updateLabel(game, update)} is out. Patch notes linked.`, `${curly(game)} is out. Patch notes linked.`)
+      : fit(`${updateLabel(game, update)} is out. Playscribe can\u2019t read this game\u2019s notes.`, `${curly(game)} is out. Playscribe can\u2019t read this game\u2019s notes.`),
   /** Seen only on Steam or a post that doesn't name PS5 (assumed or pending): what we know, and that PS5 is likely (product owner, 16 Dec). */
   likely: (game: string, update = '') =>
     fit(`${updateLabel(game, update)} is out on PC and likely on PS5.`, `${curly(game)} is out on PC and likely on PS5.`),
@@ -82,6 +84,19 @@ export const headlineOf = (line: string | undefined): string | null => {
   return `${(at > 20 ? cut.slice(0, at) : cut).replace(/[\s,;.-]+$/, '')}…`
 }
 
+/**
+ * True only when tapping through really shows a link row to the studio's own page for this update: the release's `ps5Page` on a host
+ * that isn't a status page (Epic's status incident for a Fortnite version is the version's evidence, not its notes). Terry, 17 Dec.
+ */
+export const linksOfficialNotes = (links: { ps5Page?: string } | undefined): boolean => {
+  if (!links?.ps5Page) return false
+  try {
+    return !/^status\./i.test(new URL(links.ps5Page).hostname)
+  } catch {
+    return false
+  }
+}
+
 /** A live PS5 row the publisher hasn't confirmed: the app reads it "Likely on PS5" (bug-152), and so does its alert. */
 export const isLikelyOnPs5 = (verification: string | undefined) => verification === 'assumed' || verification === 'pending'
 
@@ -89,13 +104,13 @@ export const isLikelyOnPs5 = (verification: string | undefined) => verification 
  * The update-out alert: title "New PS5 update", the body naming the game (and, before notes, the update). An update seen only on Steam
  * (assumed or pending) is "New update", "<Game> <update> is out on PC and likely on PS5." (copy-alert-steam-only-likely-on-ps5). A game
  * whose notes we can't read (registry `notesGap`, bug-169) and a release with no notes says "<Game> <update> is out. Playscribe can't read
- * this game's notes." under the same title (Terry, 17 Dec); a likely row keeps the likely words, since they say what we know of PS5.
+ * this game's notes." under the same title (Terry, 17 Dec); when the update links the studio's own notes page (`linksOfficialNotes`) the second sentence is "Patch notes linked." instead, and never otherwise; a likely row keeps the likely words, since they say what we know of PS5.
  */
-export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string, notesUnreadable = false): { title: string; body: string } =>
+export const alertCopy = (gameName: string, hasNotes = true, updateName = '', verification?: string, notesUnreadable = false, notesLinked = false): { title: string; body: string } =>
   isLikelyOnPs5(verification)
     ? { title: ALERT_TITLE.likely, body: ALERT_BODY.likely(gameName, updateName) }
     : notesUnreadable && !hasNotes
-      ? { title: ALERT_TITLE.update, body: ALERT_BODY.unreadable(gameName, updateName) }
+      ? { title: ALERT_TITLE.update, body: ALERT_BODY.unreadable(gameName, updateName, notesLinked) }
       : { title: ALERT_TITLE.update, body: hasNotes ? ALERT_BODY.update(gameName) : ALERT_BODY.noNotes(gameName, updateName) }
 
 /** The notes-added alert: its own title, so the two alerts for one update never look like duplicates (Ezra, HIG). */
@@ -149,7 +164,7 @@ export const preparePs5Push = (db: DB, releaseId: string, opts: { maxAgeHours: n
   if (!hasNotes && !unreadable) db.prepare("UPDATE platform_releases SET notes_pending = 1 WHERE release_id = ? AND platform = 'ps5'").run(releaseId)
   const payload = {
     aps: {
-      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable),
+      alert: alertCopy(game.name, hasNotes, release.displayName, row.verification, unreadable, linksOfficialNotes(release.links)),
       sound: 'default',
       'thread-id': release.gameId,
       'interruption-level': 'active',
