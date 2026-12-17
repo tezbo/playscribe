@@ -496,6 +496,7 @@ private struct OuterCoverCheckSection: View {
                                                      everOffered: OuterCoverAvailability.everOffered, drawCount: a.drawCount)),
             ("Setting", mode.title + (mode == .animated && forcedStill ? " (still for now: Reduce Motion or Low Power Mode)" : "")),
             ("Registered", a.registered ? "Yes" : "No"),
+            ("Camera kind asked for", OuterCoverScope.scannerScoped ? "Only during Scan with camera" : "Whole app"),
             ("Offered now, camera kind", yesNo(a.camera)),
             ("Offered now, external kind", yesNo(a.external)),
             ("Ever offered on this iPhone", OuterCoverAvailability.everOffered ? "Yes" : "No"),
@@ -518,7 +519,9 @@ private struct OuterCoverCheckSection: View {
         } header: {
             Text("Outer display check (TestFlight and development builds)")
         } footer: {
-            Text("Open iPhone Duo with Playscribe in front, then come back here. These lines say whether iPhone offered the outer display and whether the cover drew.")
+            Text(OuterCoverScope.scannerScoped
+                 ? "Open iPhone Duo, then in Add game choose Scan with camera and look at the outer screen while it scans. Come back here: these lines say whether iPhone offered the outer display and whether the cover drew."
+                 : "Open iPhone Duo with Playscribe in front, then come back here. These lines say whether iPhone offered the outer display and whether the cover drew.")
         }
         .accessibilityIdentifier("outerCoverCheck")
     }

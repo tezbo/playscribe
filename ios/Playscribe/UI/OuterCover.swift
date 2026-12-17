@@ -109,14 +109,72 @@ private struct OuterCoverModifier: ViewModifier {
     let model: AppModel
     @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
 
-    func body(content: Content) -> some View {
+    @ViewBuilder func body(content: Content) -> some View {
         let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
-        content.sceneAccessory {
-            ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
-                .onAvailabilityChange { OuterCoverAvailability.shared.report(.external, $0) }
-            CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
-                .onAvailabilityChange { OuterCoverAvailability.shared.report(.camera, $0) }
+        // Constant for the launch (OuterCoverScope.scannerScoped), so only one branch is ever built.
+        if OuterCoverScope.rootKinds(scannerScoped: OuterCoverScope.scannerScoped).contains(.camera) {
+            content.sceneAccessory {
+                ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                    .onAvailabilityChange { OuterCoverAvailability.shared.report(.external, $0) }
+                CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                    .onAvailabilityChange { OuterCoverAvailability.shared.report(.camera, $0) }
+            }
+            .onAppear { OuterCoverAvailability.shared.registered = true }
+        } else {
+            content.sceneAccessory {
+                ExternalNonInteractiveAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                    .onAvailabilityChange { OuterCoverAvailability.shared.report(.external, $0) }
+            }
+            .onAppear { OuterCoverAvailability.shared.registered = true }
         }
-        .onAppear { OuterCoverAvailability.shared.registered = true }
+    }
+}
+
+/// Where the camera capture accessory is declared (bug-159; Terry 17 Dec, "Yes, TestFlight only").
+///
+/// A real iPhone Duo offers CameraCaptureAccessory only while the app shows a live capture on the inner display, so the root
+/// registration (#916) never draws on a device while the player reads. On a TestFlight or development device build the camera
+/// accessory is instead declared on Scan with camera's live VisionKit scanner, where a genuine capture runs for its own purpose;
+/// the root keeps only ExternalNonInteractiveAccessory, so there is one camera declaration at most. The App Store and the
+/// simulator keep #916's root registration unchanged (the simulator's scan is a fixed feed, not a capture). Nothing here starts,
+/// fakes or prolongs a capture session.
+enum OuterCoverScope {
+    enum Kind: Equatable { case external, camera }
+
+    /// Read once per launch, so the registration never changes while the app runs.
+    static let scannerScoped: Bool = {
+        #if targetEnvironment(simulator)
+        false
+        #else
+        scannerScoped(receiptName: Bundle.main.appStoreReceiptURL?.lastPathComponent)
+        #endif
+    }()
+
+    /// TestFlight ("sandboxReceipt") and development builds (no receipt), never the App Store ("receipt"): the same channels as
+    /// the Outer display check (BuildChannel.showsOuterCoverCheck).
+    static func scannerScoped(receiptName: String?) -> Bool { BuildChannel.showsCrashTest(receiptName: receiptName) }
+    static func rootKinds(scannerScoped: Bool) -> [Kind] { scannerScoped ? [.external] : [.external, .camera] }
+    /// Only the genuine scanner, never the simulated scan's fixed feed, which is not a capture.
+    static func scannerKinds(scannerScoped: Bool, genuineScanner: Bool) -> [Kind] {
+        scannerScoped && genuineScanner ? [.camera] : []
+    }
+}
+
+/// The camera capture accessory declared on the view that shows the genuine scanner (OuterCoverScope). SwiftUI removes the
+/// declaration with the view. Content and the Off switch are the root cover's.
+struct ScannerCoverAccessory: ViewModifier {
+    let model: AppModel
+    @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if OuterCoverScope.scannerKinds(scannerScoped: OuterCoverScope.scannerScoped, genuineScanner: true).contains(.camera) {
+            let on = Binding.constant(modeRaw != OuterCoverMode.off.rawValue)
+            content.sceneAccessory {
+                CameraCaptureAccessory(isEnabled: on) { OuterCoverView().environment(model) }
+                    .onAvailabilityChange { OuterCoverAvailability.shared.report(.camera, $0) }
+            }
+        } else {
+            content
+        }
     }
 }
