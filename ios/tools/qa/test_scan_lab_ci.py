@@ -115,7 +115,14 @@ if tool == "xcrun":
         s["devices"].remove(d); save(s); sys.exit(0)
     sys.exit(2)
 if tool == "xcodebuild":
-    if a == ["-version"]: print("Xcode " + cfg.get("xcode_version", "27.1")); print("Build version 27A9275"); sys.exit(0)
+    if a == ["-version"]:
+        # Writes like a real process: line 1, a pause, line 2, and death by SIGPIPE if the reader has gone. This shows a
+        # plausible mechanism for run 49757331992's preflight failure; that run's log never recorded the exit status.
+        import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+        sys.stdout.write("Xcode " + cfg.get("xcode_version", "27.1") + "\n"); sys.stdout.flush(); time.sleep(0.3)
+        if cfg.get("version_fail"):                              # a genuine failure: version line, diagnostic, nonzero
+            sys.stderr.write("xcodebuild: error: mock diagnostic: unable to load the simulator runtime list\n"); sys.exit(72)
+        sys.stdout.write("Build version 27A9275\n"); sys.stdout.flush(); sys.exit(0)
     def opt(k): return a[a.index(k) + 1]
     dd = opt("-derivedDataPath")
     if a[0] == "build-for-testing":
@@ -513,12 +520,55 @@ class ScanLabCITests(unittest.TestCase):
         self.assertEqual(case_in_command_substitution('x=$(f "case")\ncase "$1" in a) ;; esac\ny=$(echo \'case\')\n'), [])
         self.assertEqual(case_in_command_substitution('f() {\n  case "$1" in a) return 0 ;; esac\n}\nw=$(f x)\n'), [])
 
+    # ----- run 49757331992 attempt 2 ("xcodebuild -version failed: Xcode 27.1"; exit status unrecorded). The slow
+    # writer shows SIGPIPE as a plausible mechanism under pipefail, not the proven cause on the runner. -----
+    def test_driver_never_ends_a_captured_pipeline_with_head(self):
+        self.assertEqual(head_in_capture(open(os.path.join(ROOT, "ios", "tools", "qa", "scan_lab_ci.sh")).read()), [])
+
+    def test_head_rule_catches_the_line_that_failed_attempt_2(self):
+        self.assertEqual(len(head_in_capture('  xv=""; xv=$(xcodebuild -version 2>&1 | head -1) || { err x; }\n')), 1)
+        self.assertEqual(head_in_capture('grep x f | sort -u | head -20 || true\nv=$(cmd | sed -n 1p)\n# a | head -1 note\n'), [])
+
+    def test_old_preflight_line_fails_on_a_slow_xcodebuild_and_the_fix_passes(self):
+        fixed = ('  xout=""; xrc=0; xout=$(xcodebuild -version 2>&1) || xrc=$?\n'
+                 '  if [ "$xrc" != 0 ]; then\n'
+                 '    err "xcodebuild -version exited $xrc; its complete output follows"\n'
+                 "    printf '%s\\n' \"$xout\" | sed 's/^/  xcodebuild: /'\n"
+                 '    return 1\n'
+                 '  fi\n'
+                 "  xv=$(printf '%s\\n' \"$xout\" | sed -n 1p)")
+        def old(repo):
+            p = os.path.join(repo, "ios", "tools", "qa", "scan_lab_ci.sh"); src = open(p).read()
+            self.assertEqual(src.count(fixed), 1)
+            open(p, "w").write(src.replace(fixed, '  xv=""; xv=$(xcodebuild -version 2>&1 | head -1) || { err "xcodebuild -version failed: $xv"; return 1; }'))
+        r = self.go(mutate=old)                                             # negative control: the 491eff44 line
+        self.assertEqual(r.outcomes["pre"], "failure")
+        self.assertIn("xcodebuild -version failed: Xcode 27.1", r.out)
+        self.assertEqual(self.go().outcomes["pre"], "success")             # the fix, same slow mock
+
+    def test_a_genuine_xcodebuild_version_failure_reports_status_and_full_output(self):
+        r = self.go({"version_fail": True})
+        self.assertEqual(r.outcomes["pre"], "failure")
+        self.assertIn("xcodebuild -version exited 72; its complete output follows", r.out)
+        self.assertIn("xcodebuild: Xcode 27.1", r.out)                                 # the version line ...
+        self.assertIn("xcodebuild: xcodebuild: error: mock diagnostic: unable to load the simulator runtime list", r.out)
+        self.assertEqual(r.outcomes["gen"], "skipped")
+        self.assertNotIn("simctl create", open(r.calls).read())
+        self.assertEqual(r.conclusion, "failure")
+
     def test_workflow_parses_the_driver_with_runner_bash_first(self):
         steps = YAML["jobs"]["scan-lab"]["steps"]
         runs = [s for s in steps if "run" in s]
         self.assertIn("/bin/bash -n ios/tools/qa/scan_lab_ci.sh", runs[0]["run"])
         self.assertNotIn("if", runs[0])
         self.assertEqual(steps.index(runs[0]), 1)                                       # right after checkout
+
+
+def head_in_capture(src):
+    """Lines where a $( ... ) on that line pipes into head (code only, not comments)."""
+    import re
+    return [n for n, l in enumerate(src.split("\n"), 1)
+            if not l.lstrip().startswith("#") and re.search(r"\$\([^#]*\|\s*head\b", l)]
 
 
 def case_in_command_substitution(src):

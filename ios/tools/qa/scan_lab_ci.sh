@@ -13,6 +13,8 @@
 # relies on -e to stop at an expected failure: each command whose exit matters is captured with `|| rc=$?`.
 # Written for macOS /bin/bash 3.2 (the runner image's bash): no arrays under -u, mapfile, ${x,,} or wait -n, and
 # no `case` inside $( ) (3.2 mis-parses it; test_scan_lab_ci.py rejects it). The workflow runs /bin/bash -n first.
+# Under pipefail never end a captured pipeline with `head`: if head exits early the writer can die of SIGPIPE and the
+# pipeline fails (suspected, unconfirmed, in run 49757331992). Use sed -n 1p, which reads all its input.
 #
 # Owned resources, and nothing else is touched:
 #   simulators named "$TAG<case>" (TAG = scanlab-<run id>-<attempt>-), never one in the preflight snapshot
@@ -188,7 +190,7 @@ xcodegen_fallback() {
   case "$post" in OK*) ;; *) err "after install: $post"; return 1 ;; esac
   where=$(command -v xcodegen) || where=""
   [ "$where" = "$(dirname "$BREW")/xcodegen" ] || { err "xcodegen on PATH is '${where:-none}', not brew's $(dirname "$BREW")/xcodegen"; return 1; }
-  xv=""; xv=$(xcodegen --version 2>&1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1) || xv=""
+  xv=""; xv=$(xcodegen --version 2>&1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sed -n 1p) || xv=""
   [ "$xv" = "$XCODEGEN_VERSION" ] || { err "installed xcodegen reports '${xv:-nothing}', expected $XCODEGEN_VERSION"; return 1; }
   say "installed and verified: xcodegen $XCODEGEN_VERSION poured from bottle $XCODEGEN_BOTTLE_TAG at $where"
 }
@@ -200,13 +202,23 @@ preflight() {
   if [ -z "${DEVELOPER_DIR:-}" ] || [ ! -d "$DEVELOPER_DIR" ]; then err "DEVELOPER_DIR '${DEVELOPER_DIR:-}' is not on this runner"; bad=1; fi
   for t in git python3 xcrun xcodebuild; do command -v "$t" > /dev/null || { err "$t not found"; bad=1; }; done
   if command -v xcodegen > /dev/null; then
-    v=$(xcodegen --version 2>&1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1) || v=""
+    v=$(xcodegen --version 2>&1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sed -n 1p) || v=""
     [ "$v" = "$XCODEGEN_VERSION" ] || { err "xcodegen is '${v:-unknown}', expected $XCODEGEN_VERSION"; bad=1; }
   else
     err "xcodegen $XCODEGEN_VERSION is not installed on this runner, and this workflow installs nothing (see the plan's approval-gated fallback)"; bad=1
   fi
   [ "$bad" = 0 ] || return 1
-  xv=""; xv=$(xcodebuild -version 2>&1 | head -1) || { err "xcodebuild -version failed: $xv"; return 1; }
+  # Capture all output, then take line 1. The old `xcodebuild -version | head -1` failed preflight in run 49757331992
+  # with a correct "Xcode 27.1" in hand; the log has no component exit status, so the cause is unconfirmed. A likely
+  # mechanism under pipefail: head exits after one line and xcodebuild's next write dies of SIGPIPE. This form
+  # avoids that, and on a real nonzero exit it reports the status and everything xcodebuild printed.
+  xout=""; xrc=0; xout=$(xcodebuild -version 2>&1) || xrc=$?
+  if [ "$xrc" != 0 ]; then
+    err "xcodebuild -version exited $xrc; its complete output follows"
+    printf '%s\n' "$xout" | sed 's/^/  xcodebuild: /'
+    return 1
+  fi
+  xv=$(printf '%s\n' "$xout" | sed -n 1p)
   [ "$xv" = "Xcode $XCODE_VERSION" ] || { err "DEVELOPER_DIR gives '$xv', expected Xcode $XCODE_VERSION"; return 1; }
   say "$xv; xcodegen $XCODEGEN_VERSION; $(git --version); $(python3 --version)"
   json=""; json=$(xcrun simctl list -j devicetypes runtimes) || { err "simctl list failed"; return 1; }

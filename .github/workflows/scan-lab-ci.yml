@@ -1,4 +1,5 @@
 name: Scan lab (experiment, branch only)
+# 17 Dec: preflight reads xcodebuild -version without head under pipefail; a real failure logs status and full output.
 
 # Test-only validation of the Scan lab experiment (OuterCoverScope, docs: qa/outercover-trailer/scan-accessory-test-plan.md).
 # Runs ONLY on a push to claude/scan-lab-ci-v5 that touches this file; never on main, a tag, a PR or a schedule, and it has no
