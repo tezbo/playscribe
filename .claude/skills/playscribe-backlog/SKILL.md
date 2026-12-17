@@ -19,7 +19,7 @@ Terry's structure (18 Dec 2026). The product owner (Nadia) owns it; every agent 
 
 - `kind` is `story`, `bug` or `task`. Nothing else.
 - `epic` is an epic card id. A bug or task may say `none`; a story may not.
-- Columns: `backlog`, `ready`, `doing`, `review`, `terry`, `done`, plus `ideas` and `archived`. No others.
+- Columns: `backlog`, `ready`, `doing`, `review`, `terry`, `done`, plus `ideas` and `archived`. Epic cards alone sit in `open`. No others.
 - **Sprint entry:** a card enters a sprint only with an epic (or `none`), acceptance ("done when"), and `est_work`, `est_wait`, `basis` from the `playscribe-estimate` skill. No size, no sprint.
 - **Doing is true:** a card is in Doing only while its owner is working on it now. A teammate's "Next:" names their Doing card.
 - A bug card names `introducedBy`.
@@ -44,8 +44,12 @@ Terry, 18 Dec 2026. Largest text stays in the release gate, unchanged. A PR shoo
 1. Record actuals on every Done card. Close the sprint card. Open the next one in the same turn.
 2. Regenerate the roadmap from the board and publish it. Update the version's line if an epic finished or moved.
 3. Review page for Terry (`product-management:stakeholder-update` shape; numbers with `product-management:metrics-review`): goal met or not, what shipped per epic, what moved, before and after for players.
-4. Retro, then the tool sourcing pass below.
+4. Retro, then the tool sourcing pass below. Each teammate's lines (at most three) include the skill they improved this sprint and what it changed in their work.
 5. Every third sprint: version review. Each epic whole and tested, Terry's go, next version's epics confirmed.
+
+## Rule zero: read at the start, assessed at the end
+
+The one copy of the team rules is the team rules page (linked in `AGENTS.md`). At every sprint start, every teammate and the coordinator reads it and acknowledges it, naming the rule they are weakest on and one skill to improve; the product owner logs the acknowledgements on a sprint card and on the page. At every sprint end, the review carries an assessment of every rule group: followed or broken, with evidence, a lesson for each break, and a change with an owner so it is kept next time. Each teammate's weakest rule is checked first. Evidence means a link (a PR, a sign comment, a card, a dashboard row or a message); a claim with no link counts as not shown. Nobody marks their own rules alone: each self-assessment is checked by one other teammate before the review. Anyone who has not acknowledged by the end of the sprint's first day is raised as a blocker with a named owner and picks up no new card until they do. A fix that makes an existing rule work is not a rule change and does not count toward the retro's three.
 
 ## A freeze is never idle
 
