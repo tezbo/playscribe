@@ -164,6 +164,7 @@ struct TabletopReaderStage: View {
     /// The stage's height for the text block, and the plate's fit level (ReaderPlateFit), 0 = the full plate.
     @State private var stageRoom: CGFloat = 0
     @State private var plateLevel = 0
+    @State private var plateHeight: CGFloat = 0
     @State private var stageWidth: CGFloat = 0
 
     /// The room right of the text panel (16 pt margin, up to 560 pt, 24 pt gap, 16 pt margin): the tile is 240 pt at most and
@@ -364,6 +365,7 @@ struct TabletopReaderStage: View {
                     // Keyed on the level too, so a step that leaves the height unchanged (a title already on one line) is
                     // measured again and steps on.
                     .onGeometryChange(for: ReaderPlateFit.Measure.self) { ReaderPlateFit.Measure(level: plateLevel, height: $0.size.height) } action: { m in
+                        plateHeight = m.height
                         let next = ReaderPlateFit.next(level: m.level, plateHeight: m.height, room: stageRoom - duo.clearance(forBottom: stageBottom))
                         if next != plateLevel { plateLevel = next }
                     }
@@ -391,6 +393,14 @@ struct TabletopReaderStage: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in if abs(w - stageWidth) > 0.5 { stageWidth = w } }
+        // Internal runs only (-qaRoute): where the plate fit ended (bug-tabletop-update-page-headline-cut diagnostic), for the Duo scenario's UI tree.
+        .overlay(alignment: .topLeading) {
+            if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityLabel("platefit level=\(plateLevel) plate=\(Int(plateHeight)) stageRoom=\(Int(stageRoom)) clearance=\(Int(duo.clearance(forBottom: stageBottom))) stageBottom=\(Int(stageBottom)) size=\(String(describing: typeSize))")
+            }
+        }
         .animation(.easeInOut(duration: 0.2), value: index)
         // Its parts stay separate elements, so the release title is findable (J-4).
         .accessibilityElement(children: .contain)
