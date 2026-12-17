@@ -289,15 +289,9 @@ struct AddGameSheet: View {
         }
     }
 
-    /// bug-163 (Jun, beta 5): "Playing it now?" (and "What stopped you?" once a break is picked) sat above the search box, so with the
-    /// keyboard up in Closed no result showed: the box rode at y 330 and the first row began under the keyboard. While the person
-    /// types, in every pose and size, the search box leads and the results sit right under it. The question returns the moment the keyboard
-    /// goes away, which the first pick also does (bug-103), so it is asked after a game is chosen. What was already picked stays.
-    private var typingResults: Bool { keyboardHeight > 0 && !custom && matches == nil && method == .typeIt }
-
-    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingResults).
+    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingCompact).
     @ViewBuilder private var playRow: some View {
-        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play) }
+        if status == .owned && !typingCompact { PlayStatusRows(play: $play) }
     }
 
     private var statusPicker: some View {
