@@ -140,8 +140,8 @@ struct ShareUpdateButton: View {
                         .foregroundStyle(PlayscribeRole.textPrimary)
                         .frame(width: 44, height: 44)
                         .floatingControl(in: Circle())
-                        // bug-162: a 44.0 pt frame reads back as 43.99999999999997 once the row sits on a fractional y (the layout
-                        // change in #996), under the 44 pt target. The disc stays 44; the touch frame is half a point taller each
+                        // bug-162: a 44.0 pt frame reads back as 43.99999999999997 once the row sits on a fractional y, under
+                        // the 44 pt target. The disc stays 44; the touch frame is half a point taller each
                         // side, so the control's frame is 45 pt at any position, every pose and size.
                         .frame(height: ShareUpdateButton.touchHeight)
                         .contentShape(Rectangle())
