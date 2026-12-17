@@ -64,6 +64,17 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// 6a: the publisher's official trailer mp4 (https), played muted and looping on the Closed front cover in Trailer loop
     /// mode, from its source only (docs/api.md `coverLoop`). Nil: the cover shows Key-art motion.
     var coverLoop: String? = nil
+    /// Scene 2 (docs/cover-motion-open.md): the official trailer the OPEN-pose outer cover loops, and the part of it to loop.
+    /// Separate from `coverLoop` so the Closed cover is unchanged by it (Terry, 15 Dec). Nil: the outer cover uses `coverLoop`.
+    var outerLoop: OuterLoop? = nil
+
+    struct OuterLoop: Codable, Hashable {
+        /// The publisher's official trailer (https), streamed from its source only, like `coverLoop`.
+        var url: String
+        /// docs/cover-motion.md `startSec`/`endSec`: the playback range, seconds from the start. Optional; see LoopRange.
+        var startSec: Double? = nil
+        var endSec: Double? = nil
+    }
 
     /// D-12 tile art, in order of preference (docs/api.md): the studio's square cover, else
     /// official key art to crop, else nil (the portrait cover over a blurred fill).
