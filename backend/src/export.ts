@@ -73,6 +73,17 @@ export const notesUnreadable = (gameId: string, releases: Release[]): boolean =>
   return !!newest && !newest.notes.some((s) => s.items.length > 0)
 }
 
+/**
+ * s-notes-barred-games-link-the-notes: the studio's own notes page (registry `notesLink`) while the game's newest live PS5 update has no
+ * notes, or the game has no live PS5 update at all. Absent once notes arrive, so a link never sits beside notes we can read.
+ */
+export const notesLinkOf = (gameId: string, releases: Release[]): string | undefined => {
+  const url = registry.games[gameId]?.notesLink
+  if (!url || !url.startsWith('https://')) return undefined
+  const newest = releases.find((r) => !r.ps4 && r.platforms.some((p) => p.platform === 'ps5' && p.status === 'live'))
+  return newest && newest.notes.some((s) => s.items.length > 0) ? undefined : url
+}
+
 const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0)) return null
@@ -87,7 +98,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   const tips = tipsToPublish(loadTipFile(g.id), releases)
   write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
-  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(check ?? {}) }, changed: updatedAt }
+  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(notesLinkOf(g.id, releases) ? { notesLink: notesLinkOf(g.id, releases) } : {}), ...(check ?? {}) }, changed: updatedAt }
 }
 
 /**

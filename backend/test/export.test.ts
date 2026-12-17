@@ -112,3 +112,14 @@ test('bug-169: notesUnreadable is true only while a notesGap game\'s newest live
   assert.equal(notesUnreadable('fortnite', []), false, 'nothing known yet')
   assert.equal(notesUnreadable('dawnwalker', [rel('a', 0)]), false, 'a game with a readable notes source never claims it')
 })
+
+test('s-notes-barred-games-link-the-notes: notesLink shows only while the newest live PS5 update has no notes, and is always https', async () => {
+  const { notesLinkOf } = await import('../src/export.ts')
+  const { registry } = await import('../src/registry.ts')
+  const rel = (items: number, over: object = {}) => ({ id: 'r', gameId: 'fortnite', notes: items ? [{ title: 'Changes', items: [{ text: 'Fixed a crash', category: 'fixed', ps5ProOnly: false, pcOnly: false }] }] : [], platforms: [{ platform: 'ps5', status: 'live', verification: 'official' }], ...over }) as never
+  assert.equal(notesLinkOf('fortnite', [rel(0)]), 'https://www.fortnite.com/news')
+  assert.equal(notesLinkOf('fortnite', []), 'https://www.fortnite.com/news', 'no live PS5 update yet still links')
+  assert.equal(notesLinkOf('fortnite', [rel(2)]), undefined, 'notes arrived: no link beside them')
+  assert.equal(notesLinkOf('dawnwalker', [rel(0)]), undefined, 'a game with no notesLink')
+  for (const [id, g] of Object.entries(registry.games)) if (g.notesLink) assert.match(g.notesLink, /^https:\/\/[^/ ]+\//, `${id} notesLink is a plain https address`)
+})
