@@ -65,4 +65,14 @@ struct OuterCoverScopeTests {
         #expect(ReadingCamera.side(visible: true) == 44)
         #expect(ReadingCamera.opacity(visible: true) == 1)
     }
+
+    @Test("The outer cover's shade is the Closed cover's plate-following scrim: 88 percent or more from the plate's top down")
+    func shade() {
+        let stops = OuterCoverView.shadeStops(plateTop: 500, pageHeight: 678)
+        let top = 500.0 / 678
+        #expect(stops.filter { $0.location >= top - 0.0001 }.allSatisfy { $0.opacity >= 0.879 })
+        #expect(stops.last?.opacity == 1)
+        #expect(stops.contains { $0.location < top - 0.1 && $0.opacity == 0 })   // clear art above the ramp
+        #expect(!OuterCoverView.shadeStops(plateTop: 0, pageHeight: 0).isEmpty)
+    }
 }

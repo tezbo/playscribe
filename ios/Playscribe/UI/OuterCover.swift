@@ -115,6 +115,17 @@ struct OuterCoverView: View {
     @AppStorage(OuterCoverMode.key) private var modeRaw = OuterCoverMode.animated.rawValue
     @AppStorage(YouTubeController.autoplayKey) private var autoplay = false
     @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    /// Where the plate (caption and mark) starts and the page's height, in points, for the shade.
+    @State private var plateTop: CGFloat = 0
+    @State private var pageHeight: CGFloat = 0
+
+    /// The Closed cover's plate-following shade (FrontCoverPage.fadeStops with followPlate): 88 percent at the plate's top edge,
+    /// eased in over 96 pt above it, solid at the foot. Before the first layout, the Closed cover's standard shade.
+    static func shadeStops(plateTop: CGFloat, pageHeight: CGFloat) -> [(opacity: Double, location: Double)] {
+        guard pageHeight > 0, plateTop > 0 else { return FrontCoverPage.fadeStops(accessibility: false, plateTop: nil) }
+        return FrontCoverPage.fadeStops(accessibility: false, plateTop: Double(plateTop / pageHeight), followPlate: true,
+                                        pageHeight: Double(pageHeight))
+    }
 
     private var game: CatalogGame? {
         if let id = model.nav.gameID ?? model.nav.lastGameID, let g = model.game(id) { return g }
@@ -141,14 +152,24 @@ struct OuterCoverView: View {
                 }
             }
             .id(game?.id)
-            // The plate's shade: clear in the top half, dark under the caption (CM-5: the shade belongs to the cover).
-            LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom)
+            // The plate's shade (CM-5), Iris on #1029: the Closed cover's bright-art scrim (#514), bottom-weighted and following the
+            // plate, so a key-art logo under the caption never competes with it (Still), and the same floor under a trailer frame.
+            LinearGradient(stops: OuterCoverView.shadeStops(plateTop: plateTop, pageHeight: pageHeight)
+                                .map { .init(color: PlayscribeColor.ink950.opacity($0.opacity), location: $0.location) },
+                           startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 14) {
                 if let game { plate(game) }
                 // One quiet mark says whose cover it is (bug-outercover-wordmark-contrast).
                 BrandMark(size: 26)
             }
             .padding(24)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("outerCover")).minY } action: { y in
+                if abs(y - plateTop) > 0.5 { plateTop = y }
+            }
+        }
+        .coordinateSpace(.named("outerCover"))
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+            if abs(h - pageHeight) > 0.5 { pageHeight = h }
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
