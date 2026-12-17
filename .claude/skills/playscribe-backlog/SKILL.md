@@ -49,7 +49,7 @@ Terry, 18 Dec 2026. Largest text stays in the release gate, unchanged. A PR shoo
 
 ## Rule zero: read at the start, assessed at the end
 
-The one copy of the team rules is the team rules page (linked in `AGENTS.md`). At every sprint start, every teammate and the coordinator reads it and acknowledges it, naming the rule they are weakest on and one skill to improve; the product owner logs the acknowledgements on a sprint card and on the page. At every sprint end, the review carries an assessment of every rule group: followed or broken, with evidence, a lesson for each break, and a change with an owner so it is kept next time. Each teammate's weakest rule is checked first.
+The one copy of the team rules is the team rules page (linked in `AGENTS.md`). At every sprint start, every teammate and the coordinator reads it and acknowledges it, naming the rule they are weakest on and one skill to improve; the product owner logs the acknowledgements on a sprint card and on the page. At every sprint end, the review carries an assessment of every rule group: followed or broken, with evidence, a lesson for each break, and a change with an owner so it is kept next time. Each teammate's weakest rule is checked first. Evidence means a link (a PR, a sign comment, a card, a dashboard row or a message); a claim with no link counts as not shown. Nobody marks their own rules alone: each self-assessment is checked by one other teammate before the review. Anyone who has not acknowledged by the end of the sprint's first day is raised as a blocker with a named owner and picks up no new card until they do. A fix that makes an existing rule work is not a rule change and does not count toward the retro's three.
 
 ## A freeze is never idle
 

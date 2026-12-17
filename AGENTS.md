@@ -76,6 +76,15 @@ Gabrielle leads this office. It is independent and reports to Terry (2026-11-24)
 - **New agents (Terry, 2026-11-05).** Any request for a new agent goes to Sam first. Sam takes it to Terry with a justification, and nobody is added without his approval.
 - Every PR names the acceptance IDs it touches and carries "Card:" and "Estimate:" lines. Signs name the exact commit SHA.
 - Whoever clears a block tells the waiting teammate at once. A sign or a merge is not done until that message is sent.
+- **Every blocker has one named owner within an hour (Terry, 2026-12-18).** If nobody takes it, Sam owns it until Sam
+  hands it on by name. The owner posts a next step and a time; no update in three hours makes it a stall in the next update.
+- **Signs go stale (Terry, 2026-12-18).** A sign covers the exact commit it names. Any new commit, rebase or merge from
+  main after a sign needs a fresh sign before merge. A signed PR not merged within one working day is merged, re-signed
+  or returned to `doing` with a reason.
+- **A rule broken mid-sprint is fixed mid-sprint.** Whoever sees it says so at once, names who owns the fix and logs it.
+- **This repository is public.** The team file and skills carry only what is safe for anyone to read: no costs, no
+  assessments of people, no keys, nothing private to Terry. Those stay in the team project.
+- Times written for Terry are Melbourne time, labelled (for example "8:34 PM AEDT"), never UTC.
 
 ## Sprint board
 
