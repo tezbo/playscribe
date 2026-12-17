@@ -165,28 +165,33 @@ struct TabletopReaderStage: View {
     /// The stage's text block on its ink plate (see the body): eyebrow, PS5 status, title, the overview's headline and one body
     /// cut. `titleLines` and `subtitleLines` let the body pick the first version that fits the stage.
     @ViewBuilder
-    private func readerPlate(_ section: ReaderSection, release: Release?, titleLines: Int, subtitleLines: Int) -> some View {
+    private func readerPlate(_ section: ReaderSection, release: Release?, titleLines: Int, subtitleLines: Int, dropsBody: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             // Eyebrow: the game and the date; the release itself is the title below.
             // At accessibility sizes the name is one line cut on a whole word ("The Blood of…"), never "The Blood of Daw…", and the date keeps its place.
+            let eyebrow = release.flatMap { model.dayOneNote($0) } != nil ? FreshCopy.dayOne : model.gameDisplayName(gameID)
             HStack(spacing: 8) {
                 // r060 day-one (Iris): a day-one patch's eyebrow says so on the visit it is new; the game name is in the lower half.
-                let eyebrow = release.flatMap { model.dayOneNote($0) } != nil ? FreshCopy.dayOne : model.gameDisplayName(gameID)
                 if typeSize.isAccessibilitySize {
-                    WholeWordText(text: eyebrow, font: PlayscribeFont.subheadline.weight(.semibold), lines: 1, color: PlayscribeRole.action)
+                    // bug-156 item 14 (Iris): up to two lines, broken at whole words ("The Blood of / Dawnwalker"); the date moves to the
+                    // status line below, so this line is the name alone.
+                    WholeWordText(text: eyebrow, font: PlayscribeFont.subheadline.weight(.semibold), lines: 2, color: PlayscribeRole.action)
                 } else {
                     Text(eyebrow)
                 }
                 // Near-white at 80%, not the accent's .secondary: that was dim brown on the scrim, 3.6:1 (Quinn, #526).
-                if let r = release {
+                if let r = release, !typeSize.isAccessibilitySize {
                     Text((r.isPS5Listed ? r.ps5Date : r.latestDate).dayMonthOrYear)
                         .foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8)).fixedSize()
                 }
             }
             .font(PlayscribeFont.subheadline.weight(.semibold))
             .foregroundStyle(PlayscribeRole.action)
-            // One phrase ("Enshrouded, 5 November") instead of two stops.
-            .accessibilityElement(children: .combine)
+            // One phrase ("Enshrouded, 5 November") instead of two stops. At accessibility sizes the date is drawn on the status
+            // line, so it is spoken here still.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(release.map { r in "\(eyebrow), \((r.isPS5Listed ? r.ps5Date : r.latestDate).dayMonthOrYear)" } ?? eyebrow)
+            .accessibilityAddTraits(.isStaticText)
             // Pose parity (gate #592, Card B): the stage says the update's PS5 state, as the update page does in every
             // other pose, with the PS5 number only when the PS5 row has one (never a PC number). Two words apart, never a dot.
             // At accessibility sizes it is one short line, "Out on PS5  01.004.000", capped at AX3 so the half-height stage
@@ -198,14 +203,21 @@ struct TabletopReaderStage: View {
                         // A reported build is longer ("Reported as 01.006.000", Iris on #619): it drops below the status rather
                         // than being cut. Each line stays one line.
                         let chip = status.version != nil ? PS5StatusLines.buildChip(r) : nil
+                        // bug-156 item 14 (Iris): the date follows the version on this line, the same 8 pt gap the eyebrow had,
+                        // no dot; under it when the row is too wide.
+                        let date = (r.isPS5Listed ? r.ps5Date : r.latestDate).dayMonthOrYear
                         ViewThatFits(in: .horizontal) {
-                            HStack(spacing: 12) {
-                                Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
-                                if let n = chip { Text(n.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit() }
+                            HStack(spacing: 8) {
+                                HStack(spacing: 12) {
+                                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                                    if let n = chip { Text(n.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit() }
+                                }
+                                Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8)).fixedSize()
                             }
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
                                 if let n = chip { Text(n.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit() }
+                                Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8))
                             }
                         }
                         .lineLimit(1)
@@ -266,10 +278,10 @@ struct TabletopReaderStage: View {
             }
             WholeWordText(text: ReaderBody.stage(section.body), font: PlayscribeFont.body, lines: typeSize.isAccessibilitySize ? 1 : 4,
                           color: PlayscribeRole.textPrimary.opacity(0.92))
-                // At accessibility sizes the half-height stage has no room for a body line under a two-line title
-                // and the eyebrow (the eyebrow was clipped at the top, fccccaa). The body is not drawn there; it stays
-                // in the accessibility tree and the full text is one tap away.
-                .frame(height: typeSize.isAccessibilitySize ? 0 : nil)
+                // At accessibility sizes the plate first tries one body line (bug-156 item 14, Iris); when the plate is then taller
+                // than the room it steps down and the first step drops the line (`dropsBody`), so it is never half-cut. The
+                // text stays in the accessibility tree either way and the full text is one tap away.
+                .frame(height: typeSize.isAccessibilitySize && dropsBody ? 0 : nil)
                 .clipped()
                 .accessibilityLabel(section.body)
                 .accessibilityIdentifier("readerBody")
@@ -317,7 +329,7 @@ struct TabletopReaderStage: View {
                 // in every pose). The stage takes no touches, so it cannot scroll. VoiceOver and the full text keep everything.
                 let fit = ReaderPlateFit.levels[min(plateLevel, ReaderPlateFit.levels.count - 1)]
                 readerPlate(section, release: release, titleLines: fit.titleLines ?? (typeSize.isAccessibilitySize ? 2 : 4),
-                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? 1 : 2))
+                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? 1 : 2), dropsBody: fit.dropsBody)
                     .dynamicTypeSize(...fit.typeCap)
                     .fixedSize(horizontal: false, vertical: true)
                     // Keyed on the level too, so a step that leaves the height unchanged (a title already on one line) is
@@ -474,16 +486,20 @@ nonisolated enum ReaderPlateFit {
         var titleLines: Int?
         var subtitleLines: Int?
         var typeCap: DynamicTypeSize
+        /// bug-156 item 14: at accessibility sizes the plate first tries one body line under the title; the first step down drops
+        /// it again, so the line is only ever drawn whole and never pushes the title, status or eyebrow out of the room.
+        var dropsBody: Bool = false
     }
 
     nonisolated struct Measure: Equatable, Sendable { var level: Int; var height: CGFloat }
 
     static let levels: [Level] = [
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5),
-        Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1),
+        Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true),
+        Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true),
+        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5, dropsBody: true),
+        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3, dropsBody: true),
+        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1, dropsBody: true),
     ]
 
     /// The level to draw next: one step down while the drawn plate is taller than the room (half a point of slack), never past
