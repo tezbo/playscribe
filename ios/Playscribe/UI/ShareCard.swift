@@ -125,6 +125,8 @@ struct ShareUpdateButton: View {
     var release: Release
     @State private var image: Image?
     @State private var failed = false
+    /// The Share control's touch height: above the 44 pt minimum by a point, so float rounding never reads it under 44 (bug-162).
+    static let touchHeight: CGFloat = 45
 
     var body: some View {
         Group {
@@ -138,14 +140,18 @@ struct ShareUpdateButton: View {
                         .foregroundStyle(PlayscribeRole.textPrimary)
                         .frame(width: 44, height: 44)
                         .floatingControl(in: Circle())
+                        // bug-162: a 44.0 pt frame reads back as 43.99999999999997 once the row sits on a fractional y (the layout
+                        // change in #996), under the 44 pt target. The disc stays 44; the touch frame is half a point taller each
+                        // side, so the control's frame is 45 pt at any position, every pose and size.
+                        .frame(height: ShareUpdateButton.touchHeight)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(RailPressStyle())
             } else if failed {
-                Button { render() } label: { Text("Retry").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }.font(PlayscribeFont.footnote)
+                Button { render() } label: { Text("Retry").frame(minWidth: 44, minHeight: Self.touchHeight).contentShape(Rectangle()) }.font(PlayscribeFont.footnote)
                     .accessibilityHint("Couldn’t make the card. Try again.")
             } else {
-                ProgressView().frame(width: 44, height: 44).accessibilityLabel("Making your card")
+                ProgressView().frame(width: 44, height: Self.touchHeight).accessibilityLabel("Making your card")
             }
         }
         .tappableFrame()
