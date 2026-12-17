@@ -289,6 +289,11 @@
     },
     "fortnite": {
       "name": "Fortnite",
+      "notesGap": {
+        "reason": "Epic's patch notes are news posts on fortnite.com, which answers our reader with a bot challenge (403, even on robots.txt), and Epic's terms were unreadable to an automated client (8 and 12 Dec); the creator docs on dev.epicgames.com are a script shell behind a challenge and their robots file bars the API. The versions come from Epic's status page, which carries no notes. Press only reports that a build exists.",
+        "next": "Epic permission draft (drafts/epic-fortnite-notes-permission-draft.md) for 0.9, sent by Terry.",
+        "since": "2026-12-17"
+      },
       "exclude": [
         "Fortnite Festival"
       ],
@@ -362,6 +367,11 @@
     },
     "gta5": {
       "name": "Grand Theft Auto V",
+      "notesGap": {
+        "reason": "Rockstar's newswire is script-built with no readable patch list, and support.rockstargames.com did not answer our reader (6 Dec). Steam carries no notes for the PS5 build.",
+        "next": "Rockstar permission draft, held for 0.9.",
+        "since": "2026-12-17"
+      },
       "aliases": [
         "GTA 5",
         "GTA V",
@@ -813,6 +823,11 @@
     },
     "spider-man-2": {
       "name": "Marvel's Spider-Man 2",
+      "notesGap": {
+        "reason": "Sony first-party: the PS5 patch notes are on playstation.com and Insomniac's help centre, whose terms (s.10) bar automated access and which refuse our reader. The Steam posts are the PC port's.",
+        "next": "Only if Terry clears an SIE route; barred 10 Dec (#930).",
+        "since": "2026-12-17"
+      },
       "aliases": [
         "Spider-Man 2"
       ],
@@ -901,6 +916,11 @@
     },
     "destiny-2": {
       "name": "Destiny 2",
+      "notesGap": {
+        "reason": "Bungie's update articles are script-built on bungie.net/7 and in its API (a key needs Terry); the public RSS carries only a title and one line. Bungie's terms limit use of its content to non-commercial unless it gives written permission, and a paid membership is planned (read 8 and 12 Dec). The Steam feed stops 18 Jun 2026.",
+        "next": "Bungie permission draft (drafts/bungie-rss-permission-draft.md) for 0.9, sent by Terry.",
+        "since": "2026-12-17"
+      },
       "igdbId": 25657,
       "ps5TitleIds": [],
       "sources": [
@@ -1312,6 +1332,11 @@
     },
     "death-stranding-2": {
       "name": "Death Stranding 2: On the Beach",
+      "notesGap": {
+        "reason": "Sony-published: the PS5 patch notes are on playstation.com, whose terms (s.10) bar automated access. kojimaproductions.jp/en/news is readable but lists no patch notes, and the Steam posts are the PC port's.",
+        "next": "Only if Terry clears an SIE route; barred 10 Dec (#930).",
+        "since": "2026-12-17"
+      },
       "aliases": [
         "Death Stranding 2"
       ],
@@ -1408,6 +1433,11 @@
     },
     "wolverine": {
       "name": "Marvel's Wolverine",
+      "notesGap": {
+        "reason": "Sony first-party (Insomniac): the PS5 patch notes are on playstation.com and the studio's help centre, whose terms (s.10) bar automated access. marvel.com answers our client with a CloudFront 403 (10 Dec). No Steam port.",
+        "next": "Only if Terry clears an SIE route; barred 10 Dec (#930).",
+        "since": "2026-12-17"
+      },
       "aliases": [
         "Wolverine"
       ],
@@ -1747,6 +1777,11 @@
     },
     "ghost-of-tsushima": {
       "name": "Ghost of Tsushima",
+      "notesGap": {
+        "reason": "Sony first-party: the PS5 patch notes are on playstation.com and the studio's help centre, whose terms (s.10) bar automated access and which refuse our reader. The Steam posts are the PC port's.",
+        "next": "Only if Terry clears an SIE route; barred 10 Dec (#930).",
+        "since": "2026-12-17"
+      },
       "igdbId": 75235,
       "ps5TitleIds": [],
       "steamIsPcPort": true,

@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DB } from './db.ts'
+import type { Release } from './types.ts'
 import { issuesOf } from './issues.ts'
 import { loadPlus } from './plus.ts'
 import { storedPlusMonths, withPlusCovers } from './plusAuto.ts'
@@ -61,6 +62,17 @@ export const hasNoReadablePatchSource = (gameId: string, releaseCount: number): 
   return releaseCount === 0 && ps5.length > 0 && ps5.every((s) => s.fetch === 'manual')
 }
 
+/**
+ * bug-169: true while the registry says no allowed source carries this game's notes (`notesGap`) AND its newest live PS5 update has
+ * none. The app then says Playscribe can't read this game's patch notes, never "No patch notes found yet… we keep looking", which
+ * promises what we know won't come. Once notes do arrive for the newest update the key goes by itself, so a fixed gap can't stay claimed.
+ */
+export const notesUnreadable = (gameId: string, releases: Release[]): boolean => {
+  if (!registry.games[gameId]?.notesGap) return false
+  const newest = releases.find((r) => !r.ps4 && r.platforms.some((p) => p.platform === 'ps5' && p.status === 'live'))
+  return !!newest && !newest.notes.some((s) => s.items.length > 0)
+}
+
 const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0)) return null
@@ -75,7 +87,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   const tips = tipsToPublish(loadTipFile(g.id), releases)
   write(join(root, 'games', `${g.id}.json`), { game: g, releases, issues: issuesOf(g.id, releases), ...(tips.length ? { tips } : {}), ...(check ?? {}) })
   // `changed` is the real newest data change (it feeds the feed's own updatedAt); the entry's updatedAt carries the floor.
-  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(check ?? {}) }, changed: updatedAt }
+  return { entry: { ...g, latestReleaseId: releases[0]?.id ?? null, releaseCount: releases.length, updatedAt: updatedAt ? (updatedAt > SHAPE_STAMP ? updatedAt : SHAPE_STAMP) : null, ...(noSource ? { patchSource: false } : {}), ...(notesUnreadable(g.id, releases) ? { notesReadable: false } : {}), ...(check ?? {}) }, changed: updatedAt }
 }
 
 /**
