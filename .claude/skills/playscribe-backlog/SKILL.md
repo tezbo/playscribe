@@ -41,7 +41,7 @@ Terry's structure (18 Dec 2026). The product owner (Nadia) owns it; every agent 
 
 ## A freeze is never idle
 
-When a freeze or a wait for a cut begins, next-sprint cards start on branches at once and merge after the tag. When the gate is PASS and the app is frozen, cut the beta then; never wait for the clock.
+When a freeze or a wait for a cut begins, next-sprint cards start on branches at once and merge after the tag. When the full release gate is PASS on the frozen head (Quinn's PASS, coverage not fallen since the last beta, and the product owner's walkthrough), cut the beta then; never wait for the clock.
 
 ## Tool sourcing, every sprint end, 20 minutes
 
