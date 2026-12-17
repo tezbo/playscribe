@@ -64,7 +64,9 @@ struct StopEstimateTests {
         let id = try #require(m.data.collection.first?.gameID)
         m.setStatus(id, .owned)
         m.setPlayStatus(id, .playing)
-        #expect(!m.playStatusMenu(id).contains { $0.title == "When did you stop?" || $0.title == "When did you finish?" })
+        let titles = m.playStatusMenu(id).compactMap(\.title)
+        #expect(!titles.contains("When did you stop?"))
+        #expect(!titles.contains("When did you finish?"))
 
         m.setPlayStatus(id, .onBreak(reason: nil, since: .now))
         var sections = m.playStatusMenu(id)
