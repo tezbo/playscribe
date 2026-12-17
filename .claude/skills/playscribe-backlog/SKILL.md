@@ -24,6 +24,14 @@ Terry's structure (18 Dec 2026). The product owner (Nadia) owns it; every agent 
 - **Doing is true:** a card is in Doing only while its owner is working on it now. A teammate's "Next:" names their Doing card.
 - A bug card names `introducedBy`.
 
+## Sprint goal
+
+Every sprint states one goal in plain words, with no team shorthand: the value every teammate is working to, the version it belongs to and which sprint of three it is, why it moves that version, and three or four "met when" checks. The same text goes on the sprint card (`why`, `goal_version`, `goal_met_when`), the roadmap's sprint line and the review page.
+
+## Largest text (AX5) in proportion
+
+Terry, 18 Dec 2026. Largest text stays in the release gate, unchanged. A PR shoots at AX5 only the poses it touches. A cut or covered page is a bug and ranks high. Largest-text polish that is neither ranks by player value like any other card; it never jumps the queue because of its text size.
+
 ## Grooming, twice a sprint (day two and at the close)
 
 1. Re-score any epic whose evidence changed. Re-rank. Use `product-management:roadmap-update` for the reasoning when something moves between versions.
