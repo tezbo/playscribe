@@ -210,7 +210,8 @@ struct TabletopReaderStage: View {
                             HStack(spacing: 8) {
                                 HStack(spacing: 12) {
                                     Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
-                                    if let n = chip { Text(n.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit() }
+                                    // Iris: two bare numbers run together, so a version that the date follows ends with a comma.
+                                    if let n = chip { Text(n.keepingVersionsTogether + ",").font(PlayscribeFont.subheadline).monospacedDigit() }
                                 }
                                 Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8)).fixedSize()
                             }
