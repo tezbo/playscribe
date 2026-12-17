@@ -93,6 +93,10 @@ struct SettingsView: View {
                 // Light: the app's cream (bg) behind surface cards, not the system grey and white (Iris, beta 4). Dark is unchanged.
                 CardSections(rowFill: scheme == .light ? PlayscribeRole.surface : nil) {
                     if outerAvail.leadsSettings { outerCoverSection }
+                    #if INTERNAL
+                    // `settings/outer` (QA stills, Iris on #1029): the beta's Outer cover test section follows the Outer display row.
+                    if outerAvail.leadsSettings && OuterCoverScope.showsReadingSection { ReadingCameraSection() }
+                    #endif
                     // Tabletop's panel is half a screen: the build version leads, so it is on screen
                     // without scrolling (Terry checks it to verify the build).
                     if duo.pose == .tabletop {
@@ -308,7 +312,7 @@ struct SettingsView: View {
 
                     #if INTERNAL
                     if BuildChannel.showsCrashTest { CrashTestSection() }
-                    if OuterCoverScope.showsReadingSection { ReadingCameraSection() }
+                    if OuterCoverScope.showsReadingSection && !outerAvail.leadsSettings { ReadingCameraSection() }
                     if BuildChannel.showsOuterCoverCheck { OuterCoverCheckSection() }
                     #endif
 
