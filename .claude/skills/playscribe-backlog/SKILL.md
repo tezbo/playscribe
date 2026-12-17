@@ -44,8 +44,12 @@ Terry, 18 Dec 2026. Largest text stays in the release gate, unchanged. A PR shoo
 1. Record actuals on every Done card. Close the sprint card. Open the next one in the same turn.
 2. Regenerate the roadmap from the board and publish it. Update the version's line if an epic finished or moved.
 3. Review page for Terry (`product-management:stakeholder-update` shape; numbers with `product-management:metrics-review`): goal met or not, what shipped per epic, what moved, before and after for players.
-4. Retro, then the tool sourcing pass below.
+4. Retro, then the tool sourcing pass below. Each teammate's lines (at most three) include the skill they improved this sprint and what it changed in their work.
 5. Every third sprint: version review. Each epic whole and tested, Terry's go, next version's epics confirmed.
+
+## Rule zero: read at the start, assessed at the end
+
+The one copy of the team rules is the team rules page (linked in `AGENTS.md`). At every sprint start, every teammate and the coordinator reads it and acknowledges it, naming the rule they are weakest on and one skill to improve; the product owner logs the acknowledgements on a sprint card and on the page. At every sprint end, the review carries an assessment of every rule group: followed or broken, with evidence, a lesson for each break, and a change with an owner so it is kept next time. Each teammate's weakest rule is checked first.
 
 ## A freeze is never idle
 
