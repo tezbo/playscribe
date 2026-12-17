@@ -55,7 +55,11 @@ final class ClosedPortraitAX3ShotTests: XCTestCase {
 
     func testLibraryTop() {
         let app = launch("library")
-        XCTAssertTrue(app.staticTexts["Library"].waitForExistence(timeout: 15), "library: never appeared")
+        // #1020: the "Library" title row sits below the 506 pt front cover in Closed and is not built until scrolled to, so a title
+        // lookup failed every run since 14 Dec though the still showed the Library. Wait for the Library itself, the cover or any
+        // tile, as GameOpensOnNewestTests does (#943).
+        let library = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'frontCover' OR identifier BEGINSWITH 'tile-'")).firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 15), "library: never appeared (no front cover and no tile)")
         shoot("library")
         app.terminate()
     }
