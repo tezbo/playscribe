@@ -227,9 +227,11 @@ struct CatalogGame: Codable, Hashable, Identifiable {
         return line
     }
 
-    /// The Upcoming stage's eyebrow and date line: "Not out yet" with the date, or "Out today" twice on the release day (bug-149).
+    /// The Upcoming stage's eyebrow and date line: "Not out yet" with the date, or "Out today" over the title and then the day itself
+    /// ("15 Dec", the short form used elsewhere; Iris on #985) on the release day, never "Out today" twice (bug-149).
     func upcomingStage(now: Date = .now) -> (eyebrow: String, line: String) {
-        releaseState(now: now) == .outToday ? ("Out today", "Out today") : ("Not out yet", ps5DateLine ?? "Date to be announced")
+        if releaseState(now: now) == .outToday { return ("Out today", releaseDate?.isoDay?.dayMonthOrYear(now: now) ?? "Out today") }
+        return ("Not out yet", ps5DateLine ?? "Date to be announced")
     }
 
     /// The Upcoming tab's stage and lists: not out yet, or out today (the day it arrives it says so and leaves the list tomorrow).
