@@ -74,10 +74,7 @@ if (process.argv[1]?.endsWith('ps5-coverage.ts')) {
   const bad = strip ? rows.filter((r) => r.rank <= strip && r.state !== 'covered' && r.state !== 'allowed') : []
   for (const r of bad) console.log(`::error title=Popular game without a current PS5 update::${r.name}: ${r.state}`)
   // bug-170: a popular-list game with no feed file at all has nowhere to show even an honest line; fail the run with the names.
-  // Named exceptions, each with why: a game with no official page we can link has no honest way onto a game page yet.
-  const KNOWN_NO_FILE: Record<number, string> = { 218551: 'Pizza Fun: IGDB has no website and no official page was found (18 Dec 2026)' }
-  const noFile = process.argv.includes('--require-feed-file') ? rows.filter((r) => r.state === 'no feed file' && !KNOWN_NO_FILE[r.igdbId]) : []
-  for (const r of rows) if (r.state === 'no feed file' && KNOWN_NO_FILE[r.igdbId]) console.log(`::warning title=Popular game with no feed file (known)::${KNOWN_NO_FILE[r.igdbId]}`)
+  const noFile = process.argv.includes('--require-feed-file') ? rows.filter((r) => r.state === 'no feed file') : []
   for (const r of noFile) console.log(`::error title=Popular game with no feed file::${r.name} (${r.igdbId})`)
   const floor = arg('--floor')
   if (floor !== undefined && pct < floor) console.log(`::error title=PS5 coverage below the floor::${pct.toFixed(1)}% is under ${floor}%`)
