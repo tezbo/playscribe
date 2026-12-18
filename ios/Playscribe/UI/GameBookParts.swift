@@ -1607,7 +1607,7 @@ struct GameTitleWithStatus: View {
 
     @ViewBuilder private var statusMenu: some View {
         if let e = model.entry(gameID) {
-            Menu { ActionMenuContent(sections: model.statusMenu(gameID)) } label: {
+            Menu { LiveMenuContent(sections: { model.statusMenu(gameID) }) } label: {
                 Image(systemName: Self.symbol(e.status))
                     .font(.system(size: 20))
                     .foregroundStyle(e.status == .owned ? PlayscribeRole.action : PlayscribeRole.textSecondary)
