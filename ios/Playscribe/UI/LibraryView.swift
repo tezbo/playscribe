@@ -559,6 +559,11 @@ struct LibraryShelf: View {
                         .frame(width: duo.pose == .book ? duo.division.map { max(0, $0.minX - 24 - 16) } : nil, alignment: .leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-top")
+                    // bug-184 (Terry, beta 5; Nadia and Iris): Tabletop's search button and A to Z strip sit right under the switch, tiles after,
+                    // as the other poses have search at the top. Still the lower half, nothing tappable above the fold.
+                    if duo.pose == .tabletop && model.libraryTab == .playing && !all.isEmpty {
+                        TabletopSearch(letter: $letter, prompt: "Search your library")
+                    }
                 }
                 if model.libraryTab == .upcoming {
                     UpcomingSortLabel()
@@ -800,7 +805,6 @@ struct LibraryShelf: View {
                 // A to Z and the page edge. Order only; nothing else moves in any pose.
                 if duo.pose == .tabletop {
                     if !heroOnRightPage { topCards(all) }
-                    if !all.isEmpty { TabletopSearch(letter: $letter, prompt: "Search your library").padding(.top, 4) }
                     let deck = model.latestDeck
                     if deck.count > 1 { PageEdge(cards: deck, current: model.deckSelection ?? deck.first?.id) { model.deckSelection = $0 } }
                 }
