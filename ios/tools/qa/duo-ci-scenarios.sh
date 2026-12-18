@@ -467,6 +467,19 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
   done ;;
 honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do honestsearch_one ${ax#*:} ${ax%%:*}; done ;;
+honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-hero-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|released" | head -4 | sed "s/^/honestfix hero-$n words: /"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 4-tile-scrolled-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestfix tile-$n words: /"
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|railMenu" | head -4 | sed "s/^/honestfix bell-$n words: /"
+  done ;;
 honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose notes we cannot read (QA flag on Dawnwalker; Fortnite on the live feed) (game page run line, update page), and a game we can't get updates for (Call of Duty MW4, igdb 403310): the search row, the tile and the bell menu; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute no-notes-run/dawnwalker/6/unreadable -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 1-unreadable-page-$n
@@ -480,7 +493,7 @@ honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose 
       t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
       [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
       sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
-      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|notify me|railMenu" | head -4 | sed "s/^/honestsrc bell-$n words: /"
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|notify me|menuNote|railMenu" | head -4 | sed "s/^/honestsrc bell-$n words: /"
     fi
   done ;;
 reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names the break reason, and the rail Status menu on a break shows every row (taller popover, scroll indicator flash): Closed std + AX5, Book std, Tabletop std + AX5

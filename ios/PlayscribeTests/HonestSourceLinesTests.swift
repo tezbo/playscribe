@@ -57,5 +57,25 @@ struct HonestSourceLinesTests {
         #expect(menu.first?.items.isEmpty == true)
         #expect(AppModel.cantGetCaption == "Can’t get PS5 updates")
         #expect(AppModel.cantGetSearchLine == "Can’t get PS5 updates for this game")
+        // Iris on #1038: the bar shows that line as a note (primary text in a popover), never a greyed menu row.
+        #expect(menu.isNoteOnly)
+        let levelsMenu = m.notifyMenu(id, header: "Notify me about")
+        #expect(levelsMenu.isNoteOnly)
+        m.qaNoSource = false
+        let normal = m.notifyMenu(id)
+        #expect(!normal.isNoteOnly)
+    }
+
+    @Test("a no-release hero for a game Playscribe can't get updates for says so, as its tile does, never 'Released'")
+    func heroChipMatchesTile() {
+        let g = CatalogGame(id: "cod-mw4", name: "Call of Duty: Modern Warfare 4", platforms: [.ps5], igdbID: 403310, coverage: .none)
+        let day = Date(timeIntervalSince1970: 1_792_713_600)
+        let cant = DeckCard(game: g, release: nil, unread: false, date: day, cantGet: true)
+        #expect(cant.noReleaseWhen == "Can’t get PS5 updates")
+        #expect(FrontCoverPlate.chips(cant).map(\.text) == ["Can’t get PS5 updates"])
+        #expect(WideDeckCard.lines(cant).sub == "Can’t get PS5 updates")
+        let plain = DeckCard(game: g, release: nil, unread: false, date: day)
+        #expect(plain.noReleaseWhen == "Released " + AppModel.tileDay(day))
+        #expect(cant != plain)
     }
 }
