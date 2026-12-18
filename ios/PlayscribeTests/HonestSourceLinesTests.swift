@@ -99,7 +99,7 @@ struct HonestSourceLinesTests {
         #expect(ComebackSummary(releases: [pressed], since: since, now: now).updates.isEmpty)
     }
 
-    @Test("bug-178: a press-only PS5 update gives the press's number as Reported as, and none when the press gave none")
+    @Test("bug-178: a press-only PS5 update gives the press's number once, unconfirmed, and none when the press gave none (Ezra)")
     func pressVersion() {
         var r = release(2, gameID: "astro-bot")
         r.platforms[0].verification = .reported
@@ -109,7 +109,10 @@ struct HonestSourceLinesTests {
         r.platforms[0].version = Field(value: "01.019.000", verification: .reported, sourceID: "pushsquare", checkedAt: at)
         let lines = PS5StatusLines(r)
         #expect(lines.primary == "Reported on PS5")
-        #expect(lines.spoken == "Reported on PS5. Reported as 01.019.000")
+        #expect(lines.version?.replacingOccurrences(of: "\u{2060}", with: "") == "Version 01.019.000, not confirmed by the publisher.")
+        #expect(lines.spoken == "Reported on PS5. Version 01.019.000, not confirmed by the publisher.")
+        #expect(lines.versionIsSentence)
+        #expect(PS5StatusLines(release(3, gameID: "astro-bot")).versionIsSentence == false)
     }
 
     @Test("the alerts card holds back while every Library game is one Playscribe can't get PS5 updates for")
