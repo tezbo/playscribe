@@ -12,6 +12,9 @@ struct PS5StatusLines: Equatable {
 
     static let reportedVersionNote = "Version number not confirmed by the publisher."
 
+    /// A press-only update's number line (copy-reported-update-version-line, Ezra).
+    static func pressVersionLine(_ number: String) -> String { "Version \(number), not confirmed by the publisher." }
+
     /// The note under "Reported as 01.006.000"; nil for every other status, an official number, or no number.
     static func note(_ r: Release) -> String? {
         r.ps5State == .onPS5 && isReportedBuild(r) && r.ps5Version?.trimmingCharacters(in: .whitespaces).isEmpty == false ? reportedVersionNote : nil
@@ -43,9 +46,10 @@ struct PS5StatusLines: Equatable {
         case .announced: primary = "Announced for PS5"
         case .reported:
             primary = r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
-            // bug-178: a press-only PS5 update gives its number only when the press gave one, in the build list's words.
+            // bug-178: a press-only PS5 update gives its number only when the press gave one. Under "Reported on PS5" it reads
+            // "Version 01.019.000, not confirmed by the publisher." (Ezra, copy-reported-update-version-line): one "Reported", hedge kept.
             if !r.isPS4PlayingOnPS5, let n = r.ps5Version?.trimmingCharacters(in: .whitespaces), !n.isEmpty {
-                version = "Reported as \(n.replacingOccurrences(of: ".", with: ".\u{2060}"))"
+                version = Self.pressVersionLine(n.replacingOccurrences(of: ".", with: ".\u{2060}"))
             }
         case .notPlanned: primary = "Not planned for PS5"
         // Not live and not announced: the page still says so in plain words (the list rows show nothing for it).
