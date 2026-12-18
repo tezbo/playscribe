@@ -4,7 +4,9 @@ import UserNotifications
 /// s-09-comeback-page (Iris, design/comeback/spec.md part 2): what changed in a game since the player's break, as one page. The same
 /// content in the same order in every pose: the stage (view-only), What changed, Gallery, the world (Companion's first block), then
 /// the actions. Words: "since your break", never "since you last played"; nothing says launch, start or play now (Nadia, 15 Dec:
-/// no public PlayStation app link exists, so "Jump back in" only sets Playing and offers one reminder).
+/// no public PlayStation app link exists). bug-173 (Jun, Leah, beta 5; Iris): the page leads with what each update brings, its gallery
+/// is the game page's media, and the primary action opens the newest update; "I’m playing again" is its own choice, with Undo, so
+/// a tap never silently changes the player's status.
 struct ComebackContent: Hashable {
     var summary: ComebackSummary
     var lead: ComebackLead
@@ -20,14 +22,18 @@ struct ComebackView: View {
     @Environment(\.railWidth) private var railWidth
     var gameID: String
     var content: ComebackContent
-    /// Sets the game to Playing (play status, s-09-play-status).
+    /// Sets the game to Playing (play status, s-09-play-status). The page offers Undo.
     var onJumpBackIn: () -> Void
+    /// Opens the newest update in range (bug-173: "See what’s new").
+    var onSeeWhatsNew: () -> Void = {}
     /// Keeps the break and closes the page.
     var onStillOnBreak: () -> Void
     /// Opens the game's full update list.
     var onAllNotes: () -> Void
     @State private var backIn = false
-    @State private var reminded = false
+    /// The play status before "I’m playing again", for Undo.
+    @State private var before: PlayStatus?
+    @State private var reminded: ComebackReminder.When?
 
     /// At std "Jump back in" pins to the bottom edge; at AX3 and up it comes last in the scroll (spec "Poses").
     private var pins: Bool { !typeSize.isAccessibilitySize }
@@ -35,11 +41,13 @@ struct ComebackView: View {
     var body: some View {
         Group {
             if duo.oneColumn {
-                scroll { stage; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                scroll { stage; brings; reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
                     .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
             } else if duo.pose == .book {
+                // bug-173 (Iris): the left page carries the case to return (stage, what it brings, what changed), so it is never half
+                // empty; the right page the gallery, the world and the actions, its primary action pinned in view at std.
                 SplitArrangement {
-                    scroll { stage; changed }
+                    scroll { stage; brings; reasonOnly; changed }
                 } secondary: {
                     scroll { gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
@@ -52,7 +60,7 @@ struct ComebackView: View {
                         .environment(\.viewOnlyStage, true)
                         .auditActive(false)
                 } secondary: {
-                    scroll { reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
+                    scroll { brings; reasonOnly; changed; gallery; world; if pins { secondaryActions } else { actions } }
                         .safeAreaInset(edge: .bottom, spacing: 0) { if pins { pinnedActions } }
                         // The rail stands over the lower half's trailing edge (9ef6352 stills: lines and the bar ran under it).
                         .padding(.trailing, railWidth)
@@ -61,7 +69,26 @@ struct ComebackView: View {
         }
         .background(PlayscribeRole.bg)
         .accessibilityIdentifier("comebackPage")
+        // The game's details (trailers for the Gallery, facts for the world) load with the page, so a section that needs them can show.
+        .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
+        // bug-173 (Jun: the Back control had no label; Iris): VoiceOver names where Back goes, as the game page's Back does.
+        .navigationBarBackButtonHidden(true)
+        .keepsSwipeBack()
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { model.closeComeback() } label: {
+                    Label(backLabel, systemImage: "chevron.backward")
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(PlayscribeRole.textPrimary)
+                }
+                .accessibilityLabel(backLabel)
+                .accessibilityIdentifier("comebackBack")
+            }
+        }
     }
+
+    /// The page sits on the game's own page, so Back returns there.
+    private var backLabel: String { "Back to \(model.game(gameID)?.name ?? "game")" }
 
     private func scroll<C: View>(@ViewBuilder _ c: () -> C) -> some View {
         ScrollView {
@@ -84,8 +111,6 @@ struct ComebackView: View {
                 .padding(.horizontal, -20)
                 .padding(.bottom, 10)
             stageText
-            // Tabletop shows the reason under What changed instead: the stage is the art, name and count only.
-            if duo.pose != .tabletop { reasonOnly }
         }
         .accessibilityElement(children: .contain)
     }
@@ -133,6 +158,42 @@ struct ComebackView: View {
     /// A bug break whose updates list no fixes says so (Iris): New leads, and the reason line stays honest.
     private var reasonText: String? { content.summary.reasonLine(content.reasonLine, lead: content.lead) }
 
+    // MARK: 1b. What it brings (bug-173)
+
+    /// Each update in range, newest first, up to three: its headline and up to three key changes, whatever the break reason. The
+    /// reason line ("This update lists no fixes") follows, so it never stands alone.
+    @ViewBuilder private var brings: some View {
+        let items = content.summary.brings(lead: content.lead)
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 16) {
+                SectionHeader(title: Self.bringsHeading(items.count))
+                ForEach(items, id: \.releaseID) { b in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(b.caption).font(PlayscribeFont.caption.weight(.semibold)).foregroundStyle(PlayscribeRole.textSecondary)
+                        if let h = b.headline {
+                            Text(h).font(PlayscribeFont.headline).foregroundStyle(PlayscribeRole.textPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        ForEach(b.changes, id: \.self) { c in
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text("•").accessibilityHidden(true)
+                                Text(Self.sentence(c)).fixedSize(horizontal: false, vertical: true)
+                            }
+                            .font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .accessibilityIdentifier("comebackBrings")
+        }
+    }
+
+    static func bringsHeading(_ n: Int) -> String { n == 1 ? "What this update brings" : "What these updates bring" }
+
+    /// A key change starts with a capital on the page ("a new performance mode option" reads "A new performance mode option").
+    static func sentence(_ s: String) -> String { s.prefix(1).uppercased() + s.dropFirst() }
+
     // MARK: 2. What changed
 
     private var changed: some View {
@@ -171,16 +232,21 @@ struct ComebackView: View {
         }
     }
 
-    // MARK: 3. Gallery (newest trailer first, then up to 6 pictures)
+    // MARK: 3. Gallery: the game page's media, in its rows (bug-173, Iris: the same rows and player, not a second pattern)
 
+    /// The game's trailers as About lists them (IGDB, up to three), then its official videos and pictures from the Gallery section.
+    /// Index games have only the trailers; the section hides only when there is nothing at all.
     @ViewBuilder private var gallery: some View {
         let items = model.gallery(gameID)
-        let video = items.first { $0.kind == .video && $0.youtubeID != nil }
+        let trailers = model.game(gameID).map(GameBasicsView.trailers) ?? []
+        let trailerIDs = Set(trailers.map(\.youtubeId))
+        let videos = items.filter { $0.kind == .video && $0.youtubeID != nil && !trailerIDs.contains($0.youtubeID ?? "") }
         let art = Array(items.filter { $0.kind == .artwork }.prefix(6))
-        if video != nil || !art.isEmpty {
+        if !trailers.isEmpty || !videos.isEmpty || !art.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
                 SectionHeader(title: "Gallery")
-                if let v = video {
+                ForEach(trailers, id: \.youtubeId) { v in TrailerRow(video: v, gameID: gameID, idPrefix: "comebackTrailer-") }
+                ForEach(videos) { v in
                     Button { model.playGalleryVideo(v) } label: { GalleryVideoRow(item: v, playable: true) }
                         .buttonStyle(.plain)
                         .accessibilityLabel("\(v.title), video")
@@ -243,7 +309,8 @@ struct ComebackView: View {
 
     // MARK: 5. Actions
 
-    /// Only "Jump back in" pins at std (Iris, #993): the link and "Still on a break" end the scroll, as at AX sizes.
+    /// Only the primary action pins at std (Iris, #993; bug-173: and on Book's right page it shows without scrolling): the rest ends
+    /// the scroll, as at AX sizes.
     private var pinnedActions: some View {
         primaryAction
             .padding(.horizontal, 20)
@@ -260,43 +327,79 @@ struct ComebackView: View {
         }
     }
 
+    /// bug-173 (Iris, Ezra's words): the one filled button opens the newest update in range. It never changes the player's status.
     private var primaryAction: some View {
+        Button(action: onSeeWhatsNew) {
+            Text(Self.seeWhatsNew).frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
+        .foregroundStyle(PlayscribeRole.onAction)
+        .hitTarget()
+        .tappableFrame()
+        .accessibilityIdentifier("comebackSeeWhatsNew")
+    }
+
+    static let seeWhatsNew = "See what’s new"
+    static let playingAgain = "I’m playing again"
+    static let markedPlaying = "Marked as playing now"
+    static let undo = "Undo"
+    static let remindMe = "Remind me"
+
+    private var secondaryActions: some View {
         VStack(alignment: .leading, spacing: 8) {
             if backIn {
-                Text("Back in Playing now.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
-                    .accessibilityIdentifier("comebackBackIn")
-                Button(reminded ? "Reminder set for tonight" : "Remind me tonight") {
-                    guard !reminded, let name = model.game(gameID)?.name else { return }
-                    reminded = true
-                    ComebackReminder.schedule(gameName: name, gameID: gameID)
+                // Said, with a way back: a tap is not a return (Jun), so it can be taken back at once.
+                HStack(spacing: 12) {
+                    Text(Self.markedPlaying).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("comebackBackIn")
+                    Button(Self.undo) {
+                        if let before { model.setPlayStatus(gameID, before) }
+                        backIn = false
+                        AccessibilityNotification.Announcement("Not marked as playing").post()
+                    }
+                    .font(PlayscribeFont.subheadline.weight(.semibold))
+                    .foregroundStyle(PlayscribeRole.action)
+                    .frame(minHeight: 44)
+                    .hitTarget()
+                    .tappableFrame()
+                    .accessibilityIdentifier("comebackUndo")
                 }
-                .disabled(reminded)
+            } else {
+                Button(Self.playingAgain) {
+                    before = model.playStatus(gameID)
+                    onJumpBackIn()
+                    backIn = true
+                    AccessibilityNotification.Announcement(Self.markedPlaying).post()
+                }
                 .font(PlayscribeFont.headline)
                 .foregroundStyle(PlayscribeRole.action)
                 .frame(minHeight: 44)
                 .hitTarget()
                 .tappableFrame()
-                .accessibilityIdentifier("comebackRemind")
-            } else {
-                // The one filled button on the page (Iris).
-                Button {
-                    onJumpBackIn()
-                    backIn = true
-                    AccessibilityNotification.Announcement("Back in Playing now.").post()
-                } label: {
-                    Text("Jump back in").frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
-                .foregroundStyle(PlayscribeRole.onAction)
-                .hitTarget()
-                .tappableFrame()
-                .accessibilityIdentifier("comebackJumpBackIn")
+                .accessibilityIdentifier("comebackPlayingAgain")
             }
-        }
-    }
-
-    private var secondaryActions: some View {
-        VStack(alignment: .leading, spacing: 8) {
+            if let reminded {
+                Text(reminded.confirmation).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .accessibilityIdentifier("comebackReminded")
+            } else {
+                // Two choices, not a fixed "tonight": a weekend player plays at weekends (Jun, Leah; Iris: Sunday too).
+                Menu {
+                    ForEach(ComebackReminder.When.allCases, id: \.self) { w in
+                        Button(w.label) {
+                            guard let name = model.game(gameID)?.name else { return }
+                            reminded = w
+                            ComebackReminder.schedule(gameName: name, gameID: gameID, when: w)
+                        }
+                    }
+                } label: {
+                    Label(Self.remindMe, systemImage: "bell").frame(minHeight: 44)
+                }
+                .font(PlayscribeFont.subheadline)
+                .foregroundStyle(PlayscribeRole.action)
+                .tappableFrame()
+                .accessibilityIdentifier("comebackRemind")
+            }
             if let (title, url) = playStationLink {
                 Link(destination: url) { Label(title, systemImage: "arrow.up.right.square").multilineTextAlignment(.leading) }
                     .font(PlayscribeFont.subheadline)
@@ -344,22 +447,43 @@ struct ComebackRow: View {
     }
 }
 
-/// "Remind me tonight": one local notification at 7 pm local time, or in 1 hour when it's already past 6 pm (spec part 2).
+/// "Remind me" (bug-173, Iris): one local notification, tonight (7 pm local, or in 1 hour when it's already past 6 pm, spec part 2) or
+/// this weekend (10 am on the next Saturday or Sunday at least an hour away).
 enum ComebackReminder {
+    enum When: String, CaseIterable, Hashable {
+        case tonight, weekend
+        var label: String { self == .tonight ? "Tonight" : "This weekend" }
+        var confirmation: String { self == .tonight ? "Reminder set for tonight" : "Reminder set for this weekend" }
+    }
+
+    static func fireDate(_ when: When, now: Date = .now, calendar: Calendar = .current) -> Date {
+        guard when == .weekend else { return fireDate(now: now, calendar: calendar) }
+        // The next 10 am on a Saturday (7) or Sunday (1), at least an hour from now.
+        var day = calendar.startOfDay(for: now)
+        for _ in 0..<9 {
+            let wd = calendar.component(.weekday, from: day)
+            if wd == 7 || wd == 1, let ten = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: day), ten >= now.addingTimeInterval(3600) {
+                return ten
+            }
+            day = calendar.date(byAdding: .day, value: 1, to: day) ?? day.addingTimeInterval(86_400)
+        }
+        return now.addingTimeInterval(3600)
+    }
+
     static func fireDate(now: Date = .now, calendar: Calendar = .current) -> Date {
         let sixPM = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
         if now >= sixPM { return now.addingTimeInterval(3600) }
         return calendar.date(bySettingHour: 19, minute: 0, second: 0, of: now) ?? now.addingTimeInterval(3600)
     }
 
-    static let body = "You marked it as playing again."
+    static let body = "Here’s your reminder to see what’s new."
 
-    static func schedule(gameName: String, gameID: String, now: Date = .now) {
+    static func schedule(gameName: String, gameID: String, when: When = .tonight, now: Date = .now) {
         let c = UNMutableNotificationContent()
         c.title = gameName
         c.body = body
         c.sound = .default
-        let at = fireDate(now: now)
+        let at = fireDate(when, now: now)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(60, at.timeIntervalSince(now)), repeats: false)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "comeback-\(gameID)", content: c, trigger: trigger))
     }

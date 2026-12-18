@@ -431,6 +431,7 @@ struct LibraryRoot: View {
                     if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackPage {
                         ComebackView(gameID: gameID, content: content,
                                      onJumpBackIn: { model.comebackJumpBackIn(gameID) },
+                                     onSeeWhatsNew: { model.comebackSeeWhatsNew(gameID) },
                                      onStillOnBreak: { model.closeComeback() },
                                      onAllNotes: { model.closeComeback() })
                             .tabletopChrome(duo)
