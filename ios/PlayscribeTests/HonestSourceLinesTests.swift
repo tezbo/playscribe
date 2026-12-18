@@ -100,4 +100,12 @@ struct HonestSourceLinesTests {
         #expect(plain.noReleaseWhen == "Released " + AppModel.tileDay(day))
         #expect(cant != plain)
     }
+
+    @Test("a lone tile caption may step down from the reader's AX size to AX1 so no word breaks, and never changes a standard size")
+    func captionSizesStepDown() {
+        #expect(TileCaption.captionSizes(.accessibility5) == [.accessibility5, .accessibility4, .accessibility3, .accessibility2, .accessibility1])
+        #expect(TileCaption.captionSizes(.accessibility2) == [.accessibility2, .accessibility1])
+        #expect(TileCaption.captionSizes(.large) == [.large])
+        #expect(TileCaption.captionSizes(.xxxLarge) == [.xxxLarge])
+    }
 }
