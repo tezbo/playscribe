@@ -60,8 +60,12 @@ struct ComebackRoutingTests {
     @Test func stillPlayingIsDueThroughTheModelOnlyWhenTheRuleHolds() throws {
         let m = model()
         m.resetDemo()
-        let id = try #require(m.data.collection.first { m.ps5Releases($0.gameID).filter { $0.ps5State == .onPS5 && $0.launch != true }.count >= 3 }?.gameID)
+        let id = try #require(m.data.collection.first?.gameID)
         m.setStatus(id, .owned)
+        // The demo's games carry too few live PS5 updates of their own, so give this one three (as Simulate update does).
+        for (i, kind) in [AppModel.SimKind.major, .hotfix, .mixed].enumerated() {
+            m.data.simulated.insert(m.simulatedRelease(gameID: id, kind: kind, arrives: .now.addingTimeInterval(-Double(i + 1) * 3600)), at: 0)
+        }
         let live = m.ps5Releases(id).filter { $0.ps5State == .onPS5 && $0.launch != true }
         for r in live { m.data.read[r.id] = nil }
         let later = try #require(live.map(\.ps5Date).max()).addingTimeInterval(60 * 86_400)
