@@ -544,6 +544,12 @@ struct AddGameSheet: View {
         }
     }
 
+    /// "Search 9,756 PS5 games": the app's text is English, so the count is grouped with a comma under every device region; the
+    /// region's own separator printed "9.756" (bug-168, Jun's Takashi).
+    nonisolated static func searchPrompt(_ count: Int) -> String {
+        "Search \(count.formatted(.number.locale(Locale(identifier: "en_GB")))) PS5 games"
+    }
+
     /// The search row: a List row on one page, the left page's scroll when Book takes both pages.
     private var searchField: some View {
         // The whole row takes focus, not just the UITextField's own frame: a tap in the row padding did nothing once the
@@ -551,7 +557,7 @@ struct AddGameSheet: View {
                         // The tap gesture is on a clear view BEHIND the field, not on the field: a tap on the field itself goes to the
                         // UITextField (caret as before) and only a tap in the padding reaches the background. Hidden from VoiceOver so
                         // the row stays one "Search" field. Row insets are moved inside so no dead strip is left.
-                        TextField("Search \(PS5Index.shared.count.formatted()) PS5 games", text: $query)
+                        TextField(AddGameSheet.searchPrompt(PS5Index.shared.count), text: $query)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
                             .accessibilityIdentifier("addSearchField")
