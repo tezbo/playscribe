@@ -70,7 +70,14 @@ struct PS5StatusCardBTests {
     func inPlaceWired() throws {
         let src = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Playscribe/UI/GameBookParts.swift"), encoding: .utf8)
-        #expect(src.contains("let status = inPlace ? PS5StatusLines.inPlace(r) : PS5StatusLines(r)"))
+        // bug-167: the page goes through PS5StatusLines.page, which starts from the in-place lines when in place.
+        #expect(src.contains("let status = PS5StatusLines.page(r, inPlace: inPlace)"))
+        var r = release(ps5: .live)
+        if let i = r.platforms.firstIndex(where: { $0.platform == .ps5 }) {
+            r.platforms[i].version = Field(value: "01.006.000", verification: .reported, sourceID: PS5StatusLines.buildListSource, checkedAt: day)
+        }
+        #expect(PS5StatusLines.page(r, inPlace: true, now: day) == PS5StatusLines.inPlace(r, now: day))
+        #expect(PS5StatusLines.page(r, inPlace: false, now: day) == PS5StatusLines(r, now: day))
     }
 
     @Test("Live without a PS5 number: one line, a PC number is never shown")
