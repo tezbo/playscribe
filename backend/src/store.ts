@@ -7,7 +7,7 @@ import { summaryFor } from './summaries.ts'
 import { digestOf, handWrittenHeadlines, headlinesOf } from './digest.ts'
 import { PS5_LAUNCH } from './ps5-dates.ts'
 import { registry } from './registry.ts'
-import { cleanText, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes } from './ingest/notes.ts'
+import { cleanText, dayMonthDates, alignSkewedTitleDate, hasWordGap, LEAD_IN, mergeSameTitledGroups, tagNotes, unflagTechnical } from './ingest/notes.ts'
 import { foldCreatorGroups } from './ingest/creator-groups.ts'
 import type { Field, Game, KindBasis, NoteSection, Platform, PlatformRelease, PlatformStatus, Release, ReleaseKind, ReleaseLinks, Verification } from './types.ts'
 
@@ -140,7 +140,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const platformRows = db.prepare('SELECT * FROM platform_releases WHERE release_id = ? ORDER BY platform').all(r.id) as Row[]
   // Only a Steam-only release with no PS5 row: where a PS5 row exists the Steam post is about PS5 too (Quinn, #380).
   const storedNotes = sourceIds.length > 0 && sourceIds.every((id) => STATUS_SOURCES.has(id)) ? [] : json<NoteSection[]>(r.notes, [])
-  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
+  const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(unflagTechnical(storedNotes), sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
   const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
   const displayName = alignSkewedTitleDate(dayMonthDates(cleanText(r.display_name) || r.display_name, r.announced_at), r.announced_at)
@@ -231,6 +231,14 @@ export const onlyRegroups = (oldNotes: NoteSection[], newNotes: NoteSection[]) =
  * A re-read that only adds spoiler flags (R-5): every item has the same text in the same group, and at least one more line is flagged
  * (Blue Prince 1.2, 7 Dec 2026). Without this the stored notes, which have no flags, would be kept for good.
  */
+/** bug-188: the same texts in the same groups with fewer flagged lines (a [spoiler] box over 5 lines stopped blurring as a whole). */
+export const onlyRemovesSpoilerFlags = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
+  const flat = (n: NoteSection[]) => n.flatMap((s) => s.items.map((i) => ({ t: `${s.title}\u0000${i.text}`, f: i.spoiler === true })))
+  const a = flat(oldNotes)
+  const b = flat(newNotes)
+  return a.length > 0 && a.length === b.length && a.every((x, k) => x.t === b[k]!.t && (x.f || !b[k]!.f)) && b.filter((x) => x.f).length < a.filter((x) => x.f).length
+}
+
 export const onlyAddsSpoilerFlags = (oldNotes: NoteSection[], newNotes: NoteSection[]) => {
   const flat = (n: NoteSection[]) => n.flatMap((s) => s.items.map((i) => ({ t: `${s.title}\u0000${i.text}`, f: i.spoiler === true })))
   const a = flat(oldNotes)
@@ -272,7 +280,7 @@ export const upsertRelease = (db: DB, input: ReleaseInput): { id: string; create
   const oldNotes = json<NoteSection[]>(existing.notes, [])
   const textLength = (n: NoteSection[]) => n.reduce((sum, sec) => sum + sec.items.reduce((m, i) => m + i.text.length, 0), 0)
   const fuller = countItems(input.notes) > countItems(oldNotes) || (countItems(input.notes) === countItems(oldNotes) && textLength(input.notes) > textLength(oldNotes))
-  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) || onlyRegroups(oldNotes, input.notes) || onlyAddsSpoilerFlags(oldNotes, input.notes) ? input.notes : oldNotes
+  const notes = fuller || onlyRestoresBrackets(oldNotes, input.notes) || onlyDropsAddresses(oldNotes, input.notes) || onlyRegroups(oldNotes, input.notes) || onlyAddsSpoilerFlags(oldNotes, input.notes) || onlyRemovesSpoilerFlags(oldNotes, input.notes) ? input.notes : oldNotes
   const studioWins = input.kindBasis === 'studio' || existing.kind_basis !== 'studio'
   const kind = existing.kind === 'silent' || studioWins ? input.kind : existing.kind
   const kindBasis = existing.kind === 'silent' || studioWins ? input.kindBasis : existing.kind_basis
