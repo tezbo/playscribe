@@ -55,6 +55,9 @@ struct ArtView: View {
     var focus: CoverFocus? = nil
     /// Where in the frame the focal point is placed, 0 to 1 from the top (the cover puts it in the top half at large text).
     var focusTargetY: Double = 0.5
+    /// bug-189 (Iris): with no focal point, the art fills the frame with this point of the image at the same point of the frame
+    /// (0.3 down keeps the heads in GTA VI's art); nil keeps the centre crop.
+    var cropAnchor: UnitPoint? = nil
     /// Whether this art may hold the app's clock light. False for art on another display (the outer cover, bug-137b).
     var tonesStatusBar = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -118,6 +121,10 @@ struct ArtView: View {
                     }
                     .frame(width: size.width, height: size.height)
                     .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0)
+                } else if let cropAnchor {
+                    image.scaledToFill()
+                        .frame(width: size.width, height: size.height, alignment: cropAnchor)
+                        .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0, anchor: cropAnchor)
                 } else {
                     image.scaledToFill()
                         .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0)

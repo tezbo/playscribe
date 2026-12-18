@@ -173,6 +173,15 @@ struct PageArtBand: View {
         default: ax ? 110 : 170
         }
     }
+    static let defaultFocusY = 0.3
+    static func cropAnchor(_ game: CatalogGame?) -> UnitPoint {
+        #if INTERNAL
+        // QA (`-qaHeaderCentre YES`): the old centre crop, for before stills in the same run (bug-189).
+        if UserDefaults.standard.bool(forKey: "qaHeaderCentre") { return .center }
+        #endif
+        return UnitPoint(x: 0.5, y: min(max(game?.headerFocusY ?? defaultFocusY, 0), 1))
+    }
+
     var body: some View {
         let game = model.game(gameID)
         let asset = model.backdrop(gameID, chapter: model.section(gameID), tall: false)
@@ -183,7 +192,9 @@ struct PageArtBand: View {
                 // Closed: the band runs on under the rail, so the thumbnail keeps clear of that strip (bug-076, Quinn on 381234).
                 CoverHeader(game: game, asset: asset)
             } else {
-                ArtView(asset: asset, game: game)
+                // bug-189 (Iris): a centre crop of wide key art in this short band cut the heads off (GTA VI's Jason and Lucia,
+                // product owner on beta 5); the crop holds 30% down, or the game's own headerFocusY.
+                ArtView(asset: asset, game: game, cropAnchor: Self.cropAnchor(game))
                     .modifier(hasArt ? FadeMask() : FadeMask(enabled: false))
             }
         }

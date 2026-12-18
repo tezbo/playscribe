@@ -506,6 +506,17 @@ pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game
   pr_open; fold 90 landscape-left; sleep 5; snap pressrows 3-astro-book-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|pose:" | head -8 | sed "s/^/pressrows book words: /"
   ;;
+headercrop) # bug-189 (Iris): the game page's art band crops key art 30% down, not the centre, so heads stay whole: GTA VI (igdb 52189), Galactic Racer (381248), Belmont's Curse (389434) and Dawnwalker; Closed portrait and landscape, Open and Book, std and AX5; before (-qaHeaderCentre YES, the old centre crop) and after
+  for g in index-game/52189:gta6 index-game/381248:racer index-game/389434:belmont gamepage/dawnwalker:dawn; do r=${g%%:*}; nm=${g#*:}
+    for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+      for v in before after; do x=""; [ $v = before ] && x="-qaHeaderCentre YES"
+        launch -qaRoute $r -UIPreferredContentSizeCategoryName $c $x; sleep 12; snap headercrop $nm-$n-1-closed-$v
+        fold 180 landscape-left; sleep 4; snap headercrop $nm-$n-3-open-$v
+        fold 90 landscape-left; sleep 4; snap headercrop $nm-$n-4-book-$v
+        launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape $x; sleep 12; snap headercrop $nm-$n-2-closedland-$v
+      done
+    done
+  done ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n
