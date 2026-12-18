@@ -2507,7 +2507,9 @@ final class AppModel {
     /// N-1: the invitation card shows once a game is in the library, until the person decides. "Not now" snoozes it
     /// for a week, three times at most. If iOS notifications are denied it offers Open Settings, on the same schedule.
     var showsNotificationCard: Bool {
-        NotificationAsk.shows(hasGames: !data.collection.isEmpty, status: NotificationService.shared.authorization,
+        // bug-165 (Iris on #1038): a Library of only games Playscribe can't get PS5 updates for has no alert to promise, so it holds back.
+        NotificationAsk.shows(hasGames: data.collection.contains { c in game(c.gameID).map { !cantGetUpdates($0) } ?? true },
+                              status: NotificationService.shared.authorization,
                               asks: data.notificationAsks ?? 0, snoozedUntil: data.notificationSnoozedUntil)
     }
 

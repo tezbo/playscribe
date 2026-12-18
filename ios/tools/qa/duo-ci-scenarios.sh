@@ -465,12 +465,25 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
     launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
   done ;;
-honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up
-  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do honestsearch_one ${ax#*:} ${ax%%:*}; done ;;
+honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up; then (Iris on #1038) the Library with only MW4 and no alerts offer, and the bell popover, std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 14
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 4-tile-scrolled-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|alertsOffer|know when" | head -4 | sed "s/^/honestsearch tile-$n words: /"
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|rail.notify|tile-" | head -4 | sed "s/^/honestsearch bell-$n words: /"
+  done ;;
 pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game page as "Reported on PS5", with the honest no-notes line and link row: Astro Bot (igdb 303811) and Gran Turismo 7 (101006), Closed std and AX5, the page and one scroll; Book std for Astro Bot
   for g in 303811:astro 101006:gt7; do id=${g%%:*}; nm=${g#*:}
     for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
       launch -qaRoute add-via-search/$id/library -UIPreferredContentSizeCategoryName $c; sleep 12
+      # The pinned alerts offer sits over the first tile row: the 4b531f1 tile tap landed on "Turn on alerts" and the system prompt
+      # covered every still. Say Not now first, and answer a prompt if one is up anyway.
+      sim-use tap --label "Not now" --wait-timeout 3 --device "$UDID" >/dev/null 2>&1; sleep 1
+      sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1
       t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
       [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 5; snap pressrows 1-$nm-page-$n
       sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|aren’t available|official|news page|update" | head -8 | sed "s/^/pressrows $nm-$n words: /"
@@ -479,6 +492,8 @@ pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game
     done
   done
   launch -qaRoute add-via-search/303811/library -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 12
+  sim-use tap --label "Not now" --wait-timeout 3 --device "$UDID" >/dev/null 2>&1; sleep 1
+  sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1
   t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
   [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 3; fold 90 landscape-left; sleep 5; snap pressrows 3-astro-book-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|pose:" | head -8 | sed "s/^/pressrows book words: /"

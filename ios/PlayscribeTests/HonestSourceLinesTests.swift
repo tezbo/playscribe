@@ -97,6 +97,28 @@ struct HonestSourceLinesTests {
         #expect(lines.spoken == "Reported on PS5. Reported as 01.019.000")
     }
 
+    @Test("the alerts card holds back while every Library game is one Playscribe can't get PS5 updates for")
+    func noAlertsOfferForSourcelessLibrary() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest-offer-\(UUID().uuidString).json"))
+        m.resetDemo()
+        let withSources = m.showsNotificationCard
+        let expected = NotificationAsk.shows(hasGames: true, status: NotificationService.shared.authorization,
+                                             asks: m.data.notificationAsks ?? 0, snoozedUntil: m.data.notificationSnoozedUntil)
+        #expect(withSources == expected)
+        m.qaNoSource = true
+        #expect(m.showsNotificationCard == false)
+    }
+
+    @Test("a search result not yet in the catalogue matches the index by its igdb id (Call of Duty: Modern Warfare 4)")
+    func searchRowMatchesByIGDB() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest-search-\(UUID().uuidString).json"))
+        m.feedIndexGames = [.init(id: "call-of-duty-modern-warfare-4-403310", igdbId: 403310, name: "Call of Duty: Modern Warfare 4", patchSource: false)]
+        let found = CatalogGame(id: "igdb-403310", name: "Call of Duty: Modern Warfare 4", platforms: [.ps5], igdbID: 403310, coverage: .none)
+        #expect(m.cantGetUpdates(found))
+        let other = CatalogGame(id: "igdb-1", name: "Other", platforms: [.ps5], igdbID: 1, coverage: .none)
+        #expect(m.cantGetUpdates(other) == false)
+    }
+
     @Test("a no-release hero for a game Playscribe can't get updates for says so, as its tile does, never 'Released'")
     func heroChipMatchesTile() {
         let g = CatalogGame(id: "cod-mw4", name: "Call of Duty: Modern Warfare 4", platforms: [.ps5], igdbID: 403310, coverage: .none)
