@@ -93,13 +93,23 @@ export const titleSubtitle = (displayName: string) => {
   return sub && noteWords(sub) >= 1 && !/^(update|patch|notes?|hotfix|release)\b/i.test(sub) ? sub : null
 }
 
+// bug-176: a line that is a tuning figure ("x1 animation speed when speed stat is 76.4", "10 => 14") is a balance change whatever its verb, so it leads after any named feature.
+const TUNING = /\bx\d+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s*(?:→|=>|->)\s*x?\d|\bstat is \d/i
+
+/** A short name: one to four words, no sentence marks, not shouted in capitals, not a bare list of kinds. */
+const FEATURE_NAME = /^(?=.*[a-z])[A-Z0-9][\w'’+&-]*(?:\s+[\w'’+&-]+){0,3}$/
+
+const GENERIC_SECTION = /^(?:changes|patch notes|new|improvements?(?:\/additions)?|additions?(?:\/improvements)?|performance|bug ?fixes|what['’]?s new|new (?:features?|content|additions?)|features?|content|additions?|improvements?|updates?|general|highlights?|enhancements?|overview|summary|release notes)$/i
+
 export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?: string; keyChanges?: string[] } => {
   const rank: Record<string, number> = { new: 0, balance: 1, fixed: 2, other: 3 }
   const picks: { text: string; r: number; order: number }[] = []
   let order = 0
+  const standIns: { text: string; r: number; order: number }[] = []
   for (const s of notes) {
     if (s.title === CREATOR_GROUP || achievementGroup(s.title)) continue
     const heading = categoryOf(s.title)
+    const picksBefore = picks.length
     for (const i of s.items) {
       order++
       if (i.pcOnly || i.spoiler) continue
@@ -124,8 +134,15 @@ export const headlinesOf = (notes: NoteSection[], displayName = ''): { headline?
       const r = (c === 'other' && heading === 'new' ? 0 : rank[c] ?? 3) + (t.length > HEADLINE_MAX ? 0.5 : 0) + (SHOP.test(t) ? 2 : 0) + (INTERFACE.test(t) || CODE.test(t) ? 4 : 0) + longLine
       picks.push({ text: t, r, order })
     }
+    // bug-176: a named new-feature section none of whose lines can lead (long paragraphs cut to a first sentence, interface or shop words; Valhalla
+    // 1.8.0's "New Game+") is remembered by its own title, the studio's word. It is used only when the line that would lead is a tuning figure
+    // ("x1 animation speed when speed stat is 76.4"): a named feature beats a tuning number, and nothing else changes. Generic or shouted
+    // titles ("Changes", "Improvements/Additions", "PERFORMANCE | SERVER IMPROVEMENTS") name nothing, and a sentence is not a name.
+    const title = s.title.trim()
+    if (!picks.slice(picksBefore).some((p) => p.r < 1) && heading === 'new' && s.items.length > 0 && !GENERIC_SECTION.test(title) && !/\b(?:features?|content|changes|additions?|improvements?|updates?|updated|fixes)$/i.test(title) && FEATURE_NAME.test(title)) standIns.push({ text: title, r: 0.9, order: ++order })
   }
   picks.sort((a, b) => a.r - b.r || a.order - b.order)
+  if (standIns.length && picks[0] && TUNING.test(picks[0].text)) picks.unshift(standIns[0]!)
   const seen = new Set<string>()
   const keys: string[] = []
   for (const p of picks) {
