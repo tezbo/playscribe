@@ -69,6 +69,8 @@ struct ComebackView: View {
             }
         }
         .background(PlayscribeRole.bg)
+        // A container, so the page's id does not replace its controls' own (Closed's pinned "See what’s new" read comebackPage, b4d36ad).
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("comebackPage")
         // The game's details (trailers for the Gallery, facts for the world) load with the page, so a section that needs them can show.
         .task(id: gameID) { if let id = model.game(gameID)?.igdbID { await GameInfoStore.shared.load(igdbID: id) } }
@@ -241,7 +243,11 @@ struct ComebackView: View {
         let items = model.gallery(gameID)
         let trailers = model.game(gameID).map(GameBasicsView.trailers) ?? []
         let trailerIDs = Set(trailers.map(\.youtubeId))
-        let videos = items.filter { $0.kind == .video && $0.youtubeID != nil && !trailerIDs.contains($0.youtubeID ?? "") }
+        // The same video can come twice, once bundled and once from the index, with different ids: the title says it is one
+        // (Book still at b4d36ad showed "Launch Trailer" twice).
+        let trailerNames = Set(trailers.map { $0.name.lowercased() })
+        let videos = items.filter { $0.kind == .video && $0.youtubeID != nil && !trailerIDs.contains($0.youtubeID ?? "")
+            && !trailerNames.contains($0.title.lowercased()) }
         let art = Array(items.filter { $0.kind == .artwork }.prefix(6))
         if !trailers.isEmpty || !videos.isEmpty || !art.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
