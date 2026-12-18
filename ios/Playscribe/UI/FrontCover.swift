@@ -541,7 +541,9 @@ struct FrontCover: View {
                             ZStack(alignment: .trailing) { dots.frame(maxWidth: .infinity); if more > 0 { CoverMoreChip(count: more) } }
                         }
                     }
-                    .padding(.horizontal, 20)
+                    // The rail is the caller's overlay down the trailing edge: the row stops short of it, so the chip is never under it.
+                    .padding(.leading, 20)
+                    .padding(.trailing, 20 + railWidth + (safeAreaOverride ?? g.safeAreaInsets).trailing)
                     .padding(.bottom, (safeAreaOverride ?? g.safeAreaInsets).bottom + 4)
                 }
             }
