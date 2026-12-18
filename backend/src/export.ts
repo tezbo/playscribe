@@ -86,9 +86,19 @@ export const notesLinkOf = (gameId: string, releases: Release[]): string | undef
   return newest && newest.notes.some((s) => s.items.length > 0) ? undefined : url
 }
 
+/** IGDB ids of the pinned popular list (the coverage measure's top 300): these games always get a feed file, however few releases they have. */
+let popular: Set<number> | undefined
+const popularIds = (): Set<number> => {
+  if (popular) return popular
+  try { popular = new Set((JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')) as { ids: number[] }).ids) } catch { popular = new Set() }
+  return popular
+}
+
 const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
-  if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0)) return null
+  // bug-170: an auto-onboarded game with no release yet stays unpublished, except a popular-list game, which always has a file
+  // (the app then shows its honest line and any link, never nothing).
+  if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0 && !(g.igdbId != null && popularIds().has(g.igdbId)))) return null
   const updatedAt = releases.reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), '')
   // A registry game with no patch source (registry `sourceGap`) is listed for its basics, but nothing fetches its patches: the
   // app must say it doesn't track its updates, not "No updates yet" (copy-untracked-no-updates-yet). Only that case carries the key.

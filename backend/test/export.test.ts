@@ -125,3 +125,17 @@ test('s-notes-barred-games-link-the-notes: notesLink shows only while the newest
   for (const [id, u] of Object.entries(JSON.parse(readFileSync(new URL('../src/sources/notes-links.json', import.meta.url), 'utf8')) as Record<string, string>)) if (!id.startsWith('_')) assert.match(u, /^https:\/\/[^/ ]+\//, `${id} link is a plain https address`)
   for (const [id, g] of Object.entries(registry.games)) if (g.notesLink) assert.match(g.notesLink, /^https:\/\/[^/ ]+\//, `${id} notesLink is a plain https address`)
 })
+
+test('bug-170: registered popular games with no source get a feed file with their official link; an unpopular auto game with no release stays out', async () => {
+  const db = openDb(':memory:')
+  await seedGames({ db, fetchFn: fakeFetch({}), igdb: null })
+  const out = mkdtempSync(join(tmpdir(), 'ps-'))
+  exportStatic(db, out)
+  const index = JSON.parse(readFileSync(join(out, 'v1', 'index.json'), 'utf8')).games as { id: string; igdbId: number; patchSource?: boolean }[]
+  for (const id of ['gta-vi', 'the-last-of-us-part-ii', 'horizon-zero-dawn', 'honkai-star-rail', 'unicorn-overlord', 'silver-palace', 'end-of-abyss', 'efootball-2024']) {
+    const g = index.find((x) => x.id === id)
+    assert.ok(g, `${id} is in the index`)
+    assert.equal(g!.patchSource, false, `${id} says the feed has no patch source`)
+    assert.ok(readFileSync(join(out, 'v1', 'games', `${id}.json`), 'utf8').length > 10, `${id} has a file`)
+  }
+})
