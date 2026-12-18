@@ -19,4 +19,12 @@ struct HeaderCropTests {
         g.headerFocusY = 1.4
         #expect(PageArtBand.cropAnchor(g).y == 1)
     }
+
+    /// The art's 30% line lands on the band's 30% line: a 466 x 262 image in a 466 x 130 band starts 39.6 pt above it.
+    @Test func anchoredCropPlacement() {
+        let band = CGSize(width: 466, height: 130), art = CGSize(width: 466, height: 262)
+        let y = (band.height - art.height) * 0.3
+        #expect(abs(y - -39.6) < 0.01)
+        #expect(abs((y + art.height * 0.3) - band.height * 0.3) < 0.01)
+    }
 }

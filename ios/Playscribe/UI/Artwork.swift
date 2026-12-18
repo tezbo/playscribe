@@ -122,8 +122,8 @@ struct ArtView: View {
                     .frame(width: size.width, height: size.height)
                     .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0)
                 } else if let cropAnchor {
-                    image.scaledToFill()
-                        .frame(width: size.width, height: size.height, alignment: cropAnchor)
+                    AnchoredCrop(anchor: cropAnchor) { image.scaledToFill() }
+                        .frame(width: size.width, height: size.height)
                         .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0, anchor: cropAnchor)
                 } else {
                     image.scaledToFill()
@@ -330,6 +330,22 @@ struct Wordmark: View {
 
 /// A per-game focal point on cover art (Iris, #467): `x`, `y` from 0 (left, top) to 1, and `scale`, a zoom of 1 or more
 /// beyond the fill (absent = 1).
+/// bug-189: one subview filling the bounds, placed so its `anchor` point sits on the bounds' same point (0.3 down: the art's 30% line
+/// on the band's 30% line), as a frame alignment would if it took a fraction.
+struct AnchoredCrop: Layout {
+    var anchor: UnitPoint
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions()
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let v = subviews.first else { return }
+        let p = ProposedViewSize(bounds.size)
+        let s = v.sizeThatFits(p)
+        v.place(at: CGPoint(x: bounds.minX + (bounds.width - s.width) * anchor.x, y: bounds.minY + (bounds.height - s.height) * anchor.y),
+                anchor: .topLeading, proposal: p)
+    }
+}
+
 struct CoverFocus: Codable, Hashable {
     var x: Double
     var y: Double
