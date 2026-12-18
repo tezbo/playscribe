@@ -66,6 +66,16 @@ struct HonestSourceLinesTests {
         #expect(!normal.isNoteOnly)
     }
 
+    @Test("a search result not yet in the catalogue matches the index by its igdb id (Call of Duty: Modern Warfare 4)")
+    func searchRowMatchesByIGDB() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest-search-\(UUID().uuidString).json"))
+        m.feedIndexGames = [.init(id: "call-of-duty-modern-warfare-4-403310", igdbId: 403310, name: "Call of Duty: Modern Warfare 4", patchSource: false)]
+        let found = CatalogGame(id: "igdb-403310", name: "Call of Duty: Modern Warfare 4", platforms: [.ps5], igdbID: 403310, coverage: .none)
+        #expect(m.cantGetUpdates(found))
+        let other = CatalogGame(id: "igdb-1", name: "Other", platforms: [.ps5], igdbID: 1, coverage: .none)
+        #expect(m.cantGetUpdates(other) == false)
+    }
+
     @Test("a no-release hero for a game Playscribe can't get updates for says so, as its tile does, never 'Released'")
     func heroChipMatchesTile() {
         let g = CatalogGame(id: "cod-mw4", name: "Call of Duty: Modern Warfare 4", platforms: [.ps5], igdbID: 403310, coverage: .none)

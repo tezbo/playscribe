@@ -210,7 +210,13 @@ extension AppModel {
 
     /// bug-165: a game in a search or the Library that Playscribe can't get PS5 updates for (no patch source, nothing served).
     /// Same rule as hasNoPatchSource, for a catalogue game that may not be in the Library yet.
-    func cantGetUpdates(_ game: CatalogGame) -> Bool { hasNoPatchSource(game.id) }
+    /// It matches the index by the game's own igdb id: a search result is not in the catalogue yet, so `game(id)` finds nothing and
+    /// an id-only match missed Call of Duty: Modern Warfare 4's index entry (honestfix still at 54a3e49 read "Released 23 Oct 2026").
+    func cantGetUpdates(_ game: CatalogGame) -> Bool {
+        if hasNoPatchSource(game.id) { return true }
+        guard game.isAddedByYou != true, (gameReleases[game.id] ?? []).isEmpty, let igdb = game.igdbID else { return false }
+        return feedIndexGames?.first { $0.igdbId == igdb }?.patchSource == false
+    }
 
     /// Honest-miss state 3: the feed says one of this game's sources could not be read last time, so what shows may be behind.
     func feedUnreachable(_ gameID: String) -> FeedClient.Unreachable? {
