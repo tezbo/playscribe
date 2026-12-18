@@ -53,4 +53,30 @@ struct ComebackRoutingTests {
         #expect(m.playStatus(id) == .playing)
         #expect(m.comebackContent(id) == nil, "the row goes once the status changes")
     }
+
+    /// bug-174 (Jun, Leah): "Still playing?" showed on none of six games on a fresh install. The rule is pure and tested in PlayscribeTests;
+    /// this runs it through the model, with real demo games: a game set to Playing whose three newest live PS5 updates are unopened and
+    /// at least 21 days old is due, and each condition (opened one, asked once, not Playing, too recent) takes it away again.
+    @Test func stillPlayingIsDueThroughTheModelOnlyWhenTheRuleHolds() throws {
+        let m = model()
+        m.resetDemo()
+        let id = try #require(m.data.collection.first { m.ps5Releases($0.gameID).filter { $0.ps5State == .onPS5 && $0.launch != true }.count >= 3 }?.gameID)
+        m.setStatus(id, .owned)
+        let live = m.ps5Releases(id).filter { $0.ps5State == .onPS5 && $0.launch != true }
+        for r in live { m.data.read[r.id] = nil }
+        let later = try #require(live.map(\.ps5Date).max()).addingTimeInterval(60 * 86_400)
+        m.setPlayStatus(id, .playing)
+        #expect(m.stillPlayingDue(id, now: later) != nil, "playing, three unopened, 60 days on: due")
+        let third = try #require(live.sorted { $0.ps5Date > $1.ps5Date }.dropFirst(2).first)
+        #expect(m.stillPlayingDue(id, now: third.ps5Date.addingTimeInterval(86_400)) == nil, "the oldest of the three must be 21 days old")
+        m.setPlayStatus(id, .unset)
+        #expect(m.stillPlayingDue(id, now: later) == nil, "unset: never asked")
+        m.setPlayStatus(id, .playing)
+        let newest = try #require(live.sorted { $0.ps5Date > $1.ps5Date }.first)
+        m.data.read[newest.id] = .now
+        #expect(m.stillPlayingDue(id, now: later) == nil, "one of the three opened")
+        m.data.read[newest.id] = nil
+        m.markStillPlayingAsked(id)
+        #expect(m.stillPlayingDue(id, now: later) == nil, "asked once, never twice")
+    }
 }
