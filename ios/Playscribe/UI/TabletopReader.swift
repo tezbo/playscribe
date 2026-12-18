@@ -541,8 +541,11 @@ nonisolated enum ReaderPlateFit {
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3, dropsBody: true, nameLines: 1),
+        // bug-tabletop-update-page-headline-cut (diagnostic cc87803, Dawnwalker at AX5: the fit ended on its last level, plate 230 pt in a
+        // 267 pt room, so a second headline line would have fit at that size): the type is capped before the headline loses its second
+        // line, so the headline is cut only when two lines do not fit even at the smallest cap.
+        Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility3, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility1, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1, dropsBody: true, nameLines: 1),
     ]
 
