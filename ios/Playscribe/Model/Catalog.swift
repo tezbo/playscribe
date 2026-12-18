@@ -59,6 +59,9 @@ struct CatalogGame: Codable, Hashable, Identifiable {
     /// The Closed front cover's focal point on the key art (Iris, #467): x and y from 0 to 1, and an optional zoom (1 or
     /// more); nil centres it. A wide image on the tall cover loses most of its width, so an off-centre subject needs this.
     var coverFocus: CoverFocus?
+    /// bug-189 (Iris): where the game page's art band crops the key art, 0 (top) to 1; nil is the default 0.3, which keeps faces
+    /// and the top of most art. Only for the odd piece of art whose subject sits lower.
+    var headerFocusY: Double?
     /// Added by the person: no catalogue record behind it.
     var custom: Bool?
     /// 6a: the publisher's official trailer mp4 (https), played muted and looping on the Closed front cover in Trailer loop

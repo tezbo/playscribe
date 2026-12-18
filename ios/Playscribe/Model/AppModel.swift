@@ -1104,7 +1104,7 @@ final class AppModel {
     /// R-11: a YouTube link opened anywhere in the app (news, notes, Links) plays in our player. True when it did; anything else
     /// goes to the system as before.
     /// Every link the app opens (R-11, s-07-in-app-browser): a YouTube video plays in our player; a web page opens in the in-app
-    /// browser when the pose allows it (full screen in Closed, a form sheet in Open). True when the app handled it; false hands
+    /// browser when the pose allows it, full screen (bug-187). True when the app handled it; false hands
     /// it to the system.
     @discardableResult
     func openLink(_ url: URL) -> Bool {
@@ -1113,7 +1113,7 @@ final class AppModel {
             Self.browserLog.notice("browser: \(self.livePose.rawValue, privacy: .public) sends the page to the system")
             return false
         }
-        browserPage = BrowserPage(url: url, fullScreen: livePose == .closed)
+        browserPage = BrowserPage(url: url)
         Self.browserLog.notice("browser: opened in the app in \(self.livePose.rawValue, privacy: .public)")
         return true
     }

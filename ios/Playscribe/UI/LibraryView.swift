@@ -1447,7 +1447,7 @@ struct GameMenuButton: View {
     @Environment(AppModel.self) private var model
     var gameID: String
     var body: some View {
-        Menu { ActionMenuContent(sections: model.statusMenu(gameID)) } label: {
+        Menu { LiveMenuContent(sections: { model.statusMenu(gameID) }) } label: {
             Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .accessibilityLabel("Options for \(model.game(gameID)?.name ?? "game")")

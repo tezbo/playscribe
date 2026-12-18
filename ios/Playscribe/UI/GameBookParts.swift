@@ -173,6 +173,17 @@ struct PageArtBand: View {
         default: ax ? 110 : 170
         }
     }
+    /// Iris on #1057: 0.3 in a band 130 pt or taller; 0.15 in the shorter ones (Closed landscape 88, the AX bands), where faces
+    /// sat on the top edge at 0.3. Index games such as GTA VI have no per-game value, so the band's height decides.
+    static func defaultFocusY(bandHeight: CGFloat) -> Double { bandHeight >= 130 ? 0.3 : 0.15 }
+    static func cropAnchor(_ game: CatalogGame?, bandHeight: CGFloat = 130) -> UnitPoint {
+        #if INTERNAL
+        // QA (`-qaHeaderCentre YES`): the old centre crop, for before stills in the same run (bug-189).
+        if UserDefaults.standard.bool(forKey: "qaHeaderCentre") { return .center }
+        #endif
+        return UnitPoint(x: 0.5, y: min(max(game?.headerFocusY ?? defaultFocusY(bandHeight: bandHeight), 0), 1))
+    }
+
     var body: some View {
         let game = model.game(gameID)
         let asset = model.backdrop(gameID, chapter: model.section(gameID), tall: false)
@@ -183,7 +194,9 @@ struct PageArtBand: View {
                 // Closed: the band runs on under the rail, so the thumbnail keeps clear of that strip (bug-076, Quinn on 381234).
                 CoverHeader(game: game, asset: asset)
             } else {
-                ArtView(asset: asset, game: game)
+                // bug-189 (Iris): a centre crop of wide key art in this short band cut the heads off (GTA VI's Jason and Lucia,
+                // product owner on beta 5); the crop holds 30% down (15% in a short band), or the game's own headerFocusY.
+                ArtView(asset: asset, game: game, cropAnchor: Self.cropAnchor(game, bandHeight: Self.height(pose: duo.pose, landscape: duo.isLandscape, ax: typeSize.isAccessibilitySize)))
                     .modifier(hasArt ? FadeMask() : FadeMask(enabled: false))
             }
         }
@@ -1607,7 +1620,7 @@ struct GameTitleWithStatus: View {
 
     @ViewBuilder private var statusMenu: some View {
         if let e = model.entry(gameID) {
-            Menu { ActionMenuContent(sections: model.statusMenu(gameID)) } label: {
+            Menu { LiveMenuContent(sections: { model.statusMenu(gameID) }) } label: {
                 Image(systemName: Self.symbol(e.status))
                     .font(.system(size: 20))
                     .foregroundStyle(e.status == .owned ? PlayscribeRole.action : PlayscribeRole.textSecondary)
