@@ -27,7 +27,8 @@ final class VoiceOverReachTests: XCTestCase {
             XCTAssertTrue(e.waitForExistence(timeout: 10), "\(l): not in the accessibility tree", file: file, line: line)
             XCTAssertFalse(e.label.isEmpty, "\(l): empty label", file: file, line: line)
             XCTAssertTrue(e.isEnabled, "\(l): not enabled", file: file, line: line)
-            XCTAssertTrue(e.isHittable, "\(l): not hittable, frame \(e.frame)", file: file, line: line)
+            // A control below the fold is reached by scrolling, as a VoiceOver user's swipe does; it must come into view.
+            XCTAssertTrue(app.scrollUntilHittable(e), "\(l): not hittable after scrolling, frame \(e.frame)", file: file, line: line)
         }
     }
 
