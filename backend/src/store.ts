@@ -168,7 +168,8 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
 
 export const getRelease = (db: DB, id: string) => {
   const r = db.prepare('SELECT * FROM releases WHERE id = ?').get(id) as Row | undefined
-  return r ? releaseFromRow(db, r) : null
+  // The same cut as the list (bug-168), so an alert label, the relay API and the feed name one release alike.
+  return r ? withoutSkewedTitleDates(db, [releaseFromRow(db, r)])[0]! : null
 }
 
 export const listReleases = (db: DB, gameIds: string[], opts: { since?: string; limit?: number } = {}) => {

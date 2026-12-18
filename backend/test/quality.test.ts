@@ -209,4 +209,7 @@ test('bug-168: a skewed title date is dropped only while the shorter name stays 
   assert.equal(names.b, 'Patch Notes 14 Jul 2023', 'two releases would both read "Patch Notes": both keep their dates')
   assert.equal(names.c, 'Patch Notes 20 Jul 2023')
   assert.equal(names.d, 'Hotfix 1.2')
+  const { getRelease } = await import('../src/store.ts')
+  assert.equal(getRelease(db, 'g1@a')?.displayName, 'Latest Update', 'a single read names the release as the list does')
+  assert.equal(getRelease(db, 'g1@b')?.displayName, 'Patch Notes 14 Jul 2023')
 })
