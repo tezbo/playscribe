@@ -467,6 +467,22 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
   done ;;
 honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do honestsearch_one ${ax#*:} ${ax%%:*}; done ;;
+pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game page as "Reported on PS5", with the honest no-notes line and link row: Astro Bot (igdb 303811) and Gran Turismo 7 (101006), Closed std and AX5, the page and one scroll; Book std for Astro Bot
+  for g in 303811:astro 101006:gt7; do id=${g%%:*}; nm=${g#*:}
+    for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+      launch -qaRoute add-via-search/$id/library -UIPreferredContentSizeCategoryName $c; sleep 12
+      t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+      [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 5; snap pressrows 1-$nm-page-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|aren’t available|official|news page|update" | head -8 | sed "s/^/pressrows $nm-$n words: /"
+      sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap pressrows 2-$nm-scrolled-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|all updates|no notes" | head -8 | sed "s/^/pressrows $nm-scrolled-$n words: /"
+    done
+  done
+  launch -qaRoute add-via-search/303811/library -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 12
+  t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+  [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 3; fold 90 landscape-left; sleep 5; snap pressrows 3-astro-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|pose:" | head -8 | sed "s/^/pressrows book words: /"
+  ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n

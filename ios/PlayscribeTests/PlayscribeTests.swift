@@ -527,13 +527,22 @@ struct UnconfirmedTests {
         return r
     }
 
-    @Test("Steam rule: a release only the press reports is not shown at all")
-    func pressOnlyHidden() {
+    /// bug-178 (Nadia, product owner, 18 Dec): V-4 and the data model show a press-only release, tagged; the 26 Oct hide is gone.
+    @Test("A release only the press reports shows in the game's list as Reported on PS5, never unread or on the hero")
+    func pressOnlyShownQuietly() {
         let m = model()
-        let r = pressOnly(m)
+        var r = pressOnly(m)
+        r.id = "dawnwalker@press-only"   // its own release, so no curated one merges over it
         #expect(r.ps5State == .reported)
         m.feedReleases = [r]
-        #expect(!m.releases("dawnwalker").contains { $0.id == r.id && $0.ps5State == .reported })
+        let listed = m.releases("dawnwalker").contains { $0.id == r.id && $0.ps5State == .reported }
+        #expect(listed)
+        let inPS5List = m.ps5Releases("dawnwalker").contains { $0.id == r.id }
+        #expect(inPS5List)
+        #expect(m.isUnread(r) == false)
+        #expect(m.latestOnPS5("dawnwalker")?.id != r.id)
+        #expect(r.isPressOnlyPS5)
+        #expect(PS5StatusLines(r).primary == "Reported on PS5")
     }
 
     @Test("An official curated release stays released when the feed only has press reports")
