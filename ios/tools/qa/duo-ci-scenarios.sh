@@ -489,7 +489,10 @@ pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game
       t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1); done
     echo "pressrows tile: ${t:-none}"
     [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
-    sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1; sleep 1; }
+    sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1; sleep 1
+    # 1eb6ca5: on the run's first launch the prompt swallowed the tile tap (Astro std stayed on the Library). Tap again if the tile is still there.
+    if [ -n "$t" ] && sim-use ui --device "$UDID" 2>/dev/null | grep -q -- "$t"; then
+      echo "pressrows tile: tapping again"; sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4; fi; }
   for g in 303811:astro 101006:gt7; do id=${g%%:*}; nm=${g#*:}
     for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
       launch -qaRoute add-via-search/$id/library -UIPreferredContentSizeCategoryName $c; sleep 12
