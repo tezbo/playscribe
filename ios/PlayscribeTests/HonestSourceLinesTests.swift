@@ -66,6 +66,18 @@ struct HonestSourceLinesTests {
         #expect(!normal.isNoteOnly)
     }
 
+    @Test("the alerts card holds back while every Library game is one Playscribe can't get PS5 updates for")
+    func noAlertsOfferForSourcelessLibrary() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest-offer-\(UUID().uuidString).json"))
+        m.resetDemo()
+        let withSources = m.showsNotificationCard
+        let expected = NotificationAsk.shows(hasGames: true, status: NotificationService.shared.authorization,
+                                             asks: m.data.notificationAsks ?? 0, snoozedUntil: m.data.notificationSnoozedUntil)
+        #expect(withSources == expected)
+        m.qaNoSource = true
+        #expect(m.showsNotificationCard == false)
+    }
+
     @Test("a search result not yet in the catalogue matches the index by its igdb id (Call of Duty: Modern Warfare 4)")
     func searchRowMatchesByIGDB() {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest-search-\(UUID().uuidString).json"))
