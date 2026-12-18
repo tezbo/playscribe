@@ -238,7 +238,7 @@ nonisolated struct Release: Codable, Hashable, Identifiable {
     static let ps4PlaysOnPS5 = "PS4 update, plays on PS5"
     var isPS4PlayingOnPS5: Bool { ps4 == true && ps5State == .reported }
     /// bug-178: a PS5 update only the press reports. It shows on its game's page and list only: never the Updates tab, the hero,
-    /// a tile date, unread or an alert (product owner, 18 Dec).
+    /// a tile date, unread, an alert or the comeback page (product owner, 18 Dec).
     var isPressOnlyPS5: Bool { ps4 != true && ps5State == .reported }
 
     // JSON keys follow docs/api.md (camelCase "Id").

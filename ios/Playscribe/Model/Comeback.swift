@@ -89,7 +89,8 @@ nonisolated struct ComebackSummary: Hashable {
         let sinceDay = Self.day(since)
         updates = releases
             .filter { r in
-                r.ps4 != true && r.launch != true && Self.day(r.announcedAt) >= sinceDay
+                // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
+                r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
                     && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
             }
             .sorted { $0.announcedAt > $1.announcedAt }

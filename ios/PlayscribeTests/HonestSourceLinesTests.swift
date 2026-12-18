@@ -84,6 +84,21 @@ struct HonestSourceLinesTests {
         #expect(m.feedTracksGame("astro-bot"))
     }
 
+    @Test("bug-178: the comeback page and its alert never count a press-only PS5 update")
+    func comebackSkipsPressRows() {
+        var pressed = release(1, gameID: "astro-bot")
+        pressed.platforms[0].verification = .reported
+        pressed.platforms[0].liveAt?.verification = .reported
+        #expect(pressed.isPressOnlyPS5)
+        let official = release(2, gameID: "astro-bot")
+        let since = Date(timeIntervalSince1970: 1_797_000_000 - 10 * 86_400)
+        let now = Date(timeIntervalSince1970: 1_797_000_000)
+        let summary = ComebackSummary(releases: [pressed, official], since: since, now: now)
+        #expect(summary.updates.map(\.id) == ["r2"])
+        #expect(summary.confirmed == 1)
+        #expect(ComebackSummary(releases: [pressed], since: since, now: now).updates.isEmpty)
+    }
+
     @Test("bug-178: a press-only PS5 update gives the press's number as Reported as, and none when the press gave none")
     func pressVersion() {
         var r = release(2, gameID: "astro-bot")
