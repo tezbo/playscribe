@@ -227,18 +227,21 @@ struct TabletopReaderStage: View {
                         let chip = status.version != nil ? PS5StatusLines.buildChip(r) : nil
                         // bug-156 item 14 (Iris): the date follows the version on this line, the same 8 pt gap the eyebrow had,
                         // no dot; under it when the row is too wide.
-                        let date = (r.isPS5Listed ? r.ps5Date : r.latestDate).dayMonthOrYear
+                        // bug-167: an old likely update shows "Out on PC" or "Announced" here, and the date that follows is that day.
+                        let stale = r.staleLikely()
+                        let date = (stale?.day ?? (r.isPS5Listed ? r.ps5Date : r.latestDate)).dayMonthOrYear
+                        let words = stale?.lead ?? status.primary
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 8) {
                                 HStack(spacing: 12) {
-                                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                                    Text(words).font(PlayscribeFont.subheadline.weight(.semibold))
                                     // Iris: two bare numbers run together, so a version that the date follows ends with a comma.
                                     if let n = chip { Text(n.keepingVersionsTogether + ",").font(PlayscribeFont.subheadline).monospacedDigit() }
                                 }
                                 Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8)).fixedSize()
                             }
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                                Text(words).font(PlayscribeFont.subheadline.weight(.semibold))
                                 if let n = chip { Text(n.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit() }
                                 Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8))
                             }

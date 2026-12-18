@@ -479,6 +479,17 @@ reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names th
     launch -qaRoute playstatus/dawnwalker/content -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; menuopen; snap reasonmenu 4-menu-tabletop-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -E "railMenuRow|railMenuList|pose:" | head -20 | sed "s/^/reasonmenu menu-tabletop-$n: /"
   done ;;
+stalelikely) # bug-167 (Jun, Takashi; Nadia, Ezra): a likely update 40 days old reads "Out on PC <date>" (assumed) or "Announced <date>" (pending), never "Likely on PS5" and never a bare date: update page Closed std + AX5, Book std (game page row beside it), Tabletop std
+  for st in live-assumed live-pending; do
+    launch -qaRoute ps5-state/dawnwalker/$st/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 4; snap stalelikely 1-$st-closed-std
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|announced|likely on ps5" | head -4 | sed "s/^/stalelikely $st closed-std words: /"
+  done
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap stalelikely 2-live-assumed-closed-AX5
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely closed-AX5 words: /"
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; snap stalelikely 3-live-assumed-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely book-std words: /"
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 120 portrait; sleep 5; snap stalelikely 4-live-assumed-tabletop-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely tabletop-std words: /" ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'

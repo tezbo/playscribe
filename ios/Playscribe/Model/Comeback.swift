@@ -38,6 +38,8 @@ nonisolated struct ComebackSummary: Hashable {
     var updates: [Release]
     var confirmed = 0
     var likely = 0
+    /// The clock the 30-day "likely" rule reads (bug-167); tests pin it.
+    var now: Date = .now
     var newCount = 0
     var fixedCount = 0
     var newLines: [ComebackLine] = []
@@ -55,9 +57,10 @@ nonisolated struct ComebackSummary: Hashable {
     }
     var isEmpty: Bool { updates.isEmpty }
 
-    init(releases: [Release], since: Date, finished: Bool = false) {
+    init(releases: [Release], since: Date, finished: Bool = false, now: Date = .now) {
         self.since = since
         self.finished = finished
+        self.now = now
         let sinceDay = Self.day(since)
         updates = releases
             .filter { r in
@@ -81,7 +84,7 @@ nonisolated struct ComebackSummary: Hashable {
                     let k = String(FeedLine.key(text).prefix(40))
                     guard seen.insert(k).inserted else { continue }
                     let line = ComebackLine(text: text, releaseID: r.id,
-                                            caption: r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName)
+                                            caption: Self.caption(r, now: now))
                     if c == "new" { newLines.append(line) } else { fixLines.append(line) }
                 }
             }
@@ -96,6 +99,11 @@ nonisolated struct ComebackSummary: Hashable {
     /// "3 PS5 updates since 14 Aug 2026"; one update: "Patch 2 is out on PS5", or "Patch 2 is likely on PS5" when only assumed.
     var stageLine: String {
         if updates.count == 1, let r = updates.first {
+            // bug-167: once a likely update is 30 days old, say what we know without PS5.
+            if let s = r.staleLikely(now: now) {
+                if case .outOnPC = s { return "\(r.displayName) is out on PC" }
+                return "\(r.displayName) was announced"
+            }
             return likely == 1 ? "\(r.displayName) is likely on PS5" : "\(r.displayName) is out on PS5"
         }
         // Iris (15 Dec): an assumed update is not called a PS5 update; its caption carries the hedge instead.
@@ -137,6 +145,13 @@ nonisolated struct ComebackSummary: Hashable {
         var c = Calendar(identifier: .gregorian); c.timeZone = .gmt
         let p = c.dateComponents([.year, .month, .day], from: d)
         return String(format: "%04d-%02d-%02d", p.year ?? 0, p.month ?? 0, p.day ?? 0)
+    }
+
+    /// A line's caption: the update's name, then "likely on PS5" while that holds, or bug-167's "out on PC 14 Aug 2026" /
+    /// "announced 14 Aug 2026" once it is 30 days old. Never a claim about the player's PS5.
+    static func caption(_ r: Release, now: Date = .now) -> String {
+        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead.lowercased(with: Locale(identifier: "en_GB"))) \(dayMonthYear(s.day))" }
+        return r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName
     }
 
     static func dayMonthYear(_ d: Date) -> String {

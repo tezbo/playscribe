@@ -412,6 +412,27 @@ nonisolated extension Release {
         return p.verification == .assumed || p.verification == .pending || p.status != .live
     }
 
+    /// bug-167 (Nadia's rule, Ezra's words, 18 Dec): "Likely on PS5" holds only while the update is under 30 days old. After that the
+    /// phrase goes, and the row says what we do know without reading as a confirmed PS5 update: "Out on PC <date>" for a row seen on PC
+    /// only, "Announced <date>" for a post that names no platform yet. Neither says PS5. A later PS5 confirmation makes the row official,
+    /// which ends `isLikelyOnPS5` and so this at once. The update still counts as released (sort, unread, badge, alerts unchanged).
+    enum StaleLikely: Equatable {
+        case outOnPC(Date)
+        case announced(Date)
+
+        var lead: String { switch self { case .outOnPC: "Out on PC"; case .announced: "Announced" } }
+        var day: Date { switch self { case .outOnPC(let d), .announced(let d): d } }
+    }
+
+    static let likelyDays = 30
+
+    func staleLikely(now: Date = .now) -> StaleLikely? {
+        guard isLikelyOnPS5, let p = ps5, now.timeIntervalSince(ps5Date) >= Double(Self.likelyDays) * 86_400 else { return nil }
+        if p.verification == .pending && p.status == .live { return .announced(announcedAt) }
+        let pc = platforms.filter { $0.platform != .ps5 && $0.status == .live }.compactMap { $0.liveAt?.value }.max()
+        return .outOnPC(pc ?? ps5Date)
+    }
+
     var ps5State: PS5State {
         // Terry, 26 Oct: Steam is the source of truth. A release live on Steam counts as released
         // on PS5 unless we can confirm otherwise.

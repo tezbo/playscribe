@@ -145,32 +145,33 @@ struct PS5StatusCardBTests {
     /// and the cover chip; Details says how we know (words by Iris, 15 Dec).
     @Test("bug-152: assumed and pending read Likely on PS5 everywhere; Details explains each")
     func statusByHowWeKnow() {
+        // Pinned to the fixture day: these rows are fresh. bug-167 (StaleLikelyTests) covers 30 days on.
         let game = CatalogGame(id: "g", name: "G", platforms: [.ps5], coverage: .none)
         let official = release(ps5: .live), pending = release(ps5: .live, verification: .pending)
         let assumed = release(ps5: .live, verification: .assumed), reported = release(ps5: .live, verification: .reported, pcVersion: "1.1")
-        #expect(PS5StatusLines(official).primary == "Out on PS5")
-        #expect(PS5StatusLines(reported).primary == "Out on PS5")
-        #expect(PS5StatusLines(pending).primary == "Likely on PS5")
-        #expect(PS5StatusLines(assumed).primary == "Likely on PS5")
-        #expect(PS5StatusLines.inPlace(assumed).primary == "Likely on PS5")
-        #expect(UpdateRowText(assumed).status == "Likely on PS5")
-        #expect(UpdateRowText(pending).status == "Likely on PS5")
-        #expect(UpdateRowText(official).status == "Out on PS5")
-        #expect(FrontCoverPlate.chips(DeckCard(game: game, release: assumed, unread: true, date: day)).first?.text == "Likely on PS5")
-        #expect(FrontCoverPlate.chips(DeckCard(game: game, release: official, unread: true, date: day)).first?.text == "Out on PS5")
+        #expect(PS5StatusLines(official, now: day).primary == "Out on PS5")
+        #expect(PS5StatusLines(reported, now: day).primary == "Out on PS5")
+        #expect(PS5StatusLines(pending, now: day).primary == "Likely on PS5")
+        #expect(PS5StatusLines(assumed, now: day).primary == "Likely on PS5")
+        #expect(PS5StatusLines.inPlace(assumed, now: day).primary == "Likely on PS5")
+        #expect(UpdateRowText(assumed, now: day).status == "Likely on PS5")
+        #expect(UpdateRowText(pending, now: day).status == "Likely on PS5")
+        #expect(UpdateRowText(official, now: day).status == "Out on PS5")
+        #expect(FrontCoverPlate.chips(DeckCard(game: game, release: assumed, unread: true, date: day), now: day).first?.text == "Likely on PS5")
+        #expect(FrontCoverPlate.chips(DeckCard(game: game, release: official, unread: true, date: day), now: day).first?.text == "Out on PS5")
         // A PS5 row still marked unknown, counted live only because PC has it, is likely too.
         let viaPC = release(ps5: .unknown, verification: .assumed, pcVersion: "1.1")
         #expect(viaPC.ps5State == .onPS5)
-        #expect(PS5StatusLines(viaPC).primary == "Likely on PS5")
+        #expect(PS5StatusLines(viaPC, now: day).primary == "Likely on PS5")
         // Details: a different sentence for each, none of them the old bare "Released".
-        #expect(PS5StatusLines.detailsStatus(official) == "Out on PS5. The publisher confirms it.")
-        #expect(PS5StatusLines.detailsStatus(pending) == "Likely on PS5. The publisher’s post doesn’t name PS5 yet.")
-        #expect(PS5StatusLines.detailsStatus(assumed) == "Likely on PS5. The publisher posted this update for PC and hasn’t mentioned PS5.")
-        #expect(PS5StatusLines.detailsStatus(reported) == "Out on PS5")
+        #expect(PS5StatusLines.detailsStatus(official, now: day) == "Out on PS5. The publisher confirms it.")
+        #expect(PS5StatusLines.detailsStatus(pending, now: day) == "Likely on PS5. The publisher’s post doesn’t name PS5 yet.")
+        #expect(PS5StatusLines.detailsStatus(assumed, now: day) == "Likely on PS5. The publisher posted this update for PC and hasn’t mentioned PS5.")
+        #expect(PS5StatusLines.detailsStatus(reported, now: day) == "Out on PS5")
         // Not live on PS5: no Details sentence from here (the old state words stay).
-        #expect(PS5StatusLines.detailsStatus(release(ps5: .announced)) == nil)
+        #expect(PS5StatusLines.detailsStatus(release(ps5: .announced), now: day) == nil)
         // V-3: no source names in any of it.
-        let words = [official, pending, assumed, reported].compactMap(PS5StatusLines.detailsStatus)
+        let words = [official, pending, assumed, reported].compactMap { PS5StatusLines.detailsStatus($0, now: day) }
         #expect(words.count == 4 && words.allSatisfy { !$0.contains("Steam") && !$0.contains("http") })
     }
 }

@@ -1978,12 +1978,14 @@ final class AppModel {
         // and a PC number is on the page's PC row (never shown as PS5's). The name is neutral so no PC number reads as PS5's.
         // "none" (no PS5 row) is `.pending`, which `releases()` hides, so no page opens: that wording is unit-tested only.
         // bug-154: a last part "stale" reads the PS5 status six days ago, so Details shows "Status as of <date>" under Status.
-        case "ps5-state" where parts.count == 2 || (parts.count == 3 && parts[2] == "stale"):
+        // bug-167: a last part "old" dates the update 40 days ago, so a likely state reads "Out on PC <date>" or "Announced <date>".
+        case "ps5-state" where parts.count == 2 || (parts.count == 3 && ["stale", "old"].contains(parts[2])):
             let gameID = parts[0], state = parts[1]
             let now = Date.now
+            let day = parts.count == 3 && parts[2] == "old" ? now.addingTimeInterval(-40 * 86_400) : now
             func text(_ v: String) -> Field<String> { Field(value: v, verification: .official, sourceID: "simulated", checkedAt: now) }
-            let liveAt = Field(value: now, verification: .official, sourceID: "simulated",
-                               checkedAt: parts.count == 3 ? now.addingTimeInterval(-6 * 86_400) : now)
+            let liveAt = Field(value: day, verification: .official, sourceID: "simulated",
+                               checkedAt: parts.count == 3 && parts[2] == "stale" ? now.addingTimeInterval(-6 * 86_400) : now)
             var platforms = [PlatformRelease(platform: .pc, status: .live, version: text("3.2.1"), liveAt: liveAt, verification: .official)]
             switch state {
             case "live": platforms.append(PlatformRelease(platform: .ps5, status: .live, liveAt: liveAt, verification: .official))
@@ -2002,7 +2004,7 @@ final class AppModel {
             let release = Release(
                 id: "qa-ps5-state-\(gameID)-\(state)", gameID: gameID, displayName: "Simulated update", kind: .patch, kindBasis: .studio,
                 // bug-152: the likely states carry one note, so the page has its Details group (a no-notes page has none).
-                announcedAt: now, notes: state.hasPrefix("live-a") || state.hasPrefix("live-p")
+                announcedAt: day, notes: state.hasPrefix("live-a") || state.hasPrefix("live-p")
                     ? [NoteSection(title: "Fixes", items: [NoteItem(text: "Fixes a crash on first load.")])] : [],
                 sourceIDs: [], platforms: platforms,
                 headline: "A simulated update for \(state)", summary: "QA fixture. Not a real release.", keyChanges: [],
