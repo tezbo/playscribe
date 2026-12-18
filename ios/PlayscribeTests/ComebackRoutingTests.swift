@@ -34,7 +34,7 @@ struct ComebackRoutingTests {
         let id = try onBreak(m)
         let c = try #require(m.comebackContent(id))
         #expect(c.lead == .fixes)
-        #expect(c.reasonLine == "You took a break for a bug or crash.")
+        #expect(c.reasonLine == "You took a break because of a bug or crash.")
         let none = try onBreak(m, reason: nil)
         #expect(m.comebackContent(none)?.reasonLine == nil, "no reason given: no reason line")
     }

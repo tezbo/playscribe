@@ -94,11 +94,11 @@ struct StillPlayingCard: View {
                 Image(systemName: "xmark").font(PlayscribeFont.headline).frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain).foregroundStyle(PlayscribeRole.textSecondary)
-            .accessibilityLabel("Not now").accessibilityIdentifier("stillPlayingClose").tappableFrame()
+            .accessibilityLabel("Don’t ask again").accessibilityIdentifier("stillPlayingClose").tappableFrame()
             let words = VStack(alignment: .leading, spacing: 4) {
                 Text("Still playing \(name)?").font(PlayscribeFont.headline).fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Text("Its last \(PlayStatus.stillPlayingUnopened) PS5 updates are unopened here.")
+                Text("You haven’t opened its last \(PlayStatus.stillPlayingUnopened) PS5 updates in Playscribe.")
                     .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

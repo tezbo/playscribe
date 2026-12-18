@@ -97,8 +97,23 @@ struct ComebackTests {
         #expect(two.stageLine == "2 updates since 1 Dec 2026", "a pending update is not called a PS5 update")
     }
 
+    @Test func aBugBreakLeadsTheCountWithFixesAndTheReasonLinesAreWorded() {
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
+        #expect(s.fixedCount == 2)
+        #expect(s.countLine(lead: .fixes) == "Lists 2 fixes since your break")
+        #expect(s.countLine(lead: .new) == s.stageLine, "only a bug break leads with fixes")
+        let none = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(none.fixedCount == 0 && none.countLine(lead: .fixes) == none.stageLine, "no fixes listed: the update count stays")
+        let one = ComebackSummary(releases: [Self.rel("Solo", "2026-12-04", [NoteSection(title: "Fixes", items: [Self.item("Fixed a crash when opening the map on a new save file", "fixed")])])], since: Self.at("2026-12-01"), now: Self.now)
+        #expect(one.fixedCount == 1 && one.countLine(lead: .fixes) == "Lists 1 fix since your break", "singular")
+        #expect(one.countLine(lead: .fixes) != "Lists 1 fixes since your break")
+        #expect(BreakReason.bug.comebackLine == "You took a break because of a bug or crash.")
+        #expect(BreakReason.waitingForContent.comebackLine == "You were waiting for new content.")
+        #expect(BreakReason.drifted.comebackLine == nil, "drifted off: no line at all")
+    }
+
     @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
-        let reason = "You took a break for a bug or crash."
+        let reason = "You took a break because of a bug or crash."
         let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists no fixes.")
         let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"), now: Self.now)
