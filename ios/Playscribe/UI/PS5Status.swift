@@ -12,8 +12,12 @@ struct PS5StatusLines: Equatable {
 
     static let reportedVersionNote = "Version number not confirmed by the publisher."
 
+    /// The version line is a sentence that must wrap, not a bare number to keep on one line (a press-only number with its hedge).
+    var versionIsSentence: Bool { version?.hasSuffix(Self.pressVersionSuffix) == true }
+    static let pressVersionSuffix = ", not confirmed by the publisher."
+
     /// A press-only update's number line (copy-reported-update-version-line, Ezra).
-    static func pressVersionLine(_ number: String) -> String { "Version \(number), not confirmed by the publisher." }
+    static func pressVersionLine(_ number: String) -> String { "Version \(number)" + pressVersionSuffix }
 
     /// The note under "Reported as 01.006.000"; nil for every other status, an official number, or no number.
     static func note(_ r: Release) -> String? {

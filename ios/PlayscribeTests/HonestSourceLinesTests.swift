@@ -111,6 +111,8 @@ struct HonestSourceLinesTests {
         #expect(lines.primary == "Reported on PS5")
         #expect(lines.version?.replacingOccurrences(of: "\u{2060}", with: "") == "Version 01.019.000, not confirmed by the publisher.")
         #expect(lines.spoken == "Reported on PS5. Version 01.019.000, not confirmed by the publisher.")
+        #expect(lines.versionIsSentence)
+        #expect(PS5StatusLines(release(3, gameID: "astro-bot")).versionIsSentence == false)
     }
 
     @Test("the alerts card holds back while every Library game is one Playscribe can't get PS5 updates for")
