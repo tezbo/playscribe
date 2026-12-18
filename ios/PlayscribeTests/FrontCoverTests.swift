@@ -247,7 +247,8 @@ struct FrontCoverTests {
     @Test func chipsLeadWithThePS5Version() {
         let deck = demoModel().latestDeck
         for card in deck {
-            let chips = FrontCoverPlate.chips(card)
+            // Read on the update's own day, so an assumed demo row is still "Likely on PS5" (bug-167 ages it after 30 days).
+            let chips = FrontCoverPlate.chips(card, now: card.release?.ps5Date ?? .now)
             guard let r = card.release else { continue }
             #expect(chips.first?.live == true)
             // bug-152: a row assumed from a PC post or pending reads "Likely on PS5"; official and reported "Out on PS5".

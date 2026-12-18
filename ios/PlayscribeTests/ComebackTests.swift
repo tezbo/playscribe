@@ -5,6 +5,8 @@ import Foundation
 /// s-09-comeback-page: what changed since a break, by the feed roll-up's rules (backend/test/rollup.test.ts mirrors these cases).
 struct ComebackTests {
     private static func at(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T00:00:00Z")! }
+    /// The clock these cases read, so "likely on PS5" stays inside its 30 days whatever day the tests run (bug-167).
+    private static let now = at("2026-12-12")
 
     private static func item(_ text: String, _ category: String, pcOnly: Bool = false, spoiler: Bool? = nil) -> NoteItem {
         var i = NoteItem(text: text, spoiler: spoiler)
@@ -42,25 +44,25 @@ struct ComebackTests {
     ]
 
     @Test func countsOnlyLivePS5UpdatesSinceTheBreak() {
-        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.updates.map { $0.id } as [String] == ["Patch 3", "Mods", "Silent", "Patch 2"], "not the PS4 patch, the announced one or one before the day")
         #expect(s.confirmed == 2 && s.likely == 2, "assumed rows are counted apart")
         #expect(s.fixedCount == 2, "a PC-only line is not counted")
         #expect(s.newCount == 4, "spoiler and creator lines are counted, never quoted (as the roll-up)")
         #expect(s.withoutNotes == 1)
         #expect(s.stageLine == "4 updates since 1 Dec 2026", "assumed updates in range: not called PS5 updates (Iris)")
-        #expect(ComebackSummary(releases: [Self.releases[0], Self.releases[6]], since: Self.at("2026-12-01")).stageLine == "2 PS5 updates since 1 Dec 2026")
+        #expect(ComebackSummary(releases: [Self.releases[0], Self.releases[6]], since: Self.at("2026-12-01"), now: Self.now).stageLine == "2 PS5 updates since 1 Dec 2026")
         #expect(s.eyebrow == "Since your break")
     }
 
     @Test func newLinesSkipSpoilersAndCreatorGroups() {
-        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         #expect(s.newLines.map { $0.text } as [String] == ["Added a new boss fight in the sunken temple", "A whole new region to explore in the frozen north"])
         #expect(s.newLines.map { $0.caption } as [String] == ["Patch 3", "Patch 2, likely on PS5"], "each line is captioned with its update; an assumed one carries the hedge")
     }
 
     @Test func aBugBreakLeadsWithFixesCrashFirst() {
-        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         let g = s.groups(lead: .fixes)
         #expect(g.map { $0.heading } as [String] == ["Fixes since your break", "New since your break"])
         #expect(g[0].countLine == "Lists 2 fixes")
@@ -68,7 +70,7 @@ struct ComebackTests {
     }
 
     @Test func otherwiseNewLeadsAndFixesAreACount() {
-        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), finished: true)
+        let s = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), finished: true, now: Self.now)
         let g = s.groups(lead: .new)
         #expect(g.map { $0.heading } as [String] == ["New since you finished", "Fixes since you finished"])
         #expect(g[1].lines.isEmpty && g[1].countLine == "Lists 2 fixes")
@@ -77,9 +79,9 @@ struct ComebackTests {
     }
 
     @Test func oneUpdateIsNamedAndAnAssumedOneIsOnlyLikely() {
-        let one = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-10"))
+        let one = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-10"), now: Self.now)
         #expect(one.stageLine == "Patch 3 is out on PS5")
-        let assumed = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"))
+        let assumed = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(assumed.stageLine == "Patch 2 is likely on PS5", "never Out on PS5 for an assumed row (bug-141)")
     }
 
@@ -87,30 +89,30 @@ struct ComebackTests {
     /// lines carry the hedge, and the stage never calls it a PS5 update.
     @Test func aPendingUpdateIsOnlyLikelyToo() {
         let pending = Self.rel("Patch 4", "2026-12-11", [NoteSection(title: "New", items: [Self.item("Added a lighthouse to climb on the cliffs", "new")])], ver: .pending)
-        let one = ComebackSummary(releases: [pending], since: Self.at("2026-12-01"))
+        let one = ComebackSummary(releases: [pending], since: Self.at("2026-12-01"), now: Self.now)
         #expect(one.likely == 1 && one.confirmed == 0)
         #expect(one.stageLine == "Patch 4 is likely on PS5")
         #expect(one.newLines.map { $0.caption } as [String] == ["Patch 4, likely on PS5"])
-        let two = ComebackSummary(releases: [Self.releases[0], pending], since: Self.at("2026-12-01"))
+        let two = ComebackSummary(releases: [Self.releases[0], pending], since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.stageLine == "2 updates since 1 Dec 2026", "a pending update is not called a PS5 update")
     }
 
     @Test func aBugBreakWithNoFixesSaysSoInTheRightNumber() {
         let reason = "You took a break for a bug or crash."
-        let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"))
+        let one = ComebackSummary(releases: [Self.releases[1]], since: Self.at("2026-12-01"), now: Self.now)
         #expect(one.reasonLine(reason, lead: .fixes) == reason + " This update lists no fixes.")
-        let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"))
+        let two = ComebackSummary(releases: Self.releases.filter { ["Patch 2", "Mods"].contains($0.id) }, since: Self.at("2026-12-01"), now: Self.now)
         #expect(two.updates.count == 2 && two.fixedCount == 0)
         #expect(two.reasonLine(reason, lead: .fixes) == reason + " These updates list no fixes.")
         #expect(two.reasonLine(reason, lead: .new) == reason, "only a bug break adds the sentence")
-        let withFixes = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"))
+        let withFixes = ComebackSummary(releases: Self.releases, since: Self.at("2026-12-01"), now: Self.now)
         #expect(withFixes.reasonLine(reason, lead: .fixes) == reason)
         #expect(one.reasonLine(nil, lead: .fixes) == nil)
     }
 
     @Test func nothingSinceTheDayIsEmptyAndAFinishedGameWithNothingNewGetsNoPage() {
-        #expect(ComebackSummary(releases: Self.releases, since: Self.at("2027-01-01")).isEmpty)
-        let fixesOnly = ComebackSummary(releases: [Self.releases[2]], since: Self.at("2026-10-01"), finished: true)
+        #expect(ComebackSummary(releases: Self.releases, since: Self.at("2027-01-01"), now: Self.now).isEmpty)
+        let fixesOnly = ComebackSummary(releases: [Self.releases[2]], since: Self.at("2026-10-01"), finished: true, now: Self.now)
         #expect(!fixesOnly.addsSomething)
     }
 
