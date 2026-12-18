@@ -735,7 +735,7 @@ struct SpoilerWarningTests {
         for t in ["Fixed the epilogue map not showing the secret room.", "Fixed the final door staying shut after the lab sequence.",
                   "Fixed the ending letter not appearing for players who skipped the parlour scene.", "Fixed a story crash in chapter 3.",
                   "Addressed various issues that prevented quests from completing, including Home Sweet Home",
-                  "Fixed a crash in the level “Bon Voyage”", "Fixed an issue that could cause a soft lock in the final combat in the game", "Fixed a text error at the Oldest House Fault"] {
+                  "Fixed a crash in the level “Bon Voyage”", "Fixed a text error that revealed the secrets of the house", "Fixed an issue that could cause a soft lock in the final combat in the game", "Fixed a text error at the Oldest House Fault"] {
             #expect(!NoteItem.isTechnical(t), "\(t)")
         }
     }

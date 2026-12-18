@@ -89,7 +89,7 @@ nonisolated struct NoteItem: Codable, Hashable {
     /// room"), and named quests, levels and places stay hidden. Same rule as the feed's notes.ts.
     static func isTechnical(_ text: String) -> Bool {
         let t = text.trimmingCharacters(in: .whitespaces), low = t.lowercased()
-        if low.range(of: #"\b(endings?|epilogue|final|end of the game|story|quests?|chapters?|cutscenes?|dies|death|killed|boss(es)?|reveal|secret)\b"#, options: .regularExpression) != nil { return false }
+        if low.range(of: #"\b(endings?|epilogue|final|end of the game|story|quests?|chapters?|cutscenes?|dies|death|killed|boss(es)?|reveal(s|ed)?|secrets?)\b"#, options: .regularExpression) != nil { return false }
         if low.range(of: #"^(?:performance|stability|bug fixes|fixes|general fixes|misc(?:ellaneous)?\.?(?: fixes)?)(?:\s*(?:&|and)\s*(?:performance|stability|fixes))?:?$"#, options: .regularExpression) != nil { return true }
         if low.range(of: #"^(?:pc|xbox|ps5|ps4|playstation|steam|switch|mac)(?: only)?\s*:"#, options: .regularExpression) != nil { return true }
         guard low.range(of: #"\b(performance|stability|crash(es)?|hardlocks?|freezes?|framerate|frame rate|fps|vram|memory|ui|tooltips?|typos?|text|voice acting|locali[sz]ation|subtitles?)\b"#, options: .regularExpression) != nil else { return false }
