@@ -143,7 +143,7 @@ export const releaseFromRow = (db: DB, r: Row): Release => {
   const { notes: adjacent, merged } = mergeSameTitledGroups(tagNotes(storedNotes, sourceIds.length > 0 && sourceIds.every((id) => id.endsWith('-steam')) && !platformRows.some((p) => p.platform === 'ps5')))
   const { notes, folded } = foldCreatorGroups(adjacent, r.game_id)
   // Same cleanup as the notes (bug-092): a title such as "[h1]Performance…" or one with a non-breaking space.
-  const displayName = dropSkewedTitleDate(dayMonthDates(cleanText(r.display_name) || r.display_name, r.announced_at), r.announced_at)
+  const displayName = dayMonthDates(cleanText(r.display_name) || r.display_name, r.announced_at)
   return {
     id: r.id,
     gameId: r.game_id,
@@ -179,7 +179,28 @@ export const listReleases = (db: DB, gameIds: string[], opts: { since?: string; 
        ORDER BY announced_at DESC LIMIT ?`,
     )
     .all(...gameIds, opts.since ?? '', opts.limit ?? 100) as Row[]
-  return rows.map((r) => releaseFromRow(db, r))
+  return withoutSkewedTitleDates(db, rows.map((r) => releaseFromRow(db, r)))
+}
+
+/**
+ * bug-168: drops a title's own date where it is one day off the post's UTC day (dropSkewedTitleDate), but only while the shorter name
+ * is still unique among the game's releases. Two "Patch Notes" in one game's history would be told apart by nothing but the date the
+ * studio typed, so those keep the title as written (Quinn, #1040).
+ */
+const withoutSkewedTitleDates = (db: DB, releases: Release[]): Release[] => {
+  const cut = releases.map((r) => dropSkewedTitleDate(r.displayName, r.announcedAt))
+  if (cut.every((n, i) => n === releases[i]!.displayName)) return releases
+  const gameIds = [...new Set(releases.map((r) => r.gameId))]
+  const all = db.prepare(`SELECT id, game_id, display_name, announced_at FROM releases WHERE game_id IN (${gameIds.map(() => '?').join(',')})`).all(...gameIds) as Row[]
+  const named = all.map((a) => {
+    const full = dayMonthDates(cleanText(a.display_name) || a.display_name, a.announced_at)
+    return { id: a.id as string, gameId: a.game_id as string, full, short: dropSkewedTitleDate(full, a.announced_at) }
+  })
+  return releases.map((r, i) => {
+    if (cut[i] === r.displayName) return r
+    const clash = named.some((o) => o.gameId === r.gameId && o.id !== r.id && (o.full === cut[i] || o.short === cut[i]))
+    return clash ? r : { ...r, displayName: cut[i]! }
+  })
 }
 
 export const previousAnnouncedAt = (db: DB, gameId: string, before: string) =>

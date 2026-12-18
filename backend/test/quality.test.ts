@@ -193,3 +193,20 @@ test('bug-168: a title date one day off the post\'s UTC day is dropped; same day
   assert.equal(drop('15 Dec 2026', at('2026-12-16')), '15 Dec 2026', 'nothing left to show: untouched')
   assert.equal(drop('Update 1.2 15 Dec 2026', null), 'Update 1.2 15 Dec 2026', 'no post date')
 })
+
+test('bug-168: a skewed title date is dropped only while the shorter name stays unique within the game', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const { listReleases, upsertRelease } = await import('../src/store.ts')
+  const db = openDb(':memory:')
+  db.prepare("INSERT INTO games (id, name, igdb_id, created_at) VALUES ('g1', 'G1', 1, '2026-12-01T00:00:00Z')").run()
+  const add = (versionKey: string, displayName: string, announcedAt: string) => upsertRelease(db, { gameId: 'g1', versionKey, displayName, kind: 'silent', kindBasis: 'inferred', announcedAt, notes: [], sourceId: 's' })
+  add('a', 'Latest Update 15 Dec 2026', '2026-12-16T04:00:00Z') // skewed, unique once cut
+  add('b', 'Patch Notes 14 Jul 2023', '2023-07-13T10:00:00Z') // skewed, and so is c: both cut to the same name
+  add('c', 'Patch Notes 20 Jul 2023', '2023-07-19T10:00:00Z')
+  add('d', 'Hotfix 1.2', '2026-12-10T10:00:00Z')
+  const names = Object.fromEntries(listReleases(db, ['g1']).map((r) => [r.id.split('@')[1], r.displayName]))
+  assert.equal(names.a, 'Latest Update')
+  assert.equal(names.b, 'Patch Notes 14 Jul 2023', 'two releases would both read "Patch Notes": both keep their dates')
+  assert.equal(names.c, 'Patch Notes 20 Jul 2023')
+  assert.equal(names.d, 'Hotfix 1.2')
+})
