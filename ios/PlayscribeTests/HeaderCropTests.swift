@@ -12,6 +12,15 @@ struct HeaderCropTests {
         #expect(PageArtBand.cropAnchor(g) == UnitPoint(x: 0.5, y: 0.3))
     }
 
+    /// Iris on #1057: shorter bands (Closed landscape 88, AX 84 / 52 / 110) hold the crop at 15%, so faces clear the top edge.
+    @Test func shortBandsAnchorHigher() {
+        #expect(PageArtBand.cropAnchor(nil, bandHeight: 170).y == 0.3)
+        for h in [88.0, 84, 52, 110] { #expect(PageArtBand.cropAnchor(nil, bandHeight: h).y == 0.15, "\(h)") }
+        var g = CatalogGame(id: "igdb-999004", name: "Crop", platforms: [.ps5], coverage: .none)
+        g.headerFocusY = 0.5
+        #expect(PageArtBand.cropAnchor(g, bandHeight: 88).y == 0.5, "a game's own value wins")
+    }
+
     @Test func perGameFocusIsClamped() {
         var g = CatalogGame(id: "igdb-999003", name: "Crop", platforms: [.ps5], coverage: .none)
         g.headerFocusY = 0.6

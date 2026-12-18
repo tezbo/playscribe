@@ -517,6 +517,12 @@ headercrop) # bug-189 (Iris): the game page's art band crops key art 30% down, n
       done
     done
   done ;;
+headercrop2) # bug-189 (Iris on #1057): short bands anchor at 15%: GTA VI and Belmont in Closed landscape std, Belmont AX5 in Closed portrait and landscape
+  for g in index-game/52189:gta6:std index-game/389434:belmont:std index-game/389434:belmont:AX5; do IFS=: read -r r nm n <<<"$g"
+    [ $n = AX5 ] && c=$AX5 || c=UICTContentSizeCategoryL
+    if [ $n = AX5 ]; then launch -qaRoute $r -UIPreferredContentSizeCategoryName $c; sleep 12; snap headercrop2 $nm-$n-1-closed; fi
+    launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape; sleep 12; snap headercrop2 $nm-$n-2-closedland
+  done ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n
