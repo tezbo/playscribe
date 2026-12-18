@@ -1586,7 +1586,36 @@ struct TileCaption: View {
         } else if let lead {
             Self.word(lead, action: action)
         } else {
-            Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(typeSize.isAccessibilitySize ? 4 : 2).fixedSize(horizontal: false, vertical: true)
+            // A caption alone ("Can’t get PS5 updates", "Release date TBA") wraps by whole words. At AX5 "updates" was wider than the tile
+            // and broke as "update / s" (honestsrc-4 still at 24f241f), so the caption takes the largest size, down to AX1, whose longest
+            // word fits the tile on one line.
+            ViewThatFits(in: .horizontal) {
+                ForEach(Self.captionSizes(typeSize), id: \.self) { size in
+                    Self.wordSafe(date, lines: typeSize.isAccessibilitySize ? 4 : 2).dynamicTypeSize(size)
+                }
+            }
+        }
+    }
+
+    /// The text sizes a lone caption may take, largest first: the reader's own, then each accessibility size below it down to AX1.
+    nonisolated static func captionSizes(_ size: DynamicTypeSize) -> [DynamicTypeSize] {
+        let ax: [DynamicTypeSize] = [.accessibility5, .accessibility4, .accessibility3, .accessibility2, .accessibility1]
+        guard let i = ax.firstIndex(of: size) else { return [size] }
+        return Array(ax[i...])
+    }
+
+    /// Text that wraps by words and asks, as its ideal width, only for its longest word: ViewThatFits then takes it only where no word
+    /// would break by character.
+    private static func wordSafe(_ text: String, lines: Int) -> some View {
+        let words = text.split(separator: " ").map(String.init)
+        return ZStack(alignment: .topLeading) {
+            // Every word on its own line, hidden: as wide as the widest word, never on screen.
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize() }
+            }
+            .frame(height: 0, alignment: .top).clipped().hidden().accessibilityHidden(true)
+            Text(text).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(lines).fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
     }
 }
