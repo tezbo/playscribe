@@ -19,13 +19,15 @@ What the command does:
 
 1. It takes the live Feed snapshot from the `feed` branch. That snapshot gives it the live export (the "before") and the state database.
 2. With `--backfill`, it re-reads those games' official posts on a copy of the database, the way a Feed backfill run does: the same sources at the normal rate.
-3. It exports the copy with your working tree (the "after").
-4. It prints top-300 covered (covered only, and with allowed), games, releases, note lines, and note words for a fixed sample: every release of the top-300 index games. Games that lose words are listed with examples.
+3. It seeds the registry on the copy, offline, as the live Feed does at the start of every run, then exports it with your working tree (the "after").
+4. It runs the live Feed's own guards on the "after": the data-quality rules (`feedProblems`: release rules, feed contract, PS Plus covers, every game has a release or a link) and the popular-list feed-file check. It prints `Feed guards: data quality N, popular games with no feed file N`.
+5. It prints top-300 covered (covered only, and with allowed), games, releases, note lines, and note words for a fixed sample: every release of the top-300 index games. Games that lose words are listed with examples.
 
 It fails (exit 1) when any of these happen:
 - top-300 covered drops;
 - the release count drops;
-- the sample loses words.
+- the sample loses words;
+- a Feed guard fails (data quality or a popular game with no feed file). A PASS line means the Feed's Poll and coverage steps will pass on this export. Quinn's backend sign asks for the PASS line by name (ops-feed-guard-in-feed-state-check, after #1044 reddened five Feed runs).
 
 A parser change can delete words while keeping every line, as #673 did ("the \[Fishing Festival] event" became "the \ event"). Counting words catches that; counting lines does not (lesson s1-parser-silent-deletion, bug-092).
 

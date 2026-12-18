@@ -25,6 +25,7 @@ import { openDb } from '../src/db.ts'
 import { exportStatic } from '../src/export.ts'
 import { runIngest, seedGames } from '../src/ingest/pipeline.ts'
 import { ps5Coverage } from './ps5-coverage.ts'
+import { feedProblems } from '../src/quality.ts'
 
 type Release = { id: string; platforms: { platform: string }[]; notes?: { title: string; items: { text: string }[] }[]; headline?: string }
 
@@ -68,7 +69,10 @@ if (backfill.length) {
   console.log(`Backfill of ${backfill.length} games since ${since}: revised ${s.revised.length}, new ${s.created.length}, errors ${s.errors.length}`)
 }
 
-// 3. Export with this working tree.
+// 3. Export with this working tree. Seed the registry first, offline, as the live Feed does at the top of every run, so a game this
+//    change registers (or a new registry entry) is in the export the guards below read.
+const offline = (async () => { throw new Error('feed-state-check is offline') }) as unknown as typeof fetch
+await seedGames({ db: openDb(db), igdb: null, fetchFn: offline, log: () => {} })
 exportStatic(openDb(db), join(work, 'after'))
 const before = join(work, 'before'), after = join(work, 'after')
 
@@ -115,7 +119,18 @@ for (const r of covA.rows) {
   if (was && was !== r.state) console.log(`  coverage: ${r.name}: ${was} → ${r.state}`)
 }
 
+// Every guard the live Feed fails its Poll or coverage step on (ops-feed-guard-in-feed-state-check, 18 Dec): the Data quality rules
+// (feedProblems: release rules, feed contract, PS Plus covers, every game has a release or a link), and the popular-list feed-file
+// check of ps5-coverage --require-feed-file. #1044 passed every other check here and then reddened five Feed runs on the first.
+const dataQuality = feedProblems(after)
+for (const p of dataQuality.slice(0, 10)) console.log(`  data quality: ${p}`)
+const noFile = covA.rows.filter((r) => r.state === 'no feed file')
+for (const r of noFile) console.log(`  popular game with no feed file: ${r.name} (${r.igdbId})`)
+console.log(`Feed guards: data quality ${dataQuality.length}, popular games with no feed file ${noFile.length}`)
+
 const failures = [
+  dataQuality.length > 0 && `the Feed's data-quality guard fails (${dataQuality.length})`,
+  noFile.length > 0 && 'a popular-list game has no feed file',
   (covA.ok < covB.ok || coveredOnly(covA) < coveredOnly(covB)) && 'top-300 covered dropped',
   relA < relB && 'the release count dropped',
   wA < wB && !acceptWordLoss && 'the sample lost words (read the lines above; pass --accept-word-loss if that was the point)',
