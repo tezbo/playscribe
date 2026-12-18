@@ -114,7 +114,18 @@ struct RailMenuList: View {
     var done: () -> Void
     @State private var contentHeight: CGFloat = 0
     @State private var moreBelow = false
-    private let cap: CGFloat = 340
+    @Environment(\.duo) private var duo
+    /// bug-164 (Jun, Takashi; Iris): a break's Status menu is four sections and about 15 rows, and at 340 pt it scrolled behind the
+    /// fade with nothing hinting. The list grows to the window less 24 pt top and bottom (and the pinned title), except in Tabletop,
+    /// where it grows only within the lower half so nothing goes above the fold (G-4).
+    private var cap: CGFloat { RailMenuList.cap(pose: duo.pose, size: duo.size, division: duo.division, hasTitle: !title.isEmpty) }
+
+    static func cap(pose: Pose, size: CGSize, division: CGRect?, hasTitle: Bool) -> CGFloat {
+        guard size.height > 0 else { return 340 }
+        let room = pose == .tabletop ? size.height - (division?.maxY ?? size.height / 2) : size.height
+        let fit = room - 48 - (hasTitle ? 36 : 0)
+        return max(fit, 160)
+    }
 
     static func keepTail(_ t: String) -> String {
         guard let i = t.lastIndex(of: " ") else { return t }
@@ -160,6 +171,8 @@ struct RailMenuList: View {
             }
             .frame(height: contentHeight > 0 ? min(contentHeight, cap) : 120)
             .scrollBounceBehavior(.basedOnSize)
+            // bug-164: the indicator flashes on open, so a list that still scrolls says so (Iris), with the fade below.
+            .scrollIndicatorsFlash(onAppear: true)
             .onScrollGeometryChange(for: Bool.self) { g in
                 g.contentSize.height - g.contentOffset.y > g.containerSize.height + 1
             } action: { _, more in moreBelow = more }
@@ -351,7 +364,9 @@ extension AppModel {
         if let status = entry(gameID)?.status {
             var menu = statusMenu(gameID)
             if !menu.isEmpty { menu[0].title = "In your library as…" }
-            out.append(ScreenAction(id: "status", title: "Status: \(status.label)", systemImage: status.symbol, kind: .menu(menu), priority: .high))
+            // bug-164 (Iris): the spoken label keeps ownership and adds the play status ("Status: Owned, taking a break").
+            out.append(ScreenAction(id: "status", title: "Status: \(status.label)\(playStatus(gameID).spokenClause)", systemImage: status.symbol,
+                                    kind: .menu(menu), priority: .high))
         }
         // 0.5.6 hotfix (Iris): Check for updates, Links, Share and (side by side only) Swap sides live behind More, so the rail is
         // the same four buttons in every pose and never scrolls (Terry, 14 Nov: icons changed between poses and were half hidden).

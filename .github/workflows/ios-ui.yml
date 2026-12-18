@@ -235,10 +235,11 @@ jobs:
       - name: Closed portrait and landscape, standard and AX5 (risk 2 step A)
         if: always() && matrix.part == 'features'
         run: ios/tools/qa/ci-closed-ax3.sh "$UDID" build/shots-ax3 "$(ls -d build/dd/Build/Products/Debug-iphonesimulator/Playscribe.app | head -1)"
-      - name: Real Closed landscape probe (XCUIDevice orientation; informational)
+      # #1020: this step ran with continue-on-error, so testLibraryTop failed every run from 14 Dec with the job still green. Both
+      # suites pass on CI now (ClosedLandscapeShotTests rotates with -qaOrientation, #627), so a failure here fails the rails job.
+      - name: Closed landscape and Closed portrait AX5 shot tests
         if: always() && matrix.part == 'rails'
         id: landscape
-        continue-on-error: true
         run: |
           rm -rf build/Landscape.xcresult
           xcodebuild test-without-building -project ios/Playscribe.xcodeproj -scheme PlayscribeUI \
@@ -250,8 +251,8 @@ jobs:
           mkdir -p build/shots-ax3/landscape
           [ -d build/Landscape.xcresult ] && xcrun xcresulttool export attachments --path build/Landscape.xcresult --output-path build/shots-ax3/landscape || true
           if [ "${status:-0}" != 0 ]; then
-            echo "::warning::real Closed landscape not reached"
-            echo "### WARNING: real Closed landscape not reached (the runner cannot rotate the outer panel). Green here does NOT cover Closed landscape; the Mac gate still shoots it." | tee -a "$GITHUB_STEP_SUMMARY"
+            failed=$(grep -E "Test Case .* failed" landscape.log | sed -E "s/.*\[PlayscribeUITests\.([^]]*)\].*/\1/" | tr '\n' ' ')
+            echo "::error::Closed shot tests failed: ${failed:-see landscape.log (no test case line; build or launch failure)}"
           fi
           exit "${status:-0}"
       - name: Harness Closed landscape stills (not a sign-off)

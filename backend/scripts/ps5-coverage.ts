@@ -28,10 +28,10 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
   const index = (read(here('ps5-coverage-top300.json')).ids as number[]).map((id) => byId.get(id)).filter((g): g is (typeof all)[number] => !!g).slice(0, top)
   const allow = new Map((read(here('./ps5-coverage-allow.json')) as { igdbId: number; reason: string; checked: string }[]).map((a) => [a.igdbId, a]))
   const recheckBy = new Date(Date.parse(today) - 90 * 86400_000).toISOString().slice(0, 10)
-  const feed = read(`${dir}/v1/index.json`).games as { id: string; igdbId: number; name: string }[]
+  const feed = read(`${dir}/v1/index.json`).games as { id: string; igdbId: number; name: string; notesLink?: string }[]
   const byIgdb = new Map(feed.map((g) => [g.igdbId, g]))
   const byName = new Map(feed.map((g) => [key(g.name), g]))
-  const rows: { rank: number; name: string; igdbId: number; state: CoverageState }[] = []
+  const rows: { rank: number; name: string; igdbId: number; state: CoverageState; linked: boolean }[] = []
   index.forEach((g, n) => {
     if (g.d && g.d > today) return
     // A game IGDB has no PS5 date for (precision TBD, no day: Euro Truck Simulator 2, Phantom Blade: Executioners, Rideshare "Stimulator") is not out on PS5, so it is not a gap (data-top300-index-fixes, 7 Dec 2026).
@@ -50,7 +50,7 @@ export const ps5Coverage = (dir: string, top = 300, today = new Date().toISOStri
     }
     const allowed = allow.get(g.i)
     if (state !== 'covered' && allowed) state = allowed.checked >= recheckBy ? 'allowed' : 'allow expired'
-    rows.push({ rank: n + 1, name: g.n, igdbId: g.i, state })
+    rows.push({ rank: n + 1, name: g.n, igdbId: g.i, state, linked: !!f?.notesLink })
   })
   const ok = rows.filter((r) => r.state === 'covered' || r.state === 'allowed').length
   return { rows, measured: rows.length, ok, pct: rows.length ? (100 * ok) / rows.length : 100 }
@@ -64,8 +64,12 @@ if (process.argv[1]?.endsWith('ps5-coverage.ts')) {
   const counts = new Map<string, number>()
   for (const r of rows) counts.set(r.state, (counts.get(r.state) ?? 0) + 1)
   console.log(`PS5 coverage: ${ok} of ${measured} released games in the top ${arg('--top') ?? 300} show a current PS5 update with notes (${pct.toFixed(1)}%)`)
+  // Three groups for Terry (s-notes-barred-games-link-the-notes): notes in the app, a link to the studio's own page only, nothing. A link never counts as covered.
+  const inApp = rows.filter((r) => r.state === 'covered' || r.state === 'allowed').length
+  const linkedOnly = rows.filter((r) => r.state !== 'covered' && r.state !== 'allowed' && r.linked).length
+  console.log(`  groups: notes in app ${inApp}, linked only ${linkedOnly}, nothing ${measured - inApp - linkedOnly}`)
   for (const [s, n] of [...counts].sort((a, b) => b[1] - a[1])) console.log(`  ${s}: ${n}`)
-  if (process.argv.includes('--list')) for (const r of rows) if (r.state !== 'covered' && r.state !== 'allowed') console.log(`  #${r.rank} ${r.name} (${r.igdbId}): ${r.state}`)
+  if (process.argv.includes('--list')) for (const r of rows) if (r.state !== 'covered' && r.state !== 'allowed') console.log(`  #${r.rank} ${r.name} (${r.igdbId}): ${r.state}${r.linked ? ' (linked)' : ''}`)
   const strip = arg('--strip')
   const bad = strip ? rows.filter((r) => r.rank <= strip && r.state !== 'covered' && r.state !== 'allowed') : []
   for (const r of bad) console.log(`::error title=Popular game without a current PS5 update::${r.name}: ${r.state}`)

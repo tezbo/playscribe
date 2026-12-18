@@ -984,3 +984,13 @@ test('zendeskHelp: an article that names PC, Steam or Windows in its title and n
   const dropped = parseZendeskArticles('b', [a(4, 'PC Patch Notes [v. 1.2]'), a(5, 'Steam Release notes v1.4.0'), a(6, 'Patch 2.1.0 for Windows'), a(7, 'Patch 2.1.0 (PS5 and PC)')])
   assert.deepEqual(dropped.map((p) => p.postId), ['7'])
 })
+
+test('bug-169: a notesGap game keeps its sources (the versions are known) and says why and what next', () => {
+  const gapped = Object.entries(registry.games).filter(([, g]) => g.notesGap)
+  assert.ok(gapped.length >= 6, 'the Fortnite, Sony first-party and Rockstar games are written down')
+  for (const [id, g] of gapped) {
+    assert.ok(g.sources.length > 0 && !g.sourceGap, `${id}: a game with no source at all is patchSource false, not notesGap`)
+    for (const k of ['reason', 'next', 'since'] as const) assert.ok(g.notesGap![k]?.length > 3, `${id}.notesGap.${k}`)
+  }
+  assert.ok(registry.games.fortnite!.notesGap, 'Fortnite (bug-132)')
+})

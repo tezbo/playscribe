@@ -1069,3 +1069,57 @@ test('bug-142: an assumed PS5 row whose update name is for the PC build is dropp
   assert.ok(row('dawnwalker@kit-official') && row('dawnwalker@game'))
   assert.equal(store.dropPcTitledAssumedPs5(db, pcTitledPost), 0)
 })
+
+// bug-169 (Terry, 17 Dec): a game whose notes no allowed source carries gets "<Game> <update> is out. Playscribe can't read this game's notes."
+test('bug-169 alert: a notesGap game says it can\u2019t read the notes, never waits for a Notes added alert; every other game keeps the signed words', async () => {
+  const { prepareNotesArrived, preparePs5Push } = await import('../src/push/notify.ts')
+  const { registry } = await import('../src/registry.ts')
+  // Copy: only a flagged game with no notes, and not a likely row.
+  assert.deepEqual(alertCopy('Fortnite', false, 'Update 44.10', 'official', true), { title: 'New PS5 update', body: 'Fortnite Update 44.10 is out. Playscribe can\u2019t read this game\u2019s notes.' })
+  assert.equal(alertCopy('Fortnite', false, 'Update 44.10', 'official', false).body, 'No patch notes found yet for Fortnite Update 44.10.', 'an unflagged game keeps the signed line')
+  assert.equal(alertCopy('Fortnite', true, 'Update 44.10', 'official', true).body, 'Fortnite has a new PS5 update.', 'with notes it is the normal alert')
+  assert.equal(alertCopy('Destiny 2', false, 'Update 9.7.0.6', 'pending', true).title, 'New update', 'a likely row keeps its likely words')
+  // Terry, 17 Dec: "Patch notes linked." only when the update really links the studio's own page; a status page is not that.
+  const { linksOfficialNotes } = await import('../src/push/notify.ts')
+  assert.equal(alertCopy('Fortnite', false, 'Update 44.10', 'official', true, 'exact').body, 'Fortnite Update 44.10 is out. Patch notes linked.')
+  assert.equal(alertCopy('Fortnite', false, 'Update 44.10', 'official', true, 'general').body, 'Fortnite Update 44.10 is out. Official page linked.')
+  assert.equal(alertCopy('Fortnite', false, 'Update 44.10', 'official', false, 'exact').body, 'No patch notes found yet for Fortnite Update 44.10.', 'an unflagged game never says linked')
+  assert.deepEqual([linksOfficialNotes({ ps5Page: 'https://www.bungie.net/7/en/News/Article/destiny_2_update_9_7_0_6' }), linksOfficialNotes({ ps5Page: 'https://status.epicgames.com/incidents/c3k5xm2ktddk' }), linksOfficialNotes({}), linksOfficialNotes(undefined), linksOfficialNotes({ ps5Page: 'not a url' })], [true, false, false, false, false])
+  const longName = 'A'.repeat(100)
+  assert.equal(alertCopy(longName, false, 'Update 1.0.4', 'official', true).body, `${longName} is out. Playscribe can\u2019t read this game\u2019s notes.`, 'a long name drops the update name, as the other alerts do')
+  // Wiring: flag dawnwalker for the test, as the registry does for Fortnite.
+  const { db } = await setup()
+  const t = new Date().toISOString()
+  db.prepare("INSERT INTO devices (id, key_hash, apns_token, environment, created_at, updated_at) VALUES ('u', 'hu', ?, 'production', ?, ?)").run('u'.repeat(64), t, t)
+  db.prepare("INSERT INTO follows (device_id, game_id, notify) VALUES ('u', 'dawnwalker', 'all')").run()
+  const id = 'dawnwalker@1.1.1'
+  const stored = db.prepare('SELECT notes FROM releases WHERE id = ?').get(id) as { notes: string }
+  db.prepare("UPDATE releases SET notes = '[]' WHERE id = ?").run(id)
+  db.prepare("UPDATE platform_releases SET pushed_at = NULL, alert_from = ?, verification = 'official' WHERE release_id = ? AND platform = 'ps5'").run(t, id)
+  const game = registry.games.dawnwalker!
+  game.notesGap = { reason: 'test', next: 'test', since: '2026-12-17' }
+  try {
+    const job = preparePs5Push(db, id, { maxAgeHours: 72 }).job!
+    const p = job.payload as { aps: { alert: { title: string; body: string } }; notesPending?: boolean; notesReadable?: boolean }
+    assert.equal(p.aps.alert.title, 'New PS5 update')
+    // The test release links its PS5 page, so the studio's own page is linked; with the link gone it says it can't read the notes.
+    assert.ok(p.aps.alert.body.endsWith(' is out. Patch notes linked.'), p.aps.alert.body)
+    db.prepare("UPDATE releases SET links = '{}' WHERE id = ?").run(id)
+    db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
+    const bare = preparePs5Push(db, id, { maxAgeHours: 72 }).job!.payload as { aps: { alert: { body: string } } }
+    assert.ok(bare.aps.alert.body.endsWith(' is out. Playscribe can\u2019t read this game\u2019s notes.'), bare.aps.alert.body)
+    // A registry notesLink alone (no per-update link) is a general page: "Official page linked." (Terry, 17 Dec).
+    // Held back until the app shows the row (GENERAL_LINK_ALERT false): the alert must not promise a link the player can't find.
+    game.notesLink = 'https://example.com/news'
+    db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
+    const general = preparePs5Push(db, id, { maxAgeHours: 72 }).job!.payload as { aps: { alert: { body: string } } }
+    assert.ok(general.aps.alert.body.endsWith(' is out. Playscribe can\u2019t read this game\u2019s notes.'), general.aps.alert.body)
+    assert.deepEqual([p.notesPending, p.notesReadable], [undefined, false])
+    assert.equal((db.prepare("SELECT notes_pending AS n FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(id) as { n: number }).n, 0, 'no Notes added alert will be waited for')
+    db.prepare('UPDATE releases SET notes = ? WHERE id = ?').run(stored.notes, id)
+    assert.equal(prepareNotesArrived(db, id, { maxAgeHours: 72 }).outcome.skipped, 'notLive', 'a flagged game never gets Notes added')
+  } finally {
+    delete game.notesGap
+    delete game.notesLink
+  }
+})
