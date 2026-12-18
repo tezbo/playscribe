@@ -795,10 +795,10 @@ final class AppModel {
     func releases(_ gameID: String) -> [Release] {
         let now = clock
         return (data.simulated.filter { $0.gameID == gameID } + (mergedByGame[gameID] ?? []))
-            // Steam is the source of truth (Terry, 26 Oct): a release only the press reports is not shown.
-            // A PS4 patch is the exception (Terry, 6 Nov: PS4 history counts): it has no Steam post, so it shows,
-            // tagged Reported, and never alerts or counts as unread.
-            .filter { $0.gameID == gameID && $0.ps5State != .pending && ($0.ps5State != .reported || $0.ps4 == true) && ($0.arrivesAt ?? .distantPast) <= now && (!qaLaunchOnly || $0.launch == true) }
+            // A release only the press reports shows on the game page and in its list, as "Reported on PS5" (V-4, the data model,
+            // and "Reported as X on PS5"): never on the hero, never unread, never an alert (isUnread, latestOnPS5 and the deck
+            // take On PS5 only). bug-178: hiding them left Astro Bot, GT7 and 12 more games reading "No PS5 updates found yet".
+            .filter { $0.gameID == gameID && $0.ps5State != .pending && ($0.arrivesAt ?? .distantPast) <= now && (!qaLaunchOnly || $0.launch == true) }
             .sorted { Self.newer($0, $1, by: \.latestDate) }
     }
 

@@ -66,6 +66,52 @@ struct HonestSourceLinesTests {
         #expect(!normal.isNoteOnly)
     }
 
+    @Test("bug-178: a no-source game the press reports PS5 updates for (Astro Bot) shows them, and its notes read as unreadable")
+    func noSourceWithPressRows() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest178-\(UUID().uuidString).json"))
+        m.feedIndexGames = [.init(id: "astro-bot", igdbId: 303811, name: "Astro Bot", patchSource: false)]
+        #expect(m.notesUnreadable("astro-bot") == false)
+        #expect(m.hasNoPatchSource("astro-bot"))
+        var r = release(1, gameID: "astro-bot")
+        let i = r.platforms.indices.first ?? 0
+        r.platforms[i].verification = .reported
+        r.platforms[i].liveAt?.verification = .reported
+        m.gameReleases["astro-bot"] = [r]
+        #expect(r.ps5State == .reported)
+        #expect(m.ps5Releases("astro-bot").map(\.id) == ["r1"])
+        #expect(m.notesUnreadable("astro-bot"))
+        #expect(m.hasNoPatchSource("astro-bot") == false)
+        #expect(m.feedTracksGame("astro-bot"))
+    }
+
+    @Test("bug-178: the comeback page and its alert never count a press-only PS5 update")
+    func comebackSkipsPressRows() {
+        var pressed = release(1, gameID: "astro-bot")
+        pressed.platforms[0].verification = .reported
+        pressed.platforms[0].liveAt?.verification = .reported
+        #expect(pressed.isPressOnlyPS5)
+        let official = release(2, gameID: "astro-bot")
+        let since = Date(timeIntervalSince1970: 1_797_000_000 - 10 * 86_400)
+        let now = Date(timeIntervalSince1970: 1_797_000_000)
+        let summary = ComebackSummary(releases: [pressed, official], since: since, now: now)
+        #expect(summary.updates.map(\.id) == ["r2"])
+        #expect(summary.confirmed == 1)
+        #expect(ComebackSummary(releases: [pressed], since: since, now: now).updates.isEmpty)
+    }
+
+    @Test("bug-178: a press-only PS5 update gives the press's number as Reported as, and none when the press gave none")
+    func pressVersion() {
+        var r = release(2, gameID: "astro-bot")
+        r.platforms[0].verification = .reported
+        r.platforms[0].liveAt?.verification = .reported
+        #expect(PS5StatusLines(r).version == nil)
+        let at = Date(timeIntervalSince1970: 1_797_000_000)
+        r.platforms[0].version = Field(value: "01.019.000", verification: .reported, sourceID: "pushsquare", checkedAt: at)
+        let lines = PS5StatusLines(r)
+        #expect(lines.primary == "Reported on PS5")
+        #expect(lines.spoken == "Reported on PS5. Reported as 01.019.000")
+    }
+
     @Test("the alerts card holds back while every Library game is one Playscribe can't get PS5 updates for")
     func noAlertsOfferForSourcelessLibrary() {
         let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "honest-offer-\(UUID().uuidString).json"))
