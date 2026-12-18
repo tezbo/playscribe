@@ -289,9 +289,17 @@ struct AddGameSheet: View {
         }
     }
 
-    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingCompact).
+    /// bug-163 (Jun, beta 5): "Playing it now?" (and "What stopped you?" once a break is picked) sat above the search box, so with the
+    /// keyboard up in Closed no result showed: the box rode at y 330 and the first row began under the keyboard. While the person
+    /// types, in every pose and size, the search box leads and the results sit right under it. The question returns the moment the keyboard
+    /// goes away, which the first pick also does (bug-103), so it is asked after a game is chosen. What was already picked stays.
+    /// The field's own focus counts too: a sheet rebuilt after a fold (Book at AX5 in the Duo scenario) never gets a keyboard
+    /// notification, so keyboardHeight reads 0 while the keyboard is up and the question pushed the field under it. Tabletop has no field.
+    private var typingResults: Bool { (keyboardHeight > 0 || searchFocused) && duo.pose != .tabletop && !custom && matches == nil && method == .typeIt }
+
+    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingResults).
     @ViewBuilder private var playRow: some View {
-        if status == .owned && !typingCompact { PlayStatusRows(play: $play) }
+        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play) }
     }
 
     private var statusPicker: some View {
