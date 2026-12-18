@@ -80,6 +80,9 @@ snap() { # scenario step
 # A turn left over from an open pose can keep the Closed scene in landscape-right even after "fold 0 portrait" (tour ax5 Closed
 # portrait and schemes light-1 on 3909126, as c46af75 and 39d2937 found for blocked and companion): when the last fold was not
 # Closed portrait, rotate the closed Duo away and back before the launch.
+# bug-165: no swipe here: a swipe over the keyboard types by QuickPath (run 50191868052 typed "TV" into the query).
+honestsearch_one() { launch -qaRoute add/picked/call+of+duty+modern -UIPreferredContentSizeCategoryName $1; sleep 6; snap honestsrc 3-search-row-$2
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|call of duty" | head -4 | sed "s/^/honestsrc search-$2 words: /"; }
 launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
   [ "${LASTFOLD:-0 portrait}" = "0 portrait" ] || { fold 0 landscape-left; sleep 2; }
   fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
@@ -462,15 +465,15 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
     launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
   done ;;
+honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do honestsearch_one ${ax#*:} ${ax%%:*}; done ;;
 honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose notes we cannot read (QA flag on Dawnwalker; Fortnite on the live feed) (game page run line, update page), and a game we can't get updates for (Call of Duty MW4, igdb 403310): the search row, the tile and the bell menu; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     launch -qaRoute no-notes-run/dawnwalker/6/unreadable -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 1-unreadable-page-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t show|found yet|noNotesRunLine" | head -3 | sed "s/^/honestsrc page-$n words: /"
     launch -qaRoute no-notes-run/dawnwalker/1/unreadable/open/link -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 2-unreadable-update-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "aren’t available|new version is out|found yet|noPatchNotes|notesLinkRow|official news" | head -4 | sed "s/^/honestsrc update-$n words: /"
-    launch -qaRoute add/picked/call+of+duty+modern -UIPreferredContentSizeCategoryName $c; sleep 4
-    sim-use swipe --from 233,420 --to 233,620 --duration 0.4 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 3-search-row-$n
-    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|call of duty" | head -4 | sed "s/^/honestsrc search-$n words: /"
+    honestsearch_one $c $n
     launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-tile-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestsrc tile-$n words: /"
     if [ "$n" = std ]; then
