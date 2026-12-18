@@ -428,9 +428,10 @@ nonisolated extension Release {
 
     func staleLikely(now: Date = .now) -> StaleLikely? {
         guard isLikelyOnPS5, let p = ps5, now.timeIntervalSince(ps5Date) >= Double(Self.likelyDays) * 86_400 else { return nil }
-        if p.verification == .pending && p.status == .live { return .announced(announcedAt) }
-        let pc = platforms.filter { $0.platform != .ps5 && $0.status == .live }.compactMap { $0.liveAt?.value }.max()
-        return .outOnPC(pc ?? ps5Date)
+        // "Out on PC" only when a PC row is live (a PC release we saw); a pending post, or no PC sighting, is "Announced".
+        let pc = platforms.first { $0.platform == .pc && $0.status == .live }
+        guard !(p.verification == .pending && p.status == .live), let pc else { return .announced(announcedAt) }
+        return .outOnPC(pc.liveAt?.value ?? ps5Date)
     }
 
     var ps5State: PS5State {

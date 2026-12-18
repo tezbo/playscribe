@@ -60,6 +60,13 @@ struct StaleLikelyTests {
         #expect(saysPS5.isEmpty)
     }
 
+    @Test("Out on PC needs a PC release we saw: a pending post with a PC row, or a likely row with no PC row, reads Announced")
+    func outOnPCNeedsPC() {
+        let later = Self.at("2026-12-18")
+        #expect(release(.pending).staleLikely(now: later) == .announced(pcDay))
+        #expect(release(.assumed, pc: false).staleLikely(now: later) == .announced(pcDay))
+    }
+
     @Test("A PS5 confirmation switches an old row to the normal PS5 words at once")
     func confirmationWins() {
         let later = Self.at("2026-12-18")
