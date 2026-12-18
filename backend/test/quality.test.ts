@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { test } from 'node:test'
 import { openDb } from '../src/db.ts'
@@ -196,4 +196,10 @@ test('bug-168: a title date one day off the post\'s UTC day is restated as that 
   assert.equal(align('Update 1.2 15 Dec 2026', null), 'Update 1.2 15 Dec 2026', 'no post date')
   // Month-end and year-end skews roll over correctly.
   assert.equal(align('Hotfix 31 Dec 2025', at('2026-01-01')), 'Hotfix 1 Jan 2026')
+})
+
+test('bug-170: a popular-list game the feed onboarded (not hand-registered) with no release yet passes the coverage guard', () => {
+  const ids = JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')).ids as number[]
+  assert.deepEqual(coverageProblems({ games: [{ id: 'auto-popular', igdbId: ids[0], releaseCount: 0 }] }), [])
+  assert.deepEqual(coverageProblems({ games: [{ id: 'auto-obscure', igdbId: 1, releaseCount: 0 }] }), ['auto-obscure: no release and no official site or patch-notes link'])
 })

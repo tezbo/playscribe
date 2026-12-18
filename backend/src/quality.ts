@@ -25,15 +25,23 @@ export const releaseProblems = (r: any): string[] => {
   return out
 }
 
+const popularIgdbIds = (): Set<number> => {
+  try { return new Set((JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')) as { ids: number[] }).ids) } catch { return new Set() }
+}
+
 /** A game page is never blank: every game in the index has a release, or an official link (registry `links`, or a Steam page whose news is the patch-notes link). */
-export const coverageProblems = (index: { games: { id: string; releaseCount?: number }[] }, reg: Registry = defaultRegistry): string[] =>
-  index.games.flatMap((g) => {
+export const coverageProblems = (index: { games: { id: string; igdbId?: number | null; releaseCount?: number }[] }, reg: Registry = defaultRegistry): string[] => {
+  // bug-170: a popular-list game the feed onboarded from its Steam page (not hand-registered) is published with no release yet; its Steam news is the link.
+  const popular = popularIgdbIds()
+  return index.games.flatMap((g) => {
     if ((g.releaseCount ?? 0) > 0) return []
     const r = reg.games[g.id]
     if (r?.links?.official || r?.links?.patchNotes) return []
     if (r && !r.steamIsPcPort && r.sources.some(steamAppIdOf)) return []
+    if (!r && g.igdbId != null && popular.has(g.igdbId)) return []
     return [`${g.id}: no release and no official site or patch-notes link`]
   })
+}
 
 /**
  * bug-psplus-games-missing-covers: every PS Plus lineup game has cover art, from the feed (coverId) or the app's bundled PS5 index (by
