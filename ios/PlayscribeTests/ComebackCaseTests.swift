@@ -54,12 +54,28 @@ struct ComebackCaseTests {
         func d(_ day: Int, _ h: Int) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: day, hour: h)) ?? .distantPast }
         // 17 Dec 2026 is a Thursday; 19 Dec Saturday, 20 Dec Sunday.
         let thuEvening = d(17, 20), satNine = d(19, 9).addingTimeInterval(1800), satNoon = d(19, 12), sunNoon = d(20, 12), thuNoon = d(17, 12)
-        let sat10 = d(19, 10), sun10 = d(20, 10), nextSat10 = d(26, 10), thu7pm = d(17, 19)
+        let thuLate = d(17, 23)
+        let sat10 = d(19, 10), sun10 = d(20, 10), mon10 = d(21, 10), thu7pm = d(17, 19), fri7pm = d(18, 19)
         #expect(ComebackReminder.fireDate(.weekend, now: thuEvening, calendar: cal) == sat10)
-        #expect(ComebackReminder.fireDate(.weekend, now: satNine, calendar: cal) == sun10, "Saturday 9:30 am: under an hour, so Sunday")
+        #expect(ComebackReminder.fireDate(.weekend, now: satNine, calendar: cal) == sun10, "Saturday: tomorrow morning")
         #expect(ComebackReminder.fireDate(.weekend, now: satNoon, calendar: cal) == sun10)
-        #expect(ComebackReminder.fireDate(.weekend, now: sunNoon, calendar: cal) == nextSat10, "Sunday afternoon: next Saturday")
+        #expect(ComebackReminder.fireDate(.weekend, now: sunNoon, calendar: cal) == mon10, "Sunday: tomorrow morning, never a past time")
         #expect(ComebackReminder.fireDate(.tonight, now: thuNoon, calendar: cal) == thu7pm)
+        #expect(ComebackReminder.fireDate(.tonight, now: thuLate, calendar: cal) == fri7pm, "after 10 pm: tomorrow evening")
+        // Ezra: the chips' words follow the clock, and the confirmation repeats them.
+        let thuNoonWeekend = ComebackReminder.When.weekend.label(now: thuNoon, calendar: cal)
+        let sunNoonWeekend = ComebackReminder.When.weekend.label(now: sunNoon, calendar: cal)
+        let lateTonight = ComebackReminder.When.tonight.label(now: thuLate, calendar: cal)
+        let noonTonight = ComebackReminder.When.tonight.label(now: thuNoon, calendar: cal)
+        let lateConfirm = ComebackReminder.When.tonight.confirmation(now: thuLate, calendar: cal)
+        let weekendConfirm = ComebackReminder.When.weekend.confirmation(now: thuNoon, calendar: cal)
+        #expect(thuNoonWeekend == "This weekend")
+        #expect(sunNoonWeekend == "Tomorrow morning")
+        #expect(noonTonight == "Tonight")
+        #expect(lateTonight == "Tomorrow evening")
+        #expect(lateConfirm == "Reminder set for tomorrow evening")
+        #expect(weekendConfirm == "Reminder set for this weekend")
+        #expect(ComebackReminder.body == "You asked for a reminder.")
     }
 
     @Test("See what’s new opens the newest update in range and leaves the play status alone")

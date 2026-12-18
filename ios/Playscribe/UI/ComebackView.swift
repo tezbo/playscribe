@@ -33,7 +33,8 @@ struct ComebackView: View {
     @State private var backIn = false
     /// The play status before "I’m playing again", for Undo.
     @State private var before: PlayStatus?
-    @State private var reminded: ComebackReminder.When?
+    /// The confirmation shown once a reminder is set, in the words of the chip that was tapped.
+    @State private var reminded: String?
 
     /// At std "Jump back in" pins to the bottom edge; at AX3 and up it comes last in the scroll (spec "Poses").
     private var pins: Bool { !typeSize.isAccessibilitySize }
@@ -380,15 +381,15 @@ struct ComebackView: View {
                 .accessibilityIdentifier("comebackPlayingAgain")
             }
             if let reminded {
-                Text(reminded.confirmation).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                Text(reminded).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .accessibilityIdentifier("comebackReminded")
             } else {
                 // Two choices, not a fixed "tonight": a weekend player plays at weekends (Jun, Leah; Iris: Sunday too).
                 Menu {
                     ForEach(ComebackReminder.When.allCases, id: \.self) { w in
-                        Button(w.label) {
+                        Button(w.label()) {
                             guard let name = model.game(gameID)?.name else { return }
-                            reminded = w
+                            reminded = w.confirmation()
                             ComebackReminder.schedule(gameName: name, gameID: gameID, when: w)
                         }
                     }
@@ -450,33 +451,47 @@ struct ComebackRow: View {
 /// "Remind me" (bug-173, Iris): one local notification, tonight (7 pm local, or in 1 hour when it's already past 6 pm, spec part 2) or
 /// this weekend (10 am on the next Saturday or Sunday at least an hour away).
 enum ComebackReminder {
+    /// The two chips. Their words follow the clock (Ezra on bug-173): after 10 pm "Tonight" would fire tomorrow, so it says
+    /// "Tomorrow evening"; on a Saturday or Sunday "This weekend" would point at a time already gone, so it says "Tomorrow morning".
     enum When: String, CaseIterable, Hashable {
         case tonight, weekend
-        var label: String { self == .tonight ? "Tonight" : "This weekend" }
-        var confirmation: String { self == .tonight ? "Reminder set for tonight" : "Reminder set for this weekend" }
+        func label(now: Date = .now, calendar: Calendar = .current) -> String {
+            switch self {
+            case .tonight: ComebackReminder.lateNight(now, calendar) ? "Tomorrow evening" : "Tonight"
+            case .weekend: ComebackReminder.onWeekend(now, calendar) ? "Tomorrow morning" : "This weekend"
+            }
+        }
+        func confirmation(now: Date = .now, calendar: Calendar = .current) -> String {
+            "Reminder set for " + label(now: now, calendar: calendar).lowercased()
+        }
+    }
+
+    static func lateNight(_ now: Date, _ calendar: Calendar) -> Bool { calendar.component(.hour, from: now) >= 22 }
+    static func onWeekend(_ now: Date, _ calendar: Calendar) -> Bool { [1, 7].contains(calendar.component(.weekday, from: now)) }
+
+    private static func at(_ hour: Int, daysAhead: Int, from now: Date, _ calendar: Calendar) -> Date {
+        let day = calendar.date(byAdding: .day, value: daysAhead, to: calendar.startOfDay(for: now)) ?? now
+        return calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day) ?? now.addingTimeInterval(3600)
     }
 
     static func fireDate(_ when: When, now: Date = .now, calendar: Calendar = .current) -> Date {
         guard when == .weekend else { return fireDate(now: now, calendar: calendar) }
-        // The next 10 am on a Saturday (7) or Sunday (1), at least an hour from now.
-        var day = calendar.startOfDay(for: now)
-        for _ in 0..<9 {
-            let wd = calendar.component(.weekday, from: day)
-            if wd == 7 || wd == 1, let ten = calendar.date(bySettingHour: 10, minute: 0, second: 0, of: day), ten >= now.addingTimeInterval(3600) {
-                return ten
-            }
-            day = calendar.date(byAdding: .day, value: 1, to: day) ?? day.addingTimeInterval(86_400)
-        }
-        return now.addingTimeInterval(3600)
+        // On a Saturday or Sunday: 10 am tomorrow. Otherwise the coming Saturday at 10 am.
+        if onWeekend(now, calendar) { return at(10, daysAhead: 1, from: now, calendar) }
+        let toSaturday = (7 - calendar.component(.weekday, from: now) + 7) % 7
+        return at(10, daysAhead: toSaturday, from: now, calendar)
     }
 
+    /// Tonight: 7 pm, or an hour from now after 6 pm; after 10 pm, 7 pm tomorrow.
     static func fireDate(now: Date = .now, calendar: Calendar = .current) -> Date {
+        if lateNight(now, calendar) { return at(19, daysAhead: 1, from: now, calendar) }
         let sixPM = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now) ?? now
         if now >= sixPM { return now.addingTimeInterval(3600) }
         return calendar.date(bySettingHour: 19, minute: 0, second: 0, of: now) ?? now.addingTimeInterval(3600)
     }
 
-    static let body = "Here’s your reminder to see what’s new."
+    /// Ezra (bug-173): a plain fact under the game's name; no instruction to do something in the app.
+    static let body = "You asked for a reminder."
 
     static func schedule(gameName: String, gameID: String, when: When = .tonight, now: Date = .now) {
         let c = UNMutableNotificationContent()
