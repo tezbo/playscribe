@@ -127,7 +127,7 @@ struct ComebackView: View {
                 WholeWordText(text: model.game(gameID)?.name ?? "", font: PlayscribeFont.title, lines: 3, color: PlayscribeRole.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("comebackName")
-                Text(content.summary.stageLine)
+                Text(content.summary.countLine(lead: content.lead))
                     .font(PlayscribeFont.headline)
                     .foregroundStyle(PlayscribeRole.textPrimary)
                     .accessibilityIdentifier("comebackCount")

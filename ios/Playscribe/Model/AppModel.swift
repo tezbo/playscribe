@@ -695,7 +695,7 @@ final class AppModel {
     func comebackContent(_ gameID: String) -> ComebackContent? {
         let since: Date, finished: Bool, lead: ComebackLead, reason: String?
         switch playStatus(gameID) {
-        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r.map { "You took a break for \($0.sentence)." }
+        case let .onBreak(r, s): since = s; finished = false; lead = r == .bug ? .fixes : .new; reason = r?.comebackLine
         case let .finished(s): since = s; finished = true; lead = .new; reason = nil
         default: return nil
         }

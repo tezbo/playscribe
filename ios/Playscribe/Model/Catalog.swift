@@ -381,6 +381,14 @@ nonisolated enum BreakReason: String, Codable, CaseIterable, Hashable, Identifia
         case .drifted: "drifted off"
         }
     }
+    /// The line under the comeback stage (Ezra, 18 Dec): what we heard, in the player's terms. A drift gets no line at all.
+    var comebackLine: String? {
+        switch self {
+        case .bug: "You took a break because of a bug or crash."
+        case .waitingForContent: "You were waiting for new content."
+        case .drifted: nil
+        }
+    }
     /// The quiet line the comeback page shows back ("You took a break for a bug or crash.").
     var sentence: String {
         switch self {
