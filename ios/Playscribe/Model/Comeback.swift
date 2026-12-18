@@ -27,6 +27,16 @@ nonisolated struct ComebackGroup: Hashable {
     var lines: [ComebackLine]
 }
 
+/// bug-173 (Jun, Leah, beta 5): what one update brings, from its own PS5 headline and key changes, shown whatever the break reason so
+/// the page always makes the case to return ("This update lists no fixes" never stands alone).
+nonisolated struct ComebackBrings: Hashable {
+    var releaseID: String
+    var title: String
+    var headline: String?
+    var changes: [String]
+    var caption: String
+}
+
 nonisolated struct ComebackSummary: Hashable {
     static let shown = 5
     /// The creator group the feed folds add-on and mod lines into (backend/src/sources/creator-groups.json `title`).
@@ -45,6 +55,21 @@ nonisolated struct ComebackSummary: Hashable {
     var newLines: [ComebackLine] = []
     var fixLines: [ComebackLine] = []
     var withoutNotes = 0
+
+    /// bug-173: what each update in range brings, newest first: up to three updates, each with its PS5 headline and up to three
+    /// key changes that are not the headline again. An update with neither is skipped (the groups below still count it).
+    /// For a bug break, crash, freeze and save changes come first inside each update's list (Iris).
+    func brings(lead: ComebackLead) -> [ComebackBrings] {
+        Array(updates.lazy.compactMap { (r: Release) -> ComebackBrings? in
+            let head = r.ps5Headline.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+            let headKey = head.map(FeedLine.key)
+            var rest = r.ps5KeyChanges.filter { FeedLine.key($0) != headKey }
+            if lead == .fixes { rest = Self.urgentFirst(rest.map { ComebackLine(text: $0, releaseID: r.id, caption: "") }).map(\.text) }
+            let changes = Array(rest.prefix(3))
+            guard head != nil || !changes.isEmpty else { return nil }
+            return ComebackBrings(releaseID: r.id, title: r.displayName, headline: head, changes: changes, caption: r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName)
+        }.prefix(3))
+    }
 
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
     var addsSomething: Bool { newCount > 0 }

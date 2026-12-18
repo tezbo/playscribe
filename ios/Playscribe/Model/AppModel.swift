@@ -778,8 +778,15 @@ final class AppModel {
 
     func closeComeback() { nav.comebackOpen = nil; comebackPage = nil }
 
-    /// "Jump back in": the game is Playing again (the page then offers one reminder).
+    /// "I’m playing again" (was "Jump back in"): the game is Playing again; the page offers Undo (bug-173).
     func comebackJumpBackIn(_ gameID: String) { setPlayStatus(gameID, .playing) }
+
+    /// bug-173 "See what’s new": the newest update in range, as its own page; the play status is not touched.
+    func comebackSeeWhatsNew(_ gameID: String) {
+        guard let newest = comebackPage?.summary.updates.first?.id else { closeComeback(); return }
+        closeComeback()
+        openRelease(gameID: gameID, releaseID: newest)
+    }
 
     func releases(_ gameID: String) -> [Release] {
         let now = clock
@@ -1666,12 +1673,22 @@ final class AppModel {
             if parts.count > 1, parts[1] == "page" { openGame(parts[0], chapter: .updates); nav.detailReleaseID = nil; linksSheetOpen = false }
         // QA (INTERNAL, s-09-comeback-page): "comeback/<game>[/bug|/waiting|/drifted|/finished]" opens that game's comeback page, the break
         // starting the day before its third newest live PS5 update (so three updates count). No reason given: no reason line.
+        // bug-173: add "/major", "/hotfix" or "/mixed" for a simulated update of that kind arriving now (Simulate update's stand-in),
+        // and "/3months" for a break back-dated three months (When did you stop?, #1018), in any order after the reason.
         case "comeback" where !parts.isEmpty:
             let gameID = parts[0]
+            let extra = Array(parts.dropFirst())
+            if let sim = extra.compactMap(SimKind.init(rawValue:)).first {
+                if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
+                let r = simulatedRelease(gameID: gameID, kind: sim, arrives: .now.addingTimeInterval(-60))
+                data.simulated.removeAll { $0.gameID == gameID }
+                data.simulated.insert(r, at: 0)
+            }
             let live = releases(gameID).filter { $0.platforms.contains { $0.platform == .ps5 && $0.status == .live } && $0.ps4 != true }
                 .sorted { $0.announcedAt > $1.announcedAt }
-            let since = (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
-            let kind = parts.count > 1 ? parts[1] : ""
+            let since = extra.contains("3months") ? Date.now.addingTimeInterval(-90 * 86_400)
+                : (live.prefix(3).last?.announcedAt ?? .now).addingTimeInterval(-86_400)
+            let kind = extra.first { ["bug", "waiting", "drifted", "finished"].contains($0) } ?? ""
             if entry(gameID) == nil, let g = fixtures.games.first(where: { $0.id == gameID }) { addGames([g], status: .owned) }
             setStatus(gameID, .owned)
             setPlayStatus(gameID, kind == "finished" ? .finished(since: since)
@@ -1757,7 +1774,7 @@ final class AppModel {
                 // QA: earlier runs leave their notifications in Notification Center and on the lock screen; the test taps
                 // "the Dawnwalker row", so sweep them first and there is exactly one (e411c788: taps landed on a stale pile).
                 UNUserNotificationCenter.current().removeAllDeliveredNotifications()
-                simulateUpdate(gameID: parts[0], kind: parts[1] == "hotfix" ? .hotfix : .major, delay: 3)
+                simulateUpdate(gameID: parts[0], kind: SimKind(rawValue: parts[1]) ?? .major, delay: 3)
             }
         case "links" where parts.count == 1: openGame(parts[0]); linksSheetOpen = true
         // QA (INTERNAL): "dayone/<game>" is the two-update demo plus an unread day-one patch, live and official on PS5, for that
@@ -2753,9 +2770,16 @@ final class AppModel {
     // MARK: - Simulated updates (internal builds)
 
     enum SimKind: String, CaseIterable, Identifiable {
-        case hotfix, major
+        case hotfix, major, mixed
         var id: String { rawValue }
-        var label: String { self == .hotfix ? "Hotfix" : "Major update" }
+        var label: String {
+            switch self {
+            case .hotfix: "Hotfix"
+            case .major: "Major update"
+            // bug-173: new things and fixes in one update, so the comeback page's fixes path can be judged.
+            case .mixed: "Update with fixes"
+            }
+        }
     }
 
     /// Creates a clearly labelled simulated PS5 release and schedules its notification.
@@ -2770,25 +2794,42 @@ final class AppModel {
     func simulatedRelease(gameID: String, kind: SimKind, arrives: Date) -> Release {
         let n = data.simulated.count + 1
         let latest = ps5Releases(gameID).first?.ps5Version
-        let version = Self.bumpConsoleVersion(latest, major: kind == .major)
-        let major = kind == .major
+        let major = kind != .hotfix
+        let version = Self.bumpConsoleVersion(latest, major: major)
         let display = major ? "Update \(n + 1).0 (simulated)" : "Hotfix \(n) (simulated)"
+        // Each line carries its category (new or fixed), as the feed's do, so the comeback page lists them (bug-173).
+        func items(_ lines: [String], _ category: String) -> [NoteItem] {
+            lines.map { var i = NoteItem(text: "\($0) (Simulated)", platforms: nil, ps5ProOnly: false); i.category = category; return i }
+        }
+        let newLines = ["Added a performance mode option.", "Reduced loading times between areas.", "Map markers can be filtered."]
+        let fixLines = ["Fixed a crash when loading a save.", "Fixed autosaves sometimes not appearing in the list.", "Fixed a quest that could not be completed after a reload."]
+        let notes: [NoteSection] = switch kind {
+        case .major: [NoteSection(title: "Changes (simulated)", items: items(newLines, "new"))]
+        case .hotfix: [NoteSection(title: "Fixes (simulated)", items: items(Array(fixLines.prefix(2)), "fixed"))]
+        case .mixed: [NoteSection(title: "Changes (simulated)", items: items(newLines, "new")), NoteSection(title: "Fixes (simulated)", items: items(fixLines, "fixed"))]
+        }
+        let headline: String = switch kind {
+        case .major: "Simulated update: performance mode and faster loading"
+        case .hotfix: "Simulated hotfix: stability and save fixes"
+        case .mixed: "Simulated update: performance mode and a stuck quest fixed"
+        }
+        let keyChanges: [String] = switch kind {
+        case .major: ["a new performance mode option", "faster loading between areas"]
+        case .hotfix: ["fixed a crash when loading a save", "fixed missing autosaves"]
+        case .mixed: ["a new performance mode option", "fixed a quest that could not be completed", "fixed a crash when loading a save"]
+        }
         let release = Release(
             id: "sim-\(gameID)-\(Int(arrives.timeIntervalSince1970))", gameID: gameID, displayName: display,
             kind: major ? .major : .hotfix, kindBasis: .studio, announcedAt: arrives,
-            notes: [NoteSection(title: major ? "Changes (simulated)" : "Fixes (simulated)", items: (major
-                ? ["Added a performance mode option.", "Reduced loading times between areas.", "Map markers can be filtered."]
-                : ["Fixed a crash when loading a save.", "Fixed autosaves sometimes not appearing in the list."]).map {
-                    NoteItem(text: "\($0) (Simulated)", platforms: nil, ps5ProOnly: false)
-                })],
+            notes: notes,
             sourceIDs: [],
             platforms: [PlatformRelease(platform: .ps5, status: .live,
                                         version: Field(value: version, verification: .official, sourceID: "simulated", checkedAt: arrives),
                                         liveAt: Field(value: arrives, verification: .official, sourceID: "simulated", checkedAt: arrives),
                                         bundles: [], verification: .official)],
-            headline: major ? "Simulated update: performance mode and faster loading" : "Simulated hotfix: stability and save fixes",
+            headline: headline,
             summary: "This release was created by Simulate update to test notifications. It is not a real release.",
-            keyChanges: major ? ["a new performance mode option", "faster loading between areas"] : ["fixed a crash when loading a save", "fixed missing autosaves"],
+            keyChanges: keyChanges,
             simulated: true, arrivesAt: arrives
         )
         return release

@@ -431,6 +431,7 @@ struct LibraryRoot: View {
                     if id == "comeback", let gameID = model.nav.gameID, let content = model.comebackPage {
                         ComebackView(gameID: gameID, content: content,
                                      onJumpBackIn: { model.comebackJumpBackIn(gameID) },
+                                     onSeeWhatsNew: { model.comebackSeeWhatsNew(gameID) },
                                      onStillOnBreak: { model.closeComeback() },
                                      onAllNotes: { model.closeComeback() })
                             .tabletopChrome(duo)
@@ -465,9 +466,12 @@ struct TabletopRail: View {
                 // Iris (0.5.6 hotfix): Back, Notifications, Status, More, the same set and order as every other pose's bar, and
                 // few enough to fit the lower half on any fold without scrolling. Share and Check for updates are behind More, and
                 // so is Companion's Bookmarks (its stage cards carry no glyph in Tabletop). Back keeps the other poses' id.
-                RailButton(action: ScreenAction(id: "back", title: model.backTitle, systemImage: "chevron.backward",
-                                                kind: .button { model.closeGame() }))
-                    .accessibilityIdentifier("gameBack")
+                // bug-173: on the comeback page Back returns to the game's page under it, and says so, as the other poses' Back does.
+                let onComeback = model.nav.comebackOpen == true && model.comebackPage != nil
+                RailButton(action: ScreenAction(id: "back", title: onComeback ? "Back to \(model.game(id)?.name ?? "game")" : model.backTitle,
+                                                systemImage: "chevron.backward",
+                                                kind: .button { if onComeback { model.closeComeback() } else { model.closeGame() } }))
+                    .accessibilityIdentifier(onComeback ? "comebackBack" : "gameBack")
                 ForEach(model.gameActions(id, bookmarks: true)) { RailButton(action: $0) }
             } else if model.nav.tab == .search {
                 // Search is a dead end without this: Back to where it was opened from (Terry, 0.2.0 build 5).
