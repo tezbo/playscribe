@@ -41,6 +41,36 @@ extension Array where Element == ScreenAction.MenuSection {
     /// Which items are ticked. Keying a Menu on this rebuilds it when a choice changes, so a toolbar or rail menu never
     /// shows the old tick (Terry, 0.2.0 build 5: Major only reverted to All updates on return).
     var tickKey: String { flatMap(\.items).filter(\.checked).map(\.id).joined(separator: ",") }
+    /// Only plain lines, no rows (bug-165: the bell of a game Playscribe can't get PS5 updates for).
+    var isNoteOnly: Bool { !isEmpty && allSatisfy { $0.items.isEmpty && $0.title != nil } }
+}
+
+/// A row-less menu line: primary body text, wrapping on whole words, never tappable (bug-165, Iris on #1038).
+struct MenuNoteLine: View {
+    var text: String
+    var body: some View {
+        Text(text).font(PlayscribeFont.body).foregroundStyle(PlayscribeRole.textPrimary)
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// A bar button whose menu is only plain lines: it opens them in a popover, as primary text with nothing to tap.
+struct NoteMenuButton: View {
+    var action: ScreenAction
+    var lines: [String]
+    @State private var showing = false
+    var body: some View {
+        Button { showing = true } label: { Label(action.title, systemImage: action.systemImage) }
+            .popover(isPresented: $showing) {
+                VStack(alignment: .leading, spacing: 8) { ForEach(lines, id: \.self) { MenuNoteLine(text: $0) } }
+                    .padding(16).frame(width: 320, alignment: .leading)
+                    // Held at AX2 like the rail menus, so the line stays whole inside a phone-width popover.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                    .accessibilityIdentifier("menuNote")
+                    .presentationCompactAdaptation(.popover)
+            }
+    }
 }
 
 struct ActionMenuContent: View {
@@ -56,7 +86,9 @@ struct ActionMenuContent: View {
     private var accessibilityText: Bool { typeSize.isAccessibilitySize || UIApplication.shared.preferredContentSizeCategory.isAccessibilityCategory }
     var body: some View {
         ForEach(sections) { section in
-            Section(section.title ?? "") {
+            // bug-165: a section with no items is a plain line (the bell of a game we can't get updates for); a menu shows it as text.
+            if section.items.isEmpty, let line = section.title { Text(line) }
+            else { Section(section.title ?? "") {
                 ForEach(section.items) { item in
                     Button(role: item.destructive ? .destructive : nil, action: item.action) {
                         if item.checked && (inDialog || accessibilityText) { Text("\u{2713} \(item.title)") }
@@ -66,7 +98,7 @@ struct ActionMenuContent: View {
                     .accessibilityLabel(item.checked && inDialog ? "\(item.title), selected" : (item.spoken ?? item.title))
                     .accessibilityAddTraits(item.checked ? .isSelected : [])
                 }
-            }
+            } }
         }
     }
 }
@@ -142,7 +174,10 @@ struct RailMenuList: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(sections) { section in
-                        if let t = section.title, !t.isEmpty {
+                        if section.items.isEmpty, let t = section.title {
+                            // bug-165 (Iris on #1038): a section with no rows is the whole message, so it reads as primary body text, not a label.
+                            MenuNoteLine(text: t).padding(.horizontal, 16).padding(.vertical, 8)
+                        } else if let t = section.title, !t.isEmpty {
                             Text(t).font(PlayscribeFont.footnote).foregroundStyle(PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
                                 .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 2)
                         }
@@ -229,6 +264,8 @@ struct RailButton: View {
 
 extension AppModel {
     func notifyMenu(_ gameID: String, header: String = "Notify me about") -> [ScreenAction.MenuSection] {
+        // bug-165 (Iris): no alert levels for a game Playscribe can't get PS5 updates for, only the plain fact, not tappable.
+        if hasNoPatchSource(gameID) { return [.init(title: Self.noAlertsLine, items: [])] }
         let level = notifyLevel(gameID), own = hasOwnNotify(gameID)
         let useDefault = ScreenAction.MenuItem(id: "default", title: "Use default (\(notifyDefault.label))", checked: !own) { [weak self] in
             self?.setNotify(gameID, nil)
@@ -251,6 +288,8 @@ extension AppModel {
         }
         return sections
     }
+
+    static let noAlertsLine = "\(Brand.name) can’t get PS5 updates for this game, so there are no alerts."
 
     /// Status and Remove only. Notifications have their own bell menu (Terry, 0.2.0 build 5: the controller icon showed both).
     func statusMenu(_ gameID: String) -> [ScreenAction.MenuSection] {
@@ -410,6 +449,12 @@ struct ActionToolbar: ToolbarContent {
                 switch a.kind {
                 case .button(let run):
                     Button(action: run) { Label(a.title, systemImage: a.systemImage) }
+                        .accessibilityShowsLargeContentViewer()
+                        .accessibilityIdentifier("rail.\(a.id)")
+                case .menu(let sections) where sections.isNoteOnly:
+                    // bug-165 (Iris on #1038): a system menu draws a row-less line greyed out, as if disabled; the note opens in a popover
+                    // as primary text instead, still with nothing to tap.
+                    NoteMenuButton(action: a, lines: sections.compactMap(\.title))
                         .accessibilityShowsLargeContentViewer()
                         .accessibilityIdentifier("rail.\(a.id)")
                 case .menu(let sections):

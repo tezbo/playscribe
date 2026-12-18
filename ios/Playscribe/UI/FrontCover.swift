@@ -414,8 +414,8 @@ struct FrontCoverPlate: View {
             // The day is in the eyebrow (Iris, 19 Nov).
             let n = r.noteCount
             if n > 0 { list.append((n == 1 ? "1 change" : "\(n) changes", false)) }
-        } else if let d = card.date {
-            list.append(("Released " + AppModel.tileDay(d), false))
+        } else if let w = card.noReleaseWhen {
+            list.append((w, false))
         }
         return list
     }

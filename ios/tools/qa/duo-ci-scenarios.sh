@@ -80,6 +80,9 @@ snap() { # scenario step
 # A turn left over from an open pose can keep the Closed scene in landscape-right even after "fold 0 portrait" (tour ax5 Closed
 # portrait and schemes light-1 on 3909126, as c46af75 and 39d2937 found for blocked and companion): when the last fold was not
 # Closed portrait, rotate the closed Duo away and back before the launch.
+# bug-165: no swipe here: a swipe over the keyboard types by QuickPath (run 50191868052 typed "TV" into the query).
+honestsearch_one() { launch -qaRoute add/picked/call+of+duty+modern -UIPreferredContentSizeCategoryName $1; sleep 6; snap honestsrc 3-search-row-$2
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|call of duty" | head -4 | sed "s/^/honestsrc search-$2 words: /"; }
 launch() { xcrun simctl terminate "$UDID" $B >/dev/null 2>&1
   [ "${LASTFOLD:-0 portrait}" = "0 portrait" ] || { fold 0 landscape-left; sleep 2; }
   fold 0 portrait; case " $* " in *" -qaOrientation "*) TURNED=1;; *) TURNED=0;; esac
@@ -461,6 +464,46 @@ stopwhen) # s-09-break-since-when (Iris): the Add sheet with Taking a break + a 
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "what stopped|a bug or crash|when did you|months ago|month ago|a year or more" | head -10 | sed "s/^/stopwhen break-$n words: /"
     launch -qaRoute add/finished -UIPreferredContentSizeCategoryName $c; sleep 3; torow; snap stopwhen 3-finished-row-closed-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "finished|when did you|months ago|month ago|a year or more" | head -8 | sed "s/^/stopwhen finished-$n words: /"
+  done ;;
+honestsearch) # bug-165: the Add sheet's search row for a game we can't get updates for (CoD MW4), Closed std and AX5, keyboard left up; then (Iris on #1038) the Library with only MW4 and no alerts offer, and the bell popover, std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 14
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 4-tile-scrolled-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|alertsOffer|know when" | head -4 | sed "s/^/honestsearch tile-$n words: /"
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|rail.notify|tile-" | head -4 | sed "s/^/honestsearch bell-$n words: /"
+  done ;;
+honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-hero-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|released" | head -4 | sed "s/^/honestfix hero-$n words: /"
+    sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 4-tile-scrolled-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestfix tile-$n words: /"
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|railMenu" | head -4 | sed "s/^/honestfix bell-$n words: /"
+  done ;;
+honestsrc) # bug-169 + bug-165 (Jun, Takashi): the honest lines of a game whose notes we cannot read (QA flag on Dawnwalker; Fortnite on the live feed) (game page run line, update page), and a game we can't get updates for (Call of Duty MW4, igdb 403310): the search row, the tile and the bell menu; Closed std and AX5
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+    launch -qaRoute no-notes-run/dawnwalker/6/unreadable -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 1-unreadable-page-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t show|found yet|noNotesRunLine" | head -3 | sed "s/^/honestsrc page-$n words: /"
+    launch -qaRoute no-notes-run/dawnwalker/1/unreadable/open/link -UIPreferredContentSizeCategoryName $c; sleep 4; snap honestsrc 2-unreadable-update-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "aren’t available|new version is out|found yet|noPatchNotes|notesLinkRow|official news" | head -4 | sed "s/^/honestsrc update-$n words: /"
+    honestsearch_one $c $n
+    launch -qaRoute add-via-search/403310/library -UIPreferredContentSizeCategoryName $c; sleep 12; snap honestsrc 4-tile-$n
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "can’t get|tile-" | head -4 | sed "s/^/honestsrc tile-$n words: /"
+    if [ "$n" = std ]; then
+      t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+      [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+      sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|notify me|menuNote|railMenu" | head -4 | sed "s/^/honestsrc bell-$n words: /"
+    fi
   done ;;
 reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names the break reason, and the rail Status menu on a break shows every row (taller popover, scroll indicator flash): Closed std + AX5, Book std, Tabletop std + AX5
   menuopen() { sim-use tap "#rail.status" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; }

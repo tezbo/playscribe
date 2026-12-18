@@ -9,14 +9,22 @@ struct DeckCard: Identifiable, Hashable {
     var date: Date?
     /// The chip on an unread card: "New update", or "Day-one patch" (r060-dayone-patch-alert-app); nil once read.
     var freshLabel: String? = nil
+    /// bug-165 (Iris on #1038): a no-release card for a game Playscribe can't get PS5 updates for says so in place of its
+    /// "Released" chip, as its Library tile does, so the hero and the tile never disagree on one screen.
+    var cantGet = false
     /// The unread chip's words: "Day-one patch" for a day-one patch, else "New update".
     var chipText: String { freshLabel ?? FreshCopy.newUpdate }
     var id: String { release.map { "u-" + $0.id } ?? "r-" + game.id }
 
     // `unread` is part of equality: SwiftUI skips re-rendering a view whose Equatable inputs compare equal, so a card that
     // went from unread to read (opened, or Mark as read) kept its "New update" chip on the Library deck (Mac, 9c62a8b).
-    static func == (a: DeckCard, b: DeckCard) -> Bool { a.id == b.id && a.unread == b.unread }
-    func hash(into h: inout Hasher) { h.combine(id); h.combine(unread) }
+    static func == (a: DeckCard, b: DeckCard) -> Bool { a.id == b.id && a.unread == b.unread && a.cantGet == b.cantGet }
+    func hash(into h: inout Hasher) { h.combine(id); h.combine(unread); h.combine(cantGet) }
+    /// The no-release chip and sub-line: "Can’t get PS5 updates", or "Released 23 Oct".
+    var noReleaseWhen: String? {
+        if cantGet { return AppModel.cantGetCaption }
+        return date.map { "Released " + AppModel.tileDay($0) }
+    }
 
     /// The line under a hero headline for a card with no release: the headline is already the game name, so the line
     /// never repeats it (r053-hero-duplicate-title-no-notes). A game the feed does not follow says so, as the Page does.
@@ -50,7 +58,7 @@ extension AppModel {
         if cards.isEmpty {
             let info = data.collection.compactMap { c -> DeckCard? in
                 guard let g = game(c.gameID), let d = g.releaseDate?.isoDay, g.releaseState() != .upcoming else { return nil }
-                return DeckCard(game: g, release: nil, unread: false, date: d)
+                return DeckCard(game: g, release: nil, unread: false, date: d, cantGet: cantGetUpdates(g))
             }
             return info.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
         }
@@ -669,7 +677,7 @@ struct DeckChips: View {
         // "New update" leads, then the version, as on the wide card: one order in every pose (Iris, #641).
         if card.unread { list.append((card.chipText, true)) }
         if let v = card.release?.deckVersionChip { list.append((v, false)) }
-        if card.release == nil, let d = card.date { list.append(("Released " + AppModel.tileDay(d), false)) }
+        if card.release == nil, let w = card.noReleaseWhen { list.append((w, false)) }
         return list
     }
 
@@ -760,7 +768,7 @@ struct WideDeckCard: View {
     static func lines(_ card: DeckCard) -> (headline: String, sub: String) {
         let headline = CompactCaption.headline(card)
         if card.release != nil { return (headline, card.game.name.gluingTrailingNumeral) }
-        return (headline, "Released " + (card.date.map(AppModel.tileDay) ?? ""))
+        return (headline, card.noReleaseWhen ?? "Released ")
     }
 
     /// The sub-line with the update's date after it, as the Closed portrait byline has it (Iris, #641): every pose shows it.

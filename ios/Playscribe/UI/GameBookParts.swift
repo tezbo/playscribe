@@ -946,14 +946,19 @@ struct TabletopUpdateState: View {
         } else if model.isMissingSelection(gameID) {
             MissingUpdateView(gameID: gameID)
         } else if let r = model.readerRelease(gameID), HonestMiss.hasNoNotes(r) {
+            let unreadable = model.notesUnreadable(gameID)
             VStack(alignment: .leading, spacing: 2) {
-                Text(HonestMiss.pageLine(r))
+                // bug-169: two plain lines for a game whose notes we can never read, in place of the "found yet" one.
+                Text(unreadable ? HonestMiss.pageUnreadable : HonestMiss.pageLine(r))
+                if unreadable { Text(HonestMiss.pageUnreadableDetail) }
                 Text(model.timeLine(gameID))
             }
             .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
+            .accessibilityLabel(unreadable ? "\(HonestMiss.pageUnreadable) \(HonestMiss.pageUnreadableDetail) \(model.timeLineSpoken(gameID))"
+                                : "\(HonestMiss.pageLine(r)) \(model.timeLineSpoken(gameID))")
             .accessibilityIdentifier("noPatchNotes")
+            NotesLinkRow(gameID: gameID)
         } else if !model.ps5Releases(gameID).isEmpty {
             // Spec: the time line is on every update page. The stage is view only, so in Tabletop it leads the lower half; the list's
             // own line under its newest row is not drawn there (one time line per screen).
@@ -1205,8 +1210,10 @@ struct ReleaseTimeline: View {
             // keep the selected row filled, beside the page that shows it.
             let first = (ps5.first ?? pc.first)?.id
             // bug-143: a run of three or more newest updates with no notes is said once, here; those rows drop their own "No notes".
-            let run = HonestMiss.noNotesRunLine(ps5All) == nil ? Set<String>() : Set(HonestMiss.noNotesRun(ps5All).map(\.id))
-            if let line = HonestMiss.noNotesRunLine(ps5All) {
+            // bug-169: a game whose notes we can never read says so from one update up, in place of "found yet".
+            let runLine = model.notesUnreadable(gameID) ? HonestMiss.unreadableRunLine(ps5All) : HonestMiss.noNotesRunLine(ps5All)
+            let run = runLine == nil ? Set<String>() : Set(HonestMiss.noNotesRun(ps5All).map(\.id))
+            if let line = runLine {
                 Text(line).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.bottom, 8)
