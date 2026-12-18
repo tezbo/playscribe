@@ -182,7 +182,9 @@ test('bug-168: a title date one day off the post\'s UTC day is restated as that 
   const at = (d: string) => `${d}T04:42:46.000Z`
   assert.equal(align('Apex Legends: Latest Update 15 Dec 2026', at('2026-12-16')), 'Apex Legends: Latest Update 16 Dec 2026', 'the reported Apex case')
   assert.equal(align('DIGGERGUN Patch - 10th December, 2025', at('2025-12-11')), 'DIGGERGUN Patch - 11 Dec 2025', 'ordinal and long month')
-  assert.equal(align('Patch Notes 14 Jul 2023', at('2023-07-13')), 'Patch Notes 13 Jul 2023', 'the studio date one day AFTER the post also moves')
+  assert.equal(align('Patch Notes 14 Jul 2023', '2023-07-13T15:00:00Z'), 'Patch Notes 13 Jul 2023', 'the studio date one day AFTER the post moves when the post is late in the UTC day (Asia/Pacific)')
+  assert.equal(align('Patch Notes 14 Jul 2023', '2023-07-13T10:00:00Z'), 'Patch Notes 14 Jul 2023', 'a title the day AFTER a morning-UTC post is no skew: untouched')
+  assert.equal(align('Update 1.2, 15 Dec 2026', '2026-12-16T12:00:00Z'), 'Update 1.2, 15 Dec 2026', 'a title the day BEFORE a midday-UTC post is no skew: untouched')
   assert.equal(align('Apex Legends: Latest Update - 14 Dec 2026', at('2026-12-14')), 'Apex Legends: Latest Update - 14 Dec 2026', 'same day agrees: untouched')
   assert.equal(align('Patch, 20th February, 2022', at('2023-02-20')), 'Patch, 20th February, 2022', 'a year off is a typo, not skew: untouched')
   assert.equal(align('PC Patch Notes - 28 Nov 2023', at('2023-12-05')), 'PC Patch Notes - 28 Nov 2023', 'a week off: untouched')
