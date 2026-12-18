@@ -204,3 +204,22 @@ test('bug-144: a launch banner never leads or lists; a long real fix leads by it
   const both = headlinesOf([{ title: 'Changelog', items: [item(long, 'fixed'), item('Fixed a crash when opening the map on a new save', 'fixed')] }])
   assert.equal(both.headline, 'Fixed a crash when opening the map on a new save')
 })
+
+test('bug-176: a named new-feature section whose lines cannot lead stands in as the headline, ahead of tuning figures', () => {
+  const item = (text: string, category = 'new') => ({ text, category, ps5ProOnly: false, pcOnly: false }) as never
+  const para = 'We know this has been a request for ages, and we appreciate your patience. You can now start your Viking quest all over again after completing the main story of the game. ' + 'x'.repeat(80)
+  const sections = [
+    { title: 'Changes', items: [item('Hello everyone,', 'other')] },
+    { title: 'New Game+', items: [item(para), item('IMPORTANT NOTE: New Game+ will only appear on the main menu after you save a completed game.')] },
+    { title: 'Atgeir', items: [item('Now has up to x0.6 animation speed when speed stat is 53.5 or lower'), item('Now has x1 animation speed when speed stat is 76.4')] },
+  ]
+  assert.equal(headlinesOf(sections, 'Update 1.8.0').headline, 'New Game+')
+  // A generic title names nothing: the tuning line is not the only thing left, so the first usable line leads as before.
+  const generic = [{ title: 'New features', items: [item('We know this has been a request for ages, and we appreciate your patience, so here it is in a very long line indeed ok.'.repeat(3))] }, sections[2]!]
+  assert.notEqual(headlinesOf(generic, 'Update 1.8.0').headline, 'New features')
+  // A section with a good short line keeps it: the title never replaces a usable new line.
+  const good = [{ title: 'New Game+', items: [item('Added New Game+ for every completed save.')] }]
+  assert.equal(headlinesOf(good, 'Update 1.8.0').headline, 'Added New Game+ for every completed save')
+  // Tuning demotion is only for figures: a plain new line with no figure still beats a fix.
+  assert.equal(headlinesOf([{ title: 'Changes', items: [item('Added a Hard difficulty mode for all players.', 'new'), item('Fixed a crash on the map screen at launch.', 'fixed')] }], 'Update 1.8.0').headline, 'Added a Hard difficulty mode for all players')
+})
