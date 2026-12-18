@@ -266,6 +266,34 @@ struct ReviewFixTests {
         #expect(m.noteHits("s", scope: .allGames, gameID: nil).isEmpty)
     }
 
+    @Test("bug-175: note search matches where a word starts, never inside a word")
+    func noteSearchMatchesWordStarts() {
+        func hit(_ text: String, _ q: String, section: String = "") -> Bool { AppModel.noteMatches(text, section, folded: PS5Index.fold(q)) }
+        #expect(!hit("Requested items now restock daily", "quest"), "inside Requested")
+        #expect(hit("Quest log entries no longer duplicate", "quest"))
+        #expect(hit("Fixed the Questline marker", "quest"), "the start of Questline")
+        #expect(hit("Power to Thrusters trait lasts for 15s", "power to"), "a phrase")
+        #expect(hit("Fixed the Spider-Man swing", "man"), "after a hyphen a word starts")
+        #expect(hit("Update 1.5.6 is out", "1.5.6"), "version numbers")
+        #expect(hit("Crash fixes", "fixes", section: "x"))
+        #expect(hit("Something else", "crash", section: "Crash fixes"), "the section name counts")
+        #expect(!hit("Reinstated the lost save", "stated"))
+    }
+
+    @Test("bug-175: a different game opens with an empty notes search")
+    func noteSearchDoesNotFollowToAnotherGame() throws {
+        let m = model()
+        m.resetDemo()
+        let ids = m.data.collection.map(\.gameID)
+        try #require(ids.count >= 2)
+        m.openGame(ids[0])
+        m.noteQuery = "quest"; m.noteLetter = "Q"
+        m.openGame(ids[0])
+        #expect(m.noteQuery == "quest", "the same game keeps the search")
+        m.openGame(ids[1])
+        #expect(m.noteQuery.isEmpty && m.noteLetter == nil, "another game starts clean")
+    }
+
     @Test("GR-5: a future game says Out, never Released, and adds as Wishlist")
     func futureGames() {
         let m = model()

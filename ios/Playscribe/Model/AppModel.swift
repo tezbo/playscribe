@@ -1176,6 +1176,10 @@ final class AppModel {
         n.tab = .library
         if !sameGame {
             n.detailReleaseID = nil
+            // bug-175 (Jun, Leah): a word typed into one game's notes search followed her into every game she opened. A search belongs
+            // to the visit: a different game opens with an empty field (the scope choice is a setting and stays).
+            noteQuery = ""
+            noteLetter = nil
             // bug-106 (Iris): each opening lands at the top of the newest update. A game opened afresh keeps none of its reading
             // places from an earlier visit (the page, the update list, a pushed update); only the Library keeps its place (#696),
             // and Back within a visit never comes through here (closeGame, bug-070).
