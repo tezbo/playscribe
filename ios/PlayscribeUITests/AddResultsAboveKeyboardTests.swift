@@ -26,6 +26,12 @@ final class AddResultsAboveKeyboardTests: XCTestCase {
             let q = app.descendants(matching: .any).matching(identifier: id).firstMatch
             XCTAssertFalse(q.exists && q.isHittable, "\(id) stays out of the way while typing", file: file, line: line)
         }
+        // After the pick the keyboard goes away and the question comes back: it is asked once a game is chosen.
+        if route == "add/keyboard" {
+            row.tap()
+            let back = app.descendants(matching: .any).matching(identifier: "playStatusRow").firstMatch
+            XCTAssertTrue(back.waitForExistence(timeout: 8), "the play-status question returns after a pick", file: file, line: line)
+        }
         app.terminate()
     }
 
