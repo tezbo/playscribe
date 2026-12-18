@@ -298,7 +298,7 @@ struct ReleasePage: View {
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
-        let status = inPlace ? PS5StatusLines.inPlace(r) : PS5StatusLines(r)
+        let status = PS5StatusLines.page(r, inPlace: inPlace)
         VStack(alignment: .leading, spacing: 12) {
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).

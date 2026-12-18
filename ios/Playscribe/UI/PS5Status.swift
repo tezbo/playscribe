@@ -52,6 +52,14 @@ struct PS5StatusLines: Equatable {
     /// The lines as the in-place update on the game page shows them (bug-127, Iris 9 Dec): a reported number and its note are left to
     /// the update page and the Tabletop stage, so they never sit in the middle of the notes on the game page (Jun, beta 2). An
     /// official number stays.
+    /// The update page's status line, which sits right under the page's date line (the PS5 day). bug-167 (Iris on #1039): a stale
+    /// line on that same UTC day reads only its lead ("Out on PC"), so the day is not said twice; a different day keeps its date.
+    static func page(_ r: Release, inPlace: Bool, now: Date = .now) -> PS5StatusLines {
+        var s = inPlace ? Self.inPlace(r, now: now) : PS5StatusLines(r, now: now)
+        if r.ps5State == .onPS5, let stale = r.staleLikely(now: now), stale.day.shortDay == r.ps5Date.shortDay { s.primary = stale.lead }
+        return s
+    }
+
     static func inPlace(_ r: Release, now: Date = .now) -> PS5StatusLines {
         var s = PS5StatusLines(r, now: now)
         if isReportedBuild(r) { s.version = nil; s.note = nil }

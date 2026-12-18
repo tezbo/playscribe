@@ -485,6 +485,11 @@ stalelikely) # bug-167 (Jun, Takashi; Nadia, Ezra): a likely update 40 days old 
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|announced|likely on ps5" | head -4 | sed "s/^/stalelikely $st closed-std words: /"
   done
   launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap stalelikely 2-live-assumed-closed-AX5
+  # Iris on #1039: the update page's line drops the date on the PS5 day, and keeps the PC date when the days differ (olddiff); std and AX5.
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute ps5-state/dawnwalker/live-assumed/olddiff -UIPreferredContentSizeCategoryName ${ax#*:}; sleep 4; snap stalelikely 5-olddiff-closed-${ax%%:*}
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely olddiff-${ax%%:*} words: /"
+  done
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely closed-AX5 words: /"
   launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; snap stalelikely 3-live-assumed-book-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely book-std words: /"

@@ -29,6 +29,21 @@ struct StaleLikelyTests {
         #expect(r.staleLikely(now: day30) == .outOnPC(pcDay))
         #expect(PS5StatusLines(r, now: day30).primary == "Out on PC 14 Aug 2026")
         #expect(PS5StatusLines.detailsStatus(r, now: day30) == "Out on PC 14 Aug 2026")
+        // Iris on #1039: the update page's line sits under the date line; on the same UTC day it drops the date.
+        #expect(PS5StatusLines.page(r, inPlace: false, now: day30).primary == "Out on PC")
+        #expect(PS5StatusLines.page(r, inPlace: true, now: day30).primary == "Out on PC")
+    }
+
+    @Test("The update page keeps the PC date when it differs from the PS5 day")
+    func pageKeepsADifferentDay() {
+        var r = release(.assumed)
+        let i = r.platforms.firstIndex { $0.platform == .ps5 } ?? 0
+        let ps5Day = pcDay.addingTimeInterval(2 * 86_400)
+        r.platforms[i].liveAt = Field(value: ps5Day, verification: .assumed, sourceID: "s", checkedAt: ps5Day)
+        let later = Self.at("2026-12-18")
+        let stale = r.staleLikely(now: later)
+        #expect(stale == .outOnPC(pcDay))
+        #expect(PS5StatusLines.page(r, inPlace: false, now: later).primary == "Out on PC 14 Aug 2026")
     }
 
     @Test("A pending row (the post names no platform) reads Announced with its date")
