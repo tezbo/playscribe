@@ -2797,6 +2797,16 @@ final class AppModel {
         case .hotfix: [NoteSection(title: "Fixes (simulated)", items: items(Array(fixLines.prefix(2)), "fixed"))]
         case .mixed: [NoteSection(title: "Changes (simulated)", items: items(newLines, "new")), NoteSection(title: "Fixes (simulated)", items: items(fixLines, "fixed"))]
         }
+        let headline: String = switch kind {
+        case .major: "Simulated update: performance mode and faster loading"
+        case .hotfix: "Simulated hotfix: stability and save fixes"
+        case .mixed: "Simulated update: performance mode and a stuck quest fixed"
+        }
+        let keyChanges: [String] = switch kind {
+        case .major: ["a new performance mode option", "faster loading between areas"]
+        case .hotfix: ["fixed a crash when loading a save", "fixed missing autosaves"]
+        case .mixed: ["a new performance mode option", "fixed a quest that could not be completed", "fixed a crash when loading a save"]
+        }
         let release = Release(
             id: "sim-\(gameID)-\(Int(arrives.timeIntervalSince1970))", gameID: gameID, displayName: display,
             kind: major ? .major : .hotfix, kindBasis: .studio, announcedAt: arrives,
@@ -2806,17 +2816,9 @@ final class AppModel {
                                         version: Field(value: version, verification: .official, sourceID: "simulated", checkedAt: arrives),
                                         liveAt: Field(value: arrives, verification: .official, sourceID: "simulated", checkedAt: arrives),
                                         bundles: [], verification: .official)],
-            headline: switch kind {
-            case .major: "Simulated update: performance mode and faster loading"
-            case .hotfix: "Simulated hotfix: stability and save fixes"
-            case .mixed: "Simulated update: performance mode and a stuck quest fixed"
-            },
+            headline: headline,
             summary: "This release was created by Simulate update to test notifications. It is not a real release.",
-            keyChanges: switch kind {
-            case .major: ["a new performance mode option", "faster loading between areas"]
-            case .hotfix: ["fixed a crash when loading a save", "fixed missing autosaves"]
-            case .mixed: ["a new performance mode option", "fixed a quest that could not be completed", "fixed a crash when loading a save"]
-            },
+            keyChanges: keyChanges,
             simulated: true, arrivesAt: arrives
         )
         return release
