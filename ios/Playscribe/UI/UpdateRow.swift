@@ -32,7 +32,7 @@ struct UpdateRowText: Equatable {
         let day = r.isPS5Listed ? r.ps5Date : r.latestDate
         date = day.shortDay
         spokenDate = day.spokenDay
-        status = Self.status(r)
+        status = Self.status(r, now: now)
         if r.ps5State == .onPS5, let stale = r.staleLikely(now: now) {
             lead = stale.lead
             date = stale.day.shortDay
@@ -43,9 +43,9 @@ struct UpdateRowText: Equatable {
     }
 
     /// The PS5 line, from the PS5 row's state only (spec acceptance 3). Pending is never shown to the player.
-    static func status(_ r: Release) -> String? {
+    static func status(_ r: Release, now: Date = .now) -> String? {
         switch r.ps5State {
-        case .onPS5: PS5StatusLines.liveWords(r)   // "Likely on PS5" when assumed (bug-152)
+        case .onPS5: PS5StatusLines.liveWords(r, now: now)   // "Likely on PS5" when assumed (bug-152)
         case .announced: "Announced for PS5"
         case .reported: r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
         case .notPlanned: "Not planned for PS5"

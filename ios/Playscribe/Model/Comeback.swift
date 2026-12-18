@@ -150,7 +150,8 @@ nonisolated struct ComebackSummary: Hashable {
     /// A line's caption: the update's name, then "likely on PS5" while that holds, or bug-167's "out on PC 14 Aug 2026" /
     /// "announced 14 Aug 2026" once it is 30 days old. Never a claim about the player's PS5.
     static func caption(_ r: Release, now: Date = .now) -> String {
-        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead.lowercased(with: Locale(identifier: "en_GB"))) \(dayMonthYear(s.day))" }
+        // Only the first letter drops to lower case: "out on PC", never "out on pc".
+        if let s = r.staleLikely(now: now) { return "\(r.displayName), \(s.lead.prefix(1).lowercased() + s.lead.dropFirst()) \(dayMonthYear(s.day))" }
         return r.isLikelyOnPS5 ? "\(r.displayName), likely on PS5" : r.displayName
     }
 
