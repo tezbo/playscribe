@@ -176,3 +176,20 @@ test('data quality: a registry game with no cover art fails with its name; index
   assert.deepEqual(registryCoverProblems(index), ['Registry games with no cover art: Minecraft (minecraft)'])
   assert.deepEqual(registryCoverProblems({ games: index.games.filter((g) => g.cover) }), [])
 })
+
+test('bug-168: a title date one day off the post\'s UTC day is dropped; same day, other gaps and non-trailing dates stay', async () => {
+  const { dropSkewedTitleDate: drop } = await import('../src/ingest/notes.ts')
+  const at = (d: string) => `${d}T04:42:46.000Z`
+  assert.equal(drop('Apex Legends: Latest Update 15 Dec 2026', at('2026-12-16')), 'Apex Legends: Latest Update', 'the reported Apex case')
+  assert.equal(drop('DIGGERGUN Patch - 10th December, 2025', at('2025-12-11')), 'DIGGERGUN Patch', 'ordinal and long month, dash removed')
+  assert.equal(drop('Patch Notes 14 Jul 2023', at('2023-07-13')), 'Patch Notes', 'the studio date one day AFTER the post also skews')
+  assert.equal(drop('Apex Legends: Latest Update - 14 Dec 2026', at('2026-12-14')), 'Apex Legends: Latest Update - 14 Dec 2026', 'same day agrees: untouched')
+  assert.equal(drop('Patch, 20th February, 2022', at('2023-02-20')), 'Patch, 20th February, 2022', 'a year off is a typo, not skew: untouched')
+  assert.equal(drop('PC Patch Notes - 28 Nov 2023', at('2023-12-05')), 'PC Patch Notes - 28 Nov 2023', 'a week off: untouched')
+  assert.equal(drop('New Hotfix Patch Notes | 23 Apr 2024', at('2024-04-24')), 'New Hotfix Patch Notes', 'a trailing pipe goes with the date')
+  assert.equal(drop('Social Media Update - W/B 17 Mar 2025', at('2025-03-18')), 'Social Media Update - W/B 17 Mar 2025', 'a week-beginning date is meaning, not a label')
+  assert.equal(drop('A minor update from 29 Jan, 2022', at('2022-01-30')), 'A minor update from 29 Jan, 2022', 'a date a sentence needs stays')
+  assert.equal(drop('15 Dec 2026 Hotfix', at('2026-12-16')), '15 Dec 2026 Hotfix', 'a leading date is not touched')
+  assert.equal(drop('15 Dec 2026', at('2026-12-16')), '15 Dec 2026', 'nothing left to show: untouched')
+  assert.equal(drop('Update 1.2 15 Dec 2026', null), 'Update 1.2 15 Dec 2026', 'no post date')
+})

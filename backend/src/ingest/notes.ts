@@ -645,6 +645,27 @@ const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep
  * A date whose month and day could swap ("09/12/23") is read as the order that lands within 3 days of the post's own date; when neither does,
  * or the date is not within a year of the post (a version like "1.20.2024", a stat like "30/28/26"), the text stays as written.
  */
+/**
+ * bug-168: a title that ends in its own date ("Apex Legends: Latest Update 15 Dec 2026") while the post's UTC day is the next one
+ * (16 Dec) shows two dates that disagree, because the studio wrote its local day. The date is already on the page, so a trailing date that
+ * is exactly one day off the post's UTC day is dropped from the name. A date on the same day is left (it agrees), and so is any other
+ * distance (a typo or a back-dated post is not timezone skew and stays as written). Only trailing dates; nothing is added.
+ */
+export const dropSkewedTitleDate = (name: string, announcedAt: string | null | undefined): string => {
+  const at = announcedAt ? Date.parse(announcedAt) : NaN
+  if (Number.isNaN(at)) return name
+  const m = /[\s,:|\u2013\u2014-]*\b(\d{1,2})(?:st|nd|rd|th)?[\s,]+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\s*$/i.exec(name)
+  if (!m) return name
+  const mon = MONTH_ABBR.findIndex((a) => a.toLowerCase() === m[2]!.toLowerCase())
+  const dated = Date.UTC(Number(m[3]), mon, Number(m[1]))
+  const post = Date.UTC(new Date(at).getUTCFullYear(), new Date(at).getUTCMonth(), new Date(at).getUTCDate())
+  if (Math.abs(dated - post) !== 86400e3) return name
+  const rest = name.slice(0, m.index).replace(/[\s,:|\u2013\u2014-]+$/, '')
+  // "W/B 17 Mar", "from 29 Jan", "until 3 Feb": the date is the point of the sentence, not a label, so it stays.
+  if (/(?:\bw\/[bce]|\bweek|\bfrom|\buntil|\buntill|\bby|\bthrough|\bto|\bends?|\bon|\bsince|\bbefore|\bafter|\bof)$/i.test(rest)) return name
+  return /[A-Za-z]/.test(rest) ? rest : name
+}
+
 export const dayMonthDates = (name: string, announcedAt: string | null | undefined): string => {
   const at = announcedAt ? Date.parse(announcedAt) : NaN
   if (Number.isNaN(at)) return name
