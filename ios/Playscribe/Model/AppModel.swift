@@ -1556,6 +1556,7 @@ final class AppModel {
             if parts.first == "outer", parts.dropFirst().first == "on" {
                 UserDefaults.standard.set(true, forKey: ReadingCamera.key)
                 UserDefaults.standard.set(true, forKey: ReadingCamera.visibleKey)
+                if parts.dropFirst(2).first == "test" { OuterCoverAvailability.shared.testLeadsSettings = true }
             }
         case "tag" where parts.count == 1: if let v = Verification(rawValue: parts[0]) { tagExplainer = v }
         case "library":
