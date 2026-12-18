@@ -289,9 +289,17 @@ struct AddGameSheet: View {
         }
     }
 
-    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingCompact).
+    /// bug-163 (Jun, beta 5): "Playing it now?" (and "What stopped you?" once a break is picked) sat above the search box, so with the
+    /// keyboard up in Closed no result showed: the box rode at y 330 and the first row began under the keyboard. While the person
+    /// types, in every pose and size, the search box leads and the results sit right under it. The question returns the moment the keyboard
+    /// goes away, which the first pick also does (bug-103), so it is asked after a game is chosen. What was already picked stays.
+    /// The field's own focus counts too: a sheet rebuilt after a fold (Book at AX5 in the Duo scenario) never gets a keyboard
+    /// notification, so keyboardHeight reads 0 while the keyboard is up and the question pushed the field under it. Tabletop has no field.
+    private var typingResults: Bool { (keyboardHeight > 0 || searchFocused) && duo.pose != .tabletop && !custom && matches == nil && method == .typeIt }
+
+    /// "Playing it now?" under the status choice: Owned only, and out of the way while the keyboard is up (typingResults).
     @ViewBuilder private var playRow: some View {
-        if status == .owned && !typingCompact { PlayStatusRows(play: $play) }
+        if status == .owned && !typingCompact && !typingResults { PlayStatusRows(play: $play) }
     }
 
     private var statusPicker: some View {
@@ -544,6 +552,12 @@ struct AddGameSheet: View {
         }
     }
 
+    /// "Search 9,756 PS5 games": the app's text is English, so the count is grouped with a comma under every device region; the
+    /// region's own separator printed "9.756" (bug-168, Jun's Takashi).
+    nonisolated static func searchPrompt(_ count: Int) -> String {
+        "Search \(count.formatted(.number.locale(Locale(identifier: "en_GB")))) PS5 games"
+    }
+
     /// The search row: a List row on one page, the left page's scroll when Book takes both pages.
     private var searchField: some View {
         // The whole row takes focus, not just the UITextField's own frame: a tap in the row padding did nothing once the
@@ -551,7 +565,7 @@ struct AddGameSheet: View {
                         // The tap gesture is on a clear view BEHIND the field, not on the field: a tap on the field itself goes to the
                         // UITextField (caret as before) and only a tap in the padding reaches the background. Hidden from VoiceOver so
                         // the row stays one "Search" field. Row insets are moved inside so no dead strip is left.
-                        TextField("Search \(PS5Index.shared.count.formatted()) PS5 games", text: $query)
+                        TextField(AddGameSheet.searchPrompt(PS5Index.shared.count), text: $query)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
                             .accessibilityIdentifier("addSearchField")

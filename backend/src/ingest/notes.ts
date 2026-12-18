@@ -645,6 +645,34 @@ const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep
  * A date whose month and day could swap ("09/12/23") is read as the order that lands within 3 days of the post's own date; when neither does,
  * or the date is not within a year of the post (a version like "1.20.2024", a stat like "30/28/26"), the text stays as written.
  */
+/**
+ * bug-168: a title that ends in its own date ("Apex Legends: Latest Update 15 Dec 2026") while the post's UTC day is the next one
+ * (16 Dec) shows two dates that disagree, because the studio wrote its local day. A trailing date exactly one day off the post's UTC
+ * day is restated as that UTC day ("... Latest Update 16 Dec 2026") when the post's UTC hour fits a timezone skew (see below), so the title agrees with the date on the page and releases that
+ * differ only by date stay apart. A date on the same day is left, and so is any other distance (a typo or a back-dated post is not
+ * timezone skew), a date a sentence needs ("W/B 17 Mar", "from 29 Jan"), and a leading date. The words are the studio's; only the day moves.
+ */
+export const alignSkewedTitleDate = (name: string, announcedAt: string | null | undefined): string => {
+  const at = announcedAt ? Date.parse(announcedAt) : NaN
+  if (Number.isNaN(at)) return name
+  const m = /(\b\d{1,2})(?:st|nd|rd|th)?([\s,]+)(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\s*$/i.exec(name)
+  if (!m) return name
+  const mon = MONTH_ABBR.findIndex((a) => a.toLowerCase() === m[3]!.toLowerCase())
+  const dated = Date.UTC(Number(m[4]), mon, Number(m[1]))
+  const post = new Date(at)
+  const day = Date.UTC(post.getUTCFullYear(), post.getUTCMonth(), post.getUTCDate())
+  if (Math.abs(dated - day) !== 86400e3) return name
+  // Only where the post's own UTC hour fits skew (Quinn, #1043): a title the day BEFORE needs an early UTC hour (a studio in the Americas
+  // posting in its evening, 00:00 to 09:59Z); a title the day AFTER needs a late one (Asia and the Pacific, 14:00Z on). A post at midday UTC
+  // titled the day before is as likely a patch dated the day it was made as a skew, so it stays as written.
+  const hour = post.getUTCHours()
+  if (dated < day ? hour > 9 : hour < 14) return name
+  const before = name.slice(0, m.index).replace(/[\s,:|\u2013\u2014-]+$/, '')
+  if (/(?:\bw\/[bce]|\bweek|\bfrom|\buntil|\bby|\bthrough|\bto|\bends?|\bon|\bsince|\bbefore|\bafter|\bof)$/i.test(before)) return name
+  if (!/[A-Za-z]/.test(before)) return name
+  return `${name.slice(0, m.index)}${post.getUTCDate()} ${MONTH_ABBR[post.getUTCMonth()]} ${post.getUTCFullYear()}`
+}
+
 export const dayMonthDates = (name: string, announcedAt: string | null | undefined): string => {
   const at = announcedAt ? Date.parse(announcedAt) : NaN
   if (Number.isNaN(at)) return name

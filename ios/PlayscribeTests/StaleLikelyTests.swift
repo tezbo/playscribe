@@ -1,0 +1,110 @@
+import Foundation
+import Testing
+@testable import Playscribe
+
+/// bug-167 (Jun, Takashi, beta 5; Nadia's rule, Ezra's words, 18 Dec): "Likely on PS5" holds only while an update is under 30 days
+/// old. After that a row seen on PC only reads "Out on PC <date>" and one whose post names no platform "Announced <date>", on the
+/// update page, the game page row, the cover chip and to VoiceOver. Neither says PS5, never a bare date, and a PS5 confirmation
+/// switches the row back to the normal PS5 words at once. Sort, unread, badge and alerts are unchanged.
+@MainActor
+struct StaleLikelyTests {
+    private static func at(_ s: String) -> Date { ISO8601DateFormatter().date(from: s + "T00:00:00Z") ?? .distantPast }
+    private let pcDay = at("2026-08-14")
+
+    private func release(_ verification: Verification, ps5Status: PlatformStatus = .live, pc: Bool = true) -> Release {
+        let live = Field(value: pcDay, verification: .official, sourceID: "s", checkedAt: pcDay)
+        var platforms: [PlatformRelease] = []
+        if pc { platforms.append(PlatformRelease(platform: .pc, status: .live, liveAt: live, verification: .official)) }
+        platforms.append(PlatformRelease(platform: .ps5, status: ps5Status, liveAt: ps5Status == .live ? live : nil, verification: verification))
+        return Release(id: "g@u", gameID: "g", displayName: "Update 9", kind: .patch, kindBasis: .studio, announcedAt: pcDay,
+                       notes: [], sourceIDs: [], platforms: platforms, headline: nil)
+    }
+
+    @Test("Under 30 days an assumed update stays Likely on PS5; from day 30 it reads Out on PC with its date")
+    func thirtyDayFlip() {
+        let r = release(.assumed)
+        let day29 = pcDay.addingTimeInterval(29 * 86_400), day30 = pcDay.addingTimeInterval(30 * 86_400)
+        #expect(r.staleLikely(now: day29) == nil)
+        #expect(PS5StatusLines(r, now: day29).primary == "Likely on PS5")
+        #expect(r.staleLikely(now: day30) == .outOnPC(pcDay))
+        #expect(PS5StatusLines(r, now: day30).primary == "Out on PC 14 Aug 2026")
+        #expect(PS5StatusLines.detailsStatus(r, now: day30) == "Out on PC 14 Aug 2026")
+        // Iris on #1039: the update page's line sits under the date line; on the same UTC day it drops the date.
+        #expect(PS5StatusLines.page(r, inPlace: false, now: day30).primary == "Out on PC")
+        #expect(PS5StatusLines.page(r, inPlace: true, now: day30).primary == "Out on PC")
+    }
+
+    @Test("The update page keeps the PC date when it differs from the PS5 day")
+    func pageKeepsADifferentDay() {
+        var r = release(.assumed)
+        let i = r.platforms.firstIndex { $0.platform == .ps5 } ?? 0
+        let ps5Day = pcDay.addingTimeInterval(2 * 86_400)
+        r.platforms[i].liveAt = Field(value: ps5Day, verification: .assumed, sourceID: "s", checkedAt: ps5Day)
+        let later = Self.at("2026-12-18")
+        let stale = r.staleLikely(now: later)
+        #expect(stale == .outOnPC(pcDay))
+        #expect(PS5StatusLines.page(r, inPlace: false, now: later).primary == "Out on PC 14 Aug 2026")
+    }
+
+    @Test("A pending row (the post names no platform) reads Announced with its date")
+    func pendingReadsAnnounced() {
+        let r = release(.pending, pc: false)
+        let later = Self.at("2026-12-18")
+        #expect(r.staleLikely(now: later) == .announced(pcDay))
+        #expect(PS5StatusLines(r, now: later).primary == "Announced 14 Aug 2026")
+        let row = UpdateRowText(r, now: later)
+        #expect(row.lead == "Announced")
+        #expect(row.status == nil)
+        #expect(row.spokenDate == "Announced 14 August 2026")
+    }
+
+    @Test("The game page row and the cover chip never leave a bare date and never say PS5")
+    func rowAndChip() {
+        let r = release(.assumed), later = Self.at("2026-12-18")
+        let row = UpdateRowText(r, now: later)
+        #expect(row.lead == "Out on PC")
+        #expect(row.date == "14 Aug 2026")
+        #expect(row.status == nil)
+        #expect(row.spokenDate == "Out on PC 14 August 2026")
+        let game = CatalogGame(id: "g", name: "G", platforms: [.ps5], coverage: .none)
+        let chip = FrontCoverPlate.chips(DeckCard(game: game, release: r, unread: true, date: pcDay), now: later).first
+        #expect(chip?.text == "Out on PC")
+        #expect(chip?.live == false)
+        let words = [PS5StatusLines(r, now: later).primary, row.spokenDate, chip?.text ?? ""]
+        let saysPS5 = words.filter { $0.contains("PS5") }
+        #expect(saysPS5.isEmpty)
+    }
+
+    @Test("Out on PC needs a PC release we saw: a pending post with a PC row, or a likely row with no PC row, reads Announced")
+    func outOnPCNeedsPC() {
+        let later = Self.at("2026-12-18")
+        #expect(release(.pending).staleLikely(now: later) == .announced(pcDay))
+        #expect(release(.assumed, pc: false).staleLikely(now: later) == .announced(pcDay))
+    }
+
+    @Test("A PS5 confirmation switches an old row to the normal PS5 words at once")
+    func confirmationWins() {
+        let later = Self.at("2026-12-18")
+        let official = release(.official)
+        #expect(official.staleLikely(now: later) == nil)
+        #expect(PS5StatusLines(official, now: later).primary == "Out on PS5")
+        #expect(UpdateRowText(official, now: later).status == "Out on PS5")
+    }
+
+    @Test("Old rows still count as released: the rule changes words only")
+    func stillReleased() {
+        let r = release(.assumed)
+        #expect(r.ps5State == .onPS5)
+        #expect(r.isPS5Listed)
+        #expect(r.isLikelyOnPS5)
+    }
+
+    @Test("The comeback page captions an old likely update without PS5")
+    func comebackCaption() {
+        let r = release(.assumed), later = Self.at("2026-12-18")
+        #expect(ComebackSummary.caption(r, now: later) == "Update 9, out on PC 14 Aug 2026")
+        #expect(ComebackSummary.caption(r, now: pcDay) == "Update 9, likely on PS5")
+        #expect(ComebackSummary(releases: [r], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 is out on PC")
+        #expect(ComebackSummary(releases: [release(.pending, pc: false)], since: Self.at("2026-08-01"), now: later).stageLine == "Update 9 was announced")
+    }
+}

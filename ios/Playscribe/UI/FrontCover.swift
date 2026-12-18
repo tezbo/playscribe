@@ -403,11 +403,12 @@ struct FrontCoverPlate: View {
 
     /// "Out on PS5" (ember text), the PS5 version chip when there is one, and the change count. The version is always the PS5 one: the deck holds
     /// only releases live on PS5, and `versionChip` comes from the PS5 release's own name.
-    static func chips(_ card: DeckCard) -> [(text: String, live: Bool)] {
+    static func chips(_ card: DeckCard, now: Date = .now) -> [(text: String, live: Bool)] {
         var list: [(text: String, live: Bool)] = []
         if let r = card.release {
             // "Out on PS5", then the PS5 version as its own chip, only when the PS5 row has one (Card B, no dot separators).
-            list.append((PS5StatusLines.liveWords(r), true))   // "Likely on PS5" when assumed (bug-152)
+            // "Likely on PS5" when assumed (bug-152); "Out on PC" or "Announced", not ember, once 30 days old (bug-167).
+            list.append((PS5StatusLines.liveWords(r, now: now), r.staleLikely(now: now) == nil))
             // A build-list number says "Reported as 01.006.000" (Iris on #619); an official one stays bare.
             if let v = PS5StatusLines.buildChip(r) { list.append((v, false)) }
             // The day is in the eyebrow (Iris, 19 Nov).

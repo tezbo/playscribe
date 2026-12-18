@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import UIKit
 
@@ -73,7 +74,7 @@ struct SettingsView: View {
             } header: {
                 Text("When iPhone Duo is open")
             } footer: {
-                Text("Shows the game you’re reading on the outer display, with the Playscribe mark. Animated moves slowly. It stays still with Reduce Motion or Low Power Mode on. iPhone can hide it at any time.")
+                Text("Shows the game you’re reading on the outer display, with its latest PS5 update and the Playscribe mark. Animated plays the game’s trailer without sound when Autoplay videos is on and the game has one. It stays still with Reduce Motion or Low Power Mode on. iPhone can hide it at any time.")
             }
         }
     }
@@ -91,7 +92,15 @@ struct SettingsView: View {
             Form {
                 // Light: the app's cream (bg) behind surface cards, not the system grey and white (Iris, beta 4). Dark is unchanged.
                 CardSections(rowFill: scheme == .light ? PlayscribeRole.surface : nil) {
+                    #if INTERNAL
+                    // `settings/outer/on/test` (QA stills at AX5, Iris on #1029): the Outer cover test section leads.
+                    if outerAvail.testLeadsSettings && OuterCoverScope.showsReadingSection { ReadingCameraSection() }
+                    #endif
                     if outerAvail.leadsSettings { outerCoverSection }
+                    #if INTERNAL
+                    // `settings/outer` (QA stills, Iris on #1029): the beta's Outer cover test section follows the Outer display row.
+                    if outerAvail.leadsSettings && !outerAvail.testLeadsSettings && OuterCoverScope.showsReadingSection { ReadingCameraSection() }
+                    #endif
                     // Tabletop's panel is half a screen: the build version leads, so it is on screen
                     // without scrolling (Terry checks it to verify the build).
                     if duo.pose == .tabletop {
@@ -307,6 +316,7 @@ struct SettingsView: View {
 
                     #if INTERNAL
                     if BuildChannel.showsCrashTest { CrashTestSection() }
+                    if OuterCoverScope.showsReadingSection && !outerAvail.leadsSettings { ReadingCameraSection() }
                     if BuildChannel.showsOuterCoverCheck { OuterCoverCheckSection() }
                     #endif
 
@@ -468,6 +478,37 @@ private struct CrashTestSection: View {
             Text("Crash report test (TestFlight and development builds)")
         } footer: {
             Text("Checks whether Apple delivers a crash report when “Share with App Developers” is off. Reports can take up to a day to arrive.")
+        }
+    }
+}
+
+/// TestFlight beta only (ReadingCamera): the switch that keeps a small camera preview running so the outer cover can show while
+/// reading. Asks for camera access when first turned on.
+private struct ReadingCameraSection: View {
+    @AppStorage(ReadingCamera.key) private var switchOn = false
+    @AppStorage(ReadingCamera.visibleKey) private var visible = false
+
+    var body: some View {
+        Section {
+            Toggle("Keep the outer cover on while reading", isOn: $switchOn)
+                .frame(minHeight: 52)
+                .accessibilityIdentifier("readingCamera")
+                .onChange(of: switchOn) { _, on in
+                    // The session asks for access itself and starts once it is granted; a refusal turns the switch back off.
+                    guard on, AVCaptureDevice.authorizationStatus(for: .video) != .authorized else { return }
+                    Task {
+                        if !(await AVCaptureDevice.requestAccess(for: .video)) { switchOn = false }
+                    }
+                }
+            if switchOn {
+                Toggle("Show the camera preview", isOn: $visible)
+                    .frame(minHeight: 52)
+                    .accessibilityIdentifier("readingCameraVisible")
+            }
+        } header: {
+            Text("Outer cover test (TestFlight only)")
+        } footer: {
+            Text("A beta test. The camera runs while Playscribe is open, because iPhone shows the outer display only while the camera is in use. Nothing is recorded. Its preview is hidden; if the outer cover stays blank, turn on Show the camera preview. The camera light stays on and it uses more battery.")
         }
     }
 }

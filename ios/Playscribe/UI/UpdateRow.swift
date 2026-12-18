@@ -11,10 +11,12 @@ struct UpdateRowText: Equatable {
     /// What VoiceOver reads for the date: the year always, the month in full ("22 October 2026").
     var spokenDate: String
     var status: String?
+    /// bug-167: "Out on PC" or "Announced" before the date, in place of the PS5 line, once a likely update is 30 days old.
+    var lead: String?
     /// Honest-miss state 1: a PS5 patch with no notes found says "No notes", where the summary would be, and is never hidden.
     var noNotes = false
 
-    init(_ r: Release) {
+    init(_ r: Release, now: Date = .now) {
         let name = r.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
         // A PS5 row reads the PS5 headline, which drops a PC-only headline (docs/ps5-patch-data.md).
         let raw = (r.isPS5Listed ? r.ps5Headline : r.headline)?.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -30,14 +32,20 @@ struct UpdateRowText: Equatable {
         let day = r.isPS5Listed ? r.ps5Date : r.latestDate
         date = day.shortDay
         spokenDate = day.spokenDay
-        status = Self.status(r)
+        status = Self.status(r, now: now)
+        if r.ps5State == .onPS5, let stale = r.staleLikely(now: now) {
+            lead = stale.lead
+            date = stale.day.shortDay
+            spokenDate = "\(stale.lead) \(stale.day.spokenDay)"
+            status = nil
+        }
         noNotes = HonestMiss.hasNoNotes(r)
     }
 
     /// The PS5 line, from the PS5 row's state only (spec acceptance 3). Pending is never shown to the player.
-    static func status(_ r: Release) -> String? {
+    static func status(_ r: Release, now: Date = .now) -> String? {
         switch r.ps5State {
-        case .onPS5: PS5StatusLines.liveWords(r)   // "Likely on PS5" when assumed (bug-152)
+        case .onPS5: PS5StatusLines.liveWords(r, now: now)   // "Likely on PS5" when assumed (bug-152)
         case .announced: "Announced for PS5"
         case .reported: r.isPS4PlayingOnPS5 ? Release.ps4PlaysOnPS5 : "Reported on PS5"
         case .notPlanned: "Not planned for PS5"
@@ -83,13 +91,14 @@ struct UpdateRowLabel: View {
             }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(t.date).fixedSize()
+                    Text(t.lead.map { "\($0) \(t.date)" } ?? t.date).fixedSize()
                     Spacer(minLength: 0)
                     if let s = t.status { Text(s).fixedSize() }
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     // Never split inside the date at accessibility sizes: non-breaking spaces keep "16 Sep 2026" whole (Iris, #678).
-                    Text(t.date.replacingOccurrences(of: " ", with: "\u{00A0}"))
+                    Text((t.lead.map { $0 + " " } ?? "") + t.date.replacingOccurrences(of: " ", with: "\u{00A0}"))
+                        .fixedSize(horizontal: false, vertical: true)
                     if let s = t.status { Text(s).fixedSize(horizontal: false, vertical: true) }
                 }
             }

@@ -549,6 +549,22 @@ reasonmenu) # bug-164 (Jun, Takashi; Iris): the game page's status line names th
     launch -qaRoute playstatus/dawnwalker/content -UIPreferredContentSizeCategoryName $c; fold 120 portrait; sleep 5; menuopen; snap reasonmenu 4-menu-tabletop-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -E "railMenuRow|railMenuList|pose:" | head -20 | sed "s/^/reasonmenu menu-tabletop-$n: /"
   done ;;
+stalelikely) # bug-167 (Jun, Takashi; Nadia, Ezra): a likely update 40 days old reads "Out on PC <date>" (assumed) or "Announced <date>" (pending), never "Likely on PS5" and never a bare date: update page Closed std + AX5, Book std (game page row beside it), Tabletop std
+  for st in live-assumed live-pending; do
+    launch -qaRoute ps5-state/dawnwalker/$st/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 4; snap stalelikely 1-$st-closed-std
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|announced|likely on ps5" | head -4 | sed "s/^/stalelikely $st closed-std words: /"
+  done
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName $AX5; sleep 4; snap stalelikely 2-live-assumed-closed-AX5
+  # Iris on #1039: the update page's line drops the date on the PS5 day, and keeps the PC date when the days differ (olddiff); std and AX5.
+  for ax in std:UICTContentSizeCategoryL AX5:$AX5; do
+    launch -qaRoute ps5-state/dawnwalker/live-assumed/olddiff -UIPreferredContentSizeCategoryName ${ax#*:}; sleep 4; snap stalelikely 5-olddiff-closed-${ax%%:*}
+    sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely olddiff-${ax%%:*} words: /"
+  done
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5" | head -4 | sed "s/^/stalelikely closed-AX5 words: /"
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; snap stalelikely 3-live-assumed-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely book-std words: /"
+  launch -qaRoute ps5-state/dawnwalker/live-assumed/old -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 120 portrait; sleep 5; snap stalelikely 4-live-assumed-tabletop-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out on pc|likely on ps5|pose:" | head -6 | sed "s/^/stalelikely tabletop-std words: /" ;;
 releaseday) # bug-149: a game out TODAY in the Upcoming tab says "Out today" on the stage (eyebrow and line) and the tile, in every place
   launch -qaRoute library/upcoming-today -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 3; snap releaseday 1-closed-std
   sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "out today|not out yet" | head -6 | sed 's/^/releaseday closed-std words: /'
@@ -1375,6 +1391,24 @@ comeback) # s-09-comeback-page: Dawnwalker's comeback page (bug break: fixes fir
   done
   xcrun simctl ui "$UDID" content_size large; fold 0 portrait
   launch -qaRoute comeback/dawnwalker/finished; sleep 4; snap comeback 7-closed-finished-std ;;
+comeback173) # bug-173 (Jun, Leah; Iris): the comeback page makes the case to return: What this update brings under the stage, the Gallery
+  # from the game page's media, See what's new (opens the newest update, status unchanged), I'm playing again with Undo, Remind me.
+  # Closed std + AX5, Book std (no empty half), Tabletop std, a break back-dated 3 months, and an Update with fixes stand-in.
+  words() { sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "brings|see what|playing again|marked as playing|undo|remind me|gallery|no fixes|back to|pose:" | head -12 | sed "s/^/comeback173 $1: /"; }
+  fold 0 portrait; sleep 2
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5; snap comeback173 1-closed-std; words closed-std
+  scroll_end 233,560 233,160 comeback173-std; snap comeback173 2-closed-end-std; words closed-end-std
+  sim-use tap "#comebackPlayingAgain" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap comeback173 3-closed-playing-again-std; words closed-after-tap
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName $AX5; sleep 5; snap comeback173 4-closed-AX5; words closed-AX5
+  launch -qaRoute comeback/dawnwalker/waiting/3months -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5; snap comeback173 5-closed-3months-std; words closed-3months
+  launch -qaRoute comeback/dawnwalker/bug/mixed -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 5; snap comeback173 6-book-mixed-std; words book-std
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; fold 90 landscape-left; sleep 3; fold 90 portrait
+  for k in $(seq 1 15); do sim-use ui --device "$UDID" 2>/dev/null | grep -q 'is smaller than the' || break; sleep 2; done
+  sleep 2; snap comeback173 7-tabletop-std; words tabletop-std
+  fold 0 portrait; sleep 2
+  launch -qaRoute comeback/dawnwalker/bug/major -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 5
+  sim-use tap "#comebackSeeWhatsNew" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 3; snap comeback173 8-closed-see-whats-new-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "simulated|taking a break|playing now" | head -6 | sed "s/^/comeback173 after-see-whats-new: /" ;;
 video) # row 9: hinge sweep recording with frame timing
   launch -qaRoute library/playing; fold 180 landscape-left
   sim-use record-video --device "$UDID" --fps 60 --output "$OUT/$SHA-video-sweep.mp4" >/dev/null 2>&1 & rp=$!

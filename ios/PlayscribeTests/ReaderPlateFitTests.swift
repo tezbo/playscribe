@@ -71,4 +71,28 @@ struct ReaderPlateFitTests {
         #expect(!AppModel.nameCarriesVersion("Respec with Draught of Mind", version: "9.9"))
         #expect(!AppModel.nameCarriesVersion("Update 9.9", version: nil))
     }
+
+    /// The headline is the last text the plate cuts: three lines at accessibility sizes, then two, then one, each only after the
+    /// body line, the update name and the title have stepped down (bug-tabletop-update-page-headline-cut).
+    @Test func headlineStepsThreeToTwoToOneAfterEverythingElse() {
+        let levels = ReaderPlateFit.levels
+        #expect(ReaderBody.axHeadlineLines == 3)
+        let two = levels.firstIndex { $0.subtitleLines == 2 }!
+        let one = levels.firstIndex { $0.subtitleLines == 1 }!
+        let titleCut = levels.firstIndex { $0.titleLines == 1 }!
+        let nameCut = levels.firstIndex { $0.nameLines == 1 }!
+        #expect(nameCut < titleCut && titleCut <= two && two < one)
+        #expect(levels.dropFirst(one).allSatisfy { $0.subtitleLines == 1 })
+    }
+
+    /// bug-tabletop-update-page-headline-cut: the headline keeps its second line while the type cap tightens, and is cut to one line
+    /// only at the smallest cap (diagnostic: Dawnwalker AX5 ended on the last level with 37 pt to spare).
+    @Test func typeCapTightensBeforeTheHeadlineLosesItsSecondLine() {
+        let levels = ReaderPlateFit.levels
+        let one = levels.firstIndex { $0.subtitleLines == 1 }!
+        let smallest = levels.map(\.typeCap).min()!
+        #expect(levels[one].typeCap == smallest)
+        #expect(levels[..<one].contains { $0.subtitleLines == 2 && $0.typeCap < .accessibility5 })
+        #expect(one == levels.count - 1)
+    }
 }

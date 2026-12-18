@@ -138,6 +138,11 @@ enum ReaderBody {
     /// half empty ("Introduced Brittle Ice, a fragile ice block that cracks…" with room beside it, Jun beta 3 still 17), so
     /// its character ceiling is the two lines and the line cap does the rest.
     static let headlineLimit = 130
+    /// bug-tabletop-update-page-headline-cut (Jun, Takashi): at accessibility sizes the stage drew the headline on one line
+    /// ("Power to Thrusters trait lasts for 15s…") with 100 pt of empty stage above the plate. It starts on three whole-word
+    /// lines and the plate fit (ReaderPlateFit) steps it to two and then one only when the room needs it, after the body line, the
+    /// update name and the title.
+    static let axHeadlineLines = 3
     static func title(_ t: String, limit: Int = titleLimit) -> String {
         guard t.count > limit else { return t }
         let head = String(t.prefix(limit))
@@ -159,6 +164,7 @@ struct TabletopReaderStage: View {
     /// The stage's height for the text block, and the plate's fit level (ReaderPlateFit), 0 = the full plate.
     @State private var stageRoom: CGFloat = 0
     @State private var plateLevel = 0
+    @State private var plateHeight: CGFloat = 0
     @State private var stageWidth: CGFloat = 0
 
     /// The room right of the text panel (16 pt margin, up to 560 pt, 24 pt gap, 16 pt margin): the tile is 240 pt at most and
@@ -227,18 +233,21 @@ struct TabletopReaderStage: View {
                         let chip = status.version != nil ? PS5StatusLines.buildChip(r) : nil
                         // bug-156 item 14 (Iris): the date follows the version on this line, the same 8 pt gap the eyebrow had,
                         // no dot; under it when the row is too wide.
-                        let date = (r.isPS5Listed ? r.ps5Date : r.latestDate).dayMonthOrYear
+                        // bug-167: an old likely update shows "Out on PC" or "Announced" here, and the date that follows is that day.
+                        let stale = r.staleLikely()
+                        let date = (stale?.day ?? (r.isPS5Listed ? r.ps5Date : r.latestDate)).dayMonthOrYear
+                        let words = stale?.lead ?? status.primary
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 8) {
                                 HStack(spacing: 12) {
-                                    Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                                    Text(words).font(PlayscribeFont.subheadline.weight(.semibold))
                                     // Iris: two bare numbers run together, so a version that the date follows ends with a comma.
                                     if let n = chip { Text(n.keepingVersionsTogether + ",").font(PlayscribeFont.subheadline).monospacedDigit() }
                                 }
                                 Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8)).fixedSize()
                             }
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(status.primary).font(PlayscribeFont.subheadline.weight(.semibold))
+                                Text(words).font(PlayscribeFont.subheadline.weight(.semibold))
                                 if let n = chip { Text(n.keepingVersionsTogether).font(PlayscribeFont.subheadline).monospacedDigit() }
                                 Text(date).font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeColor.textPrimary.opacity(0.8))
                             }
@@ -352,13 +361,14 @@ struct TabletopReaderStage: View {
                 // in every pose). The stage takes no touches, so it cannot scroll. VoiceOver and the full text keep everything.
                 let fit = ReaderPlateFit.levels[min(plateLevel, ReaderPlateFit.levels.count - 1)]
                 readerPlate(section, release: release, titleLines: fit.titleLines ?? (typeSize.isAccessibilitySize ? 2 : 4),
-                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? 1 : 2), dropsBody: fit.dropsBody,
+                            subtitleLines: fit.subtitleLines ?? (typeSize.isAccessibilitySize ? ReaderBody.axHeadlineLines : 2), dropsBody: fit.dropsBody,
                             nameLines: fit.nameLines)
                     .dynamicTypeSize(...fit.typeCap)
                     .fixedSize(horizontal: false, vertical: true)
                     // Keyed on the level too, so a step that leaves the height unchanged (a title already on one line) is
                     // measured again and steps on.
                     .onGeometryChange(for: ReaderPlateFit.Measure.self) { ReaderPlateFit.Measure(level: plateLevel, height: $0.size.height) } action: { m in
+                        plateHeight = m.height
                         let next = ReaderPlateFit.next(level: m.level, plateHeight: m.height, room: stageRoom - duo.clearance(forBottom: stageBottom))
                         if next != plateLevel { plateLevel = next }
                     }
@@ -386,6 +396,14 @@ struct TabletopReaderStage: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in if abs(w - stageWidth) > 0.5 { stageWidth = w } }
+        // Internal runs only (-qaRoute): where the plate fit ended (bug-tabletop-update-page-headline-cut diagnostic), for the Duo scenario's UI tree.
+        .overlay(alignment: .topLeading) {
+            if ProcessInfo.processInfo.arguments.contains("-qaRoute") {
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityLabel("platefit level=\(plateLevel) plate=\(Int(plateHeight)) stageRoom=\(Int(stageRoom)) clearance=\(Int(duo.clearance(forBottom: stageBottom))) stageBottom=\(Int(stageBottom)) size=\(String(describing: typeSize))")
+            }
+        }
         .animation(.easeInOut(duration: 0.2), value: index)
         // Its parts stay separate elements, so the release title is findable (J-4).
         .accessibilityElement(children: .contain)
@@ -525,8 +543,12 @@ nonisolated enum ReaderPlateFit {
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true),
         Level(titleLines: nil, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: nil, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
-        Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility3, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility5, dropsBody: true, nameLines: 1),
+        // bug-tabletop-update-page-headline-cut (diagnostic cc87803, Dawnwalker at AX5: the fit ended on its last level, plate 230 pt in a
+        // 267 pt room, so a second headline line would have fit at that size): the type is capped before the headline loses its second
+        // line, so the headline is cut only when two lines do not fit even at the smallest cap.
+        Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility3, dropsBody: true, nameLines: 1),
+        Level(titleLines: 1, subtitleLines: 2, typeCap: .accessibility1, dropsBody: true, nameLines: 1),
         Level(titleLines: 1, subtitleLines: 1, typeCap: .accessibility1, dropsBody: true, nameLines: 1),
     ]
 

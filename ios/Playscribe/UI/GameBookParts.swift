@@ -298,7 +298,7 @@ struct ReleasePage: View {
     var body: some View {
         let r = release
         let ps5Page = r.isPS5Listed
-        let status = inPlace ? PS5StatusLines.inPlace(r) : PS5StatusLines(r)
+        let status = PS5StatusLines.page(r, inPlace: inPlace)
         VStack(alignment: .leading, spacing: 12) {
             // Tabletop only: the header is capped at AX3 when the setting is AX4 or AX5, so the lower half is not all header; the notes
             // below keep the reader's full size (Iris, #529: AX5 still gates).
@@ -597,29 +597,7 @@ struct GameBasicsView: View {
                 }
             }
             if !videos.isEmpty {
-                ForEach(videos, id: \.youtubeId) { v in
-                    Button { model.trailer = (v.youtubeId, v.name, game.id) } label: {
-                        // At accessibility sizes the thumbnail sits above the title, so the title has the whole column and a word
-                        // like "Cinematic" is not cut by letter beside a 112 pt picture (Iris, r054 Closed AX5).
-                        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
-                        layout {
-                            AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(v.youtubeId)/mqdefault.jpg")) { $0.resizable().scaledToFill() } placeholder: { PlayscribeRole.surface }
-                                .frame(width: 112, height: 63)
-                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                .overlay { Image(systemName: "play.fill").foregroundStyle(.white) }
-                            // Whole words only (G-8): a plain lineLimit cut "E3 2018 Open Be…" mid-word (The Crew 2, Closed AX5).
-                            WholeWordText(text: v.name.gluingTrailingNumeral, font: PlayscribeFont.subheadline, lines: typeSize.isAccessibilitySize ? 4 : 2)
-                            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                        }
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Play \(v.name)")
-                    // A stable id for QA in every pose but Tabletop, where the lower panel's playTrailer row stands in (Iris on #554).
-                    .accessibilityIdentifier("trailerPlay-\(v.youtubeId)")
-                    .tappableFrame()
-                }
+                ForEach(videos, id: \.youtubeId) { v in TrailerRow(video: v, gameID: game.id) }
             }
             // The slot is always reserved: when the details did not load, say so and offer Retry.
             if info == nil, let id = game.igdbID, store.failedShards.contains(id % 100) {
@@ -1762,6 +1740,41 @@ struct GenreLink: View {
         .accessibilityLabel("\(genre). Shows your \(genre) games")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("genreLink-\(genre)")
+        .tappableFrame()
+    }
+}
+
+/// One trailer row as About lists it: thumbnail with a play glyph, then the title; plays in the app's own player (R-11). Shared with the
+/// comeback page's Gallery (bug-173, Iris: the same rows, not a second pattern).
+struct TrailerRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var video: GameBasics.Video
+    var gameID: String
+    /// The identifier prefix: About keeps "trailerPlay-" for QA.
+    var idPrefix = "trailerPlay-"
+
+    var body: some View {
+        Button { model.trailer = (video.youtubeId, video.name, gameID) } label: {
+            // At accessibility sizes the thumbnail sits above the title, so the title has the whole column and a word
+            // like "Cinematic" is not cut by letter beside a 112 pt picture (Iris, r054 Closed AX5).
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(video.youtubeId)/mqdefault.jpg")) { $0.resizable().scaledToFill() } placeholder: { PlayscribeRole.surface }
+                    .frame(width: 112, height: 63)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .overlay { Image(systemName: "play.fill").foregroundStyle(.white) }
+                // Whole words only (G-8): a plain lineLimit cut "E3 2018 Open Be…" mid-word (The Crew 2, Closed AX5).
+                WholeWordText(text: video.name.gluingTrailingNumeral, font: PlayscribeFont.subheadline, lines: typeSize.isAccessibilitySize ? 4 : 2)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Play \(video.name)")
+        // A stable id for QA in every pose but Tabletop, where the lower panel's playTrailer row stands in (Iris on #554).
+        .accessibilityIdentifier("\(idPrefix)\(video.youtubeId)")
         .tappableFrame()
     }
 }
