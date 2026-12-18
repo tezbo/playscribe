@@ -1552,6 +1552,12 @@ final class AppModel {
             if parts.first == "quiet" { data.quietHours = QuietHours() }
             // `settings/outer`: shows the Outer display row, which a real Duo shows only once the system offers the display.
             if parts.first == "outer" { OuterCoverAvailability.shared.seen = true; OuterCoverAvailability.shared.leadsSettings = true }
+            // `settings/outer/on`: the Outer cover test's two switches on, for stills (the simulator never runs the camera).
+            if parts.first == "outer", parts.dropFirst().first == "on" {
+                UserDefaults.standard.set(true, forKey: ReadingCamera.key)
+                UserDefaults.standard.set(true, forKey: ReadingCamera.visibleKey)
+                if parts.dropFirst(2).first == "test" { OuterCoverAvailability.shared.testLeadsSettings = true }
+            }
         case "tag" where parts.count == 1: if let v = Verification(rawValue: parts[0]) { tagExplainer = v }
         case "library":
             nav.tab = .library; nav.gameID = nil

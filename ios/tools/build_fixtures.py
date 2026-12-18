@@ -176,7 +176,9 @@ catalog = [
      "platforms": ["ps5", "pc", "xboxSeries"], "releaseDate": "2026-09-03", "igdbID": igdb("dawnwalker"),
      "coverAsset": "dw-cover", "heroAsset": "dw-gameart-16x9", "featureAsset": "dw-wall-1736593755", "tones": ["#b2300f", "#1a0906"], "coverage": "full",
      "chapterArt": {"companion": ["dw-kv-16x9", "dw-kv-9x16"],
-                    "world": ["dw-wall-1736593755", "dw-wall-1736593755"], "default": ["dw-gameart-16x9", "dw-gameart-9x16"]}},
+                    "world": ["dw-wall-1736593755", "dw-wall-1736593755"], "default": ["dw-gameart-16x9", "dw-gameart-9x16"]},
+     # Scene 2 outer cover (docs/cover-motion-open.md): the official Steam launch trailer, streamed; 46.3-55.3 s is cut to cut.
+     "outerLoop": {"url": "https://video.akamai.steamstatic.com/store_trailers/3751260/1308251755/2d3a4e008fed48ebffdcb03c2211f247bfa8db5f/1789143674/hls_264_master.m3u8", "startSec": 46.3, "endSec": 55.3}},
     {"id": "kcd2", "name": "Kingdom Come: Deliverance II", "developer": "Warhorse Studios", "publisher": "Deep Silver",
      "platforms": ["ps5", "pc", "xboxSeries"], "releaseDate": "2025-02-04", "igdbID": igdb("kcd2"),
      "coverAsset": "kcd2-cover", "heroAsset": "kcd2-hero", "tones": ["#6d7f99", "#1d1a16"], "coverage": "partial"},
