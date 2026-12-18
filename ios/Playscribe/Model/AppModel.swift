@@ -2137,6 +2137,9 @@ final class AppModel {
             case "playing": setPlayStatus(parts[0], .playing)
             case "break": setPlayStatus(parts[0], .onBreak(reason: nil, since: aug))
             case "reason": setPlayStatus(parts[0], .onBreak(reason: .bug, since: aug))
+            // bug-164: the other two reasons, for the status line stills.
+            case "content": setPlayStatus(parts[0], .onBreak(reason: .waitingForContent, since: aug))
+            case "drifted": setPlayStatus(parts[0], .onBreak(reason: .drifted, since: aug))
             case "finished": setPlayStatus(parts[0], .finished(since: aug))
             case "still": setPlayStatus(parts[0], .playing); qaForceStillPlaying = true
             default: break
