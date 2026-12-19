@@ -19,7 +19,7 @@ Your Duo checks for 0.7.0 beta 6
 9. Spoilers: on an update with hidden lines, plain fixes such as crashes, text and "PC:" lines are readable. Story lines stay hidden until you tap.
 10. Open Ghost of Tsushima or Fall Guys, games whose notes Playscribe can’t read. The newest update offers a row that opens the official notes page.
 11. Outside screen: Settings, Outer cover test, switch it on. Say whether the outside screen shows the cover while you read, with the camera preview hidden and shown.
-12. Coming back: put an owned game on "Taking a break". After its next PS5 update, its page shows a "Since your break" row; the page it opens says what changed and ends with "Jump back in".
+12. Coming back: put an owned game on "Taking a break". After its next PS5 update, its page shows a "Since your break" row; the page it opens says what changed and ends with an "I’m playing again" button.
 
 Known in this beta
 - Some long studio lists inside a spoiler box are still hidden as a whole. That fix follows without a new build.
