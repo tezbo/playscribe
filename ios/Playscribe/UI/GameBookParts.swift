@@ -239,51 +239,28 @@ struct FadeMask: ViewModifier {
     }
 }
 
-/// Step 3 of the ladder, for a game with no wide art (bug-197, Iris): no blur. The band is one flat colour, the cover's dominant
-/// hue darkened until the title on it measures at least 4.5:1 (CoverTone). The cover sits sharp at the leading margin at the band's
-/// height less 16 pt above and below, with a hairline edge and a soft shadow; the title sits beside it, or below it in a narrow
-/// column. Same in every pose, light and dark (the band is a hero ground, so the title is the on-dark cream in both).
+/// Step 3 of the ladder, for a game with no wide art (bug-197, Iris): no blur, no title (the page title sits right below). The
+/// band is one flat colour, the cover's dominant hue darkened until light text on it measures at least 4.5:1 (CoverTone), and the
+/// cover sits sharp in its centre at the band's height less 16 pt above and below, with a hairline edge and a soft shadow, like a
+/// boxed game on a plain shelf. The band is a hero ground: the same in light and dark, with light status content over it.
 struct CoverHeader: View {
     var game: CatalogGame?
     var asset: String?
     @State private var image: UIImage?
     @State private var tone: Color?
     static let margin: CGFloat = 16
-    /// Below this width the title goes under the cover.
-    static let besideMinWidth: CGFloat = 300
 
     var body: some View {
         GeometryReader { geo in
-            let h = geo.size.height
-            let beside = geo.size.width >= Self.besideMinWidth
-            ZStack(alignment: .leading) {
+            ZStack {
                 (tone ?? PlayscribeColor.heroGround)
-                if beside {
-                    HStack(alignment: .center, spacing: 16) {
-                        coverView.frame(height: max(0, h - Self.margin * 2))
-                        title(lines: 2).frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .padding(.horizontal, 20)
-                } else {
-                    VStack(alignment: .leading, spacing: 8) {
-                        coverView.frame(height: max(0, (h - Self.margin * 2) * 0.6))
-                        title(lines: 1)
-                    }
-                    .padding(.horizontal, 20)
-                }
+                coverView.frame(height: max(0, geo.size.height - Self.margin * 2))
             }
-            .frame(width: geo.size.width, height: h)
+            .frame(width: geo.size.width, height: geo.size.height)
             .clipped()
         }
+        .statusBarArt("cover band")
         .task(id: asset ?? game?.coverURL?.absoluteString ?? "") { await loadTone() }
-    }
-
-    private func title(lines: Int) -> some View {
-        Text(game?.name ?? "")
-            .font(PlayscribeFont.headline)
-            .foregroundStyle(PlayscribeColor.onDarkText)
-            .lineLimit(lines)
-            .truncationMode(.tail)
     }
 
     @ViewBuilder private var coverView: some View {
