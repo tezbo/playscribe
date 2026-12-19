@@ -1,3 +1,4 @@
+import OSLog
 import SwiftUI
 
 /// Official news headlines per game (0.5.0 item 17, PR 1): title, date, "Official", opens in the
@@ -20,6 +21,7 @@ final class NewsStore {
     private(set) var failed: Set<String> = []
     private(set) var loaded: Set<String> = []
     @ObservationIgnored private var index: FeedClient.Index?
+    nonisolated static let log = Logger(subsystem: "co.codeconnectors.playscribe", category: "news")
 
     private struct File: Decodable {
         var items: [NewsItem]
@@ -45,17 +47,23 @@ final class NewsStore {
         if qaAlwaysFail { failed.insert(gameID); loaded.insert(gameID); return }
         if items[gameID] == nil, let raw = try? Data(contentsOf: Self.cacheURL(gameID)),
            let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items }
-        if index == nil { index = (try? await FeedClient.fetch("index.json", as: FeedClient.Index.self))?.0 }
+        if index == nil {
+            do { index = try await FeedClient.fetch("index.json", as: FeedClient.Index.self).0 }
+            catch { Self.log.error("news: index failed for \(gameID, privacy: .public): \(String(describing: error), privacy: .public)") }
+        }
         guard let entry = index?.games.first(where: { $0.id == gameID }) ?? index?.games.first(where: { igdbID != nil && $0.igdbId == igdbID }) else {
             if index == nil { failed.insert(gameID) } else { items[gameID] = items[gameID] ?? [] }
             loaded.insert(gameID)
             return
         }
-        if let (file, raw) = try? await FeedClient.fetch("news/\(entry.id).json", as: File.self) {
+        do {
+            let (file, raw) = try await FeedClient.fetch("news/\(entry.id).json", as: File.self)
             try? raw.write(to: Self.cacheURL(gameID), options: .atomic)
             items[gameID] = file.items
-        } else if items[gameID] == nil {
-            failed.insert(gameID)
+            Self.log.notice("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public): \(file.items.count) items")
+        } catch {
+            Self.log.error("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public) failed: \(String(describing: error), privacy: .public)")
+            if items[gameID] == nil { failed.insert(gameID) }
         }
         loaded.insert(gameID)
     }
