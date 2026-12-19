@@ -216,7 +216,7 @@ struct GalleryThumb: View {
     }
 }
 
-/// One Official videos row: the thumbnail, with a play badge when it plays in the app (Iris on #551), and the title.
+/// One Videos row: the thumbnail, with a play badge when it plays in the app (Iris on #551), and the title.
 struct GalleryVideoRow: View {
     var item: GalleryItem
     var playable: Bool
@@ -285,7 +285,7 @@ struct GalleryChapter: View {
                 }
             }
             if !videos.isEmpty {
-                SectionHeader(title: "Official videos")
+                SectionHeader(title: "Videos")
                 ForEach(videos) { v in
                     if v.youtubeID != nil {
                         // Plays in the app's own player (R-11), never handed to YouTube (Terry, 19 Nov).
