@@ -1,3 +1,4 @@
+import OSLog
 import SwiftUI
 
 /// R-7 (0.5.6 redesign, Card C; spec.md "Game page", s3.png, poses-g1.png): the game page in the one-column poses (Closed, and
@@ -27,6 +28,7 @@ struct GamePageColumn: View {
 
     /// Spec: "reading width capped at 600 pt" on the open display; Closed is narrower than that anyway.
     static let readingWidth: CGFloat = 600
+    nonisolated static let log = Logger(subsystem: "co.codeconnectors.playscribe", category: "gamepage")
 
     var body: some View {
         let section = model.section(gameID)
@@ -101,7 +103,12 @@ struct GamePageColumn: View {
         // starts at its top, under the pinned bar, or where it is if the bar has not reached the top.
         .onChange(of: section) { old, new in
             saveListPlace(old, readerScrolled: true)
-            if !restore(new), barPinned { position.scrollTo(id: "sectionTop", anchor: .top) }
+            let restored = restore(new)
+            // bug-195 follow-up (SectionBarTests on #1066): News, now always shown, swapped a long update list for a short page while
+            // scrolled 3,252 pt down; the scroll to the lazily built "sectionTop" id left the old offset, past the new content, and the
+            // bar and page drew blank (the bug-193 shape). Go back to the section's top by offset, as Book's Contents does.
+            if !restored, liveOffset > anchorY { position.scrollTo(y: max(0, anchorY)) }
+            Self.log.notice("section \(old.rawValue, privacy: .public) -> \(new.rawValue, privacy: .public): offset \(Int(liveOffset)) anchor \(Int(anchorY)) pinned \(barPinned) restored \(restored)")
         }
         .background(PlayscribeRole.bg)
         .foldAudited()

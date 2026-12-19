@@ -16,18 +16,19 @@ struct GameSectionsTests {
 
     @Test func emptySectionsHideButWhatsNewAndMyBookStay() {
         let c = C(worldEntries: 0, tipEntries: 0, newsCount: 0, galleryItems: 0)
-        #expect(GameSections.visible(c) == [.updates] + (GameSections.myBookEnabled ? [.mybook] : []))
+        #expect(GameSections.visible(c) == [.updates, .news] + (GameSections.myBookEnabled ? [.mybook] : []))
     }
 
-    @Test func newsShowsWhileLoadingOrFailedAndHidesOnlyWhenLoadedEmpty() {
+    /// bug-195 (product owner, beta 6): GTA VI showed no News tab; a game with no headlines keeps the tab and says "No news yet".
+    @Test func newsAlwaysShows() {
         #expect(GameSections.visible(C(newsCount: nil)).contains(.news))
-        #expect(!GameSections.visible(C(newsCount: 0)).contains(.news))
+        #expect(GameSections.visible(C(newsCount: 0)).contains(.news))
         #expect(GameSections.visible(C(newsCount: 1)).contains(.news))
     }
 
     @Test func newsOnScreenNeverVanishesUnderTheReader() {
         #expect(GameSections.visible(C(newsCount: 0), current: .news).contains(.news))
-        #expect(!GameSections.visible(C(newsCount: 0), current: .updates).contains(.news))
+        #expect(GameSections.visible(C(newsCount: 0), current: .updates).contains(.news))
     }
 
     @Test func eitherKindOfEntryShowsCompanion() {

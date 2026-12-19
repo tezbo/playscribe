@@ -38,7 +38,8 @@ enum GameSections {
             switch s {
             case .updates: return true
             case .mybook: return myBookEnabled
-            case .news: return current == .news || (c.newsCount.map { $0 > 0 } ?? true)
+            // bug-195: News always shows; a game with no headlines says so there ("No news yet"), never a missing tab.
+            case .news: return true
             case .companion, .world: return c.worldEntries + c.tipEntries + c.companionLinks > 0
             case .gallery: return c.galleryItems > 0
             }

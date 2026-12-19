@@ -1149,6 +1149,13 @@ final class AppModel {
         var out: [GalleryItem] = []
         if let h = g.heroAsset { out.append(GalleryItem(id: "\(gameID)-hero", gameID: gameID, kind: .artwork, asset: h, title: "Key art", alt: "\(g.name) key art")) }
         if let c = g.coverAsset { out.append(GalleryItem(id: "\(gameID)-cover", gameID: gameID, kind: .artwork, asset: c, title: "Cover", alt: "\(g.name) cover")) }
+        // bug-195/196 (product owner, beta 6: GTA VI had no Gallery): the feed's official videos for every game the bundled gallery lacks,
+        // the launch trailer first, as the game's basics list them. They play in our player (R-11).
+        let videos = g.igdbID.flatMap { GameInfoStore.shared.basics[$0]?.videos } ?? []
+        out += videos.map { v in
+            GalleryItem(id: "\(gameID)-yt-\(v.youtubeId)", gameID: gameID, kind: .video, asset: "", title: v.name, alt: "\(g.name): \(v.name)",
+                        href: "https://www.youtube.com/watch?v=\(v.youtubeId)")
+        }
         return out
     }
 

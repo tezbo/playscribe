@@ -187,16 +187,22 @@ struct PageArtBand: View {
     var body: some View {
         let game = model.game(gameID)
         let asset = model.backdrop(gameID, chapter: model.section(gameID), tall: false)
-        let coverOnly = asset != nil && asset == game?.coverAsset && asset != game?.heroAsset
+        // bug-197 (product owner, beta 6: Baldur's Gate 3 "was never fixed"): a bundled cover with no bundled key art drew the small
+        // cover on a blur even when the index has the game's wide key art. The wide art wins; the cover header is only for a game
+        // with no wide art anywhere.
+        // A cover the player picked in Gallery stays their pick.
+        let wide = game?.heroArtURL != nil && model.data.selectedArtwork[gameID] == nil
+        let coverOnly = asset != nil && asset == game?.coverAsset && asset != game?.heroAsset && !wide
+        let artAsset = asset != nil && asset == game?.coverAsset && asset != game?.heroAsset && wide ? nil : asset
         let hasArt = asset != nil || game?.heroArtURL != nil || game?.coverURL != nil
         Group {
-            if coverOnly || (asset == nil && game?.heroArtURL == nil && game?.coverURL != nil) {
+            if coverOnly || (asset == nil && !wide && game?.coverURL != nil) {
                 // Closed: the band runs on under the rail, so the thumbnail keeps clear of that strip (bug-076, Quinn on 381234).
                 CoverHeader(game: game, asset: asset)
             } else {
                 // bug-189 (Iris): a centre crop of wide key art in this short band cut the heads off (GTA VI's Jason and Lucia,
                 // product owner on beta 5); the crop holds 30% down (15% in a short band), or the game's own headerFocusY.
-                ArtView(asset: asset, game: game, cropAnchor: Self.cropAnchor(game, bandHeight: Self.height(pose: duo.pose, landscape: duo.isLandscape, ax: typeSize.isAccessibilitySize)))
+                ArtView(asset: artAsset, game: game, cropAnchor: Self.cropAnchor(game, bandHeight: Self.height(pose: duo.pose, landscape: duo.isLandscape, ax: typeSize.isAccessibilitySize)))
                     .modifier(hasArt ? FadeMask() : FadeMask(enabled: false))
             }
         }
@@ -233,35 +239,49 @@ struct FadeMask: ViewModifier {
     }
 }
 
-/// Step 3 of the ladder: the portrait cover on the right at about 60% of the header height,
-/// over a heavily blurred, darkened copy of itself, in the same faded treatment.
+/// Step 3 of the ladder, for a game with no wide art (bug-197, Iris): no blur, no title (the page title sits right below). The
+/// band is one flat colour, the cover's dominant hue darkened until light text on it measures at least 4.5:1 (CoverTone), and the
+/// cover sits sharp in its centre at the band's height less 16 pt above and below, with a hairline edge and a soft shadow, like a
+/// boxed game on a plain shelf. The band is a hero ground: the same in light and dark, with light status content over it.
 struct CoverHeader: View {
     var game: CatalogGame?
     var asset: String?
-    @Environment(\.colorScheme) private var scheme
-    /// bug-076 (Iris, Tomb Raider: Catalyst): a warm, dim wash of the cover's colours across the whole full-bleed band (scaled past the
-    /// edges so the blur has no smear), the thumbnail at the leading margin like a book on a shelf: clear of the rail and housing in
-    /// every pose by construction.
+    @State private var image: UIImage?
+    @State private var tone: Color?
+    static let margin: CGFloat = 16
+
     var body: some View {
         GeometryReader { geo in
-            ZStack(alignment: .leading) {
-                cover.scaledToFill().frame(width: geo.size.width, height: geo.size.height).clipped()
-                    .scaleEffect(1.3).blur(radius: 40).clipped()
-                Color.black.opacity(scheme == .dark ? 0.55 : 0.45)
-                cover.scaledToFit().frame(height: geo.size.height * 0.6).padding(.leading, 20)
+            ZStack {
+                (tone ?? PlayscribeColor.heroGround)
+                coverView.frame(height: max(0, geo.size.height - Self.margin * 2))
             }
             .frame(width: geo.size.width, height: geo.size.height)
             .clipped()
         }
-        // Dark: only the bottom fade into the page. The leading fade would dim the thumbnail the band is built around.
-        .modifier(FadeMask(enabled: false))
+        .statusBarArt("cover band")
+        .task(id: asset ?? game?.coverURL?.absoluteString ?? "") { await loadTone() }
     }
 
-    @ViewBuilder private var cover: some View {
-        if let asset { Image(asset).resizable() }
-        else if let url = game?.coverURL {
-            AsyncImage(url: url) { $0.resizable() } placeholder: { PlayscribeRole.surface }
-        } else { PlayscribeRole.surface }
+    @ViewBuilder private var coverView: some View {
+        Group {
+            if let image { Image(uiImage: image).resizable() }
+            else if let asset { Image(asset).resizable() }
+            else { PlayscribeColor.onDarkSelectedFill.aspectRatio(3.0 / 4.0, contentMode: .fit) }
+        }
+        .scaledToFit()
+        .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).strokeBorder(Color.white.opacity(0.18), lineWidth: 0.5))
+        .shadow(color: .black.opacity(0.35), radius: 8, y: 3)
+    }
+
+    private func loadTone() async {
+        var img: UIImage?
+        if let asset { img = UIImage(named: asset) }
+        else if let url = game?.coverURL { img = await CoverImageCache.shared.load(url, maxPixel: 480) }
+        guard let img else { return }
+        image = asset == nil ? img : nil
+        if let c = CoverTone.dominant(img) { tone = Color(uiColor: CoverTone.band(for: c)) }
     }
 }
 
@@ -1370,7 +1390,7 @@ struct TabletopGalleryList: View {
 
     private func row(_ item: GalleryItem, badge: String?, selected: Bool) -> some View {
         HStack(spacing: 12) {
-            Image(item.asset).resizable().scaledToFill().frame(width: 72, height: 40)
+            GalleryThumb(item: item).frame(width: 72, height: 40)
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 .overlay {
                     if let badge {
