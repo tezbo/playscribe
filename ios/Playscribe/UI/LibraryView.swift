@@ -1563,7 +1563,23 @@ struct TileCaption: View {
     }
 
     private static func word(_ text: String, action: Bool) -> some View {
-        Text(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary).fixedSize(horizontal: false, vertical: true)
+        wholeWords(text).foregroundStyle(action ? PlayscribeRole.action : PlayscribeRole.textSecondary)
+    }
+
+    /// One line if it fits; else one word per line; else the words scaled down a little on one line each; only then a plain wrap.
+    /// A word is never cut inside ("updat / e" under a narrow Book tile at AX5, bug-191).
+    private static func wholeWords(_ text: String) -> some View {
+        let words = text.split(separator: " ").map(String.init)
+        return ViewThatFits(in: .horizontal) {
+            Text(text).lineLimit(1).fixedSize(horizontal: true, vertical: true)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).fixedSize(horizontal: true, vertical: true) }
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(words.enumerated()), id: \.offset) { Text($0.element).lineLimit(1).minimumScaleFactor(0.7) }
+            }
+            Text(text).fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     /// "lead date" on one line; else the lead on its own line above the date; else (a lead that is only context) the date alone.
@@ -1583,8 +1599,8 @@ struct TileCaption: View {
                 if action {
                     // "New update" must show: let its two words wrap whole, then the date.
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(lead).foregroundStyle(PlayscribeRole.action).fixedSize(horizontal: false, vertical: true)
-                        Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        Self.wholeWords(lead).foregroundStyle(PlayscribeRole.action)
+                        Self.wholeWords(date).foregroundStyle(PlayscribeRole.textSecondary)
                     }
                 } else {
                     Text(date).foregroundStyle(PlayscribeRole.textSecondary).lineLimit(3).fixedSize(horizontal: false, vertical: true)
