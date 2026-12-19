@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isPopular } from './popular.ts'
 import { plusTitleKey } from './plusAuto.ts'
 import { feedContractProblems } from './contract.ts'
 import { registry as defaultRegistry, steamAppIdOf, type Registry } from './registry.ts'
@@ -25,20 +26,15 @@ export const releaseProblems = (r: any): string[] => {
   return out
 }
 
-const popularIgdbIds = (): Set<number> => {
-  try { return new Set((JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')) as { ids: number[] }).ids) } catch { return new Set() }
-}
-
 /** A game page is never blank: every game in the index has a release, or an official link (registry `links`, or a Steam page whose news is the patch-notes link). */
 export const coverageProblems = (index: { games: { id: string; igdbId?: number | null; releaseCount?: number }[] }, reg: Registry = defaultRegistry): string[] => {
   // bug-170: a popular-list game the feed onboarded from its Steam page (not hand-registered) is published with no release yet; its Steam news is the link.
-  const popular = popularIgdbIds()
-  return index.games.flatMap((g) => {
+    return index.games.flatMap((g) => {
     if ((g.releaseCount ?? 0) > 0) return []
     const r = reg.games[g.id]
     if (r?.links?.official || r?.links?.patchNotes) return []
     if (r && !r.steamIsPcPort && r.sources.some(steamAppIdOf)) return []
-    if (!r && g.igdbId != null && popular.has(g.igdbId)) return []
+    if (!r && isPopular(g.igdbId)) return []
     return [`${g.id}: no release and no official site or patch-notes link`]
   })
 }
