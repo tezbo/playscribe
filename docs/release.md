@@ -22,7 +22,10 @@ Nothing ships to TestFlight by itself. Merging to main never uploads a build; on
    together. Go is asked for only at this review.
 5. **Go.** Only after Terry says go: make sure the heading no longer says "(candidate, not released)" (it is dropped when the notes are final), then tag that commit
    `vX.Y.Z`. `.github/workflows/testflight.yml` builds it, sets the version from the tag and
-   the next build number, and uses the section as "What to Test".
+   the next build number, and uploads it (job `beta`, macOS). Its `finish` job (Linux) then waits up to 100 minutes for
+   Apple to process the build, sets the section as "What to Test" and adds the internal tester group. If Apple is slower
+   than that, re-run only the failed `finish` job: it never rebuilds (beta 5's single job was cancelled at 45 minutes
+   while Apple processed a good upload, run 50119263060).
 
    **How to tag (any agent, no Mac).** Agents' git pushes cannot create tags (the proxy returns 403), so run the
    **Release to TestFlight** workflow (`release.yml`, workflow_dispatch on `main`) with `version` (`0.5.4`), `sha`

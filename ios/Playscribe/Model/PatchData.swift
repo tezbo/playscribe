@@ -82,6 +82,28 @@ nonisolated struct NoteItem: Codable, Hashable {
         pcOnly = try c.decodeIfPresent(Bool.self, forKey: .pcOnly) ?? false
     }
 
+    /// bug-188 (product owner, beta 5; Priya and Theo, rule on the card): a technical line is never a story spoiler, even after a
+    /// warning. It is a heading-style line ("Performance & Stability", "Bug fixes"), a platform-prefixed line ("PC: Addressed … VRAM
+    /// meter"), or a line naming a technical fault (crash, performance, text, UI…) with no name or quoted title after its first word.
+    /// A plain "Fixed …" line is not enough: studios write real spoilers as fixes ("Fixed the epilogue map not showing the secret
+    /// room"), and named quests, levels and places stay hidden. Same rule as the feed's notes.ts.
+    static func isTechnical(_ text: String) -> Bool {
+        let t = text.trimmingCharacters(in: .whitespaces), low = t.lowercased()
+        if low.range(of: #"\b(endings?|epilogue|final|end of the game|story|quests?|chapters?|cutscenes?|dies|death|killed|boss(es)?|reveal(s|ed)?|secrets?)\b"#, options: .regularExpression) != nil { return false }
+        if low.range(of: #"^(?:performance|stability|bug fixes|fixes|general fixes|misc(?:ellaneous)?\.?(?: fixes)?)(?:\s*(?:&|and)\s*(?:performance|stability|fixes))?:?$"#, options: .regularExpression) != nil { return true }
+        if low.range(of: #"^(?:pc|xbox|ps5|ps4|playstation|steam|switch|mac)(?: only)?\s*:"#, options: .regularExpression) != nil { return true }
+        guard low.range(of: #"\b(performance|stability|crash(es)?|hardlocks?|freezes?|framerate|frame rate|fps|vram|memory|ui|tooltips?|typos?|text|voice acting|locali[sz]ation|subtitles?)\b"#, options: .regularExpression) != nil else { return false }
+        // No name or quoted title after the first word: a capitalised word (acronyms and platforms aside) or quote marks keep it hidden.
+        if t.contains(where: { "\"“”‘’«»".contains($0) }) { return false }
+        let platforms: Set<String> = ["PlayStation", "Xbox", "Steam", "Switch", "Mac", "Windows", "DualSense", "I"]
+        for w in t.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).dropFirst() {
+            let word = String(w)
+            guard let f = word.first, f.isUppercase, word != word.uppercased(), !platforms.contains(word) else { continue }
+            return false
+        }
+        return true
+    }
+
     /// "Be advised, the following notes contain spoilers..."
     static func isSpoilerWarning(_ text: String) -> Bool {
         // Cheap first: almost no line says "spoiler", and cleaning one (regex rules) for every line of the feed decoded on the main thread, a stall of up to a second on a pop (bug-pop-start-stall).
@@ -133,7 +155,7 @@ nonisolated struct NoteSection: Codable, Hashable {
         guard let warn = items.firstIndex(where: { NoteItem.isSpoilerWarning($0.text) }) else { return items }
         return items.enumerated().map { i, item in
             var item = item
-            if i > warn && item.spoiler == nil { item.spoiler = true }
+            if i > warn && item.spoiler == nil && !NoteItem.isTechnical(item.text) { item.spoiler = true }
             return item
         }
     }
@@ -237,6 +259,9 @@ nonisolated struct Release: Codable, Hashable, Identifiable {
     /// any other reported row says "Reported on PS5" (Ezra, 27 Nov).
     static let ps4PlaysOnPS5 = "PS4 update, plays on PS5"
     var isPS4PlayingOnPS5: Bool { ps4 == true && ps5State == .reported }
+    /// bug-178: a PS5 update only the press reports. It shows on its game's page and list only: never the Updates tab, the hero,
+    /// a tile date, unread, an alert or the comeback page (product owner, 18 Dec).
+    var isPressOnlyPS5: Bool { ps4 != true && ps5State == .reported }
 
     // JSON keys follow docs/api.md (camelCase "Id").
     enum CodingKeys: String, CodingKey {

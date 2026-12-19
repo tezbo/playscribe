@@ -205,6 +205,47 @@ export const isSpoilerWarning = (text: string) => SPOILER_WARNING.test(text) && 
 /** A heading is a short label: more than 70 characters, or six words ending in a full stop, is a sentence of the post's text. */
 export const isSentenceHeading = (t: string) => t.length > 70 || (/[.!?]$/.test(t) && t.split(/\s+/).length >= 6)
 
+/**
+ * bug-188 (R-5): two clear errors in what hides behind the spoiler switch, found when blurs looked random to a player.
+ * B: a technical line never blurs, in a span or after a warning: a heading like "Performance & Stability", a platform-prefixed line
+ *    ("PC: …"), or a line that names a technical fault (performance, crash, hardlock, UI, text, localisation…) and no name. Story words
+ *    (ending, final, quest, chapter, boss, secret…) beat all of that.
+ * A: a [spoiler] span of more than 5 lines is a studio's collapse box, not a spoiler. The box stops blurring as a whole, but a line in it
+ *    that has a story word, a quoted title or a capitalised name, or doesn't open like a plain change, still blurs. When unsure, hide.
+ */
+const STORY_WORD = /\b(?:endings?|epilogue|final|end of the game|story|quests?|chapters?|cutscenes?|dies|death|killed|boss(?:es)?|reveal(?:s|ed)?|secrets?)\b/i
+const TECH_HEADING = /^(?:performance|stability|bug ?fixes|fixes|general fixes|misc(?:ellaneous)? fixes)(?:\s*(?:&|and)\s*(?:performance|stability|bug ?fixes|fixes))?\.?:?$/i
+const PLATFORM_PREFIX = /^(?:pc|xbox|ps5|ps4|playstation|steam|switch|mac)(?:\s+only)?\s*:/i
+const FAULT_WORD = /\b(?:performance|stability|crash(?:es|ing)?|hard-?lock|freez(?:e|es|ing)|frame ?rate|fps|vram|memory|ui|tooltips?|typos?|text|voice acting|locali[sz]ation|subtitles?)\b/i
+/** A box line shows only when it opens like a plain change; a bare name or heading ("Slaughtermill", "Experiment 83") or a scene line stays hidden. */
+const PLAIN_CHANGE = /^(?:fixed|addressed|resolved|improved|optimi[sz]ed|reduced|increased|decreased|lowered|raised|adjusted|slightly|minor|made)\b/i
+const NOT_A_NAME = new Set(['playstation', 'xbox', 'steam', 'switch', 'mac', 'windows', 'dualsense', 'i'])
+/** A quoted title, or a capitalised word after the first word (all-caps acronyms and the platform names don't count). */
+const namesSomething = (t: string) => {
+  if (/["\u201C\u201D]/.test(t)) return true
+  for (const w of (t.match(/[A-Za-z][A-Za-z'\u2019]*/g) ?? []).slice(1)) {
+    if (NOT_A_NAME.has(w.toLowerCase()) || (w.length > 1 && w === w.toUpperCase())) continue
+    if (/^[A-Z]/.test(w)) return true
+  }
+  return false
+}
+export const isTechnicalLine = (t: string) => !STORY_WORD.test(t) && (TECH_HEADING.test(t.trim()) || PLATFORM_PREFIX.test(t) || (FAULT_WORD.test(t) && !namesSomething(t)))
+/** Rule B on its own, for notes stored before it: the feed reads every release through this, so no backfill is needed for B. */
+export const unflagTechnical = (sections: NoteSection[]) => {
+  for (const sec of sections) for (const i of sec.items) if (i.spoiler && isTechnicalLine(i.text)) delete i.spoiler
+  return sections
+}
+const unflagClearErrors = (sections: NoteSection[], spanOf: Map<NoteItem, number>) => {
+  const spanSize = new Map<number, number>()
+  for (const id of spanOf.values()) spanSize.set(id, (spanSize.get(id) ?? 0) + 1)
+  for (const sec of sections) for (const i of sec.items) {
+    if (!i.spoiler) continue
+    const span = spanOf.get(i)
+    const box = span !== undefined && (spanSize.get(span) ?? 0) > 5
+    if (isTechnicalLine(i.text) || (box && PLAIN_CHANGE.test(i.text) && !STORY_WORD.test(i.text) && !namesSomething(i.text))) delete i.spoiler
+  }
+}
+
 export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly = false): NoteSection[] => {
   const sections: NoteSection[] = []
   let current: NoteSection | null = null
@@ -223,9 +264,13 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
   const intro: NoteItem[] = []
   let inSpoilerSpan = false
   let afterWarning = false
+  // bug-188: where each flag came from, so the end of the pass can tell a studio's collapse box from a real spoiler.
+  let spanId = 0
+  const spanOf = new Map<NoteItem, number>()
   for (const rawLine of toLines(body)) {
     if (rawLine === SPOILER_MARK || rawLine === SPOILER_END) {
       inSpoilerSpan = rawLine === SPOILER_MARK
+      if (inSpoilerSpan) spanId++
       continue
     }
     let line = rawLine
@@ -269,11 +314,15 @@ export const extractNotes = (body: string, fallbackTitle = 'Changes', steamOnly 
     item.pcOnly = isPcOnly(platforms)
     // R-5: a line inside the studio's [spoiler] span, or after its "the following notes contain spoilers" warning, hides behind the spoiler switch.
     if (isSpoilerWarning(text)) afterWarning = true
-    else if (inSpoilerSpan || afterWarning || inlineSpoiler) item.spoiler = true
+    else if (inSpoilerSpan || afterWarning || inlineSpoiler) {
+      item.spoiler = true
+      if (inSpoilerSpan) spanOf.set(item, spanId)
+    }
     current!.items.push(item)
     if (!bullet && !sawHeading) intro.push(item)
     lastItem = bullet ? item : null
   }
+  unflagClearErrors(sections, spanOf)
   const listed = sections.reduce((n, sec) => n + sec.items.filter((i) => !intro.includes(i)).length, 0)
   if (sawHeading && listed >= 5) for (const i of intro) if (!/^(?:fixed|added|improved|removed|changed|updated|resolved|reduced|increased|adjusted|corrected|enabled|disabled)\b/i.test(i.text) && !PS5.test(i.text)) for (const sec of sections) sec.items = sec.items.filter((x) => x !== i)
   return sections.filter((s) => s.items.length)

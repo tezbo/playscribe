@@ -55,6 +55,9 @@ struct ArtView: View {
     var focus: CoverFocus? = nil
     /// Where in the frame the focal point is placed, 0 to 1 from the top (the cover puts it in the top half at large text).
     var focusTargetY: Double = 0.5
+    /// bug-189 (Iris): with no focal point, the art fills the frame with this point of the image at the same point of the frame
+    /// (0.3 down keeps the heads in GTA VI's art); nil keeps the centre crop.
+    var cropAnchor: UnitPoint? = nil
     /// Whether this art may hold the app's clock light. False for art on another display (the outer cover, bug-137b).
     var tonesStatusBar = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -118,6 +121,10 @@ struct ArtView: View {
                     }
                     .frame(width: size.width, height: size.height)
                     .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0)
+                } else if let cropAnchor {
+                    AnchoredCrop(anchor: cropAnchor) { image.scaledToFill() }
+                        .frame(width: size.width, height: size.height)
+                        .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0, anchor: cropAnchor)
                 } else {
                     image.scaledToFill()
                         .scaleEffect(drift && !reduceMotion ? (phase ? 1.06 : 1.0) : 1.0)
@@ -323,6 +330,22 @@ struct Wordmark: View {
 
 /// A per-game focal point on cover art (Iris, #467): `x`, `y` from 0 (left, top) to 1, and `scale`, a zoom of 1 or more
 /// beyond the fill (absent = 1).
+/// bug-189: one subview filling the bounds, placed so its `anchor` point sits on the bounds' same point (0.3 down: the art's 30% line
+/// on the band's 30% line), as a frame alignment would if it took a fraction.
+struct AnchoredCrop: Layout {
+    var anchor: UnitPoint
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions()
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let v = subviews.first else { return }
+        let p = ProposedViewSize(bounds.size)
+        let s = v.sizeThatFits(p)
+        v.place(at: CGPoint(x: bounds.minX + (bounds.width - s.width) * anchor.x, y: bounds.minY + (bounds.height - s.height) * anchor.y),
+                anchor: .topLeading, proposal: p)
+    }
+}
+
 struct CoverFocus: Codable, Hashable {
     var x: Double
     var y: Double

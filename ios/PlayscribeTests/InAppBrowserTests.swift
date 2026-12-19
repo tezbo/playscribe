@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Playscribe
 
-/// s-07-in-app-browser (Iris, 29 Nov): web pages open in the app, full screen in Closed and as a form sheet in Open. Book and
+/// s-07-in-app-browser (Iris, 29 Nov): web pages open in the app, full screen in Closed and Open (bug-187: a form sheet closed on a tap outside it). Book and
 /// Tabletop hand them to the default browser. YouTube links and other schemes keep their current routes.
 @MainActor
 struct InAppBrowserTests {
@@ -16,14 +16,16 @@ struct InAppBrowserTests {
         let m = model()
         m.livePose = .closed
         #expect(m.openLink(page))
-        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
+        #expect(m.browserPage == BrowserPage(url: page))
     }
 
-    @Test func openOpensAFormSheet() {
+    /// bug-187 (product owner, beta 5 on a real Duo): Open's form sheet closed on a tap beside it and lost the reader's place, so
+    /// Open shows the page full screen too; only the page's own Done closes it.
+    @Test func openOpensFullScreen() {
         let m = model()
         m.livePose = .flat
         #expect(m.openLink(page))
-        #expect(m.browserPage == BrowserPage(url: page, fullScreen: false))
+        #expect(m.browserPage == BrowserPage(url: page))
     }
 
     @Test(arguments: [Pose.book, .tabletop])
@@ -82,7 +84,7 @@ struct InAppBrowserTests {
         m.livePose = .book
         m.livePose = .flat
         try? await Task.sleep(for: .milliseconds(400))
-        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
+        #expect(m.browserPage == BrowserPage(url: page))
     }
 
     @Test func closedToOpenKeepsTheBrowser() async {
@@ -91,6 +93,6 @@ struct InAppBrowserTests {
         #expect(m.openLink(page))
         m.livePose = .flat
         for _ in 0..<5 { await Task.yield() }
-        #expect(m.browserPage == BrowserPage(url: page, fullScreen: true))
+        #expect(m.browserPage == BrowserPage(url: page))
     }
 }

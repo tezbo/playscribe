@@ -194,11 +194,13 @@ extension AppModel {
     }
 
     /// bug-169: the feed knows this game's PS5 versions but can never read their notes, so its pages say so plainly, never "yet".
-    /// A sourceless game (patchSource false) is the other case and never carries this flag.
+    /// bug-178: a game with no notes source (patchSource false) whose PS5 updates the press reports (Astro Bot, GT7, Genshin) is the
+    /// same case: its rows show, and their notes can never be read.
     func notesUnreadable(_ gameID: String) -> Bool {
         if qaNotesUnreadable.contains(gameID) { return true }
         let igdb = game(gameID)?.igdbID
-        return feedIndexGames?.first { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }?.notesReadable == false
+        guard let entry = feedIndexGames?.first(where: { $0.id == gameID || (igdb != nil && $0.igdbId == igdb) }) else { return false }
+        return entry.notesReadable == false || (entry.patchSource == false && !(gameReleases[gameID] ?? []).isEmpty)
     }
 
     /// s-notes-link-row-in-app: the game's own news page when the feed gives one (no notes on its newest PS5 update).

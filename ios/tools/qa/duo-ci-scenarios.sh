@@ -476,6 +476,53 @@ honestsearch) # bug-165: the Add sheet's search row for a game we can't get upda
     sim-use tap "#rail.notify" --wait-timeout 6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap honestsrc 5-bell-$n
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "no alerts|menuNote|rail.notify|tile-" | head -4 | sed "s/^/honestsearch bell-$n words: /"
   done ;;
+pressrows) # bug-178 (Jun, Leah; Nadia): press-only PS5 updates show on the game page as "Reported on PS5", with the honest no-notes line and link row: Astro Bot (igdb 303811) and Gran Turismo 7 (101006), Closed std and AX5, the page and one scroll; Book std for Astro Bot
+  # The system alerts prompt can come up after the tile tap (39c4c68: both Astro std stills were SpringBoard), and at AX5 the tile sits
+  # below the deck (39c4c68: both AX5 page stills stayed on the Library). So: answer any prompt, scroll to the tile if it isn't on screen,
+  # tap it, then answer a prompt again.
+  pr_noprompt() { sim-use tap --label "Not now" --wait-timeout 3 --device "$UDID" >/dev/null 2>&1; sleep 1
+    sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1; }
+  pr_open() { pr_noprompt
+    t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1)
+    for _ in 1 2 3; do [ -n "$t" ] && break
+      sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2
+      t=$(sim-use ui --device "$UDID" 2>/dev/null | grep -o '#tile-[A-Za-z0-9._-]*' | head -1); done
+    echo "pressrows tile: ${t:-none}"
+    [ -n "$t" ] && sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4
+    sim-use tap --label "Don’t Allow" --wait-timeout 2 --device "$UDID" >/dev/null 2>&1; sleep 1
+    # 1eb6ca5: on the run's first launch the prompt swallowed the tile tap (Astro std stayed on the Library). Tap again if the tile is still there.
+    if [ -n "$t" ] && sim-use ui --device "$UDID" 2>/dev/null | grep -q -- "$t"; then
+      echo "pressrows tile: tapping again"; sim-use tap "$t" --wait-timeout 5 --device "$UDID" >/dev/null 2>&1; sleep 4; fi; }
+  for g in 303811:astro 101006:gt7; do id=${g%%:*}; nm=${g#*:}
+    for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+      launch -qaRoute add-via-search/$id/library -UIPreferredContentSizeCategoryName $c; sleep 12
+      pr_open; snap pressrows 1-$nm-page-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|aren’t available|official|news page|update" | head -8 | sed "s/^/pressrows $nm-$n words: /"
+      sim-use swipe --from 233,560 --to 233,200 --duration 0.6 --device "$UDID" >/dev/null 2>&1; sleep 2; snap pressrows 2-$nm-scrolled-$n
+      sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|all updates|no notes" | head -8 | sed "s/^/pressrows $nm-scrolled-$n words: /"
+    done
+  done
+  launch -qaRoute add-via-search/303811/library -UIPreferredContentSizeCategoryName UICTContentSizeCategoryL; sleep 12
+  pr_open; fold 90 landscape-left; sleep 5; snap pressrows 3-astro-book-std
+  sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "reported|found yet|pose:" | head -8 | sed "s/^/pressrows book words: /"
+  ;;
+headercrop) # bug-189 (Iris): the game page's art band crops key art 30% down, not the centre, so heads stay whole: GTA VI (igdb 52189), Galactic Racer (381248), Belmont's Curse (389434) and Dawnwalker; Closed portrait and landscape, Open and Book, std and AX5; before (-qaHeaderCentre YES, the old centre crop) and after
+  for g in index-game/52189:gta6 index-game/381248:racer index-game/389434:belmont gamepage/dawnwalker:dawn; do r=${g%%:*}; nm=${g#*:}
+    for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
+      for v in before after; do x=""; [ $v = before ] && x="-qaHeaderCentre YES"
+        launch -qaRoute $r -UIPreferredContentSizeCategoryName $c $x; sleep 12; snap headercrop $nm-$n-1-closed-$v
+        fold 180 landscape-left; sleep 4; snap headercrop $nm-$n-3-open-$v
+        fold 90 landscape-left; sleep 4; snap headercrop $nm-$n-4-book-$v
+        launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape $x; sleep 12; snap headercrop $nm-$n-2-closedland-$v
+      done
+    done
+  done ;;
+headercrop2) # bug-189 (Iris on #1057): short bands anchor at 15%: GTA VI and Belmont in Closed landscape std, Belmont AX5 in Closed portrait and landscape
+  for g in index-game/52189:gta6:std index-game/389434:belmont:std index-game/389434:belmont:AX5; do IFS=: read -r r nm n <<<"$g"
+    [ $n = AX5 ] && c=$AX5 || c=UICTContentSizeCategoryL
+    if [ $n = AX5 ]; then launch -qaRoute $r -UIPreferredContentSizeCategoryName $c; sleep 12; snap headercrop2 $nm-$n-1-closed; fi
+    launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape; sleep 12; snap headercrop2 $nm-$n-2-closedland
+  done ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}
     honestsearch_one $c $n

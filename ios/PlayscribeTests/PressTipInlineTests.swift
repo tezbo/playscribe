@@ -55,7 +55,7 @@ struct PressTipInlineTests {
     func hooksInSource() throws {
         let base = #filePath.replacingOccurrences(of: "PlayscribeTests/PressTipInlineTests.swift", with: "Playscribe/UI/")
         let actions = try String(contentsOfFile: base + "Actions.swift", encoding: .utf8)
-        #expect(actions.contains("ActionMenuContent(sections: sections).onAppear { model.pressTipUsed() }"))
+        #expect(actions.contains("LiveMenuContent(sections: { model.quickMenu(game) }).onAppear { model.pressTipUsed() }"))
         let library = try String(contentsOfFile: base + "LibraryView.swift", encoding: .utf8)
         #expect(library.contains(".onChange(of: duo.pose) { old, new in model.pressTipPoseChanged("))
         #expect(library.contains("if tip && !tipAboveChips(all) && model.pressTipVisible && !all.isEmpty { PressTipLine()"))

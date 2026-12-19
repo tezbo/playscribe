@@ -74,6 +74,13 @@ nonisolated struct ComebackSummary: Hashable {
     /// A finished game gets the page only when an update adds something (Nadia, 15 Dec).
     var addsSomething: Bool { newCount > 0 }
 
+    /// The count under the name. A bug break leads with the fix count ("Lists 38 fixes since your break", Ezra, 18 Dec; a fix is only
+    /// ever "lists N fixes"); any other break, or no fixes listed, keeps the update count.
+    func countLine(lead: ComebackLead) -> String {
+        guard lead == .fixes, fixedCount > 0 else { return stageLine }
+        return "\(Self.lists(fixedCount, "fix", "fixes")) \(finished ? "since you finished" : "since your break")"
+    }
+
     /// The page's reason line under the stage. A bug break whose updates list no fixes says so (Iris), in the singular for one update.
     func reasonLine(_ base: String?, lead: ComebackLead) -> String? {
         guard let base else { return nil }
@@ -89,7 +96,8 @@ nonisolated struct ComebackSummary: Hashable {
         let sinceDay = Self.day(since)
         updates = releases
             .filter { r in
-                r.ps4 != true && r.launch != true && Self.day(r.announcedAt) >= sinceDay
+                // bug-178 (Quinn on #1051): a press-only row shows quietly on the game page, never as a reason to return or as "out on PS5".
+                r.ps4 != true && r.launch != true && !r.isPressOnlyPS5 && Self.day(r.announcedAt) >= sinceDay
                     && r.platforms.contains { $0.platform == .ps5 && $0.status == .live }
             }
             .sorted { $0.announcedAt > $1.announcedAt }

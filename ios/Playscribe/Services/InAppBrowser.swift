@@ -1,7 +1,7 @@
 import Foundation
 
 /// s-07-in-app-browser (Terry, 14 Nov; Iris, 29 Nov): news and link rows open in the system web view inside the app, with its own
-/// Done and "Open in Safari" buttons. Closed shows it full screen and Open as a form sheet. Book and Tabletop hand the page to the
+/// Done and "Open in Safari" buttons. Closed and Open show it full screen (bug-187: Open's form sheet closed on a tap beside it and lost the reader's place). Book and Tabletop hand the page to the
 /// default browser: in Book a full-screen page would put its top bar across the hinge, and in Tabletop its controls would sit
 /// above the fold (CLAUDE.md: nothing tappable above it).
 enum InAppBrowser {
@@ -19,9 +19,8 @@ enum InAppBrowser {
     static func keepsOpenPage(in pose: Pose) -> Bool { pose != .tabletop }
 }
 
-/// The page shown in the in-app browser: full screen in Closed, a form sheet in Open.
+/// The page shown in the in-app browser, full screen in every pose that keeps it (bug-187).
 struct BrowserPage: Identifiable, Equatable {
     let url: URL
-    var fullScreen = false
     var id: String { url.absoluteString }
 }

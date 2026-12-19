@@ -18,7 +18,11 @@ jobs:
     concurrency: testflight
     # Xcode 27.1 is only on GitHub's xcode-27 image (see ios.yml).
     runs-on: xcode-27
+    # Build, sign and upload only (about 25 minutes). Apple's processing is waited for in `finish`, on Linux.
     timeout-minutes: 45
+    outputs:
+      version: ${{ steps.upload.outputs.version }}
+      build: ${{ steps.upload.outputs.build }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
@@ -68,6 +72,7 @@ jobs:
           /tmp/certvenv/bin/python ios/tools/test_prune_certs.py
           /tmp/certvenv/bin/python ios/tools/prune_certs.py snapshot /tmp/certs-before.txt
       - name: Build and upload
+        id: upload
         if: steps.ready.outputs.ok
         working-directory: ios
         env:
@@ -76,6 +81,7 @@ jobs:
           version="${TAG#v}"
           # A beta tag (v0.6.0-beta.1) builds marketing version 0.6.0: App Store versions take three numbers only.
           version="${version%%-*}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           bundle exec fastlane beta marketing_version:"$version"
       - name: Revoke the Development certificate this job created
         # After the build, pass or fail. Only this runner's own certificate is revoked: never a Mac's, a person's or a
@@ -85,3 +91,37 @@ jobs:
         run: |
           [ -x /tmp/certvenv/bin/python ] || { python3 -m venv /tmp/certvenv; /tmp/certvenv/bin/pip install -q pyjwt cryptography requests; }
           /tmp/certvenv/bin/python ios/tools/prune_certs.py prune /tmp/certs-before.txt
+
+  # Waits for Apple to process the uploaded build, then sets What to Test and the internal tester group. Its own job, so a
+  # slow processing day (beta 5: over 35 minutes, run 50119263060) never cancels a good upload, and re-running this job
+  # alone finishes a release without rebuilding. Spaceship only: no Xcode, so it holds no macOS runner while it waits.
+  finish:
+    needs: beta
+    if: needs.beta.outputs.build != ''
+    concurrency: testflight-finish
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: ios
+      - name: Check the lanes' fastlane API use
+        working-directory: ios
+        run: bundle exec ruby fastlane/check_api.rb
+      - name: Wait for processing, then set What to Test and testers
+        working-directory: ios
+        env:
+          VERSION: ${{ needs.beta.outputs.version }}
+          BUILD: ${{ needs.beta.outputs.build }}
+        run: bundle exec fastlane finish version:"$VERSION" build:"$BUILD" wait_minutes:100
