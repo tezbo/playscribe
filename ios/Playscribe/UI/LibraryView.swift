@@ -560,8 +560,10 @@ struct LibraryShelf: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .id("library-top")
                     // bug-184 (Terry, beta 5; Nadia and Iris): Tabletop's search button and A to Z strip sit right under the switch, tiles after,
-                    // as the other poses have search at the top. Still the lower half, nothing tappable above the fold.
-                    if duo.pose == .tabletop && model.libraryTab == .playing && !all.isEmpty {
+                    // as the other poses have search at the top. Still the lower half, nothing tappable above the fold. At accessibility sizes the
+                    // 44 pt-and-up search and letters filled the first screen (AX5 still, run 50409603116: no game showed), so there it stays after
+                    // the tiles, B-12's first-screen rule.
+                    if duo.pose == .tabletop && !typeSize.isAccessibilitySize && model.libraryTab == .playing && !all.isEmpty {
                         TabletopSearch(letter: $letter, prompt: "Search your library")
                     }
                 }
@@ -805,6 +807,7 @@ struct LibraryShelf: View {
                 // A to Z and the page edge. Order only; nothing else moves in any pose.
                 if duo.pose == .tabletop {
                     if !heroOnRightPage { topCards(all) }
+                    if typeSize.isAccessibilitySize && !all.isEmpty { TabletopSearch(letter: $letter, prompt: "Search your library").padding(.top, 4) }
                     let deck = model.latestDeck
                     if deck.count > 1 { PageEdge(cards: deck, current: model.deckSelection ?? deck.first?.id) { model.deckSelection = $0 } }
                 }
