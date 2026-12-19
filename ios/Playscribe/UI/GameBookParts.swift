@@ -1615,7 +1615,6 @@ struct GameTitleWithStatus: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .background(Color.clear.accessibilityElement().accessibilityLabel(name).accessibilityAddTraits(.isHeader))
     }
-    }
 }
 
 
