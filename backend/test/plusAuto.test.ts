@@ -143,3 +143,30 @@ test('bug-psplus-games-missing-covers: a no-cover answer from before the lookup 
   assert.equal(await resolvePlusCovers(db, igdb), 1)
   assert.ok(asked > 0)
 })
+
+test('bug-212: a lineup game IGDB lists only on PS4 is found by id, registered as a game, and a lineup game with no game fails the guard', async () => {
+  const { openDb } = await import('../src/db.ts')
+  const { resolvePlusCovers, plusGamesToRegister } = await import('../src/plusAuto.ts')
+  const { plusGameProblems } = await import('../src/quality.ts')
+  const { mkdirSync, writeFileSync } = await import('node:fs')
+  const db = openDb(':memory:')
+  const month = { month: '2026-12', from: '2026-12-01', until: '2027-01-04', games: [{ name: 'Amnesia: The Bunker' }, { name: 'Dead Island 2' }] }
+  db.prepare('INSERT INTO plus_months (month, data, fetched_at) VALUES (?, ?, ?)').run(month.month, JSON.stringify(month), new Date().toISOString())
+  const igdb = { async query(endpoint: string, body: string) {
+    if (endpoint === 'platforms') return [{ id: body.includes('"ps5"') ? 167 : 48 }]
+    if (!body.includes('= (48)')) return []
+    return [{ id: body.includes('Amnesia') ? 55555 : 7329, name: body.includes('Amnesia') ? 'Amnesia: The Bunker' : 'Dead Island 2', cover: { image_id: 'co5us3' } }]
+  } } as never
+  await resolvePlusCovers(db, igdb)
+  // Dead Island 2 is already a game row; the PS4-only one is not.
+  db.prepare("INSERT INTO games (id, name, igdb_id, created_at) VALUES ('dead-island-2-7329', 'Dead Island 2', 7329, '2026-12-01')").run()
+  assert.deepEqual(plusGamesToRegister(db), [{ name: 'Amnesia: The Bunker', igdbId: 55555 }])
+  // The guard names a lineup game that is not in the feed index, or has no art or no release date.
+  const root = mkdtempSync(join(tmpdir(), 'plusgames-'))
+  mkdirSync(join(root, 'v1'), { recursive: true })
+  writeFileSync(join(root, 'v1', 'plus.json'), JSON.stringify({ months: [month] }))
+  writeFileSync(join(root, 'v1', 'index.json'), JSON.stringify({ games: [{ name: 'Dead Island 2', cover: {}, ps5Release: '2023-04-21' }] }))
+  assert.deepEqual(plusGameProblems(root), ['PS Plus games that are not complete games in the feed: 2026-12 Amnesia: The Bunker (no game)'])
+  writeFileSync(join(root, 'v1', 'index.json'), JSON.stringify({ games: [{ name: 'Dead Island 2', cover: {}, ps5Release: '2023-04-21' }, { name: 'Amnesia: The Bunker', cover: {}, ps5Release: '2023-06-06' }] }))
+  assert.deepEqual(plusGameProblems(root), [])
+})
