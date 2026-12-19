@@ -34,6 +34,15 @@ struct HapticsTests {
         #expect(!HapticThrottle.swipeShouldFire(from: nil, on: "b", alreadyFired: false), "a move from code never ticks")
     }
 
+    /// bug-180: a quick second flick takes hold while the first is still decelerating; it begins a new swipe, so it ticks.
+    @Test func aFlickDuringADecelerationBeginsANewSwipe() {
+        #expect(HapticThrottle.swipeBegins(oldIsIdle: true, oldIsMoving: false))
+        #expect(HapticThrottle.swipeBegins(oldIsIdle: false, oldIsMoving: true), "a touch that takes hold of a scroll in flight")
+        #expect(!HapticThrottle.swipeBegins(oldIsIdle: false, oldIsMoving: false), "tracking to interacting is the same touch")
+        // The new swipe starts with a clean slate: from the card under the finger, nothing fired yet.
+        #expect(HapticThrottle.swipeShouldFire(from: "b", on: "c", alreadyFired: false))
+    }
+
     @MainActor @Test func everyGestureAsksForAHaptic() {
         // bug-160: the gestures Terry named each call one entry point that counts, so the Settings count can tell "never fired" apart.
         let log = HapticLog.shared

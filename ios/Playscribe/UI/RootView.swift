@@ -318,7 +318,7 @@ struct TabRoot: View {
             }
             .badge(model.totalUnread)
 
-            Tab("Updates", systemImage: "newspaper", value: AppTab.updates) {
+            Tab("Updates", systemImage: "arrow.down.circle", value: AppTab.updates) {
                 // D-1 (0.5.6, Card D): an update pushed from a row; Back pops to the list at the same scroll.
                 NavigationStack(path: Binding(get: { model.nav.updatesRelease.map { [$0] } ?? [] },
                                               set: { model.nav.updatesRelease = $0.last })) {
@@ -516,7 +516,7 @@ struct TabletopRail: View {
             // Iris: the same floating capsule as Closed's tab bar, no full-height strip or hairline.
             VStack(spacing: 0) {
                 tab(.library, "Library", "books.vertical", badge: model.totalUnread)
-                tab(.updates, "Updates", "newspaper")
+                tab(.updates, "Updates", "arrow.down.circle")
                 tab(.news, "News", "megaphone")
                 tab(.search, "Search", "magnifyingglass")
             }

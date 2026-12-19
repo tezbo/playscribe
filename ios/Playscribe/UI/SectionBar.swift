@@ -7,7 +7,7 @@ import SwiftUI
 ///   faded edges (design sign, 13 Nov).
 /// - AX3 and up: one picker, 76 pt tall, showing the current section on one line with a chevron; it lists all five, the
 ///   current one ticked. VoiceOver reads "What's new, section picker, 1 of 5".
-/// - Book: the same sections as a table of contents on the left page, one 48 pt row each.
+/// - Book and Open held upright: the same bar on the left page (bug-181: no vertical table of contents over the list).
 /// Switching a section adds nothing to Back (Card D): it only changes `nav.chapter`.
 struct SectionBar: View {
     enum Style { case bar, contents }
@@ -34,9 +34,11 @@ struct SectionBar: View {
         let sections = model.chapters(gameID)
         let current = model.section(gameID)
         Group {
+            // bug-181 (Terry, beta 5 Open; Iris): Book and Open held upright used a vertical table of contents, about 250 pt tall,
+            // pinned over the update list as it scrolled. Every pose now has the one horizontal bar of Closed (pinned, the list fades
+            // beneath it); `.contents` only names where it sits, the left page.
             switch style {
-            case .contents: contents(sections, current)
-            case .bar:
+            case .contents, .bar:
                 // Design sign (13 Nov): tabs up to AX2, the picker only from AX3. Tabs try 10 pt padding, then 6 pt, then
                 // scroll sideways with faded edges, so five sections in a Closed column stay tabs at standard sizes.
                 if typeSize >= .accessibility3 {
@@ -163,28 +165,6 @@ struct SectionBar: View {
             .lineLimit(1)
             .fixedSize()
             .dynamicTypeSize(...cap)
-    }
-
-    private func contents(_ sections: [Chapter], _ current: Chapter) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            ForEach(sections) { s in
-                let on = s == current
-                Button { select(s) } label: {
-                    Text(s.title)
-                        .font(on ? PlayscribeFont.subheadline.weight(.semibold) : PlayscribeFont.subheadline)
-                        .foregroundStyle(on ? text : textSecondary)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 10)
-                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                        .background(on ? selectedFill : .clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(on ? .isSelected : [])
-                .tappableFrame()
-            }
-        }
     }
 
     private var hairline: some View {

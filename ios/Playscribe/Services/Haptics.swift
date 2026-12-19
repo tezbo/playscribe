@@ -28,6 +28,9 @@ struct HapticThrottle {
     /// A deck swipe the player began (`from` is the card when the drag started; nil when the scroll came from code) that came
     /// to rest on another card.
     static func swipeLanded(from: String?, on: String?) -> Bool { from != nil && from != on }
+    /// bug-180: a touch begins a deck swipe from rest and also while a scroll is still in flight (a quick second flick).
+    /// Moving into the interacting phase from itself is not a new touch.
+    static func swipeBegins(oldIsIdle: Bool, oldIsMoving: Bool) -> Bool { oldIsIdle || oldIsMoving }
     /// bug-160: the card can change while the scroll is still coming to rest, before the idle phase, so a swipe fires the moment its
     /// card changes and the idle check only fires what that missed. Never twice for one swipe.
     static func swipeShouldFire(from: String?, on: String?, alreadyFired: Bool) -> Bool { !alreadyFired && swipeLanded(from: from, on: on) }
@@ -73,10 +76,15 @@ enum Haptics {
         HapticLog.shared.note("swipe")
         // A light impact, not a selection tick: Terry felt nothing on his Duo from the tick (beta 4, bug-160), while the Add pop,
         // a light impact, he did feel. Prepared first so the engine is awake.
+        // bug-180: one generator kept ready between swipes; a new one made and fired in the same breath can drop the tap on a fast flick.
+        swipeGenerator.impactOccurred(intensity: 0.8)
+        swipeGenerator.prepare()
+    }
+    private static let swipeGenerator: UIImpactFeedbackGenerator = {
         let g = UIImpactFeedbackGenerator(style: .light)
         g.prepare()
-        g.impactOccurred(intensity: 0.8)
-    }
+        return g
+    }()
     /// Opening a game from the Library: one light tap (bug-160: there was none).
     static func tileTap() {
         guard enabled else { return }

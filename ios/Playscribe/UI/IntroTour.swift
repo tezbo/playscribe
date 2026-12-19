@@ -45,7 +45,7 @@ enum TourStep: Int, CaseIterable, Codable {
         return place(bottomBar: bottomBar).map { "\(text) \($0)" } ?? text
     }
     /// The Updates tab's own glyph, as the tab bar and the rail draw it.
-    static let updatesSymbol = "newspaper"
+    static let updatesSymbol = "arrow.down.circle"
 }
 
 enum TourCopy {
