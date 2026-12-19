@@ -3,6 +3,7 @@ import { hotGameIds, hotPollMs, launchingGameIds } from '../hot.ts'
 import { now, tx, type DB } from '../db.ts'
 import { Blocked, allowedByRobots, type FetchFn } from '../http.ts'
 import { registry, type SourceDef } from '../registry.ts'
+import { isPopular } from '../popular.ts'
 import * as store from '../store.ts'
 import type { PlatformStatus, Post } from '../types.ts'
 import newsSources from '../sources/news-sources.json' with { type: 'json' }
@@ -556,8 +557,10 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       if (!due(deps.db, s, false)) { summary.skipped.push(s.id); continue }
       const posts = await poll(deps, s, summary, {})
       for (const post of (posts ?? []).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt))) {
+        // News headlines are kept for hand-registered games and popular-list games (bug-195); thousands of other news files would swell the feed branch.
+        // A popular game's news-only posts seen before that rule are stored too (addNews ignores a url it has), so its News fills in within one cycle.
+        if (post.news && isPopular(game.igdb_id)) tx(deps.db, () => addNewsUnlessPromo(deps, summary, game.id, post))
         if (store.isSeen(deps.db, s.id, post.postId)) continue
-        // News headlines are kept for hand-registered games only: thousands of news files would swell the feed branch.
         if (post.news) { tx(deps.db, () => store.markSeen(deps.db, s.id, post.postId, null)); continue }
         tx(deps.db, () => store.markSeen(deps.db, s.id, post.postId, handlePost(deps, game, s, post, summary)))
       }

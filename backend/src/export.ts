@@ -8,6 +8,7 @@ import { storedPlusMonths, withPlusCovers } from './plusAuto.ts'
 import { sourcesFor } from './ingest/pipeline.ts'
 import { loadTipFile, tipsToPublish } from './tips.ts'
 import { registry } from './registry.ts'
+import { isPopular } from './popular.ts'
 import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceChecks } from './store.ts'
 
 // Writes the read side of the API as static files, so the app can sync from any static host
@@ -86,24 +87,17 @@ export const notesLinkOf = (gameId: string, releases: Release[]): string | undef
   return newest && newest.notes.some((s) => s.items.length > 0) ? undefined : url
 }
 
-/** IGDB ids of the pinned popular list (the coverage measure's top 300): these games always get a feed file, however few releases they have. */
-let popular: Set<number> | undefined
-const popularIds = (): Set<number> => {
-  if (popular) return popular
-  try { popular = new Set((JSON.parse(readFileSync(new URL('../scripts/ps5-coverage-top300.json', import.meta.url), 'utf8')) as { ids: number[] }).ids) } catch { popular = new Set() }
-  return popular
-}
-
 const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, autoIds: Set<string>, retired: Set<string>) => {
   const releases = listReleases(db, [g.id], { limit: 1000 })
   // bug-170: an auto-onboarded game with no release yet stays unpublished, except a popular-list game, which always has a file
   // (the app then shows its honest line and any link, never nothing).
-  if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0 && !(g.igdbId != null && popularIds().has(g.igdbId)))) return null
+  if (retired.has(g.id) || (autoIds.has(g.id) && releases.length === 0 && !isPopular(g.igdbId))) return null
   const updatedAt = releases.reduce((m, r) => (r.updatedAt > m ? r.updatedAt : m), '')
   // A registry game with no patch source (registry `sourceGap`) is listed for its basics, but nothing fetches its patches: the
   // app must say it doesn't track its updates, not "No updates yet" (copy-untracked-no-updates-yet). Only that case carries the key.
   const noSource = hasNoReadablePatchSource(g.id, releases.length)
-  if (!autoIds.has(g.id)) write(join(root, 'news', `${g.id}.json`), { items: newsOf(db, g.id) })
+  // News headlines are kept for hand-registered games and for popular-list games (bug-195: 208 of the top 300 had no News section); thousands of other news files would swell the feed branch.
+  if (!autoIds.has(g.id) || isPopular(g.igdbId)) write(join(root, 'news', `${g.id}.json`), { items: newsOf(db, g.id) })
   const check = sourceCheckOf(db, g.id)
   // Companion tips (s-07-tips-app-wire): only those whose release's live PS5 row is official or reported; absent when none, so a game
   // without tips writes the same file as before.
