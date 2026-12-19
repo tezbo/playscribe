@@ -1109,11 +1109,11 @@ test('bug-169 alert: a notesGap game says it can\u2019t read the notes, never wa
     const bare = preparePs5Push(db, id, { maxAgeHours: 72 }).job!.payload as { aps: { alert: { body: string } } }
     assert.ok(bare.aps.alert.body.endsWith(' is out. Playscribe can\u2019t read this game\u2019s notes.'), bare.aps.alert.body)
     // A registry notesLink alone (no per-update link) is a general page: "Official page linked." (Terry, 17 Dec).
-    // Held back until the app shows the row (GENERAL_LINK_ALERT false): the alert must not promise a link the player can't find.
+    // On since the app shows the row (#1038): the alert promises a link the player finds.
     game.notesLink = 'https://example.com/news'
     db.prepare("UPDATE platform_releases SET pushed_at = NULL WHERE release_id = ? AND platform = 'ps5'").run(id)
     const general = preparePs5Push(db, id, { maxAgeHours: 72 }).job!.payload as { aps: { alert: { body: string } } }
-    assert.ok(general.aps.alert.body.endsWith(' is out. Playscribe can\u2019t read this game\u2019s notes.'), general.aps.alert.body)
+    assert.ok(general.aps.alert.body.endsWith(' is out. Official page linked.'), general.aps.alert.body)
     assert.deepEqual([p.notesPending, p.notesReadable], [undefined, false])
     assert.equal((db.prepare("SELECT notes_pending AS n FROM platform_releases WHERE release_id = ? AND platform = 'ps5'").get(id) as { n: number }).n, 0, 'no Notes added alert will be waited for')
     db.prepare('UPDATE releases SET notes = ? WHERE id = ?').run(stored.notes, id)
