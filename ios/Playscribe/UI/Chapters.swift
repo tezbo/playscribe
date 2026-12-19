@@ -205,13 +205,24 @@ struct EntryCard: View {
     }
 }
 
+/// A Gallery item's picture: its bundled asset, or for a feed video (bug-195/196, no bundled still) YouTube's own thumbnail.
+struct GalleryThumb: View {
+    var item: GalleryItem
+    var body: some View {
+        if !item.asset.isEmpty { Image(item.asset).resizable().scaledToFill() }
+        else if let id = item.youtubeID {
+            AsyncImage(url: URL(string: "https://i.ytimg.com/vi/\(id)/mqdefault.jpg")) { $0.resizable().scaledToFill() } placeholder: { PlayscribeRole.surface }
+        } else { PlayscribeRole.surface }
+    }
+}
+
 /// One Official videos row: the thumbnail, with a play badge when it plays in the app (Iris on #551), and the title.
 struct GalleryVideoRow: View {
     var item: GalleryItem
     var playable: Bool
     var body: some View {
         HStack(spacing: 12) {
-            Image(item.asset).resizable().scaledToFill().frame(width: 96, height: 54)
+            GalleryThumb(item: item).frame(width: 96, height: 54)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .overlay {
                     if playable {

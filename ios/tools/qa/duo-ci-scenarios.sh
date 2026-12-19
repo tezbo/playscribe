@@ -524,11 +524,20 @@ headercrop2) # bug-189 (Iris on #1057): short bands anchor at 15%: GTA VI and Be
     launch -qaRoute $r -UIPreferredContentSizeCategoryName $c -qaOrientation landscape; sleep 12; snap headercrop2 $nm-$n-2-closedland
   done ;;
 newsload) # bug-192 (product owner, beta 6: "Couldn't load news" on every game with a good connection): each game's News section on the live feed, Closed std, with the app's news log line that names what the load did
-  for g in dawnwalker bg3 astro-bot kcd2 wukong yotei; do
+  for g in dawnwalker bg3 astro-bot kcd2 wukong yotei gta-vi elden-ring alan-wake-2 cyberpunk-2077; do
     launch -qaRoute gamepage/$g/news; sleep 15; snap newsload $g
     sim-use ui --device "$UDID" 2>/dev/null | grep -i -E "load news|no news|loading news" | head -2 | sed "s/^/newsload $g words: /"
   done
   xcrun simctl spawn "$UDID" log show --last 10m --info --style compact --predicate 'subsystem == "co.codeconnectors.playscribe" AND category == "news"' 2>/dev/null | grep 'news:' | sed "s/^/newsload log: /" | tail -30
+  ;;
+beta7) # bug-195/196/197 (beta 6): GTA VI News (no headlines: honest line, tab kept) and Gallery (feed trailers); BG3 header from the feed's wide art;
+  # eFootball 2024's cover-only header (flat band, sharp cover, title beside) light and dark in Closed, and in Book and Open.
+  launch -qaRoute gamepage/gta-vi/news; sleep 12; snap beta7 1-gtavi-news
+  launch -qaRoute gamepage/gta-vi/gallery; sleep 12; snap beta7 2-gtavi-gallery
+  launch -qaRoute gamepage/bg3; sleep 12; snap beta7 3-bg3-header
+  for ap in light dark; do launch -qaRoute gamepage/efootball-2024 -qaAppearance $ap; sleep 12; snap beta7 4-efootball2024-closed-$ap; done
+  launch -qaRoute gamepage/efootball-2024; sleep 10; fold 90 landscape-left; sleep 6; snap beta7 5-efootball2024-book
+  fold 180 landscape-left; sleep 6; snap beta7 6-efootball2024-open
   ;;
 honestfix) # bug-165 (Iris on #1038): CoD MW4's hero chip says "Can’t get PS5 updates" like its tile; the tile caption shown scrolled; the bell's line as primary text in a popover; plus the search row; Closed std and AX5
   for ax in std:UICTContentSizeCategoryL AX5:$AX5; do n=${ax%%:*}; c=${ax#*:}

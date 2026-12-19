@@ -42,30 +42,89 @@ final class NewsStore {
     /// QA (route `news-error/<game>`): every load fails, so the "Couldn’t load news" line shows whatever the network does.
     var qaAlwaysFail = false
 
+    /// Why a load failed. Only a device with no connection is told to check it (bug-192).
+    enum Failure: Equatable { case offline, other }
+    private(set) var failures: [String: Failure] = [:]
+    func failure(_ gameID: String) -> Failure? { failures[gameID] }
+    /// One download per game and one for the index, shared by every caller and never cancelled with a view.
+    @ObservationIgnored private var inFlight: [String: Task<Void, Never>] = [:]
+    @ObservationIgnored private var indexTask: Task<FeedClient.Index?, Never>?
+
+    /// bug-192: a view's `.task` is cancelled when the view leaves (the section bar switching away, the page scrolling News out of a
+    /// lazy stack). The download ran inside it, so leaving mid-download threw `cancelled` and the game was marked failed for good:
+    /// "Couldn’t load news. Check your connection" on a working connection, on every game whose News was opened and left before
+    /// the 2.5 MB index arrived. Now the download is its own task, which the view only waits on, and a cancellation is never a failure.
+    static func failure(for error: Error) -> Failure? {
+        if error is CancellationError { return nil }
+        guard let u = error as? URLError else { return .other }
+        switch u.code {
+        case .cancelled: return nil
+        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff, .cannotFindHost,
+             .cannotConnectToHost, .dnsLookupFailed, .timedOut: return .offline
+        default: return .other
+        }
+    }
+
     func load(gameID: String, igdbID: Int?) async {
-        failed.remove(gameID)
-        if qaAlwaysFail { failed.insert(gameID); loaded.insert(gameID); return }
+        if qaAlwaysFail { failed.insert(gameID); failures[gameID] = .offline; loaded.insert(gameID); return }
+        if let running = inFlight[gameID] { await running.value; return }
+        failed.remove(gameID); failures[gameID] = nil
+        let t = Task { await run(gameID: gameID, igdbID: igdbID) }
+        inFlight[gameID] = t
+        await t.value
+    }
+
+    private func fetchIndex() async throws -> FeedClient.Index {
+        if let index { return index }
+        if indexTask == nil {
+            indexError = nil
+            indexTask = Task {
+                do { return try await FeedClient.fetch("index.json", as: FeedClient.Index.self).0 }
+                catch { Self.log.error("news: index failed: \(String(describing: error), privacy: .public)"); self.indexError = error; return nil }
+            }
+        }
+        let got = await indexTask?.value
+        indexTask = nil
+        guard let got else { throw indexError ?? URLError(.unknown) }
+        index = got
+        return got
+    }
+    @ObservationIgnored private var indexError: Error?
+
+    private func run(gameID: String, igdbID: Int?) async {
+        defer { inFlight[gameID] = nil; loaded.insert(gameID) }
         if items[gameID] == nil, let raw = try? Data(contentsOf: Self.cacheURL(gameID)),
            let f = try? JSONCoding.decoder.decode(File.self, from: raw) { items[gameID] = f.items }
-        if index == nil {
-            do { index = try await FeedClient.fetch("index.json", as: FeedClient.Index.self).0 }
-            catch { Self.log.error("news: index failed for \(gameID, privacy: .public): \(String(describing: error), privacy: .public)") }
-        }
-        guard let entry = index?.games.first(where: { $0.id == gameID }) ?? index?.games.first(where: { igdbID != nil && $0.igdbId == igdbID }) else {
-            if index == nil { failed.insert(gameID) } else { items[gameID] = items[gameID] ?? [] }
-            loaded.insert(gameID)
+        let idx: FeedClient.Index
+        do { idx = try await fetchIndex() } catch { record(gameID, error); return }
+        guard let entry = idx.games.first(where: { $0.id == gameID }) ?? idx.games.first(where: { igdbID != nil && $0.igdbId == igdbID }) else {
+            items[gameID] = items[gameID] ?? []
+            clear(gameID)
             return
         }
         do {
             let (file, raw) = try await FeedClient.fetch("news/\(entry.id).json", as: File.self)
             try? raw.write(to: Self.cacheURL(gameID), options: .atomic)
             items[gameID] = file.items
+            clear(gameID)
             Self.log.notice("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public): \(file.items.count) items")
         } catch {
             Self.log.error("news: \(gameID, privacy: .public) as \(entry.id, privacy: .public) failed: \(String(describing: error), privacy: .public)")
-            if items[gameID] == nil { failed.insert(gameID) }
+            record(gameID, error)
         }
-        loaded.insert(gameID)
+    }
+
+    private func clear(_ gameID: String) { failed.remove(gameID); failures[gameID] = nil }
+
+    /// Cached headlines stay on screen; a failure shows only when there is nothing to show.
+    private func record(_ gameID: String, _ error: Error) {
+        guard let kind = Self.failure(for: error) else { return }
+        if items[gameID] == nil { failed.insert(gameID); failures[gameID] = kind } else { clear(gameID) }
+    }
+
+    /// The line a failed News load shows: it blames the connection only when the device has none (bug-192).
+    static func failureText(_ kind: Failure?) -> String {
+        kind == .offline ? "Couldn’t load news. Check your connection and try again." : "Couldn’t load news. Try again in a moment."
     }
 }
 
@@ -113,7 +172,7 @@ struct NewsChapter: View {
         VStack(alignment: .leading, spacing: 12) {
             if list.isEmpty {
                 if store.failed.contains(gameID) {
-                    RetryLine(text: "Couldn’t load news. Check your connection and try again.", touchable: duo.pose != .tabletop) {
+                    RetryLine(text: NewsStore.failureText(store.failure(gameID)), touchable: duo.pose != .tabletop) {
                         Task { await store.load(gameID: gameID, igdbID: model.game(gameID)?.igdbID) }
                     }
                 } else if !store.loaded.contains(gameID) {
@@ -211,7 +270,7 @@ struct NewsView: View {
                         ProgressView()
                         Text("Loading news").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
                     } else if ids.contains(where: { store.failed.contains($0) }) {
-                        Text("Couldn’t load news. Check your connection and try again.").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                        Text(NewsStore.failureText(ids.lazy.compactMap { store.failure($0) }.first)).font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         Button { Task { await load() } } label: { Text("Retry").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
                             .font(PlayscribeFont.subheadline.weight(.semibold)).foregroundStyle(PlayscribeRole.action)
                             .tappableFrame(when: duo.pose != .tabletop)
