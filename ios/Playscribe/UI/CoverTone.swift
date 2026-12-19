@@ -13,14 +13,16 @@ nonisolated enum CoverTone {
     static func dominant(_ image: UIImage) -> UIColor? {
         guard let cg = image.cgImage else { return nil }
         let side = 24
-        var px = [UInt8](repeating: 0, count: side * side * 4)
-        guard let ctx = CGContext(data: &px, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+        // The context owns its buffer: a borrowed `&array` is only valid for the init call (PixelBufferTests).
+        guard let ctx = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
                                   space: CGColorSpaceCreateDeviceRGB(),
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         ctx.interpolationQuality = .medium
         ctx.draw(cg, in: CGRect(x: 0, y: 0, width: side, height: side))
+        guard let data = ctx.data else { return nil }
+        let px = data.bindMemory(to: UInt8.self, capacity: side * side * 4)
         var rgb: [(Double, Double, Double)] = []
-        for i in stride(from: 0, to: px.count, by: 4) {
+        for i in stride(from: 0, to: side * side * 4, by: 4) {
             rgb.append((Double(px[i]) / 255, Double(px[i + 1]) / 255, Double(px[i + 2]) / 255))
         }
         let c = dominant(rgb)
