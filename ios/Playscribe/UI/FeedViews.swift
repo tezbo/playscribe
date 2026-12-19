@@ -168,7 +168,8 @@ private struct ReadToggleActions: ViewModifier {
             let unread = model.isUnread(release) || group.contains { model.isUnread($0) }
             let toggle = {
                 if unread { for r in [release] + group where model.isUnread(r) { model.markRead(r.id) } }
-                else { for r in [release] + group { model.markRead(r.id, false) } }
+                // Unread brings back only the newest: one tap never puts a whole run back on the badge (Iris, #1069).
+                else { model.markRead(release.id, false) }
             }
             let menuItem = Button(action: toggle) {
                 Label(unread ? "Mark as read" : "Mark as unread", systemImage: unread ? "envelope.open" : "envelope.badge")
