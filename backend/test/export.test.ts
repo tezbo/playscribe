@@ -149,6 +149,9 @@ test('bug-212: a PS Plus lineup game with no release yet gets a feed file; the s
   const out = mkdtempSync(join(tmpdir(), 'ps-'))
   exportStatic(db, out)
   const index = JSON.parse(readFileSync(join(out, 'v1', 'index.json'), 'utf8')).games as { id: string }[]
-  assert.ok(index.some((g) => g.id === 'lineup-game-999001'), 'the lineup game is in the index')
+  assert.ok(index.some((g) => g.id === 'lineup-game-999001' && (g as { plusLineup?: boolean }).plusLineup === true), 'the lineup game is in the index, marked plusLineup')
   assert.ok(!index.some((g) => g.id === 'other-game-999002'), 'an unpopular auto game with no release stays out')
+  // The whole guard path the Feed runs on this export (the 19 Dec red run failed here): the lineup game passes it.
+  const { feedProblems } = await import('../src/quality.ts')
+  assert.deepEqual(feedProblems(out, { plusGames: false }), [])
 })

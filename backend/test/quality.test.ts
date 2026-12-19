@@ -206,6 +206,11 @@ test('bug-170: a popular-list game the feed onboarded (not hand-registered) with
   assert.deepEqual(coverageProblems({ games: [{ id: 'auto-obscure', igdbId: 1, releaseCount: 0 }] }), ['auto-obscure: no release and no official site or patch-notes link'])
 })
 
+test('bug-212: a PS Plus lineup game the feed registered (plusLineup) with no release yet passes the coverage guard; the same entry without the mark does not', () => {
+  assert.deepEqual(coverageProblems({ games: [{ id: 'lineup', igdbId: 1, releaseCount: 0, plusLineup: true }] }), [])
+  assert.deepEqual(coverageProblems({ games: [{ id: 'lineup', igdbId: 1, releaseCount: 0 }] }), ['lineup: no release and no official site or patch-notes link'])
+})
+
 test('bug-188 (R-5): technical lines never blur, a long [spoiler] box stops blurring as a whole, named lines still blur', () => {
   const flagged = (body: string) => extractNotes(body).flatMap((s) => s.items.filter((i) => i.spoiler).map((i) => i.text))
   // B: after a definite warning, a heading-style, platform-prefixed or fault-only line is visible; a fix that names a quest or the end of the game is not.
