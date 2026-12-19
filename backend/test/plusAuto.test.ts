@@ -146,8 +146,8 @@ test('bug-psplus-games-missing-covers: a no-cover answer from before the lookup 
 
 test('bug-212: a lineup game IGDB lists only on PS4 is found by id, registered as a game, and a lineup game with no game fails the guard', async () => {
   const { openDb } = await import('../src/db.ts')
-  const { resolvePlusCovers, plusGamesToRegister } = await import('../src/plusAuto.ts')
-  const { plusGameProblems } = await import('../src/quality.ts')
+  const { resolvePlusCovers, plusGamesToRegister, plusTitleKey } = await import('../src/plusAuto.ts')
+  const { plusGameProblems, plusGameGaps } = await import('../src/quality.ts')
   const { mkdirSync, writeFileSync } = await import('node:fs')
   const db = openDb(':memory:')
   const month = { month: '2026-12', from: '2026-12-01', until: '2027-01-04', games: [{ name: 'Amnesia: The Bunker' }, { name: 'Dead Island 2' }] }
@@ -166,7 +166,12 @@ test('bug-212: a lineup game IGDB lists only on PS4 is found by id, registered a
   mkdirSync(join(root, 'v1'), { recursive: true })
   writeFileSync(join(root, 'v1', 'plus.json'), JSON.stringify({ months: [month] }))
   writeFileSync(join(root, 'v1', 'index.json'), JSON.stringify({ games: [{ name: 'Dead Island 2', cover: {}, ps5Release: '2023-04-21' }] }))
-  assert.deepEqual(plusGameProblems(root), ['PS Plus games that are not complete games in the feed: 2026-12 Amnesia: The Bunker (no game)'])
+  assert.deepEqual(plusGameProblems(root), ['PS Plus games with no game in the feed: 2026-12 Amnesia: The Bunker'])
+  assert.deepEqual(plusGameProblems(root, new Set([plusTitleKey('Amnesia: The Bunker')])), [], 'a name IGDB cannot identify is skipped')
   writeFileSync(join(root, 'v1', 'index.json'), JSON.stringify({ games: [{ name: 'Dead Island 2', cover: {}, ps5Release: '2023-04-21' }, { name: 'Amnesia: The Bunker', cover: {}, ps5Release: '2023-06-06' }] }))
   assert.deepEqual(plusGameProblems(root), [])
+  // A registered game with no art or date is a warning (a gap), never a failed Feed.
+  writeFileSync(join(root, 'v1', 'index.json'), JSON.stringify({ games: [{ name: 'Dead Island 2', cover: {}, ps5Release: '2023-04-21' }, { name: 'Amnesia: The Bunker' }] }))
+  assert.deepEqual(plusGameProblems(root), [])
+  assert.deepEqual(plusGameGaps(root), ['2026-12 Amnesia: The Bunker (no art or release date)'])
 })

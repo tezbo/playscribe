@@ -56,21 +56,29 @@ export const plusCoverProblems = (root: string, indexPath = fileURLToPath(new UR
  * bug-212: every PS Plus lineup game is a game in the feed index, with art and a release date, so its page is never a cover on a flat
  * strip with "Release date TBA" and "isn't tracking". Matched by title (plusTitleKey). Fails with the names.
  */
-export const plusGameProblems = (root: string, skip: Set<string> = new Set()): string[] => {
+export const plusGameProblems = (root: string, skip: Set<string> = new Set()): string[] => plusGameFindings(root, skip).missing
+
+/** The lineup games with a game in the feed that still lack art or a release date: a warning only, since IGDB sometimes has neither. */
+export const plusGameGaps = (root: string, skip: Set<string> = new Set()): string[] => plusGameFindings(root, skip).gaps
+
+const plusGameFindings = (root: string, skip: Set<string>): { missing: string[]; gaps: string[] } => {
   let plus: { months?: { month: string; games: { name: string }[] }[] }
   let index: { games: { name?: string; cover?: unknown; artwork?: unknown; ps5Release?: string | null; latestReleaseId?: string | null }[] }
   try {
     plus = JSON.parse(readFileSync(join(root, 'v1', 'plus.json'), 'utf8'))
     index = JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8'))
-  } catch { return [] }
+  } catch { return { missing: [], gaps: [] } }
   const byTitle = new Map(index.games.filter((g) => g.name).map((g) => [plusTitleKey(g.name!), g]))
-  const bad = (plus.months ?? []).flatMap((m) => m.games.filter((g) => !skip.has(plusTitleKey(g.name))).flatMap((g) => {
+  const missing: string[] = []
+  const gaps: string[] = []
+  for (const m of plus.months ?? []) for (const g of m.games) {
+    if (skip.has(plusTitleKey(g.name))) continue
     const e = byTitle.get(plusTitleKey(g.name))
-    if (!e) return [`${m.month} ${g.name} (no game)`]
+    if (!e) { missing.push(`${m.month} ${g.name}`); continue }
     const lacks = [!e.cover && !e.artwork ? 'art' : '', !e.ps5Release && !e.latestReleaseId ? 'release date' : ''].filter(Boolean)
-    return lacks.length ? [`${m.month} ${g.name} (no ${lacks.join(' or ')})`] : []
-  }))
-  return bad.length ? [`PS Plus games that are not complete games in the feed: ${bad.join('; ')}`] : []
+    if (lacks.length) gaps.push(`${m.month} ${g.name} (no ${lacks.join(' or ')})`)
+  }
+  return { missing: missing.length ? [`PS Plus games with no game in the feed: ${missing.join('; ')}`] : [], gaps }
 }
 
 /**

@@ -13,7 +13,7 @@ import { openDb } from '../db.ts'
 import { exportOneGame, exportStatic } from '../export.ts'
 import { failingSources, healthSummary } from '../health.ts'
 import { infoContractProblems } from '../contract.ts'
-import { feedProblems, plusGameProblems, registryCoverProblems } from '../quality.ts'
+import { feedProblems, plusGameGaps, plusGameProblems, registryCoverProblems } from '../quality.ts'
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Igdb } from '../ingest/igdb.ts'
@@ -58,10 +58,15 @@ if (!igdbArg) {
   // bug-212: a lineup game the PS5 index lacks becomes a game of its own (release date, art, Steam news), through the same one-game check as source-on-add.
   for (const n of plusNamesWithoutIgdbId(db, loadPlus().months)) { plusUnidentified.add(plusTitleKey(n)); console.log(`::warning title=PS Plus entry IGDB cannot identify::${n}`) }
   if (!args.includes('--hot')) for (const g of plusGamesToRegister(db, loadPlus().months)) {
-    const r = await checkOneGame(deps, g.igdbId)
-    console.log(`plus game ${g.name} (IGDB ${g.igdbId}):`, JSON.stringify(r))
-    // A game IGDB knows but that has no Steam page has nothing to read: a warning too, so one such lineup game never turns the whole Feed red.
-    if (!r.gameId) { plusUnidentified.add(plusTitleKey(g.name)); console.log(`::warning title=PS Plus game with no source::${g.name}`) }
+    // One failed lookup or a game with no Steam page has nothing to read: a warning, so one lineup game never ends the run or turns the Feed red.
+    try {
+      const r = await checkOneGame(deps, g.igdbId)
+      console.log(`plus game ${g.name} (IGDB ${g.igdbId}):`, JSON.stringify(r))
+      if (!r.gameId) { plusUnidentified.add(plusTitleKey(g.name)); console.log(`::warning title=PS Plus game with no source::${g.name}`) }
+    } catch (e) {
+      plusUnidentified.add(plusTitleKey(g.name))
+      console.log(`::warning title=PS Plus game could not be registered::${g.name}: ${(e as Error).message}`)
+    }
   }
 }
 const { keyId, teamId, key, topic } = config.apns
@@ -93,7 +98,8 @@ if (exportDir) console.log('exported', checked && exportOneGame(db, exportDir, c
 // Feed health: sources failing 3 polls in a row, and the exported data's quality rules.
 const sick = failingSources(db)
 for (const h of sick) console.log(`::error title=Source failing::${h.sourceId} failed ${h.failStreak} polls in a row: ${h.lastError ?? h.lastStatus}`)
-const problems = exportDir ? [...feedProblems(exportDir, { plusGames: false }), ...(args.includes('--hot') ? [] : plusGameProblems(exportDir, plusUnidentified)), ...(igdb ? registryCoverProblems(JSON.parse(readFileSync(join(exportDir, 'v1', 'index.json'), 'utf8'))) : [])] : []
+if (exportDir && !args.includes('--hot') && !igdbArg) for (const gap of plusGameGaps(exportDir, plusUnidentified)) console.log(`::warning title=PS Plus game incomplete::${gap}`)
+const problems = exportDir ? [...feedProblems(exportDir, { plusGames: false }), ...(args.includes('--hot') || igdbArg ? [] : plusGameProblems(exportDir, plusUnidentified)), ...(igdb ? registryCoverProblems(JSON.parse(readFileSync(join(exportDir, 'v1', 'index.json'), 'utf8'))) : [])] : []
 for (const p of problems) console.log(`::error title=Data quality::${p}`)
 if (exportDir) for (const p of infoContractProblems(exportDir)) console.log(`::warning title=Info shard breaks 0.2.0::${p}`)
 if (process.env.GITHUB_STEP_SUMMARY) {
