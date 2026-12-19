@@ -53,6 +53,35 @@ export const plusCoverProblems = (root: string, indexPath = fileURLToPath(new UR
 }
 
 /**
+ * bug-212: every PS Plus lineup game is a game in the feed index, with art and a release date, so its page is never a cover on a flat
+ * strip with "Release date TBA" and "isn't tracking". Matched by title (plusTitleKey). Fails with the names.
+ */
+export const plusGameProblems = (root: string, skip: Set<string> = new Set()): string[] => plusGameFindings(root, skip).missing
+
+/** The lineup games with a game in the feed that still lack art or a release date: a warning only, since IGDB sometimes has neither. */
+export const plusGameGaps = (root: string, skip: Set<string> = new Set()): string[] => plusGameFindings(root, skip).gaps
+
+const plusGameFindings = (root: string, skip: Set<string>): { missing: string[]; gaps: string[] } => {
+  let plus: { months?: { month: string; games: { name: string }[] }[] }
+  let index: { games: { name?: string; cover?: unknown; artwork?: unknown; ps5Release?: string | null; latestReleaseId?: string | null }[] }
+  try {
+    plus = JSON.parse(readFileSync(join(root, 'v1', 'plus.json'), 'utf8'))
+    index = JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8'))
+  } catch { return { missing: [], gaps: [] } }
+  const byTitle = new Map(index.games.filter((g) => g.name).map((g) => [plusTitleKey(g.name!), g]))
+  const missing: string[] = []
+  const gaps: string[] = []
+  for (const m of plus.months ?? []) for (const g of m.games) {
+    if (skip.has(plusTitleKey(g.name))) continue
+    const e = byTitle.get(plusTitleKey(g.name))
+    if (!e) { missing.push(`${m.month} ${g.name}`); continue }
+    const lacks = [!e.cover && !e.artwork ? 'art' : '', !e.ps5Release && !e.latestReleaseId ? 'release date' : ''].filter(Boolean)
+    if (lacks.length) gaps.push(`${m.month} ${g.name} (no ${lacks.join(' or ')})`)
+  }
+  return { missing: missing.length ? [`PS Plus games with no game in the feed: ${missing.join('; ')}`] : [], gaps }
+}
+
+/**
  * bug-psplus-games-missing-covers (registry half): every registry game in the exported index has cover art, so no game we cover
  * ships as a plate. Fails with the names. Run only when IGDB is configured: covers come from IGDB and are kept once found
  * (store.ts COALESCE), so a run without keys (tests, local) can't tell a missing cover from one it never looked up.
@@ -63,10 +92,10 @@ export const registryCoverProblems = (index: { games: { id: string; name?: strin
 }
 
 /** Reads v1/games/*.json under a feed root. */
-export const feedProblems = (root: string): string[] => {
+export const feedProblems = (root: string, opts: { plusGames?: boolean } = {}): string[] => {
   const dir = join(root, 'v1', 'games')
   const games = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .flatMap((f) => (JSON.parse(readFileSync(join(dir, f), 'utf8')).releases ?? []).flatMap(releaseProblems))
-  return [...games, ...feedContractProblems(root), ...plusCoverProblems(root), ...coverageProblems(JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8')))]
+  return [...games, ...feedContractProblems(root), ...plusCoverProblems(root), ...(opts.plusGames === false ? [] : plusGameProblems(root)), ...coverageProblems(JSON.parse(readFileSync(join(root, 'v1', 'index.json'), 'utf8')))]
 }
