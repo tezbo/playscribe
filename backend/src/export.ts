@@ -9,6 +9,7 @@ import { sourcesFor } from './ingest/pipeline.ts'
 import { loadTipFile, tipsToPublish } from './tips.ts'
 import { registry } from './registry.ts'
 import { isPopular } from './popular.ts'
+import { rankNews } from './newsRank.ts'
 import { gameFromRow, getRelease, listReleases, newsOf, releaseFromRow, sourceChecks } from './store.ts'
 
 // Writes the read side of the API as static files, so the app can sync from any static host
@@ -97,7 +98,7 @@ const writeGame = (db: DB, root: string, g: ReturnType<typeof gameFromRow>, auto
   // app must say it doesn't track its updates, not "No updates yet" (copy-untracked-no-updates-yet). Only that case carries the key.
   const noSource = hasNoReadablePatchSource(g.id, releases.length)
   // News headlines are kept for hand-registered games and for popular-list games (bug-195: 208 of the top 300 had no News section); thousands of other news files would swell the feed branch.
-  if (!autoIds.has(g.id) || isPopular(g.igdbId)) write(join(root, 'news', `${g.id}.json`), { items: newsOf(db, g.id) })
+  if (!autoIds.has(g.id) || isPopular(g.igdbId)) write(join(root, 'news', `${g.id}.json`), { items: rankNews(newsOf(db, g.id, 40)).slice(0, 20) })
   const check = sourceCheckOf(db, g.id)
   // Companion tips (s-07-tips-app-wire): only those whose release's live PS5 row is official or reported; absent when none, so a game
   // without tips writes the same file as before.
