@@ -476,7 +476,7 @@ extension AppModel {
             items.append(.init(id: "swap", title: "Swap sides") { [weak self] in self?.swapSidesRequest += 1 })
         }
         // Tabletop, Companion: the stage's cards carry no bookmark glyph, so bookmarking is a section here, in the lower half.
-        if bookmarks, section(gameID) == .companion, let a = companionBookmarkAction(gameID), case .menu(let sections) = a.kind {
+        if bookmarks, GameSections.myBookEnabled, section(gameID) == .companion, let a = companionBookmarkAction(gameID), case .menu(let sections) = a.kind {
             return [.init(items: items)] + sections
         }
         return [.init(items: items)]

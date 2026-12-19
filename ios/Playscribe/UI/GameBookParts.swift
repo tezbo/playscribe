@@ -931,6 +931,13 @@ struct ContentsView: View {
             .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in liveOffset = y }
             .onAppear(perform: restoreList)
             .onChange(of: duo.pose) { restoreList() }
+            // bug-193 (Terry, beta 6, Book): scrolled down, then another section picked, left the old offset on a page that is now
+            // shorter, so the bar and the list were scrolled out of view and the page drew blank. As GamePageColumn does, a section change
+            // goes back to the section's top: under the pinned bar once the bar has pinned, else where the page already is.
+            .onChange(of: model.section(gameID)) {
+                // The offset is read, not the pinned flag: the flag is what read wrong when the page went blank.
+                if liveOffset > anchorY { position.scrollTo(y: max(0, anchorY)) }
+            }
             // Saved here, restored in the one-column poses, Tabletop and Book (and so Open held upright, bug-125).
             .onScrollPhaseChange { old, phase in
                 guard phase == .idle, old == .interacting || old == .decelerating || old == .animating, model.section(gameID) == .updates else { return }
@@ -1212,6 +1219,7 @@ struct InlineNoteResults: View {
 struct ReleaseTimeline: View {
     @Environment(AppModel.self) private var model
     @Environment(\.duo) private var duo
+    @Environment(\.dynamicTypeSize) private var typeSize
     var gameID: String
     /// bug-106b: the update shown in place above the list; its row is left out, and "Checked" sits under that page.
     var skipping: String? = nil
@@ -1219,12 +1227,28 @@ struct ReleaseTimeline: View {
     var body: some View {
         let selected = model.selectedRelease(gameID)?.id
         let ps5All = model.ps5Releases(gameID)
-        let ps5 = ps5All.filter { $0.id != skipping }
-        let pc = model.pcOnlyReleases(gameID)
+        // bug-200 (Iris, option b): rows read "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) are not PS5
+        // updates the player can install. The newest PS5 update leads; those rows follow, with the PC-only ones, under "PC updates".
+        let split = model.timelineSplit(gameID, skipping: skipping)
+        let ps5 = split.ps5
+        let pc = split.pc
         VStack(alignment: .leading, spacing: 0) {
             if skipping == nil || !(ps5.isEmpty && pc.isEmpty) {
-            Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
-                .padding(.bottom, 4)
+            // bug-194 (Terry, beta 6): the Checked line shares the heading's row, trailing, so it never sits between two updates. It stacks
+            // under the heading at accessibility sizes, where the two do not share a line.
+            let checkedInHeading = skipping == nil && duo.pose != .tabletop && !ps5All.isEmpty
+            let heading = Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+                .accessibilityAddTraits(.isHeader)
+            Group {
+                if checkedInHeading, typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 2) { heading; checkedLine }
+                } else if checkedInHeading {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) { heading; Spacer(minLength: 8); checkedLine }
+                } else {
+                    heading
+                }
+            }
+            .padding(.bottom, 4)
             if ps5All.isEmpty, let g = model.game(gameID) {
                 Text(g.ps5AvailabilityLine).font(PlayscribeFont.subheadline)
                 // Tabletop's lower half: the Page is the view-only stage above, so this list is where a reader looks for why there
@@ -1254,17 +1278,22 @@ struct ReleaseTimeline: View {
             }
             ForEach(ps5) { r in
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
-                // Honest-miss state 4: "Checked 12 min ago." always, under the newest row (not repeated where a state already gives a time).
-                if skipping == nil, r.id == ps5All.first?.id, duo.pose != .tabletop { checkedLine }
+                // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
             }
-            ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
+            if !pc.isEmpty, !ps5.isEmpty {
+                Text("PC updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+                    .padding(.top, 14).padding(.bottom, 4)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("pcUpdatesHeading")
+            }
+            // The "PC updates" heading is the separator above the first PC row (Iris, #1065).
+            ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != pc.first?.id) }
             }
         }
     }
 
     private var checkedLine: some View {
         Text(model.timeLine(gameID)).font(PlayscribeFont.caption).foregroundStyle(PlayscribeRole.textSecondary)
-            .padding(.horizontal, 10).padding(.bottom, 6)
             .accessibilityLabel(model.timeLineSpoken(gameID))
             .accessibilityIdentifier("checkedLine")
     }
@@ -1594,8 +1623,14 @@ struct GameTitleWithStatus: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             titleRow
-            if model.entry(gameID)?.status == .wishlist, let g = model.game(gameID), g.isUpcoming || g.releasePrecision == .tbd {
-                Text("On your watchlist").font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+            // bug-198 (Iris): the status is a word under the title, nothing to tap (the rail's Status button changes it). Owned shows
+            // no word; its play status line below says more.
+            if let status = model.entry(gameID)?.status, status != .owned {
+                let upcoming = model.game(gameID).map { $0.isUpcoming || $0.releasePrecision == .tbd } ?? false
+                Text(status == .wishlist && upcoming ? "On your watchlist" : status.label)
+                    .font(PlayscribeFont.subheadline).foregroundStyle(PlayscribeRole.textSecondary)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                    .accessibilityIdentifier("statusLine")
             }
             // s-09-play-status: only what the player told us; an unset game shows no line, as today.
             if let e = model.entry(gameID), e.status == .owned, e.playStatus != .unset {
@@ -1616,47 +1651,18 @@ struct GameTitleWithStatus: View {
             Text(name.gluingTrailingNumeral).font(PlayscribeFont.title2).lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-            statusMenu
         })
     }
 
     private var inlineTitleRow: some View {
         let words = name.gluingTrailingNumeral.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
         return WordFlow(hSpacing: 8, vSpacing: 0) {
-            ForEach(Array(words.enumerated()), id: \.offset) { i, w in
-                if i == words.count - 1 {
-                    HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text(w).font(PlayscribeFont.title2).accessibilityHidden(true)
-                        statusMenu
-                    }
-                } else {
-                    Text(w).font(PlayscribeFont.title2).accessibilityHidden(true)
-                }
+            ForEach(Array(words.enumerated()), id: \.offset) { _, w in
+                Text(w).font(PlayscribeFont.title2).accessibilityHidden(true)
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .background(Color.clear.accessibilityElement().accessibilityLabel(name).accessibilityAddTraits(.isHeader))
-    }
-
-    @ViewBuilder private var statusMenu: some View {
-        if let e = model.entry(gameID) {
-            Menu { LiveMenuContent(sections: { model.statusMenu(gameID) }) } label: {
-                Image(systemName: Self.symbol(e.status))
-                    .font(.system(size: 20))
-                    .foregroundStyle(e.status == .owned ? PlayscribeRole.action : PlayscribeRole.textSecondary)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .padding(.vertical, -12)
-            .accessibilityLabel(e.status.label)
-            .accessibilityHint("Change status")
-            .accessibilityIdentifier("statusGlyph")
-            .tappableFrame()
-        }
-    }
-
-    static func symbol(_ s: OwnershipStatus) -> String {
-        switch s { case .owned: "checkmark.circle.fill"; case .wishlist: "bookmark.fill"; case .watching: "eye.fill" }
     }
 }
 

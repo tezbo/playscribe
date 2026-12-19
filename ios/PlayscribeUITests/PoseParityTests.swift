@@ -58,13 +58,13 @@ final class PoseParityTests: XCTestCase {
         let foldBottom = tabletop ? tabletopFoldBottom(app) : 0
         sleep(3) // the page's details load asynchronously (GameInfoStore)
         // A guard that never reached the game page would pass vacuously: fail instead.
-        XCTAssertTrue(app.descendants(matching: .any)["statusGlyph"].exists
+        XCTAssertTrue(app.descendants(matching: .any)["rail.status"].exists
                       || app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Add to library' OR label == 'Check for updates' OR label BEGINSWITH 'Official website'")).count > 0
                       || app.staticTexts.matching(NSPredicate(format: "label == 'ALL UPDATES' OR label == 'All updates'")).count > 0,
                       "the route never opened the game page [\(route)]")
 
-        // The game's library state as a fact in the dump: a tracked game has the status glyph in its title, an untracked one the add button.
-        let tracked = app.descendants(matching: .any)["statusGlyph"].exists
+        // The game's library state as a fact in the dump: a tracked game has the rail's Status button, an untracked one the add button.
+        let tracked = app.descendants(matching: .any)["rail.status"].exists
         var lines: [String] = ["STATE tracked=\(tracked) pose=\(poseName)"]
         for item in items {
             let found = item.query(app).matching(item.predicate)
