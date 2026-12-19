@@ -1207,14 +1207,18 @@ struct ReleaseTimeline: View {
     var body: some View {
         let selected = model.selectedRelease(gameID)?.id
         let ps5All = model.ps5Releases(gameID)
-        let ps5 = ps5All.filter { $0.id != skipping }
-        let pc = model.pcOnlyReleases(gameID)
+        // bug-200 (Iris, option b): rows read "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) are not PS5
+        // updates the player can install. The newest PS5 update leads; those rows follow, with the PC-only ones, under "PC updates".
+        let split = model.timelineSplit(gameID, skipping: skipping)
+        let ps5 = split.ps5
+        let pc = split.pc
         VStack(alignment: .leading, spacing: 0) {
             if skipping == nil || !(ps5.isEmpty && pc.isEmpty) {
             // bug-194 (Terry, beta 6): the Checked line shares the heading's row, trailing, so it never sits between two updates. It stacks
             // under the heading at accessibility sizes, where the two do not share a line.
             let checkedInHeading = skipping == nil && duo.pose != .tabletop && !ps5All.isEmpty
             let heading = Text("All updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+                .accessibilityAddTraits(.isHeader)
             Group {
                 if checkedInHeading, typeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 2) { heading; checkedLine }
@@ -1256,7 +1260,14 @@ struct ReleaseTimeline: View {
                 row(r, selected: !duo.oneColumn && r.id == selected, divided: r.id != first, noNotesSaid: run.contains(r.id))
                 // Honest-miss state 4: "Checked 12 min ago." always, on the heading's row above (bug-194), not repeated where a state already gives a time.
             }
-            ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != first) }
+            if !pc.isEmpty, !ps5.isEmpty {
+                Text("PC updates").font(PlayscribeFont.caption).tracking(1).foregroundStyle(PlayscribeRole.textTertiary)
+                    .padding(.top, 14).padding(.bottom, 4)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("pcUpdatesHeading")
+            }
+            // The "PC updates" heading is the separator above the first PC row (Iris, #1065).
+            ForEach(pc) { row($0, selected: !duo.oneColumn && $0.id == selected, divided: $0.id != pc.first?.id) }
             }
         }
     }

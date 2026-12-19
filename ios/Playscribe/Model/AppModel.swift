@@ -825,6 +825,15 @@ final class AppModel {
         ps5Releases(gameID).contains { $0.links?.steamNotes != nil }
     }
 
+    /// bug-200 (Iris, option b): the update list's two groups. PS5 updates the player can install lead, newest first; rows read as
+    /// "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old) join the PC-only rows after them, by date.
+    func timelineSplit(_ gameID: String, skipping: String? = nil) -> (ps5: [Release], pc: [Release]) {
+        let all = ps5Releases(gameID).filter { $0.id != skipping }
+        let ps5 = all.filter { $0.staleLikely() == nil }
+        let pc = (pcOnlyReleases(gameID) + all.filter { $0.staleLikely() != nil }).sorted { Self.newer($0, $1, by: \.ps5Date) }
+        return (ps5, pc)
+    }
+
     func pcOnlyReleases(_ gameID: String) -> [Release] {
         releases(gameID).filter { !$0.isPS5Listed }
     }
@@ -843,7 +852,10 @@ final class AppModel {
     func unreadCount(_ gameID: String) -> Int { releases(gameID).filter(isUnread).count }
 
     func latestOnPS5(_ gameID: String) -> Release? {
-        ps5Releases(gameID).first { $0.ps5State == .onPS5 }
+        // bug-200 (Jun, beta 6): a row read as "Out on PC <date>" or "Announced <date>" (assumed from a PC post, 30+ days old, never
+        // confirmed on PS5) is not the game's newest PS5 update: Hogwarts Legacy's tile read "Updated Jan 2025" while its newest
+        // PS5 row was 5 Jun 2024. Such rows stay in the history, but never date the tile or the sort.
+        ps5Releases(gameID).first { $0.ps5State == .onPS5 && $0.staleLikely() == nil }
     }
 
     func notifyLevel(_ gameID: String) -> NotifyLevel { data.notify[gameID]?.level ?? notifyDefault }

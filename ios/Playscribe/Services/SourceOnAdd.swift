@@ -98,7 +98,14 @@ extension AppModel {
     /// Whether an added game needs its history fetched now: the feed follows it, but none is held yet (bug-093: a tracked game
     /// added from search showed "No patch notes yet" on the hero until the next refresh, while its page already had notes).
     func needsHistoryLoad(_ game: CatalogGame) -> Bool {
-        feedTracksGame(game.id) && gameReleases[game.id] == nil && ps5Releases(game.id).isEmpty
+        guard gameReleases[game.id] == nil, ps5Releases(game.id).isEmpty else { return false }
+        if feedTracksGame(game.id) { return true }
+        // bug-199 (Jun, beta 6): a game the feed lists with no notes source (Gran Turismo 7, Astro Bot) can still hold PS5 rows the press
+        // reports. feedTracksGame reads "no" until such a history is held, so its history was never fetched on add and the tile, deck card
+        // and hero said "Can’t get PS5 updates" while the page, which loads it, showed Update 1.71. Fetch it too; an empty history
+        // still reads "Can’t get".
+        let igdb = game.igdbID
+        return feedIndexGames?.contains { ($0.id == game.id || (igdb != nil && $0.igdbId == igdb)) && $0.patchSource == false } ?? false
     }
 
     /// What the in-between state becomes once the history fetch returns: a held history ends it (the updates show, or the
