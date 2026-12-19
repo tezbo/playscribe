@@ -34,6 +34,22 @@ struct StaleLikelyTests {
         #expect(PS5StatusLines.page(r, inPlace: true, now: day30).primary == "Out on PC")
     }
 
+    @Test("bug-200: a stale PC-only row never dates the Library tile; the newest confirmed PS5 row does")
+    func tileSkipsStaleRows() {
+        let m = AppModel(storeURL: URL.temporaryDirectory.appending(path: "stale200-\(UUID().uuidString).json"))
+        var stale = release(.assumed)          // PC day 14 Aug 2026, assumed on PS5, now 30+ days old
+        stale.id = "g@stale"
+        var real = release(.official)
+        real.id = "g@real"
+        let old = Self.at("2026-05-01")
+        for i in real.platforms.indices {
+            real.platforms[i].liveAt = Field(value: old, verification: real.platforms[i].verification, sourceID: "s", checkedAt: old)
+        }
+        real.announcedAt = old
+        m.gameReleases["g"] = [stale, real]
+        #expect(m.latestOnPS5("g")?.id == "g@real")
+    }
+
     @Test("The update page keeps the PC date when it differs from the PS5 day")
     func pageKeepsADifferentDay() {
         var r = release(.assumed)
