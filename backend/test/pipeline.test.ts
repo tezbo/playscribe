@@ -587,6 +587,23 @@ test('news: Push Square headlines that name a tracked game are Reported news (ti
   assert.ok(!db.prepare("SELECT 1 FROM releases WHERE game_id = 'dawnwalker' AND source_ids LIKE '%pushsquare-news%'").get(), 'the news feed never makes a release')
 })
 
+test('bug-195: press headlines reach GTA VI by its short name; a different numbered title does not match', async () => {
+  const db = openDb(':memory:')
+  const fetchFn = fakeFetch({
+    'https://www.pushsquare.com/feeds/latest': rss([
+      { title: "GTA 6 Is Already the PS5's Best-Selling Game", link: 'https://www.pushsquare.com/news/2026/12/gta-6', date: recent(1), body: '<p>x</p>' },
+      { title: 'Grand Theft Auto V gets nothing new', link: 'https://www.pushsquare.com/news/2026/12/gta-5', date: recent(1), body: '<p>x</p>' },
+    ]),
+  })
+  const deps = { db, fetchFn, igdb: null }
+  await seedGames(deps)
+  await runIngest(deps, { force: true })
+  const gta = newsOf(db, 'gta-vi')
+  assert.equal(gta.length, 1)
+  assert.equal(gta[0]!.verification, 'reported')
+  assert.ok(!gta.some((n) => n.url.includes('gta-5')))
+})
+
 // Terry 2026-11-09: News is not just Steam and Push Square; PC Gamer, IGN, Polygon, GameSpot and GamesRadar+ feed it too,
 // headline only, marked Reported, and never a release.
 test('press outlet news feeds add Reported headlines for a tracked game and never make a release', async () => {

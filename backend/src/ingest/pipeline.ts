@@ -66,6 +66,7 @@ const norm = (s: string) => {
     .replace(/\bii\b/g, '2')
     .replace(/\biii\b/g, '3')
     .replace(/\biv\b/g, '4')
+    .replace(/\bvi\b/g, '6')
     .replace(/\bvii\b/g, '7')
     .trim()
   // "The Witcher 3" matches "Witcher 3"; "The Finals" keeps its "the", or it would match any final.
@@ -443,6 +444,11 @@ export const previewNotesBody = (post: Post, all: Post[]): string | null => {
   return best?.body ?? null
 }
 
+const popularAutoGames = (db: DB, skip: Set<string>) =>
+  (db.prepare('SELECT * FROM games WHERE auto = 1').all() as Record<string, any>[]).filter(
+    (g) => !skip.has(g.id) && isPopular(g.igdb_id) && (/\S\s+\S/.test(String(g.name).trim()) || String(g.name).trim().length >= 9),
+  )
+
 const addNewsUnlessPromo = (deps: IngestDeps, summary: IngestSummary, gameId: string, post: Post) => {
   if (isPromoTitle(post.title)) {
     summary.newsHidden = (summary.newsHidden ?? 0) + 1
@@ -494,6 +500,10 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
     for (const g of repair) (tracked.push(g), repairOnly.add(g.id))
   }
   const games = tracked
+  // Press headlines (news only) also match the top-300 games that were onboarded automatically, so a big game whose own
+  // publisher we may not read still shows what the press reports (bug-195). A one-word name under 9 letters ("Control",
+  // "Journey") would match any headline, so those stay out.
+  const pressNewsGames = [...games, ...popularAutoGames(deps.db, new Set(games.map((g) => g.id)))]
   lap('games')
 
   for (const game of games) {
@@ -584,7 +594,7 @@ export const runIngest = async (deps: IngestDeps, opts: IngestOpts = {}): Promis
       const newsOnly = (newsSources.sources as Record<string, { newsOnly?: boolean }>)[s.id]?.newsOnly === true
       if (s.id in newsSources.sources && (!looksLikePatch(post.title) || newsOnly)) {
         tx(deps.db, () => {
-          for (const g of games.filter((g) => matchesPost(g, post))) addNewsUnlessPromo(deps, summary, g.id, post)
+          for (const g of pressNewsGames.filter((g) => matchesPost(g, post))) addNewsUnlessPromo(deps, summary, g.id, post)
           store.markSeen(deps.db, s.id, post.postId, null)
         })
         continue

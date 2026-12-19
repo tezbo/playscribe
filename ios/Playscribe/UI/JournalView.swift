@@ -324,14 +324,16 @@ struct ReleaseBody: View {
             let actions = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
             actions {
-                let marked = model.isBookmarked(kind: .release, id: r.id)
-                Button { model.toggleBookmark(kind: .release, id: r.id, gameID: r.gameID) } label: {
-                    Label(marked ? "Bookmarked" : "Bookmark", systemImage: marked ? "bookmark.fill" : "bookmark")
+                if GameSections.myBookEnabled {
+                    let marked = model.isBookmarked(kind: .release, id: r.id)
+                    Button { model.toggleBookmark(kind: .release, id: r.id, gameID: r.gameID) } label: {
+                        Label(marked ? "Bookmarked" : "Bookmark", systemImage: marked ? "bookmark.fill" : "bookmark")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlBorder(.outlinedButton, in: Capsule())
+                    .hitTarget()
+                    .tappableFrame()
                 }
-                .buttonStyle(.bordered)
-                .controlBorder(.outlinedButton, in: Capsule())
-                .hitTarget()
-                .tappableFrame()
                 if r.ps5State == .onPS5 {
                     let unread = model.isUnread(r)
                     Button { model.markRead(r.id, unread) } label: {
