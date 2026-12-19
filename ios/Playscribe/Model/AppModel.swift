@@ -846,7 +846,8 @@ final class AppModel {
         // A launch marker is history, never new (bug-061): no badge, Continue, catch-up or unread dot.
         if r.launch == true { return false }
         if qaUpdateCount > 0 { return r.ps5State == .onPS5 && qaFreshIDs().contains(r.id) && !qaReads.contains(r.id) }
-        return r.ps5State == .onPS5 && data.read[r.id] == nil
+        // bug-207: a row read as "Out on PC" or "Announced" (30+ days, never confirmed on PS5) is history, not new: no badge count, no dot.
+        return r.ps5State == .onPS5 && r.staleLikely() == nil && data.read[r.id] == nil
     }
 
     func unreadCount(_ gameID: String) -> Int { releases(gameID).filter(isUnread).count }
@@ -2036,10 +2037,12 @@ final class AppModel {
         // bug-154: a last part "stale" reads the PS5 status six days ago, so Details shows "Status as of <date>" under Status.
         // bug-167: a last part "old" dates the update 40 days ago, so a likely state reads "Out on PC <date>" or "Announced <date>".
         // "olddiff" is the same with the PC post two days before the PS5 day, so the update page keeps the PC date (Iris on #1039).
-        case "ps5-state" where parts.count == 2 || (parts.count == 3 && ["stale", "old", "olddiff"].contains(parts[2])):
+        case "ps5-state" where parts.count == 2 || (parts.count == 3 && ["stale", "old", "olddiff", "week"].contains(parts[2])):
             let gameID = parts[0], state = parts[1]
             let now = Date.now
-            let day = parts.count == 3 && parts[2].hasPrefix("old") ? now.addingTimeInterval(-40 * 86_400) : now
+            // bug-206: "week" dates the update 8 days ago, so a likely state adds "Not confirmed by the publisher." (still "Likely on PS5").
+            let day = parts.count == 3 && parts[2].hasPrefix("old") ? now.addingTimeInterval(-40 * 86_400)
+                : parts.count == 3 && parts[2] == "week" ? now.addingTimeInterval(-8 * 86_400) : now
             let pcDay = parts.count == 3 && parts[2] == "olddiff" ? day.addingTimeInterval(-2 * 86_400) : day
             func text(_ v: String) -> Field<String> { Field(value: v, verification: .official, sourceID: "simulated", checkedAt: now) }
             let liveAt = Field(value: day, verification: .official, sourceID: "simulated",
